@@ -1,0 +1,3 @@
+# Keep the preprint and its machine-readable checksums portable.
+* text=auto eol=lf
+*.pdf binary
