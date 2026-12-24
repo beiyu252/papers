@@ -20,6 +20,18 @@
 
 **结论的范围**　文中没有预设时间平移对称性。所给反例表明，结构信息守恒本身不能保证每个空间固定的孤立系统都具有唯一、有限且严格为正的物理总能量。文中的量子通道和经典几何是两种独立的数学实现。
 
+### 机器验证
+
+[验证说明与覆盖范围](symmetry-order/verification/README.md) · [Python 入口](symmetry-order/verification/verify.py) · [Lean 形式证明](symmetry-order/verification/formal/SymmetryOrder.lean)
+
+```sh
+cd symmetry-order/verification
+python -m pip install -r requirements.txt
+python verify.py --check-files
+```
+
+以上命令复算代数、曲率和积分，核对论文文件与附录数值。依照[验证说明](symmetry-order/verification/README.md)准备 Lean 4.24.0 与 Mathlib 后，再运行 `python verify.py --check-files --lean` 可同时检查形式证明及公理依赖。
+
 ### 重新排版
 
 在 `symmetry-order` 目录使用 Typst 0.15.2 运行以下命令，图形从同级的 `figures` 目录读取。

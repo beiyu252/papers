@@ -1,0 +1,71 @@
+Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
+  Checked preprint files: 8
+
+[1] Projections, detector, majorization and the qubit cut-off
+  01  Eq. 1: phase group and orthogonal remainder  [5]
+  02  Eqs. 2-3: scale composition, flow and moment recurrence  [10]
+  03  Eqs. 6-7: derivative, numerator and denominator bounds reduced to factors  [4]
+  04  Eq. 8: summation by parts on five symbolic components  [2]
+  05  Eqs. 9-10: both identities as rational functions  [2]
+
+[2] Explicit trace-preserving channels and the stability identities
+  06  Sec. 6: nonunital channel with three equal readouts  [11]
+  07  Sec. 6: dephasing family at c=2  [7]
+  08  Sec. 6: dephasing family at c=4  [7]
+  09  Eqs. 14-15: Kraus Gram and trace corrections  [7]
+  10  Eq. 14: commutator sum (D)  [1]
+  11  Eq. 14: commutator sum (P+)  [1]
+  12  Eq. 14: commutator sum (complex)  [1]
+  13  Eq. 32: matrix defect for a dephasing map  [8]
+  14  Sec. 9: isospectrality, displacement and exact leading powers  [10]
+  15  Eq. 16 and the unbounded excitation example  [3]
+
+[3] Scale integrals
+  16  Eqs. 4, 19, 24: two scale integrals and the cubic kernel  [5]
+
+[4] Four-dimensional geometry with time-dependent lapse
+  17  all mixed components of the Einstein tensor  [16]
+  18  sectional curvatures, mass derivative, local pressure relation  [5]
+  19  opposite local massive probes isolate the tangential curvature  [1]
+  20  geodesic constraint and the rotation rate of a transported spin  [10]
+  21  cluster density, stress, spin and two mass calibrations  [7]
+  22  rotation average, trace-free norm and radial constraint  [6]
+
+[5] Closed universes and the homogeneous cylinder
+  23  closed three-sphere curvature and stress including variable lapse  [8]
+  24  sphere energies and product sectional curvatures  [6]
+  25  Sec. 18: induced metric, scalar constraint, pressure and multiplier  [13]
+  26  Sec. 18: all four components of the sphere harmonic map  [4]
+  27  Secs. 18-20: closed and cylindrical signals  [4]
+
+[6] Calibration, asymptotic estimates and the divergent-mass family
+  28  Eqs. 24-27: exact coefficients, threshold and tail reduction  [8]
+  29  Eq. 28: positive-slope factors, lapse and exact tail primitive  [7]
+  30  Secs. 17 and 20: smooth step and shell normalization  [2]
+
+[7] Independent quadratures of the measurements in the appendix
+  proper / calibrated = 1.0189862446941302
+  s/a         O estimate/M         total estimate/M
+  100         0.9889922349696721    1.045958928097965
+  10000       1.000310215125991     1.001832624712794
+  100000000   1.000000751820089     1.000001711176124
+  Eq. 28, JS = 0.10712543029094303  JO = 0.17267906583772107
+  Eq. 31, G/a times maximum and variation = 0.5, 1.0
+  All nine reported appendix values agree after rounding.
+
+[8] Lean kernel check of SymmetryOrder.lean
+'SymmetryOrder.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Probe.spectral_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Kraus.three_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Kraus.conjugation_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Geometry.profile_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Probe.uniform_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Probe.pure_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Geometry.conserved_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Geometry.total_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Geometry.sphere_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+  Checked axiom dependencies of 10 named declarations.
+
+PASS: 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.
+Lean: passed.
+Scope: see README.md. Numerical experiments do not prove the general integral claims.
