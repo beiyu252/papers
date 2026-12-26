@@ -1,18 +1,123 @@
 # 称序守恒定律的机器验证
 
-本目录对应[第一版论文](https://github.com/beiyu252/papers/commit/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26)及其[在线正文](../paper.md)。统一入口是 [verify.py](verify.py)。[SymmetryOrder.lean](formal/SymmetryOrder.lean) 给出可独立审查的形式证明。只执行 Python 不会启动 Lean，程序会在末尾打印实际执行的检查层次。
+[第一版论文](../paper.md) · [PDF](../paper.pdf) · [正文与证明逐项对照](PROOFS.md) · [实际运行结果](RESULTS.txt)
 
-## 1　复算论文
+本目录对应[本仓库的预印本原始提交](https://github.com/beiyu252/papers/commit/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26)。第 2 版验证程序保留了预印本及八个文件的[校验清单](paper.sha256)。正文第 21.3 节记述的是第一版验证程序的范围。新版覆盖四个定理、引理 1、命题 5 和 6、式（1）至（32）及各节的反例。每项的数学陈述、适用条件和证明入口见[对照表](PROOFS.md)。
 
-从仓库根目录进入本目录。在独立的 Python 环境中安装两个固定版本的依赖。测试使用 Python 3.12，程序使用 Python 3.10 及以上版本的语法。
+**核心结论**　在论文第 12 节的球对称爱因斯坦星团中，称序总量逐尺度守恒，推出经独立标定的、包含引力结合效应的总能量守恒。推导允许总量为正无穷。实数存在、严格正性、标定的适用范围都须分别检验。论文中的反例排除了将这一结论无条件推广到所有静态孤立系统的推论。
+
+## 先读引力证明
+
+[度规总定理](formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) 从原始测量出发。[四种读数的相合性](formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L90) 把式（24）、有限性判据和结合修正放在一个声明中。时间指标可以取任意类型。两项证明都没有假设时间平移群。
+
+1. **度规与场方程**　[输入](formal/SymmetryOrder/Gravity/EinsteinInput.lean) 包含正的引力常数、固有距离坐标、规则中心、非负密度、正向半径分支和 $q^2>2/3$，以及法向和径向两个爱因斯坦方程。这里 $q=dr/d\xi$。在这个分支上，约束给出 $Gm/r<1/6$。[度规求导](formal/SymmetryOrder/Gravity/MetricDerivatives.lean) 和[张量计算](formal/SymmetryOrder/Gravity/MetricCurvature.lean) 允许钟速依赖时间。
+2. **三种独立定义**　[原坐标中的测量](formal/SymmetryOrder/Gravity/DirectReadings.lean) 从曲率构造两条读数曲线，从自旋或双向潮汐实验定义局部读数，从物质密度与几何权重定义引力能量。标准体的外轨道一致性、弱场惯性能量比及平直极限的连续性决定仪器刻度。采用沿增大半径取共同极限的延拓。没有使用正则哈密顿量、净引力通量或无穷远的光线散射。
+3. **由称序守恒取极限**　令 $D_t(s)=D_{S,t}(s)+D_{O,t}(s)$。唯一的演化条件是每个正尺度上 $D_t(s)=D_{t_0}(s)$。若固定空间各方向的长度，在固有距离坐标中固定 $r^2$ 就足够。[空间固定推论](formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) 提供这个条件。另一个[较弱条件](formal/SymmetryOrder/Gravity/ConservedSignal.lean) 只要求足够大的尺度上原始信号的平方范数积分相等。
+4. **实数判据与结合修正**　先分别证明有限和无界质量两种极限，再用极限唯一性比较时刻。无需交换时间导数和无穷极限。只有在两项均已证明有限后才转成实数做减法。
+
+取光速为 1，记 $M$ 为全部合格局部仪器的共同极限。Lean 所检验的恢复公式及实数形式为
+
+$$
+M=\lim_{s\to\infty}\frac{3sD_t(s)}{2\sqrt{2}\,\pi^2 G}
+=\int_\Sigma q\epsilon\,dV_h ,
+\qquad
+M<\infty \ \Longrightarrow\
+M=\int_\Sigma\epsilon\,dV_h-\int_\Sigma(1-q)\epsilon\,dV_h .
+$$
+
+| 要检验的量 | 已证条件 |
+| --- | --- |
+| 扩充非负实数读数 | 每时刻均存在，曲线之和守恒使其相等 |
+| 唯一有限实数读数 | 当且仅当基准时刻的 $sD_{t_0}(s)$ 在充分大的尺度有界 |
+| 严格正性 | 在上述有限性条件下，当且仅当任取一个指定的 $s_*>0$ 有 $D_{t_0}(s_*)\ne0$，也等价于某处密度为正 |
+
+### 怎样从一圈的实测角度得到读数
+
+[陀螺总定理](formal/SymmetryOrder/Gravity/SpinLimit.lean#L90) 给出只用自旋实验的独立检验。沿圆轨道连续跟踪方位角和自旋角，保留跨过整圈的转数。在方位角累计到 $2π$ 时读取自旋相位 $β$，仪器的输入为 $r$ 和 $(β/(2π))^2$。定义里没有使用待求的转速比。真空区域仍可用前面的双向潮汐仪器。
+
+- [从平行移动到相位](formal/SymmetryOrder/Gravity/Gyroscope.lean#L69) 用两个方向的自旋分量求相位导数，证明任意合格记录的一圈角度比。给定正的球内质量，还能反向构造完整记录。
+- [沿轨道取样](formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34) 只用固定空间和径向场方程，允许不同半径和固有时对应不同的取样时刻。若在中心用连续且归一的钟计时，[坐标时实现](formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) 另行证明钟速相等，再求出满足 $dt/dτ=γ/N$ 的严格递增时钟。这个附加步骤没有进入总能量恢复证明。
+- [两组实际度规](formal/SymmetryOrder/Gravity/SpinExamples.lean#L25) 共用任意一台符合标准体条件的仪器。两组都有足够远的整圈读数。Plummer 星团的读数趋于 $a/(16G)$，式（28）星团的读数趋于正无穷。
+
+### 哪些推广被反例排除
+
+- [有限星团与无界星团](formal/SymmetryOrder/Gravity/MetricExamples.lean) 使用同一度规和仪器定义。前者读数为 $a/(16G)$，结合修正为正。后者在所有正尺度上有共同有限上界，两个对数尺度积分均严格正且有限，但 $sD(s)$ 仍发散。
+- [三类限制](formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85) 同时给出完备非紧的正密度解、读数为零的平直真空、容许不同正实数延拓的闭合解。
+- [闭合宇宙](formal/SymmetryOrder/Gravity/KillingEquation.lean#L110) 的空间是紧致无边界三球面。度规的空间系数固定。由四坐标的 Lie 导数公式推出三条必要的 Killing 方程，排除了处处类时的 $C^2$ Killing 场。在所有合格星团上给出相同结果的两种全曲线规则，在这个宇宙上给出不同的有限正值。星团中的唯一性只针对给定标定类及延拓方式。
+- 负质量应力解、平移不变圆柱、尖层剖面和任何逐步扩大有限观测区域的程序所遇到的反例，分别见[对照表的第 17 至 20 节](PROOFS.md#非紧空间闭合宇宙和附录)。
+
+## 量子部分
+
+[算子总定理](formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30) 从复希尔伯特空间上的正有界算子和一组基中的迹为 1 出发。证明给出紧性、正交本征基、非零谱的可数性、探针公式中正逆平方根的存在与唯一性及全尺度积分公式。零本征空间可以不可分。
+
+[算符共轭群平均](formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) 从原空间上的强连续幺正表示出发，用平方可和的列重建有界算子，证明 $X\mapsto U_g X U_g^\dagger$ 是希尔伯特–施密特空间上的等距作用。强连续性由有限列逼近得到。随后应用[定理 1](formal/SymmetryOrder/Quantum/Projection.lean) 的紧群平均，同时得到距离公式、谱和及演化下的守恒。
+
+[定理 2 与定理 3](formal/SymmetryOrder/Quantum/Choi.lean) 的输入为同维有限量子通道。证明从完全正性构造 Kraus 表示，给出三输入判据及适用于一切有限辅助维数的钻石范数界。另有正交基变换下的等距扩张证明。对每个 $c>4/3$ 有通道反例。删去任一输入的反例、平方根与四次根阶的最优性和能量观测反例可在[量子证明索引](PROOFS.md#量子判据尺度约束与反例)查找。
+
+量子态和经典空间曲率在文中给出两种实现。它们共享正交分解的思路。此处没有把幺正演化下的守恒当作经典引力场的动力学方程。
+
+## 运行 Lean 检查
+
+安装 Git 和 [elan](https://github.com/leanprover/elan)，使 `lake` 可运行。项目使用 [Lean 4.24.0](formal/lean-toolchain) 和 [Mathlib 的固定提交](https://github.com/leanprover-community/mathlib4/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7)。[依赖清单](formal/lake-manifest.json) 固定其余依赖。请保留清单。首次下载工具链和数学库需要联网并预留数 GB 磁盘空间。后续构建可复用已准备的缓存。
+
+**只检查形式证明**　在仓库根目录执行。这个入口仅使用 Python 标准库。`--fetch` 会先从导入列表选择所需的 Mathlib 缓存。已有依赖时可去掉该选项。
 
 ```sh
 cd symmetry-order/verification
-python -m pip install -r requirements.txt
-python verify.py --check-files
+python check_lean.py --fetch
 ```
 
-默认的 `python verify.py` 也可在不附带论文文件的情况下执行。加上 `--check-files` 会先在论文目录内逐一核对 [SHA-256 清单](paper.sha256) 中的 8 个文件，再从 Markdown 附录读出 9 个印刷数值，与重新积分的结果比较。校验清单采用 LF 换行。运行不需要网络，安装依赖时可能需要网络。
+**同时检查论文文件、代数、数值和 Lean**　在同一目录中用 Python 3.10 或更高版本运行。保存的记录使用 Python 3.12。
+
+```sh
+python -m pip install -r requirements.txt
+python verify.py --check-files --lean
+```
+
+**直接使用 Lean**　下面两行核心命令只做编译、证明重验和依赖审计。Markdown 对照表及独立源码文件清单由 Python 入口额外检查。
+
+```sh
+cd formal
+lake build SymmetryOrder
+lake env lean -DwarningAsError=true --run Audit.lean
+```
+
+### 内核和公理检查
+
+[总入口](formal/SymmetryOrder.lean) 导入项目各分支。[检查程序](check_lean.py) 把实际的 Lean 导入图与整个 `formal/SymmetryOrder/` 源码清单比对，拒绝漏导入。项目启用警告即错误。程序遇到失败会以非零状态退出。
+
+[重验器](formal/Audit.lean) 将项目 `.olean` 作为数据读入，在只导入外部依赖的环境中调用 `Lean.Environment.replay`。它要求每条项目声明都通过 Lean 内核，并在重验后检查其存在。这个步骤复用了 Lean 自身的内核和锁定版本的数学库。它不构成另一套独立内核或对上游数学库的重新证明。
+
+- 拒绝项目自加公理、`unsafe` 及 `partial` 声明。遍历全部证明及定义的传递公理依赖，只允许 `propext`、`Classical.choice` 与 `Quot.sound`。任何 `sorryAx` 都会导致失败。
+- Lean 有时在不同导入分支生成同名辅助引理。只接受类型、证明项等整条定理记录完全相同的情况。若上游已存在同一条记录，仍将本地证明用新名字送入内核。
+- 从 20 个主要声明的类型和证明项遍历项目依赖，核对 178 条依赖路径，另做 17 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。
+- 本版共 164 个项目模块，重验 3,976 条声明，其中 3,036 个定理常量包含编译器生成的辅助引理。对照表有 128 项、435 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
+
+### 追查引力证明
+
+在 `verification` 目录中可以打印重验后的实际依赖路径。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
+
+```sh
+python check_lean.py --trace
+python check_lean.py --trace Radial.EinsteinInput.gyroscope_energy
+python check_lean.py --trace Radial.Operational.from_signal
+```
+
+每条路径从主声明出发，箭头指向它引用的项目声明。重验器按广度优先查找一条最短路径并逐边核实。中间节点可以是定义或自动生成的辅助引理。路径说明形式依赖，完整的论证和量词请读相应源码。
+
+### 反向测试
+
+在 `verification` 目录运行 `python -m unittest` 可检查遗漏条目、错行、缺失模块、重复记录和异常公理等情况。完成构建后，在 `formal` 目录运行以下命令以执行全部 12 项测试。
+
+```sh
+lake env python ../test_check_lean.py --kernel
+```
+
+[测试程序](test_check_lean.py) 在临时目录中分别编译含伪造公理、不安全定义或未完成证明的测试文件，要求原重验器按预期原因拒绝。测试文件不会写入正式证明目录。
+
+## 复算代数和附录
+
+`python verify.py` 默认只运行代数与数值复算。加 `--check-files` 会核对八个文件并从 Markdown 附录读出九个印刷值。加 `--lean` 才会启动 Lean。已经安装依赖时，单独运行代数及数值部分不需要网络。校验清单按 LF 换行计算。
 
 | 核对对象 | 检验方法 |
 | --- | --- |
@@ -24,39 +129,4 @@ python verify.py --check-files
 
 数值计算采用 42 位十进制工作精度。两个有限星团网格的比较阈值为绝对误差 $10^{-18}$，反例全尺度积分的比较阈值为 $10^{-24}$。附录保留十位小数，逐项允许半个末位单位的差。数值一致性没有给出严格的积分误差包络。
 
-## 2　运行 Lean 证明
-
-安装 [elan](https://github.com/leanprover/elan) 与 Git，使 `lake` 可执行。在本目录继续运行以下命令。首次准备会下载工具链、数学库与编译缓存，需预留数 GB 磁盘空间。项目使用 Lean 4.24.0，Mathlib 的提交与所有依赖固定在 [lake-manifest.json](formal/lake-manifest.json)。
-
-```sh
-cd formal
-lake exe cache get Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.Convex.Birkhoff Mathlib.Algebra.Order.Rearrangement Mathlib.Analysis.InnerProductSpace.Basic Mathlib.LinearAlgebra.Matrix.PosDef Mathlib.LinearAlgebra.Matrix.SemiringInverse Mathlib.Analysis.Calculus.Deriv.Inv Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Tactic.NoncommRing Mathlib.Tactic.LinearCombination
-cd ..
-python verify.py --check-files --lean
-```
-
-若缓存服务缺少所需模块，可在 `formal` 下运行 `lake build` 从源码构建。只检查形式证明时，在 `formal` 下运行 `lake env lean -DwarningAsError=true SymmetryOrder.lean` 即可。本版测试采用仓库所附的锁文件。
-
-### Lean 覆盖的陈述
-
-所有名称均在 `SymmetryOrder` 命名空间内。证明以实数或复数、任意有限维矩阵为对象。没有用固定阶数的数值样本代替全称量化。
-
-| 正文 | Lean 声明 | 输入条件与结论 |
-| --- | --- | --- |
-| 第 2 节 | `split`、`conservation` | 在内积空间中，从正交性及两时刻信号范数相同推出分量总量相同 |
-| 第 4 至 5 节 | `Probe.slope_bound`、`Probe.spectral_rigidity` | 在闭区间 $0\le c\le 4/3$ 上检验导数差界，用置换分解、重排不等式和罗尔定理证明谱相等的条件 |
-| 定理 2 | `Kraus.three_response`、`Kraus.conjugation_response` | 对任意有限保迹 Kraus 族，由三个归一化探针的响应相等推出同一幺正共轭，并验证幺正共轭保持任意给定谱的响应 |
-| 第 6 节 | `Probe.uniform_collision`、`Probe.pure_collision` | 分别在 $4/3<c<2$ 与 $c\ge2$ 证明读数相等的不同二元谱确实存在 |
-| 第 12 至 17 节 | `Geometry.spin_mass`、`symmetric_majorant`、`falling_bound`、`profile_diverges` | 从轨道关系恢复质量，检查积分估计用的逐点不等式，证明式（28）无量纲质量趋于正无穷 |
-| 第 14 至 15 节 | `Geometry.conserved_mass`、`Geometry.total_diverges` | 以正文的积分极限或阈值下界为前提，证明总曲线相同固定有限质量，或无界质量导致总读数系数发散 |
-| 第 19 节 | `Geometry.all_standards`、`Geometry.sphere_separates` | 验证两种计数的凸组合在标准体上一致、在给定球面读数下可区分 |
-
-`Kraus.Preserved` 使用输入和输出的幺正对角化作为谱的证据，要求两谱为概率向量且同序。对角化可分别按降序排列。`Monovary` 只规定排序相容，没有假设两谱相等或通道保单位。有限维完全正映射的 Kraus 表示定理和谱分解的存在性作为标准背景使用。第 5 节的定量常数和式（12）的完整钻石范数界由正文的解析证明给出。
-
-### 输出与失败条件
-
-[保存的实际运行记录](RESULTS.txt) 给出各组的检查数量、积分结果和公理依赖。第一版在启用 `--check-files --lean` 时通过了 30 组共 181 项精确标量余项检查、56 项条件检查和 21 项数值比较。其中 9 项比较直接对应附录的印刷数值。
-
-任何非零符号余项、条件不成立、超过容差、文件不符或所请求的 Lean 检查失败都会返回非零退出码。脚本不依赖可由 `python -O` 关闭的断言。`--lean` 还审查 10 个声明的传递公理依赖，仅允许 `propext`、`Classical.choice` 和 `Quot.sound`。
-
-程序不证明对任意宇宙存在唯一、有限、非零的总能量。它也不作物质模型的实验认证、稳定性分析或完整的时空几何形式化。论文中的假设与反例决定了结论的适用范围。
+[实际复算记录](RESULTS.txt) 中的 30 组检查含 181 项精确标量余项、56 项条件检查和 21 项数值比较。图形、印刷小数的舍入误差、实验标定是否适合现实仪器及物质模型的稳定性不在 Lean 证明范围内。广义相对论部分使用论文指定坐标图和正交标架的张量分量约定。场方程、测量规程、物质条件以及观测程序的局部性均以各自的明示数学假设为准。

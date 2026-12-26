@@ -1,0 +1,454 @@
+import Lean.Replay
+import Lean.Util.CollectAxioms
+import Lean.Util.Path
+
+/-!
+# Replay the project in the Lean kernel and audit its axioms
+
+This file deliberately does not import the project's environment.
+The only preloaded declarations for replay come from upstream dependencies.
+Local .olean files are read as *data*. Project declarations are replayed into
+that fresh environment, including private results and generated auxiliaries.
+-/
+
+open Lean
+
+namespace Audit
+
+def localModule (n : Name) : Bool := (`SymmetryOrder).isPrefixOf n
+
+structure Corpus where
+  modules : NameSet := {}
+  upstream : NameSet := {}
+  decls : Std.HashMap Name ConstantInfo := {}
+  owners : Std.HashMap Name Name := {}
+
+/-- Follow the actual import graph, starting at the sole project root. -/
+def readCorpus : IO Corpus := do
+  let mut work := #[`SymmetryOrder]
+  let mut c : Corpus := {}
+  while !work.isEmpty do
+    let mod := work.back!
+    work := work.pop
+    if c.modules.contains mod then continue
+    let (data, _) ← readModuleData (← findOLean mod)
+    if data.isModule then
+      throw <| IO.userError s!"Unexpected split module data in {mod}"
+    c := { c with modules := c.modules.insert mod }
+    for i in data.imports do
+      if localModule i.module then
+        work := work.push i.module
+      else
+        c := { c with upstream := c.upstream.insert i.module }
+    for ci in data.constants do
+      if ci.isUnsafe || ci.isPartial then
+        throw <| IO.userError s!"Uncheckable declaration {ci.name} in {mod}"
+      if let .axiomInfo _ := ci then
+        throw <| IO.userError s!"Project axiom {ci.name} in {mod}"
+      -- Lean may realize exactly the same equational lemma on parallel
+      -- import branches. Accept only identical theorem records.
+      if let some previous := c.decls[ci.name]? then
+        match previous, ci with
+        | .thmInfo old, .thmInfo fresh =>
+          if old != fresh then throw <| IO.userError s!"Conflicting theorem {ci.name} in {mod}"
+        | _, _ => throw <| IO.userError s!"Duplicate declaration {ci.name} in {mod}"
+        continue
+      c := { c with decls := c.decls.insert ci.name ci, owners := c.owners.insert ci.name mod }
+  if c.decls.isEmpty then throw <| IO.userError "Empty corpus"
+  return c
+
+/-- The state is shared so a large Mathlib lemma is traversed only once. -/
+def transitiveAxioms (env : Environment) (ns : Array Name) : Array Name :=
+  let pass : CollectAxioms.M Unit := ns.forM CollectAxioms.collect
+  ((pass.run env).run {}).2.axioms
+
+/-- Traverse project references in proof terms and their types. These checks
+guard against accidentally replacing an end-to-end proof with a conditional
+one during maintenance. They do not interpret physical assumptions. -/
+def closure (c : Corpus) (root : Name) : IO (Std.HashMap Name Name) := do
+  unless c.decls.contains root do throw <| IO.userError s!"No such declaration: {root}"
+  -- Breadth first. Retain one shortest proof-term path to each dependency.
+  let mut seen : Std.HashMap Name Name := {(root, root)}
+  let mut work := #[root]
+  let mut head := 0
+  while head < work.size do
+    let n := work[head]!
+    head := head + 1
+    for d in c.decls[n]!.getUsedConstantsAsSet do
+      if c.decls.contains d && !seen.contains d then
+        seen := seen.insert d n
+        work := work.push d
+  return seen
+
+def pathTo (c : Corpus) (seen : Std.HashMap Name Name) (root target : Name) :
+    IO (List String) := do
+  let mut here := target
+  let mut path := [target.toString]
+  while here != root do
+    let some parent := seen[here]? | throw <| IO.userError s!"No path to {here}"
+    unless c.decls[parent]!.getUsedConstantsAsSet.contains here do
+      throw <| IO.userError s!"Broken dependency path: {parent} -> {here}"
+    if path.length >= seen.size then throw <| IO.userError "Cyclic dependency path"
+    path := parent.toString :: path
+    here := parent
+  return path
+
+def checkLinks (c : Corpus) (details : Bool) (root : Name) (required : Array Name) : IO Unit := do
+  let some (.thmInfo _) := c.decls[root]? | throw <| IO.userError s!"No such theorem: {root}"
+  let seen ← closure c root
+  for n in required do
+    let some (.thmInfo _) := c.decls[n]? | throw <| IO.userError s!"No such theorem: {n}"
+    unless seen.contains n do throw <| IO.userError s!"Proof link missing: {root} -> {n}"
+    let path ← pathTo c seen root n
+    if details then IO.println ("PATH " ++ String.intercalate "\t" path)
+  IO.println s!"Proof links: {root} ({required.size} required theorems)"
+
+def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.gravitational_energy #[
+    `SymmetryOrder.Radial.EinsteinInput.law,
+    `SymmetryOrder.Radial.EinsteinInput.observation,
+    `SymmetryOrder.Radial.EinsteinInput.measure_eq,
+    `SymmetryOrder.Radial.EinsteinInput.station_iff,
+    `SymmetryOrder.Radial.EinsteinInput.reports_iff,
+    `SymmetryOrder.Radial.EinsteinInput.energy_eq,
+    `SymmetryOrder.Radial.EinsteinInput.distance_eq,
+    `SymmetryOrder.Radial.EinsteinInput.covers,
+    `SymmetryOrder.Radial.EinsteinInput.frame_eq,
+    `SymmetryOrder.Radial.Frame.MetricChart.einstein_eq,
+    `SymmetryOrder.Radial.Frame.MetricChart.curvature_eq,
+    `SymmetryOrder.Radial.Frame.MetricChart.D_gamma,
+    `SymmetryOrder.Radial.Frame.MetricChart.bracket_eq,
+    `SymmetryOrder.Radial.Operational.conservation_theorem,
+    `SymmetryOrder.Radial.Operational.from_signal,
+    `SymmetryOrder.Radial.Data.norm_eq_sum,
+    `SymmetryOrder.Radial.Data.theorem4,
+    `SymmetryOrder.Radial.Data.station_limit,
+    `SymmetryOrder.Radial.Data.finite_account,
+    `SymmetryOrder.Radial.Cluster.unbounded_coefficient]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.static_law #[
+    `SymmetryOrder.Radial.EinsteinInput.sum_eq,
+    `SymmetryOrder.Radial.Operational.law_of_fixed,
+    `SymmetryOrder.Radial.Data.fixed_q]
+  checkLinks c details `SymmetryOrder.Radial.Closed.World.full_counterexample #[
+    `SymmetryOrder.Radial.Closed.counterexample,
+    `SymmetryOrder.Radial.Closed.World.component_equations,
+    `SymmetryOrder.Radial.Closed.World.static_space,
+    `SymmetryOrder.Radial.Closed.World.no_timelike_killing,
+    `SymmetryOrder.Radial.Closed.World.necessary,
+    `SymmetryOrder.Radial.Closed.World.KillingEntries.not_timelike,
+    `SymmetryOrder.Radial.Closed.World.not_unique,
+    `SymmetryOrder.Radial.Frame.MetricChart.einstein_eq,
+    `SymmetryOrder.Radial.Frame.MetricChart.D_gamma]
+  checkLinks c details `SymmetryOrder.Radial.Plummer.finite_metric #[
+    `SymmetryOrder.Radial.Data.Clock.metric_equations,
+    `SymmetryOrder.Radial.Data.Clock.fixed,
+    `SymmetryOrder.Radial.Plummer.finite,
+    `SymmetryOrder.Radial.EinsteinInput.gravitational_energy]
+  checkLinks c details `SymmetryOrder.Radial.LogStar.infinite_metric #[
+    `SymmetryOrder.Radial.Data.Clock.metric_equations,
+    `SymmetryOrder.Radial.Data.Clock.fixed,
+    `SymmetryOrder.Radial.Data.Clock.energy_eq,
+    `SymmetryOrder.Radial.LogStar.proposition5,
+    `SymmetryOrder.Radial.Data.signal_bound]
+  checkLinks c details `SymmetryOrder.Radial.Operational.conservation_theorem #[
+    `SymmetryOrder.Radial.Operational.raw_invariance,
+    `SymmetryOrder.Radial.Operational.from_signal,
+    `SymmetryOrder.Radial.Operational.real_exists,
+    `SymmetryOrder.Radial.Operational.positive_exists,
+    `SymmetryOrder.Radial.Data.nonempty_iff,
+    `SymmetryOrder.Radial.Data.all_readings,
+    `SymmetryOrder.Radial.Data.theorem4,
+    `SymmetryOrder.Radial.Data.measured_balance,
+    `SymmetryOrder.Radial.Data.reports_iff,
+    `SymmetryOrder.Radial.Data.finite_account,
+    `SymmetryOrder.Radial.Data.signal_recovery,
+    `SymmetryOrder.Radial.Data.norm_eq_sum,
+    `SymmetryOrder.Radial.Cluster.finite_coefficients,
+    `SymmetryOrder.Radial.Cluster.unbounded_coefficient,
+    `SymmetryOrder.Radial.Cluster.finiteness_tests,
+    `SymmetryOrder.Radial.Gauge.orbit_readout,
+    `SymmetryOrder.Radial.Data.station_limit]
+  checkLinks c details `SymmetryOrder.Radial.energy_obstructions #[
+    `SymmetryOrder.Radial.LogStar.proposition5,
+    `SymmetryOrder.Radial.Data.noncompact,
+    `SymmetryOrder.Radial.Data.signal_bound,
+    `SymmetryOrder.Radial.Operational.law_of_fixed,
+    `SymmetryOrder.Radial.Vacuum.zero,
+    `SymmetryOrder.Radial.Closed.counterexample,
+    `SymmetryOrder.Radial.Closed.World.separated]
+  checkLinks c details `SymmetryOrder.Radial.Operational.from_signal #[
+    `SymmetryOrder.Radial.Data.norm_eq_sum,
+    `SymmetryOrder.Spatial.eq18,
+    `SymmetryOrder.Radial.Data.change_variables,
+    `SymmetryOrder.Radial.Data.constraint,
+    `SymmetryOrder.Radial.Frame.Jet.einstein,
+    `SymmetryOrder.Radial.Cluster.finite_coefficients,
+    `SymmetryOrder.Radial.Cluster.unbounded_coefficient,
+    `SymmetryOrder.Radial.Cluster.recover,
+    `SymmetryOrder.Radial.Data.signal_recovery,
+    `SymmetryOrder.Radial.Data.balance,
+    `SymmetryOrder.Radial.Data.assigned_iff,
+    `SymmetryOrder.Radial.Data.station_limit,
+    `SymmetryOrder.Radial.Data.station_iff,
+    `SymmetryOrder.Radial.build_standard,
+    `SymmetryOrder.Radial.Gauge.positive,
+    `SymmetryOrder.Radial.Gauge.zero,
+    `SymmetryOrder.Radial.Gauge.orbit_readout,
+    `SymmetryOrder.Radial.Data.tide_value]
+  checkLinks c details `SymmetryOrder.Radial.Operational.fixed_energy #[
+    `SymmetryOrder.Radial.Data.fixed_q,
+    `SymmetryOrder.Radial.Operational.fixed_signal,
+    `SymmetryOrder.Radial.Operational.from_signal,
+    `SymmetryOrder.Radial.Operational.signal_criterion,
+    `SymmetryOrder.Radial.Slice.eq25]
+  checkLinks c details `SymmetryOrder.Radial.no_universal_assignment #[
+    `SymmetryOrder.Radial.LogStar.divergent,
+    `SymmetryOrder.Radial.LogStar.infinite_energy,
+    `SymmetryOrder.Radial.Data.assigned_iff]
+
+  checkLinks c details `SymmetryOrder.Radial.Operational.physical_energy #[
+    `SymmetryOrder.Radial.Operational.real_criterion,
+    `SymmetryOrder.Radial.Operational.from_signal,
+    `SymmetryOrder.Radial.Data.reports_iff,
+    `SymmetryOrder.Radial.Data.finite_station,
+    `SymmetryOrder.Radial.Data.finite_account,
+    `SymmetryOrder.Radial.Data.across_scales,
+    `SymmetryOrder.Radial.Data.visible_at_every_scale]
+  checkLinks c details `SymmetryOrder.Radial.LogStar.proposition5 #[
+    `SymmetryOrder.Radial.Data.path_complete,
+    `SymmetryOrder.Radial.Data.length_lower,
+    `SymmetryOrder.Radial.LogStar.divergent]
+  checkLinks c details `SymmetryOrder.Radial.Closed.counterexample #[
+    `SymmetryOrder.Radial.Round.closed_space,
+    `SymmetryOrder.Radial.Closed.World.KillingEntries.not_timelike,
+    `SymmetryOrder.Radial.Closed.World.field_equations,
+    `SymmetryOrder.Radial.Closed.World.not_unique,
+    `SymmetryOrder.Radial.curve_agrees]
+  checkLinks c details `SymmetryOrder.Kraus.Extension.any_basis #[
+    `SymmetryOrder.Kraus.representation,
+    `SymmetryOrder.Kraus.fixed_transition,
+    `SymmetryOrder.Kraus.Extension.collinear,
+    `SymmetryOrder.Kraus.Extension.phase_matrix]
+  checkLinks c details `SymmetryOrder.Kraus.theorem3 #[
+    `SymmetryOrder.Kraus.eq11, `SymmetryOrder.Kraus.eq12, `SymmetryOrder.Kraus.eq13,
+    `SymmetryOrder.Kraus.eq14, `SymmetryOrder.Kraus.eq15, `SymmetryOrder.Kraus.polar_close,
+    `SymmetryOrder.Kraus.amplify_channel, `SymmetryOrder.Kraus.trace_error]
+  checkLinks c details `SymmetryOrder.Density.density_theorem #[
+    `SymmetryOrder.Density.compact_of_trace,
+    `SymmetryOrder.Density.defect_bound,
+    `SymmetryOrder.Density.spectral_theorem,
+    `SymmetryOrder.Density.sum_eigenvalues,
+    `SymmetryOrder.Density.enumerate,
+    `SymmetryOrder.Density.Coordinates.exists_of_normalized,
+    `SymmetryOrder.Density.Coordinates.root_unique,
+    `SymmetryOrder.Density.Coordinates.response_formula,
+    `SymmetryOrder.Density.Coordinates.covariance,
+    `SymmetryOrder.Density.Coordinates.split,
+    `SymmetryOrder.Density.Coordinates.eq2,
+    `SymmetryOrder.Density.Coordinates.threeHalves_unique,
+    `SymmetryOrder.Density.Coordinates.eq4,
+    `SymmetryOrder.Levels.State.eq4]
+
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.gyroscope_energy #[
+    `SymmetryOrder.Radial.EinsteinInput.static_law,
+    `SymmetryOrder.Radial.EinsteinInput.gravitational_energy,
+    `SymmetryOrder.Radial.EinsteinInput.gyro_iff,
+    `SymmetryOrder.Radial.EinsteinInput.records_exist,
+    `SymmetryOrder.Radial.EinsteinInput.record_limit,
+    `SymmetryOrder.Radial.EinsteinInput.flight_station,
+    `SymmetryOrder.Radial.EinsteinInput.flight_exists,
+    `SymmetryOrder.Radial.EinsteinInput.connection_fixed,
+    `SymmetryOrder.Radial.Frame.Turn.phase_rate,
+    `SymmetryOrder.Radial.Frame.Turn.one_turn,
+    `SymmetryOrder.Radial.Frame.Turn.exists_turn,
+    `SymmetryOrder.Radial.Data.spinning,
+    `SymmetryOrder.Radial.Frame.Jet.spin_parallel,
+    `SymmetryOrder.Radial.Frame.Jet.rest_frame,
+    `SymmetryOrder.Radial.Data.acceleration_eq,
+    `SymmetryOrder.Radial.EinsteinInput.unbounded_spin,
+    `SymmetryOrder.Radial.Data.theorem4,
+    `SymmetryOrder.Radial.Apparatus.existence]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.timed_limit #[
+    `SymmetryOrder.Radial.EinsteinInput.timed_record,
+    `SymmetryOrder.Radial.EinsteinInput.timed_iff,
+    `SymmetryOrder.Radial.EinsteinInput.center_time,
+    `SymmetryOrder.Radial.EinsteinInput.logarithmic_rate,
+    `SymmetryOrder.Radial.Operational.lapse_fixed,
+    `SymmetryOrder.Radial.EinsteinInput.gyroscope_energy]
+  checkLinks c details `SymmetryOrder.Radial.spin_examples #[
+    `SymmetryOrder.Radial.Plummer.finite_metric,
+    `SymmetryOrder.Radial.LogStar.infinite_metric,
+    `SymmetryOrder.Radial.EinsteinInput.gyroscope_energy,
+    `SymmetryOrder.Radial.EinsteinInput.gyro_iff,
+    `SymmetryOrder.Radial.EinsteinInput.records_exist]
+  checkLinks c details `SymmetryOrder.Density.HS.haar_signal #[
+    `SymmetryOrder.Density.density_theorem,
+    `SymmetryOrder.Density.HS.average,
+    `SymmetryOrder.Density.HS.representation,
+    `SymmetryOrder.Density.HS.rotate_Y,
+    `SymmetryOrder.Density.HS.conjugation,
+    `SymmetryOrder.Density.HS.strong,
+    `SymmetryOrder.Density.HS.weak,
+    `SymmetryOrder.Density.HS.entry,
+    `SymmetryOrder.Density.HS.inverse_continuous,
+    `SymmetryOrder.Density.HS.basis_change,
+    `SymmetryOrder.Density.HS.adjoint_sum,
+    `SymmetryOrder.Density.HS.interchange,
+    `SymmetryOrder.Density.HS.column,
+    `SymmetryOrder.Density.HS.signal,
+    `SymmetryOrder.Projection.Action.distance,
+    `SymmetryOrder.Projection.Action.invariant,
+    `SymmetryOrder.Projection.Action.orthogonal]
+
+/-- Keep observations, calibration and energy as separate definitions.
+These are syntactic regression checks on reachability, not a proof of
+statistical independence or of any interpretation of an instrument. -/
+def checkSeparation (c : Corpus) : IO Unit := do
+  let blocks := #[
+    (`SymmetryOrder.Radial.Frame.Turn.Valid, #[
+      `SymmetryOrder.Radial.Frame.Jet.coupling,
+      `SymmetryOrder.Radial.Frame.Turn.reading,
+      `SymmetryOrder.Radial.Frame.Jet.spin,
+      `SymmetryOrder.Radial.Apparatus,
+      `SymmetryOrder.Radial.EinsteinInput.energy]),
+    (`SymmetryOrder.Radial.EinsteinInput.gyroReport, #[
+      `SymmetryOrder.Radial.Frame.Jet.coupling,
+      `SymmetryOrder.Radial.EinsteinInput.station,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.gyroscope_energy, #[
+      `SymmetryOrder.Radial.EinsteinInput.timed,
+      `SymmetryOrder.Radial.EinsteinInput.center_time,
+      `SymmetryOrder.Radial.Operational.lapse_fixed]),
+    (`SymmetryOrder.Density.HS.induced, #[
+      `SymmetryOrder.Density.density_theorem,
+      `SymmetryOrder.Density.Coordinates.Y,
+      `SymmetryOrder.Density.spectral_theorem]),
+    (`SymmetryOrder.Radial.EinsteinInput.sum, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.Data.energy,
+      `SymmetryOrder.Radial.Data.reports,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.station, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.Data.energy,
+      `SymmetryOrder.Radial.Data.totalRecord,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.energy, #[
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.station,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.conserved, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.Operational.fixedSpace]),
+    (`SymmetryOrder.Radial.EinsteinInput.gravitational_energy, #[
+      `SymmetryOrder.Radial.Operational.lapse_fixed,
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.Operational.static,
+      `SymmetryOrder.Radial.Data.Clock.fixed]),
+    (`SymmetryOrder.Radial.Operational.conservationLaw, #[
+      `SymmetryOrder.Radial.Data.energy, `SymmetryOrder.Radial.Data.reports,
+      `SymmetryOrder.Radial.Data.assigned, `SymmetryOrder.Radial.estimate,
+      `SymmetryOrder.Radial.Cluster.tailBound, `SymmetryOrder.Radial.Operational.fixedSpace]),
+    (`SymmetryOrder.Radial.Operational.conservation_theorem, #[
+      `SymmetryOrder.Radial.Operational.lapse_fixed,
+      `SymmetryOrder.Radial.Operational.fixed_signal,
+      `SymmetryOrder.Radial.Operational.static,
+      `SymmetryOrder.Radial.Operational.fixedSpace,
+      `SymmetryOrder.Geometry.conserved_mass, `SymmetryOrder.Geometry.total_limit]),
+    (`SymmetryOrder.Radial.Operational.law_of_fixed, #[
+      `SymmetryOrder.Radial.Operational.lapse_fixed,
+      `SymmetryOrder.Radial.Data.energy, `SymmetryOrder.Radial.Data.reports,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.Data.reports, #[
+      `SymmetryOrder.Radial.Data.energy, `SymmetryOrder.Radial.Data.signalNorm,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.Data.signalNorm, #[
+      `SymmetryOrder.Radial.Data.energy, `SymmetryOrder.Radial.Data.reports,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.Data.energy, #[
+      `SymmetryOrder.Radial.Data.signalNorm, `SymmetryOrder.Radial.Data.reports,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.Operational.physical_energy, #[
+      `SymmetryOrder.Radial.Operational.lapse_fixed,
+      `SymmetryOrder.Radial.Operational.fixed_signal,
+      `SymmetryOrder.Geometry.conserved_mass, `SymmetryOrder.Geometry.total_limit]),
+    (`SymmetryOrder.Kraus.Extension.any_basis, #[
+      `SymmetryOrder.Kraus.defect, `SymmetryOrder.Kraus.theorem2,
+      `SymmetryOrder.Kraus.theorem3])]
+  for (root, blocked) in blocks do
+    let seen ← closure c root
+    for n in blocked do
+      unless c.decls.contains n do throw <| IO.userError s!"Unknown declaration: {n}"
+      if seen.contains n then throw <| IO.userError s!"Unwanted proof dependency: {root} -> {n}"
+  IO.println s!"Separation checks passed: {blocks.size} dependency sets"
+
+def run (details : Bool) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let c ← readCorpus
+  let mut upstream := #[]
+  let mut count := 0
+  for mod in c.modules do
+    count := count + 1
+    if details then IO.println s!"MODULE {mod}"
+  for mod in c.upstream do
+    upstream := upstream.push ({ module := mod } : Import)
+  IO.println s!"Read {count} project modules, {c.decls.size} declarations"
+  let base ← importModules upstream {} (trustLevel := 0)
+  if base.header.moduleNames.any localModule then
+    throw <| IO.userError "Project declaration in base environment"
+  let mut names := #[]
+  let mut workload := c.decls
+  let mut copies := 0
+  let mut theoremCount := 0
+  for (n, ci) in c.decls do
+    if let some baseInfo := base.find? n then
+      -- A generic congruence lemma can also have been realized in an
+      -- unrelated Mathlib module. Require identical theorem records.
+      -- Replay the local proof under a *fresh* name even in this case.
+      match baseInfo, ci with
+      | .thmInfo original, .thmInfo localProof =>
+        unless original == localProof do
+          throw <| IO.userError s!"Conflicting upstream theorem: {n}"
+        let fresh := `SymmetryOrderAuditReplay ++ n
+        if base.contains fresh || workload.contains fresh then
+          throw <| IO.userError s!"Name already used for replay: {fresh}"
+        workload := (workload.erase n).insert fresh (.thmInfo { localProof with name := fresh })
+        names := names.push fresh
+        copies := copies + 1
+      | _, _ => throw <| IO.userError s!"Already in base environment: {n}"
+    else
+      names := names.push n
+    if let .thmInfo _ := ci then
+      theoremCount := theoremCount + 1
+      if details then
+        IO.println s!"THEOREM {c.owners[n]!} {n}"
+  checkProofs c details
+  checkSeparation c
+  if copies > 0 then
+    IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"
+  unless workload.size == c.decls.size do throw <| IO.userError "Replay size mismatch"
+  let env ← Environment.replay workload base
+  for n in names do
+    unless env.contains n do throw <| IO.userError s!"Declaration missing after replay: {n}"
+  IO.println s!"Kernel replay passed: {names.size} declarations ({theoremCount} theorem constants)"
+  let used := transitiveAxioms env names
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  for n in used do
+    unless allowed.contains n do throw <| IO.userError s!"Unexpected axiom: {n}"
+  IO.println s!"Transitive axioms: {used.map Name.toString |>.qsort (· < ·)}"
+  IO.println "AUDIT OK"
+
+end Audit
+
+def main (args : List String) : IO Unit := do
+  if !args.isEmpty && args != ["--list"] then throw <| IO.userError "Expected no arguments or --list"
+  Audit.run (args == ["--list"])

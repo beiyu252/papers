@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Build, replay, and cross-check the Lean project. Only Python's standard library is needed."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parent
+FORMAL = ROOT / "formal"
+PROJECT = "SymmetryOrder"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+LINK = re.compile(
+    r"\[\x60([^\x60\]]+)\x60\]\((formal/SymmetryOrder(?:/[\w]+)*\.lean)#L(\d+)\)"
+)
+PAPER = ROOT.parent / "paper.md"
+ENTRY = {
+    "陀螺总定理": "Radial.EinsteinInput.gyroscope_energy",
+    "坐标时实现": "Radial.EinsteinInput.timed_limit",
+    "同一陀螺的两次检验": "Radial.spin_examples",
+    "算符共轭群平均": "Density.HS.haar_signal",
+    "度规总定理": "Radial.EinsteinInput.gravitational_energy",
+    "由空间固定得到守恒": "Radial.EinsteinInput.static_law",
+    "四维闭合反例": "Radial.Closed.World.full_counterexample",
+    "度规有限例": "Radial.Plummer.finite_metric",
+    "度规无界例": "Radial.LogStar.infinite_metric",
+    "定理 1": "Projection.Action.sum",
+    "定理 2": "Kraus.theorem2",
+    "引理 1": "Probe.eq8",
+    "定理 3": "Kraus.theorem3",
+    "定理 4": "Radial.Data.theorem4",
+    "命题 5": "Radial.LogStar.proposition5",
+    "闭合反例": "Radial.Closed.counterexample",
+    "命题 6": "Radial.Shell.Stream.finite_observer",
+    "总读数守恒": "Radial.Operational.from_signal",
+    "实数形式": "Radial.Operational.physical_energy",
+    "任意正交归一基": "Kraus.Extension.any_basis",
+    "固定空间": "Radial.Operational.fixed_energy",
+    "全称命题的否定": "Radial.no_universal_assignment",
+    "§6.1 两类反例": "Kraus.Qubit.sharp_boundary",
+    "§6.2 删项反例": "Kraus.omit_mixed",
+    "§9.2 指数反例": "Kraus.Qubit.optimal_fourth_root",
+    "§10.2 有限维反例": "Kraus.Qubit.energy_counter",
+    "§10.2 无限维反例": "Excitation.unbounded_pure",
+    "§17.1 尖层反例": "Radial.Shell.Spike.no_pointwise_limit",
+    "§18 静态反例": "Radial.Closed.World.KillingEntries.not_timelike",
+    "§19.1 全曲线反例": "Radial.Closed.World.two_rules",
+    "§19.1 实数不唯一": "Radial.Closed.World.not_unique",
+    "§20.1 平直真空": "Radial.Vacuum.zero",
+    "§20.1 负号反例": "Radial.SignedExample.Body.negative_example",
+    "§20.2 完备空间": "Radial.Cylinder.counterexample",
+    "§20.2 可加测度反例": "Radial.Cylinder.no_finite_nonzero",
+    "§3.1 非线性反例": "Density.nonlinear_sum",
+    "引力总定理": "Radial.Operational.conservation_theorem",
+    "量子算子总定理": "Density.density_theorem",
+    "三类限制": "Radial.energy_obstructions",
+}
+
+# Guard the coverage of the independent proof-term traversal in Audit.lean.
+PROOF_LINKS = {
+    "陀螺总定理": 18,
+    "坐标时实现": 6,
+    "同一陀螺的两次检验": 5,
+    "算符共轭群平均": 17,
+    "度规总定理": 20,
+    "由空间固定得到守恒": 3,
+    "四维闭合反例": 9,
+    "度规有限例": 4,
+    "度规无界例": 5,
+    "引力总定理": 17,
+    "三类限制": 7,
+    "总读数守恒": 18,
+    "固定空间": 5,
+    "全称命题的否定": 3,
+    "实数形式": 7,
+    "命题 5": 3,
+    "闭合反例": 5,
+    "任意正交归一基": 4,
+    "定理 3": 8,
+    "量子算子总定理": 14,
+}
+
+
+def source_paths() -> dict[str, Path]:
+    files = [FORMAL / (PROJECT + ".lean"), *(FORMAL / PROJECT).rglob("*.lean")]
+    return {
+        ".".join(file.relative_to(FORMAL).with_suffix("").parts): file
+        for file in sorted(files)
+    }
+
+
+def run(lake: str, *args: str) -> str:
+    result = subprocess.run(
+        [lake, "--no-ansi", *args],
+        cwd=FORMAL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    if result.returncode:
+        # Keep the actual diagnostics while omitting the theorem inventory.
+        lines = [
+            line
+            for line in result.stdout.splitlines()
+            if not line.startswith(("MODULE ", "THEOREM ", "PATH "))
+        ]
+        raise RuntimeError(
+            f"Lake {args[0]} failed ({result.returncode})\n" + "\n".join(lines)
+        )
+    return result.stdout
+
+
+def fetch_cache(lake: str) -> None:
+    imports = {
+        name
+        for path in source_paths().values()
+        for name in re.findall(
+            r"^import\s+(Mathlib(?:\.\w+)+)", path.read_text("utf-8"), re.MULTILINE
+        )
+    }
+    if not imports:
+        raise RuntimeError("No direct Mathlib imports found")
+    print(f"Preparing cache for {len(imports)} direct Mathlib imports.", flush=True)
+    print(run(lake, "exe", "cache", "get", *sorted(imports)).strip())
+
+
+def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
+    """Require an exact import graph and a complete replay, including private results."""
+    lines = report.splitlines()
+    modules = [line[7:] for line in lines if line.startswith("MODULE ")]
+    if set(modules) != set(paths) or len(modules) != len(paths):
+        missing = sorted(set(paths) - set(modules))
+        unexpected = sorted(set(modules) - set(paths))
+        raise ValueError(
+            f"Module mismatch or duplicate. Missing {missing}, unexpected {unexpected}"
+        )
+
+    owners = {}
+    for line in lines:
+        if line.startswith("THEOREM "):
+            _, module, name = line.split(" ", 2)
+            if module not in paths or name in owners:
+                raise ValueError(f"Inconsistent theorem inventory at {line}")
+            owners[name] = paths[module].relative_to(ROOT).as_posix()
+
+    read = re.findall(r"^Read (\d+) project modules, (\d+) declarations$", report, re.M)
+    replay = re.findall(
+        r"^Kernel replay passed: (\d+) declarations \((\d+) theorem constants\)$",
+        report,
+        re.M,
+    )
+    if (
+        len(read) != 1
+        or len(replay) != 1
+        or int(read[0][0]) != len(modules)
+        or read[0][1] != replay[0][0]
+        or int(replay[0][1]) != len(owners)
+        or int(replay[0][0]) < len(owners)
+        or not owners
+        or not lines
+        or lines[-1] != "AUDIT OK"
+    ):
+        raise ValueError("Incomplete kernel replay")
+    axioms = re.findall(r"^Transitive axioms: #\[(.*?)\]$", report, re.M)
+    if len(axioms) != 1 or not set(axioms[0].split(", ")) <= ALLOWED:
+        raise ValueError("Unexpected or missing transitive axiom report")
+    for label, count in PROOF_LINKS.items():
+        line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
+        if lines.count(line) != 1:
+            raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
+    if lines.count("Separation checks passed: 17 dependency sets") != 1:
+        raise ValueError("Missing or changed dependency separation checks")
+    return owners
+
+
+def dependency_paths(report: str, owners: dict[str, str]) -> dict[str, list[list[str]]]:
+    """Validate the paths emitted by the Lean traversal. Interior nodes can be definitions."""
+    expected = {ENTRY[label]: count for label, count in PROOF_LINKS.items()}
+    paths: dict[str, list[list[str]]] = {name: [] for name in expected}
+    seen = set()
+    for line in report.splitlines():
+        if not line.startswith("PATH "):
+            continue
+        nodes = line[5:].split("\t")
+        root, end = nodes[0], nodes[-1]
+        key = root.removeprefix(PROJECT + ".")
+        if (
+            len(nodes) < 2
+            or len(nodes) != len(set(nodes))
+            or "" in nodes
+            or root not in owners
+            or end not in owners
+            or key not in paths
+            or (root, end) in seen
+        ):
+            raise ValueError(f"Invalid proof path: {line}")
+        seen.add((root, end))
+        paths[key].append([name.removeprefix(PROJECT + ".") for name in nodes])
+    for key, count in expected.items():
+        if len(paths[key]) != count:
+            raise ValueError(f"Incomplete proof paths for {key}")
+    return paths
+
+
+def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
+    for key, chains in paths.items():
+        if root in ("all", key):
+            print(f"\n{key}")
+            for chain in chains:
+                print("  -> " + " -> ".join(chain[1:]))
+
+
+def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
+    """Check the cross-reference as an index. Semantic review still requires a reader."""
+    equations = re.findall(r"\\tag\{(\d+)\}", paper)
+    if equations != [str(n) for n in range(1, 33)]:
+        raise ValueError("Unexpected equation numbering in the paper")
+    labels = set(re.findall(r"\*\*((?:定理|引理|命题) \d+)", paper))
+    required = labels | set(ENTRY) | {f"式（{n}）" for n in equations}
+    rows = set()
+    cited = set()
+    sources = {}
+    for line in index.splitlines():
+        if not line.startswith("| "):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if cells[0] in {"正文", "---"}:
+            continue
+        label = cells[0]
+        if len(cells) != 3 or not all(cells) or label in rows:
+            raise ValueError(f"Invalid or duplicate row: {line}")
+        rows.add(label)
+        links = LINK.findall(cells[2])
+        if not links or len(links) != cells[2].count("]("):
+            raise ValueError(f"Malformed or missing proof link: {label}")
+        if label in ENTRY and ENTRY[label] not in {name for name, _, _ in links}:
+            raise ValueError(f"Missing main proof of {label}")
+        for name, path, number in links:
+            if owners.get(f"{PROJECT}.{name}") != path:
+                raise ValueError(f"Unverified reference in {label}: {name} in {path}")
+            if path not in sources:
+                sources[path] = (ROOT / path).read_text("utf-8").splitlines()
+            start = int(number) - 1
+            if not 0 <= start < len(sources[path]):
+                raise ValueError(f"Source link outside file for {name}")
+            token = re.search(r"^(?:lemma|theorem)\s+([^\s(:{]+)", sources[path][start])
+            if not token or not ("." + name).endswith("." + token[1]):
+                raise ValueError(f"Source line mismatch for {name} in {path}#{number}")
+            cited.add(name)
+    if missing := required - rows:
+        raise ValueError(f"Missing paper entries: {sorted(missing)}")
+    return len(rows), len(cited)
+
+
+def check_lean(fetch: bool = False, trace: str | None = None) -> None:
+    lake = shutil.which("lake")
+    if not lake:
+        raise RuntimeError("Lake is missing. See verification/README.md.")
+    if fetch:
+        fetch_cache(lake)
+    paths = source_paths()
+    print(f"Building {len(paths)} Lean modules with warnings as errors.", flush=True)
+    run(lake, "build", PROJECT)
+    print("Replaying project declarations and auditing proof dependencies.", flush=True)
+    report = run(
+        lake, "env", "lean", "-DwarningAsError=true", "--run", "Audit.lean", "--list"
+    )
+    owners = inventory(report, paths)
+    chains = dependency_paths(report, owners)
+    index = (ROOT / "PROOFS.md").read_text("utf-8")
+    rows, cited = proof_index(index, PAPER.read_text("utf-8"), owners)
+    for line in report.splitlines():
+        if line.startswith(
+            (
+                "Read ",
+                "Proof links: ",
+                "Identical upstream ",
+                "Kernel replay ",
+                "Transitive axioms: ",
+                "Separation checks passed:",
+            )
+        ):
+            print(line)
+    print(
+        f"Checked {rows} proof-index entries, 32 numbered equations, {cited} distinct citations."
+    )
+    print(
+        f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."
+    )
+    if trace:
+        show_paths(chains, trace)
+    print("AUDIT OK")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--fetch", action="store_true", help="prepare the Mathlib cache first"
+    )
+    parser.add_argument(
+        "--trace",
+        nargs="?",
+        const=ENTRY["度规总定理"],
+        choices=["all", *(ENTRY[key] for key in PROOF_LINKS)],
+        help="display shortest project dependencies after verification (default: gravitational energy)",
+    )
+    args = parser.parse_args()
+    check_lean(args.fetch, args.trace)

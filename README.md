@@ -22,15 +22,20 @@
 
 ### 机器验证
 
-[验证说明与覆盖范围](symmetry-order/verification/README.md) · [Python 入口](symmetry-order/verification/verify.py) · [Lean 形式证明](symmetry-order/verification/formal/SymmetryOrder.lean)
+[验证说明与运行记录](symmetry-order/verification/README.md) · [论文与 Lean 证明对照表](symmetry-order/verification/PROOFS.md) · [Lean 项目](symmetry-order/verification/formal/) · [Python 入口](symmetry-order/verification/verify.py)
+
+重点可先看[从度规读数到引力能量的总定理](symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58)、[用整圈自旋角独立测量能量](symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90)、[非紧和闭合反例](symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85)及[算符空间上的群平均](symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69)。对照表还列出了三态判据、钻石范数误差界和各节反例的具体声明。
+
+安装 Git、[elan](https://github.com/leanprover/elan) 和 Python 3.10 以上版本后执行
 
 ```sh
 cd symmetry-order/verification
+python check_lean.py --fetch
 python -m pip install -r requirements.txt
-python verify.py --check-files
+python verify.py --check-files --lean
 ```
 
-以上命令复算代数、曲率和积分，核对论文文件与附录数值。依照[验证说明](symmetry-order/verification/README.md)准备 Lean 4.24.0 与 Mathlib 后，再运行 `python verify.py --check-files --lean` 可同时检查形式证明及公理依赖。
+第一条 Python 命令用固定的 Lean 4.24.0 和 Mathlib 编译证明、重验声明并检查公理及索引。末行统一复核论文文件、代数、附录数值与正式证明。只复算论文时可在安装 Python 依赖后运行 `python verify.py --check-files`。
 
 ### 重新排版
 

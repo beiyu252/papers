@@ -15,8 +15,6 @@ import hashlib
 from functools import lru_cache
 from pathlib import Path
 import re
-import shutil
-import subprocess
 import sys
 
 import mpmath as mp
@@ -745,52 +743,6 @@ def check_files():
     print("  Checked preprint files:", len(paths))
 
 
-def run_lean():
-    lake = shutil.which("lake")
-    if not lake:
-        raise RuntimeError(
-            "Lake is missing. See the Lean setup in verification/README.md."
-        )
-    print("\n[8] Lean kernel check of SymmetryOrder.lean", flush=True)
-    result = subprocess.run(
-        [lake, "env", "lean", "-DwarningAsError=true", "SymmetryOrder.lean"],
-        cwd=ROOT / "formal",
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
-    print(result.stdout, end="")
-    if result.returncode:
-        raise RuntimeError("Lean did not finish successfully")
-    expected = {
-        "conservation",
-        "Probe.spectral_rigidity",
-        "Kraus.three_response",
-        "Kraus.conjugation_response",
-        "Geometry.profile_diverges",
-        "Probe.uniform_collision",
-        "Probe.pure_collision",
-        "Geometry.conserved_mass",
-        "Geometry.total_diverges",
-        "Geometry.sphere_separates",
-    }
-    seen = set()
-    allowed = {"propext", "Classical.choice", "Quot.sound"}
-    for name, axioms in re.findall(
-        r"'SymmetryOrder\.([^']+)' depends on axioms:\s*\[([^\]]*)\]", result.stdout
-    ):
-        used = {a.strip() for a in axioms.split(",") if a.strip()}
-        if not used <= allowed:
-            raise ArithmeticError(f"Unexpected axioms for {name}: {used - allowed}")
-        seen.add(name)
-    if expected - seen:
-        raise ArithmeticError(f"Incomplete axiom audit: {expected - seen}")
-    print("  Checked axiom dependencies of", len(seen), "named declarations.")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -815,7 +767,10 @@ def main():
         (ROOT.parent / "paper.md").read_text("utf-8") if args.check_files else None,
     )
     if args.lean:
-        run_lean()
+        from check_lean import check_lean
+
+        print("\n[8] Lean build, kernel replay and proof index", flush=True)
+        check_lean()
     print(
         f"\nPASS: {audit.groups} groups, {audit.scalars} exact scalar residuals, "
         f"{audit.inequalities} assertions and {audit.numerics} numerical comparisons."
