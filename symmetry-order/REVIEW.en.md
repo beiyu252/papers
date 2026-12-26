@@ -1,8 +1,32 @@
 # Reviewing symmetry–order conservation against the original questions
 
-26 December 2026 · [Paper reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+26 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
-## Findings
+## Version 3.0 findings
+
+This review uses §§22–32 of the [current article](paper.en.md) and the [new independent checks](verification/PREDICTION.txt). The earlier review below explains why we introduced a prediction experiment.
+
+| Question | What follows under the new definition | What the counterexamples test |
+| --- | --- | --- |
+| Can the sum be conserved? | Optimize the symmetric and residual predictors separately in one binary experiment. Theorem 7 gives the decomposition. Theorem 8 derives conservation under two-way simulation. Complete unitary quantum evolution and gravitational data with measurable reversible development are examples. | D.8 shows how a spatial curvature snapshot can omit dynamical information. A result for complete experiments need not apply to every freshly measured local instrument. |
+| Static energy | Page 48 starts with rigidity and uses conserved local gains to recover independently calibrated cluster energy. Page 51 proves conservation of Hawking mass on fixed surface families. | Page 49 allows infinite mass despite bounded readings. Page 62 exhibits different pressure responses indistinguishable on zero-radial-pressure standards. |
+| Energy and size | Pages 52–56 give exact identities and bounds using dilation rates, deformation gradients or a collisionless spectrum. | Page 59 tests one history twice. Even the entire intrinsic distance function together with arbitrary conserved labels is insufficient to determine the specified masses. |
+
+### Avoiding circularity
+
+Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
+
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L114). The [collisionless calculation](verification/PATHS.txt#L196) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+
+### A reproducible negative test
+
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L227) and [error bound](verification/PATHS.txt#L260).
+
+In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
+
+---
+
+## Initial review findings
 
 | Original question | Finding | Important distinction |
 | --- | --- | --- |
@@ -121,7 +145,7 @@ In `symmetry-order/verification` install the dependencies in `requirements.txt` 
 
 ## Proofs added after the review
 
-Pages 41–52 of [version 2.1](paper.en.md) carry this review forward. Pages 46–49 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
+Pages 71–82 of [version 3.0](paper.en.md) carry this review forward. Pages 76–79 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
 
 1. [Swap measurements](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67) and the [reconstruction test](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93) now have general proofs. For finite-group protocols the expectations give purity and the projected term. For arbitrary reading and energy maps one needs a reconstruction function only on attained values.
 2. The [exact test](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92) for independent finite clusters is $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$ on any $u_n\to\infty$. Similarity at small scales is unnecessary.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="188" viewBox="0 0 720 188" role="img">
+<title>Binary prediction with two arms</title><desc>The first two scores are kept. The exchange of signs on arm two forces a common score there. The optimal unrestricted and invariant scores are shown.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-size="15">
+<polyline points="195.00,107.00 556.00,107.00 556.00,179.00 195.00,179.00 195.00,107.00" fill="#EAF4F3" stroke="#EAF4F3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">z</text>
+<text x="143.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">i</text>
+<text x="242.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">(i, y)</text>
+<text x="356.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">A</text>
+<text x="497.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">A ∈ V</text>
+<text x="645.00" y="18.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">S + O</text>
+<polyline points="16.00,28.00 704.00,28.00" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45.00" y="110.00" fill="#143A50" font-size="20" text-anchor="middle" font-weight="bold">±1</text>
+<polyline points="71.00,105.00 129.00,67.00" fill="none" stroke="#143A50" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143.00" y="72.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">1</text>
+<polyline points="157.00,67.00 204.00,50.00" fill="none" stroke="#00746A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.00" y="55.00" fill="#00746A" font-size="16" text-anchor="middle" font-weight="normal">(1, +)</text>
+<polyline points="277.00,50.00 330.00,50.00" fill="none" stroke="#00746A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356.00" y="55.00" fill="#00746A" font-size="17" text-anchor="middle" font-weight="bold">+u</text>
+<polyline points="380.00,50.00 469.00,50.00" fill="none" stroke="#00746A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="497.00" y="55.00" fill="#00746A" font-size="17" text-anchor="middle" font-weight="bold">+u</text>
+<polyline points="157.00,67.00 204.00,84.00" fill="none" stroke="#00746A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.00" y="89.00" fill="#00746A" font-size="16" text-anchor="middle" font-weight="normal">(1, −)</text>
+<polyline points="277.00,84.00 330.00,84.00" fill="none" stroke="#00746A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356.00" y="89.00" fill="#00746A" font-size="17" text-anchor="middle" font-weight="bold">−u</text>
+<polyline points="380.00,84.00 469.00,84.00" fill="none" stroke="#00746A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="497.00" y="89.00" fill="#00746A" font-size="17" text-anchor="middle" font-weight="bold">−u</text>
+<polyline points="571.00,49.00 578.00,49.00 578.00,85.00 571.00,85.00" fill="none" stroke="#00746A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="645.00" y="73.00" fill="#00746A" font-size="17" text-anchor="middle" font-weight="bold">S = u²/2</text>
+<polyline points="71.00,105.00 129.00,143.00" fill="none" stroke="#143A50" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143.00" y="148.00" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">2</text>
+<polyline points="157.00,143.00 204.00,126.00" fill="none" stroke="#A44A2D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.00" y="131.00" fill="#A44A2D" font-size="16" text-anchor="middle" font-weight="normal">(2, +)</text>
+<polyline points="277.00,126.00 330.00,126.00" fill="none" stroke="#A44A2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356.00" y="131.00" fill="#A44A2D" font-size="17" text-anchor="middle" font-weight="bold">+v</text>
+<polyline points="380.00,126.00 469.00,143.00" fill="none" stroke="#A44A2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="157.00,143.00 204.00,160.00" fill="none" stroke="#A44A2D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242.00" y="165.00" fill="#A44A2D" font-size="16" text-anchor="middle" font-weight="normal">(2, −)</text>
+<polyline points="277.00,160.00 330.00,160.00" fill="none" stroke="#A44A2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356.00" y="165.00" fill="#A44A2D" font-size="17" text-anchor="middle" font-weight="bold">−v</text>
+<polyline points="380.00,160.00 469.00,143.00" fill="none" stroke="#A44A2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="571.00,125.00 578.00,125.00 578.00,161.00 571.00,161.00" fill="none" stroke="#A44A2D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="645.00" y="149.00" fill="#A44A2D" font-size="17" text-anchor="middle" font-weight="bold">O = v²/2</text>
+<text x="497.00" y="149.00" fill="#A44A2D" font-size="18" text-anchor="middle" font-weight="bold">0</text>
+</g>
+</svg>

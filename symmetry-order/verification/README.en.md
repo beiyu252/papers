@@ -2,9 +2,33 @@
 
 [English text](../paper.en.md) · [PDF](../paper.en.pdf) · [Proof index](PROOFS.en.md) · [Run log](RESULTS.txt) · [Regression tests](TESTS.txt) · [中文说明](README.md) · [中文正文](../paper.md)
 
-This guide accompanies version 2.1 of 26 December 2026. Both preprints have 54 pages. The conservation corollary is on page 23, the optimal sampling bound on page 25 and the proof guide, Lean source extracts and run summary on pages 37–40. Pages 41–52 revisit swap measurements, physical size and actual expansion. Source links in the paper use [proof revision f26c67e8dea9](https://github.com/beiyu252/papers/commit/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa). The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
+Version 3.0 of 26 December 2026 has 85 aligned pages per language. The cluster implication and sampling result are on pages 23–25. Part II on pages 36–63 defines prediction experiments and tests their link to energy. Pages 65–70 contain the proof guide, source extracts and run summary. Appendix D occupies pages 71–82. The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
 
 **Main result.** In the spherical Einstein clusters of Section 12, conservation of the sum at every scale implies conservation of the calibrated energy including gravitational binding. The equality allows positive infinity. A separate necessary and sufficient condition decides when the common value is a real number. The proof has a specified class of local instruments and a specified extension from spheres to the whole system. The counterexamples delimit what follows outside these hypotheses.
+
+## Checking Part II
+
+Start with the measurement assumptions on pages 36–42, then pages 48, 56 and 59. Appendices B.4–B.5 reproduce the static and moving proofs. The paper uses fixed revisions of the [source](https://github.com/beiyu252/papers/commit/c2620f78620c17109688b3318fc2124f30cbd13f) and [run records](https://github.com/beiyu252/papers/commit/1356885d261e423be4261edbdc6352865cc6f5ad).
+
+| Question | Entry point | Inputs to inspect |
+| --- | --- | --- |
+| Are both terms defined independently? | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [scales](PATHS.txt#L71) | Signed means, second moments, cross moments and the subgroup of invariant scores. Neither optimum need be attained. |
+| Closed quantum evolution | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [paths](PATHS.txt#L77) | Unitary transport of both preparations, possibly different for every pair of epochs. The [fixed-reference test](PATHS.txt#L97) also requires a same-dimension completely positive trace-preserving channel. |
+| Gravity and matter | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [classical](PATHS.txt#L85) · [joint](PATHS.txt#L92) | Preparation measures on physical solutions and measurable equivalences to complete records. Reversibility needs physical support. General well-posedness of the Einstein equations is outside this formalization. |
+| Static energy | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 paths](PATHS.txt#L114) | Cluster data, common proper radial labels and fixed squared radius. Equality of energies is a conclusion. |
+| Spatial ends and fixed surfaces | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [divergence](PATHS.txt#L138) | An integral bounded without the scale factor allows infinite energy. Fixed families require regular collars, specified measures and meaningful derivatives. |
+| Deformation | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [two settings](PATHS.txt#L153) · [nonspherical dilation](PATHS.txt#L180) | Stored reference geometry, current stretches and their derivatives. The criterion for a second outer limit starts from a finite first limit. |
+| Collisionless bounds | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 paths](PATHS.txt#L196) | Particle matching and weights, the mass shell, the time geodesic equation and the normal field constraint at both epochs. |
+| Closed counterexample | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 paths](PATHS.txt#L227) · [sharp error](PATHS.txt#L260) | Conserved labels have arbitrary type. All current intrinsic distances and the expansion sign agree at both events. |
+| Calibration limits | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [pressure test](PATHS.txt#L144) | Two local curvature readings agree at zero radial pressure. The mixed peak tests ambiguity of extension. |
+
+### The order of inference in Theorem 10
+
+1. Positive radii with fixed square on a neighbourhood give the same radius function and spatial derivatives. [`same_planes`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L61) and [`fixed_trials`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L82) establish equivalence of experiments.
+2. [`predict`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L89) obtains equality of local totals using two-way simulation and the two optimizations. [`accumulate`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L55) identifies the decoded integral with the original spatial signal separately at each epoch. [`sum_of_information`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L93) then connects epochs.
+3. [`information_energy`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110) invokes the metric theorem of §15 to obtain the instrument limit and the energy including binding. [`finite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L29) gives a finite positive realization. Existence of a real report, the positivity criterion and divergence are checked separately.
+
+The audit checks selected reverse dependencies. For example, `sameTotals` cannot refer to the energy, conservation of the accumulated signal or a tail bound. The particle experiment and normal constraint cannot invoke the final mass prediction. The scalar-field solution cannot invoke the mass gap or pressure-work theorem. These tests detect specified dependencies. Identifying a quantity with an absolute physical energy would still require independent physical grounds.
 
 ## Following the gravitational implication
 
@@ -99,11 +123,11 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 ### Offline experiments
 
-Download [explore.html](explore.html) and open it in a browser. The language control switches between English and Chinese. The four experiments cover the swap means of a qubit, a finite probe in the cluster of Appendix A.1, the three mass signs in D.7.2 and equal-radius closed slices in D.9. In the cluster tab, compare the estimates at the three listed probe lengths, then double the cluster size at fixed probe length.
+Download [explore.html](explore.html) and open it locally. The eight bilingual experiments cover a qubit swap, finite-scale cluster estimates, moving ends, closed slices, the four-outcome experiment, particle bounds, two events on one history and the pressure calibration test. In “One history”, reverse the epochs to reverse the mass gap. In “Static pressure”, vary the clock at a fixed station.
 
-The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 30 regression tests.
+The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 37 regression tests.
 
-### Nine applications of the public theorems
+### Sixteen applications of the public library
 
 [Applications.lean](Applications.lean) imports the built `SymmetryOrder` library. The first three checks use the same metric input type and instrument predicate as the article.
 
@@ -116,8 +140,15 @@ The page uses double precision and its own Simpson rule on log radius. It checks
 - [Finite limit and scale speed](Applications.lean#L112) tests existence at a second time, given only an initial mass limit.
 - [Expanding vacuum](Applications.lean#L128) verifies both null inequalities, zero mass on every regular sphere and vanishing Einstein tensor, with unit scale speed.
 - [Growing positive limit](Applications.lean#L152) verifies increasing finite mass at the same speed when the radial inequality fails.
+- [Predictive totals and finite energy](Applications.lean#L169)
+- [Bounded readings with infinite mass](Applications.lean#L177)
+- [Three-state criterion](Applications.lean#L184)
+- [Rigid nonspherical surfaces](Applications.lean#L192)
+- [Varying two-cap reading on one history](Applications.lean#L201)
+- [Particle bounds for both caps](Applications.lean#L211)
+- [Pressure and extensions](Applications.lean#L218)
 
-Both `python check_lean.py` and `python verify.py --check-files --lean` separately compile these applications and check the nine names and their `#print axioms` outputs. These tests are outside the 177 modules and 4,545 replayed library declarations. The [run log](RESULTS.txt) lists them separately.
+Both `python check_lean.py` and `python verify.py --check-files --lean` separately compile these applications and check all 16 names and their `#print axioms` outputs. These tests are outside the 208 modules and 5,354 replayed library declarations. The [run log](RESULTS.txt) lists them separately.
 
 ### Kernel replay and axioms
 
@@ -127,14 +158,14 @@ The [entry module](formal/SymmetryOrder.lean) imports all branches. The [driver]
 
 - Local axioms and `unsafe` or `partial` declarations fail the audit. Transitive dependencies of proofs and definitions may use only `propext`, `Classical.choice` and `Quot.sound`. Any `sorryAx` fails the check.
 - Generated auxiliary theorems can share a name across imports. The auditor requires identical theorem records, including type and proof. When the same record already exists upstream, the local proof is replayed under a fresh name.
-- The audit follows types and proof terms from 41 principal declarations, checks 332 required paths and runs 38 separation checks. For example, the conservation premise must be independent of total energy, the common instrument limit and the tail bound. The metric theorem must be independent of the fixed-space proof. Gyroscope records cannot invoke the derived spin ratio or energy formula. These tests detect specific dependencies. Assessing the definitions and physical assumptions still requires reading the statements. The audit also checks that each sign proof omits the other sign proof and that the examples use neither as a premise.
-- The recorded run covers 177 project modules and 4,545 declarations. The 3,474 theorem constants include compiler-generated auxiliary lemmas. The index has 173 entries citing 562 distinct declarations. The owner, name and line of every cited declaration are checked. These counts are not a count of independent scientific results.
-- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 1,017 inline and 140 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 180 citations to 165 distinct Lean locations. Four code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 49.
+- The audit follows types and proof terms from 59 principal declarations, checks 490 required paths and runs 58 separation checks. For example, the conservation premise must be independent of total energy, the common instrument limit and the tail bound. The metric theorem must be independent of the fixed-space proof. Gyroscope records cannot invoke the derived spin ratio or energy formula. These tests detect specific dependencies. Assessing the definitions and physical assumptions still requires reading the statements. The audit also checks that each sign proof omits the other sign proof and that the examples use neither as a premise.
+- The recorded run covers 208 project modules and 5,354 declarations. The 3,997 theorem constants include compiler-generated auxiliary lemmas. The index has 235 entries citing 757 distinct declarations. The owner, name and line of every cited declaration are checked. These counts are not a count of independent scientific results.
+- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 1,256 inline and 213 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 256 citations to 238 distinct Lean locations. Seven code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 79. The event speeds, mass gap, two-cap difference and sharp error are recomputed with rational arithmetic to detect identical transcription mistakes in both languages.
 
 ### Inspecting dependencies
 
-In `verification` request paths after kernel replay. See the [complete trace](PATHS.txt) or jump to the [metric theorem](PATHS.txt#L136), [gyroscope experiment](PATHS.txt#L82) or [sparse sampling](PATHS.txt#L53). The default shows the 20 paths for the metric theorem. The gyroscope theorem and the unsplit signal proof each have 18 paths. The sparse-scale theorem has 13. Select `--trace all` to print every path.
-Appendix D paths include the [size test](PATHS.txt#L313), [end balance](PATHS.txt#L366), [dilation speed](PATHS.txt#L387), [opposite bounds](PATHS.txt#L392), [explicit profiles](PATHS.txt#L410), [vacuum](PATHS.txt#L425), [equal radii](PATHS.txt#L441) and [flat radiation](PATHS.txt#L457).
+In `verification` request paths after kernel replay. See the [complete trace](PATHS.txt) or jump to the [metric theorem](PATHS.txt#L348), [gyroscope experiment](PATHS.txt#L294) or [sparse sampling](PATHS.txt#L265). The default shows the 20 paths for the metric theorem. The gyroscope theorem and the unsplit signal proof each have 18 paths. The sparse-scale theorem has 13. Select `--trace all` to print every path.
+Appendix D paths include the [size test](PATHS.txt#L525), [end balance](PATHS.txt#L578), [dilation speed](PATHS.txt#L599), [opposite bounds](PATHS.txt#L604), [explicit profiles](PATHS.txt#L622), [vacuum](PATHS.txt#L637), [equal radii](PATHS.txt#L653) and [flat radiation](PATHS.txt#L669).
 
 ```sh
 python check_lean.py --trace
@@ -147,7 +178,7 @@ An arrow leads from a declaration to a project declaration that it uses. The aud
 
 ### Regression tests
 
-Run `python -m unittest` in `verification` for 27 fast tests. The three kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 30 tests from `formal`.
+Run `python -m unittest` in `verification` for 34 fast tests. The three kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 37 tests from `formal`.
 
 ```sh
 lake env python ../test_check_lean.py --kernel
@@ -157,9 +188,9 @@ The [test program](test_check_lean.py) compiles temporary examples containing a 
 
 ## Independent algebra and numerical checks
 
-By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 12 files covering three formats per language and six shared figures, reads nine printed numerical values in both versions of Appendix A and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
+By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 15 files covering three formats per language and nine shared figures, reads nine printed numerical values in both versions of Appendix A and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
 
-Two supplements run in separate processes with independent group and scalar counts. With `--check-files`, the driver compares the reports line by line, checks Appendix C and rebuilds [Figure 6](size_plot.py) from the formulas for a bytewise comparison.
+Three supplements run in separate processes with independent group and scalar counts. With `--check-files`, the driver compares the reports line by line, checks Appendix C and rebuilds [Figures 6–8](prediction_plots.py) and [Figure 9](size_plot.py) from the formulas for a bytewise comparison.
 
 | Material | Check |
 | --- | --- |
@@ -170,6 +201,7 @@ Two supplements run in separate processes with independent group and scalar coun
 | Appendix A | Two grids for finite-cluster estimates, two changes of variable for the noncompact tail and exact error limits |
 | [Original questions](review_checks.py) | [11 groups, 90 exact residuals](REVIEW.txt) including swap, dilation and three concrete metrics |
 | [Moving metrics](moving_checks.py) | [9 groups, 80 exact residuals](MOVING.txt) including all 16 mixed Einstein components from a general separated metric, pressure work, flux, both null directions, a family of moving ends and flat radiation |
+| [Part II](prediction_checks.py) | [13 groups, 86 exact residuals](PREDICTION.txt) for dual optimizations, noncommuting preparations, surface motion, redshift, the scalar solution and pressure calibration |
 
 The numerical run uses 42 decimal digits of working precision. The two finite-cluster grids are compared at an absolute tolerance of $10^{-18}$, the logarithmic integrals at $10^{-24}$. Printed values retain ten decimal places with half a final digit allowed. Agreement between computations supplies no rigorous quadrature error enclosure.
 

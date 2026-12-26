@@ -11,12 +11,15 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "f26c67e8dea96700bee2aa0a6ff4f433d27abeaa"
-RUN_REVISION = "a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb"
+PROOF_REVISION = "c2620f78620c17109688b3318fc2124f30cbd13f"
+RUN_REVISION = "1356885d261e423be4261edbdc6352865cc6f5ad"
 TRACE_ROOTS = (
     ("gravitational_energy", 20),
     ("gyroscope_energy", 18),
     ("sampled_energy", 13),
+    ("fixed_prediction", 22),
+    ("Radial.Kinetic.Gas.particles_to_gravity", 21),
+    ("Radial.ScalarCycle.counterexample", 25),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -24,8 +27,18 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 33)]
-FIGURES = ("split", "threshold", "errors", "tail", "closed", "size")
+TAGS = [str(i) for i in range(1, 53)]
+FIGURES = (
+    "split",
+    "threshold",
+    "errors",
+    "tail",
+    "closed",
+    "analyzer",
+    "kinetic",
+    "cycle",
+    "size",
+)
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
 } | {f"figures/{name}.svg" for name in FIGURES}
@@ -37,6 +50,8 @@ CLAIMS = [
     "Theorem 4",
     "Proposition 5",
     "Proposition 6",
+    *(f"Theorem {i}" for i in range(7, 14)),
+    "Proposition 14",
 ]
 
 
@@ -84,7 +99,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 173 or len(b) != len(a):
+    if len(a) != 235 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -132,7 +147,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
     lines = trace.splitlines()
     expected = []
     for theorem, size in TRACE_ROOTS:
-        name = "Radial.EinsteinInput." + theorem
+        name = theorem if "." in theorem else "Radial.EinsteinInput." + theorem
         if lines.count(name) != 1:
             raise ValueError(f"Ambiguous or absent path root {name}")
         number = lines.index(name) + 1
@@ -147,7 +162,13 @@ def check_run_links(article: str, trace: str, source: str) -> None:
     found = re.findall(r'https://[^"\s)]+/PATHS\.txt#L\d+', article)
     if found != expected or article.count("PATHS.txt") != len(expected):
         raise ValueError(f"{source} unpinned or misdirected dependency paths")
-    for name in ("RESULTS.txt", "MOVING.txt", "REVIEW.txt", "TESTS.txt"):
+    for name in (
+        "RESULTS.txt",
+        "MOVING.txt",
+        "REVIEW.txt",
+        "PREDICTION.txt",
+        "TESTS.txt",
+    ):
         if archive + name not in article:
             raise ValueError(f"{source} missing archived run record {name}")
     if BLOB + "Applications.lean" not in article:
@@ -171,6 +192,9 @@ EXTRACTS = (
     ("GravitationalEnergy", 35, 43),
     ("ConservedSignal", 68, 78),
     ("GravitationalEnergy", 58, 93),
+    ("PredictionEnergy", 76, 98),
+    ("PredictionEnergy", 124, 127),
+    ("GasFromTracks", 43, 59),
 )
 
 
@@ -218,7 +242,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 4]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 6]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -263,6 +287,42 @@ def check_end_signs(article: str, english: bool) -> None:
         raise ValueError("Inconsistent signs in D.7.2")
 
 
+def check_cycle(article: str) -> None:
+    """Independent rational check of both events in §§30.3–30.4 with G factored out.
+
+    This guards against matching transcription errors in the two editions.
+    The differential and geometric arguments are checked in Lean.
+    """
+    from fractions import Fraction
+
+    part = re.search(r"^### 30\.3　.*?(?=^### 30\.5　)", article, re.M | re.S)
+    if part is None:
+        raise ValueError("Missing scalar-cycle data")
+    compact = re.sub(r"\s+", "", part[0])
+
+    # Derivative of (49) at a multiple j of pi, where every sine vanishes.
+    def speed(j: int) -> Fraction:
+        return Fraction(8 * (-1) ** (2 * j) - 3 * (-1) ** (3 * j) - (-1) ** j, 128)
+
+    first, second = ((1 + speed(j) ** 2) / 2 for j in (0, 1))
+    gap = second - first
+
+    def mass(q: Fraction) -> str:
+        return rf"\frac{{{q.numerator}}}{{{q.denominator}G}}"
+
+    expect = (
+        rf"a(0)=a(\pi)=1,\qquadv(0)={speed(0)},\qquadv(\pi)={speed(1)}.",
+        rf"M(0)={mass(first)},\quadM(\pi)={mass(second)},\quad"
+        rf"M(\pi)-M(0)=\frac1{{{gap.denominator}G}}.\tag{{51}}",
+        rf"E_{{\mathrm{{var}}}}(\pi)-E_{{\mathrm{{var}}}}(0)=1/({(2 * gap).denominator}G)",
+        rf"\tfrac12|M(\pi)-M(0)|=1/({(gap / 2).denominator}G).",
+    )
+    if gap.numerator != 1 or any(compact.count(item) != 1 for item in expect):
+        raise ValueError(
+            "Incorrect scalar-cycle values or signs in (51) and its bounds"
+        )
+
+
 def compare(
     zh: str,
     en: str,
@@ -282,8 +342,8 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 54 or len(pages[1]) != 54:
-        raise ValueError("Expected 54 aligned text sections in each edition")
+    if len(pages[0]) != 85 or len(pages[1]) != 85:
+        raise ValueError("Expected 85 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
@@ -305,8 +365,10 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (1017, 140, 180, 165):
-        raise ValueError("Unexpected v2.1 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (1256, 213, 256, 238):
+        raise ValueError("Unexpected v3.0 formula or proof-reference inventory")
+    check_cycle(zh)
+    check_cycle(en)
     check_end_signs(zh, False)
     check_end_signs(en, True)
     trace = (ROOT / "PATHS.txt").read_text("utf-8")

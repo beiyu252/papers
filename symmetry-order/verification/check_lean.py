@@ -17,6 +17,24 @@ PROJECT = "SymmetryOrder"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PAPER = ROOT.parent / "paper.md"
 ENTRY = {
+    "跨尺度增量": "Prediction.Trial.chain",
+    "幺正演化": "Prediction.State.quantum",
+    "完备历史数据": "Prediction.Classical.histories",
+    "联合观测代数": "Prediction.Joint.conservation",
+    "新三态判据": "Prediction.MatrixStates.criterion",
+    "称序预测与引力能量": "Radial.EinsteinInput.fixed_prediction",
+    "新标定非紧反例": "Radial.infinite_prediction",
+    "静态标定检验": "Radial.Closed.World.static_choice",
+    "双设置伸缩律": "Radial.Rods.Motion.moving_readout",
+    "伸缩余项极限": "Radial.Rods.Motion.measured_end",
+    "非球形静态判据": "Radial.Surface.family",
+    "非球形伸缩律": "Radial.Surface.Tracked.mass_law",
+    "非球形外端": "Radial.Surface.Reference.end_iff",
+    "粒子到引力质量": "Radial.Kinetic.Gas.particles_to_gravity",
+    "闭合双半球": "Radial.ProperRound.gas",
+    "同一宇宙反例": "Radial.ScalarCycle.counterexample",
+    "全切片齐次规则": "Radial.ScalarCycle.whole",
+    "同尺度误差下界": "Radial.ScalarCycle.error_bound",
     "稀疏尺度守恒": "Radial.EinsteinInput.sampled_energy",
     "稀疏尺度稳定性": "Radial.EinsteinInput.sampled_stability",
     "误差常数最优": "Radial.EinsteinInput.sampled_sharp",
@@ -105,6 +123,24 @@ ENTRY = {
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
 PROOF_LINKS = {
+    "跨尺度增量": 4,
+    "幺正演化": 6,
+    "完备历史数据": 5,
+    "联合观测代数": 3,
+    "新三态判据": 15,
+    "称序预测与引力能量": 22,
+    "新标定非紧反例": 4,
+    "静态标定检验": 7,
+    "双设置伸缩律": 8,
+    "伸缩余项极限": 5,
+    "非球形静态判据": 8,
+    "非球形伸缩律": 9,
+    "非球形外端": 3,
+    "粒子到引力质量": 21,
+    "闭合双半球": 6,
+    "同一宇宙反例": 25,
+    "全切片齐次规则": 4,
+    "同尺度误差下界": 3,
     "稀疏尺度守恒": 13,
     "稀疏尺度稳定性": 6,
     "误差常数最优": 4,
@@ -239,7 +275,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 38 dependency sets") != 1:
+    if lines.count("Separation checks passed: 58 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -284,7 +320,7 @@ def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
 def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
     """Check the cross-reference as an index. Semantic review still requires a reader."""
     equations = re.findall(r"\\tag\{(\d+)\}", paper)
-    if equations != [str(n) for n in range(1, 33)]:
+    if equations != [str(n) for n in range(1, 53)]:
         raise ValueError("Unexpected equation numbering in the paper")
     labels = set(re.findall(r"\*\*((?:定理|引理|命题) \d+)", paper))
     required = labels | set(ENTRY) | {f"式（{n}）" for n in equations}
@@ -333,11 +369,18 @@ APPLICATIONS = (
     "finite_iff_speed",
     "moving_zero",
     "moving_positive",
+    "predictive_report",
+    "bounded_but_infinite",
+    "new_probes",
+    "surface_fixed",
+    "changing_whole",
+    "cap_band",
+    "pressure_choice",
 )
 
 
 def application_report(report: str) -> None:
-    """Check the nine independent uses of the built library, including their axioms."""
+    """Check the independent uses of the built library, including their axioms."""
     results = re.findall(
         r"^'ApplicationCheck\.(\w+)' depends on axioms: \[([^\]]*)\]$",
         report,
@@ -385,7 +428,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         {
             0: [len(paths), int(replayed[1]), int(replayed[2])],
             1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
-            2: [rows, 32, cited],
+            2: [rows, 52, cited],
         }
     )
     if edition.rows != rows:
@@ -403,7 +446,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         ):
             print(line)
     print(
-        f"Checked {rows} proof-index entries, 32 numbered equations, {cited} distinct citations."
+        f"Checked {rows} proof-index entries, 52 numbered equations, {cited} distinct citations."
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."

@@ -6,4 +6,4 @@ Each paper has its own directory for manuscripts, typesetting sources, figures a
 
 | 论文 · Paper | 目录 · Directory |
 | --- | --- |
-| [称序守恒定律的量子判据与引力质量的尺度极限](symmetry-order/) <br> *A three-state test for symmetry–order conservation and a scale limit for gravitational mass* | [`symmetry-order/`](symmetry-order/) |
+| [称序守恒、引力质量与空间尺度](symmetry-order/) <br> *Symmetry–order conservation, gravitational mass and spatial scale* | [`symmetry-order/`](symmetry-order/) |

@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 38 dependency sets",
+                "Separation checks passed: 58 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("38 dependency sets", "8 dependency sets", "separation"),
+            ("58 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -157,6 +157,21 @@ class IndexTests(unittest.TestCase):
             "D.7 方向符号",
             "D.7 真空实现",
             "D.10 平直辐射",
+            "定理 7",
+            "定理 10",
+            "定理 13",
+            "命题 14",
+            "式（34）",
+            "式（41）",
+            "式（48）",
+            "式（51）",
+            "式（52）",
+            "非球形伸缩律",
+            "静态标定检验",
+            "同一宇宙反例",
+            "完备历史数据",
+            "粒子到引力质量",
+            "称序预测与引力能量",
         ]:
             with self.subTest(claim=label):
                 index = "\n".join(
@@ -209,8 +224,8 @@ class EditionTests(unittest.TestCase):
 
     def test_full_editions(self) -> None:
         stats = self.compare()
-        self.assertEqual((stats.rows, stats.citations, stats.sources), (173, 180, 165))
-        self.assertEqual((stats.displays, stats.inline), (140, 1017))
+        self.assertEqual((stats.rows, stats.citations, stats.sources), (235, 256, 238))
+        self.assertEqual((stats.displays, stats.inline), (213, 1256))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -249,7 +264,7 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Different proof references"):
             self.compare(eng=changed)
         with self.assertRaisesRegex(ValueError, "English label"):
-            self.compare(eng=self.eng.replace("| Eq. (24) |", "| Eq. (42) |", 1))
+            self.compare(eng=self.eng.replace("| Eq. (24) |", "| Eq. (124) |", 1))
 
     def test_proof_revision_and_line(self) -> None:
         for old, new in [
@@ -260,7 +275,7 @@ class EditionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Unindexed or unpinned"):
                     self.compare(en=self.en.replace(old, new, 1))
 
-        for line in (136, 82, 53):
+        for line in (348, 294, 265, 114, 196, 227):
             with self.subTest(path=line):
                 anchor = f"PATHS.txt#L{line}"
                 self.assertIn(anchor, self.en)
@@ -271,7 +286,13 @@ class EditionTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "Wrong path count"):
             check_run_links(
-                self.en, trace.replace("  -> ", "  missing ", 1), "Markdown"
+                self.en,
+                trace.replace(
+                    "Radial.EinsteinInput.fixed_prediction\n  -> ",
+                    "Radial.EinsteinInput.fixed_prediction\n  missing ",
+                    1,
+                ),
+                "Markdown",
             )
 
     def test_printed_lean(self) -> None:
@@ -279,6 +300,9 @@ class EditionTests(unittest.TestCase):
             "law S t₀ h",
             "tendsto_nhds_unique_of_eventuallyEq",
             "def conserved",
+            "theorem predict (h : sameTrials",
+            "have hp := predict S t₀",
+            "b.tracking e u v h hu hv",
         ]:
             with self.subTest(token=token):
                 self.assertIn(token, self.en)
@@ -291,12 +315,13 @@ class EditionTests(unittest.TestCase):
 
     def test_published_counts(self) -> None:
         for number in [
-            "4,545",
-            "3,474",
-            "332 paths",
+            "5,354",
+            "3,997",
+            "490 paths",
             "181 exact",
             "90 exact",
             "80 exact",
+            "86 exact",
         ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
@@ -305,9 +330,9 @@ class EditionTests(unittest.TestCase):
 
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
-        self.assertIn("D.6　", pieces[45])
-        with self.assertRaisesRegex(ValueError, "54 aligned"):
-            self.compare(en="\n\n---\n\n".join(pieces[:45] + pieces[46:]))
+        self.assertIn("D.6　", pieces[75])
+        with self.assertRaisesRegex(ValueError, "85 aligned"):
+            self.compare(en="\n\n---\n\n".join(pieces[:75] + pieces[76:]))
 
     def test_motion_equation(self) -> None:
         for old, new in [
@@ -366,7 +391,11 @@ class EditionTests(unittest.TestCase):
             )
 
     def test_supplement_records(self) -> None:
-        for name, expected in [("REVIEW.txt", (11, 90)), ("MOVING.txt", (9, 80))]:
+        for name, expected in [
+            ("REVIEW.txt", (11, 90)),
+            ("MOVING.txt", (9, 80)),
+            ("PREDICTION.txt", (13, 86)),
+        ]:
             record = (check.ROOT / name).read_text("utf-8")
             self.assertEqual(supplement_counts(record), expected)
             for damaged in [
@@ -394,10 +423,104 @@ class EditionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Unindexed or unpinned"):
                     self.compare(en=damaged)
 
+    def test_cycle_both_editions(self) -> None:
+        from editions import check_cycle
+
+        for old, new in [
+            ("v(0)=1/32", "v(0)=2/32"),
+            (r"v(\pi)=3/32", r"v(\pi)=-3/32"),
+            ("1033", "1031"),
+            (r"\frac1{256G}", r"\frac1{257G}"),
+            ("1/(128G)", "1/(127G)"),
+            ("1/(512G)", "1/(516G)"),
+        ]:
+            for text in (self.zh, self.en):
+                with self.subTest(old=old):
+                    self.assertIn(old, text)
+                    with self.assertRaisesRegex(ValueError, "scalar-cycle values"):
+                        check_cycle(text.replace(old, new))
+
+    def test_forecast_and_shape_formulas(self) -> None:
+        for old, new in [
+            (r"\mathcal D(I_{i,r})", r"\mathcal D(I_{i,t})"),
+            (r"U_t^2-U_u^2+Q_u^2-Q_t^2", r"U_t^2-U_u^2-Q_u^2+Q_t^2"),
+            (r"R_0^3}{2G}(v_t^2-v_u^2)", r"R_0^2}{2G}(v_t^2-v_u^2)"),
+            (r"\mathcal D(I_{t,\xi,s})", r"\mathcal D(I_{0,\xi,s})"),
+            (r"m_{\mathrm{act}}-m=4\pi", r"m_{\mathrm{act}}-m=-4\pi"),
+        ]:
+            with self.subTest(old=old):
+                self.assertIn(old, self.en)
+                with self.assertRaisesRegex(
+                    ValueError, "Mathematical expressions differ"
+                ):
+                    self.compare(en=self.en.replace(old, new, 1))
+
+    def test_prediction_definitions(self) -> None:
+        for old in [r"2[L(A)-B(C,A)]-Q(A)", r"2\tau^2(x-y)^2", r"O_V=O_W+\Delta(V,W)"]:
+            with self.subTest(old=old):
+                self.assertIn(old, self.en)
+                with self.assertRaisesRegex(
+                    ValueError, "Mathematical expressions differ"
+                ):
+                    self.compare(en=self.en.replace(old, "0", 1))
+
+    def test_prediction_plots(self) -> None:
+        import xml.etree.ElementTree as ET
+        from prediction_plots import figures
+
+        graphics = figures()
+        self.assertEqual({p.stem for p in graphics}, {"analyzer", "kinetic", "cycle"})
+        for path, svg in graphics.items():
+            with self.subTest(name=path.name):
+                self.assertEqual(path.read_bytes(), svg.encode("utf-8"))
+                self.assertTrue(ET.fromstring(svg).tag.endswith("}svg"))
+                self.assertNotIn("nan", svg.lower())
+                with self.assertRaisesRegex(ValueError, "figure"):
+                    self.compare(
+                        en=self.en.replace(
+                            f"figures/{path.name}", "figures/size.svg", 1
+                        )
+                    )
+
+    def test_scalar_samples(self) -> None:
+        from math import pi
+        from prediction_plots import state
+
+        for t, excess in [(0, 1), (pi, 9)]:
+            scale, motion = state(t)
+            self.assertAlmostEqual(scale, 1, places=13)
+            self.assertAlmostEqual(motion, excess, places=12)
+        for j in range(-300, 901):
+            a, y = state(pi * j / 600)
+            self.assertTrue(61 / 64 <= a <= 67 / 64)
+            self.assertGreaterEqual(y, 0)
+
+    def test_prediction_proof_links(self) -> None:
+        for source in [
+            "Risk",
+            "PredictionEnergy",
+            "GasFromTracks",
+            "ObservedCycle",
+            "TidalChoice",
+        ]:
+            with self.subTest(source=source):
+                self.assertIn(f"/{source}.lean#L", self.en)
+                changed = re.sub(
+                    rf"/{source}\.lean#L\d+", f"/{source}.lean#L1", self.en, count=1
+                )
+                with self.assertRaisesRegex(ValueError, "Unindexed or unpinned"):
+                    self.compare(en=changed)
+
+    def test_prediction_records(self) -> None:
+        for record in ["PREDICTION.txt", "RESULTS.txt", "TESTS.txt"]:
+            self.assertIn(record, self.en)
+            with self.assertRaisesRegex(ValueError, "missing archived run record"):
+                self.compare(en=self.en.replace(record, "report.txt"))
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
-            ("PATHS.txt#L136", "PATHS.txt#L134"),
+            ("PATHS.txt#L348", "PATHS.txt#L346"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

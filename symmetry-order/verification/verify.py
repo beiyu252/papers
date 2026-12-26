@@ -745,10 +745,17 @@ def check_files():
     from size_plot import figure, OUTPUT
 
     if OUTPUT.read_bytes() != figure().encode("utf-8"):
-        raise ArithmeticError("Figure 6 differs from its two formulas")
-    print("  Rebuilt Figure 6, exact SVG match.")
+        raise ArithmeticError("Figure 9 differs from its two formulas")
+    from prediction_plots import figures
+
+    for svg, content in figures().items():
+        if svg.read_bytes() != content.encode("utf-8"):
+            raise ArithmeticError(
+                f"Prediction figure {svg.name} differs from its formulas"
+            )
+    print("  Rebuilt Figures 6–9, exact SVG matches.")
     print(
-        "  All four printed Lean extracts match the original source in both languages and formats."
+        "  All seven printed Lean extracts match the original source in both languages and formats."
     )
     print("  Checked preprint files:", len(paths))
     print(
@@ -762,6 +769,7 @@ def run_supplements(check_files: bool):
     for script, record in [
         ("review_checks.py", "REVIEW.txt"),
         ("moving_checks.py", "MOVING.txt"),
+        ("prediction_checks.py", "PREDICTION.txt"),
     ]:
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / script)],
@@ -810,7 +818,7 @@ def main():
         match_counts(
             {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
         )
-    print("\n[8] Appendix D, independent symbolic checks", flush=True)
+    print("\n[8] Appendix D and Part II, independent symbolic checks", flush=True)
     run_supplements(args.check_files)
     if args.lean:
         from check_lean import check_lean
