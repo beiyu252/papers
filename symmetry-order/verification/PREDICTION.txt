@@ -1,0 +1,16 @@
+SymPy 1.14.0
+  01  normalized four-outcome laws, risk and the two optimal tests  [5]
+  02  residual fit and loss of contrast when the two labels are erased  [3]
+  03  two-arm inverse, two settings and the degenerate single setting  [4]
+  04  strict tangent identity for the fixed-white quantum statistic  [3]
+  05  complex qubit optimum, squared loss gap and unitary transport  [15]
+  06  nondiagonal area metric, null expansions and nonround dilation  [4]
+  07  independent radial and angular strains in the normal two-metric  [4]
+  08  all mixed Einstein entries of the closed proper-time metric  [16]
+  09  autonomous scalar stress and field equation from metric derivatives  [3]
+  10  geometric sphere mass, pressure work and two oriented caps  [6]
+  11  one history, two expanding observations and exact lower bound  [11]
+  12  geodesic redshift, shell dispersion and both sharp scale bounds  [7]
+  13  fixed spatial metric and pressure-dependent tidal calibration  [5]
+PASS: 13 groups, 86 exact scalar residuals.
+Universal quantifiers, inequalities and limits are checked separately by Lean.

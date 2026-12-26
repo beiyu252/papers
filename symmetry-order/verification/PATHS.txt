@@ -1,6 +1,24 @@
-Building 177 Lean modules with warnings as errors.
+Building 208 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 177 project modules, 4545 declarations
+Read 208 project modules, 5354 declarations
+Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
+Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
+Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
+Proof links: SymmetryOrder.Prediction.Joint.conservation (3 required theorems)
+Proof links: SymmetryOrder.Prediction.MatrixStates.criterion (15 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.fixed_prediction (22 required theorems)
+Proof links: SymmetryOrder.Radial.infinite_prediction (4 required theorems)
+Proof links: SymmetryOrder.Radial.Closed.World.static_choice (7 required theorems)
+Proof links: SymmetryOrder.Radial.Rods.Motion.moving_readout (8 required theorems)
+Proof links: SymmetryOrder.Radial.Rods.Motion.measured_end (5 required theorems)
+Proof links: SymmetryOrder.Radial.Surface.family (8 required theorems)
+Proof links: SymmetryOrder.Radial.Surface.Tracked.mass_law (9 required theorems)
+Proof links: SymmetryOrder.Radial.Surface.Reference.end_iff (3 required theorems)
+Proof links: SymmetryOrder.Radial.Kinetic.Gas.particles_to_gravity (21 required theorems)
+Proof links: SymmetryOrder.Radial.ProperRound.gas (6 required theorems)
+Proof links: SymmetryOrder.Radial.ScalarCycle.counterexample (25 required theorems)
+Proof links: SymmetryOrder.Radial.ScalarCycle.whole (4 required theorems)
+Proof links: SymmetryOrder.Radial.ScalarCycle.error_bound (3 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_energy (13 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_stability (6 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_sharp (4 required theorems)
@@ -42,13 +60,207 @@ Proof links: SymmetryOrder.Radial.DilationEnd.Example.vacuum (5 required theorem
 Proof links: SymmetryOrder.Radial.GrowingCircle.actual (7 required theorems)
 Proof links: SymmetryOrder.Radial.Friedmann.comparison (14 required theorems)
 Proof links: SymmetryOrder.Radial.FlatRadiation.counterexample (8 required theorems)
-Separation checks passed: 38 dependency sets
+Separation checks passed: 58 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 4545 declarations (3474 theorem constants)
+Kernel replay passed: 5354 declarations (3997 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 173 proof-index entries, 32 numbered equations, 562 distinct citations.
-Validated 332 proof paths across 41 roots.
-Bilingual check: 1017 inline and 140 display formulas, 180 paper citations to 165 Lean source locations.
+Checked 235 proof-index entries, 52 numbered equations, 757 distinct citations.
+Validated 490 proof paths across 59 roots.
+Bilingual check: 1256 inline and 213 display formulas, 256 paper citations to 238 Lean source locations.
+
+Prediction.Trial.chain
+  -> Prediction.Trial.split -> Prediction.Trial.best_residual
+  -> Prediction.Trial.split -> Prediction.Trial.best_residual -> Prediction.Trial.residual_gain
+  -> Prediction.Trial.split -> Prediction.Trial.test
+  -> Prediction.Trial.split
+
+Prediction.State.quantum
+  -> Prediction.State.transport -> Prediction.State.step
+  -> Prediction.State.transport
+  -> Prediction.State.trial -> Prediction.State.trial._proof_4 -> Prediction.State.risk_eq
+  -> Prediction.State.transport -> Prediction.State.step -> Prediction.Trial.processing
+  -> Prediction.State.transport -> Prediction.Trial.decompose
+  -> Prediction.State.transport -> Prediction.Trial.decompose -> Prediction.Trial.split
+
+Prediction.Classical.histories
+  -> Prediction.Classical.conservation -> Prediction.Classical.push
+  -> Prediction.Classical.conservation
+  -> Prediction.Classical.conservation -> Prediction.State.transport
+  -> Prediction.Classical.conservation -> Prediction.State.transport -> Prediction.State.step -> Prediction.Trial.processing
+  -> Prediction.Classical.conservation -> Prediction.State.transport -> Prediction.Trial.decompose -> Prediction.Trial.split
+
+Prediction.Joint.conservation
+  -> Prediction.State.transport
+  -> Prediction.State.transport -> Prediction.State.step
+  -> Prediction.State.transport -> Prediction.Trial.decompose -> Prediction.Trial.split
+
+Prediction.MatrixStates.criterion
+  -> Prediction.MatrixStates.vanishing
+  -> Prediction.MatrixStates.rotate_value
+  -> Prediction.MatrixStates.purity
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.spectrum_value
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.spectrum_value -> Prediction.MatrixStates.diagonal_value
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.spectrum_value -> Prediction.MatrixStates.diagonal_value -> Prediction.MatrixStates.stationarity
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.rigidity -> Prediction.MatrixStates.tangent
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.rigidity
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.spectrum_value -> Prediction.MatrixStates.diagonal_value -> Prediction.State.optimum
+  -> Prediction.MatrixStates.rotate_value -> Prediction.MatrixStates.one_preparation
+  -> Kraus.normalized_three_probe
+  -> Kraus.normalized_three_probe -> Kraus.three_probe
+  -> Kraus.representation
+  -> Kraus.unital
+  -> Prediction.MatrixStates.purity -> Prediction.MatrixStates.rigidity -> Probe.support
+
+Radial.EinsteinInput.fixed_prediction
+  -> Radial.EinsteinInput.fixed_trials
+  -> Radial.EinsteinInput.fixed_trials -> Radial.EinsteinInput.same_planes
+  -> Radial.EinsteinInput.predict
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.processing
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose -> Prediction.Trial.split
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose -> Prediction.Trial.split -> Prediction.Trial.best_residual
+  -> Radial.EinsteinInput.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose -> Prediction.Trial.split -> Prediction.Trial.best_residual -> Prediction.Trial.residual_gain
+  -> Radial.EinsteinInput.information_energy
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.sum_of_information
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.decode_local
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.decode_local -> Prediction.Analyzer.calibration
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.decode_local -> Prediction.Analyzer.calibration -> Prediction.Analyzer.channels
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.decode_local -> Prediction.Analyzer.calibration -> Prediction.Analyzer.channels -> Prediction.Analyzer.readings
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.decode_local -> Prediction.Analyzer.calibration -> Prediction.Analyzer.channels -> Prediction.Analyzer.readings -> Prediction.Analyzer.unrestricted
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.gravitational_energy
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.Data.norm_eq_sum
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.gravitational_energy -> Radial.Operational.conservation_theorem
+  -> Radial.EinsteinInput.information_energy -> Radial.EinsteinInput.accumulate -> Radial.EinsteinInput.measure_eq
+
+Radial.infinite_prediction
+  -> Radial.LogStar.infinite_metric
+  -> Radial.Data.Clock.prediction -> Radial.EinsteinInput.fixed_prediction
+  -> Radial.EinsteinInput.decode_local
+  -> Radial.EinsteinInput.accumulate
+
+Radial.Closed.World.static_choice
+  -> Radial.Closed.World.zero_tide
+  -> Radial.Closed.World.later_tide
+  -> Radial.Closed.World.space_peak
+  -> Radial.Closed.World.later_tide -> Radial.Closed.World.bounded_tide
+  -> Radial.Closed.World.fixed_trials
+  -> Radial.Closed.World.countermodel
+  -> Radial.Closed.World.fixed_trials -> Radial.Closed.World.form
+
+Radial.Rods.Motion.moving_readout
+  -> Radial.Rods.Motion.reconstruction
+  -> Radial.Rods.Motion.compare
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover -> Radial.Rods.Record.transport
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover -> Prediction.Analyzer.calibration
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover -> Radial.Rods.Record.transport -> Prediction.Trial.match_sum
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover -> Radial.Rods.Record.transport -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose
+
+Radial.Rods.Motion.measured_end
+  -> Radial.Rods.Motion.reconstruction
+  -> Radial.Rods.Motion.end_iff
+  -> Radial.Rods.Motion.end_iff -> Radial.Rods.Motion.compare
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover
+  -> Radial.Rods.Motion.reconstruction -> Radial.Rods.reconstruct -> Radial.Rods.Record.recover -> Prediction.Analyzer.calibration
+
+Radial.Surface.family
+  -> Radial.Surface.frozen
+  -> Radial.Surface.static_mass
+  -> Radial.Surface.frozen -> Radial.Directions.carry
+  -> Radial.Surface.static_mass -> Radial.Directions.rigid
+  -> Radial.Surface.static_mass -> Radial.Directions.rigid -> Radial.Directions.polarization
+  -> Radial.Surface.static_mass -> Radial.Directions.rigid -> Radial.Directions.polarization -> Radial.Directions.measure
+  -> Radial.Surface.static_mass -> Radial.Directions.rigid -> Radial.Directions.polarization -> Radial.Directions.measure -> Prediction.Analyzer.calibration
+  -> Radial.Surface.frozen -> Radial.Directions.carry -> Prediction.Trial.match_sum
+
+Radial.Surface.Tracked.mass_law
+  -> Radial.Surface.Tracked.lengths
+  -> Radial.Surface.Tracked.lengths -> Radial.Surface.Tracked.shape
+  -> Radial.Surface.Reference.compare
+  -> Radial.Surface.Reference.compare -> Radial.Surface.Reference.scaled_mass
+  -> Radial.Surface.Reference.compare -> Radial.Surface.Reference.scaled_mass -> Radial.Surface.Reference.scaled_area
+  -> Radial.Surface.Reference.compare -> Radial.Surface.Reference.scaled_mass -> Radial.Surface.Reference.scaled_bending
+  -> Radial.Surface.Tracked.lengths -> Radial.Surface.Tracked.shape -> Radial.Directions.carry
+  -> Radial.Surface.Tracked.lengths -> Radial.Surface.Tracked.shape -> Radial.Directions.polarization
+  -> Radial.Surface.Tracked.lengths -> Radial.Surface.Tracked.shape -> Radial.Directions.polarization -> Radial.Directions.measure -> Prediction.Analyzer.calibration
+
+Radial.Surface.Reference.end_iff
+  -> Radial.Surface.Reference.compare
+  -> Radial.Surface.Reference.compare -> Radial.Surface.Reference.scaled_mass
+  -> Radial.Surface.Reference.compare -> Radial.Surface.Reference.scaled_mass -> Radial.Surface.Reference.scaled_bending
+
+Radial.Kinetic.Gas.particles_to_gravity
+  -> Radial.Kinetic.Gas.source_from_tracks
+  -> Radial.Kinetic.Gas.source_from_tracks -> Radial.Kinetic.redshift -> Radial.Kinetic.first_integral
+  -> Radial.Kinetic.Gas.source_from_tracks -> Radial.Kinetic.redshift
+  -> Radial.Kinetic.Gas.source_from_tracks -> Radial.Kinetic.redshift -> Radial.Kinetic.first_integral -> Radial.Kinetic.connection_term
+  -> Radial.Kinetic.Gas.tracking
+  -> Radial.Kinetic.Gas.scale_law
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.predict
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.predict -> Prediction.Trial.match_sum
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.predict -> Prediction.Trial.match_sum -> Prediction.Trial.conserved -> Prediction.Trial.decompose
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.calibrated
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band -> Radial.Kinetic.Gas.occupancy
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band -> Radial.Kinetic.Gas.occupancy -> Prediction.Analyzer.memory
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band -> Radial.Kinetic.Gas.occupancy -> Prediction.Analyzer.memory -> Prediction.Analyzer.calibration
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass -> Radial.ProperRound.constraint
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass -> Radial.ProperRound.field
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass -> Radial.ProperRound.field -> Radial.Frame.Separated.einstein_eq
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band -> Radial.Kinetic.band
+
+Radial.ProperRound.gas
+  -> Radial.ProperRound.total
+  -> Radial.ProperRound.total -> Radial.ProperRound.two_caps
+  -> Radial.ProperRound.total -> Radial.ProperRound.two_caps -> Radial.ProperRound.slope
+  -> Radial.Kinetic.Gas.scale_law
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass
+  -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.spectrum_band
+
+Radial.ScalarCycle.counterexample
+  -> Radial.ScalarCycle.spatial
+  -> Radial.ScalarCycle.spatial -> Radial.Round.closed_space
+  -> Radial.ScalarCycle.solution
+  -> Radial.ScalarCycle.solution -> Radial.ProperRound.field
+  -> Radial.ScalarCycle.solution -> Radial.ProperRound.field -> Radial.Frame.Separated.einstein_eq
+  -> Radial.ScalarCycle.solution -> Radial.ProperRound.field -> Radial.Frame.Evolving.einstein
+  -> Radial.ScalarCycle.solution -> Radial.ScalarCycle.scalar_equation
+  -> Radial.ScalarCycle.solution -> Radial.ScalarCycle.stress
+  -> Radial.ScalarCycle.solution -> Radial.ScalarCycle.energy_conditions
+  -> Radial.ScalarCycle.pos -> Radial.ScalarCycle.bounds
+  -> Radial.ScalarCycle.solution -> Radial.ScalarCycle.d_a
+  -> Radial.ScalarCycle.solution -> Radial.ScalarCycle.d_speed
+  -> Radial.ScalarCycle.events
+  -> Radial.ScalarCycle.erasure
+  -> Radial.ScalarCycle.erasure -> Prediction.Point.same
+  -> Radial.ScalarCycle.erasure -> Prediction.Point.distinct
+  -> Radial.ScalarCycle.observed
+  -> Radial.ScalarCycle.observed -> Radial.LocalRecovery.sphere
+  -> Radial.ScalarCycle.gap
+  -> Radial.ScalarCycle.variation_gap
+  -> Radial.ScalarCycle.variation_gap -> Radial.ProperRound.total
+  -> Radial.ScalarCycle.variation_gap -> Radial.ProperRound.total -> Radial.ProperRound.two_caps
+  -> Radial.ScalarCycle.impossible
+  -> Radial.ScalarCycle.whole_failure
+  -> Radial.ScalarCycle.impossible -> Radial.ScalarCycle.same
+
+Radial.ScalarCycle.whole
+  -> Radial.ScalarCycle.rescale
+  -> Radial.ScalarCycle.gap
+  -> Radial.ScalarCycle.events
+  -> Radial.ScalarCycle.same
+
+Radial.ScalarCycle.error_bound
+  -> Radial.ScalarCycle.pair_bound
+  -> Radial.ScalarCycle.gap
+  -> Radial.ScalarCycle.same
 
 Radial.EinsteinInput.sampled_energy
   -> Radial.EinsteinInput.sample_agreement
@@ -472,5 +684,12 @@ Radial.FlatRadiation.counterexample
 'ApplicationCheck.finite_iff_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.moving_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.moving_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 9 outside the replayed library.
+'ApplicationCheck.predictive_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.bounded_but_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.new_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.surface_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.changing_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.cap_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.pressure_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 16 outside the replayed library.
 AUDIT OK
