@@ -1,3 +1,11 @@
+import SymmetryOrder.Gravity.Deformation
+import SymmetryOrder.Gravity.ObservedCycle
+import SymmetryOrder.Gravity.SurfaceMotion
+import SymmetryOrder.Gravity.TidalChoice
+import SymmetryOrder.Prediction.Joint
+import SymmetryOrder.Prediction.Levels
+import SymmetryOrder.Prediction.Projection
+import SymmetryOrder.Prediction.ThreeStates
 import SymmetryOrder.Gravity.DilationExamples
 import SymmetryOrder.Gravity.ExpandingExamples
 import SymmetryOrder.Gravity.FiniteObserver
@@ -20,6 +28,19 @@ import SymmetryOrder.Quantum.Transport
 
 /-!
 # Symmetry–order conservation
+
+For the predictive definition in Part II start with
+`Prediction.Trial.split`, `Prediction.State.transport`,
+`Prediction.Classical.histories` and `Prediction.MatrixStates.criterion`.
+The calibrated bridge to binding energy is `Radial.EinsteinInput.fixed_prediction`.
+The general surface results are `Radial.Surface.family`,
+`Radial.Surface.Tracked.mass_law` and `Radial.Surface.Reference.end_iff`.
+For nonuniform spherical deformations see `Radial.Rods.Motion.measured_end`.
+Read `Radial.Kinetic.Gas.particles_to_gravity` with
+`Radial.ScalarCycle.counterexample` and `Radial.Closed.World.static_choice`.
+The three results use different hypotheses. None postulates conservation
+of gravitational energy or a timelike isometry.
+
 
 Start with `SymmetryOrder.Radial.EinsteinInput.gravitational_energy` for
 the metric-level calculation and `Radial.EinsteinInput.gyroscope_energy`

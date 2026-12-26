@@ -164,6 +164,61 @@ theorem moving_positive (hg : 0 < G) {t u : ℝ} (ht : 0 < t) (hu : t < u) :
   exact ⟨h.1,lt_of_not_ge (fun he => (not_le.mpr one_pos) (h.2.2.1.mp he)),
     h.2.2.2.mpr zero_le_one⟩
 
+/-- The new tests use two optimizations, not an assigned mass,
+as the input to the conditional gravitational implication. -/
+theorem predictive_report (h : sameTrials S t₀)
+    (bounded : Cluster.tailBound (S t₀).sum) :
+    ∃! M : ℝ, ∀ t, (S t).reports M ∧
+      M = (S t).inertia.toReal - (S t).binding.toReal := by
+  obtain ⟨_,hf,_,hm⟩ := information_energy S t₀ (predict S t₀ h)
+  obtain ⟨M,he,hu⟩ := hf.mpr bounded
+  exact ⟨M,fun t => ⟨he t,hm t _ (he t)⟩,fun z hz => hu z fun t => (hz t).1⟩
+
+theorem bounded_but_infinite (hg : 0 < G) :
+    ∃ A : ℝ → EinsteinInput G, sameTotals A 0 ∧
+      (∀ t s x, 0 < s → 0 < x → (A t).experiment s x < 1/2) ∧
+      ∀ t, (A t).energy = ∞ := by
+  obtain ⟨h,hr,_,_,he⟩ := infinite_prediction one_pos hg
+  exact ⟨(LogStar.centralProfile one_pos hg).clock.sample,h,hr,fun t => (he t).1⟩
+
+theorem new_probes {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {E : Kraus.Mat ι → Kraus.Mat ι} (hc : Kraus.CPTP E)
+    {p : ι → ℝ} (hp : Probe.Prob p) (hi : Function.Injective p)
+    (test : Prediction.MatrixStates.probes p E) :
+    Kraus.conjugation E ∧ ∀ X, Prediction.MatrixStates.unchanged E X := by
+  obtain ⟨h,h'⟩ := Prediction.MatrixStates.criterion hc hp hi
+  exact ⟨h.mp test,h'.mp (h.mp test)⟩
+
+theorem surface_fixed {X V : Type*} [MeasurableSpace X] [AddCommGroup V] [Module ℝ V]
+    (C : ℝ → Surface.Collar X V) (h : ∀ x, (C x).fixed)
+    {u t M : ℝ} (hM : Tendsto (fun x => (C x).read G u) atTop (𝓝 M)) :
+    Tendsto (fun x => (C x).read G t) atTop (𝓝 M) := by
+  have he := (Surface.family C G t u id h).2
+  change (fun x => (C x).read G t) = (fun x => (C x).read G u) at he
+  rw [he]
+  exact hM
+
+theorem changing_whole (hg : 0 < G) :
+    let E := fun t => ProperRound.variation (ScalarCycle.model.mass G t)
+    E π - E 0 = 1/(128*G) ∧
+    ¬ ∃ F : ℝ → ℝ, ∀ t, E t = F (ScalarCycle.a t) := by
+  refine ⟨ScalarCycle.variation_gap hg,?_⟩
+  rintro ⟨F,h⟩
+  have ht : ∀ _ _ : ℝ, () = () := fun _ _ => rfl
+  exact ScalarCycle.whole_failure hg (tag := fun _ => ()) ht (fun x _ => x)
+    ⟨fun p => F p.2,h⟩
+
+theorem cap_band {ι : Type*} [Fintype ι] (b : Kinetic.Gas ι)
+    {a : ℝ → ℝ} {r t : ℝ} (hg : 0 < G) (hr : b.source a G r)
+    (ht : b.source a G t) (hc : b.stable r t) (ha : a r ≤ a t) :
+    let E := fun u => ProperRound.variation ((ProperRound.metric a).mass G u)
+    a r/a t * E r ≤ E t ∧ E t ≤ E r ∧ (a r = a t → E r = E t) :=
+  (ProperRound.gas b hg hr ht hc ha).2.2
+
+theorem pressure_choice (W : Closed.World) :
+    W.model ∧ 0 < W.mix 0 ∧ W.mix 0 < W.mix W.a :=
+  ⟨W.static_choice.1,W.static_choice.2.2.2⟩
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -173,4 +228,11 @@ theorem moving_positive (hg : 0 < G) {t u : ℝ} (ht : 0 < t) (hu : t < u) :
 #print axioms finite_iff_speed
 #print axioms moving_zero
 #print axioms moving_positive
+#print axioms predictive_report
+#print axioms bounded_but_infinite
+#print axioms new_probes
+#print axioms surface_fixed
+#print axioms changing_whole
+#print axioms cap_band
+#print axioms pressure_choice
 end ApplicationCheck

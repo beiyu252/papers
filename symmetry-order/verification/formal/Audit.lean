@@ -104,6 +104,182 @@ def checkLinks (c : Corpus) (details : Bool) (root : Name) (required : Array Nam
   IO.println s!"Proof links: {root} ({required.size} required theorems)"
 
 def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Prediction.Trial.chain #[
+    `SymmetryOrder.Prediction.Trial.best_residual,
+    `SymmetryOrder.Prediction.Trial.residual_gain,
+    `SymmetryOrder.Prediction.Trial.test,
+    `SymmetryOrder.Prediction.Trial.split]
+  checkLinks c details `SymmetryOrder.Prediction.State.quantum #[
+    `SymmetryOrder.Prediction.State.step,
+    `SymmetryOrder.Prediction.State.transport,
+    `SymmetryOrder.Prediction.State.risk_eq,
+    `SymmetryOrder.Prediction.Trial.processing,
+    `SymmetryOrder.Prediction.Trial.decompose,
+    `SymmetryOrder.Prediction.Trial.split]
+  checkLinks c details `SymmetryOrder.Prediction.Classical.histories #[
+    `SymmetryOrder.Prediction.Classical.push,
+    `SymmetryOrder.Prediction.Classical.conservation,
+    `SymmetryOrder.Prediction.State.transport,
+    `SymmetryOrder.Prediction.Trial.processing,
+    `SymmetryOrder.Prediction.Trial.split]
+  checkLinks c details `SymmetryOrder.Prediction.Joint.conservation #[
+    `SymmetryOrder.Prediction.State.transport,
+    `SymmetryOrder.Prediction.State.step,
+    `SymmetryOrder.Prediction.Trial.split]
+  checkLinks c details `SymmetryOrder.Prediction.MatrixStates.criterion #[
+    `SymmetryOrder.Prediction.MatrixStates.vanishing,
+    `SymmetryOrder.Prediction.MatrixStates.rotate_value,
+    `SymmetryOrder.Prediction.MatrixStates.purity,
+    `SymmetryOrder.Prediction.MatrixStates.spectrum_value,
+    `SymmetryOrder.Prediction.MatrixStates.diagonal_value,
+    `SymmetryOrder.Prediction.MatrixStates.stationarity,
+    `SymmetryOrder.Prediction.MatrixStates.tangent,
+    `SymmetryOrder.Prediction.MatrixStates.rigidity,
+    `SymmetryOrder.Prediction.State.optimum,
+    `SymmetryOrder.Prediction.MatrixStates.one_preparation,
+    `SymmetryOrder.Kraus.normalized_three_probe,
+    `SymmetryOrder.Kraus.three_probe,
+    `SymmetryOrder.Kraus.representation,
+    `SymmetryOrder.Kraus.unital,
+    `SymmetryOrder.Probe.support]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.fixed_prediction #[
+    `SymmetryOrder.Radial.EinsteinInput.fixed_trials,
+    `SymmetryOrder.Radial.EinsteinInput.same_planes,
+    `SymmetryOrder.Radial.EinsteinInput.predict,
+    `SymmetryOrder.Prediction.Trial.match_sum,
+    `SymmetryOrder.Prediction.Trial.conserved,
+    `SymmetryOrder.Prediction.Trial.processing,
+    `SymmetryOrder.Prediction.Trial.decompose,
+    `SymmetryOrder.Prediction.Trial.split,
+    `SymmetryOrder.Prediction.Trial.best_residual,
+    `SymmetryOrder.Prediction.Trial.residual_gain,
+    `SymmetryOrder.Radial.EinsteinInput.information_energy,
+    `SymmetryOrder.Radial.EinsteinInput.sum_of_information,
+    `SymmetryOrder.Radial.EinsteinInput.accumulate,
+    `SymmetryOrder.Radial.EinsteinInput.decode_local,
+    `SymmetryOrder.Prediction.Analyzer.calibration,
+    `SymmetryOrder.Prediction.Analyzer.channels,
+    `SymmetryOrder.Prediction.Analyzer.readings,
+    `SymmetryOrder.Prediction.Analyzer.unrestricted,
+    `SymmetryOrder.Radial.EinsteinInput.gravitational_energy,
+    `SymmetryOrder.Radial.Data.norm_eq_sum,
+    `SymmetryOrder.Radial.Operational.conservation_theorem,
+    `SymmetryOrder.Radial.EinsteinInput.measure_eq]
+  checkLinks c details `SymmetryOrder.Radial.infinite_prediction #[
+    `SymmetryOrder.Radial.LogStar.infinite_metric,
+    `SymmetryOrder.Radial.EinsteinInput.fixed_prediction,
+    `SymmetryOrder.Radial.EinsteinInput.decode_local,
+    `SymmetryOrder.Radial.EinsteinInput.accumulate]
+  checkLinks c details `SymmetryOrder.Radial.Closed.World.static_choice #[
+    `SymmetryOrder.Radial.Closed.World.zero_tide,
+    `SymmetryOrder.Radial.Closed.World.later_tide,
+    `SymmetryOrder.Radial.Closed.World.space_peak,
+    `SymmetryOrder.Radial.Closed.World.bounded_tide,
+    `SymmetryOrder.Radial.Closed.World.fixed_trials,
+    `SymmetryOrder.Radial.Closed.World.countermodel,
+    `SymmetryOrder.Radial.Closed.World.form]
+  checkLinks c details `SymmetryOrder.Radial.Rods.Motion.moving_readout #[
+    `SymmetryOrder.Radial.Rods.Motion.reconstruction,
+    `SymmetryOrder.Radial.Rods.Motion.compare,
+    `SymmetryOrder.Radial.Rods.reconstruct,
+    `SymmetryOrder.Radial.Rods.Record.recover,
+    `SymmetryOrder.Radial.Rods.Record.transport,
+    `SymmetryOrder.Prediction.Analyzer.calibration,
+    `SymmetryOrder.Prediction.Trial.match_sum,
+    `SymmetryOrder.Prediction.Trial.decompose]
+  checkLinks c details `SymmetryOrder.Radial.Rods.Motion.measured_end #[
+    `SymmetryOrder.Radial.Rods.Motion.reconstruction,
+    `SymmetryOrder.Radial.Rods.Motion.end_iff,
+    `SymmetryOrder.Radial.Rods.Motion.compare,
+    `SymmetryOrder.Radial.Rods.Record.recover,
+    `SymmetryOrder.Prediction.Analyzer.calibration]
+  checkLinks c details `SymmetryOrder.Radial.Surface.family #[
+    `SymmetryOrder.Radial.Surface.frozen,
+    `SymmetryOrder.Radial.Surface.static_mass,
+    `SymmetryOrder.Radial.Directions.carry,
+    `SymmetryOrder.Radial.Directions.rigid,
+    `SymmetryOrder.Radial.Directions.polarization,
+    `SymmetryOrder.Radial.Directions.measure,
+    `SymmetryOrder.Prediction.Analyzer.calibration,
+    `SymmetryOrder.Prediction.Trial.match_sum]
+  checkLinks c details `SymmetryOrder.Radial.Surface.Tracked.mass_law #[
+    `SymmetryOrder.Radial.Surface.Tracked.lengths,
+    `SymmetryOrder.Radial.Surface.Tracked.shape,
+    `SymmetryOrder.Radial.Surface.Reference.compare,
+    `SymmetryOrder.Radial.Surface.Reference.scaled_mass,
+    `SymmetryOrder.Radial.Surface.Reference.scaled_area,
+    `SymmetryOrder.Radial.Surface.Reference.scaled_bending,
+    `SymmetryOrder.Radial.Directions.carry,
+    `SymmetryOrder.Radial.Directions.polarization,
+    `SymmetryOrder.Prediction.Analyzer.calibration]
+  checkLinks c details `SymmetryOrder.Radial.Surface.Reference.end_iff #[
+    `SymmetryOrder.Radial.Surface.Reference.compare,
+    `SymmetryOrder.Radial.Surface.Reference.scaled_mass,
+    `SymmetryOrder.Radial.Surface.Reference.scaled_bending]
+  checkLinks c details `SymmetryOrder.Radial.Kinetic.Gas.particles_to_gravity #[
+    `SymmetryOrder.Radial.Kinetic.Gas.source_from_tracks,
+    `SymmetryOrder.Radial.Kinetic.first_integral,
+    `SymmetryOrder.Radial.Kinetic.redshift,
+    `SymmetryOrder.Radial.Kinetic.connection_term,
+    `SymmetryOrder.Radial.Kinetic.Gas.tracking,
+    `SymmetryOrder.Radial.Kinetic.Gas.scale_law,
+    `SymmetryOrder.Radial.Kinetic.Gas.predict,
+    `SymmetryOrder.Prediction.Trial.match_sum,
+    `SymmetryOrder.Prediction.Trial.conserved,
+    `SymmetryOrder.Prediction.Trial.decompose,
+    `SymmetryOrder.Radial.Kinetic.Gas.information_mass,
+    `SymmetryOrder.Radial.Kinetic.Gas.calibrated,
+    `SymmetryOrder.Radial.Kinetic.Gas.occupancy,
+    `SymmetryOrder.Prediction.Analyzer.memory,
+    `SymmetryOrder.Prediction.Analyzer.calibration,
+    `SymmetryOrder.Radial.Kinetic.Gas.constraint_mass,
+    `SymmetryOrder.Radial.ProperRound.constraint,
+    `SymmetryOrder.Radial.ProperRound.field,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Kinetic.Gas.spectrum_band,
+    `SymmetryOrder.Radial.Kinetic.band]
+  checkLinks c details `SymmetryOrder.Radial.ProperRound.gas #[
+    `SymmetryOrder.Radial.ProperRound.total,
+    `SymmetryOrder.Radial.ProperRound.two_caps,
+    `SymmetryOrder.Radial.ProperRound.slope,
+    `SymmetryOrder.Radial.Kinetic.Gas.scale_law,
+    `SymmetryOrder.Radial.Kinetic.Gas.information_mass,
+    `SymmetryOrder.Radial.Kinetic.Gas.spectrum_band]
+  checkLinks c details `SymmetryOrder.Radial.ScalarCycle.counterexample #[
+    `SymmetryOrder.Radial.ScalarCycle.spatial,
+    `SymmetryOrder.Radial.Round.closed_space,
+    `SymmetryOrder.Radial.ScalarCycle.solution,
+    `SymmetryOrder.Radial.ProperRound.field,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein,
+    `SymmetryOrder.Radial.ScalarCycle.scalar_equation,
+    `SymmetryOrder.Radial.ScalarCycle.stress,
+    `SymmetryOrder.Radial.ScalarCycle.energy_conditions,
+    `SymmetryOrder.Radial.ScalarCycle.bounds,
+    `SymmetryOrder.Radial.ScalarCycle.d_a,
+    `SymmetryOrder.Radial.ScalarCycle.d_speed,
+    `SymmetryOrder.Radial.ScalarCycle.events,
+    `SymmetryOrder.Radial.ScalarCycle.erasure,
+    `SymmetryOrder.Prediction.Point.same,
+    `SymmetryOrder.Prediction.Point.distinct,
+    `SymmetryOrder.Radial.ScalarCycle.observed,
+    `SymmetryOrder.Radial.LocalRecovery.sphere,
+    `SymmetryOrder.Radial.ScalarCycle.gap,
+    `SymmetryOrder.Radial.ScalarCycle.variation_gap,
+    `SymmetryOrder.Radial.ProperRound.total,
+    `SymmetryOrder.Radial.ProperRound.two_caps,
+    `SymmetryOrder.Radial.ScalarCycle.impossible,
+    `SymmetryOrder.Radial.ScalarCycle.whole_failure,
+    `SymmetryOrder.Radial.ScalarCycle.same]
+  checkLinks c details `SymmetryOrder.Radial.ScalarCycle.whole #[
+    `SymmetryOrder.Radial.ScalarCycle.rescale,
+    `SymmetryOrder.Radial.ScalarCycle.gap,
+    `SymmetryOrder.Radial.ScalarCycle.events,
+    `SymmetryOrder.Radial.ScalarCycle.same]
+  checkLinks c details `SymmetryOrder.Radial.ScalarCycle.error_bound #[
+    `SymmetryOrder.Radial.ScalarCycle.pair_bound,
+    `SymmetryOrder.Radial.ScalarCycle.gap,
+    `SymmetryOrder.Radial.ScalarCycle.same]
   checkLinks c details `SymmetryOrder.Radial.EinsteinInput.sampled_energy #[
     `SymmetryOrder.Radial.EinsteinInput.sample_agreement,
     `SymmetryOrder.Radial.EinsteinInput.compare_samples,
@@ -480,6 +656,122 @@ These are syntactic regression checks on reachability, not a proof of
 statistical independence or of any interpretation of an instrument. -/
 def checkSeparation (c : Corpus) : IO Unit := do
   let blocks := #[
+    (`SymmetryOrder.Prediction.Trial.sym, #[
+      `SymmetryOrder.Prediction.Trial.ord,
+      `SymmetryOrder.Prediction.Trial.increment,
+      `SymmetryOrder.Prediction.Trial.total,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Rods.Motion.mass]),
+    (`SymmetryOrder.Prediction.Trial.ord, #[
+      `SymmetryOrder.Prediction.Trial.sym,
+      `SymmetryOrder.Prediction.Trial.total,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Rods.Motion.mass]),
+    (`SymmetryOrder.Prediction.Trial.total, #[
+      `SymmetryOrder.Prediction.Trial.ord,
+      `SymmetryOrder.Prediction.Analyzer.calibration,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Rods.Motion.mass,
+      `SymmetryOrder.Radial.Surface.mass]),
+    (`SymmetryOrder.Prediction.State.transport, #[
+      `SymmetryOrder.Prediction.MatrixStates.statistic,
+      `SymmetryOrder.Kraus.unital,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Rods.Motion.mass]),
+    (`SymmetryOrder.Prediction.Classical.histories, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.ProperRound.density,
+      `SymmetryOrder.Radial.Rods.Motion.mass,
+      `SymmetryOrder.Radial.Surface.mass]),
+    (`SymmetryOrder.Prediction.MatrixStates.statistic, #[
+      `SymmetryOrder.Kraus.detector,
+      `SymmetryOrder.Kraus.channel,
+      `SymmetryOrder.Kraus.HS]),
+    (`SymmetryOrder.Prediction.Analyzer.meter, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.station,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.EinsteinInput.binding,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.Rods.Motion.mass,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.ScalarCycle.top]),
+    (`SymmetryOrder.Radial.EinsteinInput.experiment, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.EinsteinInput.accumulated,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.EinsteinInput.binding,
+      `SymmetryOrder.Radial.EinsteinInput.station]),
+    (`SymmetryOrder.Radial.EinsteinInput.sameTotals, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.sum,
+      `SymmetryOrder.Radial.EinsteinInput.accumulated,
+      `SymmetryOrder.Radial.EinsteinInput.conserved,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.EinsteinInput.binding,
+      `SymmetryOrder.Radial.EinsteinInput.station]),
+    (`SymmetryOrder.Radial.EinsteinInput.information_energy, #[
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.EinsteinInput.fixed_trials,
+      `SymmetryOrder.Radial.EinsteinInput.same_planes,
+      `SymmetryOrder.Radial.Operational.lapse_fixed]),
+    (`SymmetryOrder.Radial.EinsteinInput.fixed_prediction, #[
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.Operational.lapse_fixed]),
+    (`SymmetryOrder.Radial.Kinetic.Gas.experiment, #[
+      `SymmetryOrder.Radial.Kinetic.Gas.spectrum,
+      `SymmetryOrder.Radial.Kinetic.Gas.forecast,
+      `SymmetryOrder.Radial.Kinetic.energy,
+      `SymmetryOrder.Radial.ProperRound.density,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.ProperRound.variation]),
+    (`SymmetryOrder.Radial.Kinetic.Gas.normal, #[
+      `SymmetryOrder.Radial.Kinetic.energy,
+      `SymmetryOrder.Radial.Kinetic.Gas.forecast,
+      `SymmetryOrder.Radial.Kinetic.Gas.spectrum,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.ProperRound.variation]),
+    (`SymmetryOrder.Radial.Kinetic.redshift, #[
+      `SymmetryOrder.Radial.Kinetic.Gas.forecast,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.ProperRound.density,
+      `SymmetryOrder.Radial.ProperRound.work,
+      `SymmetryOrder.Radial.Kinetic.Gas.scale_law]),
+    (`SymmetryOrder.Radial.ScalarCycle.solution, #[
+      `SymmetryOrder.Radial.ScalarCycle.gap,
+      `SymmetryOrder.Radial.ScalarCycle.same,
+      `SymmetryOrder.Radial.ScalarCycle.variation_gap,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.ProperRound.work,
+      `SymmetryOrder.Radial.Frame.Separated.transport]),
+    (`SymmetryOrder.Radial.ScalarCycle.erasure, #[
+      `SymmetryOrder.Radial.ScalarCycle.gap,
+      `SymmetryOrder.Radial.ScalarCycle.whole,
+      `SymmetryOrder.Radial.ScalarCycle.top,
+      `SymmetryOrder.Radial.ProperRound.variation]),
+    (`SymmetryOrder.Radial.Directions.panel, #[
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Rods.Motion.mass,
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.EinsteinInput.energy]),
+    (`SymmetryOrder.Radial.Rods.Motion.read, #[
+      `SymmetryOrder.Radial.Rods.Motion.mass,
+      `SymmetryOrder.Radial.Rods.Motion.U,
+      `SymmetryOrder.Radial.Rods.Motion.Q,
+      `SymmetryOrder.Radial.Rods.Motion.correction]),
+    (`SymmetryOrder.Radial.Surface.Tracked.shape, #[
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Surface.hawking,
+      `SymmetryOrder.Radial.Surface.Reference.moving]),
+    (`SymmetryOrder.Radial.Closed.World.trialAt, #[
+      `SymmetryOrder.Radial.Closed.World.mix,
+      `SymmetryOrder.Radial.Closed.World.spaceMass,
+      `SymmetryOrder.Radial.Closed.World.tideMass]),
     (`SymmetryOrder.Radial.EinsteinInput.within, #[
       `SymmetryOrder.Radial.EinsteinInput.energy,
       `SymmetryOrder.Radial.EinsteinInput.reports,
