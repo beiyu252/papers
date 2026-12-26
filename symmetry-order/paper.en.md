@@ -2,7 +2,7 @@
 
 **Gravitational binding, conservation and formal proofs in Lean**
 
-Preprint · Second edition · 26 December 2026 · Not peer reviewed
+Preprint · Version 2.1 · 26 December 2026 · Not peer reviewed
 
 ### Abstract
 
@@ -19,7 +19,7 @@ $$
 
 The identity allows positive infinity. Conservation at every scale makes the right-hand side independent of time, so the conserved energy includes gravitational binding. Finiteness is equivalent to boundedness of $sD_t(s)$ at large scales. A nonzero reading at one positive scale detects strict positivity. The tests extend to arbitrary sequences of scales tending to infinity, with a sharp error coefficient.
 
-A noncompact positive-density solution, flat vacuum and a closed universe delimit finiteness, strict positivity and uniqueness of calibration. We report Lean kernel replay and link the results to their proofs. The quantum and gravitational models have separate physical premises. No dynamics of quantum gravity is assumed.
+A noncompact positive-density solution, flat vacuum and a closed universe delimit finiteness, strict positivity and uniqueness of calibration. Under uniform dilation of a fixed spherical profile, finite mass limits at all times imply proportionality to size. With a common proper time, radial and tangential null inequalities on a regular end give opposite sign bounds and together force a zero limit. We report Lean kernel replay for the distinct quantum and gravitational models.
 
 **Keywords**　symmetry–order conservation, group averaging, quantum channels, quasi-local mass, gravitational binding, formal verification
 
@@ -42,6 +42,8 @@ General relativity distinguishes quasi-local mass, boundary energy and global qu
 In the quantum part, completely positive trace-preserving maps include noisy processes to be tested. In the geometric part we use signature $(-,+,+,+)$, set the speed of light to one and write $G$ for Newton's constant. The parameter $c$ always refers to detector response. A fixed space means that proper lengths in every spatial direction are fixed in common material coordinates. Local clock rates may vary with time.
 
 An isolated whole includes the relevant matter and gravity, with no external drive or exchange of energy with an exterior. This includes a whole space without boundary. Finiteness of mass is deliberately left open.
+
+Appendix D separates probe length, physical size and actual expansion. It tests two preparations for one observable and derives mass relations on moving slices.
 
 ---
 
@@ -150,7 +152,7 @@ $$
 
 Keeping finitely many columns yields a finite-rank operator. The omitted operator norm is at most the square root of the sum of squared norms of the remaining columns. Thus $A$ is compact. Restrict the operator to the orthogonal complement of a maximal orthonormal family of eigenvectors. A nonzero restriction would supply a further eigenvector by compactness, a contradiction. We may therefore take a complete eigenbasis. Expansion of the diagonal and rearrangement of nonnegative sums give $\sum_j p_j=1$. Only the nonzero eigenvalues need to be enumerated by natural numbers. The kernel may be nonseparable.
 
-**Uniqueness of the operator.** For $c\ge0$, assign the scalar $(1+cp^2)^{-1/2}$ to each eigenspace. This gives a positive solution $B$ of $B^2(I+cA^2)=I$. Any positive solution commutes with its square and takes the same positive square root on each spectral subspace. Thus $B$ is unique. Both $Y_c=AB$ and $A^{3/2}$ are independent of coordinates. See [compactness](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85), [uniqueness of the positive root](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116) and the [operator theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30).
+**Uniqueness of the operator.** For $c\ge0$, assign the scalar $(1+cp^2)^{-1/2}$ to each eigenspace. This gives a positive solution $B$ of $B^2(I+cA^2)=I$. Any positive solution commutes with its square and takes the same positive square root on each spectral subspace. Thus $B$ is unique. Both $Y_c=AB$ and $A^{3/2}$ are independent of coordinates. See [compactness](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85), [uniqueness of the positive root](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116) and the [operator theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30).
 
 **Strong continuity.** Represent a Hilbert–Schmidt operator $T$ by its square-summable columns $(Tb_j)_j$. Parseval's identity and interchange of two nonnegative sums show that adjoints, change of basis and unitary conjugation preserve the squared column norm. Strong continuity of $U_g$ makes every $U_gTU_g^\dagger b_j$ continuous. Finite-column approximation gives weak continuity in the column space. Strong continuity follows from
 
@@ -158,7 +160,7 @@ $$
 \|V_gT-V_hT\|_2^2=2\|T\|_2^2-2\operatorname{Re}\langle V_gT,V_hT\rangle_2 .
 $$
 
-We can now integrate in the column space and apply the result to any vector. The [continuity proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78) and the [Haar theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) connect this construction to Eqs. (1) and (2). The result holds without a fixed finite-dimensional truncation.
+We can now integrate in the column space and apply the result to any vector. The [continuity proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78) and the [Haar theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) connect this construction to Eqs. (1) and (2). The result holds without a fixed finite-dimensional truncation.
 
 ---
 
@@ -180,7 +182,7 @@ Here $p_1>\cdots>p_d\ge0$, $\sum_i p_i=1$. One choice is $p_i=2(d+1-i)/[d(d+1)]$
 2. There is a unitary matrix $U$ such that for every $X$ we have $\mathcal E(X)=UXU^\dagger$.
 3. For every $c'\ge0$ the channel preserves $F_{c'}$ on every density matrix.
 
-For each $c>4/3$ a qubit channel and a choice of Eq. (5) satisfy the first condition but violate the second. Thus $[0,4/3]$ is the exact range valid uniformly over these designs. See the [Lean test](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) and the [proof in an arbitrary orthonormal basis](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72).
+For each $c>4/3$ a qubit channel and a choice of Eq. (5) satisfy the first condition but violate the second. Thus $[0,4/3]$ is the exact range valid uniformly over these designs. See the [Lean test](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) and the [proof in an arbitrary orthonormal basis](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72).
 
 ### 4.1　The scalar estimate behind majorization
 
@@ -312,7 +314,7 @@ $$
 \tag{12}
 $$
 
-Our diamond norm has no factor of $1/2$. It is the supremum of the induced trace norm over arbitrary finite ancillas [10]. The result takes bounds on the three errors as given. It does not include the statistical cost of estimating a spectral function from finitely many copies. The constants depend on dimension and spectral gap. For a small gap the bound may reduce to 2. See the [Lean error theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) and the [proof of Eq. (12)](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91).
+Our diamond norm has no factor of $1/2$. It is the supremum of the induced trace norm over arbitrary finite ancillas [10]. The result takes bounds on the three errors as given. It does not include the statistical cost of estimating a spectral function from finitely many copies. The constants depend on dimension and spectral gap. For a small gap the bound may reduce to 2. See the [Lean error theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) and the [proof of Eq. (12)](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91).
 
 ### 7.1　Controlling the defect of unitality
 
@@ -447,7 +449,7 @@ $$
 \langle n\rangle_N=\frac{N}{1-2^{-N}}\longrightarrow\infty.
 $$
 
-The infinite superposition is still normalizable and has infinite mean excitation. Only measured energy differences enter. The ground state of this device supplies no absolute zero for the universe. See the [two-level example](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116) and the [unbounded excitation example](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114).
+The infinite superposition is still normalizable and has infinite mean excitation. Only measured energy differences enter. The ground state of this device supplies no absolute zero for the universe. See the [two-level example](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116) and the [unbounded excitation example](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114).
 
 ### 10.3　Limits of general reversible transport
 
@@ -492,7 +494,7 @@ The first integral is dimensionless, the second has units of length. Nonnegative
 
 ### 11.2　Fixed space and conservation of the sum
 
-Write $D=D_S+D_O$. The [pointwise identity](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98) and its [integrated form](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27) allow direct accumulation of the squared response norm without storing both curves. If the spatial metric is fixed in material coordinates, so are $A,B$ and the proper volume element. Every finite reading and any finite $J_S+J_O$ are then constant. For divergent integrals we have equality only in the extended reals. The bounded encoding $H(v)=v/(1+v)$, $H(\infty)=1$ is exactly invertible, although finite precision near saturation makes tail sizes hard to resolve.
+Write $D=D_S+D_O$. The [pointwise identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98) and its [integrated form](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27) allow direct accumulation of the squared response norm without storing both curves. If the spatial metric is fixed in material coordinates, so are $A,B$ and the proper volume element. Every finite reading and any finite $J_S+J_O$ are then constant. For divergent integrals we have equality only in the extended reals. The bounded encoding $H(v)=v/(1+v)$, $H(\infty)=1$ is exactly invertible, although finite precision near saturation makes tail sizes hard to resolve.
 
 ---
 
@@ -506,7 +508,7 @@ $$
 
 **Inputs.** The proper radial coordinate runs over $[0,\infty)$. At the center $r(0)=0$ and $q(0)=1$, where $q=dr/d\xi$. Both functions are continuous. On the positive half-line require $r>0$, $q>0$ and $q^2>2/3$, with the local differentiability used below. The matter density satisfies $\epsilon\ge0$. The normal and radial field equations are $G_{nn}=8\pi G\epsilon$ and $G_{11}=0$. We assume no finite volume integral, asymptotic flatness or timelike Killing field.
 
-Lean expresses $q$ as a continuously differentiable function of $x=r^3$ on $x>0$. Frame calculations also use local differentiability of $N$ and its radial logarithmic derivative. The slope bound and the mean value theorem make $r$ strictly increasing and unbounded. Continuity then gives every positive radius, allowing a global change of radial variable. See [coverage](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64) and [coordinate agreement](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62).
+Lean expresses $q$ as a continuously differentiable function of $x=r^3$ on $x>0$. Frame calculations also use local differentiability of $N$ and its radial logarithmic derivative. The slope bound and the mean value theorem make $r$ strictly increasing and unbounded. Continuity then gives every positive radius, allowing a global change of radial variable. See [coverage](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64) and [coordinate agreement](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62).
 
 ### 12.1　Local curvature determines a mass profile
 
@@ -527,7 +529,7 @@ rk_T'=3(A-k_T).
 \tag{21}
 $$
 
-Both the [curvature](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92) and [Einstein tensor](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) calculations differentiate the metric coefficients. The [mass derivative](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74) follows from the component equations. At this point $m$ is a geometric quantity on a sphere. Section 13 establishes its relation to an independently calibrated reading.
+Both the [curvature](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92) and [Einstein tensor](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) calculations differentiate the metric coefficients. The [mass derivative](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74) follows from the component equations. At this point $m$ is a geometric quantity on a sphere. Section 13 establishes its relation to an independently calibrated reading.
 
 ---
 
@@ -544,9 +546,9 @@ p_T=\frac12\epsilon v^2 .
 \tag{22}
 $$
 
-Since $v^2<1/4$, the dominant energy condition holds. Nonnegative density is a matter assumption. Positivity of an information intensity gives no sign for the matter. See the [radial equation](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114), [transverse pressure](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51) and [energy condition](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102).
+Since $v^2<1/4$, the dominant energy condition holds. Nonnegative density is a matter assumption. Positivity of an information intensity gives no sign for the matter. See the [radial equation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114), [transverse pressure](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51) and [energy condition](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102).
 
-For fixed spatial geometry the right side of Eq. (22) is fixed. Normalize a continuous central clock by $N(t,0)=1$. The difference of $\log N$ at two times has zero spatial derivative and zero central value. The mean value theorem gives equality. The [central-clock proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156) is specific to this model. Energy recovery below does not require this normalization in advance.
+For fixed spatial geometry the right side of Eq. (22) is fixed. Normalize a continuous central clock by $N(t,0)=1$. The difference of $\log N$ at two times has zero spatial derivative and zero central value. The mean value theorem gives equality. The [central-clock proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156) is specific to this model. Energy recovery below does not require this normalization in advance.
 
 ### 12.3　Where gravitational binding enters
 
@@ -565,7 +567,7 @@ E+B_{\mathrm{bind}}=E_{\mathrm{prop}},\qquad
 E\le E_{\mathrm{prop}}\le q_*^{-1}E,\qquad E=\lim_{R\to\infty}m(R).
 $$
 
-Nonnegative addition remains valid even for infinite values. Subtract only once $E$ is finite. Gravity then contributes $-B_{\mathrm{bind}}$ relative to the proper matter sum. This is a global relation on the specified slices and requires no prescription for a local gravitational energy density in general spacetimes. See the [finite ball](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60) and [whole-space identity](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71).
+Nonnegative addition remains valid even for infinite values. Subtract only once $E$ is finite. Gravity then contributes $-B_{\mathrm{bind}}$ relative to the proper matter sum. This is a global relation on the specified slices and requires no prescription for a local gravitational energy density in general spacetimes. See the [finite ball](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60) and [whole-space identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71).
 
 ---
 
@@ -598,7 +600,7 @@ $$
 
 Equation (23) is an inversion. The next section asks why independent experiments require precisely this calibration. At $m=0$, the circular speed $v$ vanishes and a full-turn ratio is unavailable. Equation (30) supplies a tidal reading there.
 
-The Lean proofs of the [phase rate](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69), [complete turn](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94) and [existence of a trajectory](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113) check the differential equation, accumulated angle and realizability separately. A final orientation measured only modulo $2\pi$ is outside this protocol.
+The Lean proofs of the [phase rate](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69), [complete turn](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94) and [existence of a trajectory](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113) check the differential equation, accumulated angle and realizability separately. A final orientation measured only modulo $2\pi$ is outside this protocol.
 
 ---
 
@@ -625,7 +627,7 @@ $$
 
 Fix $M$, let $L\to\infty$ and read at $r=3L$. The squeeze and the second condition give $g(M)=M$. Now fix $r$ and let $M\downarrow0$. The third condition gives $F(r,1)=0$. Hence on the physical domain $1/2<w\le1$ we uniquely obtain $F(r,w)=r(1-w)/(3G)$. This function also satisfies all three requirements.
 
-The comparison uses independently prepared solutions. The preparation parameter $L$ carries no assumption of mass conservation along a time evolution. See the [construction of standards](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30), [inertial bounds](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97), [positive-mass calibration](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56), [zero point](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63) and [existence of an instrument](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159). This calibrates readings at finite positions. A rule for extending them to an entire space is still needed.
+The comparison uses independently prepared solutions. The preparation parameter $L$ carries no assumption of mass conservation along a time evolution. See the [construction of standards](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30), [inertial bounds](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97), [positive-mass calibration](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56), [zero point](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63) and [existence of an instrument](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159). This calibrates readings at finite positions. A rule for extending them to an entire space is still needed.
 
 ---
 
@@ -637,14 +639,14 @@ Let $\ell(\xi)$ denote a choice of readings along the radius. The choice between
 
 **Instrument limit.** For every admissible instrument and every admissible arrangement, $\ell(\xi)\to M$ for a real number $M$. On noncompact spherical spaces we adopt this common radial limit as the extension rule for the total reading.
 
-The definition uses no $D$, matter volume integral or conservation in time. One must establish existence of arrangements to avoid a vacuous universal quantifier. The [existence theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45) supplies one at every positive distance. By [station equivalence](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73) and Eqs. (20), (23) and (30), every admissible reading equals the same $m(r(\xi))$. Consequently
+The definition uses no $D$, matter volume integral or conservation in time. One must establish existence of arrangements to avoid a vacuous universal quantifier. The [existence theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45) supplies one at every positive distance. By [station equivalence](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73) and Eqs. (20), (23) and (30), every admissible reading equals the same $m(r(\xi))$. Consequently
 
 $$
 \mathcal R_t(M)\quad\Longleftrightarrow\quad
 M\ge0\quad\land\quad E_t=M<\infty .
 $$
 
-Here $E_t$ is the extended nonnegative integral of Section 12.3. The [real reading theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) follows by uniqueness of limits. If $E_t=+\infty$, every arrangement diverges to positive infinity and none gives a real value.
+Here $E_t$ is the extended nonnegative integral of Section 12.3. The [real reading theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) follows by uniqueness of limits. If $E_t=+\infty$, every arrangement diverges to positive infinity and none gives a real value.
 
 ### 13.3　Endpoint terms and measurement conditions
 
@@ -656,7 +658,7 @@ $$
 =\left.\frac{d}{d\lambda}\right|_0\mathcal A(z_\lambda).
 $$
 
-The [variation lemma](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24) proves equivalence of having any given derivative on the two sides. For a fixed physical solution and fixed physical boundary conditions the local geometry, standards and readings are unchanged. This argument excludes changes of physical boundary conditions. The energy zero comes from the experimental calibration.
+The [variation lemma](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24) proves equivalence of having any given derivative on the two sides. For a fixed physical solution and fixed physical boundary conditions the local geometry, standards and readings are unchanged. This argument excludes changes of physical boundary conditions. The energy zero comes from the experimental calibration.
 
 ---
 
@@ -697,7 +699,7 @@ $$
 
 Removing $q$ gives the same coefficient times $E_{\mathrm{prop}}$. For a finite system the difference of the scale integrals thus gives that coefficient times the magnitude of the binding energy. This route uses a geometric weight. The total intensity limit below needs no such additional detector weight.
 
-**Proof structure.** [Agreement of the four readings](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) combines the [station limit](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113), [weighted integral](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155) and [scale limits](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208). Sections 14.2 and 15.1 prove the finite and unbounded cases respectively. Everything to this point concerns a single time. No comparison of energies across times has been used.
+**Proof structure.** [Agreement of the four readings](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) combines the [station limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113), [weighted integral](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155) and [scale limits](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208). Sections 14.2 and 15.1 prove the finite and unbounded cases respectively. Everything to this point concerns a single time. No comparison of energies across times has been used.
 
 ---
 
@@ -726,11 +728,11 @@ $$
 =\int_0^\infty\frac{M^2}{t^2+M^2}\,dt=\frac{\pi M}{2}.
 $$
 
-If $M=0$, the profile vanishes identically. Restoring the factor gives $\lim sD_O=2\sqrt2\pi^2 GM/3$. See the [vanishing correction](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191), [kernel integral](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39) and [reference limit](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119).
+If $M=0$, the profile vanishes identically. Restoring the factor gives $\lim sD_O=2\sqrt2\pi^2 GM/3$. See the [vanishing correction](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191), [kernel integral](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39) and [reference limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119).
 
 ### 14.3　Why measuring the sum suffices
 
-For finite mass, $A\ge0$, $q\ge q_*$ and Section 14.1 imply that $A$ is integrable in proper volume. Pointwise, $s^{-2}\Phi(s^2 A)\to0$ with majorant $A/2$, so $sD_S(s)\to0$. This [vanishing invariant term](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164) gives the same large-scale coefficient for the total and the order term. If $M$ is unbounded, it will suffice to prove $sD_O(s)\to\infty$, since adding the nonnegative invariant term preserves this limit.
+For finite mass, $A\ge0$, $q\ge q_*$ and Section 14.1 imply that $A$ is integrable in proper volume. Pointwise, $s^{-2}\Phi(s^2 A)\to0$ with majorant $A/2$, so $sD_S(s)\to0$. This [vanishing invariant term](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164) gives the same large-scale coefficient for the total and the order term. If $M$ is unbounded, it will suffice to prove $sD_O(s)\to\infty$, since adding the nonnegative invariant term preserves this limit.
 
 ---
 
@@ -766,7 +768,7 @@ $$
 
 The last step only uses $R\ge T$. For any target $n$ the bound holds for all sufficiently large $k$. Hence $sD_O(s)\to+\infty$, completing the proof of Theorem 4.
 
-**Formal detail.** Lean lets $T$ grow with $k$, avoiding an estimate of the precise last crossing. The [last crossing](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78) and [integral lower bound](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127) use finite intervals. The [divergence proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152) passes to a nonnegative extended integral. This avoids interpreting a default integral value for a nonintegrable real function as a physical reading.
+**Formal detail.** Lean lets $T$ grow with $k$, avoiding an estimate of the precise last crossing. The [last crossing](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78) and [integral lower bound](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127) use finite intervals. The [divergence proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152) passes to a nonnegative extended integral. This avoids interpreting a default integral value for a nonintegrable real function as a physical reading.
 
 ---
 
@@ -781,7 +783,7 @@ M<\infty\quad\Longleftrightarrow\quad
 \tag{25}
 $$
 
-The total version of Eq. (24) adds the equivalent test $D(s)=O(s^{-1})$. Write $\mathcal B(D)$ for this tail condition. There exist $s_0>0$ and finite $b$ such that whenever $s\ge s_0$, $sD(s)\le b$. A finite limit is eventually bounded. Conversely, Section 15.1 implies divergence of the scaled reading whenever mass is unbounded. See the [finiteness tests](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70).
+The total version of Eq. (24) adds the equivalent test $D(s)=O(s^{-1})$. Write $\mathcal B(D)$ for this tail condition. There exist $s_0>0$ and finite $b$ such that whenever $s\ge s_0$, $sD(s)\le b$. A finite limit is eventually bounded. Conversely, Section 15.1 implies divergence of the scaled reading whenever mass is unbounded. See the [finiteness tests](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70).
 
 **Constraints across scales.** For $0<s\le t$, compare the pointwise responses in Eq. (3) first and integrate over both channels to get
 
@@ -796,7 +798,7 @@ D(s_*)\ne0\ \Longleftrightarrow\ E>0\
 \Longleftrightarrow\ \exists\,\xi>0,\ \epsilon(\xi)>0 .
 $$
 
-This tests the sign and allows infinity. Both the [scale constraints](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50) and [visibility test](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29) concern the sum.
+This tests the sign and allows infinity. Both the [scale constraints](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50) and [visibility test](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29) concern the sum.
 
 **A volume test.** Set $V(b)=\operatorname{Vol}\{x:B(x)>b\}$ and $z=s^{-2}$. Layer integration gives
 
@@ -805,7 +807,7 @@ $$
 \int_0^\infty\frac{2zt\,V(zt)}{(1+t^2)^2}\,dt .
 $$
 
-If $J_O<\infty$, then $b^{3/2}V(b)\le J_O/\kappa$ controls large thresholds. Boundedness of $bV(b)$ near zero now gives a global bound $bV(b)\le C$. Substitution on the right gives $C\pi/2$ as an upper bound. Use the left side for the converse. Thus under this hypothesis finiteness of energy is equivalent to $\limsup_{b\downarrow0}bV(b)<\infty$. See the [superlevel-set criterion](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50).
+If $J_O<\infty$, then $b^{3/2}V(b)\le J_O/\kappa$ controls large thresholds. Boundedness of $bV(b)$ near zero now gives a global bound $bV(b)\le C$. Substitution on the right gives $C\pi/2$ as an upper bound. Use the left side for the converse. Thus under this hypothesis finiteness of energy is equivalent to $\limsup_{b\downarrow0}bV(b)<\infty$. See the [superlevel-set criterion](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50).
 
 ---
 
@@ -822,7 +824,7 @@ E_t=\lim_{s\to\infty}C_GsD_t(s)
 =\lim_{s\to\infty}C_GsD_{t_0}(s)=E_{t_0}.
 $$
 
-The outer equalities are single-time results. The middle equality uses only the sum of the two curvature responses in common units. The components need not be conserved separately. No time derivative is exchanged with a limit at infinity. In fact agreement at all sufficiently large scales for each $t$ suffices. See the [proof for the unsplit squared norm](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68).
+The outer equalities are single-time results. The middle equality uses only the sum of the two curvature responses in common units. The components need not be conserved separately. No time derivative is exchanged with a limit at infinity. In fact agreement at all sufficiently large scales for each $t$ suffices. See the [proof for the unsplit squared norm](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68).
 
 Section 15.2 equates the reference bound with $E_{t_0}<\infty$. Section 13.2 then forces the reported real value to equal this number and supplies at least one instrument arrangement. The nonzero test gives positivity. Section 12.3 ensures finiteness of both terms in the following identity at every time,
 
@@ -832,9 +834,9 @@ M=E_{\mathrm{prop},t}-B_{\mathrm{bind},t}
 -\int_{\Sigma_t}(1-q_t)\epsilon_t\,dV_t .
 $$
 
-The conserved real number includes the negative binding contribution. No separate conservation law for proper matter energy or binding was imposed. The [metric theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) gives both extended and real conclusions. The [finite balance identity](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66) justifies subtraction.
+The conserved real number includes the negative binding contribution. No separate conservation law for proper matter energy or binding was imposed. The [metric theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) gives both extended and real conclusions. The [finite balance identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66) justifies subtraction.
 
-**How fixed space provides the premise.** In a common proper-distance coordinate fix $r_t^2=r_{t_0}^2$. Positive radii give $r_t=r_{t_0}$ and uniqueness of differentiation gives $q_t=q_{t_0}$. The spatial curvature and volume in Eqs. (17) and (18) are fixed, so $D_t=D_{t_0}$. The [static implication](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) stops here. It uses neither equality of energy nor stationarity of the lapse. For fixed space, Eq. (20) also fixes the enclosed mass directly. The scale argument identifies that same quantity from the observable sum and permits the weaker comparison of Section 15.5.
+**How fixed space provides the premise.** In a common proper-distance coordinate fix $r_t^2=r_{t_0}^2$. Positive radii give $r_t=r_{t_0}$ and uniqueness of differentiation gives $q_t=q_{t_0}$. The spatial curvature and volume in Eqs. (17) and (18) are fixed, so $D_t=D_{t_0}$. The [static implication](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) stops here. It uses neither equality of energy nor stationarity of the lapse. For fixed space, Eq. (20) also fixes the enclosed mass directly. The scale argument identifies that same quantity from the observable sum and permits the weaker comparison of Section 15.5.
 
 ---
 
@@ -855,7 +857,7 @@ $$
 \beta(\tau)=vq\tau/r,\qquad \tau_*=2\pi r/(\Gamma v).
 $$
 
-Substitution in the free-motion and transport equations gives a complete turn. Whenever $E>0$, monotonicity ensures such records at every sufficiently large radius. See [connection invariance](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34), [trajectory construction](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68) and [existence of distant records](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45).
+Substitution in the free-motion and transport equations gives a complete turn. Whenever $E>0$, monotonicity ensures such records at every sufficiently large radius. See [connection invariance](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34), [trajectory construction](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68) and [existence of distant records](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45).
 
 Thus for each $M>0$, $\mathcal G(M)\Longleftrightarrow\forall t,\ \mathcal R_t(M)$. The reverse direction uses the nonvacuity just proved. The forward direction uses uniqueness of the limit of actual records and Section 15.3. Hence
 
@@ -864,9 +866,9 @@ $$
 \ \Longleftrightarrow\ \mathcal B(D_{t_0})\ \land\ D_{t_0}(s_*)\ne0 .
 $$
 
-If the tail bound fails, records exist and all diverge. Flat vacuum has no forward free circular turn. Neither case reports a positive real number. See the [complete-turn theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90).
+If the tail bound fails, records exist and all diverge. Flat vacuum has no forward free circular turn. Neither case reports a positive real number. See the [complete-turn theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90).
 
-**Realization in coordinate time.** With real time and a continuous normalized central clock, Section 12.2 supplies a common $N(\xi)$. For any starting time $t_i$ take $t(\tau)=t_i+\Gamma\tau/N(\xi)$, which increases strictly. The [coordinate-time theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) verifies this realization separately.
+**Realization in coordinate time.** With real time and a continuous normalized central clock, Section 12.2 supplies a common $N(\xi)$. For any starting time $t_i$ take $t(\tau)=t_i+\Gamma\tau/N(\xi)$, which increases strictly. The [coordinate-time theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) verifies this realization separately.
 
 ---
 
@@ -903,7 +905,7 @@ $$
 
 Thus equal energies are equivalent to a vanishing scaled difference along one such sequence, and then along every such sequence. The Plummer metrics of Appendix A.1 with $a=16G$ and $a=32G$ report 1 and 2. Taking $e_n=|X_t(n)-X_{t_0}(n)|$ gives $e_n\to1/C_G$, so $C_G$ cannot be decreased. A finite prefix alone cannot test the limiting condition.
 
-Lean checks [sampled conservation](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98), [finiteness](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36), [stability](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78), the [error limit](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155) and the [equality case](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) separately.
+Lean checks [sampled conservation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98), [finiteness](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36), [stability](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78), the [error limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155) and the [equality case](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) separately.
 
 ---
 
@@ -938,7 +940,7 @@ T(R)\ge\frac{8\pi^2}{3\sqrt{1+2\sqrt2}}
 \tag{27}
 $$
 
-Thus $m(R)=o(R)$. Compactness, orbital speed and precession per revolution tend to zero. This estimate cannot be improved to $m(R)=O(1)$ in general. Time conservation propagates finiteness of a known information integral. The initial value itself still needs to be checked. See the [uniform tail](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178), [compactness decay](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73) and [consequences across times](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75).
+Thus $m(R)=o(R)$. Compactness, orbital speed and precession per revolution tend to zero. This estimate cannot be improved to $m(R)=O(1)$ in general. Time conservation propagates finiteness of a known information integral. The initial value itself still needs to be checked. See the [uniform tail](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178), [compactness decay](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73) and [consequences across times](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75).
 
 ### 16.2　Changing the response function
 
@@ -950,7 +952,7 @@ $$
 \int_\Sigma a_j^{\nu/2}\,dV_h .
 $$
 
-Here $D_{j,L}$ uses $L$ in Eq. (18). Substitute $v=s^2a_j$ to obtain the formula. The logarithmic scale integral selects $\nu=3$ and the ordinary scale integral selects $\nu=2$. On a space of infinite volume these impose distinct integrability conditions. See the [Mellin integral proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103).
+Here $D_{j,L}$ uses $L$ in Eq. (18). Substitute $v=s^2a_j$ to obtain the formula. The logarithmic scale integral selects $\nu=3$ and the ordinary scale integral selects $\nu=2$. On a space of infinite volume these impose distinct integrability conditions. See the [Mellin integral proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103).
 
 ---
 
@@ -976,7 +978,7 @@ $$
 
 Yet $m(r)\sim r/[32G\log(r/a)]\to\infty$. Also $d\log N/dx=(\lambda/2)\,d\log L/dx+2u_r^2/[x(1-2u_r)]$, with integrable remainder. Thus $N\sim C L^{\lambda/2}$. No constant rescaling normalizes the lapse at infinity. $\square$
 
-**One instrument on two metrics.** The integrand bound for Eq. (26) gives $\sup_{s>0}D(s)\le (J_S+J_O)/\kappa<\infty$. Nevertheless $sD(s)\to+\infty$. Compare this metric with the finite one in Appendix A.1. Any common calibrated gyroscope admits complete turns at all sufficiently large distances in both. All readings diverge here and tend to $a/(16G)$ there. See the [unbounded metric](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99), [spatial completeness](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39) and [paired experiments](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25).
+**One instrument on two metrics.** The integrand bound for Eq. (26) gives $\sup_{s>0}D(s)\le (J_S+J_O)/\kappa<\infty$. Nevertheless $sD(s)\to+\infty$. Compare this metric with the finite one in Appendix A.1. Any common calibrated gyroscope admits complete turns at all sufficiently large distances in both. All readings diverge here and tend to $a/(16G)$ there. See the [unbounded metric](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99), [spatial completeness](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39) and [paired experiments](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25).
 
 ![Figure 4　Mass and compactness in Eq. (28). The horizontal variable h is the base-ten logarithm of r/a. Mass grows while compactness tends to zero.](figures/tail.svg)
 
@@ -1001,11 +1003,11 @@ $$
 \lim_j a^2B(x_j)=\frac{2\sqrt2\lambda}3=\frac{\sqrt2}{24}.
 $$
 
-Here $A(x_j)$ denotes the intensity at dimensionless radius $x_j$. In the gaps choose $y_j=9R_j$. Then $A(y_j)=0$ and $a^2 B(y_j)=O(y_j^{-3})$. Thus neither local intensity has a limit at infinity. See the [two subsequences](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67) and the [pointwise counterexample](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83).
+Here $A(x_j)$ denotes the intensity at dimensionless radius $x_j$. In the gaps choose $y_j=9R_j$. Then $A(y_j)=0$ and $a^2 B(y_j)=O(y_j^{-3})$. Thus neither local intensity has a limit at infinity. See the [two subsequences](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67) and the [pointwise counterexample](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83).
 
 ### 17.2　Why integrated tails still vanish
 
-On each layer $f'$ is bounded by a constant times $R_j^2$, so both $a^2A$ and $a^2B$ are uniformly bounded. Its proper volume is $O(a^3R_j^2 h_j)=O(a^3d_j)$. Since $\sum_j d_j=1$, the layers have finite total contributions to both logarithmic integrals. In the distant gaps the integrals are bounded by a constant times $\int_1^\infty x^{-5/2}\,dx$. Thus the [all-scale information is finite](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106).
+On each layer $f'$ is bounded by a constant times $R_j^2$, so both $a^2A$ and $a^2B$ are uniformly bounded. Its proper volume is $O(a^3R_j^2 h_j)=O(a^3d_j)$. Since $\sum_j d_j=1$, the layers have finite total contributions to both logarithmic integrals. In the distant gaps the integrals are bounded by a constant times $\int_1^\infty x^{-5/2}\,dx$. Thus the [all-scale information is finite](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106).
 
 This is consistent with Eq. (26), which integrates over the exterior before taking a supremum over detector scales. The total volume occupied by distant peaks can vanish while peak heights remain bounded away from zero. Section 14.2 uses integrability of the mass derivative, which is why the recovery formula still applies to this profile.
 
@@ -1046,7 +1048,7 @@ $$
 
 At $t=0$, $F_\chi$ is independent of $\chi$. Differentiate the second equation in $t$. The third gives $F_t=-(\delta/a)\cos\chi\,F$ on the initial slice. Interchanging mixed derivatives now makes $\cos\chi\,F_\chi+\sin\chi\,F$ independent of $\chi$ there. Differentiating once more in space gives $\cos\chi\,F=0$. The time component vanishes on an open part of the slice, precluding an everywhere timelike field.
 
-The [necessary components](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68) follow from the full four-dimensional Killing equation without assuming a spherically symmetric candidate. See also the [direct obstruction](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98), [global space](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30) and [metric component equations](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74).
+The [necessary components](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68) follow from the full four-dimensional Killing equation without assuming a spherically symmetric candidate. See also the [direct obstruction](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98), [global space](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30) and [metric component equations](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74).
 
 ---
 
@@ -1066,13 +1068,13 @@ $$
 T_{\mu\nu}=a^2\Lambda\,\partial_\mu Y\cdot\partial_\nu Y-3C_0 g_{\mu\nu}.
 $$
 
-Since $Y$ is time independent, $T(n,n)=3C_0$ and the mixed normal-spatial components vanish. Along each unit spatial direction the pressure is $\Lambda-3C_0=C_0(-3+2/N)$. This gives precisely the stresses needed in Section 18. The [internal field equations](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71) and the [stress variation](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77) are checked separately.
+Since $Y$ is time independent, $T(n,n)=3C_0$ and the mixed normal-spatial components vanish. Along each unit spatial direction the pressure is $\Lambda-3C_0=C_0(-3+2/N)$. This gives precisely the stresses needed in Section 18. The [internal field equations](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71) and the [stress variation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77) are checked separately.
 
 ### 18.2　Relation to global calibration
 
 The constrained field and metric are consistent with each other. This tests logical compatibility. We claim neither perturbative stability nor a model of the actual matter content of the universe.
 
-For the uniqueness question alone one may set $\delta=0$, so $N=1$. With the unconstrained Lagrangian $\mathcal L=-a^2 C_0 X$ the same map gives $\epsilon=3C_0$ and $p=-C_0$. The [constant-lapse variant](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67) retains the same spatial curvature and information curves. This separates two questions. Does fixed space force time-translation symmetry? Do the available instrument standards select a unique total on the universe?
+For the uniqueness question alone one may set $\delta=0$, so $N=1$. With the unconstrained Lagrangian $\mathcal L=-a^2 C_0 X$ the same map gives $\epsilon=3C_0$ and $p=-C_0$. The [constant-lapse variant](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67) retains the same spatial curvature and information curves. This separates two questions. Does fixed space force time-translation symmetry? Do the available instrument standards select a unique total on the universe?
 
 ---
 
@@ -1105,7 +1107,7 @@ All convex combinations of the first two prescriptions agree on standards and yi
 
 Put $V_*=\lim_{s\to\infty}s^3(D_S+D_O)$. Monotone convergence identifies it with the sum of the volumes where each channel is nonzero. Any nonempty cluster of Section 12 has $m>0$ at all sufficiently large radii, hence $k_T>0$ and at least one nonzero channel there. Thus $V_*=\infty$. Flat vacuum gives zero. Equation (29) gives $V_*=2\pi^2a^3$.
 
-Only when $V_*<\infty$, add $\alpha V_*^{1/3}/G$ to the order-channel expression in Eq. (24). Every $\alpha>0$ agrees with all cluster instruments and the flat zero, yet gives a different positive finite value $\alpha(2\pi^2)^{1/3}a/G$ on the sphere. The [agreement theorem](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26) and [nonuniqueness proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78) show that these requirements do not select $\alpha$.
+Only when $V_*<\infty$, add $\alpha V_*^{1/3}/G$ to the order-channel expression in Eq. (24). Every $\alpha>0$ agrees with all cluster instruments and the flat zero, yet gives a different positive finite value $\alpha(2\pi^2)^{1/3}a/G$ on the sphere. The [agreement theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26) and [nonuniqueness proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78) show that these requirements do not select $\alpha$.
 
 ![Figure 5　Enclosed mass, running maximum and cumulative variation from pole to pole. The curves separate beyond the equator. Ordinates are scaled by G/a.](figures/closed.svg)
 
@@ -1124,15 +1126,15 @@ $$
 p_T=\frac{\epsilon\,Gm}{2(r-2Gm)} .
 $$
 
-This is a smooth anisotropic stress solution with no radial energy flux. Both $J$ values are finite and constant, yet the exterior tidal calibration (30) gives $-\mu$. It violates the weak energy condition and cannot be realized by ordinary particles on circular orbits. Excluding it requires a matter restriction. See [flat vacuum](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45) and the [negative-mass stress solution](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135).
+This is a smooth anisotropic stress solution with no radial energy flux. Both $J$ values are finite and constant, yet the exterior tidal calibration (30) gives $-\mu$. It violates the weak energy condition and cannot be realized by ordinary particles on circular orbits. Excluding it requires a matter restriction. See [flat vacuum](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45) and the [negative-mass stress solution](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135).
 
 ### 20.2　A translation-invariant noncompact system
 
 Take the spacetime metric $-dt^2+dz^2+a^2d\Omega^2$, $z\in\mathbb R$. The principal sectional curvatures are $a^{-2},0,0$, giving $A=1/(3a^2)$ and $B=\sqrt2/(3a^2)$. The field equations give $\epsilon=C_0$, $p_z=-C_0$, $p_{\perp}=0$ with $C_0=1/(8\pi Ga^2)$. The angular identity map to the unit two-sphere with $\mathcal L=-a^2C_0 X/2$ realizes this stress. Space is complete and the dominant energy condition holds.
 
-Both intensities are positive constants, so both curves in Eq. (18) are infinite at every positive scale. The [complete cylinder](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69) shows that fixed geometry alone does not imply spatial integrability of information.
+Both intensities are positive constants, so both curves in Eq. (18) are infinite at every positive scale. The [complete cylinder](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69) shows that fixed geometry alone does not imply spatial integrability of information.
 
-Every intrinsic local scalar respecting translations is constant along $z$. More generally take a nonnegative translation-invariant measure on space. Split space into $[n,n+1)\times S^2$ for $n\in\mathbb Z$. Every slab has the same measure, so countable additivity forces a total of zero or infinity. Such a [measure](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119) cannot give a finite nonzero total for every fixed space. General nonlocal gravitational energy need not have this additivity.
+Every intrinsic local scalar respecting translations is constant along $z$. More generally take a nonnegative translation-invariant measure on space. Split space into $[n,n+1)\times S^2$ for $n\in\mathbb Z$. Every slab has the same measure, so countable additivity forces a total of zero or infinity. Such a [measure](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119) cannot give a finite nonzero total for every fixed space. General nonlocal gravitational energy need not have this additivity.
 
 **Scope of the examples.** Section 17 has no real instrument limit even with nonnegative matter, completeness, finite $J$ values and uniformly bounded readings. The negative example relaxes the matter sign. The cylinder tests countable additivity. Section 19 gives nonuniqueness on a compact space. Each example addresses its own hypotheses.
 
@@ -1160,7 +1162,7 @@ $$
 U_k=\{e:\exists\,i>k,\ A_i(e)>k\}.
 $$
 
-Locality makes $U_k$ open. Every finite prefix extends to a compact-source standard of mass greater than $k$. By correctness this extension belongs to $U_k$, so $U_k$ is dense. The Baire category theorem gives an element common to all $U_k$. Choosing successively later steps gives a subsequence tending to positive infinity. See [extension to a standard](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125), [diagonal selection](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73) and the [proof of Proposition 6](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87).
+Locality makes $U_k$ open. Every finite prefix extends to a compact-source standard of mass greater than $k$. By correctness this extension belongs to $U_k$, so $U_k$ is dense. The Baire category theorem gives an element common to all $U_k$. Choosing successively later steps gives a subsequence tending to positive infinity. See [extension to a standard](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125), [diagonal selection](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73) and the [proof of Proposition 6](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87).
 
 Both proofs realize smoothness, finite information and unbounded outputs on one solution. A procedure may be correct on compact sources while lacking a finite limit for some wider inputs. Section 15.5 uses an infinite sequence and gives no such universal guarantee.
 
@@ -1186,6 +1188,8 @@ First define the quantities separately. Curvature response gives $D_t$, local or
 
 The bound in Section 15.5 is no finite-sample confidence interval. It requires error control along an unbounded sequence of scales. Changing the matter model, dropping spherical symmetry or adopting another extension rule requires a new proof that the local calibration agrees with the scale limit. Conservation alone cannot supply that step.
 
+Appendix D shows why proportionality across similar static clusters does not prescribe evolution. Expansion also involves speed, pressure and flux. A conserved sum alone supplies no universal energy–size law.
+
 ---
 
 ### 21.4　An alternative matrix proof of Theorem 2
@@ -1199,11 +1203,11 @@ $$
 
 For $X=D,P_+$, Eq. (8) gives identical spectra and in particular equal purities. Trace preservation makes the trace on the right zero. The trace on the left is a sum of nonnegative squares, so every $Z_a=0$. Taking adjoints for these two self-adjoint inputs and combining the relations gives commutation of each $K_a^\dagger K_b$ with both $D$ and $P_+$.
 
-Commutation with the simple-spectrum $D$ forces a diagonal matrix. Commuting also with $P_+$, whose entries are all $1/d$, forces equal diagonal entries. Thus every $K_a^\dagger K_b$ is scalar. Choose a nonzero $K_a$. Then $K_a^\dagger K_a=\lambda I$ with $\lambda>0$, so division by $\sqrt\lambda$ gives a unitary. All $K_b$ are multiples of it and trace preservation gives the same unitary conjugation. See [Eq. (32)](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101), the [intertwining relations](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124) and the [commutant proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158).
+Commutation with the simple-spectrum $D$ forces a diagonal matrix. Commuting also with $P_+$, whose entries are all $1/d$, forces equal diagonal entries. Thus every $K_a^\dagger K_b$ is scalar. Choose a nonzero $K_a$. Then $K_a^\dagger K_a=\lambda I$ with $\lambda>0$, so division by $\sqrt\lambda$ gives a unitary. All $K_b$ are multiples of it and trace preservation gives the same unitary conjugation. See [Eq. (32)](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101), the [intertwining relations](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124) and the [commutant proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158).
 
 ### 21.5　What the formal proofs establish
 
-The quantum proofs begin with operator and Hilbert basis conditions or with finite complex matrices. For finite channels Lean starts with linearity, complete positivity and trace preservation. It applies the map to half of an unnormalized maximally entangled state, factors the positive matrix and [constructs a Kraus representation](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63). The [dilation proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72) and [matrix proof](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751) give separate derivations. The stability proof includes the trace norm estimate with finite ancillas and the supremum over ancilla dimensions.
+The quantum proofs begin with operator and Hilbert basis conditions or with finite complex matrices. For finite channels Lean starts with linearity, complete positivity and trace preservation. It applies the map to half of an unnormalized maximally entangled state, factors the positive matrix and [constructs a Kraus representation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63). The [dilation proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72) and [matrix proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751) give separate derivations. The stability proof includes the trace norm estimate with finite ancillas and the supremum over ancilla dimensions.
 
 The gravitational inputs are the metric functions, regularity, matter restrictions and field equation components of Section 12. The formalization checks frame differentiation, coordinate changes, nonnegative integrals, limits, local measurement equations and counterexamples. The choice of physical model, empirical adequacy of the instrument rules and interpretation of the common radial limit as total energy require physical judgment and experiments.
 
@@ -1265,29 +1269,29 @@ Names below are clickable declaration suffixes. Each points to a line in the pro
 
 | Section | Claim to inspect | Lean declaration |
 | --- | --- | --- |
-| 2–3 | Projection and quantum signal | [Density.HS.haar_signal](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) |
-| 4–6 | Three-state test | [Kraus.theorem2](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) |
-| 7–9 | Diamond-norm bound | [Kraus.theorem3](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) |
-| 11–12 | Metric to Einstein tensor | [MetricChart.einstein_eq](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) |
-| 13.1 | Instrument calibration | [Apparatus.measured](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151) |
-| 13.2 | Real instrument limit | [EinsteinInput.station_value](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) |
-| 14–15.1 | Agreement of four readings | [Data.theorem4](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) |
-| 15.3 | Fixed space implies the law | [EinsteinInput.static_law](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) |
-| 15.3 | Gravitational energy | [EinsteinInput.gravitational_energy](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) |
-| 15.4 | Complete turns alone | [EinsteinInput.gyroscope_energy](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90) |
-| 15.4 | Coordinate time | [EinsteinInput.timed_limit](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) |
-| 15.5 | Sparse-scale law | [EinsteinInput.sampled_energy](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98) |
-| 15.5 | Sharp coefficient | [EinsteinInput.sampled_sharp](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) |
-| 17, A.1 | Finite and divergent readings | [Radial.spin_examples](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25) |
-| 18–19 | Closed universe | [World.full_counterexample](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110) |
-| 20 | Three obstructions | [Radial.energy_obstructions](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85) |
-| 20.3 | Finite-region procedure | [Stream.finite_observer](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87) |
+| 2–3 | Projection and quantum signal | [Density.HS.haar_signal](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) |
+| 4–6 | Three-state test | [Kraus.theorem2](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) |
+| 7–9 | Diamond-norm bound | [Kraus.theorem3](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) |
+| 11–12 | Metric to Einstein tensor | [MetricChart.einstein_eq](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) |
+| 13.1 | Instrument calibration | [Apparatus.measured](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151) |
+| 13.2 | Real instrument limit | [EinsteinInput.station_value](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) |
+| 14–15.1 | Agreement of four readings | [Data.theorem4](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) |
+| 15.3 | Fixed space implies the law | [EinsteinInput.static_law](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) |
+| 15.3 | Gravitational energy | [EinsteinInput.gravitational_energy](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) |
+| 15.4 | Complete turns alone | [EinsteinInput.gyroscope_energy](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90) |
+| 15.4 | Coordinate time | [EinsteinInput.timed_limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) |
+| 15.5 | Sparse-scale law | [EinsteinInput.sampled_energy](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98) |
+| 15.5 | Sharp coefficient | [EinsteinInput.sampled_sharp](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) |
+| 17, A.1 | Finite and divergent readings | [Radial.spin_examples](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25) |
+| 18–19 | Closed universe | [World.full_counterexample](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110) |
+| 20 | Three obstructions | [Radial.energy_obstructions](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85) |
+| 20.3 | Finite-region procedure | [Stream.finite_observer](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87) |
 
 ### B.1　Dependencies in the gravitational proof
 
-Read the static implication before the metric theorem. The former takes fixed spatial geometry only as far as invariance of the signal. The latter starts with that invariance and uses separate scale limits at each time to prove energy equality. Its [20 checked paths](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/PATHS.txt#L118) include metric differentiation, field equations, instruments, the lower bound for divergent integrals and the finite binding correction.
+Read the static implication before the metric theorem. The former takes fixed spatial geometry only as far as invariance of the signal. The latter starts with that invariance and uses separate scale limits at each time to prove energy equality. Its [20 checked paths](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/PATHS.txt#L136) include metric differentiation, field equations, instruments, the lower bound for divergent integrals and the finite binding correction.
 
-The complete-turn theorem has [18 checked paths](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/PATHS.txt#L64), with records defined from differential equations for spin components. The sampling theorem has [13 paths](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/PATHS.txt#L35) and uses single-time limits directly. It does not call the metric theorem for exact conservation at every scale. See Appendix C for commands.
+The complete-turn theorem has [18 checked paths](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/PATHS.txt#L82), with records defined from differential equations for spin components. The sampling theorem has [13 paths](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/PATHS.txt#L53) and uses single-time limits directly. It does not call the metric theorem for exact conservation at every scale. See Appendix C for commands.
 
 The audit fails if `conserved` depends directly or indirectly on `energy`, `reports` or `tailBound`. This guards against specific ways of assuming the conclusion. Physical interpretation still requires separate scrutiny.
 
@@ -1397,23 +1401,22 @@ The six conclusions concern conservation and binding, existence and convergence 
 
 ### C.1　Replay record
 
-The proof revision is [5aaeb8863642](https://github.com/beiyu252/papers/blob/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal/SymmetryOrder.lean). We used Lean 4.24.0, pinned Mathlib, Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0 [19–21]. The table summarizes the [run log](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/RESULTS.txt).
+The proof revision is [f26c67e8dea9](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder.lean). We used Lean 4.24.0, pinned Mathlib, Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0 [19–21]. The table summarizes the [run log](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/RESULTS.txt).
 
 | Check | Result |
 | --- | --- |
-| Build and kernel replay | 165 modules, 3,992 declarations, 3,048 theorem constants |
+| Build and kernel replay | 177 modules, 4,545 declarations, 3,474 theorem constants |
 | Transitive axioms | Only `propext`, `Classical.choice`, `Quot.sound` |
-| Proof dependencies | 23 roots, 201 paths, 20 dependency separation checks |
-| Paper index | 131 entries, 32 numbered equations, 444 distinct proof citations |
+| Proof dependencies | 41 roots, 332 paths, 38 dependency separation checks |
+| Paper index | 173 entries, 32 numbered equations, 562 distinct proof citations |
 | Algebra and numerics | 30 groups, 181 exact scalar residuals, 56 assertions, 21 numerical comparisons |
+| Appendix D checks | 11 groups, 90 exact residuals and 9 groups, 80 exact residuals |
 
-The verifier replays project declarations in an environment importing only external dependencies. The theorem count includes generated auxiliary lemmas. One theorem identical to an upstream record was replayed under a fresh name. Local axioms, unfinished proofs and unsafe or partial definitions would fail the checks. Replay still uses Lean's kernel and the pinned mathematical library.
+Replay imports only external dependencies. Totals include generated helper theorems. One theorem identical to an upstream entry was replayed under a fresh name. Local axioms, incomplete proofs and unsafe or partial definitions fail the audit.
 
-The verifier checks the owning module, name and source line for cited declarations. It compares numbering, inline and displayed formulas, proof links and nine printed values in Appendix A across editions. It matches the four Lean extracts in Appendix B to their source lines. Duplicate numerical values count once. Algebraic and numerical tests cannot replace general proofs. Automated comparison cannot establish semantic equivalence of translations.
+Checks cover cited modules, names and lines, numbering, formulas, proof links, nine printed values in Appendix A and four Lean extracts in B. They cannot certify translation quality. The [original questions](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/REVIEW.txt) and [moving metrics](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/MOVING.txt) have separate symbolic checks. Limits require proofs.
 
-[Three application checks](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/Applications.lean) import the library. The first derives a unique positive report and the binding formula from fixed space, a bounded scaled tail and a nonzero reading at one positive scale. The others verify both directions in Section 15.5 and apply the counterexample in Section 17. Lean checks these separately from the library counts.
-
-All 22 [regression tests](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/TESTS.txt) passed, including deliberate changes to formulas, links and values, and rejection of local axioms, incomplete proofs and unsafe definitions.
+[Nine external applications](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/Applications.lean) test static binding and positivity, sparse sampling, divergence, similar preparations, closed slices, end conservation, dilation speeds and examples with zero and positive mass. All 30 [regression tests](https://github.com/beiyu252/papers/blob/a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb/symmetry-order/verification/TESTS.txt) passed, including altered formulas, links and values and rejection of added axioms, unfinished proofs and unsafe definitions.
 
 ### C.2　Reproduction
 
@@ -1427,6 +1430,417 @@ python check_lean.py --trace
 ```
 
 The last command traces the metric theorem. Append `Radial.EinsteinInput.gyroscope_energy` or `Radial.EinsteinInput.sampled_energy` to `--trace` for the complete-turn or sparse-scale proof. Look for `AUDIT OK` and `Lean: passed.` in a full run. Running `verify.py` alone does not invoke Lean.
+
+---
+
+## Appendix D　Measurable structure and physical size
+
+### D.1　One observable for both terms
+
+Take a finite-dimensional density matrix with $c=0$. Prepare two independent copies of $\rho$ at the same time. The swap $W$ takes $v\otimes w$ to $w\otimes v$. It is a self-adjoint involution with outcomes $+1$ and $-1$. Expanding in a product basis gives [22]
+
+$$
+\operatorname{Tr}[W(A\otimes B)]=\sum_{i,j}A_{ji}B_{ij}=\operatorname{Tr}(AB).
+$$
+
+Fix an implementable finite-group unitary representation $U_g$ with average $P$. First measure swap directly. In a second protocol sample $g$ uniformly on every trial, rotate only the second copy, and measure swap again. The expectations are
+
+$$
+w_0=\operatorname{Tr}\rho^2,\qquad
+w_G=\frac{1}{|G|}\sum_{g\in G}
+\operatorname{Tr}[W(\rho\otimes U_g\rho U_g^\dagger)] .
+$$
+
+Here $G$ denotes a group only in this discussion. Since $P$ is a Hilbert–Schmidt orthogonal projection, $w_G=\operatorname{Tr}[\rho\,P(\rho)]=\operatorname{Tr}[(P\rho)^2]$. Thus $S=w_G$ and $O=w_0-w_G$. Subtracting expectations avoids preparing an indefinite residual as a state. See the [observable](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L30), [trace identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L38) and [two protocols](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L67).
+
+Closed unitary evolution preserves purity while allowing conversion between components. Order here quantifies deviation from the chosen symmetry. A link to crystallinity or thermodynamic order would require separate evidence. Dividing both terms by their sum makes the normalized sum one and removes the dynamical test.
+
+For example, average identity and phase flip on a qubit. A diagonal pure state gives $(S,O)=(1,0)$. A balanced pure superposition twirls to the maximally mixed state and gives $(1/2,1/2)$. Both components change at fixed total. Specifying the group is part of the experiment.
+
+**Reconstruction.** For readings $I$ and a target $E$ on a state space, equality of readings implies equality of energies for every pair exactly when some function $F$ on attained readings satisfies $E=F\circ I$. Choose one representative at each reading. Equality on each fiber makes its energy independent of that choice. The converse follows by substitution. Distinct levels in Section 10.2 show that purity fails this [test](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93). Physical trajectories may obey additional dynamical constraints.
+
+---
+
+### D.2　Probe length and physical size
+
+Keep the units and Newton's constant $G$ fixed. In the clusters of Section 12 the probe length is $s$. Independently measure a characteristic size $L$, such as the length parameter of a mass profile. Put $C_G=3/(2\sqrt2\,\pi^2G)$ and $F(u)=D(Lu)$. Changing variables in Eq. (24) gives
+
+$$
+\frac{E}{L}=C_G\lim_{u\to\infty}uF(u).
+$$
+
+**Test for two preparations.** Suppose both $E_1,E_0$ are finite instrument readings. On any sequence $u_n\to\infty$, subtract the two limits to get
+
+$$
+\lim_{n\to\infty}u_n[F_1(u_n)-F_0(u_n)]
+=\frac{1}{C_G}\left(\frac{E_1}{L_1}-\frac{E_0}{L_0}\right).
+$$
+
+Thus vanishing of the left side is necessary and sufficient for energy to scale with size between the two preparations. Their profiles can differ at small scales. See the [extended limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L31) and the [proportionality test](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92).
+
+If the absolute discrepancy on the left is eventually bounded by $\delta$, the energies per unit length differ by at most $C_G\delta$. The raw difference tending to zero says little. Curves with different finite energies both tend to zero. The comparison must include relative probe length.
+
+If $D_1(\lambda s)=D_0(s)$ for all sufficiently large $s$ with $\lambda>0$, a real report for the reference preparation alone suffices to obtain
+
+$$
+E_1=\lambda E_0 .
+$$
+
+Evaluate the same limit with a rescaled argument. If the tails also agree at the same physical probe lengths and $0<E_0<\infty$, then $\lambda=1$. See the [scaling identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L48), [instrument reading](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L58) and [rigidity result](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L64).
+
+For a common dimensionless cluster profile, the spatial metric scales by $\lambda^2$, the volume element by $\lambda^3$ and curvature intensities by $\lambda^{-2}$. In Eqs. (18)–(19) both curves dilate horizontally while each logarithmic integral stays fixed. The energy $E=a/(16G)$ in Appendix A.1 doubles with $a$. This [comparison](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L114) does not specify the evolution of one expanding object. That requires a calculation with a moving metric.
+
+---
+
+### D.3　Curvature and expansion on moving slices
+
+Consider a separate family of spherical metrics. Take positive time functions $N,X,Y$ and a profile $f=f(x)>0$ with the required two derivatives on a regular chart. Set the cosmological constant to zero. The areal radius is $R=Yf$.
+
+$$
+d\ell_4^2=-N^2dt^2+X^2dx^2+R^2d\Omega^2,\qquad
+\dot{F}=N^{-1}\partial_t F,\quad F'=X^{-1}\partial_x F .
+$$
+
+A dot denotes the comoving proper-time derivative and a prime the proper radial derivative. Define the longitudinal and angular expansion rates $H_\parallel=\dot X/X$, $H=\dot Y/Y$ and put $h=R'/R$. Tangential and radial sectional curvatures on a spatial slice are
+
+$$
+K_t=\frac{1-(R')^2}{R^2},\qquad K_r=-\frac{R''}{R}.
+$$
+
+Divide the four coordinate vectors by $N,X,R,R\sin\theta$. The brackets, zero torsion and metric compatibility fix the connection. The spacetime sectional terms on the two types of spatial planes are $K_t+H^2$ and $K_r+H_\parallel H$. Intrinsic measurements alone can therefore lose dynamical information.
+
+In this orthonormal frame set $\alpha=\ddot X/X$ and $\beta=\ddot Y/Y$. Contraction gives the following covariant components. The other independent entries vanish.
+
+$$
+\begin{aligned}
+G_{00}&=K_t+2K_r+2H_\parallel H+H^2,\\
+G_{01}&=2(H_\parallel-H)h,\\
+G_{11}&=-K_t-H^2-2\beta,\\
+G_{22}&=G_{33}=-K_r-H_\parallel H-\alpha-\beta .
+\end{aligned}
+$$
+
+For example, in the time component the Ricci term contributes $-\alpha-2\beta$. Half the scalar curvature restores $\alpha+2\beta$. The remaining intrinsic and expansion terms together determine density. This cancellation checks the signature in the contraction.
+
+The proof proceeds from [normalization](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L93), [connection uniqueness](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L129) and [differentiation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L214) to the [sectional terms](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Evolving.lean#L102) and [field tensor](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L238). It assumes no time translation symmetry and recomputes the geometry with a moving spatial metric.
+
+---
+
+### D.4　Recovering a sphere mass from local responses
+
+Write $U=\dot R=HR$ and $Q=R'$. Use the Misner–Sharp mass in spherical symmetry [12, 13] as a reference. Substituting the squared gradient of areal radius gives
+
+$$
+m=\frac{R}{2G}(1+U^2-Q^2)
+=\frac{R^3}{2G}(K_t+H^2).
+$$
+
+This geometric quantity belongs to a specified sphere. Its definition is insensitive to action endpoint terms. The expansion term vanishes on fixed space. In motion, even known intrinsic curvature must be supplemented by the magnitude of angular expansion. See the [two derivatives](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L33) and [mass decomposition](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L50).
+
+Use the local responses $w_S,w_O$ in Eq. (18) before spatial integration. Put $\bar K=(K_t+2K_r)/3$. At a fixed positive probe length $s$, inverting $\phi(z)=z^2/(1+z^2)$ gives
+
+$$
+b_s(w)=\frac{1}{s^2}\sqrt{\frac{w}{1-w}},\qquad
+b_s(w_S)=|\bar K|,\quad b_s(w_O)=\frac{\sqrt2}{3}|K_t-K_r|.
+$$
+
+The last term is the root mean square deviation of the three principal values. Supply the signs $\sigma$ and $\tau$ of $\bar K$ and $K_t-K_r$, taking positive signs at zero. Solving the two linear combinations gives
+
+$$
+K_t=\sigma b_s(w_S)+\sqrt2\,\tau b_s(w_O).
+$$
+
+Substitution recovers $m$ on this sphere. See the [inverse response](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L31), [tangential curvature](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L49) and [local recovery theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L80). The two components, signs and motion data provide more information than their spatially integrated sum.
+
+At finite intensity the response is strictly below one. Near saturation the inverse can amplify measurement errors. Section 15.5 bounds discrepancies in the tail of an integrated curve and supplies no noise bound for this local inverse.
+
+**Loss of sign.** In common curvature units consider $(K_t,K_r)=(5,2)$ or $(1,4)$. Both have mean $3$ and spread $\sqrt2$. Each channel agrees at every probe length, yet the tangential curvatures differ. This [pointwise counterexample](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L64) makes no claim of two global solutions satisfying all of Section 12.
+
+---
+
+### D.5　When sphere balance extends to a total
+
+Choose the outward radial frame vector. Put $p=T_{11}$ and $j=T_{01}$, so outward energy flux density is $-j$. At fixed comoving $x$ we have $\dot U=\beta R$ and $\dot Q=(H-H_\parallel)Q$. Differentiate the geometric mass in D.4, then substitute two Einstein equations to obtain
+
+$$
+\dot m=\frac{R^2}{2G}(-U G_{11}+Q G_{01})
+=4\pi R^2(-pU+jQ).
+$$
+
+For $j=0$ this gives $dm=-p\,4\pi R^2dR$. The factor $4\pi R^2dR$ is generally different from a change of proper volume on a curved slice. See the [geometric derivative](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L86), [flux term](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L99) and [pressure work](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L109).
+
+**Radial end test.** Specify an end on which the total is defined by the sphere-mass limit as $x\to\infty$. At each sufficiently large $x$, assume regularity and the stated equations between the two times, and time integrability of the following integrand. Integration on a finite sphere gives
+
+$$
+W_x=\int_{t_0}^{t_1}4\pi R^2 N(-pU+jQ)\,dt
+=m(t_1,x)-m(t_0,x).
+$$
+
+Given a finite initial limit $m(t_0,x)\to E_0$, for every real $E_1$ we have
+
+$$
+m(t_1,x)\to E_1\quad\Longleftrightarrow\quad W_x\to E_1-E_0 .
+$$
+
+In particular, conservation is equivalent to $W_x\to0$. The proof adds and subtracts limits. It never interchanges time differentiation with a limit at infinity. The readings in D.4 satisfy the same [equivalence](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88).
+
+Retain the signs of both contributions. A zero limit permits cancellation of pressure work against flux. Even when flux across a comoving surface vanishes, the pressure work must be checked. The fixed spheres of Section 12 satisfy a stronger geometric restriction.
+
+If $R\to\infty$ and $m\to E$ is finite, D.4 further requires $K_t=-H^2+2GE/R^3+o(R^{-3})$. Finiteness implies this asymptotic form. Conservation of the sum alone does not supply the [necessary limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L121). A closed three-sphere has no such end.
+
+---
+
+### D.6　An exact test for dilation of one system
+
+In D.3 take proper time, $N=1$, $X=Y=a(t)>0$, with a fixed profile $f$ and $f(x)\to\infty$. Here $x,f$ are dimensionless and $a$ has units of length. Write $f_x$ for the coordinate derivative. D.4 gives
+
+$$
+m(t,x)=\frac{a f}{2G}\left[1+\dot a^2 f^2-f_x^2\right].
+$$
+
+**Dilation test.** Subscripts denote evaluation at two times. Assume the initial sphere-mass limit $E_0$ is real. For every real $E_1$ the following [equivalence](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58) holds.
+
+$$
+\lim_{x\to\infty}m(t_1,x)=E_1
+\ \Longleftrightarrow\
+\left(\dot a_1^2=\dot a_0^2\ \land\ E_1=\frac{a_1}{a_0}E_0\right).
+$$
+
+**Proof.** Subtract the expressions at two times on one finite comoving sphere to obtain the exact difference
+
+$$
+m(t_1,x)-\frac{a_1}{a_0}m(t_0,x)
+=\frac{a_1 f^3}{2G}(\dot a_1^2-\dot a_0^2).
+$$
+
+If both limits are finite, the parenthesis on the right must vanish. Conversely, when it vanishes, sphere masses are already proportional at every radius and one may take the limit. See the [finite-sphere identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L47) and [profile limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L34).
+
+The initial finite limit also constrains the profile. Rearranging the initial sphere-mass identity yields
+
+$$
+\frac{f_x^2-1}{f^2}
+=\dot a_0^2-\frac{2Gm(t_0,x)}{a_0 f^3}\ \longrightarrow\ \dot a_0^2 .
+$$
+
+At a second time with finite limit the same left side cannot tend to a different constant.
+
+If all limits are finite on an interval, both $E/a$ and $\dot a^2$ are constant. Zero mass is allowed. The argument never divides by mass or presumes a final limit.
+
+A constant rescaling of the spatial metric leaves the logarithmic integrals in Eq. (19) invariant. The speed test also uses the moving mass formula and a finite initial limit. Equality of logarithmic integrals alone specifies neither the speed nor the extension rule at infinity.
+
+---
+
+### D.7　Two sign bounds on a finite end mass
+
+Use D.6 with $G>0$ and $f(x)\to\infty$. In an open neighbourhood of $t_*$ assume $a>0$ and a finite sphere-mass limit at each time. At $t_*$ impose the second-order regularity of D.3 sufficiently far out. In the orthonormal frame put
+
+$$
+\mathcal N_r=G_{00}+G_{11},\qquad
+\mathcal N_\theta=G_{00}+G_{22}.
+$$
+
+The mixed time-space components vanish. By the Einstein equations these sums are the radial and tangential null contractions of the stress tensor multiplied by $8\pi G$. Each null energy condition requires a nonnegative contraction.
+
+**Sign theorem.** Write $E_*=E(t_*)$. Each condition below is needed only at time $t_*$ for sufficiently large $x$.
+
+$$
+\mathcal N_r\ge0\ \Longrightarrow\ E_*\le0,\qquad
+\mathcal N_\theta\ge0\ \Longrightarrow\ E_*\ge0 .
+$$
+
+Together they give $E_*=0$ and zero end mass on all slices of this profile with finite limits. The scale may still vary.
+
+**Step 1. Acceleration.** By D.6, $\dot a^2$ is constant near the observation time. If $\dot a_*\ne0$, differentiation gives $\ddot a_*=0$. If $\dot a_*=0$, the speed vanishes throughout the neighbourhood, again giving $\ddot a_*=0$. This includes the static case. See the [two speed cases](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L179).
+
+**Step 2. Radial derivative.** Evaluate all quantities at $t_*$. Finiteness gives
+
+$$
+f_x^2=1+\dot a^2 f^2-\frac{2Gm}{af},
+\qquad \frac{2Gm}{af}\longrightarrow0 .
+$$
+
+Hence $f_x^2>1/2$ on a tail. Since $f\to\infty$, for each point on this tail there is a later point with larger value. The mean value theorem gives $f_x>0$ somewhere between them. The derivative is continuous and has no zero on the tail, so $f_x>0$ throughout it. See the [orientation proof](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142).
+
+The first step compares nearby times. The second uses only a single mass limit and spatial regularity. Neither assumes a mass sign or an outward orientation of the profile.
+
+---
+
+### D.7.1　The ratio and product of mass and radius
+
+**Step 3. Null directions.** At $t_*$ write
+
+$$
+R=af,\qquad A=\dot a^2 f-f_{xx},\qquad
+B=1+\dot a^2 f^2-f_x^2 .
+$$
+
+Here $A,B$ are local abbreviations. Set $\ddot a=0$ in the tensor of D.3. Its [radial](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L78) and [tangential](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L214) contractions give
+
+$$
+\mathcal N_r=\frac{2A}{a^2 f},\qquad
+\mathcal N_\theta=\frac{fA+B}{a^2 f^2}.
+$$
+
+Since $m=RB/(2G)$ and $B_x=2f_x A$, differentiation with two different radius weights gives
+
+$$
+\partial_x(m/R)=\frac{a^2 f f_x}{2G}\mathcal N_r,\qquad
+\partial_x(mR)=\frac{a^4 f^3 f_x}{G}\mathcal N_\theta .
+$$
+
+Both coefficients are strictly positive on a tail. See the derivatives of the [ratio](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L95) and the [product](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L231).
+
+**Step 4. Limits.** If $\mathcal N_r\ge0$, then $m/R$ is nondecreasing on a tail. Since $m$ has a finite limit and $R\to\infty$, the ratio tends to zero. It must therefore be nonpositive on that tail, giving $E_*\le0$. This proves the [radial bound](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200).
+
+If $\mathcal N_\theta\ge0$, then $mR$ is nondecreasing on a tail. Fix a point $x_0$ there. We have
+
+$$
+m(x)\ge\frac{m(x_0)R(x_0)}{R(x)}\longrightarrow0
+\qquad (x\to\infty).
+$$
+
+Thus $E_*\ge0$. See the [tangential bound](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251). Combine both bounds, then apply D.6 to any time with positive scale and a finite mass limit. The [result across times](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287) is
+
+$$
+E(t)=\frac{a(t)}{a(t_*)}E_*=0 .
+$$
+
+The radial condition alone excludes a positive finite limit even for constant scale. Static clusters in Section 12 allow a radially varying clock rate. Here we use a common proper time, a fixed profile and an unbounded end. A closed slice has no such end.
+
+---
+
+### D.7.2　Three mass signs at the same expansion speed
+
+Take $a(t)=t>0$, $b\in\mathbb R$ and $y=e^{-x}$. On a spherical exterior use
+
+$$
+f(x)=e^x-y/4+b y^2,\qquad
+f_x=e^x+y/4-2b y^2,\qquad f_{xx}=f+3b y^2 .
+$$
+
+The [first](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L27) and [second derivatives](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L34) give an exterior with $f,f_x>0$ and $f\to\infty$. See [unbounded growth](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L42) and [regularity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L46).
+
+**Determine the mass.** Substitute into D.6 and collect powers of $y$ to obtain
+
+$$
+m=\frac{t}{2G}(1-y^2/4+b y^3)(6b+b y^2/2-3b^2 y^3),
+\qquad E(t)=\frac{3bt}{G}.
+$$
+
+Every $b$ gives a finite limit. See the [finite-sphere identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L51) and the [limit](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L63).
+
+**Test the two conditions.** Substitution into the contractions in D.7.1 gives
+
+$$
+\mathcal N_r=\frac{-6b y^2}{t^2 f},\qquad
+\mathcal N_\theta=\frac{b y(3+5y^2/4-6b y^3)}{t^2 f^2}.
+$$
+
+The parenthesis tends to $3$. On a tail the radial condition is equivalent to $b\le0$ and the tangential one to $b\ge0$. See the [contractions](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L72), [sign tests](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L92) and [family theorem](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113).
+
+| Parameter | Radial test | Tangential test | End mass |
+| --- | --- | --- | --- |
+| $b>0$ | Negative | Positive | Positive, increasing |
+| $b=0$ | Zero | Zero | Identically zero |
+| $b<0$ | Positive | Negative | Negative, decreasing |
+
+The middle row can be checked pointwise. At $b=0$ the mass and the Einstein tensor vanish at every regular sphere, with $\dot a=1$. See the [vacuum example](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125).
+
+Finiteness and both null conditions are compatible, and zero end mass allows a varying scale. These examples specify only an exterior. They require no regular centre and assign no total energy to a closed universe.
+
+---
+
+### D.8　Both terms can grow on a compact isolated space
+
+Take spatial topology $S^1\times S^2$ with $z$ of period $2\pi$. For $t,b>0$ let
+
+$$
+d\ell_4^2=-dt^2+t^2dz^2+b^2d\Omega^2 .
+$$
+
+Space is compact without boundary. The change $T=t\cosh z$, $Z=t\sinh z$ exhibits local flatness in the first two dimensions. Periodic identification in $z$ acts by an isometry. Only the circle expands. See [compactness](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L40) and the [local metric identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L50).
+
+Substituting $N=1,X=t,Y=b,f=1$ in D.3 gives the mixed Einstein tensor $b^{-2}\operatorname{diag}(-1,-1,0,0)$. As in Section 20.2, $\epsilon=1/(8\pi Gb^2)$, longitudinal pressure is $-\epsilon$, and transverse pressure and flux vanish. The dominant energy condition holds. Each symmetry sphere has mass $b/(2G)$. A single sphere does not encompass all positions along the circle. See the [metric calculation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L49).
+
+Set $A=1/(3b^2)$ and $B=\sqrt2/(3b^2)$. The spatial volume is $V=8\pi^2tb^2$. Integration over one period gives
+
+$$
+D_S(s)=\frac{V}{s^3}\phi(s^2 A),\qquad
+D_O(s)=\frac{V}{s^3}\phi(s^2 B).
+$$
+
+For a nonnegative homogeneous intensity $p$ the logarithmic integral equals $\kappa Vp^{3/2}$ with $\kappa=\pi/(2\sqrt2)$. Thus
+
+$$
+J_S+J_O=\frac{8\pi^2\kappa(1+2^{3/4})}{3\sqrt3}\frac{t}{b}.
+$$
+
+At fixed $b$, both kernels are time independent and strictly positive at positive scales. Equal proper lengths contribute equally. The circumference grows in proportion to $t$. Dividing by volume would change the quantity and its mass calibration in Section 15.
+
+Both terms increase strictly at every fixed positive scale, as do their logarithmic integrals. All are finite at finite positive times. See the [period integral](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L97), [exact coefficient](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L81) and [strict inequalities](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L146). This rules out universal conservation for the proposed curvature definition.
+
+---
+
+### D.9　The same slice can support different energy laws
+
+Use conformal time $\eta$ in a closed universe. Write $v=da/d\eta$, $w=dv/d\eta$. Set $N=X=Y=a(\eta)$ and $f(\chi)=\sin\chi$. The round three-sphere gives
+
+$$
+D_S(s;a)=\frac{2\pi^2a^3s}{a^4+s^4},\qquad D_O=0,\qquad J_S+J_O=\frac{\pi^3}{\sqrt2}.
+$$
+
+At fixed $s$, the sums for $a=s$ and $a=2s$ are $\pi^2$ and $16\pi^2/17$. See the [local projections](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L89), [log integrals](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L25) and [fixed-probe test](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L40).
+
+All the field equations of D.3 reduce to the following pair [23].
+
+$$
+3(v^2+a^2)=8\pi G\epsilon a^4,\qquad
+v^2-2aw-a^2=8\pi Gp a^4 .
+$$
+
+Fix maximum radius $L$. Put $E_{\mathrm{mat}}=2\pi^2a^3\epsilon$ and $E_L=3\pi L/(4G)$. Differentiation and substitution verify the two solutions
+
+$$
+\begin{aligned}
+p=0:\quad &a=L(1-\cos\eta)/2,\quad E_{\mathrm{mat}}=E_L ,\\
+p=\epsilon/3:\quad &a=L\sin\eta,\quad E_{\mathrm{mat}}=E_L\,L/a .
+\end{aligned}
+$$
+
+The densities satisfy $8\pi G\epsilon=3L/a^3$ and $8\pi G\epsilon=3L^2/a^4$, respectively. Both panels use the same unit of length.
+
+![Figure 6　Left, probe length on two round slices. Right, matter energy versus physical radius for dust and radiation. Dots mark one half on each horizontal axis.](figures/size.svg)
+
+*Figure 6　Left, probe length on two round slices. Right, matter energy versus physical radius for dust and radiation. Dots mark one half on each horizontal axis.*
+
+Both solutions obey $dE_{\mathrm{mat}}=-p\,d(2\pi^2a^3)$. Pressure work accounts for the difference. See the [metric equations](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L122), [dust](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L70), [radiation](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L90) and [work identity](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L116).
+
+---
+
+### D.10　Equal readings and conservation along a trajectory
+
+**Degeneracy on closed slices.** Fix a comoving sphere $\chi$. D.4 and the first field equation of D.9 give
+
+$$
+R=a\sin\chi,\qquad
+m=\frac{R}{2G}\left(1+\frac{v^2\sin^2\chi-a^2\cos^2\chi}{a^2}\right)
+=\frac{4\pi}{3}\epsilon R^3 .
+$$
+
+Take $\eta=\pi/2$ for dust and $\eta=\pi/6$ for radiation. Both solutions are expanding at radius $a=L/2$. Their full spatial curves agree pointwise. Radiation has twice the matter energy and twice the sphere mass at $\chi=\pi/2$. By D.1 even radius and both curves together fail to determine either quantity across these solutions. See the [mass formula](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L136), [metric comparison](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24) and [reconstruction obstruction](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L177).
+
+**One trajectory.** Consider a noncompact spatially flat radiation solution. In fixed length units take $N=X=Y=\eta>0$ and $f(x)=x$. D.3 yields
+
+$$
+8\pi G\epsilon=3/\eta^4,\quad p=\epsilon/3,\qquad
+K_t=K_r=0,\qquad m(\eta,x)=\frac{x^3}{2G\eta}.
+$$
+
+At every time and every positive probe length both components and their logarithmic integrals vanish. Yet the sphere mass at any $x>0$ decreases strictly in time and diverges as $x\to\infty$. See the [field equations](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L70) and [trajectory counterexample](https://github.com/beiyu252/papers/blob/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110). A conserved spatial signal guarantees neither a constant sphere mass nor a finite total on the end.
+
+The tests answer different questions. In D.8 a compact space fails conservation of the readings. D.9 compares states and tests uniqueness of reconstruction. Here one noncompact trajectory preserves the readings despite pressure work. This last example does not exhibit a finite global mass that changes in time.
+
+**Conclusion.** Section 15 recovers gravitational energy in static clusters under independent calibration. D.2 tests size proportionality between preparations. D.5–D.7 give mass balance and sign bounds for specified evolving models. Neither the matter integral nor mass on one sphere automatically defines a unique total energy of a closed universe.
 
 ---
 
@@ -1478,4 +1892,10 @@ The last command traces the metric theorem. Append `Radial.EinsteinInput.gyrosco
 
 \[20\] A. Meurer et al. SymPy: Symbolic computing in Python. [PeerJ Computer Science 3, e103 (2017)](https://doi.org/10.7717/peerj-cs.103). Symbolic checks used [SymPy 1.14.0](https://pypi.org/project/sympy/1.14.0/). Numerical integration used [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/).
 
-\[21\] Lean proofs accompanying this article. [Archived sources and kernel replay driver](https://github.com/beiyu252/papers/tree/5aaeb886364231d45235a37b12be15e029ee5751/symmetry-order/verification/formal), revision 5aaeb8863642, 26 December 2026.
+\[21\] Lean proofs accompanying this article. [Archived sources and kernel replay driver](https://github.com/beiyu252/papers/tree/f26c67e8dea96700bee2aa0a6ff4f433d27abeaa/symmetry-order/verification/formal), revision f26c67e8dea9, 26 December 2026.
+
+### Further reading for Appendix D
+
+\[22\] A. K. Ekert, C. Moura Alves, D. K. L. Oi, M. Horodecki, P. Horodecki and L. C. Kwek. Direct estimations of linear and nonlinear functionals of a quantum state. [Physical Review Letters 88, 217901 (2002)](https://doi.org/10.1103/PhysRevLett.88.217901).
+
+\[23\] S. M. Carroll. Lecture notes on general relativity. [arXiv:gr-qc/9712019 (1997)](https://arxiv.org/abs/gr-qc/9712019), §8.

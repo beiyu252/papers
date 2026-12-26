@@ -118,3 +118,30 @@ $$
 ## 复验范围
 
 在 `symmetry-order/verification` 下安装 `requirements.txt` 所列依赖，运行 `python review_checks.py`。程序从对角度规计算联络、里奇张量与混合爱因斯坦张量，复算交换观测量、相似伸缩、曲率读数及两类宇宙的能量关系。11 组共 90 项精确标量残差均为零。符号复算检验列出的具体模型，不能排除其他定义或代替一般定理的证明。
+
+## 复查后的补证
+
+[第 2.1 版论文](paper.md)第 41 至 52 页给出了这次复查后的结果。第 46 至 49 页增加了同一系统随时间整体伸缩的判据。它与上文比较两个静态制备的结论使用不同的度规与适用条件。
+
+1. [交换观测](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67)和[可重建性](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)现有一般形式的证明。对同一有限群测量方案，交换期望给出投影分量和纯度。对任意读数映射和能量映射，重建函数只需定义在实际取值域。
+2. 对有限星团的独立制备，[精确判据](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92)为 $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$。任意 $u_n\to\infty$ 即可。小尺度相似性并非必要。
+3. 对附录 D.3 的运动度规，$m=R^3(K_t+H^2)/(2G)$。这里 $K_t$ 是空间切向截面曲率，$H$ 是角向膨胀率。[局部反演及径向端平衡](verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88)使用两个带符号的局部响应、面积半径和膨胀数据。无外部驱动不能消去有限球上的压力功。
+4. 在固有时间整体伸缩模型 $a(t)^2(dx^2+f(x)^2d\Omega^2)$ 中，指定 $f(x)\to\infty$ 的径向端及球质量极限。给定一个有限初值，[末态有有限极限](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58)当且仅当两时刻尺度速度的平方相同。此时 $E_1=(a_1/a_0)E_0$。该结论用到了指定的径向端和运动度规给出的质量公式。
+5. [闭合切片比较](verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24)在相同半径上给出相差一倍的物质能量和球质量。[空间平直辐射宇宙](verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110)的两个信号都恒为零，随体球质量随时间下降，径向总量却发散。后者不能用来声称一个有限的整体能量随时间改变。
+
+### 检验符号定理的前提能否同时成立
+
+一个形式上有效的推论，如果前提彼此冲突，就无法描述物理实例。因此，附录 D.7 分别证明两个方向的界，再给出满足前提的度规。这里的零能量条件指应力张量在指定零向量上的收缩非负。
+
+设 D.6 的球质量在观测时刻的一个开邻域内均有有限极限，外层几何在观测时刻二阶正则。由尺度速度平方恒定得 $\ddot a=0$，包括速度为零的情形。[外层半径向外增加](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142)也由有限极限和正则性推出。把 $m$ 记为球质量，$R=af$。在该时刻有
+
+$$
+\partial_x(m/R)=\frac{a^2 f f_x}{2G}(G_{00}+G_{11}),\qquad
+\partial_x(mR)=\frac{a^4 f^3 f_x}{G}(G_{00}+G_{22}).
+$$
+
+[径向条件](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200)使 $m/R$ 在外层不减且趋零，故 $E\le0$。这已经排除了正的有限端质量，即使尺度恒定。[切向条件](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251)使 $mR$ 有下界，除以趋于无穷的半径得到 $E\ge0$。两者同时成立时，[极限必须为零](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287)，并由尺度公式传递到其他具有有限极限的时刻。第 12 节的静态星团允许钟速随半径变化，超出了这里的共用固有时间模型。
+
+[显式例子](verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113)取 $a(t)=t>0$，$f(x)=e^x-e^{-x}/4+b e^{-2x}$。计算得 $E(t)=3bt/G$。径向、切向条件分别等价于 $b\le0$、$b\ge0$。在 $b=0$ 的[真空例子](verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125)里，空间仍在伸展。参数非零时，至少一个方向的条件失败。这些例子仅说明指定外层可以实现哪些条件。它们不要求存在正则中心，也没有假定全空间称序读数有限。
+
+上述证明和[另 9 组、80 项精确残差](verification/MOVING.txt)收录于新版[证明索引](verification/PROOFS.md)和[运行记录](verification/RESULTS.txt)。第一轮复查及其所据版本保留在[历史提交](https://github.com/beiyu252/papers/commit/41ba6c17f0aec00d781641f46b55fdf2a6157148)。

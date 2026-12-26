@@ -11,7 +11,13 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "5aaeb886364231d45235a37b12be15e029ee5751"
+PROOF_REVISION = "f26c67e8dea96700bee2aa0a6ff4f433d27abeaa"
+RUN_REVISION = "a2cd3cb77ee68ca0f6d70cd8841af831aeb95deb"
+TRACE_ROOTS = (
+    ("gravitational_energy", 20),
+    ("gyroscope_energy", 18),
+    ("sampled_energy", 13),
+)
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
     r"\[\x60([^\x60\]]+)\x60\]\((formal/SymmetryOrder(?:/[\w]+)*\.lean)#L(\d+)\)"
@@ -19,7 +25,7 @@ INDEX_LINK = re.compile(
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
 TAGS = [str(i) for i in range(1, 33)]
-FIGURES = ("split", "threshold", "errors", "tail", "closed")
+FIGURES = ("split", "threshold", "errors", "tail", "closed", "size")
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
 } | {f"figures/{name}.svg" for name in FIGURES}
@@ -78,7 +84,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 131 or len(b) != len(a):
+    if len(a) != 173 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -119,6 +125,35 @@ def source_locations(md: str, allowed: set[str]) -> list[str]:
     return urls
 
 
+def check_run_links(article: str, trace: str, source: str) -> None:
+    """Match a line to the requested root and the actual path count."""
+    root = "https://github.com/beiyu252/papers/blob/"
+    archive = f"{root}{RUN_REVISION}/symmetry-order/verification/"
+    lines = trace.splitlines()
+    expected = []
+    for theorem, size in TRACE_ROOTS:
+        name = "Radial.EinsteinInput." + theorem
+        if lines.count(name) != 1:
+            raise ValueError(f"Ambiguous or absent path root {name}")
+        number = lines.index(name) + 1
+        count = 0
+        for line in lines[number:]:
+            if not line.startswith("  -> "):
+                break
+            count += 1
+        if count != size:
+            raise ValueError(f"Wrong path count for {name}")
+        expected.append(f"{archive}PATHS.txt#L{number}")
+    found = re.findall(r'https://[^"\s)]+/PATHS\.txt#L\d+', article)
+    if found != expected or article.count("PATHS.txt") != len(expected):
+        raise ValueError(f"{source} unpinned or misdirected dependency paths")
+    for name in ("RESULTS.txt", "MOVING.txt", "REVIEW.txt", "TESTS.txt"):
+        if archive + name not in article:
+            raise ValueError(f"{source} missing archived run record {name}")
+    if BLOB + "Applications.lean" not in article:
+        raise ValueError(f"{source} missing archived external examples")
+
+
 def typst_check(typ: str, locations: list[str]) -> None:
     if re.findall(r'#numberedeq\("(\d+)"\)', typ) != TAGS:
         raise ValueError("Unexpected Typst equation numbering")
@@ -153,6 +188,25 @@ def check_fragments(text: str, root: Path = ROOT) -> None:
             )
 
 
+def supplement_counts(report: str) -> tuple[int, int]:
+    """Reconcile group sequence, number of residuals and terminal PASS line."""
+    groups = [
+        (int(i), int(n))
+        for i, n in re.findall(r"^\s*(\d+)  .+  \[(\d+)\]$", report, re.M)
+    ]
+    totals = re.findall(
+        r"^PASS: (\d+) groups, (\d+) exact scalar residuals\.$", report, re.M
+    )
+    if (
+        not groups
+        or any(i != k or n <= 0 for k, (i, n) in enumerate(groups, 1))
+        or len(totals) != 1
+        or tuple(map(int, totals[0])) != (len(groups), sum(n for _, n in groups))
+    ):
+        raise ValueError("Inconsistent supplemental counts")
+    return len(groups), sum(n for _, n in groups)
+
+
 def printed_counts(text: str) -> list[list[int]]:
     """Extract count columns, excluding the axioms row, from Appendix C."""
     section = re.search(r"^### C\.1[^\n]*\n(.*?)^### C\.2", text, re.M | re.S)
@@ -164,7 +218,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 4]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -178,6 +232,35 @@ def match_counts(expected: dict[int, list[int]], root: Path = ROOT) -> None:
                 raise ValueError(
                     f"Live results differ from {name}, Appendix C, count row {row + 1}"
                 )
+
+
+def check_end_signs(article: str, english: bool) -> None:
+    """Check the words in the sign table as well as its mathematical labels.
+
+    The tail of the radial contraction has sign -b, the angular
+    contraction has sign b, and so does the coefficient of proper time.
+    The proof of those facts is in DilationExamples.lean.
+    """
+    part = re.search(r"^### D\.7\.2[^\n]*\n(.*?)^### D\.8", article, re.M | re.S)
+    if not part:
+        raise ValueError("Missing D.7.2 sign table")
+    signs = ("Negative", "Zero", "Positive") if english else ("负", "零", "正")
+    mass = (
+        ("Negative, decreasing", "Identically zero", "Positive, increasing")
+        if english
+        else ("负，随时间减小", "始终为零", "正，随时间增加")
+    )
+    expected = [
+        [f"$b{op}0$", signs[1 - s], signs[1 + s], mass[1 + s]]
+        for op, s in ((">", 1), ("=", 0), ("<", -1))
+    ]
+    actual = [
+        [cell.strip() for cell in row.strip("|").split("|")]
+        for row in part[1].splitlines()
+        if row.startswith("| $")
+    ]
+    if actual != expected:
+        raise ValueError("Inconsistent signs in D.7.2")
 
 
 def compare(
@@ -199,13 +282,13 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 42 or len(pages[1]) != 42:
-        raise ValueError("Expected 42 aligned text sections in each edition")
+    if len(pages[0]) != 54 or len(pages[1]) != 54:
+        raise ValueError("Expected 54 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
         headings = [
-            re.findall(r"^#{2,3} ((?:[A-C]|\d+)(?:\.\d+)?)　", s, re.M)
+            re.findall(r"^#{2,3} ((?:[A-D]|\d+)(?:\.\d+)*)　", s, re.M)
             for s in (left, right)
         ]
         if headings[0] != headings[1]:
@@ -222,12 +305,18 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (827, 103, 114, 99):
-        raise ValueError("Unexpected v2 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (1017, 140, 180, 165):
+        raise ValueError("Unexpected v2.1 formula or proof-reference inventory")
+    check_end_signs(zh, False)
+    check_end_signs(en, True)
+    trace = (ROOT / "PATHS.txt").read_text("utf-8")
+    for article in (zh, en):
+        check_run_links(article, trace, "Markdown")
     if typeset is not None:
         for typ in typeset:
             check_fragments(typ)
             typst_check(typ, urls)
+            check_run_links(typ, trace, "Typst")
     return EditionStats(inline, displays, len(urls), len(set(urls)), nrows)
 
 

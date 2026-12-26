@@ -118,3 +118,30 @@ At equal $a$ the two models have the same intrinsic curvature readings. Pressure
 ## Scope of the checks
 
 In `symmetry-order/verification` install the dependencies in `requirements.txt` and run `python review_checks.py`. The program calculates the connection, Ricci tensor and mixed Einstein tensor from diagonal metrics. It checks swap readings, size scaling, curvature signals and the energy relations in both cosmologies. All 90 exact scalar residuals in 11 groups vanish. Symbolic tests of explicit examples cannot exclude alternative definitions or replace general proofs.
+
+## Proofs added after the review
+
+Pages 41–52 of [version 2.1](paper.en.md) carry this review forward. Pages 46–49 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
+
+1. [Swap measurements](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67) and the [reconstruction test](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93) now have general proofs. For finite-group protocols the expectations give purity and the projected term. For arbitrary reading and energy maps one needs a reconstruction function only on attained values.
+2. The [exact test](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92) for independent finite clusters is $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$ on any $u_n\to\infty$. Similarity at small scales is unnecessary.
+3. In the moving metrics of Appendix D.3, $m=R^3(K_t+H^2)/(2G)$, where $K_t$ is intrinsic tangential sectional curvature and $H$ the angular expansion. [Local recovery and end balance](verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88) use two signed local responses, areal radius and motion data. Absence of external driving does not eliminate pressure work on finite spheres.
+4. With a proper-time spatial metric $a(t)^2(dx^2+f(x)^2d\Omega^2)$ choose an end with $f(x)\to\infty$ and use the sphere-mass limit. Given a finite initial limit, [a finite final limit](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58) exists exactly when the squared scale speeds match. Then $E_1=(a_1/a_0)E_0$. This uses a prescribed end and a mass formula from the moving metric.
+5. [Two closed slices](verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24) at equal radius have matter energies and sphere masses differing by a factor of two. A [spatially flat radiation universe](verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110) has identically zero signals, decreasing comoving masses and an infinite radial limit. This last example exhibits no change of a finite global mass.
+
+### Can the assumptions of the sign theorem hold together?
+
+A valid implication with incompatible premises would give no physical example. Appendix D.7 therefore proves the two bounds separately and gives a metric satisfying both premises. Each null energy condition means a nonnegative contraction of stress with a specified null vector.
+
+Assume finite sphere-mass limits throughout a neighbourhood of the observation time in D.6, with a regular second-order exterior at that time. Constant squared speed implies $\ddot a=0$, including the case of zero speed. [Outward growth](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142) also follows from a finite limit and regularity. Write $m$ for sphere mass and $R=af$. At the observation time,
+
+$$
+\partial_x(m/R)=\frac{a^2 f f_x}{2G}(G_{00}+G_{11}),\qquad
+\partial_x(mR)=\frac{a^4 f^3 f_x}{G}(G_{00}+G_{22}).
+$$
+
+The [radial inequality](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200) makes $m/R$ nondecreasing on a tail with limit zero, so $E\le0$. This already rules out a positive finite end mass even at constant scale. The [tangential inequality](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251) bounds $mR$ below. Division by the growing radius gives $E\ge0$. Together [they force a zero limit](verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287), which the scale formula transfers to other times with finite limits. Static clusters in Section 12 allow radially varying clock rates and fall outside this common proper-time model.
+
+The [explicit family](verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113) uses $a(t)=t>0$ and $f(x)=e^x-e^{-x}/4+b e^{-2x}$. Its limit is $E(t)=3bt/G$. The radial and tangential tests are equivalent to $b\le0$ and $b\ge0$, respectively. At $b=0$ the [vacuum example](verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125) still expands. For a nonzero parameter at least one null inequality fails. These examples test conditions on an exterior. No regular centre or finite whole-space structural reading is assumed.
+
+See the new [proof index](verification/PROOFS.en.md), [run log](verification/RESULTS.txt) and [9 further groups with 80 exact residuals](verification/MOVING.txt). The [original review commit](https://github.com/beiyu252/papers/commit/41ba6c17f0aec00d781641f46b55fdf2a6157148) preserves the initial comparison.

@@ -59,6 +59,48 @@ ENTRY = {
     "引力总定理": "Radial.Operational.conservation_theorem",
     "量子算子总定理": "Density.density_theorem",
     "三类限制": "Radial.energy_obstructions",
+    "D.1 交换观测量": "Kraus.Swap.exchange",
+    "D.1 交换实验": "Kraus.Swap.readings",
+    "D.1 可重建性": "factor_iff",
+    "D.2 探测长度伸缩": "Radial.EinsteinInput.report_scales",
+    "D.2 伸缩刚性": "Radial.EinsteinInput.scale_rigid",
+    "D.2 比例判据": "Radial.EinsteinInput.proportional_iff",
+    "D.2 相似星团": "Radial.Cluster.similar_clusters",
+    "D.3 运动标架": "Radial.Frame.Separated.bracket_eq",
+    "D.3 联络唯一性": "Radial.Frame.Separated.connection",
+    "D.3 联络的微分": "Radial.Frame.Separated.D_gamma",
+    "D.3 曲率与场方程": "Radial.Frame.Separated.einstein_eq",
+    "D.4 运动球面": "Radial.Frame.Separated.sphere_mass",
+    "D.4 两个符号": "Radial.LocalRecovery.lost_sign",
+    "D.4 解码球质量": "Radial.LocalRecovery.sphere",
+    "D.5 质量微分": "Radial.Frame.Separated.mass_deriv",
+    "D.5 压力与能流": "Radial.Frame.Separated.change",
+    "D.5 端点平衡": "Radial.LocalRecovery.balance",
+    "D.5 必要的曲率极限": "Radial.Frame.Separated.tail_curvature",
+    "D.6 伸缩判据": "Radial.DilationEnd.scale_iff",
+    "D.7 零能量条件": "Radial.DilationEnd.no_positive_coasting",
+    "D.7 外层方向": "Radial.DilationEnd.outward",
+    "D.7 尺度加速度": "Radial.DilationEnd.zero_accel",
+    "D.7 径向界": "Radial.DilationEnd.nonpositive",
+    "D.7 切向界": "Radial.DilationEnd.nonnegative",
+    "D.7 双向零能量条件": "Radial.DilationEnd.vanishing",
+    "D.7 伸缩端的剖面": "Radial.DilationEnd.Example.regular",
+    "D.7 有限质量族": "Radial.DilationEnd.Example.limit",
+    "D.7 方向符号": "Radial.DilationEnd.Example.family",
+    "D.7 真空实现": "Radial.DilationEnd.Example.vacuum",
+    "D.8 几何与源": "Radial.GrowingCircle.source",
+    "D.8 基本域": "Radial.GrowingCircle.components",
+    "D.8 同时增长": "Radial.GrowingCircle.counterexample",
+    "D.8 全尺度积分": "Radial.GrowingCircle.log_value",
+    "D.8 实际空间读数": "Radial.GrowingCircle.actual",
+    "D.9 圆切片读数": "Radial.Friedmann.logs",
+    "D.9 两种膨胀解": "Radial.Friedmann.radiation_solution",
+    "D.9 圆三球度规": "Radial.Friedmann.spherical_mass",
+    "D.9 场方程等价性": "Radial.Friedmann.radiation_field",
+    "D.10 功与球内质量": "Radial.Friedmann.quasi_local",
+    "D.10 物质能量不可重建": "Radial.Friedmann.no_matter_rule",
+    "D.10 度规上的比较": "Radial.Friedmann.comparison",
+    "D.10 平直辐射": "Radial.FlatRadiation.counterexample",
 }
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
@@ -86,6 +128,24 @@ PROOF_LINKS = {
     "任意正交归一基": 4,
     "定理 3": 8,
     "量子算子总定理": 14,
+    "D.1 交换实验": 3,
+    "D.2 伸缩刚性": 6,
+    "D.2 比例判据": 3,
+    "D.2 相似星团": 3,
+    "D.8 同时增长": 8,
+    "D.8 全尺度积分": 3,
+    "D.9 圆切片读数": 3,
+    "D.10 物质能量不可重建": 4,
+    "D.3 联络唯一性": 6,
+    "D.4 解码球质量": 7,
+    "D.5 端点平衡": 19,
+    "D.6 伸缩判据": 3,
+    "D.7 双向零能量条件": 16,
+    "D.7 方向符号": 13,
+    "D.7 真空实现": 5,
+    "D.8 实际空间读数": 7,
+    "D.10 度规上的比较": 14,
+    "D.10 平直辐射": 8,
 }
 
 
@@ -179,7 +239,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 20 dependency sets") != 1:
+    if lines.count("Separation checks passed: 38 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -263,11 +323,21 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
     return len(rows), len(cited)
 
 
-APPLICATIONS = ("fixed_report", "equal_iff_gap", "no_uniform_rule")
+APPLICATIONS = (
+    "fixed_report",
+    "equal_iff_gap",
+    "no_uniform_rule",
+    "family_scale",
+    "no_sphere_rule",
+    "end_conservation",
+    "finite_iff_speed",
+    "moving_zero",
+    "moving_positive",
+)
 
 
 def application_report(report: str) -> None:
-    """Check the three independent uses of the built library, including their axioms."""
+    """Check the nine independent uses of the built library, including their axioms."""
     results = re.findall(
         r"^'ApplicationCheck\.(\w+)' depends on axioms: \[([^\]]*)\]$",
         report,

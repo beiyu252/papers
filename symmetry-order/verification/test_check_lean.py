@@ -18,7 +18,7 @@ import unittest
 from unittest.mock import patch
 
 import check_lean as check
-from editions import PROOF_REVISION, compare
+from editions import PROOF_REVISION, compare, supplement_counts
 
 KERNEL = "--kernel" in sys.argv
 
@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 20 dependency sets",
+                "Separation checks passed: 38 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("20 dependency sets", "8 dependency sets", "separation"),
+            ("38 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -143,6 +143,20 @@ class IndexTests(unittest.TestCase):
             "陀螺总定理",
             "坐标时实现",
             "算符共轭群平均",
+            "D.1 交换实验",
+            "D.4 解码球质量",
+            "D.5 端点平衡",
+            "D.6 伸缩判据",
+            "D.7 外层方向",
+            "D.7 尺度加速度",
+            "D.7 径向界",
+            "D.7 切向界",
+            "D.7 双向零能量条件",
+            "D.7 伸缩端的剖面",
+            "D.7 有限质量族",
+            "D.7 方向符号",
+            "D.7 真空实现",
+            "D.10 平直辐射",
         ]:
             with self.subTest(claim=label):
                 index = "\n".join(
@@ -195,8 +209,8 @@ class EditionTests(unittest.TestCase):
 
     def test_full_editions(self) -> None:
         stats = self.compare()
-        self.assertEqual((stats.rows, stats.citations, stats.sources), (131, 114, 99))
-        self.assertEqual((stats.displays, stats.inline), (103, 827))
+        self.assertEqual((stats.rows, stats.citations, stats.sources), (173, 180, 165))
+        self.assertEqual((stats.displays, stats.inline), (140, 1017))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -246,6 +260,20 @@ class EditionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Unindexed or unpinned"):
                     self.compare(en=self.en.replace(old, new, 1))
 
+        for line in (136, 82, 53):
+            with self.subTest(path=line):
+                anchor = f"PATHS.txt#L{line}"
+                self.assertIn(anchor, self.en)
+                with self.assertRaisesRegex(ValueError, "misdirected dependency"):
+                    self.compare(en=self.en.replace(anchor, f"PATHS.txt#L{line - 2}"))
+        trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
+        from editions import check_run_links
+
+        with self.assertRaisesRegex(ValueError, "Wrong path count"):
+            check_run_links(
+                self.en, trace.replace("  -> ", "  missing ", 1), "Markdown"
+            )
+
     def test_printed_lean(self) -> None:
         for token in [
             "law S t₀ h",
@@ -262,15 +290,114 @@ class EditionTests(unittest.TestCase):
                     )
 
     def test_published_counts(self) -> None:
-        for number in ["3,992", "3,048", "201 paths", "181 exact"]:
+        for number in [
+            "4,545",
+            "3,474",
+            "332 paths",
+            "181 exact",
+            "90 exact",
+            "80 exact",
+        ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
                 with self.assertRaisesRegex(ValueError, "verification counts"):
                     self.compare(en=self.en.replace(number, "999", 1))
 
+    def test_missing_size_section(self) -> None:
+        pieces = self.en.strip().split("\n\n---\n\n")
+        self.assertIn("D.6　", pieces[45])
+        with self.assertRaisesRegex(ValueError, "54 aligned"):
+            self.compare(en="\n\n---\n\n".join(pieces[:45] + pieces[46:]))
+
+    def test_motion_equation(self) -> None:
+        for old, new in [
+            (r"-pU+jQ", r"-pU-jQ"),
+            (r"K_t+H^2", r"K_t-H^2"),
+            (r"\dot a_1^2", r"\dot a_1^3"),
+        ]:
+            with self.subTest(factor=old):
+                self.assertIn(old, self.en)
+                with self.assertRaisesRegex(ValueError, "Mathematical expressions"):
+                    self.compare(en=self.en.replace(old, new, 1))
+
+    def test_null_directions(self) -> None:
+        for old, change in [
+            (
+                r"\mathcal N_r\ge0\ \Longrightarrow\ E_*\le0",
+                r"\mathcal N_r\ge0\ \Longrightarrow\ E_*\ge0",
+            ),
+            (r"\partial_x(mR)", r"\partial_x(m/R)"),
+            (r"-6b y^2", r"6b y^2"),
+            (r"\frac{3bt}{G}", r"\frac{3b}{G}"),
+        ]:
+            with self.subTest(factor=old):
+                self.assertIn(old, self.en)
+                with self.assertRaisesRegex(ValueError, "Mathematical expressions"):
+                    self.compare(en=self.en.replace(old, change, 1))
+
+    def test_sign_table(self) -> None:
+        for old, new in [
+            ("Negative | Positive", "Positive | Negative"),
+            ("Identically zero", "Positive, increasing"),
+            ("Negative, decreasing", "Negative, increasing"),
+        ]:
+            with self.subTest(entry=old):
+                self.assertIn(old, self.en)
+                with self.assertRaisesRegex(ValueError, "Inconsistent signs"):
+                    self.compare(en=self.en.replace(old, new, 1))
+
+    def test_moving_witnesses(self) -> None:
+        # These consumers check existence independently of the sign implications.
+        source = (check.ROOT / "Applications.lean").read_text("utf-8")
+        for name in ("moving_zero", "moving_positive"):
+            self.assertIn(name, check.APPLICATIONS)
+            self.assertIn(f"theorem {name} ", source)
+            self.assertIn(f"#print axioms {name}", source)
+        for label in ("D.7 双向零能量条件", "D.7 方向符号", "D.7 真空实现"):
+            self.assertIn(label, check.PROOF_LINKS)
+
+    def test_size_figure(self) -> None:
+        from size_plot import OUTPUT, figure
+
+        self.assertEqual(OUTPUT.read_bytes(), figure().encode("utf-8"))
+        with self.assertRaisesRegex(ValueError, "figure"):
+            self.compare(
+                en=self.en.replace("figures/size.svg", "figures/closed.svg", 1)
+            )
+
+    def test_supplement_records(self) -> None:
+        for name, expected in [("REVIEW.txt", (11, 90)), ("MOVING.txt", (9, 80))]:
+            record = (check.ROOT / name).read_text("utf-8")
+            self.assertEqual(supplement_counts(record), expected)
+            for damaged in [
+                record.replace("  01  ", "  02  ", 1),
+                record.replace("PASS:", "FAIL:"),
+                record.replace("groups,", "groups, 999", 1),
+                record + record,
+            ]:
+                with self.subTest(name=name):
+                    with self.assertRaisesRegex(ValueError, "supplemental counts"):
+                        supplement_counts(damaged)
+
+    def test_motion_proof_links(self) -> None:
+        for source in [
+            "SphericalWork",
+            "DilationEnd",
+            "DilationExamples",
+            "ExpandingExamples",
+        ]:
+            with self.subTest(source=source):
+                self.assertIn(f"{source}.lean#L", self.en)
+                damaged = re.sub(
+                    rf"{source}\.lean#L\d+", f"{source}.lean#L1", self.en, count=1
+                )
+                with self.assertRaisesRegex(ValueError, "Unindexed or unpinned"):
+                    self.compare(en=damaged)
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
+            ("PATHS.txt#L136", "PATHS.txt#L134"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

@@ -16,11 +16,12 @@ from functools import lru_cache
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 import mpmath as mp
 import sympy as s
 
-from editions import FILES, appendix, check_editions, match_counts
+from editions import FILES, appendix, check_editions, match_counts, supplement_counts
 
 ROOT = Path(__file__).resolve().parent
 R = s.Rational
@@ -741,6 +742,11 @@ def check_files():
     if paths != FILES:
         raise ArithmeticError("Incomplete paper manifest")
     check_editions(ROOT)
+    from size_plot import figure, OUTPUT
+
+    if OUTPUT.read_bytes() != figure().encode("utf-8"):
+        raise ArithmeticError("Figure 6 differs from its two formulas")
+    print("  Rebuilt Figure 6, exact SVG match.")
     print(
         "  All four printed Lean extracts match the original source in both languages and formats."
     )
@@ -748,6 +754,33 @@ def check_files():
     print(
         "  Chinese and English equations, figures, source references and appendix values agree."
     )
+
+
+def run_supplements(check_files: bool):
+    """Use separate processes so that the supplements cannot share counters."""
+    totals = []
+    for script, record in [
+        ("review_checks.py", "REVIEW.txt"),
+        ("moving_checks.py", "MOVING.txt"),
+    ]:
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / script)],
+            cwd=ROOT,
+            text=True,
+            encoding="utf-8",
+            stdout=subprocess.PIPE,
+            check=True,
+        )
+        counts = supplement_counts(result.stdout)
+        if (
+            check_files
+            and result.stdout.strip() != (ROOT / record).read_text("utf-8").strip()
+        ):
+            raise ValueError(f"Live symbolic results differ from {record}")
+        print(f"  {script}: {counts[0]} groups, {counts[1]} exact residuals.")
+        totals.extend(counts)
+    if check_files:
+        match_counts({4: totals})
 
 
 def main():
@@ -777,13 +810,15 @@ def main():
         match_counts(
             {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
         )
+    print("\n[8] Appendix D, independent symbolic checks", flush=True)
+    run_supplements(args.check_files)
     if args.lean:
         from check_lean import check_lean
 
-        print("\n[8] Lean build, kernel replay and proof index", flush=True)
+        print("\n[9] Lean build, kernel replay and proof index", flush=True)
         check_lean()
     print(
-        f"\nPASS: {audit.groups} groups, {audit.scalars} exact scalar residuals, "
+        f"\nPASS: main suite, {audit.groups} groups, {audit.scalars} exact scalar residuals, "
         f"{audit.inequalities} assertions and {audit.numerics} numerical comparisons."
     )
     print(
