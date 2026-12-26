@@ -1,6 +1,6 @@
-Building 165 Lean modules with warnings as errors.
+Building 177 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 165 project modules, 3992 declarations
+Read 177 project modules, 4545 declarations
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_energy (13 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_stability (6 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_sharp (4 required theorems)
@@ -24,13 +24,31 @@ Proof links: SymmetryOrder.Radial.EinsteinInput.gyroscope_energy (18 required th
 Proof links: SymmetryOrder.Radial.EinsteinInput.timed_limit (6 required theorems)
 Proof links: SymmetryOrder.Radial.spin_examples (5 required theorems)
 Proof links: SymmetryOrder.Density.HS.haar_signal (17 required theorems)
-Separation checks passed: 20 dependency sets
+Proof links: SymmetryOrder.Kraus.Swap.readings (3 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.scale_rigid (6 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.proportional_iff (3 required theorems)
+Proof links: SymmetryOrder.Radial.Cluster.similar_clusters (3 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.counterexample (8 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.log_value (3 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.logs (3 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.no_matter_rule (4 required theorems)
+Proof links: SymmetryOrder.Radial.Frame.Separated.connection (6 required theorems)
+Proof links: SymmetryOrder.Radial.LocalRecovery.sphere (7 required theorems)
+Proof links: SymmetryOrder.Radial.LocalRecovery.balance (19 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.scale_iff (3 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.vanishing (16 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.Example.family (13 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.Example.vacuum (5 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.actual (7 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.comparison (14 required theorems)
+Proof links: SymmetryOrder.Radial.FlatRadiation.counterexample (8 required theorems)
+Separation checks passed: 38 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 3992 declarations (3048 theorem constants)
+Kernel replay passed: 4545 declarations (3474 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 131 proof-index entries, 32 numbered equations, 444 distinct citations.
-Validated 201 proof paths across 23 roots.
-Bilingual check: 827 inline and 103 display formulas, 114 paper citations to 99 Lean source locations.
+Checked 173 proof-index entries, 32 numbered equations, 562 distinct citations.
+Validated 332 proof paths across 41 roots.
+Bilingual check: 1017 inline and 140 display formulas, 180 paper citations to 165 Lean source locations.
 
 Radial.EinsteinInput.sampled_energy
   -> Radial.EinsteinInput.sample_agreement
@@ -278,8 +296,181 @@ Density.density_theorem
   -> Density.Coordinates.threeHalves_unique
   -> Density.Coordinates.eq4
   -> Density.Coordinates.eq4 -> Levels.State.eq4
+
+Kraus.Swap.readings
+  -> Kraus.Swap.exchange
+  -> Kraus.Swap.fixed
+  -> Kraus.Swap.preserves
+
+Radial.EinsteinInput.scale_rigid
+  -> Radial.EinsteinInput.report_scales
+  -> Radial.EinsteinInput.station_value
+  -> Radial.EinsteinInput.report_scales -> Radial.EinsteinInput.energy_scales
+  -> Radial.EinsteinInput.report_scales -> Radial.EinsteinInput.energy_scales -> Radial.EinsteinInput.fixed_limit
+  -> Radial.EinsteinInput.station_value -> Radial.EinsteinInput.energy_eq
+  -> Radial.EinsteinInput.report_scales -> Radial.EinsteinInput.energy_scales -> Radial.EinsteinInput.fixed_limit -> Radial.Data.theorem4
+
+Radial.EinsteinInput.proportional_iff
+  -> Radial.EinsteinInput.per_length
+  -> Radial.EinsteinInput.per_length -> Radial.EinsteinInput.reports_iff
+  -> Radial.EinsteinInput.per_length -> Radial.Data.measured_balance
+
+Radial.Cluster.similar_clusters
+  -> Radial.Cluster.channels_scale
+  -> Radial.Cluster.energy_scale
+  -> Radial.Cluster.log_invariant
+
+Radial.GrowingCircle.counterexample
+  -> Radial.GrowingCircle.components
+  -> Radial.GrowingCircle.channel
+  -> Radial.GrowingCircle.channel -> Radial.GrowingCircle.grows
+  -> Radial.GrowingCircle.pair
+  -> Radial.GrowingCircle.components -> Radial.angular_pair
+  -> Radial.GrowingCircle.components -> Radial.Cylinder.intensities
+  -> Radial.GrowingCircle.channel -> Radial.homogeneous_log
+  -> Radial.GrowingCircle.channel -> Radial.homogeneous_log -> Radial.scale_log
+
+Radial.GrowingCircle.log_value
+  -> Radial.GrowingCircle.components
+  -> Radial.homogeneous_log
+  -> Radial.homogeneous_log -> Radial.scale_log
+
+Radial.Friedmann.logs
+  -> Radial.Closed.World.logs
+  -> Radial.Closed.World.volume_value
+  -> Radial.Closed.World.logs -> Radial.scale_log
+
+Radial.Friedmann.no_matter_rule
+  -> Radial.Friedmann.same_radius
+  -> Radial.Friedmann.same_radius -> Radial.Friedmann.dust_solution
+  -> Radial.Friedmann.same_radius -> Radial.Friedmann.radiation_solution
+  -> Radial.Friedmann.same_radius -> Radial.Friedmann.quasi_local
+
+Radial.Frame.Separated.connection
+  -> Radial.Frame.Separated.bracket_eq -> Radial.Frame.Separated.rate_eq
+  -> Radial.Frame.Separated.bracket_eq
+  -> Radial.Frame.Evolving.torsion_free
+  -> Radial.Frame.Evolving.metric_compatible
+  -> Radial.Frame.Evolving.connection_unique -> Radial.Frame.Evolving.koszul
+  -> Radial.Frame.Evolving.connection_unique
+
+Radial.LocalRecovery.sphere
+  -> Radial.LocalRecovery.tangential
+  -> Radial.LocalRecovery.tangential -> Radial.LocalRecovery.inverse
+  -> Radial.LocalRecovery.tangential -> Radial.LocalRecovery.oriented
+  -> Radial.LocalRecovery.tangential -> Radial.LocalRecovery.deviation
+  -> Radial.LocalRecovery.tangential -> Radial.angular_pair
+  -> Radial.Frame.Separated.sphere_mass -> Radial.Frame.Separated.sphere_data
+  -> Radial.Frame.Separated.sphere_mass
+
+Radial.LocalRecovery.balance
+  -> Radial.LocalRecovery.sphere
+  -> Radial.LocalRecovery.sphere -> Radial.LocalRecovery.tangential
+  -> Radial.Frame.Separated.end_iff
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.radius_deriv
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.speed_deriv
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.radial_deriv
+  -> Radial.LocalRecovery.sphere -> Radial.Frame.Separated.sphere_mass -> Radial.Frame.Separated.sphere_data
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.D_gamma
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.D_gamma -> Radial.Frame.Separated.D_b -> Radial.Frame.Separated.D_expansion
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.D_gamma -> Radial.Frame.Separated.D_h
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.D_gamma -> Radial.Frame.Separated.D_c
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.bracket_eq
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Evolving.einstein
+  -> Radial.Frame.Separated.end_iff -> Radial.Frame.Separated.change -> Radial.Frame.Separated.transport -> Radial.Frame.Separated.mass_deriv -> Radial.Frame.Evolving.einstein -> Radial.Frame.Evolving.ricci
+
+Radial.DilationEnd.scale_iff
+  -> Radial.DilationEnd.compare
+  -> Radial.DilationEnd.curvature_limit
+  -> Radial.DilationEnd.curvature_limit -> Radial.DilationEnd.value
+
+Radial.DilationEnd.vanishing
+  -> Radial.DilationEnd.scale_iff
+  -> Radial.DilationEnd.scale_iff -> Radial.DilationEnd.compare
+  -> Radial.DilationEnd.nonpositive -> Radial.DilationEnd.no_positive_coasting
+  -> Radial.DilationEnd.nonpositive -> Radial.DilationEnd.no_positive_coasting -> Radial.DilationEnd.ratio_deriv
+  -> Radial.DilationEnd.nonpositive -> Radial.DilationEnd.no_positive_coasting -> Radial.DilationEnd.ratio_deriv -> Radial.DilationEnd.null_formula
+  -> Radial.DilationEnd.scale_iff -> Radial.DilationEnd.curvature_limit
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.outward
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.zero_accel
+  -> Radial.DilationEnd.nonpositive
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv -> Radial.DilationEnd.tangent_formula
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv
+  -> Radial.DilationEnd.nonnegative
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv -> Radial.DilationEnd.tangent_formula -> Radial.Frame.Separated.einstein_eq
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv -> Radial.DilationEnd.tangent_formula -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv -> Radial.DilationEnd.tangent_formula -> Radial.Frame.Separated.einstein_eq -> Radial.Frame.Separated.curvature_eq -> Radial.Frame.Separated.D_gamma
+  -> Radial.DilationEnd.nonnegative -> Radial.DilationEnd.product_deriv -> Radial.DilationEnd.tangent_formula -> Radial.Frame.Evolving.einstein
+
+Radial.DilationEnd.Example.family
+  -> Radial.DilationEnd.Example.regular -> Radial.DilationEnd.Example.df
+  -> Radial.DilationEnd.Example.regular -> Radial.DilationEnd.Example.df₂
+  -> Radial.DilationEnd.Example.unbounded
+  -> Radial.DilationEnd.Example.regular
+  -> Radial.DilationEnd.Example.limit -> Radial.DilationEnd.Example.mass
+  -> Radial.DilationEnd.Example.limit
+  -> Radial.DilationEnd.Example.signs -> Radial.DilationEnd.Example.contractions
+  -> Radial.DilationEnd.Example.signs
+  -> Radial.DilationEnd.outward -> Radial.DilationEnd.value
+  -> Radial.DilationEnd.Example.signs -> Radial.DilationEnd.Example.contractions -> Radial.DilationEnd.null_formula
+  -> Radial.DilationEnd.Example.signs -> Radial.DilationEnd.Example.contractions -> Radial.DilationEnd.tangent_formula
+  -> Radial.DilationEnd.outward
+  -> Radial.DilationEnd.Example.signs -> Radial.DilationEnd.Example.contractions -> Radial.DilationEnd.tangent_formula -> Radial.Frame.Separated.einstein_eq
+
+Radial.DilationEnd.Example.vacuum
+  -> Radial.DilationEnd.Example.mass
+  -> Radial.DilationEnd.Example.df₂
+  -> Radial.Frame.Separated.sphere_mass
+  -> Radial.Frame.Separated.einstein_eq
+  -> Radial.Frame.Evolving.einstein
+
+Radial.GrowingCircle.actual
+  -> Radial.GrowingCircle.field
+  -> Radial.GrowingCircle.field -> Radial.GrowingCircle.regular
+  -> Radial.GrowingCircle.field -> Radial.Frame.Separated.einstein_eq
+  -> Radial.GrowingCircle.field -> Radial.Frame.Evolving.einstein
+  -> Radial.angular_pair
+  -> Radial.Cylinder.intensities
+  -> Radial.Cylinder.matter
+
+Radial.Friedmann.comparison
+  -> Radial.Friedmann.same_radius
+  -> Radial.Friedmann.dust_field
+  -> Radial.Friedmann.radiation_field
+  -> Radial.Friedmann.dust_field -> Radial.Friedmann.from_metric
+  -> Radial.Friedmann.dust_field -> Radial.Friedmann.from_metric -> Radial.Friedmann.field
+  -> Radial.Friedmann.dust_field -> Radial.Friedmann.from_metric -> Radial.Friedmann.field -> Radial.Friedmann.sectional
+  -> Radial.Friedmann.regular
+  -> Radial.Friedmann.dust_solution
+  -> Radial.Friedmann.radiation_solution
+  -> Radial.Friedmann.spherical_mass
+  -> Radial.Friedmann.same_radius -> Radial.Friedmann.quasi_local
+  -> Radial.LocalRecovery.sphere
+  -> Radial.Friedmann.dust_field -> Radial.Friedmann.from_metric -> Radial.Friedmann.field -> Radial.Frame.Separated.einstein_eq
+  -> Radial.LocalRecovery.sphere -> Radial.LocalRecovery.tangential -> Radial.angular_pair
+
+Radial.FlatRadiation.counterexample
+  -> Radial.FlatRadiation.zero
+  -> Radial.FlatRadiation.zero -> Radial.FlatRadiation.empty
+  -> Radial.FlatRadiation.field
+  -> Radial.FlatRadiation.field -> Radial.FlatRadiation.regular
+  -> Radial.FlatRadiation.sphere_mass
+  -> Radial.FlatRadiation.field -> Radial.Frame.Separated.einstein_eq
+  -> Radial.FlatRadiation.field -> Radial.Frame.Evolving.einstein
+  -> Radial.FlatRadiation.zero -> Radial.FlatRadiation.empty -> Radial.angular_pair
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 3 outside the replayed library.
+'ApplicationCheck.family_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_sphere_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.end_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.finite_iff_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 9 outside the replayed library.
 AUDIT OK

@@ -2,10 +2,18 @@ test_changed_physical_value (__main__.EditionTests.test_changed_physical_value) 
 test_formula_drift (__main__.EditionTests.test_formula_drift) ... ok
 test_full_editions (__main__.EditionTests.test_full_editions) ... ok
 test_mislinked_proof_table (__main__.EditionTests.test_mislinked_proof_table) ... ok
+test_missing_size_section (__main__.EditionTests.test_missing_size_section) ... ok
+test_motion_equation (__main__.EditionTests.test_motion_equation) ... ok
+test_motion_proof_links (__main__.EditionTests.test_motion_proof_links) ... ok
+test_moving_witnesses (__main__.EditionTests.test_moving_witnesses) ... ok
+test_null_directions (__main__.EditionTests.test_null_directions) ... ok
 test_numbering_and_figure_order (__main__.EditionTests.test_numbering_and_figure_order) ... ok
 test_printed_lean (__main__.EditionTests.test_printed_lean) ... ok
 test_proof_revision_and_line (__main__.EditionTests.test_proof_revision_and_line) ... ok
 test_published_counts (__main__.EditionTests.test_published_counts) ... ok
+test_sign_table (__main__.EditionTests.test_sign_table) ... ok
+test_size_figure (__main__.EditionTests.test_size_figure) ... ok
+test_supplement_records (__main__.EditionTests.test_supplement_records) ... ok
 test_typst_drift (__main__.EditionTests.test_typst_drift) ... ok
 test_incorrect_line (__main__.IndexTests.test_incorrect_line) ... ok
 test_missing_theorem (__main__.IndexTests.test_missing_theorem) ... ok
@@ -22,6 +30,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 119.770s
+Ran 30 tests in 193.732s
 
 OK

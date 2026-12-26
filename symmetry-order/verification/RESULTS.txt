@@ -1,6 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
+  Rebuilt Figure 6, exact SVG match.
   All four printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 11
+  Checked preprint files: 12
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -55,10 +56,14 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   Eq. 31, G/a times maximum and variation = 0.5, 1.0
   All nine reported appendix values agree in both editions after rounding.
 
-[8] Lean build, kernel replay and proof index
-Building 165 Lean modules with warnings as errors.
+[8] Appendix D, independent symbolic checks
+  review_checks.py: 11 groups, 90 exact residuals.
+  moving_checks.py: 9 groups, 80 exact residuals.
+
+[9] Lean build, kernel replay and proof index
+Building 177 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 165 project modules, 3992 declarations
+Read 177 project modules, 4545 declarations
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_energy (13 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_stability (6 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_sharp (4 required theorems)
@@ -82,19 +87,43 @@ Proof links: SymmetryOrder.Radial.EinsteinInput.gyroscope_energy (18 required th
 Proof links: SymmetryOrder.Radial.EinsteinInput.timed_limit (6 required theorems)
 Proof links: SymmetryOrder.Radial.spin_examples (5 required theorems)
 Proof links: SymmetryOrder.Density.HS.haar_signal (17 required theorems)
-Separation checks passed: 20 dependency sets
+Proof links: SymmetryOrder.Kraus.Swap.readings (3 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.scale_rigid (6 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.proportional_iff (3 required theorems)
+Proof links: SymmetryOrder.Radial.Cluster.similar_clusters (3 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.counterexample (8 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.log_value (3 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.logs (3 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.no_matter_rule (4 required theorems)
+Proof links: SymmetryOrder.Radial.Frame.Separated.connection (6 required theorems)
+Proof links: SymmetryOrder.Radial.LocalRecovery.sphere (7 required theorems)
+Proof links: SymmetryOrder.Radial.LocalRecovery.balance (19 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.scale_iff (3 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.vanishing (16 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.Example.family (13 required theorems)
+Proof links: SymmetryOrder.Radial.DilationEnd.Example.vacuum (5 required theorems)
+Proof links: SymmetryOrder.Radial.GrowingCircle.actual (7 required theorems)
+Proof links: SymmetryOrder.Radial.Friedmann.comparison (14 required theorems)
+Proof links: SymmetryOrder.Radial.FlatRadiation.counterexample (8 required theorems)
+Separation checks passed: 38 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 3992 declarations (3048 theorem constants)
+Kernel replay passed: 4545 declarations (3474 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 131 proof-index entries, 32 numbered equations, 444 distinct citations.
-Validated 201 proof paths across 23 roots.
-Bilingual check: 827 inline and 103 display formulas, 114 paper citations to 99 Lean source locations.
+Checked 173 proof-index entries, 32 numbered equations, 562 distinct citations.
+Validated 332 proof paths across 41 roots.
+Bilingual check: 1017 inline and 140 display formulas, 180 paper citations to 165 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 3 outside the replayed library.
+'ApplicationCheck.family_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_sphere_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.end_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.finite_iff_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 9 outside the replayed library.
 AUDIT OK
 
-PASS: 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.
+PASS: main suite, 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.
 Lean: passed.
 Scope: see README.md. Numerical experiments do not prove the general integral claims.

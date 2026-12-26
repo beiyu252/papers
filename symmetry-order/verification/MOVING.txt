@@ -1,0 +1,12 @@
+SymPy 1.14.0
+  01  one-probe inversion and two independent curvature combinations  [5]
+  02  all mixed Einstein components for N(t), X(t), Y(t), f(x)  [16]
+  03  spherical mass, pressure and flux with covariant frame signs  [4]
+  04  dilation, coasting null contraction and outward mass ratio  [6]
+  05  tangential null contraction and outward derivative of mass times radius  [3]
+  06  moving ends, two null signs and the factored mass  [7]
+  07  the zero member is vacuum with nonconstant scale  [18]
+  08  two-time mass identity at finite radius  [1]
+  09  flat radiation tensor, vanishing spatial curvature and sphere mass  [20]
+PASS: 9 groups, 80 exact scalar residuals.
+Limit and monotonicity arguments are checked separately by Lean.
