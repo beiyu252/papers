@@ -119,6 +119,62 @@ ENTRY = {
     "D.10 物质能量不可重建": "Radial.Friedmann.no_matter_rule",
     "D.10 度规上的比较": "Radial.Friedmann.comparison",
     "D.10 平直辐射": "Radial.FlatRadiation.counterexample",
+    "双臂最优分解": "Rate.Experiment.residual",
+    "带符号反演": "Rate.Experiment.characterize",
+    "反射对称": "Rate.pooled_invariant",
+    "自伴代数反射条件": "Rate.polar",
+    "完整切片": "Rate.Slice.full",
+    "量子切片": "Rate.quantum",
+    "经典切片": "Rate.classical_data",
+    "合并反例": "Rate.erase",
+    "全制备判据": "Rate.Test.iff_all",
+    "微弱制备": "Rate.Test.iff_weak",
+    "弱场标定": "Rate.Standard.unique",
+    "受困区反例": "Rate.beyond",
+    "面积率静态总量": "Rate.from_information",
+    "面积率整体变化": "Rate.whole_change",
+    "方向标定唯一性": "Rate.Directions.Tests.unique",
+    "方向曲率": "Rate.Directions.gauss",
+    "六路歧义": "Rate.Directions.sparse",
+    "方向静态总定理": "Rate.whole",
+    "方向动态总定理": "Rate.moving",
+    "单端束缚": "Rate.binding",
+    "变化率非紧反例": "Rate.divergent",
+    "闭合切片": "Rate.closed",
+    "两次膨胀": "Rate.resolve",
+    "轨迹到称序预测": "Rate.predict",
+    "扫描无上界": "Rate.Ripple.unbounded",
+    "剪切反例": "Rate.Shape.counterexample",
+    "物质场方程": "Rate.Shape.material_equation",
+    "剪切修复": "Rate.Shape.repair",
+    "量子图空间": "Rate.quantum_graph",
+    "量子算符极限": "Rate.operator_limit",
+    "无界定义域": "Rate.Representation.domain_limit",
+    "两能级盲点": "Rate.Spin.example_spin",
+    "独立量子读数": "Rate.calibrated_copy",
+    "量子方向静态": "Rate.QShape.conservation",
+    "量子方向变化": "Rate.QShape.change",
+    "固定制备的极小极大见证": "Rate.Tomography.minimax",
+    "切片丢失增益的量化": "Rate.Tomography.failure",
+    "C 星代数可辨识性": "Rate.Tomography.cstar_iff",
+    "分层传播的充分条件": "Rate.Tomography.Propagation.conserve",
+    "可区分与正参照": "Rate.Tomography.reference_iff",
+    "从态可辨识到静态总量": "Rate.Tomography.stationary",
+    "从态可辨识到运动边界": "Rate.Tomography.evolution",
+    "从态可辨识到量子整体": "Rate.Tomography.quantum_fixed",
+    "从态可辨识到量子余项": "Rate.Tomography.quantum_change",
+    "经典同比例伸缩": "Rate.Stretch.spatial",
+    "量子同比例伸缩": "Rate.Stretch.quantum",
+    "两次观测预报第三次": "Rate.Stretch.third",
+    "非紧端的例外速率": "Rate.Stretch.exceptional",
+    "连续体积扫描的选择": "Rate.Ripple.optimal",
+    "平直面片的负读数": "Rate.Cut.negative",
+    "随机弧线与面积下界": "Rate.Ripple.sampled_bound",
+    "极向压缩下的逐点比较": "Rate.Shape.Lens.comparison",
+    "平分体积曲面的积分界": "Rate.Shape.Lens.Leaf.integrated",
+    "扫描下确界的两侧界": "Rate.Shape.Lens.Scans.bounds",
+    "优化后仍不同的同一宇宙": "Rate.Shape.Lens.Scans.counterexample",
+    "由参照和方向增益读出优化差": "Rate.Shape.Lens.Scans.gap_from_gains",
 }
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
@@ -182,6 +238,62 @@ PROOF_LINKS = {
     "D.8 实际空间读数": 7,
     "D.10 度规上的比较": 14,
     "D.10 平直辐射": 8,
+    "双臂最优分解": 6,
+    "带符号反演": 4,
+    "反射对称": 3,
+    "自伴代数反射条件": 3,
+    "完整切片": 5,
+    "量子切片": 6,
+    "经典切片": 5,
+    "合并反例": 3,
+    "全制备判据": 15,
+    "微弱制备": 4,
+    "弱场标定": 5,
+    "受困区反例": 3,
+    "面积率静态总量": 19,
+    "面积率整体变化": 7,
+    "方向标定唯一性": 9,
+    "方向曲率": 4,
+    "六路歧义": 4,
+    "方向静态总定理": 28,
+    "方向动态总定理": 11,
+    "单端束缚": 5,
+    "变化率非紧反例": 4,
+    "闭合切片": 7,
+    "两次膨胀": 5,
+    "轨迹到称序预测": 20,
+    "扫描无上界": 5,
+    "剪切反例": 24,
+    "物质场方程": 12,
+    "剪切修复": 5,
+    "量子图空间": 6,
+    "量子算符极限": 9,
+    "无界定义域": 5,
+    "两能级盲点": 5,
+    "独立量子读数": 7,
+    "量子方向静态": 14,
+    "量子方向变化": 7,
+    "固定制备的极小极大见证": 12,
+    "切片丢失增益的量化": 6,
+    "C 星代数可辨识性": 10,
+    "分层传播的充分条件": 5,
+    "可区分与正参照": 5,
+    "从态可辨识到静态总量": 23,
+    "从态可辨识到运动边界": 11,
+    "从态可辨识到量子整体": 12,
+    "从态可辨识到量子余项": 8,
+    "经典同比例伸缩": 14,
+    "量子同比例伸缩": 15,
+    "两次观测预报第三次": 1,
+    "非紧端的例外速率": 4,
+    "连续体积扫描的选择": 7,
+    "平直面片的负读数": 4,
+    "随机弧线与面积下界": 10,
+    "极向压缩下的逐点比较": 5,
+    "平分体积曲面的积分界": 10,
+    "扫描下确界的两侧界": 12,
+    "优化后仍不同的同一宇宙": 20,
+    "由参照和方向增益读出优化差": 19,
 }
 
 
@@ -275,7 +387,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 58 dependency sets") != 1:
+    if lines.count("Separation checks passed: 99 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -320,7 +432,7 @@ def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
 def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
     """Check the cross-reference as an index. Semantic review still requires a reader."""
     equations = re.findall(r"\\tag\{(\d+)\}", paper)
-    if equations != [str(n) for n in range(1, 53)]:
+    if equations != [str(n) for n in range(1, 169)]:
         raise ValueError("Unexpected equation numbering in the paper")
     labels = set(re.findall(r"\*\*((?:定理|引理|命题) \d+)", paper))
     required = labels | set(ENTRY) | {f"式（{n}）" for n in equations}
@@ -376,6 +488,26 @@ APPLICATIONS = (
     "changing_whole",
     "cap_band",
     "pressure_choice",
+    "universal_test",
+    "weak_states",
+    "first_principles",
+    "moving_profile",
+    "spin_controls",
+    "sweep_dependence",
+    "shear_test",
+    "shear_fields",
+    "history_test",
+    "worst_pair",
+    "derived_reference",
+    "identified_total",
+    "spatial_response",
+    "quantum_response",
+    "exceptional_rate",
+    "filter_order",
+    "arc_area",
+    "separation_of_visits",
+    "no_volume_forecast",
+    "measured_minima",
 )
 
 
@@ -428,7 +560,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         {
             0: [len(paths), int(replayed[1]), int(replayed[2])],
             1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
-            2: [rows, 52, cited],
+            2: [rows, 168, cited],
         }
     )
     if edition.rows != rows:
@@ -446,7 +578,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         ):
             print(line)
     print(
-        f"Checked {rows} proof-index entries, 52 numbered equations, {cited} distinct citations."
+        f"Checked {rows} proof-index entries, 168 numbered equations, {cited} distinct citations."
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."

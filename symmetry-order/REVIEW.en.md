@@ -1,6 +1,34 @@
 # Reviewing symmetry–order conservation against the original questions
 
-26 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+27 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+
+## Version 4.0 findings
+
+**Question.** In version 3.0 a single closed solution revisited the same spatial metric while expanding, with all conserved tags unchanged. Version 4.0 incorporates a rate into the experiment and asks which ambiguities this resolves.
+
+| Requirement | Test in version 4.0 | Finding |
+| --- | --- | --- |
+| One unit for symmetry and order | Pages 65–68. Two constrained prediction experiments | Both reflection symmetry and residual predictability can be measured by gains. The interpretation depends on the chosen symmetry and preparation |
+| Quantum and classical preparations including gravity | Pages 69–72 and 103–108. [Identifiability](verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31) and [propagation](verification/formal/SymmetryOrder/Rate/Propagation.lean#L59) | The full state criterion is proved. Each theory must supply physical histories, observables and slice maps |
+| Static energy with fixed lengths in every direction | Pages 73–84, 102 and 108. [Classical](verification/formal/SymmetryOrder/Rate/Physical.lean#L46) and [quantum](verification/formal/SymmetryOrder/Rate/Physical.lean#L75) results | Conservation follows under local mass calibration and fixed sweep rules. In the quantum experiment the filters, ordering and fixed operators must be specified |
+| Relation to changing scale | Pages 83 and 109–113. [Classical](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33) and [quantum](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47) rescaling, with a [finiteness test](verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | Uniform rescaling gives $E_*=aH(\dot a^2)$. General spaces require directional and curvature data. Noncompact ends can diverge |
+| Volume scale, speed and arbitrary conserved tags alone | Pages 88–93 and 117–122. [Obstruction after minimization](verification/formal/SymmetryOrder/Rate/Separated.lean#L72) | Even the full relative volume history is insufficient. A unique, finite and strictly positive absolute energy for every isolated system does not follow |
+
+### Where conservation enters
+
+1. Equation (55) optimizes two experiments separately. Decomposition gives a sum at a single time.
+2. Condition (127) compares states alone. Proposition 37 uses propagation without gains or energy. On the full state space Theorem 35 proves equivalence with preservation for all pairs relative to the history experiment. Identifiability therefore needs independent support.
+3. Distinguishable label preparations give a positive reference. A receiver given only selected later symmetric gains uses that reference to invert the readings. Proposition 21 shows the ambiguity without it. Complete geometric data also permit direct curvature reconstruction.
+4. Flat patches, separate mixing and weak-field orbits calibrate gravity. Total variation combines segments. A further infimum can select among specified sweeps. A pure endpoint term in the action cannot alter fixed physical readings. The protocol still needs a physical justification.
+
+### Two checks by hand
+
+- **Earlier example.** At $a=1$ with $v=1/32,3/32$, the normalized gains in (92) are $1024/1025$ and $1024/1033$. They recover a two-cap total gap of $1/(128G)$.
+- **Stronger example.** Take $\epsilon=1/200$ and $G=1$. The latitude sweeps differ by $1/5000$ in (102). After taking the infimum over continuous volume sweeps, (155) guarantees a gap of at least $1/160000$. Every single-valued forecast on the common inputs errs by at least $1/320000$ on one visit.
+
+With three additional directional gains, (168) permits [reconstruction of the gap](verification/formal/SymmetryOrder/Rate/Minimized.lean#L65). Extra geometric information resolves these two events. The conserved number alone does not predict an unknown rate.
+
+[Exact checks](verification/RATE.txt) · [Interactive experiments](verification/explore.html) · [Version 3.0 archive](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order)
 
 ## Version 3.0 findings
 
@@ -16,11 +44,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L114). The [collisionless calculation](verification/PATHS.txt#L196) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L170). The [collisionless calculation](verification/PATHS.txt#L252) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L227) and [error bound](verification/PATHS.txt#L260).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L283) and [error bound](verification/PATHS.txt#L316).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 
@@ -145,7 +173,7 @@ In `symmetry-order/verification` install the dependencies in `requirements.txt` 
 
 ## Proofs added after the review
 
-Pages 71–82 of [version 3.0](paper.en.md) carry this review forward. Pages 76–79 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
+Pages 139–150 of [the current paper](paper.en.md) carry this review forward. Pages 144–147 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
 
 1. [Swap measurements](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67) and the [reconstruction test](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93) now have general proofs. For finite-group protocols the expectations give purity and the projected term. For arbitrary reading and energy maps one needs a reconstruction function only on attained values.
 2. The [exact test](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92) for independent finite clusters is $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$ on any $u_n\to\infty$. Similarity at small scales is unnecessary.

@@ -2,25 +2,60 @@
 
 [中文正文](../paper.md) · [中文 PDF](../paper.pdf) · [英文正文](../paper.en.md) · [英文 PDF](../paper.en.pdf) · [证明对照](PROOFS.md) · [运行记录](RESULTS.txt) · [English guide](README.en.md)
 
-本目录对应 2026 年 12 月 26 日预印本第 3.0 版。中英文各 85 页。第 23 至 25 页给出星团守恒推论及稀疏采样结果。第 36 至 63 页用预测实验重建称序量，检验它与能量的关系。第 65 至 70 页给出证明索引、源码摘录和运行记录。附录 D 在第 71 至 82 页。历史版本见[第一版预印本](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order)和[第一批完整 Lean 证明](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification)。
+第 4.0 版预印本，2026 年 12 月 27 日，中英文各 155 页，页码对应。第一部分讨论尺度探针与爱因斯坦星团。第二部分在第 36 至 63 页检验预测增益。第三部分在第 64 至 123 页研究方向速率、历史态判据和优化总量。第 125 至 138 页给出证明摘录和运行记录，第 139 至 150 页为附录 D。此前的反例见[第 3.0 版](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order)。历史版本见[第一版预印本](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order)和[第一批完整 Lean 证明](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification)。
 
-**核心结论**　在论文第 12 节的球对称爱因斯坦星团中，称序总量逐尺度守恒，推出经独立标定的、包含引力结合效应的总能量守恒。推导允许总量为正无穷。实数存在、严格正性、标定的适用范围都须分别检验。论文中的反例排除了将这一结论无条件推广到所有静态孤立系统的推论。
+**第一部分**　在论文第 12 节的球对称爱因斯坦星团中，称序总量逐尺度守恒，推出经独立标定的、包含引力结合效应的总能量守恒。推导允许总量为正无穷。实数存在、严格正性、标定的适用范围都须分别检验。论文中的反例排除了将这一结论无条件推广到所有静态孤立系统的推论。
+
+## 第三部分的复验路线
+
+先复核两项预测实验。法向应变率确定反射，两次优化之和等于同一时刻的合并增益。要证明跨时刻守恒，再检查切片能否区分完整历史代数上的态。这项判据不涉及能量和时间平移群。两张切片如果丢失同一部分信息，彼此增益仍可相等，所以比较基准要包括完整历史。
+
+再读声明中关于制备、标定与扫描的条件。可区分的制备给出正参照，独立的局部试验给出质量尺度。各向长度固定时，标定后的总变差及其在固定扫描族上的下确界都不变。量子分支还规定算符、滤波和独立副本。无穷端是否有限、整体定义是否由物理唯一选定，都须另作检验。
+
+| 页码 | 复核对象 | Lean 声明 | 依赖条数 |
+| --- | --- | --- | --- |
+| 65–72 | 反射与残差的独立优化 | [`Experiment.characterize`](formal/SymmetryOrder/Rate/Readings.lean#L76) | [4](PATHS.txt#L743) |
+| 73–80 | 面片混合、平直检验与归一化 | [`Directions.Tests.unique`](formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](PATHS.txt#L851) |
+| 81–84 | 从正参照和各向固定到扫描总量 | [`whole`](formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](PATHS.txt#L874) |
+| 88–93 | 同一解的两次访问，固定扫描 | [`Shape.counterexample`](formal/SymmetryOrder/Rate/Solution.lean#L44) | [24](PATHS.txt#L975) |
+| 97–102 | 量子方向读数与固定几何 | [`QShape.conservation`](formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](PATHS.txt#L1064) |
+| 103–107 | 全体历史态的可辨识性判据 | [`Tomography.cstar_iff`](formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](PATHS.txt#L1111) |
+| 103–107 | 逐层传播的充分条件 | [`Tomography.Propagation.conserve`](formal/SymmetryOrder/Rate/Propagation.lean#L59) | [5](PATHS.txt#L1123) |
+| 108 | 直接从可辨识性到静态总量 | [`Tomography.stationary`](formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](PATHS.txt#L1137) |
+| 108 | 一般形变的变化界 | [`Tomography.evolution`](formal/SymmetryOrder/Rate/Physical.lean#L56) | [11](PATHS.txt#L1162) |
+| 108 | 量子分支的静态总量 | [`Tomography.quantum_fixed`](formal/SymmetryOrder/Rate/Physical.lean#L75) | [12](PATHS.txt#L1175) |
+| 109–113 | 经典同比例伸缩 | [`Stretch.spatial`](formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](PATHS.txt#L1199) |
+| 109–113 | 量子同比例伸缩 | [`Stretch.quantum`](formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](PATHS.txt#L1215) |
+| 109–113 | 例外速率和无穷端 | [`Stretch.exceptional`](formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | [4](PATHS.txt#L1235) |
+| 114–116 | 随机弧线与分割面的面积界 | [`Ripple.sampled_bound`](formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](PATHS.txt#L1256) |
+| 117–121 | 扫描优化后仍有严格差距 | [`Shape.Lens.Scans.counterexample`](formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](PATHS.txt#L1301) |
+| 122 | 由方向和参照读出差距 | [`Shape.Lens.Scans.gap_from_gains`](formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](PATHS.txt#L1323) |
+
+在 `verification` 目录中逐条追查。前两条分别核对静态推导与优化后的反例，最后一条独立复算坐标恒等式。
+
+```sh
+python check_lean.py --trace Rate.Tomography.stationary
+python check_lean.py --trace Rate.Shape.Lens.Scans.counterexample
+python rate_checks.py
+```
+
+[路径记录](PATHS.txt)列出内核重验后的依赖。[符号复算](RATE.txt)另核对剪切坐标中的 16 个混合爱因斯坦张量分量和 4 个物质方程。Lean 的定理类型列明几何输入，管状坐标和换元等几何论证见正文。
 
 ## 第二部分的复验路线
 
-先看第 36 至 42 页的实验前提，再读第 48、56 和 59 页。附录 B.4、B.5 分别摘录静态和运动推导。证明核对使用固定的[源码版本](https://github.com/beiyu252/papers/commit/c2620f78620c17109688b3318fc2124f30cbd13f)和[本次运行记录版本](https://github.com/beiyu252/papers/commit/1356885d261e423be4261edbdc6352865cc6f5ad)。
+先看第 36 至 42 页的实验前提，再读第 48、56 和 59 页。附录 B.4、B.5 分别摘录静态和运动推导。证明核对使用固定的[源码版本](https://github.com/beiyu252/papers/commit/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69)和[本次运行记录版本](https://github.com/beiyu252/papers/commit/f0a9894a047afb3458454de6c84a4fa7dadef08c)。
 
 | 问题 | 从哪一条声明开始 | 需要检查的输入 |
 | --- | --- | --- |
-| 两项是否独立定义 | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [跨尺度](PATHS.txt#L71) | 标签均值、二阶矩、交叉矩和对称读数子群。两个最优值均可不取到。 |
-| 封闭量子过程 | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [证明路径](PATHS.txt#L77) | 搬运两个制备的幺正算符。允许各时刻间的演化不同。固定迹参照的[三态判据](PATHS.txt#L97)另需同维的完全正保迹通道。 |
-| 引力与物质 | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [经典记录](PATHS.txt#L85) · [联合观测](PATHS.txt#L92) | 物理解空间上两种制备的测度及各时刻完整数据的可测等价。可逆性需要物理根据。这里没有形式化一般爱因斯坦方程的适定性。 |
-| 静态引力能量 | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 条路径](PATHS.txt#L114) | 星团输入、共同的固有径向坐标和半径平方固定。不要预填能量相等。 |
-| 外端和静态曲面 | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [有限性反例](PATHS.txt#L138) | 未加尺度权重的积分有界仍允许无穷能量。固定曲面族需要正则邻域、指定面积测度和合法导数。 |
-| 一般形变 | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [两种刻度](PATHS.txt#L153) · [非球形伸缩](PATHS.txt#L180) | 存储的参考几何、当前倍率和相应导数。给定一个有限外端后才能应用第二个极限的判据。 |
-| 无碰撞尺度界 | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 条路径](PATHS.txt#L196) | 粒子配对、权重、自由粒子的质量壳、测地线时间分量和两个时刻的法向约束。 |
-| 闭合反例 | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 条路径](PATHS.txt#L227) · [最优误差](PATHS.txt#L260) | 守恒标签可取任意类型。当前内禀距离和膨胀符号在两次事件中完全一致。 |
-| 标定的限制 | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [压力检验](PATHS.txt#L144) | 两种局部曲率读数在零径压类中重合。混合峰值只检验延拓歧义。 |
+| 两项是否独立定义 | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [跨尺度](PATHS.txt#L127) | 标签均值、二阶矩、交叉矩和对称读数子群。两个最优值均可不取到。 |
+| 封闭量子过程 | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [证明路径](PATHS.txt#L133) | 搬运两个制备的幺正算符。允许各时刻间的演化不同。固定迹参照的[三态判据](PATHS.txt#L153)另需同维的完全正保迹通道。 |
+| 引力与物质 | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [经典记录](PATHS.txt#L141) · [联合观测](PATHS.txt#L148) | 物理解空间上两种制备的测度及各时刻完整数据的可测等价。可逆性需要物理根据。这里没有形式化一般爱因斯坦方程的适定性。 |
+| 静态引力能量 | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 条路径](PATHS.txt#L170) | 星团输入、共同的固有径向坐标和半径平方固定。不要预填能量相等。 |
+| 外端和静态曲面 | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [有限性反例](PATHS.txt#L194) | 未加尺度权重的积分有界仍允许无穷能量。固定曲面族需要正则邻域、指定面积测度和合法导数。 |
+| 一般形变 | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [两种刻度](PATHS.txt#L209) · [非球形伸缩](PATHS.txt#L236) | 存储的参考几何、当前倍率和相应导数。给定一个有限外端后才能应用第二个极限的判据。 |
+| 无碰撞尺度界 | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 条路径](PATHS.txt#L252) | 粒子配对、权重、自由粒子的质量壳、测地线时间分量和两个时刻的法向约束。 |
+| 闭合反例 | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 条路径](PATHS.txt#L283) · [最优误差](PATHS.txt#L316) | 守恒标签可取任意类型。当前内禀距离和膨胀符号在两次事件中完全一致。 |
+| 标定的限制 | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [压力检验](PATHS.txt#L200) | 两种局部曲率读数在零径压类中重合。混合峰值只检验延拓歧义。 |
 
 ### 定理 10 的推理顺序
 
@@ -123,11 +158,11 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 ### 离线交互示例
 
-下载 [explore.html](explore.html) 后用浏览器打开。八组中英文实验依次展示量子交换、星团有限尺度估计、伸缩外层、闭合切片、四结果预测、粒子伸缩界、同一历史上的两个事件和静态压力标定。第七组可把两次事件的时刻对调，使质量差变号。第八组可固定测站，单独观察压力引起的潮汐响应。
+下载 [explore.html](explore.html) 后用浏览器打开。前八组中英文实验依次展示量子交换、星团有限尺度估计、伸缩外层、闭合切片、四结果预测、粒子伸缩界、同一历史上的两个事件和静态压力标定。第七组可把两次事件的时刻对调，使质量差变号。第八组可固定测站，单独观察压力引起的潮汐响应。第九至十二组可检验有符号速率、剪切、无穷端的例外速率和滤波次序。剪切实验分列固定扫描的精确差与扫描优化后的差值下界。
 
-页面采用双精度和独立的对数半径辛普森积分。打开时按 10⁻¹⁰ 的绝对误差阈值核对附录 A.1 和八组特例，结果见“计算方法和适用条件”。这些数值演示单独运行，未计入形式化证明、主体 30 组复算或 37 项回归测试。
+页面采用双精度和独立的对数半径辛普森积分。打开时按 10⁻¹⁰ 的绝对误差阈值核对附录 A.1 和十二组特例，结果见“计算方法和适用条件”。这些数值演示单独运行，未计入形式化证明、主体 30 组复算或 55 项回归测试。
 
-### 用 16 个例子检验正式证明的用法
+### 用 36 个例子检验正式证明的用法
 
 [Applications.lean](Applications.lean) 从已构建的 `SymmetryOrder` 库导入定理。前三个例子共用同一个度规输入类型和同一种报告谓词。它们分别对应正文的第 15.3、15.5 和 17 节。
 
@@ -147,8 +182,28 @@ lake env lean -DwarningAsError=true ../Applications.lean
 - [同一闭合宇宙的总变差](Applications.lean#L201)
 - [两半球的粒子伸缩界](Applications.lean#L211)
 - [压力响应与延拓](Applications.lean#L218)
+- [全制备判据](Applications.lean#L230)
+- [弱扰动极限](Applications.lean#L234)
+- [由面片标定到静态总量](Applications.lean#L248)
+- [运动时的单侧界](Applications.lean#L255)
+- [两能级互补读数](Applications.lean#L261)
+- [扫描选择的影响](Applications.lean#L268)
+- [固定扫描的剪切差](Applications.lean#L271)
+- [物质场方程与能量条件](Applications.lean#L279)
+- [历史态可辨识性](Applications.lean#L298)
+- [最坏制备对](Applications.lean#L301)
+- [导出正参照](Applications.lean#L308)
+- [由历史态判据到静态守恒](Applications.lean#L312)
+- [经典伸缩](Applications.lean#L322)
+- [量子伸缩](Applications.lean#L332)
+- [无穷端的例外速率](Applications.lean#L352)
+- [滤波次序](Applications.lean#L358)
+- [随机弧线面积界](Applications.lean#L371)
+- [优化后两次访问的差](Applications.lean#L375)
+- [体积预报的误差下界](Applications.lean#L379)
+- [方向实测与最小总量](Applications.lean#L385)
 
-运行 `python check_lean.py` 或 `python verify.py --check-files --lean` 时，程序会另行编译这份文件，检查 16 项声明的名称及各自的 `#print axioms` 输出。它们不计入库的 208 个模块和 5,354 条重验声明。[运行记录](RESULTS.txt)单列 16 项结果。
+运行 `python check_lean.py` 或 `python verify.py --check-files --lean` 时，程序会另行编译这份文件，检查 36 项声明的名称及各自的 `#print axioms` 输出。它们不计入库的 303 个模块和 7,248 条重验声明。[运行记录](RESULTS.txt)单列 36 项结果。
 
 ### 内核和公理检查
 
@@ -158,15 +213,15 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 - 拒绝项目自加公理、`unsafe` 及 `partial` 声明。遍历全部证明及定义的传递公理依赖，只允许 `propext`、`Classical.choice` 与 `Quot.sound`。任何 `sorryAx` 都会导致失败。
 - Lean 有时在不同导入分支生成同名辅助引理。只接受类型、证明项等整条定理记录完全相同的情况。若上游已存在同一条记录，仍将本地证明用新名字送入内核。
-- 从 59 个主要声明的类型和证明项遍历项目依赖，核对 490 条依赖路径，另做 58 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。另查径向界和切向界不相互调用，并检查显式实例的证明不调用任一符号界。
-- 本版共 208 个项目模块，重验 5,354 条声明，其中 3,997 个定理常量包含编译器生成的辅助引理。对照表有 235 项、757 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
-- [双语核对](editions.py)要求[中文索引](PROOFS.md)与[英文索引](PROOFS.en.md)逐行给出相同的证明引用。两版的 1,256 处行内公式和 213 处独立排版公式按原始数学源码比对。正文共 256 处引用，定位到 238 个不同的 Lean 源码位置。七段 Lean 代码按行同原文件核对，附录 C 的统计表还要与实时计数一致。检查公式和链接有助于发现转录差异，译文语义仍需审阅。第 79 页表格还逐项核对质量与两个方向的收缩符号。另用有理数重算两个事件的速度、质量差、总变差之差和最优误差，避免两版同步转录错误。
+- 从 115 个主要声明的类型和证明项遍历项目依赖，核对 987 条依赖路径，另做 99 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。另查径向界和切向界不相互调用，并检查显式实例的证明不调用任一符号界。
+- 本版共 303 个项目模块，重验 7,248 条声明，其中 5,236 个定理常量包含编译器生成的辅助引理。对照表有 532 项、1,202 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
+- [双语核对](editions.py)要求[中文索引](PROOFS.md)与[英文索引](PROOFS.en.md)逐行给出相同的证明引用。两版的 1,816 处行内公式和 373 处独立排版公式按原始数学源码比对。正文共 397 处引用，定位到 359 个不同的 Lean 源码位置。十七段 Lean 代码按行同原文件核对，附录 C 的统计表还要与实时计数一致。检查公式和链接有助于发现转录差异，译文语义仍需审阅。第 147 页表格还逐项核对质量与两个方向的收缩符号。另用有理数重算两个事件的速度、质量差、总变差之差和最优误差，避免两版同步转录错误。新增测试还核对速率平方判据、方向反演式、压缩系数以及精确差与下界的区分。
 
 ### 追查引力证明
 
-在 `verification` 目录中可以打印重验后的实际依赖路径。也可直接查看[完整记录](PATHS.txt)、[度规总定理](PATHS.txt#L348)、[陀螺实验](PATHS.txt#L294)和[稀疏采样](PATHS.txt#L265)。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
+在 `verification` 目录中可以打印重验后的实际依赖路径。也可直接查看[完整记录](PATHS.txt)、[度规总定理](PATHS.txt#L404)、[陀螺实验](PATHS.txt#L350)和[稀疏采样](PATHS.txt#L321)。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
 
-附录 D 的路径记录可直达[尺寸判据](PATHS.txt#L525)、[径向端平衡](PATHS.txt#L578)、[伸缩速度](PATHS.txt#L599)、[相反的符号界](PATHS.txt#L604)、[显式剖面](PATHS.txt#L622)、[真空](PATHS.txt#L637)、[同半径比较](PATHS.txt#L653)和[平直辐射](PATHS.txt#L669)。
+附录 D 的路径记录可直达[尺寸判据](PATHS.txt#L581)、[径向端平衡](PATHS.txt#L634)、[伸缩速度](PATHS.txt#L655)、[相反的符号界](PATHS.txt#L660)、[显式剖面](PATHS.txt#L678)、[真空](PATHS.txt#L693)、[同半径比较](PATHS.txt#L709)和[平直辐射](PATHS.txt#L725)。
 
 ```sh
 python check_lean.py --trace
@@ -179,7 +234,7 @@ python check_lean.py --trace Radial.EinsteinInput.sampled_energy
 
 ### 反向测试
 
-在 `verification` 目录运行 `python -m unittest`，执行 34 项快速测试，另有 3 项需使用 Lean。可以检出遗漏条目、错行、缺失模块、异常公理、公式改动、印刷代码差异、表格数值或统计错误。完成构建后，在 `formal` 目录运行以下命令以执行全部 37 项测试。
+在 `verification` 目录运行 `python -m unittest`，执行 52 项快速测试，另有 3 项需使用 Lean。可以检出遗漏条目、错行、缺失模块、异常公理、公式改动、印刷代码差异、表格数值或统计错误。完成构建后，在 `formal` 目录运行以下命令以执行全部 55 项测试。
 
 ```sh
 lake env python ../test_check_lean.py --kernel
@@ -189,9 +244,9 @@ lake env python ../test_check_lean.py --kernel
 
 ## 复算代数和附录
 
-`python verify.py` 默认运行代数与数值复算。加 `--check-files` 会按[校验清单](paper.sha256)核对两版各三种格式及九幅共用图，共 15 个文件，读取两版附录的九个印刷值，并校验双语公式、声明链接和源码摘录。重复数值只计一次。加 `--lean` 才会启动 Lean。已有依赖时，单独运行代数及数值部分无需网络。文本校验基于 LF 换行。
+`python verify.py` 默认运行代数与数值复算。加 `--check-files` 会按[校验清单](paper.sha256)核对两版各三种格式及十六幅共用图，共 22 个文件，读取两版附录的九个印刷值，并校验双语公式、声明链接和源码摘录。重复数值只计一次。加 `--lean` 才会启动 Lean。已有依赖时，单独运行代数及数值部分无需网络。文本校验基于 LF 换行。
 
-另有三项独立复算。程序每次在新进程中运行，核对分组编号和每组的标量数。加 `--check-files` 时还逐行比对记录与附录 C 的统计，按[图 6 至 8](prediction_plots.py)和[图 9](size_plot.py)的公式重新生成矢量图并核对字节。
+另有四项独立复算。程序每次在新进程中运行，核对分组编号和每组的标量数。加 `--check-files` 时还逐行比对记录与附录 C 的统计，按[图 6 至 8](prediction_plots.py)、[图 9 至 15](rate_plots.py)和[图 16](size_plot.py)的公式重新生成矢量图并核对字节。
 
 | 核对对象 | 检验方法 |
 | --- | --- |
@@ -203,6 +258,7 @@ lake env python ../test_check_lean.py --kernel
 | [原始目标](review_checks.py) | [11 组、90 项精确残差](REVIEW.txt)，包括量子交换、相似伸缩与三个具体度规 |
 | [运动度规](moving_checks.py) | [9 组、80 项精确残差](MOVING.txt)，从一般对角度规复算 16 个混合场张量分量和压力功、能流、两种零向量收缩、伸缩外层实例与平直辐射等结果 |
 | [第二部分](prediction_checks.py) | [13 组、86 项精确残差](PREDICTION.txt)，包括两次优化、不可交换的量子制备、曲面运动、红移、标量场解和压力标定 |
+| [第三部分](rate_checks.py) | [32 组、194 项精确残差](RATE.txt)，含速率实验、几何、物质方程、预报误差、滤波和扫描优化 |
 
 数值计算采用 42 位十进制工作精度。两个有限星团网格的比较阈值为绝对误差 $10^{-18}$，反例全尺度积分的比较阈值为 $10^{-24}$。附录保留十位小数，逐项允许半个末位单位的差。数值一致性没有给出严格的积分误差包络。
 

@@ -1,6 +1,34 @@
 # 对照最初目标复查称序守恒
 
-2026 年 12 月 26 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+2026 年 12 月 27 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+
+## 第 4.0 版复查结论
+
+**复查问题。** 第 3.0 版指出，同一闭合解可以在两次膨胀中重访同一空间度规，守恒标签也相同。第 4.0 版把速率放入观测实验，同时检验这一步究竟消除了哪些歧义。
+
+| 要求 | 第 4.0 版的检验 | 结论 |
+| --- | --- | --- |
+| 同一量纲度量称与序 | 第 65–68 页。两个受不同约束的预测实验给出相同单位的增益 | 反射对称和剩余可预测性可这样度量。不是对所有对称群或热力学有序度的唯一选择 |
+| 包括引力的量子及经典制备 | 第 69–72、103–108 页。[辨识判据](verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31)与[传播条件](verification/formal/SymmetryOrder/Rate/Propagation.lean#L59) | 全状态判据成立。具体理论还要说明物理历史、可观测代数和切片映射 |
+| 各向长度不变时能量守恒 | 第 73–84、102、108 页。[经典分支](verification/formal/SymmetryOrder/Rate/Physical.lean#L46)与[量子分支](verification/formal/SymmetryOrder/Rate/Physical.lean#L75) | 可在局部质量标定和固定扫描规则下推出。量子测量需要说明滤波次序和哪些算符保持不变 |
+| 从时间变化得到尺度关系 | 第 83、109–113 页。[经典伸缩](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33)、[量子伸缩](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47)及[收敛限制](verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | 同比例伸缩给出 $E_*=aH(\dot a^2)$。一般空间另需方向和曲率，非紧端可以发散 |
+| 只用体积尺度、速率和任意守恒标签 | 第 88–93、117–122 页。[最小化后的反例](verification/formal/SymmetryOrder/Rate/Separated.lean#L72) | 连完整的相对体积历史都不够。不能推出每个孤立系统的唯一、有限、严格正的绝对能量 |
+
+### 哪一步用到了守恒
+
+1. 式（55）分别优化两个实验。代数分解给出同一时刻的和，尚未比较两个时刻。
+2. 式（127）只比较态。命题 37 的传播检验不出现预测增益或能量。对全体态，定理 35 也证明辨识性与相对历史的全制备守恒等价，故辨识性需要独立依据。
+3. 从可区分的标签制备推出正参照。接收者只得到后期的若干对称增益时，依靠参照反演。命题 21 给出丢掉参照的歧义。若已经知道全部几何，也能直接计算曲率。
+4. 引力标定用平直面片、独立混合和弱场轨道。整体选取分段总变差，必要时再对指定类取下确界。保持物理几何和协议不变，给作用量加端点项不改变读数。协议的物理选择仍需论证。
+
+### 两个可以复算的数值检验
+
+- **原反例。** 当 $a=1$、$v=1/32,3/32$ 时，式（92）的两个归一化对称增益分别为 $1024/1025$ 和 $1024/1033$。由此恢复两半球总量差 $1/(128G)$。
+- **加强反例。** 取 $\epsilon=1/200$、$G=1$。式（102）在标准球面扫描上相差 $1/5000$。对连续体积扫描取下确界后，式（155）保证差值至少为 $1/160000$。只用所列相同输入的任何单值预测至少一次误差不小于 $1/320000$。
+
+式（168）允许增加三个方向增益，此时[重建差值](verification/formal/SymmetryOrder/Rate/Minimized.lean#L65)。几何数据的增加消除了这两个事件间的歧义。它没有从一个常数预报未知的速率。
+
+[精确复算](verification/RATE.txt) · [交互实验](verification/explore.html) · [第 3.0 版存档](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order)
 
 ## 第 3.0 版复查结论
 
@@ -16,11 +44,11 @@
 
 先指定两个物理制备、对称作用和可用读数。对一次实验，预测增益是标签均方误差相对恒报零的降低量。对不同时刻，需从态的搬运或记录映射验证模拟条件。把整个时空解保存在任一时刻可用的外部档案中，会把该条件变成记账约定。第 24 节要求说明实际的完整记录。
 
-能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L114)。无碰撞模型的[运动推导](verification/PATHS.txt#L196)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
+能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L170)。无碰撞模型的[运动推导](verification/PATHS.txt#L252)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
 
 ### 一个可复算的否定检验
 
-第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L227)和[误差下界](verification/PATHS.txt#L260)。
+第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L283)和[误差下界](verification/PATHS.txt#L316)。
 
 在[离线实验](verification/explore.html)中选择“同一宇宙”，把两时刻对调，差值变号。选择“静态压力”，固定测站并改变时刻，可以单独查看压力响应。示例采用数值计算，精确证明见[索引](verification/PROOFS.md)。
 
@@ -145,7 +173,7 @@ $$
 
 ## 复查后的补证
 
-[第 3.0 版论文](paper.md)第 71 至 82 页给出了这次复查后的结果。第 76 至 79 页增加了同一系统随时间整体伸缩的判据。它与上文比较两个静态制备的结论使用不同的度规与适用条件。
+[本版论文](paper.md)第 139 至 150 页给出了这次复查后的结果。第 144 至 147 页增加了同一系统随时间整体伸缩的判据。它与上文比较两个静态制备的结论使用不同的度规与适用条件。
 
 1. [交换观测](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67)和[可重建性](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)现有一般形式的证明。对同一有限群测量方案，交换期望给出投影分量和纯度。对任意读数映射和能量映射，重建函数只需定义在实际取值域。
 2. 对有限星团的独立制备，[精确判据](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92)为 $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$。任意 $u_n\to\infty$ 即可。小尺度相似性并非必要。

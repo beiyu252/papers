@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>称序守恒 · 八组实验 | Symmetry and order</title>
+<title>称序守恒 · 十二组实验 | Symmetry and order</title>
 <style>
 :root{color-scheme:light;--paper:#f5f5ef;--ink:#133145;--soft:#506674;--teal:#006e66;--amber:#ae501e;--line:#cfdcd7;--grid:#dce6e2;--mint:#e9f4f0}
 *{box-sizing:border-box}
@@ -72,11 +72,11 @@ summary{cursor:pointer;color:var(--teal);font-weight:640}
  .controls .ref,.controls .formula,#presets,.controls footer{grid-column:1/-1}
  .controls .formula{font-size:1.15rem}
  .ctl{min-width:0}.ctl .row{align-items:baseline;flex-wrap:wrap;gap:3px}
- #values{gap:.65rem}#values b{font-size:1.1rem}#values small{font-size:.76rem}
+ #values{gap:.38rem}#values b{font-size:clamp(.79rem,3.55vw,1.1rem)}#values small{font-size:.76rem}
 }
 @media(max-width:440px){.brand{font-size:.67rem;letter-spacing:.02em;gap:6px}.brand svg{width:29px;height:29px}h1{font-size:1.63rem}
  nav button{font-size:.84rem;padding:.55rem .39rem}nav button:before{font-size:.71rem}
- #intro{font-size:.9rem}#values b{font-size:1.04rem}#legend{font-size:.77rem}
+ #intro{font-size:.9rem}#values b{font-size:clamp(.70rem,3.45vw,1.03rem)}#legend{font-size:.77rem}
  .ctl label{font-size:.78rem}.ctl output{font-size:.89rem}.controls{gap:.47rem .92rem}}
 @media print{html{background:white}button,nav,input,#presets,.ticks{display:none!important}.panel{break-inside:avoid}main{width:100%}.controls{gap:.6rem}}
 </style>
@@ -202,7 +202,28 @@ const Model=(()=>{
     const z=(lo+hi)/2, peak=x*z*(1-z*z)**1.5/(1-x*z);
     return {m,active,mix:(.5+peak)/2,peak,lapse,p8};
   }
-  return {qubit,cluster,estimate,moving,closed,analyzer,kinetic,cycle,pressure};
+  // Eq. (56). The label contrast d fixes the total independently of the setting.
+  function rate(x,contrast){
+    const I=contrast**2/2,S=I/(1+x*x);
+    return {I,S,O:x*x*S,D:S*(1+x)**2/2};
+  }
+  // Eq. (101). Subtract the common rest term analytically before plotting.
+  function shear(angle,e){
+    const z=Math.sin(angle*PI/180),u=z*z;
+    const plus=z**3*(2+u)**2,minus=z**3*(2-u)**2;
+    return {plus,minus,minimumGap:e*e/4,m0:(z**3+plus*e**2)/2,mp:(z**3+minus*e**2)/2,
+      E0:1+9*e*e,Ep:1+e*e,gap:8*e*e};
+  }
+  // Open space with spatial curvature -1 in the reference units. G = a = 1.
+  function endMass(r,v){
+    const m=(v*v-1)*r**3/2;
+    return {m,total:Math.abs(m),read:1/(1+(r*v)**2)};
+  }
+  function order(b,scale){
+    const before=5+4*b,after=5-4*b;
+    return {before,after,first:1/(1+scale*scale),reverse:1/(1+scale*scale*after/before)};
+  }
+  return {qubit,cluster,estimate,moving,closed,analyzer,kinetic,cycle,pressure,rate,shear,endMass,order};
 })();
 // Check displayed examples against the high-precision appendix and exact special cases.
 function examplesAgree() {
@@ -246,6 +267,28 @@ function examplesAgree() {
     same(x.active-x.m,Math.sin(theta*PI/180)**3*x.p8/2);
     good=good&&x.mix>1/4&&x.peak+1e-12>=Math.abs(x.active);
   }
+  for(const d of [0,.5,1]){
+    for(const x of [-3,-1,0,1,3]){
+      const trial=Model.rate(x,d);
+      same(trial.I,trial.O+trial.S);
+      same((2*trial.S-trial.I)**2+(2*trial.D-trial.I)**2,trial.I**2);
+      if(d>0)same((2*trial.D-trial.I)/(2*trial.S),x);
+    }
+  }
+  same(Model.rate(r.v,1).S*2,1024/1025);same(Model.rate(s.v,1).S*2,1024/1033);
+  for(const h of [.0001,.001,.005]){
+    const t=Model.shear(90,h);
+    same(t.plus,9);same(t.minus,1);
+    same(t.E0,t.m0*2);same(t.Ep,t.mp*2);same(t.E0-t.Ep,t.gap);same(t.minimumGap,t.gap/32);
+    same(Model.shear(0,h).mp,0);
+  }
+  for(const v of [-2,-1,0,1,1.5,2]){
+    same(Model.endMass(4,v).total,8*Model.endMass(2,v).total);
+    same(Model.endMass(3,v).read,1/(1+9*v*v));
+  }
+  same(Model.endMass(10,1).total,0);
+  const o=Model.order(.5,1);
+  same(o.before,7);same(o.after,3);same(o.first,.5);same(o.reverse,.7);
   return good;
 }
 const examplesOK=examplesAgree();
@@ -253,7 +296,7 @@ const examplesOK=examplesAgree();
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let lang=0, scene=0;
+let lang=0, scene=8;
 const T=(zh,en)=>lang?en:zh;
 const colors=['#006e66','#ae501e','#133145'];
 const fmt=(n,k=4)=>Math.abs(n)<0.5*10**(-k)?(0).toFixed(k):n.toFixed(k).replace('-','−');
@@ -284,7 +327,7 @@ function draw({xmin,xmax,ymin,ymax,xt,yt,series,names,current,values,labels,seco
     parts.push(line(X(v),u,X(v),d,'#e5ecea'),text(X(v),d+21,label));
   }
   parts.push(line(l,d,r,d,'#92a8ae'));
-  for(let i=series.length-1;i>=0;i--){
+  for(let i=0;i<series.length;i++){
     const path=series[i].map(([x,y],j)=>(j?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join('');
     parts.push('<path d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===0?3:2.6)+'" stroke-dasharray="'+(dash[i]||'none')+'" stroke-linecap="round" stroke-linejoin="round"/>');
   }
@@ -307,7 +350,7 @@ function series(lo,hi,f,n=180){
   return Array.from({length:n+1},(_,i)=>{const x=lo+(hi-lo)*i/n; return [x,f(x)]});
 }
 const ticks=(values,suffix='')=>values.map(v=>[v,String(v)+suffix]);
-const initial=[[60,1],[1,2],[2,.45],[.5,1],[30,1],[2,.8],[0,1],[1,60]];
+const initial=[[60,1],[1,2],[2,.45],[.5,1],[30,1],[2,.8],[0,1],[1,60],[1,1],[90,.005],[4,1.25],[.5,1]];
 const state=initial.map(s=>s.slice());
 let profile=null;
 function choose(i){
@@ -315,7 +358,7 @@ function choose(i){
   const cases=[
     [T('量子交换','Quantum swap'),T('同一观测量如何分出称与序？','Can one observable resolve both components?'),
       T('比较同一量子比特的两种制备。群平均只包含恒等操作与相位翻转。','Compare two preparations of a qubit. Average over the identity and the phase flip.'),
-      'D.1  ·  '+T('第 71 页','p. 71'),'S + O = Tr(ρ²) = (1 + r²)/2',
+      'D.1  ·  '+T('第 139 页','p. 139'),'S + O = Tr(ρ²) = (1 + r²)/2',
       [T('旋转角 θ','Rotation θ'),0,180,1,v=>v+'°'],[T('布洛赫矢量长度 r','Bloch length r'),0,1,.01,v=>fmt(v,2)],
       [['0°',0,1],['90°',90,1],['180°',180,1],[T('最大混合','Maximally mixed'),90,0]],
       T('无量纲读数','Dimensionless'),T('分量与总量随旋转角的变化','Components and total vs rotation'),
@@ -323,7 +366,7 @@ function choose(i){
       T('ρ = (I + r sin θ X + r cos θ Z)/2，X、Z 是泡利矩阵。测两份独立同态样品的交换算符，得到总量。只对第二份随机施加相位翻转再测，得 S = (1 + r² cos²θ)/2。两次期望作差得到 O。能级比较取 H = Δ |1⟩⟨1|，仅比较不同制备，未给出固定 H 的孤立演化。','Use ρ = (I + r sin θ X + r cos θ Z)/2 with Pauli X and Z. The swap mean on two independent copies gives the total. Flip the phase of the second copy with probability one half for S = (1 + r² cos²θ)/2. The difference gives O. The comparison uses H = Δ |1⟩⟨1| across preparations. It does not specify isolated evolution under that fixed H.')],
     [T('静态星团','Static cluster'),T('有限探测长度能读出多少引力能量？','How close is a finite probe to the gravitational mass?'),
       T('把探测长度和物体尺寸分开。实线是由称序总读数得到的估计，目标值含引力结合修正。','Separate probe length from physical size. The solid curve uses the summed structural signal. The target includes gravitational binding.'),
-      '§15.3 · A.1  ·  '+T('第 23、64 页','pp. 23, 64'),'E = C<sub>G</sub> lim<sub>s→∞</sub> s D(s) = a / 16',
+      '§15.3 · A.1  ·  '+T('第 23、124 页','pp. 23, 124'),'E = C<sub>G</sub> lim<sub>s→∞</sub> s D(s) = a / 16',
       [T('星团尺度 a','Cluster size a'),.5,2.5,.05,v=>fmt(v,2)],[T('探测长度 s','Probe length s'),0,8,.05,uLabel],
       [['s/a = 10²',1,2],['10⁴',1,4],['10⁸',1,8],[T('尺度加倍','Double size'),2,2]],
       'G = 1',T('能量估计与极限之比，横轴为 s/a','Estimated / limiting mass vs s/a'),
@@ -331,7 +374,7 @@ function choose(i){
       T('取附录 A.1 的 m(r) = (a/16) x³/(1 + x²)³ᐟ²，x = r/a。对 log x 在 −22 至 38 上用 2,400 个等分区间作辛普森积分。C_G = 3/(2√2 π²)，探测长度滑块为对数刻度。极限由解析证明给出。有限长度的估计可能高于极限。','Use Appendix A.1 with m(r) = (a/16) x³/(1 + x²)³ᐟ² and x = r/a. Simpson integration uses 2,400 intervals in log x from −22 to 38. C_G = 3/(2√2 π²). The probe slider is logarithmic. The limit is analytic. The finite estimate can overshoot it.')],
     [T('整体伸缩','Moving end'),T('零质量是否意味着空间静止？','Does a zero mass imply a fixed size?'),
       T('固定 a(t) = t。改变参数 b 可选择不同空间剖面，每个剖面都以相同速度伸展。','Set a(t) = t. Vary b to select another spatial profile at the same expansion speed.'),
-      'D.6 – D.7.2  ·  '+T('第 76 至 79 页','pp. 76–79'),'E(t) = 3bt / G',
+      'D.6 – D.7.2  ·  '+T('第 144 至 147 页','pp. 144–147'),'E(t) = 3bt / G',
       [T('固有时间 t','Proper time t'),.5,4,.05,v=>fmt(v,2)],[T('剖面参数 b','Profile b'),-1,1,.05,v=>fmt(v,2)],
       [['b = −1',2,-1],['b = 0',2,0],['b = 1',2,1]],
       'G = 1 · x = 2',T('端质量随固有时间 t 的变化','End mass vs proper time t'),
@@ -339,7 +382,7 @@ function choose(i){
       T('y = exp(−x)，f = 1/y − y/4 + b y²。球质量 m = tf(1 + f² − fₓ²)/(2G)。取足够大的 x，径向条件等价于 b ≤ 0，切向条件等价于 b ≥ 0。两者同时成立时极限为零，尺度速度仍为 1。图中有限球取 x = 2。','With y = exp(−x), set f = 1/y − y/4 + b y². Sphere mass is m = tf(1 + f² − fₓ²)/(2G). Far out, the radial bound requires b ≤ 0 and the tangential bound requires b ≥ 0. When both hold, the limit is zero while the scale speed is one. The finite sphere is at x = 2.')],
     [T('闭合宇宙','Closed slices'),T('空间读数相同，能量是否相同？','Do identical spatial readings determine energy?'),
       T('比较同一最大半径 L 的尘埃与辐射宇宙。取相同的当前半径，两种空间读数逐尺度相同。','Compare closed dust and radiation universes with the same maximum radius L. At equal current radii their intrinsic signals agree at every probe length.'),
-      'D.9 – D.10  ·  '+T('第 81 至 82 页','pp. 81–82'),'J = π³/√2,　D<sub>O</sub> = 0',
+      'D.9 – D.10  ·  '+T('第 149 至 150 页','pp. 149–150'),'J = π³/√2,　D<sub>O</sub> = 0',
       [T('半径 a/L','Radius a/L'),.25,1,.01,v=>fmt(v,2)],[T('探测长度 s/L','Probe s/L'),.1,2,.01,v=>fmt(v,2)],
       [['a/L = ¼',.25,1],['½',.5,1],['1',1,1]],
       'G = L = 1',T('归一化物质能量，横轴为 a/L','Normalised matter energy vs a/L'),
@@ -376,23 +419,57 @@ function choose(i){
       [['t = 0',0,60],['t = a',1,60],[T('赤道','Equator'),1,90],[T('对侧','Other side'),1,120]],
       'G = a = 1',T('局部质量读数，横轴为测站角 χ','Local mass readings vs station angle χ'),
       T('角向峰值始终为 1/2。混合量取两个绝对峰值的平均，仅用于测试标定能否选出唯一答案。','The angular peak stays at 1/2. The mixed reading averages the two absolute peaks. It tests whether calibration selects a unique answer.'),
-      T('取 b = tanh(t)/4，N = 1 + b cos χ。m = sin³χ/2，潮汐读数为 −b cos χ sin³χ/N。求其绝对峰值时，令 z = |cos χ| 并在 [0,1] 上二分求解 1 − 4z² + 3|b|z³ = 0。零径压的标准体无法区分这两种局部标定。','Use b = tanh(t)/4 and N = 1 + b cos χ. The angular reading is sin³χ/2 and the tidal reading is −b cos χ sin³χ/N. For the absolute peak bisect 1 − 4z² + 3|b|z³ = 0 on [0,1] with z = |cos χ|. Zero radial pressure standards cannot distinguish these two local calibrations.')]
+      T('取 b = tanh(t)/4，N = 1 + b cos χ。m = sin³χ/2，潮汐读数为 −b cos χ sin³χ/N。求其绝对峰值时，令 z = |cos χ| 并在 [0,1] 上二分求解 1 − 4z² + 3|b|z³ = 0。零径压的标准体无法区分这两种局部标定。','Use b = tanh(t)/4 and N = 1 + b cos χ. The angular reading is sin³χ/2 and the tidal reading is −b cos χ sin³χ/N. For the absolute peak bisect 1 − 4z² + 3|b|z³ = 0 on [0,1] with z = |cos χ|. Zero radial pressure standards cannot distinguish these two local calibrations.')],
+    [T('速率与称序','Rate and gain'),T('速率反向，称与序能分辨吗？','Can the two components detect a reversal?'),
+      T('转动反射轴，观察对称增益 S 与残差增益 O。两者只记录速率的大小。另测一次对角模板 D 可以恢复符号。','Rotate the reflection axis and follow the symmetric and residual gains S and O. They measure the magnitude of the rate. A diagonal template D recovers its sign.'),
+      '§34  ·  '+T('第 65 至 68 页','pp. 65–68'),'S = I/(1+x²),　O = x²S<br>D = (1+x)² S/2',
+      [T('无量纲速率 x','Rate x'),-3,3,.001,v=>fmt(v,3)],
+      [T('标签对比度 d','Contrast d'),0,1,.01,v=>fmt(v,2)],
+      [[T('静止','At rest'),0,1],['x = 1',1,1],['x = −1',-1,1],[T('不可区分','No contrast'),1,0]],
+      'I = d²/2',T('三项预测增益随速率的变化','Prediction gains versus rate'),
+      T('速率是仪器的外部设置。总增益能否跨时刻保留，另须检验切片是否丢失制备信息。','The rate is a detector setting. Preservation over time also requires testing which preparation data remain accessible on each slice.'),
+      T('信号臂有两个等概率结果，标签条件均值为 ±d。对照臂的标签独立随机。若 I > 0，用 x = (2D − I)/(2S) 反演。','The signal arm has two equiprobable outcomes with conditional label means ±d. The other arm randomizes labels independently. When I > 0 recover x as (2D − I)/(2S).')],
+    [T('剪切反例','Shear'),T('同一段体积历史能给出不同能量吗？','Can matching volume histories give different energies?'),
+      T('同一闭合解在 0 和 π 时的内禀度规相同，体积速率也相同。改变角度和振幅，比较两个时刻的球面质量与整条扫描的总变差。','The same closed solution has the same spatial metric and volume rate at 0 and π. Vary angle and amplitude to compare sphere masses and whole-sweep variations.'),
+      '§41, §47  ·  '+T('第 88、117 页','pp. 88, 117'),'2Gm<sub>±</sub> = z³[1+ε²(2±z²)²]<br>z = sin χ',
+      [T('极角 χ','Polar angle χ'),0,180,1,v=>v+'°'],[T('扰动振幅 ε','Amplitude ε'),.0001,.005,.0001,v=>fmt(v,4)],
+      [[T('北极','North pole'),0,.005],[T('赤道','Equator'),90,.005],[T('半振幅','Half amplitude'),90,.0025],[T('南极','South pole'),180,.005]],
+      'G = 1',T('扣去共同项后放大，纵轴 (2Gm − z³)/ε²','Scaled excess (2Gm − z³)/ε² versus χ'),
+      T('两条曲线已除以 ε²，改变振幅时曲线形状不变，实际质量和总量差会变。整条扫描的总量不随测站位置改变。','Division by ε² fixes the plotted shapes. The raw masses and total gap still vary with amplitude. Moving the station leaves the sweep totals unchanged.'),
+      T('体积元 X R² = a³ sin²χ 按 π 重复。两个时刻均有 a = 1 和 da/dt = 2ε，赤道的角向变化率却分别为 3ε、ε。两个剖面均在赤道取最大值。第 47 节再对一整类扫描取下确界，给出独立的差值下界。','The volume factor X R² = a³ sin²χ repeats after π. Both events have a = 1 and da/dt = 2ε. At the equator the angular rates are 3ε and ε. Both mass profiles peak there. Section 47 bounds the gap between the infima over a whole class of sweeps.')],
+    [T('非紧空间','Open space'),T('空间向外延伸，有限的参照能限制总量吗？','Can a finite reference bound the total on an open space?'),
+      T('取参考截面曲率为 −1 的双曲空间。在同一尺度比较不同速率，逐渐扩大扫描。蓝绿色曲线表示截断总量，虚线表示有符号的末端质量。取正值时两线重合。','Take a hyperbolic reference space of curvature −1. Change the speed at a fixed scale and extend the sweep. The solid curve shows the truncated total and the dashed curve the signed outer mass. They coincide for nonnegative mass.'),
+      '§45.5  ·  '+T('第 113 页','p. 113'),'m(r) = (v² − 1) r³/2<br>E([0,r]) = |m(r)|',
+      [T('参考面积半径 r','Radius r'),0,6,.01,v=>fmt(v,2)],
+      [T('尺度变化率 v','Scale rate v'),-2,2,.01,v=>fmt(v,2)],
+      [['v = 1',6,1],['v = −1',6,-1],['v = 1.01',6,1.01],['v = 0',6,0]],
+      'a = G = 1',T('截断总量与末端质量随半径的变化','Total and outer mass versus radius'),
+      T('这是几何剖面检验。v² < 1 时有符号质量为负，若要求通常的正密度物质，应取 v² ≥ 1。总变差始终非负。','This tests geometric profiles. The signed mass is negative for v² < 1. Restrict to v² ≥ 1 for ordinary nonnegative density. Total variation stays nonnegative.'),
+      T('参考度规为 dχ²+sinh²χ dΩ²。r = sinh χ，角向时间速率为 rv，向外速率的平方为 1+r²。代入式（72）得末端质量。剖面单调，按式（84）取绝对值。','Use dχ²+sinh²χ dΩ² with r = sinh χ. The temporal rate is rv and the squared outward rate is 1+r². Equation (72) gives the mass. Monotonicity gives its absolute value in (84).')],
+    [T('量子次序','Filter order'),T('先测半径还是先测变化率？','Does the filter order matter?'),
+      T('保持相同的标签参照。改变几何副本的偏振及倍率，比较先滤波再测速率，和先测速率再滤波的结果。','Keep the label reference fixed. Vary polarization and gain on the geometry copy. Compare filtering before and after a rate measurement.'),
+      '§43.6–7  ·  '+T('第 101 页','p. 101'),'B = 2 + Z,　V = X<br>ρ = (1 + bZ)/2',
+      [T('偏振 b','Polarization b'),-1,1,.01,v=>fmt(v,2)],[T('倍率 λ','Gain λ'),0,3,.01,v=>fmt(v,2)],
+      [[T('正文示例','Paper example'),.5,1],[T('无偏振','Unpolarized'),0,1],[T('反向','Reversed'),-.5,1],[T('零倍率','Zero gain'),.5,0]],
+      'I > 0',T('按共同参照归一化的增益 S/I','Normalized gain S/I versus polarization'),
+      T('两路使用同一滤波权重。零倍率时读数重合，无法用它们分辨次序。这里没有选出唯一的量子引力测量方案。','Both use the same normalization. At zero gain the readings coincide and cannot distinguish the orders. The experiment leaves the choice of a quantum gravity prescription open.'),
+      T('X、Z 为泡利矩阵。ω(B²) = 5+4b。先 B 后 X 给出二阶矩分子 5+4b，先 X 后 B 给出 5−4b。各自除以同一 ω(B²)，再用式（123）。','X and Z are Pauli matrices. The common weight is ω(B²) = 5+4b. B then X gives numerator 5+4b. X then B gives 5−4b. Normalize each by ω(B²) and use (123).')]
   ];
   const [_,question,intro,ref,formula,x,y,presets,units,axis,scope,method]=cases[i];
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=question+' · '+T('称序守恒','Symmetry and order');
-  write('brand',T('称序守恒　/　八组实验　3.0','SYMMETRY & ORDER   /   3.0'));
+  write('brand',T('称序守恒　/　十二组实验　4.0','SYMMETRY & ORDER   /   4.0'));
   write('language',T('English','中文'));
   $('cases').setAttribute('aria-label',T('选择示例','Choose an example'));
   $('cases').replaceChildren(...cases.map((c,j)=>{
     const b=makeButton(c[0],()=>{choose(j);$('cases').children[j].focus({preventScroll:true})});
-    b.dataset.id='0'+(j+1);b.setAttribute('aria-pressed',String(i===j));return b;
+    b.dataset.id=String(j+1).padStart(2,'0');b.setAttribute('aria-pressed',String(i===j));return b;
   }));
   for(const [id,text] of Object.entries({question,intro,ref,units,axis,scope,method})) write(id,text);
   $('formula').innerHTML=formula;
   write('reset',T('重置本例','Reset case'));
   write('how',T('计算方法和适用条件','Methods and assumptions'));
-  write('checks',examplesOK?T('附录 A.1 数值及八组特例自检通过，绝对误差阈值 10⁻¹⁰。','Appendix A.1 values and sample cases passed the local check at absolute tolerance 10⁻¹⁰.'):T('计算检查失败，请参照论文核实。','Numerical check failed. Refer to the paper.'));
+  write('checks',examplesOK?T('附录 A.1 数值及十二组特例自检通过，绝对误差阈值 10⁻¹⁰。','Appendix A.1 values and sample cases passed the local check at absolute tolerance 10⁻¹⁰.'):T('计算检查失败，请参照论文核实。','Numerical check failed. Refer to the paper.'));
   if(!examplesOK)$('details').open=true;
   write('foot',T('《称序守恒、引力质量与空间尺度》配套示例　·　曲线为数值演示。证明和适用条件见正文与 Lean 源码。','Companion to the symmetry–order preprint. These plots illustrate calculations. See the paper and Lean sources for proofs and assumptions.'));
   for(const [j,[label,min,max,step,display]] of [x,y].entries()){
@@ -482,7 +559,7 @@ function plot(i,a,b){
     const exact=(a===0&&b===1)||(a===1&&b===0);
     write('result',exact?T('等尺度、同为膨胀。赤道质量差的绝对值为 1/(256G)，两半球总变差相差 1/(128G)。','Equal size, both expanding. The absolute mass gap is 1/(256G) and the two-cap variation differs by 1/(128G).'):
       'G ΔEᵥₐᵣ = '+fmt(q.variation-p.variation,8)+'   ·   '+T('恢复“两次膨胀”即可复查式（51）。','Choose “Two expansions” to recover Eq. (51).'));
-  } else {
+  } else if(i===7){
     const s=Model.pressure(a,b);
     draw({xmin:0,xmax:180,ymin:-.1,ymax:.54,xt:ticks([0,45,90,135,180],'°'),yt:[-.1,0,.1,.2,.3,.4,.5],
       series:['m','active'].map(k=>series(0,180,v=>Model.pressure(a,v)[k])),
@@ -490,6 +567,40 @@ function plot(i,a,b){
       labels:[['m',fmt(s.m)],['m<sub>act</sub>',fmt(s.active)],['E<sub>mix</sub>',fmt(s.mix,5)]]});
     write('caption','N = '+fmt(s.lapse)+'   ·   8πp = '+fmt(s.p8)+'   ·   4πr³p = '+fmt(s.active-s.m));
     write('result',T('全切片上的潮汐绝对峰值为 ','Whole-slice absolute tidal peak ')+fmt(s.peak,5)+T('。两个读数的差别由压力项给出。','. The pressure term gives the difference between the two readings.'));
+  } else if(i===8) {
+    const t=Model.rate(a,b);
+    draw({xmin:-3,xmax:3,ymin:0,ymax:.53,xt:ticks([-3,-2,-1,0,1,2,3]),yt:[0,.1,.2,.3,.4,.5],
+      series:['S','O','D'].map(k=>series(-3,3,x=>Model.rate(x,b)[k],360)),
+      names:['S','O','D'],current:a,values:[t.S,t.O,t.D],
+      labels:[['S',fmt(t.S,5)],['O',fmt(t.O,5)],['S + O',fmt(t.S+t.O,5)]]});
+    write('caption','D = '+fmt(t.D,5)+'   ·   2D − I = '+fmt(2*t.D-t.I,5));
+    write('result',t.S>0?T('反演速率 x = ','Recovered rate x = ')+fmt((2*t.D-t.I)/(2*t.S),3)+T('。把速率改为相反数，S 和 O 不变，2D − I 反号。','. Reversing the rate preserves S and O and reverses the sign of 2D − I.'):T('两次制备没有对比，参照为零，不能反演速率。','The preparations have no contrast. A zero reference prevents rate recovery.'));
+  } else if(i===9) {
+    const t=Model.shear(a,b);
+    draw({xmin:0,xmax:180,ymin:0,ymax:9.6,xt:ticks([0,45,90,135,180],'°'),yt:[0,1,3,6,9],
+      series:['plus','minus'].map(k=>series(0,180,x=>Model.shear(x,b)[k])),
+      names:['t = 0','t = π'],current:a,values:[t.plus,t.minus],
+      labels:[['Gm₀',fmt(t.m0,7)],['Gm<sub>π</sub>',fmt(t.mp,7)],['G ΔE',fmt(t.gap,8)]]});
+    write('caption','GE₀ = '+fmt(t.E0,8)+'   ·   GEπ = '+fmt(t.Ep,8));
+    write('result',T('同一体积速率 ','The same volume scale rate ')+fmt(2*b,4)+T(' 对应两个总量。球面扫描相差 8ε²/G。',' gives two totals. Latitude sweeps differ by 8ε²/G.')+T(' 允许优化时，G ΔE* ≥ ',' With optimized sweeps, G ΔE* ≥ ')+sci(t.minimumGap));
+  } else if(i===10){
+    const t=Model.endMass(a,b),span=Model.endMass(6,b).total||1;
+    const below=Math.abs(b)<1;
+    draw({xmin:0,xmax:6,ymin:below?-span*1.12:0,ymax:span*1.12,
+      xt:ticks([0,1,2,3,4,5,6]),yt:(below?[-1,-.5,0,.5,1]:[0,.25,.5,.75,1]).map(v=>+(v*span).toPrecision(3)),
+      series:['total','m'].map(k=>series(0,6,x=>Model.endMass(x,b)[k])),
+      names:[T('截断总量','Total'),T('末端质量','Outer mass')],current:a,values:[t.total,t.m],
+      labels:[['E([0,r])',fmt(t.total)],['m(r)',fmt(t.m)],['S/I',fmt(t.read,5)]]});
+    write('caption','E([0,2r]) = '+fmt(Model.endMass(2*a,b).total)+'   ·   S/I = 1/(1+r²v²)');
+    write('result',Math.abs(b)===1?T('v² = 1。两个三次项处处抵消。','At v² = 1 the two cubic terms cancel everywhere.'):T('只要 v² ≠ 1，半径每加倍，截断总量增至八倍。','At v² ≠ 1 each doubling of the radius multiplies the total by eight.'));
+  } else {
+    const t=Model.order(a,b);
+    draw({xmin:-1,xmax:1,ymin:0,ymax:1.06,xt:ticks([-1,-.5,0,.5,1]),yt:[0,.25,.5,.75,1],
+      series:['first','reverse'].map(k=>series(-1,1,x=>Model.order(x,b)[k])),
+      names:['B → X','X → B'],current:a,values:[t.first,t.reverse],
+      labels:[['B → X',fmt(t.first)],['X → B',fmt(t.reverse)],['ΔS/I',fmt(t.reverse-t.first)]]});
+    write('caption',T('两种分子为 ','Second moment numerators are ')+fmt(t.before,3)+T(' 和 ',' and ')+fmt(t.after,3));
+    write('result',T('分子之差为 8b = ','The numerator gap is 8b = ')+fmt(t.before-t.after,3)+T('。分母相同，测量顺序决定各分量。','. The denominator is shared. The order affects the components.'));
   }
 }
 $('language').addEventListener('click',()=>{lang=1-lang;choose(scene)});
@@ -498,7 +609,7 @@ window.addEventListener('resize',()=>{
   clearTimeout(resizeTimer);
   resizeTimer=setTimeout(()=>plot(scene,...state[scene]),100);
 });
-choose(0);
+choose(scene);
 </script>
 </body>
 </html>

@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "c2620f78620c17109688b3318fc2124f30cbd13f"
-RUN_REVISION = "1356885d261e423be4261edbdc6352865cc6f5ad"
+PROOF_REVISION = "8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69"
+RUN_REVISION = "f0a9894a047afb3458454de6c84a4fa7dadef08c"
 TRACE_ROOTS = (
     ("gravitational_energy", 20),
     ("gyroscope_energy", 18),
@@ -20,6 +20,23 @@ TRACE_ROOTS = (
     ("fixed_prediction", 22),
     ("Radial.Kinetic.Gas.particles_to_gravity", 21),
     ("Radial.ScalarCycle.counterexample", 25),
+    ("Rate.Test.iff_all", 15),
+    ("Rate.whole", 28),
+    ("Rate.moving", 11),
+    ("Rate.predict", 20),
+    ("Rate.Shape.counterexample", 24),
+    ("Rate.QShape.conservation", 14),
+    ("Rate.Tomography.minimax", 12),
+    ("Rate.Tomography.cstar_iff", 10),
+    ("Rate.Tomography.stationary", 23),
+    ("Rate.Stretch.spatial", 14),
+    ("Rate.Stretch.quantum", 15),
+    ("Rate.Ripple.optimal", 7),
+    ("Rate.Ripple.sampled_bound", 10),
+    ("Rate.Shape.Lens.Leaf.integrated", 10),
+    ("Rate.Shape.Lens.Scans.bounds", 12),
+    ("Rate.Shape.Lens.Scans.counterexample", 20),
+    ("Rate.Shape.Lens.Scans.gap_from_gains", 19),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -27,7 +44,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 53)]
+TAGS = [str(i) for i in range(1, 169)]
 FIGURES = (
     "split",
     "threshold",
@@ -37,6 +54,13 @@ FIGURES = (
     "analyzer",
     "kinetic",
     "cycle",
+    "rate",
+    "gate",
+    "shear",
+    "sweep",
+    "spinrate",
+    "profiles",
+    "minimized",
     "size",
 )
 FILES = {
@@ -52,6 +76,28 @@ CLAIMS = [
     "Proposition 6",
     *(f"Theorem {i}" for i in range(7, 14)),
     "Proposition 14",
+    *(f"Theorem {i}" for i in range(15, 21)),
+    "Proposition 21",
+    "Theorem 22",
+    "Theorem 23",
+    "Proposition 24",
+    *(f"Theorem {i}" for i in range(25, 29)),
+    "Proposition 29",
+    "Theorem 30",
+    "Theorem 31",
+    "Proposition 32",
+    "Theorem 33",
+    "Theorem 34",
+    "Theorem 35",
+    "Theorem 36",
+    "Proposition 37",
+    "Theorem 38",
+    "Theorem 39",
+    "Proposition 40",
+    "Theorem 41",
+    "Theorem 42",
+    "Theorem 43",
+    "Theorem 44",
 ]
 
 
@@ -99,7 +145,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 235 or len(b) != len(a):
+    if len(a) != 532 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -167,6 +213,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         "MOVING.txt",
         "REVIEW.txt",
         "PREDICTION.txt",
+        "RATE.txt",
         "TESTS.txt",
     ):
         if archive + name not in article:
@@ -195,6 +242,16 @@ EXTRACTS = (
     ("PredictionEnergy", 76, 98),
     ("PredictionEnergy", 124, 127),
     ("GasFromTracks", 43, 59),
+    ("Rate/Scope", 72, 85),
+    ("Rate/Directions", 136, 140),
+    ("Rate/Bridge", 40, 65),
+    ("Rate/Solution", 37, 63),
+    ("Rate/QuantumHistory", 70, 89),
+    ("Rate/Identify", 30, 47),
+    ("Rate/Physical", 40, 54),
+    ("Rate/TwoScales", 24, 45),
+    ("Rate/HalfLeaf", 95, 101),
+    ("Rate/Minimized", 65, 76),
 )
 
 
@@ -204,7 +261,8 @@ def check_fragments(text: str, root: Path = ROOT) -> None:
     if len(blocks) != len(EXTRACTS):
         raise ValueError("Missing Lean source extract")
     for actual, (name, start, end) in zip(blocks, EXTRACTS):
-        path = root / "formal" / "SymmetryOrder" / "Gravity" / (name + ".lean")
+        source = name if "/" in name else "Gravity/" + name
+        path = root / "formal" / "SymmetryOrder" / (source + ".lean")
         expected = "\n".join(path.read_text("utf-8").splitlines()[start - 1 : end])
         if actual != expected:
             raise ValueError(
@@ -242,7 +300,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 6]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 8]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -323,6 +381,108 @@ def check_cycle(article: str) -> None:
         )
 
 
+def check_rates(article: str) -> None:
+    """Check high-impact transcriptions even when both editions share a typo.
+
+    The comparisons only bind selected formulas to this version. Lean handles
+    the implications. Recompute the two visit gaps here using rational arithmetic.
+    """
+    from fractions import Fraction
+
+    tagged = {}
+    for token in FORMULA.findall(article):
+        if token.startswith("$$") and (number := re.search(r"\\tag\{(\d+)\}", token)):
+            tagged[int(number[1])] = re.sub(r"\s+", "", token[2 : number.start()])
+
+    def frac(n: Fraction) -> str:
+        return rf"\frac{{{n.numerator}}}{{{n.denominator}}}"
+
+    v, w = Fraction(1, 32), Fraction(3, 32)
+    s, t = (frac(1 / (1 + x * x)) for x in (v, w))
+    gap = w * w - v * v
+    high, low = ((2 + sign) ** 2 for sign in (1, -1))
+    expected = {
+        55: r"O_x=\inf_{C\inV_x}\sup_D\{2L_2(D)-2B_2(C,D)-Q_2(D)\}",
+        56: r"S_x=\frac{I}{1+x^2},\qquadO_x=\frac{x^2I}{1+x^2},\qquadS_x+O_x=I.",
+        57: r"(2S_x-I)^2+(2D_x-I)^2=I^2.",
+        58: r"x=\frac{2d-I}{2s},\qquadx^2=\frac{I}{s}-1.",
+        64: r"\frac{D_\etaJ(2\etaX)}{4\eta^2}=q(H)-q(X-H)-\eta^2\omega(HX^2H).",
+        66: r"\inf_{B=B^*}\omega\big((jB-A)^2\big)=0.",
+        70: r"F_R(p,q)=\fracR{2G}(1+pq).",
+        72: r"1+i\left(\frac1s-\frac1c\right)\right]=\fracR{2G}(1+x^2-y^2).",
+        78: r"\Phi(k,Y+Z,Y-Z)=\fracR{2G}\big(k+\detY-\detZ\big).",
+        82: r"k+d_i(s)-d_i(c)",
+        86: r"E_\sigma(t)=E_\sigma(r)\quad(\sigma\in\mathcalA),\qquadE_*(t)=E_*(r).",
+        87: r"\delta=m_t-m_r=(\lambda-1)m_r+\frac{R_t}{2G}(\Xi_t-\Xi_r).",
+        88: r"E_*(t)\leE_*(r)+D,\qquadE_*(r)\leE_*(t)+D.",
+        90: r"M=\fraca{2G}(1+v^2),\qquadE_{\mathrm{round}}=2M.",
+        91: r"\frac{ai}{Gs},\qquad\frac{E_t}{E_r}=\frac{a_t}{a_r}\frac{s_r}{s_t}"
+        r"=\frac{a_t(1+v_t^2)}{a_r(1+v_r^2)}.",
+        92: rf"\frac{{s_0}}{{i}}={s},\quad\frac{{s_\pi}}{{i}}={t},\quad"
+        rf"E_\pi-E_0=\frac{{{gap.numerator}}}{{{gap.denominator}G}}.",
+        94: r"v_t^2=\frac{2GF_r(a_t)}{a_t}-1,\qquadE_t=2F_r(a_t).",
+        99: r"XR^2=a^3\sin^2\chi,\qquaddV(t+\pi)=dV(t).",
+        101: r"\left[1+\epsilon^2(2\pm\sin^2\chi)^2\right].",
+        102: rf"E_0=\frac{{1+{high}\epsilon^2}}{{G}},\qquad"
+        r"E_\pi=\frac{1+\epsilon^2}{G},\qquad"
+        rf"E_0-E_\pi=\frac{{{high - low}\epsilon^2}}{{G}}.",
+        106: r"\rho\ge5/2,\qquad|j|\le1/10,\qquad-5/4\lep,q\le-3/4.",
+        111: rf"\ge{(high - low) // 2}\epsilon^2/G.",
+        115: r"E_\omega\ge2M\frac{\omega}{32}>E_0=2M.",
+        119: r"\frac{M_T}{1+\lambda^2\|T\|^2}\leq_T(\lambda)\leM_T,",
+        122: r"\widehatm_\lambda-b\|W\|^2q_W\lem_d\le\widehatm_\lambda+b\|T\|^2q_T.",
+        123: r"S_\lambda=\fracI{1+\lambda^2m},\qquadO_\lambda=I-S_\lambda,",
+        125: r"B^*(1+U^2-V^2)B",
+        126: r"\frac{d_i(s)-d_i(c)}{\lambda^2}\right]"
+        r"=\frac{\omega\big(B^*(\hatk+\mathcalQ(Y)-\mathcalQ(Z))B\big)}{2G}.",
+        127: r"[\,\forallB,\p(jB)=q(jB)\,]\quad\Longrightarrow\quad[\,\forallX,\p(X)=q(X)\,].",
+        128: r"p((X-jB)^2)<\delta\qquad\text{foreverystate}p.",
+        130: r"p(X)^2\lep(X^2)\les^2.",
+        131: r"\forallB,\\existsp:\quadp((X-jB)^2)\ger^2.",
+        132: r"\existsp,q:\quadp(jB)=q(jB)\\(\forallB),\qquadp(X)-q(X)=2r.",
+        133: r"\existsm,\\forallB:\quadm((X-jB)^2)\ger^2.",
+        134: r"J(u)+t[J(X)+rD]",
+        135: r"p(y)=2f(0,y),\quadq(y)=2f(y,0),\qquadp(X)-q(X)=2r.",
+        136: r"I_{\mathrm{history}}\ge\frac{r^2}{2L^2},\qquadI_{\mathrm{slice}}=0.",
+        137: r"p(X_{n+1,i})=F_{n,i}\big(p(X_{n,k_1}),\ldots,p(X_{n,k_m})\big).",
+        138: r"\lim_{j\to\infty}p(X_{n_j,i_j})=p(X)",
+        139: r"S_{x,t}+O_{x,t}=S_{y,u}+O_{y,u}=i>0.",
+        140: r"v=\frac{da}{d\tau},\quadR=aR_0,\quadR\,\partial_\tau\log(a\ell_0)=R_0v.",
+        141: r"\langlek-\detZ\rangle_0,\qquadB=\frac{R_0^3}{2G},\qquadm=a(A+v^2B).",
+        142: r"F_a=\sqrta\,F,\quadF_a^*F_a=aL,\qquadY=(vL,0,0),\quad\mathcalQ(Y)=v^2L^2.",
+        143: r"B=\frac{\omega((LF)^*(LF))}{2G}\ge0.",
+        144: r"\mathrm{Var}_\sigma(A_\sigma+qB_\sigma),\qquadH(q)=\inf_\sigmaH_\sigma(q).",
+        145: r"E_\sigma(\tau)=a(\tau)H_\sigma(v^2),\qquadE_*(\tau)=a(\tau)H(v^2).",
+        146: r"H(p)\leH(q)+|p-q|D,\qquadH(q)\leH(p)+|p-q|D.",
+        147: r"\frac{a_3}{q_2-q_1}\left[(q_2-q_3)\frac{m_1}{a_1}+(q_3-q_1)\frac{m_2}{a_2}\right].",
+        148: r"H_\sigma(p),H_\sigma(q)<\infty\quad\Longleftrightarrow\quad"
+        r"\mathrm{Var}\,A,\mathrm{Var}\,B<\infty.",
+        149: r"E_\sigma(t),E_\sigma(u)<\infty\quad\Longrightarrow\quadv_t^2=v_u^2.",
+        150: r"\theta\sin^2\theta\,d\theta=\frac\pi2,\qquad\frac12\int_{-1}^1|u|\,du=\frac12.",
+        151: r"\mathbbE|f(P)-f(Q)|\le\frac{\pia}{4V}\int|\nablaf|\,dV.",
+        152: r"\fracA{4\pia^2}\ge4z(1-z).",
+        153: r"E_*=\frac{a(1+\dota^2)}{G}.",
+        154: r"\mathbbE|\partial_tF_n(t)|=\frac{\pi}{2}\,\frac12\,\frac2\pi\,g_n.",
+        155: r"1+\tfrac54\epsilon^2\leGE_*(0)\le1+9\epsilon^2,\qquadGE_*(\pi)=1+\epsilon^2.",
+        156: r"|E_*(\pi)-\widehatE(\pi)|\}\ge\frac{\epsilon^2}{8G}.",
+        157: r"\detT_\parallel=\epsilon^2p\,[p-3k(u^2+v^2)].",
+        158: r"D_+=(3-x^2)(2x^2+3n^2),\qquadD_-=(1+x^2)(1+x^2+3u^2+3v^2).",
+        159: r"D_+\ge4x^2+6n^2,\qquadD_-\ge1.",
+        160: r"d=\tfrac{13}{5}\eta,\quadH=|LP|^2=1-dx^2,\quad\Psi(P)=\frac{LP}{\sqrtH}.",
+        161: r"=\frac{\delta_{ij}}H-\frac{d\,a_ia_j}{H^2}.",
+        162: r"J=\frac{\sqrt{1-d+dn^2}}{H^{3/2}},\qquadW=\frac{\sqrt{1-d}}{H^2}\ge1-d.",
+        163: r"(1-z)^{-3/2}\le1+\frac{20}{13}z,\qquad\sqrt{1-d+dn^2}\le1-\fracd2(1-n^2).",
+        164: r"\mathcalK_+\geJ+\tfrac{13}{10}\eta,\qquad\mathcalK_-\ge1+\eta.",
+        165: r"b\ge1,\qquadb'\ge4z'(1-z')=1-(2z'-1)^2\ge1-d^2.",
+        166: r"b'+\tfrac{13}{10}\etab\ge1+\tfrac54\eta,\quad\int\mathcalK_-\,d\mu\ge1+\eta.",
+        167: r"s=\big(S_{(A+B)/2},S_{(A-B)/2},S_C\big),\qquad1+d_i(s)=1+AB-C^2.",
+        168: r"(0)-E_*^{\mathrm{obs}}(\pi)\ge\frac{\epsilon^2}{4G}.",
+    }
+    for n, target in expected.items():
+        if tagged.get(n, "").count(target) != 1:
+            raise ValueError(f"Incorrect rate transcription in ({n})")
+
+
 def compare(
     zh: str,
     en: str,
@@ -342,8 +502,8 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 85 or len(pages[1]) != 85:
-        raise ValueError("Expected 85 aligned text sections in each edition")
+    if len(pages[0]) != 155 or len(pages[1]) != 155:
+        raise ValueError("Expected 155 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
@@ -365,10 +525,12 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (1256, 213, 256, 238):
-        raise ValueError("Unexpected v3.0 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (1816, 373, 397, 359):
+        raise ValueError("Unexpected v4.0 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
+    check_rates(zh)
+    check_rates(en)
     check_end_signs(zh, False)
     check_end_signs(en, True)
     trace = (ROOT / "PATHS.txt").read_text("utf-8")
