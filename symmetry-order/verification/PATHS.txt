@@ -1,0 +1,285 @@
+Building 165 Lean modules with warnings as errors.
+Replaying project declarations and auditing proof dependencies.
+Read 165 project modules, 3992 declarations
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_energy (13 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_stability (6 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_sharp (4 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.gravitational_energy (20 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.static_law (3 required theorems)
+Proof links: SymmetryOrder.Radial.Closed.World.full_counterexample (9 required theorems)
+Proof links: SymmetryOrder.Radial.Plummer.finite_metric (4 required theorems)
+Proof links: SymmetryOrder.Radial.LogStar.infinite_metric (5 required theorems)
+Proof links: SymmetryOrder.Radial.Operational.conservation_theorem (17 required theorems)
+Proof links: SymmetryOrder.Radial.energy_obstructions (7 required theorems)
+Proof links: SymmetryOrder.Radial.Operational.from_signal (18 required theorems)
+Proof links: SymmetryOrder.Radial.Operational.fixed_energy (5 required theorems)
+Proof links: SymmetryOrder.Radial.no_universal_assignment (3 required theorems)
+Proof links: SymmetryOrder.Radial.Operational.physical_energy (7 required theorems)
+Proof links: SymmetryOrder.Radial.LogStar.proposition5 (3 required theorems)
+Proof links: SymmetryOrder.Radial.Closed.counterexample (5 required theorems)
+Proof links: SymmetryOrder.Kraus.Extension.any_basis (4 required theorems)
+Proof links: SymmetryOrder.Kraus.theorem3 (8 required theorems)
+Proof links: SymmetryOrder.Density.density_theorem (14 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.gyroscope_energy (18 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.timed_limit (6 required theorems)
+Proof links: SymmetryOrder.Radial.spin_examples (5 required theorems)
+Proof links: SymmetryOrder.Density.HS.haar_signal (17 required theorems)
+Separation checks passed: 20 dependency sets
+Identical upstream theorems replayed with fresh names: 1
+Kernel replay passed: 3992 declarations (3048 theorem constants)
+Transitive axioms: #[Classical.choice, Quot.sound, propext]
+Checked 131 proof-index entries, 32 numbered equations, 444 distinct citations.
+Validated 201 proof paths across 23 roots.
+Bilingual check: 827 inline and 103 display formulas, 114 paper citations to 99 Lean source locations.
+
+Radial.EinsteinInput.sampled_energy
+  -> Radial.EinsteinInput.sample_agreement
+  -> Radial.EinsteinInput.sample_agreement -> Radial.EinsteinInput.compare_samples
+  -> Radial.EinsteinInput.sampled_finite -> Radial.EinsteinInput.sample_limit
+  -> Radial.EinsteinInput.sampled_finite
+  -> Radial.EinsteinInput.station_value
+  -> Radial.EinsteinInput.sum_eq -> Radial.EinsteinInput.measure_eq
+  -> Radial.EinsteinInput.reports_iff -> Radial.EinsteinInput.station_iff
+  -> Radial.EinsteinInput.energy_eq
+  -> Radial.EinsteinInput.sampled_finite -> Radial.EinsteinInput.sample_limit -> Radial.Data.theorem4
+  -> Radial.Data.measured_balance
+  -> Radial.Data.total_visible
+  -> Radial.EinsteinInput.sampled_finite -> Radial.Data.tests -> Radial.Slice.positive_iff -> Radial.Cluster.recover -> Radial.Cluster.normalized_limits -> Radial.Cluster.unbounded_coefficient
+  -> Radial.EinsteinInput.sampled_finite -> Radial.Data.tests -> Radial.Slice.positive_iff -> Radial.Cluster.recover -> Radial.Cluster.normalized_limits -> Radial.Cluster.finite_coefficients
+
+Radial.EinsteinInput.sampled_stability
+  -> Radial.EinsteinInput.compare_samples
+  -> Radial.EinsteinInput.sampled_finite
+  -> Radial.EinsteinInput.sampled_finite -> Radial.EinsteinInput.sample_limit
+  -> Radial.EinsteinInput.station_value
+  -> Radial.EinsteinInput.sampled_finite -> Radial.EinsteinInput.sample_limit -> Radial.Data.theorem4
+  -> Radial.EinsteinInput.station_value -> Radial.Data.reports_iff -> Radial.Data.station_limit
+
+Radial.EinsteinInput.sampled_sharp
+  -> Radial.EinsteinInput.exact_gap
+  -> Radial.EinsteinInput.sampled_finite
+  -> Radial.Plummer.finite_metric
+  -> Radial.EinsteinInput.exact_gap -> Radial.Data.measured_balance
+
+Radial.EinsteinInput.gyroscope_energy
+  -> Radial.EinsteinInput.static_law
+  -> Radial.EinsteinInput.gravitational_energy
+  -> Radial.EinsteinInput.gyro_iff
+  -> Radial.EinsteinInput.records_exist
+  -> Radial.EinsteinInput.gyro_iff -> Radial.EinsteinInput.record_limit
+  -> Radial.EinsteinInput.gyro_iff -> Radial.EinsteinInput.station_of_record -> Radial.EinsteinInput.flight_station
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.EinsteinInput.connection_fixed
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Frame.Turn.one_turn -> Radial.Frame.Turn.phase_rate
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Frame.Turn.one_turn
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Frame.Turn.exists_turn
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Data.spinning
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Data.spinning -> Radial.Frame.Jet.spin_parallel
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.Frame.Turn.one_turn -> Radial.Frame.Turn.phase_rate -> Radial.Frame.Jet.rest_frame
+  -> Radial.EinsteinInput.records_exist -> Radial.EinsteinInput.flight_exists -> Radial.EinsteinInput.connection_fixed -> Radial.Data.acceleration_eq
+  -> Radial.EinsteinInput.unbounded_spin
+  -> Radial.EinsteinInput.gravitational_energy -> Radial.Data.theorem4
+  -> Radial.EinsteinInput.gyro_iff -> Radial.Apparatus.existence
+
+Radial.EinsteinInput.timed_limit
+  -> Radial.EinsteinInput.timed_record
+  -> Radial.EinsteinInput.timed_record -> Radial.EinsteinInput.timed_iff
+  -> Radial.EinsteinInput.timed_record -> Radial.EinsteinInput.timed_iff -> Radial.EinsteinInput.center_time
+  -> Radial.EinsteinInput.timed_record -> Radial.EinsteinInput.timed_iff -> Radial.EinsteinInput.center_time -> Radial.EinsteinInput.logarithmic_rate
+  -> Radial.EinsteinInput.timed_record -> Radial.EinsteinInput.timed_iff -> Radial.EinsteinInput.center_time -> Radial.Operational.lapse_fixed
+  -> Radial.EinsteinInput.gyroscope_energy
+
+Radial.spin_examples
+  -> Radial.Plummer.finite_metric
+  -> Radial.LogStar.infinite_metric
+  -> Radial.EinsteinInput.gyroscope_energy
+  -> Radial.EinsteinInput.gyro_iff
+  -> Radial.EinsteinInput.records_exist
+
+Density.HS.haar_signal
+  -> Density.density_theorem
+  -> Density.HS.average
+  -> Density.HS.induced -> Density.HS.representation
+  -> Density.HS.rotate_Y
+  -> Density.HS.average -> Density.HS.conjugation
+  -> Density.HS.induced -> Density.HS.strong
+  -> Density.HS.induced -> Density.HS.strong -> Density.HS.weak
+  -> Density.HS.induced -> Density.HS.strong -> Density.HS.weak -> Density.HS.entry
+  -> Density.HS.induced -> Density.HS.strong -> Density.HS.weak -> Density.HS.entry -> Density.HS.inverse_continuous
+  -> Density.HS.V -> Density.HS.V._proof_4 -> Density.HS.basis_change
+  -> Density.HS.V -> Density.HS.V._proof_4 -> Density.HS.basis_change -> Density.HS.adjoint_sum
+  -> Density.HS.V -> Density.HS.V._proof_4 -> Density.HS.basis_change -> Density.HS.interchange
+  -> Density.HS.signal -> Density.HS.column
+  -> Density.HS.signal
+  -> Projection.Action.distance
+  -> Projection.Action.invariant
+  -> Projection.Action.orthogonal
+
+Radial.EinsteinInput.gravitational_energy
+  -> Radial.EinsteinInput.law
+  -> Radial.EinsteinInput.observation
+  -> Radial.EinsteinInput.sum_eq -> Radial.EinsteinInput.measure_eq
+  -> Radial.EinsteinInput.reports_iff -> Radial.EinsteinInput.station_iff
+  -> Radial.EinsteinInput.reports_iff
+  -> Radial.EinsteinInput.energy_eq
+  -> Radial.EinsteinInput.inertia_eq -> Radial.EinsteinInput.integral_eq -> Radial.EinsteinInput.r_eq -> Radial.EinsteinInput.distance_eq
+  -> Radial.EinsteinInput.density_eq -> Radial.EinsteinInput.ξ -> Radial.EinsteinInput.covers
+  -> Radial.EinsteinInput.data -> Radial.EinsteinInput.data._proof_6 -> Radial.EinsteinInput.frame_eq
+  -> Radial.EinsteinInput.data -> Radial.EinsteinInput.data._proof_6 -> Radial.Frame.MetricChart.einstein_eq
+  -> Radial.EinsteinInput.reports_iff -> Radial.EinsteinInput.station_iff -> Radial.Frame.MetricChart.curvature_eq
+  -> Radial.EinsteinInput.reports_iff -> Radial.EinsteinInput.station_iff -> Radial.Frame.MetricChart.curvature_eq -> Radial.Frame.MetricChart.D_gamma
+  -> Radial.EinsteinInput.reports_iff -> Radial.EinsteinInput.station_iff -> Radial.Frame.MetricChart.curvature_eq -> Radial.Frame.MetricChart.bracket_eq
+  -> Radial.Operational.conservation_theorem
+  -> Radial.Operational.conservation_theorem -> Radial.Operational.from_signal
+  -> Radial.Operational.conservation_theorem -> Radial.Data.measured_balance -> Radial.Data.norm_eq_sum
+  -> Radial.Data.theorem4
+  -> Radial.EinsteinInput.observation -> Radial.Data.station_limit
+  -> Radial.Operational.conservation_theorem -> Radial.Data.measured_balance -> Radial.Data.consequences -> Radial.Data.finite_account
+  -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Cluster.recover_order -> Radial.Cluster.normalized_limits -> Radial.Cluster.unbounded_coefficient
+
+Radial.EinsteinInput.static_law
+  -> Radial.EinsteinInput.sum_eq
+  -> Radial.Operational.law_of_fixed
+  -> Radial.Operational.law_of_fixed -> Radial.Data.fixed_q
+
+Radial.Closed.World.full_counterexample
+  -> Radial.Closed.counterexample
+  -> Radial.Closed.World.component_equations
+  -> Radial.Closed.World.static_space
+  -> Radial.Closed.World.no_timelike_killing
+  -> Radial.Closed.World.no_timelike_killing -> Radial.Closed.World.necessary
+  -> Radial.Closed.World.no_timelike_killing -> Radial.Closed.World.KillingEntries.not_timelike
+  -> Radial.Closed.World.not_unique
+  -> Radial.Closed.World.component_equations -> Radial.Frame.MetricChart.einstein_eq
+  -> Radial.Closed.World.component_equations -> Radial.Frame.MetricChart.einstein_eq -> Radial.Frame.MetricChart.curvature_eq -> Radial.Frame.MetricChart.D_gamma
+
+Radial.Plummer.finite_metric
+  -> Radial.Data.Clock.sample -> Radial.Data.Clock.sample._proof_11 -> Radial.Data.Clock.metric_equations
+  -> Radial.Data.Clock.fixed
+  -> Radial.Plummer.finite
+  -> Radial.EinsteinInput.gravitational_energy
+
+Radial.LogStar.infinite_metric
+  -> Radial.Data.Clock.sample -> Radial.Data.Clock.sample._proof_11 -> Radial.Data.Clock.metric_equations
+  -> Radial.Data.Clock.fixed
+  -> Radial.Data.Clock.energy_eq
+  -> Radial.LogStar.proposition5
+  -> Radial.Data.signal_bound
+
+Radial.Operational.conservation_theorem
+  -> Radial.Operational.raw_invariance
+  -> Radial.Operational.from_signal
+  -> Radial.Operational.real_exists
+  -> Radial.Operational.positive_exists
+  -> Radial.Data.nonempty_iff
+  -> Radial.Data.all_readings
+  -> Radial.Data.all_readings -> Radial.Data.theorem4
+  -> Radial.Data.measured_balance
+  -> Radial.Data.measured_balance -> Radial.Data.reports_iff
+  -> Radial.Data.measured_balance -> Radial.Data.consequences -> Radial.Data.finite_account
+  -> Radial.Operational.from_signal -> Radial.Data.signal_recovery
+  -> Radial.Data.measured_balance -> Radial.Data.norm_eq_sum
+  -> Radial.Operational.real_exists -> Radial.Data.tests -> Radial.Slice.positive_iff -> Radial.Cluster.recover -> Radial.Cluster.normalized_limits -> Radial.Cluster.finite_coefficients
+  -> Radial.Operational.real_exists -> Radial.Data.tests -> Radial.Slice.positive_iff -> Radial.Cluster.recover -> Radial.Cluster.normalized_limits -> Radial.Cluster.unbounded_coefficient
+  -> Radial.Operational.real_exists -> Radial.Data.tests -> Radial.Slice.eq25 -> Radial.Cluster.finiteness_tests
+  -> Radial.Data.measured_balance -> Radial.Data.reports_iff -> Radial.Data.station_iff -> Radial.Gauge.orbit_readout
+  -> Radial.Data.measured_balance -> Radial.Data.reports_iff -> Radial.Data.station_limit
+
+Radial.energy_obstructions
+  -> Radial.LogStar.proposition5
+  -> Radial.Data.noncompact
+  -> Radial.Data.signal_bound
+  -> Radial.Operational.law_of_fixed
+  -> Radial.Vacuum.zero
+  -> Radial.Closed.counterexample
+  -> Radial.Closed.World.separated
+
+Radial.Operational.from_signal
+  -> Radial.Data.signal_recovery -> Radial.Data.norm_eq_sum
+  -> Radial.Data.signal_recovery -> Radial.Data.norm_eq_sum -> Radial.Slice.angular -> Spatial.eq18
+  -> Radial.Data.signal_recovery -> Radial.Data.norm_eq_sum -> Radial.Data.change_variables
+  -> Radial.Data.balance -> Radial.Data.accounting -> Radial.Data.density_eq -> Radial.Data.constraint
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit -> Radial.Data.station_iff -> Radial.Data.eq20 -> Radial.Frame.Jet.einstein
+  -> Radial.Data.signal_recovery -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Cluster.recover_order -> Radial.Cluster.normalized_limits -> Radial.Cluster.finite_coefficients
+  -> Radial.Data.signal_recovery -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Cluster.recover_order -> Radial.Cluster.normalized_limits -> Radial.Cluster.unbounded_coefficient
+  -> Radial.Data.signal_recovery -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Slice.measured_limit -> Radial.Cluster.recover
+  -> Radial.Data.signal_recovery
+  -> Radial.Data.balance
+  -> Radial.Data.assigned_iff
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit -> Radial.Data.station_iff
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit -> Radial.Data.station_iff -> Radial.Apparatus.gauge -> Radial.Apparatus.gauge._proof_3 -> Radial.build_standard
+  -> Radial.Data.signal_recovery -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Slice.calibrated_limit -> Radial.Gauge.calibrated -> Radial.Gauge.positive
+  -> Radial.Data.signal_recovery -> Radial.Data.theorem4 -> Radial.Slice.eq24 -> Radial.Slice.calibrated_limit -> Radial.Gauge.calibrated -> Radial.Gauge.zero
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit -> Radial.Data.station_iff -> Radial.Gauge.orbit_readout
+  -> Radial.Data.assigned_iff -> Radial.Data.station_limit -> Radial.Data.station_iff -> Radial.Data.tide_value
+
+Radial.Operational.fixed_energy
+  -> Radial.Operational.fixed_signal -> Radial.Data.fixed_q
+  -> Radial.Operational.fixed_signal
+  -> Radial.Operational.from_signal
+  -> Radial.Operational.signal_criterion
+  -> Radial.Operational.signal_criterion -> Radial.Operational.finite_positive -> Radial.Data.tests -> Radial.Slice.eq25
+
+Radial.no_universal_assignment
+  -> Radial.LogStar.divergent
+  -> Radial.LogStar.divergent -> Radial.LogStar.arbitrary_units -> Radial.LogStar.infinite_energy
+  -> Radial.LogStar.divergent -> Radial.Data.assigned_iff
+
+Radial.Operational.physical_energy
+  -> Radial.Operational.real_criterion
+  -> Radial.Operational.real_criterion -> Radial.Operational.from_signal
+  -> Radial.Operational.real_criterion -> Radial.Data.reports_iff
+  -> Radial.Operational.real_criterion -> Radial.Data.reports_iff -> Radial.Data.finite_station
+  -> Radial.Data.consequences -> Radial.Data.finite_account
+  -> Radial.Operational.real_criterion -> Radial.Data.visible_at_every_scale -> Radial.Data.across_scales
+  -> Radial.Operational.real_criterion -> Radial.Data.visible_at_every_scale
+
+Radial.LogStar.proposition5
+  -> Radial.Data.path_complete
+  -> Radial.Data.path_complete -> Radial.Data.metric_bounds -> Radial.Data.length_lower
+  -> Radial.LogStar.divergent
+
+Radial.Closed.counterexample
+  -> Radial.Closed.World.countermodel -> Radial.Round.closed_space
+  -> Radial.Closed.World.countermodel -> Radial.Closed.World.KillingEntries.not_timelike
+  -> Radial.Closed.World.countermodel -> Radial.Closed.World.field_equations
+  -> Radial.Closed.World.countermodel -> Radial.Closed.World.not_unique
+  -> Radial.Closed.World.countermodel -> Radial.Closed.World.separated -> Radial.curve_agrees
+
+Kraus.Extension.any_basis
+  -> Kraus.representation
+  -> Kraus.Extension.forward -> Kraus.align_fixed -> Kraus.fixed_transition
+  -> Kraus.Extension.forward -> Kraus.Extension.from_phases -> Kraus.Extension.phase_matrix -> Kraus.Extension.collinear
+  -> Kraus.Extension.forward -> Kraus.Extension.from_phases -> Kraus.Extension.phase_matrix
+
+Kraus.theorem3
+  -> Kraus.eq12 -> Kraus.leak_bound -> Kraus.eq11
+  -> Kraus.eq12
+  -> Kraus.eq12 -> Kraus.leak_bound -> Kraus.eq14 -> Kraus.eq13
+  -> Kraus.eq12 -> Kraus.leak_bound -> Kraus.eq14
+  -> Kraus.eq12 -> Kraus.leak_bound -> Kraus.eq15
+  -> Kraus.eq12 -> Kraus.diamond_leak -> Kraus.polar_close
+  -> Kraus.eq12 -> Kraus.diamond_leak -> Kraus.diamond_pivot -> Kraus.amplify_channel
+  -> Kraus.eq12 -> Kraus.diamond_leak -> Kraus.diamond_pivot -> Kraus.trace_error
+
+Density.density_theorem
+  -> Density.compact_of_trace
+  -> Density.Coordinates.exists_of_normalized -> Density.representation -> Density.spectral_theorem -> Density.extra_vector -> Density.unit_eigenvector -> Density.norm_eigenvector -> Density.defect_bound
+  -> Density.Coordinates.exists_of_normalized -> Density.representation -> Density.spectral_theorem
+  -> Density.Coordinates.exists_of_normalized -> Density.representation -> Density.sum_eigenvalues
+  -> Density.Coordinates.exists_of_normalized -> Density.enumerate
+  -> Density.Coordinates.exists_of_normalized
+  -> Density.Coordinates.root_unique
+  -> Density.Coordinates.response_formula
+  -> Density.Coordinates.covariance
+  -> Density.Coordinates.split
+  -> Density.Coordinates.eq2
+  -> Density.Coordinates.threeHalves_unique
+  -> Density.Coordinates.eq4
+  -> Density.Coordinates.eq4 -> Levels.State.eq4
+'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 3 outside the replayed library.
+AUDIT OK

@@ -1,0 +1,248 @@
+"""Consistency tests for the two editions of the symmetry–order preprint.
+
+These checks compare artifacts. They neither prove mathematical assertions nor
+certify the semantic equivalence of the prose. Only the standard library is used.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent
+PROOF_REVISION = "5aaeb886364231d45235a37b12be15e029ee5751"
+BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
+INDEX_LINK = re.compile(
+    r"\[\x60([^\x60\]]+)\x60\]\((formal/SymmetryOrder(?:/[\w]+)*\.lean)#L(\d+)\)"
+)
+SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
+FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
+TAGS = [str(i) for i in range(1, 33)]
+FIGURES = ("split", "threshold", "errors", "tail", "closed")
+FILES = {
+    f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
+} | {f"figures/{name}.svg" for name in FIGURES}
+CLAIMS = [
+    "Theorem 1",
+    "Theorem 2",
+    "Lemma 1",
+    "Theorem 3",
+    "Theorem 4",
+    "Proposition 5",
+    "Proposition 6",
+]
+
+
+@dataclass(frozen=True)
+class EditionStats:
+    inline: int
+    displays: int
+    citations: int
+    sources: int
+    rows: int
+
+
+def numbered_labels(text: str) -> list[str]:
+    english = {"定理": "Theorem", "引理": "Lemma", "命题": "Proposition"}
+    return [
+        f"{english.get(kind, kind)} {n}"
+        for kind, n in re.findall(
+            r"^\*\*(定理|引理|命题|Theorem|Lemma|Proposition) (\d+)", text, re.M
+        )
+    ]
+
+
+def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
+    """Preserve row boundaries and link order, including repeated references."""
+    rows = []
+    labels = set()
+    for line in text.splitlines():
+        if not line.startswith("| "):
+            continue
+        parts = [v.strip() for v in line.strip("|").split("|")]
+        if parts[0] in ("---", "正文", "Paper"):
+            continue
+        if len(parts) != 3 or not all(parts) or parts[0] in labels:
+            raise ValueError(f"Malformed or repeated proof row {parts[0]}")
+        links = INDEX_LINK.findall(parts[2])
+        if not links or parts[2] != "<br>".join(
+            m[0] for m in INDEX_LINK.finditer(parts[2])
+        ):
+            raise ValueError(f"Malformed proof links for {parts[0]}")
+        rows.append((parts[0], links))
+        labels.add(parts[0])
+    return rows
+
+
+def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
+    """Chinese links are checked against kernel-replayed owners by check_lean.py."""
+    a, b = index_rows(zh), index_rows(en)
+    if len(a) != 131 or len(b) != len(a):
+        raise ValueError("Incomplete bilingual proof index")
+    targets = set()
+    for (key, left), (tag, right) in zip(a, b):
+        if left != right:
+            raise ValueError(f"Different proof references for {key} and {tag}")
+        translated = (
+            key.replace("定理 ", "Theorem ")
+            .replace("引理 ", "Lemma ")
+            .replace("命题 ", "Proposition ")
+        )
+        if match := re.fullmatch(r"式（(\d+)）", key):
+            translated = f"Eq. ({match[1]})"
+        if translated != key and tag != translated:
+            raise ValueError(f"Incorrect English label for {key}")
+        targets.update(f"{path}#L{line}" for _, path, line in left)
+    return len(a), targets
+
+
+def appendix(text: str) -> tuple[list[tuple[str, str, str]], list[str]]:
+    """Read six estimators, the proper energy ratio and two logarithmic integrals."""
+    part = re.search(r"^### A\.1[^\n]*\n(.*?)^### A\.3", text, re.M | re.S)
+    if not part:
+        raise ValueError("Missing Appendix A.1–A.2")
+    rows = re.findall(r"^\| ([\d ]+) \| ([0-9.]+) \| ([0-9.]+) \|$", part[1], re.M)
+    values = re.findall(r"\\simeq([0-9]+\.[0-9]+)", part[1])
+    if len(rows) != 3 or len(values) != 3:
+        raise ValueError("Expected exactly nine numerical values in Appendix A")
+    return rows, values
+
+
+def source_locations(md: str, allowed: set[str]) -> list[str]:
+    urls = re.findall(r"\]\(([^)\s]+\.lean#L[^)\s]*)\)", md)
+    if len(urls) != md.count(".lean#L"):
+        raise ValueError("Malformed paper source link")
+    for url in urls:
+        if not url.startswith(BLOB) or url.removeprefix(BLOB) not in allowed:
+            raise ValueError(f"Unindexed or unpinned paper source link {url}")
+    return urls
+
+
+def typst_check(typ: str, locations: list[str]) -> None:
+    if re.findall(r'#numberedeq\("(\d+)"\)', typ) != TAGS:
+        raise ValueError("Unexpected Typst equation numbering")
+    targets = re.findall(r'#link\("([^"]+\.lean#L\d+)"\)', typ)
+    if targets != locations:
+        raise ValueError("Different Typst proof references")
+    if re.findall(r'#graphic\("figures/(\w+)\.svg"\)', typ) != list(FIGURES):
+        raise ValueError("Missing or reordered Typst figure")
+    if any(marker in typ for marker in (r"\$\$", "FIGURETOKEN", "VBAR")):
+        raise ValueError("Unconverted Typst content")
+
+
+EXTRACTS = (
+    ("GravitationalEnergy", 22, 31),
+    ("GravitationalEnergy", 35, 43),
+    ("ConservedSignal", 68, 78),
+    ("GravitationalEnergy", 58, 93),
+)
+
+
+def check_fragments(text: str, root: Path = ROOT) -> None:
+    """Check every printed Lean block, including Unicode, whitespace and line breaks."""
+    blocks = re.findall(r"^\x60\x60\x60lean\n(.*?)\n\x60\x60\x60$", text, re.M | re.S)
+    if len(blocks) != len(EXTRACTS):
+        raise ValueError("Missing Lean source extract")
+    for actual, (name, start, end) in zip(blocks, EXTRACTS):
+        path = root / "formal" / "SymmetryOrder" / "Gravity" / (name + ".lean")
+        expected = "\n".join(path.read_text("utf-8").splitlines()[start - 1 : end])
+        if actual != expected:
+            raise ValueError(
+                f"Lean source extract changed: {name}.lean lines {start}–{end}"
+            )
+
+
+def printed_counts(text: str) -> list[list[int]]:
+    """Extract count columns, excluding the axioms row, from Appendix C."""
+    section = re.search(r"^### C\.1[^\n]*\n(.*?)^### C\.2", text, re.M | re.S)
+    if not section:
+        raise ValueError("Missing Appendix C")
+    cells = re.findall(r"^\| [^|]+\| ([^|]+)\s*\|$", section[1], re.M)
+    rows = [
+        [int(n.replace(",", "")) for n in re.findall(r"\d+(?:,\d{3})*", cell)]
+        for cell in cells
+    ]
+    counts = [v for v in rows if v]
+    if [len(items) for items in counts] != [3, 3, 3, 4]:
+        raise ValueError("Malformed verification counts in Appendix C")
+    return counts
+
+
+def match_counts(expected: dict[int, list[int]], root: Path = ROOT) -> None:
+    """Tie the printed results to the counters from this run, in both languages."""
+    for name in ("paper.md", "paper.en.md"):
+        printed = printed_counts((root.parent / name).read_text("utf-8"))
+        for row, values in expected.items():
+            if printed[row] != values:
+                raise ValueError(
+                    f"Live results differ from {name}, Appendix C, count row {row + 1}"
+                )
+
+
+def compare(
+    zh: str,
+    en: str,
+    index_zh: str,
+    index_en: str,
+    typeset: tuple[str, str] | None = None,
+) -> EditionStats:
+    nrows, allowed = paired_index(index_zh, index_en)
+    for doc in (zh, en):
+        check_fragments(doc)
+        if re.findall(r"\\tag\{(\d+)\}", doc) != TAGS or numbered_labels(doc) != CLAIMS:
+            raise ValueError("Incorrect equation or statement numbering")
+        if re.findall(r"!\[.*?\]\(figures/(\w+)\.svg\)", doc) != list(FIGURES):
+            raise ValueError("Missing or reordered figure")
+    if printed_counts(zh) != printed_counts(en):
+        raise ValueError("Different verification counts in Appendix C")
+    if appendix(zh) != appendix(en):
+        raise ValueError("Different appendix values")
+    pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
+    if len(pages[0]) != 42 or len(pages[1]) != 42:
+        raise ValueError("Expected 42 aligned text sections in each edition")
+    inline = displays = 0
+    urls = []
+    for at, (left, right) in enumerate(zip(*pages), 1):
+        headings = [
+            re.findall(r"^#{2,3} ((?:[A-C]|\d+)(?:\.\d+)?)　", s, re.M)
+            for s in (left, right)
+        ]
+        if headings[0] != headings[1]:
+            raise ValueError(f"Numbered headings differ in section {at}")
+        a, b = (FORMULA.findall(s) for s in (left, right))
+        if a != b or any("$" in FORMULA.sub("", s) for s in (left, right)):
+            raise ValueError(
+                f"Mathematical expressions differ or have unmatched delimiters in section {at}"
+            )
+        d = sum(item.startswith("$$") for item in a)
+        displays += d
+        inline += len(a) - d
+        paths = [source_locations(s, allowed) for s in (left, right)]
+        if paths[0] != paths[1]:
+            raise ValueError(f"Different paper proof references in section {at}")
+        urls.extend(paths[0])
+    if (inline, displays, len(urls), len(set(urls))) != (827, 103, 114, 99):
+        raise ValueError("Unexpected v2 formula or proof-reference inventory")
+    if typeset is not None:
+        for typ in typeset:
+            check_fragments(typ)
+            typst_check(typ, urls)
+    return EditionStats(inline, displays, len(urls), len(set(urls)), nrows)
+
+
+def check_editions(root: Path = ROOT) -> EditionStats:
+    def read(name: str) -> str:
+        return (root / name).read_text("utf-8")
+
+    return compare(
+        read("../paper.md"),
+        read("../paper.en.md"),
+        read("PROOFS.md"),
+        read("PROOFS.en.md"),
+        (read("../paper.typ"), read("../paper.en.typ")),
+    )
+
+
+if __name__ == "__main__":
+    print(check_editions())

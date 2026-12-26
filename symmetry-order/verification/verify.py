@@ -20,6 +20,8 @@ import sys
 import mpmath as mp
 import sympy as s
 
+from editions import FILES, appendix, check_editions, match_counts
+
 ROOT = Path(__file__).resolve().parent
 R = s.Rational
 pi = s.pi
@@ -701,10 +703,7 @@ def examples(audit, manuscript=None):
 
     if manuscript is not None:
         # Cross-check the rounded numbers printed in the submitted appendix.
-        section = manuscript.split("### A.1　有限星团", 1)[1].split("### A.3", 1)[0]
-        rows = re.findall(
-            r"^\| ([\d ]+) \| ([0-9.]+) \| ([0-9.]+) \|$", section, flags=re.M
-        )
+        rows, other = appendix(manuscript)
         if len(rows) != len(data):
             raise ArithmeticError("Unexpected number of rows in Appendix A.1")
         for (s0, o0, t0), (S, o, total) in zip(rows, data):
@@ -712,14 +711,15 @@ def examples(audit, manuscript=None):
                 raise ArithmeticError(f"Unexpected measurement scale {s0}")
             audit.near(f"A.1 O, s={S}", o, mp.mpf(o0), "5e-11")
             audit.near(f"A.1 total, s={S}", total, mp.mpf(t0), "5e-11")
-        other = re.findall(r"\\simeq([0-9]+\.[0-9]+)", section)
         if len(other) != 3:
             raise ArithmeticError("Unexpected number of quoted integral values")
         for label, measured, printed in zip(
             ["proper", "JS", "JO"], [proper, js, jo], other
         ):
             audit.near("appendix " + label, measured, mp.mpf(printed), "5e-11")
-        print("  All nine reported appendix values agree after rounding.")
+        print(
+            "  All nine reported appendix values agree in both editions after rounding."
+        )
 
 
 def check_files():
@@ -738,9 +738,16 @@ def check_files():
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ArithmeticError("File differs from the preprint: " + name)
         paths.add(name)
-    if not {"paper.md", "paper.pdf", "paper.typ"}.issubset(paths) or len(paths) != 8:
+    if paths != FILES:
         raise ArithmeticError("Incomplete paper manifest")
+    check_editions(ROOT)
+    print(
+        "  All four printed Lean extracts match the original source in both languages and formats."
+    )
     print("  Checked preprint files:", len(paths))
+    print(
+        "  Chinese and English equations, figures, source references and appendix values agree."
+    )
 
 
 def main():
@@ -751,7 +758,7 @@ def main():
     parser.add_argument(
         "--check-files",
         action="store_true",
-        help="compare the paper and all figures with the SHA-256 manifest",
+        help="check both editions and the shared figures against the SHA-256 manifest",
     )
     args = parser.parse_args()
     print(
@@ -766,6 +773,10 @@ def main():
         audit,
         (ROOT.parent / "paper.md").read_text("utf-8") if args.check_files else None,
     )
+    if args.check_files:
+        match_counts(
+            {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
+        )
     if args.lean:
         from check_lean import check_lean
 

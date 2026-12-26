@@ -9,15 +9,17 @@ import re
 import shutil
 import subprocess
 
+from editions import INDEX_LINK as LINK, check_editions, match_counts
+
 ROOT = Path(__file__).resolve().parent
 FORMAL = ROOT / "formal"
 PROJECT = "SymmetryOrder"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-LINK = re.compile(
-    r"\[\x60([^\x60\]]+)\x60\]\((formal/SymmetryOrder(?:/[\w]+)*\.lean)#L(\d+)\)"
-)
 PAPER = ROOT.parent / "paper.md"
 ENTRY = {
+    "稀疏尺度守恒": "Radial.EinsteinInput.sampled_energy",
+    "稀疏尺度稳定性": "Radial.EinsteinInput.sampled_stability",
+    "误差常数最优": "Radial.EinsteinInput.sampled_sharp",
     "陀螺总定理": "Radial.EinsteinInput.gyroscope_energy",
     "坐标时实现": "Radial.EinsteinInput.timed_limit",
     "同一陀螺的两次检验": "Radial.spin_examples",
@@ -61,6 +63,9 @@ ENTRY = {
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
 PROOF_LINKS = {
+    "稀疏尺度守恒": 13,
+    "稀疏尺度稳定性": 6,
+    "误差常数最优": 4,
     "陀螺总定理": 18,
     "坐标时实现": 6,
     "同一陀螺的两次检验": 5,
@@ -174,7 +179,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 17 dependency sets") != 1:
+    if lines.count("Separation checks passed: 20 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -258,6 +263,26 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
     return len(rows), len(cited)
 
 
+APPLICATIONS = ("fixed_report", "equal_iff_gap", "no_uniform_rule")
+
+
+def application_report(report: str) -> None:
+    """Check the three independent uses of the built library, including their axioms."""
+    results = re.findall(
+        r"^'ApplicationCheck\.(\w+)' depends on axioms: \[([^\]]*)\]$",
+        report,
+        re.MULTILINE,
+    )
+    if tuple(name for name, _ in results) != APPLICATIONS or len(
+        report.strip().splitlines()
+    ) != len(APPLICATIONS):
+        raise ValueError("Missing or unexpected application check")
+    for name, raw in results:
+        axioms = [token.strip() for token in raw.split(",")]
+        if set(axioms) != ALLOWED or len(axioms) != len(ALLOWED):
+            raise ValueError(f"Unexpected application axioms for {name}: {raw}")
+
+
 def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     lake = shutil.which("lake")
     if not lake:
@@ -275,6 +300,26 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     chains = dependency_paths(report, owners)
     index = (ROOT / "PROOFS.md").read_text("utf-8")
     rows, cited = proof_index(index, PAPER.read_text("utf-8"), owners)
+    edition = check_editions()
+    replayed = re.search(
+        r"^Kernel replay passed: (\d+) declarations \((\d+) theorem constants\)$",
+        report,
+        re.M,
+    )
+    separated = re.search(
+        r"^Separation checks passed: (\d+) dependency sets$", report, re.M
+    )
+    if not replayed or not separated:
+        raise ValueError("Kernel totals unavailable")
+    match_counts(
+        {
+            0: [len(paths), int(replayed[1]), int(replayed[2])],
+            1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
+            2: [rows, 32, cited],
+        }
+    )
+    if edition.rows != rows:
+        raise ValueError("Proof index row count disagrees with the bilingual check")
     for line in report.splitlines():
         if line.startswith(
             (
@@ -293,8 +338,18 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."
     )
+    print(
+        f"Bilingual check: {edition.inline} inline and {edition.displays} display formulas, "
+        f"{edition.citations} paper citations to {edition.sources} Lean source locations."
+    )
     if trace:
         show_paths(chains, trace)
+    usage = run(lake, "env", "lean", "-DwarningAsError=true", "../Applications.lean")
+    application_report(usage)
+    print(usage.strip())
+    print(
+        f"Application checks passed: {len(APPLICATIONS)} outside the replayed library."
+    )
     print("AUDIT OK")
 
 

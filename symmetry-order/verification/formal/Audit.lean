@@ -104,6 +104,32 @@ def checkLinks (c : Corpus) (details : Bool) (root : Name) (required : Array Nam
   IO.println s!"Proof links: {root} ({required.size} required theorems)"
 
 def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.sampled_energy #[
+    `SymmetryOrder.Radial.EinsteinInput.sample_agreement,
+    `SymmetryOrder.Radial.EinsteinInput.compare_samples,
+    `SymmetryOrder.Radial.EinsteinInput.sample_limit,
+    `SymmetryOrder.Radial.EinsteinInput.sampled_finite,
+    `SymmetryOrder.Radial.EinsteinInput.station_value,
+    `SymmetryOrder.Radial.EinsteinInput.measure_eq,
+    `SymmetryOrder.Radial.EinsteinInput.station_iff,
+    `SymmetryOrder.Radial.EinsteinInput.energy_eq,
+    `SymmetryOrder.Radial.Data.theorem4,
+    `SymmetryOrder.Radial.Data.measured_balance,
+    `SymmetryOrder.Radial.Data.total_visible,
+    `SymmetryOrder.Radial.Cluster.unbounded_coefficient,
+    `SymmetryOrder.Radial.Cluster.finite_coefficients]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.sampled_stability #[
+    `SymmetryOrder.Radial.EinsteinInput.compare_samples,
+    `SymmetryOrder.Radial.EinsteinInput.sampled_finite,
+    `SymmetryOrder.Radial.EinsteinInput.sample_limit,
+    `SymmetryOrder.Radial.EinsteinInput.station_value,
+    `SymmetryOrder.Radial.Data.theorem4,
+    `SymmetryOrder.Radial.Data.station_limit]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.sampled_sharp #[
+    `SymmetryOrder.Radial.EinsteinInput.exact_gap,
+    `SymmetryOrder.Radial.EinsteinInput.sampled_finite,
+    `SymmetryOrder.Radial.Plummer.finite_metric,
+    `SymmetryOrder.Radial.Data.measured_balance]
   checkLinks c details `SymmetryOrder.Radial.EinsteinInput.gravitational_energy #[
     `SymmetryOrder.Radial.EinsteinInput.law,
     `SymmetryOrder.Radial.EinsteinInput.observation,
@@ -305,6 +331,23 @@ These are syntactic regression checks on reachability, not a proof of
 statistical independence or of any interpretation of an instrument. -/
 def checkSeparation (c : Corpus) : IO Unit := do
   let blocks := #[
+    (`SymmetryOrder.Radial.EinsteinInput.within, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.sampleBound,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.sampleBound, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.Cluster.tailBound,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.sampled_energy, #[
+      `SymmetryOrder.Radial.EinsteinInput.conserved,
+      `SymmetryOrder.Radial.EinsteinInput.gravitational_energy,
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.Operational.lapse_fixed,
+      `SymmetryOrder.Radial.EinsteinInput.sampled_sharp]),
     (`SymmetryOrder.Radial.Frame.Turn.Valid, #[
       `SymmetryOrder.Radial.Frame.Jet.coupling,
       `SymmetryOrder.Radial.Frame.Turn.reading,
