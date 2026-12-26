@@ -1,11 +1,14 @@
 test_changed_physical_value (__main__.EditionTests.test_changed_physical_value) ... ok
 test_circle_and_signed_inverse (__main__.EditionTests.test_circle_and_signed_inverse) ... ok
+test_compression_rational_grid (__main__.EditionTests.test_compression_rational_grid) ... ok
 test_cycle_both_editions (__main__.EditionTests.test_cycle_both_editions) ... ok
+test_directional_patch_decoder (__main__.EditionTests.test_directional_patch_decoder) ... ok
 test_exceptional_squared_speed (__main__.EditionTests.test_exceptional_squared_speed) ... ok
 test_extended_consumers (__main__.EditionTests.test_extended_consumers) ... ok
 test_forecast_and_shape_formulas (__main__.EditionTests.test_forecast_and_shape_formulas) ... ok
 test_formula_drift (__main__.EditionTests.test_formula_drift) ... ok
 test_full_editions (__main__.EditionTests.test_full_editions) ... ok
+test_minimized_gap_uses_lower_bound (__main__.EditionTests.test_minimized_gap_uses_lower_bound) ... ok
 test_mislinked_proof_table (__main__.EditionTests.test_mislinked_proof_table) ... ok
 test_missing_size_section (__main__.EditionTests.test_missing_size_section) ... ok
 test_motion_equation (__main__.EditionTests.test_motion_equation) ... ok
@@ -27,6 +30,8 @@ test_rate_boundaries (__main__.EditionTests.test_rate_boundaries) ... ok
 test_rate_plots (__main__.EditionTests.test_rate_plots) ... ok
 test_rate_proof_locations (__main__.EditionTests.test_rate_proof_locations) ... ok
 test_scalar_samples (__main__.EditionTests.test_scalar_samples) ... ok
+test_separator_consumers (__main__.EditionTests.test_separator_consumers) ... ok
+test_separator_mutations (__main__.EditionTests.test_separator_mutations) ... ok
 test_shared_identification_and_rescaling_errors (__main__.EditionTests.test_shared_identification_and_rescaling_errors) ... ok
 test_shared_rate_mutations (__main__.EditionTests.test_shared_rate_mutations) ... ok
 test_sign_table (__main__.EditionTests.test_sign_table) ... ok
@@ -50,6 +55,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 188.019s
+Ran 55 tests in 163.174s
 
 OK

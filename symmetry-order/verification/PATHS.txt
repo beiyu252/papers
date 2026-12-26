@@ -1,6 +1,6 @@
-Building 295 Lean modules with warnings as errors.
+Building 303 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 295 project modules, 7017 declarations
+Read 303 project modules, 7248 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -110,13 +110,19 @@ Proof links: SymmetryOrder.Rate.Stretch.third (1 required theorems)
 Proof links: SymmetryOrder.Rate.Stretch.exceptional (4 required theorems)
 Proof links: SymmetryOrder.Rate.Ripple.optimal (7 required theorems)
 Proof links: SymmetryOrder.Rate.Cut.negative (4 required theorems)
-Separation checks passed: 89 dependency sets
+Proof links: SymmetryOrder.Rate.Ripple.sampled_bound (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.comparison (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Leaf.integrated (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.bounds (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.counterexample (20 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.gap_from_gains (19 required theorems)
+Separation checks passed: 99 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 7017 declarations (5127 theorem constants)
+Kernel replay passed: 7248 declarations (5236 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 501 proof-index entries, 153 numbered equations, 1162 distinct citations.
-Validated 911 proof paths across 109 roots.
-Bilingual check: 1742 inline and 351 display formulas, 384 paper citations to 349 Lean source locations.
+Checked 532 proof-index entries, 168 numbered equations, 1202 distinct citations.
+Validated 987 proof paths across 115 roots.
+Bilingual check: 1816 inline and 373 display formulas, 397 paper citations to 359 Lean source locations.
 
 Prediction.Trial.chain
   -> Prediction.Trial.split -> Prediction.Trial.best_residual
@@ -1246,6 +1252,94 @@ Rate.Cut.negative
   -> Rate.Cut.shear_penalty -> Rate.Cut.trace
   -> Rate.Cut.shear_penalty -> Rate.Cut.identify
   -> Rate.Cut.shear_penalty -> Rate.Cut.identify -> Rate.Cut.expansion_integral
+
+Rate.Ripple.sampled_bound
+  -> Rate.Ripple.tested
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate -> Rate.Ripple.Arc.segment
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Pair.endpoint -> Rate.Ripple.Pair.difference
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Pair.endpoint
+  -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Tube.limit
+  -> Rate.Ripple.area_bound -> Rate.Ripple.angle_mean
+  -> Rate.Ripple.area_bound -> Rate.Ripple.cosine_mean
+  -> Rate.Ripple.area_bound
+
+Rate.Shape.Lens.comparison
+  -> Rate.Shape.Lens.area_change
+  -> Rate.Shape.Lens.small_d
+  -> Rate.Shape.Lens.visit_bounds
+  -> Rate.Shape.Lens.area_change -> Rate.Shape.Lens.stretch
+  -> Rate.Shape.Lens.visit_bounds -> Rate.Shape.Lens.Frame.bounds
+
+Rate.Shape.Lens.Leaf.integrated
+  -> Rate.Shape.Lens.Leaf.images
+  -> Rate.Shape.Lens.Leaf.comparison_average
+  -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.Leaf.zeroth
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Shape.Lens.Leaf.mapped_volume
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Shape.Lens.Leaf.mapped_volume -> Rate.Shape.Lens.density
+  -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.comparison
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate -> Rate.Ripple.Arc.segment
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Pair.endpoint
+  -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Tube.limit
+
+Rate.Shape.Lens.Scans.bounds
+  -> Rate.Shape.Lens.Scans.sweep
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated
+  -> Rate.Shape.Lens.Scans.upper
+  -> Rate.Shape.Lens.Scans.upper -> Rate.Shape.Lens.Scans.latitude_mass
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Scans.crossing
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Ripple.trip
+  -> Rate.Shape.readings -> Rate.Shape.profiles
+  -> Rate.Shape.readings
+  -> Rate.Shape.readings -> Rate.Shape.shape_budget
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.comparison
+  -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound
+
+Rate.Shape.Lens.Scans.counterexample
+  -> Rate.Shape.Lens.Scans.separated
+  -> Rate.Shape.Lens.Scans.prediction_error
+  -> Rate.Shape.Lens.Scans.prediction_error -> Rate.Shape.Lens.Scans.equal_inputs
+  -> Rate.Shape.Lens.same
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Scans.crossing
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Shape.Lens.Leaf.mapped_volume
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.comparison
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.comparison -> Rate.Shape.Lens.area_change
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate
+  -> Rate.Shape.Lens.Scans.separated -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound
+  -> Rate.Shape.counterexample
+  -> Rate.Shape.counterexample -> Rate.Shape.events
+  -> Rate.Shape.counterexample -> Rate.Shape.solution
+  -> Rate.Shape.Lens.same -> Rate.Shape.all_volumes
+  -> Rate.Shape.counterexample -> Rate.Shape.regular_source
+  -> Rate.Shape.counterexample -> Rate.Shape.solution -> Rate.Shape.components
+  -> Rate.Shape.Lens.Scans.prediction_error -> Radial.ScalarCycle.pair_bound
+
+Rate.Shape.Lens.Scans.gap_from_gains
+  -> Rate.Shape.Lens.Scans.recovered
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Shape.Lens.decoded
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Shape.Lens.decoded -> Rate.Shape.Lens.restriction
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Shape.Lens.decoded -> Rate.Link.decode
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Shape.Lens.decoded -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Slice.full
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Tomography.complete
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Tomography.cstar
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Tomography.complete -> Rate.Tomography.uniform
+  -> Rate.Shape.Lens.Scans.recovered -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Shape.Lens.Scans.separated
+  -> Rate.Shape.Lens.Scans.bounds
+  -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated
+  -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.integrated -> Rate.Shape.Lens.Leaf.comparison_average -> Rate.Shape.Lens.comparison -> Rate.Shape.Lens.area_change
+  -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound
+  -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate
+  -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.readings
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1278,5 +1372,9 @@ Rate.Cut.negative
 'ApplicationCheck.quantum_response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.exceptional_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.filter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 32 outside the replayed library.
+'ApplicationCheck.arc_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.separation_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_volume_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.measured_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 36 outside the replayed library.
 AUDIT OK

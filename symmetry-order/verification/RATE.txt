@@ -26,5 +26,10 @@ SymPy 1.14.0
   25  recovering two profiles before variation and predicting a third  [3]
   26  unbounded cubic coefficient and one possible cancellation  [2]
   27  normalized angular averages, area bound and half-volume equality  [5]
-PASS: 27 groups, 152 exact scalar residuals.
+  28  ambient compression, with the frame constraint kept explicit  [17]
+  29  pullback and both Gram determinants of the spherical comparison map  [11]
+  30  two sheared visits, arbitrary tangent planes and three-gain decoder  [5]
+  31  compression constants and retained lower bound after integration  [5]
+  32  round equator and the exceptional speed on a hyperbolic reference space  [4]
+PASS: 32 groups, 194 exact scalar residuals.
 The algebraic checks complement the proofs of bounds and limits in Lean.

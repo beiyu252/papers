@@ -1,7 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
-  Rebuilt Figures 6–14, exact SVG matches.
-  All fifteen printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 20
+  Rebuilt Figures 6–16, exact SVG matches.
+  All seventeen printed Lean extracts match the original source in both languages and formats.
+  Checked preprint files: 22
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -60,12 +60,12 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   review_checks.py: 11 groups, 90 exact residuals.
   moving_checks.py: 9 groups, 80 exact residuals.
   prediction_checks.py: 13 groups, 86 exact residuals.
-  rate_checks.py: 27 groups, 152 exact residuals.
+  rate_checks.py: 32 groups, 194 exact residuals.
 
 [9] Lean build, kernel replay and proof index
-Building 295 Lean modules with warnings as errors.
+Building 303 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 295 project modules, 7017 declarations
+Read 303 project modules, 7248 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -175,13 +175,19 @@ Proof links: SymmetryOrder.Rate.Stretch.third (1 required theorems)
 Proof links: SymmetryOrder.Rate.Stretch.exceptional (4 required theorems)
 Proof links: SymmetryOrder.Rate.Ripple.optimal (7 required theorems)
 Proof links: SymmetryOrder.Rate.Cut.negative (4 required theorems)
-Separation checks passed: 89 dependency sets
+Proof links: SymmetryOrder.Rate.Ripple.sampled_bound (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.comparison (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Leaf.integrated (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.bounds (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.counterexample (20 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.gap_from_gains (19 required theorems)
+Separation checks passed: 99 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 7017 declarations (5127 theorem constants)
+Kernel replay passed: 7248 declarations (5236 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 501 proof-index entries, 153 numbered equations, 1162 distinct citations.
-Validated 911 proof paths across 109 roots.
-Bilingual check: 1742 inline and 351 display formulas, 384 paper citations to 349 Lean source locations.
+Checked 532 proof-index entries, 168 numbered equations, 1202 distinct citations.
+Validated 987 proof paths across 115 roots.
+Bilingual check: 1816 inline and 373 display formulas, 397 paper citations to 359 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -214,7 +220,11 @@ Bilingual check: 1742 inline and 351 display formulas, 384 paper citations to 34
 'ApplicationCheck.quantum_response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.exceptional_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.filter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 32 outside the replayed library.
+'ApplicationCheck.arc_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.separation_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_volume_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.measured_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 36 outside the replayed library.
 AUDIT OK
 
 PASS: main suite, 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.
