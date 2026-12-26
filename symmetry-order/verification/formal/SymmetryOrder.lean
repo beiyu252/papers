@@ -1,5 +1,6 @@
 import SymmetryOrder.Gravity.FiniteObserver
 import SymmetryOrder.Gravity.KillingEquation
+import SymmetryOrder.Gravity.SampledScales
 import SymmetryOrder.Gravity.Sign
 import SymmetryOrder.Gravity.SpikesLimit
 import SymmetryOrder.Gravity.SpinExamples
@@ -18,7 +19,8 @@ import SymmetryOrder.Quantum.Transport
 
 Start with `SymmetryOrder.Radial.EinsteinInput.gravitational_energy` for
 the metric-level calculation and `Radial.EinsteinInput.gyroscope_energy`
-for the full-orbit measurement. `Radial.Operational.conservation_theorem`
+for the full-orbit measurement. See `Radial.EinsteinInput.sampled_energy`
+for sparse scales and `sampled_stability` for the sharp error estimate. `Radial.Operational.conservation_theorem`
 collects the four measurement routes.
 `Operational.law_of_fixed` supplies its premise in the static case. `Radial.energy_obstructions`
 assembles the noncompact, vacuum and closed counterexamples.

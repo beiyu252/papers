@@ -54,9 +54,12 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   All nine reported appendix values agree after rounding.
 
 [8] Lean build, kernel replay and proof index
-Building 164 Lean modules with warnings as errors.
+Building 165 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 164 project modules, 3976 declarations
+Read 165 project modules, 3992 declarations
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_energy (13 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_stability (6 required theorems)
+Proof links: SymmetryOrder.Radial.EinsteinInput.sampled_sharp (4 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.gravitational_energy (20 required theorems)
 Proof links: SymmetryOrder.Radial.EinsteinInput.static_law (3 required theorems)
 Proof links: SymmetryOrder.Radial.Closed.World.full_counterexample (9 required theorems)
@@ -77,12 +80,12 @@ Proof links: SymmetryOrder.Radial.EinsteinInput.gyroscope_energy (18 required th
 Proof links: SymmetryOrder.Radial.EinsteinInput.timed_limit (6 required theorems)
 Proof links: SymmetryOrder.Radial.spin_examples (5 required theorems)
 Proof links: SymmetryOrder.Density.HS.haar_signal (17 required theorems)
-Separation checks passed: 17 dependency sets
+Separation checks passed: 20 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 3976 declarations (3036 theorem constants)
+Kernel replay passed: 3992 declarations (3048 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 128 proof-index entries, 32 numbered equations, 435 distinct citations.
-Validated 178 proof paths across 20 roots.
+Checked 131 proof-index entries, 32 numbered equations, 444 distinct citations.
+Validated 201 proof paths across 23 roots.
 AUDIT OK
 
 PASS: 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.

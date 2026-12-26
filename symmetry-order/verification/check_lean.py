@@ -18,6 +18,9 @@ LINK = re.compile(
 )
 PAPER = ROOT.parent / "paper.md"
 ENTRY = {
+    "稀疏尺度守恒": "Radial.EinsteinInput.sampled_energy",
+    "稀疏尺度稳定性": "Radial.EinsteinInput.sampled_stability",
+    "误差常数最优": "Radial.EinsteinInput.sampled_sharp",
     "陀螺总定理": "Radial.EinsteinInput.gyroscope_energy",
     "坐标时实现": "Radial.EinsteinInput.timed_limit",
     "同一陀螺的两次检验": "Radial.spin_examples",
@@ -61,6 +64,9 @@ ENTRY = {
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
 PROOF_LINKS = {
+    "稀疏尺度守恒": 13,
+    "稀疏尺度稳定性": 6,
+    "误差常数最优": 4,
     "陀螺总定理": 18,
     "坐标时实现": 6,
     "同一陀螺的两次检验": 5,
@@ -174,7 +180,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 17 dependency sets") != 1:
+    if lines.count("Separation checks passed: 20 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 

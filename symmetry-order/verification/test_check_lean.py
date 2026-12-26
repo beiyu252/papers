@@ -35,7 +35,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 17 dependency sets",
+                "Separation checks passed: 20 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -86,7 +86,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("17 dependency sets", "8 dependency sets", "separation"),
+            ("20 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -112,6 +112,9 @@ class IndexTests(unittest.TestCase):
 
     def test_omitted_claims(self) -> None:
         for label in [
+            "稀疏尺度守恒",
+            "稀疏尺度稳定性",
+            "误差常数最优",
             "定理 4",
             "命题 6",
             "式（24）",
