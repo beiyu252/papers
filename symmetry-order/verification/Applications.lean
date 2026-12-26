@@ -284,6 +284,84 @@ theorem shear_fields {ε x : ℝ} (h : Shape.small ε) (hx : 0 < sin x) (t θ : 
 
 end RateApplications
 
+section PhysicalTests
+
+open Rate
+variable {A B : Type*} [CStarAlgebra A] [po : PartialOrder A] [so : StarOrderedRing A]
+    [Ring B] [StarRing B] [Algebra ℝ B] [StarModule ℝ B]
+    (p q : Prediction.State A) (j : ℝ → B →⋆ₐ[ℝ] A)
+    (u : ∀ t, Tomography.determines (j t)) (d : Tomography.distinguish p q)
+    (r z : ℝ) {ι W : Type*} [LinearOrder ι]
+
+include po so
+
+theorem history_test (t : ℝ) : Test.law (j t) ↔ Tomography.determines (j t) :=
+  Tomography.cstar_iff _
+
+theorem worst_pair (x : selfAdjoint A) (t : ℝ) {δ : ℝ} (h : 0 < δ)
+    (ho : Tomography.obstruction (j t) x δ) :
+    ∃ p q : Prediction.State A, Tomography.agree (j t) p q ∧ p.ev x - q.ev x = 2*δ :=
+  (Tomography.minimax (j t) x δ Tomography.cstar h).1.mp ho
+
+include u d
+
+theorem derived_reference : 0 < Rate.reference (detector p q j r) z :=
+  Tomography.anchor p q j u d r z
+
+include r z in
+theorem identified_total {X V : Type*} [MeasurableSpace X] [AddCommGroup V] [Module ℝ V]
+    (C : W → ι → Option (Rate.Directions.Rods X V)) (S : Set ι)
+    (F : W → ι → ℝ → Rate.Directions.Rule)
+    (cal : ∀ w i a, C w i = some a → ∀ t, Rate.Directions.Tests G (a.screen t).R (F w i t))
+    (loc : ∀ w i a, C w i = some a → a.Local)
+    (fix : ∀ w i a, C w i = some a → a.room.fixed) (t v : ℝ) :
+    Rate.Directions.low (Rate.Directions.actual C F t) S =
+    Rate.Directions.low (Rate.Directions.actual C F v) S :=
+  (Tomography.stationary p q j u d r z C S F cal loc fix t v).2.2.2.2
+
+theorem spatial_response {X : Type*} [MeasurableSpace X] (t G : ℝ)
+    {a : ℝ} (ha : 0 < a) (v : ℝ)
+    (C : W → ι → Option (Stretch.Template X)) (S : Set ι) :
+    let i := Rate.reference (detector p q j r) z
+    let g := (detector p q j t).even
+    Rate.Directions.low (Stretch.fill C (fun b => (b.screen ha v).measured G i g)) S =
+      ENNReal.ofReal a * Stretch.reduced (Stretch.fill C (fun b => b.rest G))
+        (Stretch.fill C (fun b => b.inertia G)) S (v^2) :=
+  (Stretch.spatial p q j u d r z t G ha v C S).2.2
+
+theorem quantum_response {D : Type*} [Ring D] [StarRing D] [Algebra ℝ D] [StarModule ℝ D]
+    (t G : ℝ) {a : ℝ} (ha : 0 < a) (v : ℝ)
+    (ω : Prediction.State D) {l : ℝ} (hl : l ≠ 0)
+    (C : W → ι → Option (Stretch.Quantum D)) (S : Set ι)
+    (hw : ∀ w n b, C w n = some b → 0 < weight ω b.filter) :
+    let i := Rate.reference (detector p q j r) z
+    let U := detector p q j t
+    let m := fun b : Stretch.Quantum D => QShape.decoder G i l
+      (QShape.data ω (b.patch a v) U l)
+    Rate.Directions.low (Stretch.fill C m) S =
+      ENNReal.ofReal a * Stretch.reduced (Stretch.fill C (fun b => b.rest ω G))
+        (Stretch.fill C (fun b => b.inertia ω G)) S (v^2) :=
+  (Stretch.quantum p q j u d r z t G ha v ω hl C S hw).2.2
+
+end PhysicalTests
+
+section Limits
+
+open Rate
+
+theorem exceptional_rate {A B : ℕ → ℕ → ℝ} {w : ℕ} {p q : ℝ}
+    (hs : Rate.total (B w) Set.univ = ∞)
+    (hp : Rate.total (Stretch.affine A B p w) Set.univ < ∞)
+    (hq : Rate.total (Stretch.affine A B q w) Set.univ < ∞) : p = q :=
+  Stretch.exceptional hs hp hq
+
+theorem filter_order :
+    weight Spin.biased ((Spin.x:Spin.M)*Spin.B) - weight Spin.biased (Spin.B*Spin.x) = 4 := by
+  rw [Spin.witness.2.1,Spin.witness.2.2.1]
+  norm_num
+
+end Limits
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -308,4 +386,12 @@ end RateApplications
 #print axioms sweep_dependence
 #print axioms shear_test
 #print axioms shear_fields
+#print axioms history_test
+#print axioms worst_pair
+#print axioms derived_reference
+#print axioms identified_total
+#print axioms spatial_response
+#print axioms quantum_response
+#print axioms exceptional_rate
+#print axioms filter_order
 end ApplicationCheck

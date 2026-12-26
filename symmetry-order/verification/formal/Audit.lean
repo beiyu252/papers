@@ -969,6 +969,158 @@ def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Rate.mean_square,
     `SymmetryOrder.Rate.Link.transport,
     `SymmetryOrder.Rate.Directions.Tests.unique]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.minimax #[
+    `SymmetryOrder.Rate.Tomography.hidden,
+    `SymmetryOrder.Rate.Tomography.order,
+    `SymmetryOrder.Rate.Tomography.extend,
+    `SymmetryOrder.Rate.Margin.dual,
+    `SymmetryOrder.Rate.Margin.witness,
+    `SymmetryOrder.Rate.Margin.shifts,
+    `SymmetryOrder.Rate.Margin.diagonal,
+    `SymmetryOrder.Rate.Tomography.to_order,
+    `SymmetryOrder.Rate.Tomography.pooled,
+    `SymmetryOrder.Rate.Tomography.variance,
+    `SymmetryOrder.Rate.Tomography.interval,
+    `SymmetryOrder.Rate.Tomography.widen]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.failure #[
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.hidden,
+    `SymmetryOrder.Rate.Tomography.visible,
+    `SymmetryOrder.Rate.Tomography.invisible,
+    `SymmetryOrder.Rate.Experiment.panel,
+    `SymmetryOrder.Prediction.Trial.universal]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.cstar_iff #[
+    `SymmetryOrder.Rate.Tomography.equivalent,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.Tomography.certified,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.uniform,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.necessary,
+    `SymmetryOrder.Rate.Test.iff_all,
+    `SymmetryOrder.Rate.Test.vanishing,
+    `SymmetryOrder.Rate.Test.pair]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.Propagation.conserve #[
+    `SymmetryOrder.Rate.Tomography.Propagation.forward,
+    `SymmetryOrder.Rate.Tomography.Propagation.unique,
+    `SymmetryOrder.Rate.Tomography.equivalent,
+    `SymmetryOrder.Rate.Tomography.uniform,
+    `SymmetryOrder.Rate.Test.iff_all]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.reference_iff #[
+    `SymmetryOrder.Rate.Tomography.reference_pos,
+    `SymmetryOrder.Rate.Tomography.signal,
+    `SymmetryOrder.Rate.Tomography.invisible,
+    `SymmetryOrder.Rate.Tomography.visible,
+    `SymmetryOrder.Rate.Tomography.equivalent]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.stationary #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.cstar_iff,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.uniform,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.hidden,
+    `SymmetryOrder.Rate.Margin.dual,
+    `SymmetryOrder.Rate.Tomography.visible,
+    `SymmetryOrder.Rate.Test.iff_all,
+    `SymmetryOrder.Rate.Test.vanishing,
+    `SymmetryOrder.Rate.whole,
+    `SymmetryOrder.Rate.all_times,
+    `SymmetryOrder.Rate.Directions.constant,
+    `SymmetryOrder.Rate.Directions.Rods.field,
+    `SymmetryOrder.Rate.Directions.Rods.zero,
+    `SymmetryOrder.Rate.Directions.Rods.readings,
+    `SymmetryOrder.Rate.Directions.Rods.conservation,
+    `SymmetryOrder.Rate.Directions.Screen.local_rule,
+    `SymmetryOrder.Rate.Directions.six,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Experiment.sum,
+    `SymmetryOrder.Rate.Slice.full]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.evolution #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.all_gains,
+    `SymmetryOrder.Rate.Tomography.conserve,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.moving,
+    `SymmetryOrder.Rate.Directions.relation,
+    `SymmetryOrder.Rate.Directions.history,
+    `SymmetryOrder.Rate.Directions.Screen.scale,
+    `SymmetryOrder.Rate.Directions.perturb]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.quantum_fixed #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.QShape.conservation,
+    `SymmetryOrder.Rate.QShape.reconstruction,
+    `SymmetryOrder.Rate.QShape.Geometry.frozen,
+    `SymmetryOrder.Rate.QShape.same_data,
+    `SymmetryOrder.Rate.QShape.component,
+    `SymmetryOrder.Rate.QShape.split,
+    `SymmetryOrder.Rate.QShape.expect,
+    `SymmetryOrder.Rate.Link.transport]
+  checkLinks c details `SymmetryOrder.Rate.Tomography.quantum_change #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.QShape.change,
+    `SymmetryOrder.Rate.QShape.expect,
+    `SymmetryOrder.Rate.QShape.component,
+    `SymmetryOrder.Rate.QShape.reconstruction]
+  checkLinks c details `SymmetryOrder.Rate.Stretch.spatial #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.Stretch.combine,
+    `SymmetryOrder.Rate.Stretch.split,
+    `SymmetryOrder.Rate.Stretch.multiply,
+    `SymmetryOrder.Rate.Stretch.Template.read,
+    `SymmetryOrder.Rate.Stretch.Template.shape,
+    `SymmetryOrder.Rate.Directions.Screen.local_rule,
+    `SymmetryOrder.Rate.Directions.six,
+    `SymmetryOrder.Rate.Directions.tests,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Slice.full]
+  checkLinks c details `SymmetryOrder.Rate.Stretch.quantum #[
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.cstar,
+    `SymmetryOrder.Rate.Stretch.combine,
+    `SymmetryOrder.Rate.Stretch.split,
+    `SymmetryOrder.Rate.Stretch.multiply,
+    `SymmetryOrder.Rate.Stretch.Quantum.read,
+    `SymmetryOrder.Rate.Stretch.Quantum.shape,
+    `SymmetryOrder.Rate.Stretch.Quantum.scale_filter,
+    `SymmetryOrder.Rate.QShape.reconstruction,
+    `SymmetryOrder.Rate.QShape.component,
+    `SymmetryOrder.Rate.QShape.expect,
+    `SymmetryOrder.Rate.QShape.split,
+    `SymmetryOrder.Rate.Directions.Tests.unique]
+  checkLinks c details `SymmetryOrder.Rate.Stretch.third #[
+    `SymmetryOrder.Rate.Stretch.extrapolate]
+  checkLinks c details `SymmetryOrder.Rate.Stretch.exceptional #[
+    `SymmetryOrder.Rate.Stretch.difference,
+    `SymmetryOrder.Rate.Stretch.multiply,
+    `SymmetryOrder.Rate.Stretch.add_finite,
+    `SymmetryOrder.Rate.triangle]
+  checkLinks c details `SymmetryOrder.Rate.Ripple.optimal #[
+    `SymmetryOrder.Rate.Ripple.volume,
+    `SymmetryOrder.Rate.Ripple.area_bound,
+    `SymmetryOrder.Rate.Ripple.angle_mean,
+    `SymmetryOrder.Rate.Ripple.cosine_mean,
+    `SymmetryOrder.Rate.Ripple.select,
+    `SymmetryOrder.Rate.Ripple.trip,
+    `SymmetryOrder.Rate.round_profile]
+  checkLinks c details `SymmetryOrder.Rate.Cut.negative #[
+    `SymmetryOrder.Rate.Cut.shear_penalty,
+    `SymmetryOrder.Rate.Cut.trace,
+    `SymmetryOrder.Rate.Cut.identify,
+    `SymmetryOrder.Rate.Cut.expansion_integral]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -1430,7 +1582,93 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Rate.QShape.calibrated,
       `SymmetryOrder.Rate.QShape.reconstruction,
       `SymmetryOrder.Rate.Experiment.I,
-      `SymmetryOrder.Rate.QShape.conservation])]
+      `SymmetryOrder.Rate.QShape.conservation]),
+    (`SymmetryOrder.Rate.Tomography.determines, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.complete,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Directions.Screen.measured,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Tomography.Propagation.rule, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.complete,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Directions.Screen.measured,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Margin.dual, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.complete,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Test.iff_all,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Tomography.minimax, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.complete,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Test.iff_all,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Tomography.cstar, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Tomography.necessary,
+      `SymmetryOrder.Rate.Tomography.equivalent,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Tomography.uniform, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.iff_all,
+      `SymmetryOrder.Rate.Tomography.necessary,
+      `SymmetryOrder.Rate.Tomography.equivalent,
+      `SymmetryOrder.Rate.Test.complete,
+      `SymmetryOrder.Rate.Tomography.signal,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Tomography.necessary, #[
+      `SymmetryOrder.Rate.Tomography.cstar,
+      `SymmetryOrder.Rate.Tomography.uniform,
+      `SymmetryOrder.Rate.Tomography.minimax,
+      `SymmetryOrder.Rate.Margin.dual,
+      `SymmetryOrder.Rate.Tomography.hidden,
+      `SymmetryOrder.Rate.Tomography.stationary]),
+    (`SymmetryOrder.Rate.Tomography.signal, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Tomography.stationary,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Stretch.Template.shape, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Stretch.combine,
+      `SymmetryOrder.Rate.Stretch.split,
+      `SymmetryOrder.Rate.Stretch.third]),
+    (`SymmetryOrder.Rate.Stretch.Quantum.shape, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Stretch.combine,
+      `SymmetryOrder.Rate.Stretch.split,
+      `SymmetryOrder.Rate.Stretch.third]),
+    (`SymmetryOrder.Rate.Stretch.exceptional, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Stretch.combine,
+      `SymmetryOrder.Rate.Stretch.third]),
+    (`SymmetryOrder.Rate.Ripple.area_bound, #[
+      `SymmetryOrder.Rate.Ripple.optimal,
+      `SymmetryOrder.Rate.Ripple.select,
+      `SymmetryOrder.Rate.Ripple.unbounded,
+      `SymmetryOrder.Rate.total,
+      `SymmetryOrder.Rate.Experiment.I])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do

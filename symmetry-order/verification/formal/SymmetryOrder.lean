@@ -36,6 +36,12 @@ import SymmetryOrder.Rate.QuantumSurface
 import SymmetryOrder.Rate.Solution
 import SymmetryOrder.Rate.Sparse
 import SymmetryOrder.Rate.Sweeps
+import SymmetryOrder.Rate.CapArea
+import SymmetryOrder.Rate.FiniteSpeeds
+import SymmetryOrder.Rate.FlatCut
+import SymmetryOrder.Rate.Ordering
+import SymmetryOrder.Rate.Propagation
+import SymmetryOrder.Rate.TwoScales
 
 /-!
 # Symmetry–order conservation
@@ -78,6 +84,15 @@ one cut independently. Survey.static works directly with readouts, and
 from_information identifies the result on a specified sweep. See also
 Shape.counterexample, Shape.material_equation, Shape.repair, forecast,
 gate, operator_limit and calibrated_copy.
+
+For the formulation in terms of distinguishability see
+Tomography.minimax, Tomography.cstar_iff and Tomography.Propagation.conserve.
+The complete implication from the history-state test, including the
+derived positive reference, is in Tomography.stationary, Tomography.evolution,
+Tomography.quantum_fixed and Tomography.quantum_change. For shape-preserving
+scale changes see Stretch.spatial, Stretch.quantum, Stretch.third and
+Stretch.exceptional. The geometric inputs to Ripple.optimal are stated
+separately from the proof of the scalar limit and selection arguments.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.
