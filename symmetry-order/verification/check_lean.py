@@ -9,13 +9,12 @@ import re
 import shutil
 import subprocess
 
+from editions import INDEX_LINK as LINK, check_editions, match_counts
+
 ROOT = Path(__file__).resolve().parent
 FORMAL = ROOT / "formal"
 PROJECT = "SymmetryOrder"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-LINK = re.compile(
-    r"\[\x60([^\x60\]]+)\x60\]\((formal/SymmetryOrder(?:/[\w]+)*\.lean)#L(\d+)\)"
-)
 PAPER = ROOT.parent / "paper.md"
 ENTRY = {
     "稀疏尺度守恒": "Radial.EinsteinInput.sampled_energy",
@@ -281,6 +280,26 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     chains = dependency_paths(report, owners)
     index = (ROOT / "PROOFS.md").read_text("utf-8")
     rows, cited = proof_index(index, PAPER.read_text("utf-8"), owners)
+    edition = check_editions()
+    replayed = re.search(
+        r"^Kernel replay passed: (\d+) declarations \((\d+) theorem constants\)$",
+        report,
+        re.M,
+    )
+    separated = re.search(
+        r"^Separation checks passed: (\d+) dependency sets$", report, re.M
+    )
+    if not replayed or not separated:
+        raise ValueError("Kernel totals unavailable")
+    match_counts(
+        {
+            0: [len(paths), int(replayed[1]), int(replayed[2])],
+            1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
+            2: [rows, 32, cited],
+        }
+    )
+    if edition.rows != rows:
+        raise ValueError("Proof index row count disagrees with the bilingual check")
     for line in report.splitlines():
         if line.startswith(
             (
@@ -298,6 +317,10 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."
+    )
+    print(
+        f"Bilingual check: {edition.inline} inline and {edition.displays} display formulas, "
+        f"{edition.citations} paper citations to {edition.sources} Lean source locations."
     )
     if trace:
         show_paths(chains, trace)

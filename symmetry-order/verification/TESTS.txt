@@ -1,0 +1,26 @@
+test_changed_physical_value (__main__.EditionTests.test_changed_physical_value) ... ok
+test_formula_drift (__main__.EditionTests.test_formula_drift) ... ok
+test_full_editions (__main__.EditionTests.test_full_editions) ... ok
+test_mislinked_proof_table (__main__.EditionTests.test_mislinked_proof_table) ... ok
+test_numbering_and_figure_order (__main__.EditionTests.test_numbering_and_figure_order) ... ok
+test_printed_lean (__main__.EditionTests.test_printed_lean) ... ok
+test_proof_revision_and_line (__main__.EditionTests.test_proof_revision_and_line) ... ok
+test_published_counts (__main__.EditionTests.test_published_counts) ... ok
+test_typst_drift (__main__.EditionTests.test_typst_drift) ... ok
+test_incorrect_line (__main__.IndexTests.test_incorrect_line) ... ok
+test_missing_theorem (__main__.IndexTests.test_missing_theorem) ... ok
+test_omitted_claims (__main__.IndexTests.test_omitted_claims) ... ok
+test_renumbered_paper (__main__.IndexTests.test_renumbered_paper) ... ok
+test_source_links (__main__.IndexTests.test_source_links) ... ok
+test_consistent (__main__.InventoryTests.test_consistent) ... ok
+test_corrupted_report (__main__.InventoryTests.test_corrupted_report) ... ok
+test_dependency_paths (__main__.InventoryTests.test_dependency_paths) ... ok
+test_orphan_source (__main__.InventoryTests.test_orphan_source) ... ok
+test_local_axiom (__main__.KernelTests.test_local_axiom) ... ok
+test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_project) ... ok
+test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 129.352s
+
+OK

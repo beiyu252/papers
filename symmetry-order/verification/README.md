@@ -1,14 +1,14 @@
 # 称序守恒定律的机器验证
 
-[第一版论文](../paper.md) · [PDF](../paper.pdf) · [正文与证明逐项对照](PROOFS.md) · [实际运行结果](RESULTS.txt)
+[中文正文](../paper.md) · [中文 PDF](../paper.pdf) · [英文正文](../paper.en.md) · [英文 PDF](../paper.en.pdf) · [证明对照](PROOFS.md) · [运行记录](RESULTS.txt) · [English guide](README.en.md)
 
-本目录对应[本仓库的预印本原始提交](https://github.com/beiyu252/papers/commit/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26)。第 2 版验证程序保留了预印本及八个文件的[校验清单](paper.sha256)。正文第 21.3 节记述的是第一版验证程序的范围。新版覆盖四个定理、引理 1、命题 5 和 6、式（1）至（32）及各节的反例。每项的数学陈述、适用条件和证明入口见[对照表](PROOFS.md)。
+本目录对应 2026 年 12 月 26 日中英文预印本第 2 版。两版均为 42 页。第 23 页是从称序守恒到引力能量守恒的推论，第 25 页给出稀疏采样与最优误差系数，第 37 至 40 页列出证明位置、核心 Lean 源码与重验结果。论文的行号链接固定在[证明版本 5aaeb8863642](https://github.com/beiyu252/papers/commit/5aaeb886364231d45235a37b12be15e029ee5751)。历史版本见[第一版预印本](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order)和[第一批完整 Lean 证明](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification)。
 
 **核心结论**　在论文第 12 节的球对称爱因斯坦星团中，称序总量逐尺度守恒，推出经独立标定的、包含引力结合效应的总能量守恒。推导允许总量为正无穷。实数存在、严格正性、标定的适用范围都须分别检验。论文中的反例排除了将这一结论无条件推广到所有静态孤立系统的推论。
 
 ## 先读引力证明
 
-[度规总定理](formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) 从原始测量出发。[四种读数的相合性](formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L90) 把式（24）、有限性判据和结合修正放在一个声明中。时间指标可以取任意类型。两项证明都没有假设时间平移群。
+[度规总定理](formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) 从原始测量出发。[四种读数的相合性](formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L90) 把式（24）、有限性判据和结合修正放在一个声明中。时刻可以取自任意有指定基准时刻的集合。两项证明都没有假设时间平移群。
 
 1. **度规与场方程**　[输入](formal/SymmetryOrder/Gravity/EinsteinInput.lean) 包含正的引力常数、固有距离坐标、规则中心、非负密度、正向半径分支和 $q^2>2/3$，以及法向和径向两个爱因斯坦方程。这里 $q=dr/d\xi$。在这个分支上，约束给出 $Gm/r<1/6$。[度规求导](formal/SymmetryOrder/Gravity/MetricDerivatives.lean) 和[张量计算](formal/SymmetryOrder/Gravity/MetricCurvature.lean) 允许钟速依赖时间。
 2. **三种独立定义**　[原坐标中的测量](formal/SymmetryOrder/Gravity/DirectReadings.lean) 从曲率构造两条读数曲线，从自旋或双向潮汐实验定义局部读数，从物质密度与几何权重定义引力能量。标准体的外轨道一致性、弱场惯性能量比及平直极限的连续性决定仪器刻度。采用沿增大半径取共同极限的延拓。没有使用正则哈密顿量、净引力通量或无穷远的光线散射。
@@ -35,7 +35,7 @@ $$
 
 新增的[采样定理](formal/SymmetryOrder/Gravity/SampledScales.lean#L98)允许任意尺度序列 $s_n\to\infty$。记 $X_t(n)=s_n D_t(s_n)$。只要最终有 $X_t(n)\le X_0(n)+e_t(n)$ 和 $X_0(n)\le X_t(n)+e_t(n)$，其中非负误差 $e_t(n)\to0$，就可推出含引力能量相等。基准序列最终有有限上界等价于总能量有限。两条单向不等式在读数无穷时仍有意义。
 
-在基准有界、误差界趋于有限 $\delta\ge0$ 时，两个实际仪器极限都存在，[相差至多](formal/SymmetryOrder/Gravity/SampledScales.lean#L78) $3\delta/(2\sqrt2\,\pi^2G)$。读数为 1 和 2 的两组 Plummer 度规在[等号例](formal/SymmetryOrder/Gravity/SampledScales.lean#L185)中达到该系数。这里仍需无穷多个尺度，不能从一个有限前缀判断收敛。
+在基准有界、误差界趋于有限 $\delta\ge0$ 时，两个实际仪器极限都存在，[相差至多](formal/SymmetryOrder/Gravity/SampledScales.lean#L78) $3\delta/(2\sqrt2\,\pi^2G)$。读数为 1 和 2 的两组 Plummer 度规在[等号例](formal/SymmetryOrder/Gravity/SampledScales.lean#L185)中达到该系数。若两个读数均有限，[放大后的曲线差的绝对值](formal/SymmetryOrder/Gravity/SampledScales.lean#L155)趋于读数差的绝对值除以恢复系数。故沿一列这样的尺度差趋零，等价于总能量相等。有限前缀本身无法检验这个极限条件。
 
 ### 怎样从一圈的实测角度得到读数
 
@@ -98,32 +98,34 @@ lake env lean -DwarningAsError=true --run Audit.lean
 - Lean 有时在不同导入分支生成同名辅助引理。只接受类型、证明项等整条定理记录完全相同的情况。若上游已存在同一条记录，仍将本地证明用新名字送入内核。
 - 从 23 个主要声明的类型和证明项遍历项目依赖，核对 201 条依赖路径，另做 20 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。
 - 本版共 165 个项目模块，重验 3,992 条声明，其中 3,048 个定理常量包含编译器生成的辅助引理。对照表有 131 项、444 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
+- [双语核对](editions.py)要求[中文索引](PROOFS.md)与[英文索引](PROOFS.en.md)逐行给出相同的证明引用。两版的 827 处行内公式和 103 处独立排版公式按原始数学源码比对。正文共 114 处引用，定位到 99 个不同的 Lean 源码位置。四段 Lean 代码按行同原文件核对，附录 C 的统计表还要与实时计数一致。检查公式和链接有助于发现转录差异，译文语义仍需审阅。
 
 ### 追查引力证明
 
-在 `verification` 目录中可以打印重验后的实际依赖路径。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
+在 `verification` 目录中可以打印重验后的实际依赖路径。也可直接查看[完整记录](PATHS.txt)、[度规总定理](PATHS.txt#L118)、[陀螺实验](PATHS.txt#L64)和[稀疏采样](PATHS.txt#L35)。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
 
 ```sh
 python check_lean.py --trace
 python check_lean.py --trace Radial.EinsteinInput.gyroscope_energy
 python check_lean.py --trace Radial.Operational.from_signal
+python check_lean.py --trace Radial.EinsteinInput.sampled_energy
 ```
 
 每条路径从主声明出发，箭头指向它引用的项目声明。重验器按广度优先查找一条最短路径并逐边核实。中间节点可以是定义或自动生成的辅助引理。路径说明形式依赖，完整的论证和量词请读相应源码。
 
 ### 反向测试
 
-在 `verification` 目录运行 `python -m unittest` 可检查遗漏条目、错行、缺失模块、重复记录和异常公理等情况。完成构建后，在 `formal` 目录运行以下命令以执行全部 12 项测试。
+在 `verification` 目录运行 `python -m unittest`，执行 18 项快速测试，另有 3 项需使用 Lean。可以检出遗漏条目、错行、缺失模块、异常公理、公式改动、印刷代码差异、表格数值或统计错误。完成构建后，在 `formal` 目录运行以下命令以执行全部 21 项测试。
 
 ```sh
 lake env python ../test_check_lean.py --kernel
 ```
 
-[测试程序](test_check_lean.py) 在临时目录中分别编译含伪造公理、不安全定义或未完成证明的测试文件，要求原重验器按预期原因拒绝。测试文件不会写入正式证明目录。
+[测试程序](test_check_lean.py) 在临时目录中分别编译含伪造公理、不安全定义或未完成证明的测试文件，要求原重验器按预期原因拒绝。测试文件不会写入正式证明目录。[测试记录](TESTS.txt)列出每项结果。
 
 ## 复算代数和附录
 
-`python verify.py` 默认只运行代数与数值复算。加 `--check-files` 会核对八个文件并从 Markdown 附录读出九个印刷值。加 `--lean` 才会启动 Lean。已经安装依赖时，单独运行代数及数值部分不需要网络。校验清单按 LF 换行计算。
+`python verify.py` 默认运行代数与数值复算。加 `--check-files` 会按[校验清单](paper.sha256)核对两版各三种格式及五幅共用图，共 11 个文件，读取两版附录的九个印刷值，并校验双语公式、声明链接和源码摘录。重复数值只计一次。加 `--lean` 才会启动 Lean。已有依赖时，单独运行代数及数值部分无需网络。文本校验基于 LF 换行。
 
 | 核对对象 | 检验方法 |
 | --- | --- |
