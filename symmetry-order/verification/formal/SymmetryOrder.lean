@@ -42,6 +42,7 @@ import SymmetryOrder.Rate.FlatCut
 import SymmetryOrder.Rate.Ordering
 import SymmetryOrder.Rate.Propagation
 import SymmetryOrder.Rate.TwoScales
+import SymmetryOrder.Rate.Minimized
 
 /-!
 # Symmetry–order conservation
@@ -93,6 +94,10 @@ Tomography.quantum_fixed and Tomography.quantum_change. For shape-preserving
 scale changes see Stretch.spatial, Stretch.quantum, Stretch.third and
 Stretch.exceptional. The geometric inputs to Ripple.optimal are stated
 separately from the proof of the scalar limit and selection arguments.
+
+The estimate on random arcs is in Ripple.Arc.estimate. For the
+counterexample after optimizing over sweeps see Shape.Lens.Scans.bounds,
+Shape.Lens.Scans.counterexample and Shape.Lens.Scans.gap_from_gains.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

@@ -362,6 +362,38 @@ theorem filter_order :
 
 end Limits
 
+section MinimizedSweeps
+
+open Rate Rate.Shape Rate.Shape.Lens
+
+variable {ε : ℝ} {Y L : Type*} [MeasurableSpace L] (family : Scans Y L ε)
+
+theorem arc_area {z b : ℝ} (data : Ripple.sampled z b) :
+    4*z*(1-z) ≤ b :=
+  Ripple.sampled_bound data
+
+theorem separation_of_visits (hg : 0 < G) (e : small ε) :
+    ε^2/(4*G) ≤ (family.E G 1).toReal - (family.E G (-1)).toReal :=
+  (family.separated hg e).2.2
+
+theorem no_volume_forecast (hg : 0 < G) (e : small ε)
+    (tag : ℝ → ℝ) (hc : ∀ t u, tag t = tag u) :
+    ¬ ∃ F, (family.E G 1).toReal = Scans.forecast tag F ε 0 ∧
+      (family.E G (-1)).toReal = Scans.forecast tag F ε π :=
+  family.no_rule hg e tag hc
+
+theorem measured_minima {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
+    [Ring B] [StarRing B] [Algebra ℝ B] [StarModule ℝ B]
+    (p q : Prediction.State A) (j : ℝ → B →⋆ₐ[ℝ] A)
+    (u : ∀ t, Tomography.determines (j t)) (h : Tomography.distinguish p q)
+    (r z : ℝ) (hg : 0 < G) (e : small ε) :
+    let i := reference (Rate.detector p q j r) z
+    family.received i (Rate.detector p q j π).even G (-1) <
+      family.received i (Rate.detector p q j 0).even G 1 :=
+  (family.gap_from_gains p q j u h r z hg e).2.2.2.2.1
+
+end MinimizedSweeps
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -394,4 +426,8 @@ end Limits
 #print axioms quantum_response
 #print axioms exceptional_rate
 #print axioms filter_order
+#print axioms arc_area
+#print axioms separation_of_visits
+#print axioms no_volume_forecast
+#print axioms measured_minima
 end ApplicationCheck
