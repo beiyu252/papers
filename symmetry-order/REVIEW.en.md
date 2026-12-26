@@ -2,6 +2,36 @@
 
 27 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
+## Version 4.1 review
+
+### What the earlier counterexample measures
+
+In (169) only $a^3$ enters the spatial volume factor. Its derivative detects the volume scale rate $V=\dot a$. The difference between radial and angular strain also contains the shear $\Sigma=a\dot f$. The spatial shape itself misses this rate at a round visit with $f=0$.
+
+Both visits in Section 41 have radius one and $V=2\epsilon$, with shear $\epsilon$ and $-\epsilon$. Take $0<\epsilon\le1/200$. Minimize the total variation of surface mass over sweeps. Section 47 bounded the gap. Section 50 determines it when both axes are allowed.
+
+| Question | Result in one solution |
+| --- | --- |
+| Use the original polar sweep only | The totals differ by $8\epsilon^2/G$ |
+| Allow arbitrary smooth volume separators and include both axes | The totals are $(1+8\epsilon^2/5)/G$ and $(1+\epsilon^2)/G$ |
+| Supply the same volume history and conserved tags | The smallest maximum error on the two events with these inputs is $3\epsilon^2/(10G)$ |
+| Add two directions at the equator | Equations (201)–(203) resolve both events. Equation (205) controls the error |
+
+### Independence and scope
+
+1. **Physical starting point.** Specify observables and history states first. Equations (137) and (138) describe propagation and approximation without energy, information conservation or a time translation group. They imply slice identifiability. Assuming (127) directly has the same logical strength on the full state space as conservation for all preparation pairs relative to the history. Equivalence by itself supplies no independent dynamics.
+2. **Reference.** The gain split does not compare times. The evolution condition transports the early sum $i$. Inferring a rate still requires the later symmetric gain. Indistinguishable preparations give $i=0$, invalidating this inversion.
+3. **Gravity.** Curvature calibration and sweep rules are separate inputs. The geometric gap in (196) can be computed before a symmetry–order experiment. Equation (203) specifies readings recovering this independent target. A single abstract constant does not fix gravitational units, a zero or a sweep class.
+4. **Static and moving systems.** Fixed lengths in every direction and fixed prescribed geometric observables preserve the total for a fixed class. Common rescaling gives (145). Shear requires directional inputs. The two-rod result uses specified round visits, a rate range and an identifiable equator. The existence of such rods in general quantum geometry remains open.
+
+### Why another conserved tag cannot replace the second rod
+
+For any preset rod, (213) constructs a closed solution adapted to its direction. The four visits have identical intrinsic metrics. The signed rod rates agree in pairs. A tag constant on the history cannot separate their members. For $0<\epsilon\le1/1000$, (217) bounds the error below by $4329\epsilon^2/(3200G)$. At coefficient $3/40$ a midpoint rule for each pair attains equality. A different orientation may use a different solution. This leaves protocols measuring in many locations open.
+
+[Two-rod proof](verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50) · [One-rod obstruction](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80) · [Independent checks](verification/SHARP.txt) · [Version 4.0 archive](https://github.com/beiyu252/papers/tree/5d8c63860b126d5043bd7091b249b24a64ce706d/symmetry-order)
+
+Earlier reviews follow. Their lower bounds still hold under their original conditions.
+
 ## Version 4.0 findings
 
 **Question.** In version 3.0 a single closed solution revisited the same spatial metric while expanding, with all conserved tags unchanged. Version 4.0 incorporates a rate into the experiment and asks which ambiguities this resolves.
@@ -44,11 +74,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L170). The [collisionless calculation](verification/PATHS.txt#L252) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L188). The [collisionless calculation](verification/PATHS.txt#L270) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L283) and [error bound](verification/PATHS.txt#L316).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L301) and [error bound](verification/PATHS.txt#L334).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 
@@ -173,7 +203,7 @@ In `symmetry-order/verification` install the dependencies in `requirements.txt` 
 
 ## Proofs added after the review
 
-Pages 139–150 of [the current paper](paper.en.md) carry this review forward. Pages 144–147 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
+Pages 171–182 of [the current paper](paper.en.md) carry this review forward. Pages 176–179 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
 
 1. [Swap measurements](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67) and the [reconstruction test](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93) now have general proofs. For finite-group protocols the expectations give purity and the projected term. For arbitrary reading and energy maps one needs a reconstruction function only on attained values.
 2. The [exact test](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92) for independent finite clusters is $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$ on any $u_n\to\infty$. Similarity at small scales is unnecessary.

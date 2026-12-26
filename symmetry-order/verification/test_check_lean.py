@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 99 dependency sets",
+                "Separation checks passed: 120 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("99 dependency sets", "8 dependency sets", "separation"),
+            ("120 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -181,9 +181,24 @@ class IndexTests(unittest.TestCase):
             "定理 42",
             "定理 43",
             "定理 44",
+            "定理 45",
+            "定理 46",
+            "定理 47",
+            "定理 48",
+            "定理 49",
+            "定理 50",
+            "定理 51",
             "式（154）",
             "式（155）",
             "式（168）",
+            "式（169）",
+            "式（174）",
+            "式（183）",
+            "式（196）",
+            "式（203）",
+            "式（205）",
+            "式（217）",
+            "式（219）",
             "扫描下确界的两侧界",
             "由参照和方向增益读出优化差",
             "式（127）",
@@ -259,8 +274,8 @@ class EditionTests(unittest.TestCase):
 
     def test_full_editions(self) -> None:
         stats = self.compare()
-        self.assertEqual((stats.rows, stats.citations, stats.sources), (532, 397, 359))
-        self.assertEqual((stats.displays, stats.inline), (373, 1816))
+        self.assertEqual((stats.rows, stats.citations, stats.sources), (637, 447, 399))
+        self.assertEqual((stats.displays, stats.inline), (442, 2097))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -311,29 +326,39 @@ class EditionTests(unittest.TestCase):
                     self.compare(en=self.en.replace(old, new, 1))
 
         for line in (
-            404,
-            350,
-            321,
-            170,
-            252,
-            283,
-            786,
-            874,
-            904,
-            946,
-            975,
-            1064,
-            1089,
-            1111,
-            1137,
-            1199,
-            1215,
-            1241,
-            1256,
-            1275,
-            1287,
-            1301,
-            1323,
+            422,
+            368,
+            339,
+            188,
+            270,
+            301,
+            804,
+            892,
+            922,
+            964,
+            993,
+            1082,
+            1107,
+            1129,
+            1155,
+            1217,
+            1233,
+            1259,
+            1274,
+            1293,
+            1305,
+            1319,
+            1341,
+            1398,
+            1432,
+            1448,
+            1459,
+            1477,
+            1544,
+            1554,
+            1495,
+            1519,
+            1536,
         ):
             with self.subTest(path=line):
                 anchor = f"PATHS.txt#L{line}"
@@ -373,6 +398,11 @@ class EditionTests(unittest.TestCase):
             "theorem spatial {X",
             "theorem integrated (half",
             "theorem gap_from_gains (hg",
+            "theorem two_speed {ρ G",
+            "theorem optimized_gap",
+            "theorem physical (ha :",
+            "theorem normalized {v p",
+            "theorem obstruction :",
         ]:
             with self.subTest(token=token):
                 self.assertIn(token, self.en)
@@ -385,14 +415,15 @@ class EditionTests(unittest.TestCase):
 
     def test_published_counts(self) -> None:
         for number in [
-            "7,248",
-            "5,236",
-            "987 paths",
+            "7,818",
+            "5,559",
+            "1,152 paths",
             "181 exact",
             "90 exact",
             "80 exact",
             "86 exact",
             "194 exact",
+            "130 exact",
         ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
@@ -401,9 +432,9 @@ class EditionTests(unittest.TestCase):
 
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
-        self.assertIn("D.6　", pieces[143])
-        with self.assertRaisesRegex(ValueError, "155 aligned"):
-            self.compare(en="\n\n---\n\n".join(pieces[:143] + pieces[144:]))
+        self.assertIn("D.6　", pieces[175])
+        with self.assertRaisesRegex(ValueError, "187 aligned"):
+            self.compare(en="\n\n---\n\n".join(pieces[:175] + pieces[176:]))
 
     def test_motion_equation(self) -> None:
         for old, new in [
@@ -467,6 +498,7 @@ class EditionTests(unittest.TestCase):
             ("MOVING.txt", (9, 80)),
             ("PREDICTION.txt", (13, 86)),
             ("RATE.txt", (32, 194)),
+            ("SHARP.txt", (27, 130)),
         ]:
             record = (check.ROOT / name).read_text("utf-8")
             self.assertEqual(supplement_counts(record), expected)
@@ -584,7 +616,13 @@ class EditionTests(unittest.TestCase):
                     self.compare(en=changed)
 
     def test_prediction_records(self) -> None:
-        for record in ["PREDICTION.txt", "RATE.txt", "RESULTS.txt", "TESTS.txt"]:
+        for record in [
+            "PREDICTION.txt",
+            "RATE.txt",
+            "SHARP.txt",
+            "RESULTS.txt",
+            "TESTS.txt",
+        ]:
             self.assertIn(record, self.en)
             with self.assertRaisesRegex(ValueError, "missing archived run record"):
                 self.compare(en=self.en.replace(record, "report.txt"))
@@ -626,6 +664,11 @@ class EditionTests(unittest.TestCase):
             "Identify",
             "Physical",
             "TwoScales",
+            "OptimalPair",
+            "SharpLeaf",
+            "SingleSignal",
+            "TwoRods",
+            "SharpConstant",
         ]:
             with self.subTest(source=source):
                 old = rf"/Rate/{source}\.lean#L\d+"
@@ -921,10 +964,192 @@ class EditionTests(unittest.TestCase):
                 p, q, r = [ref / g - 1 for g in gains]
                 self.assertEqual(1 + p - q - r, 1 + a * b - c * c)
 
+    def test_sharp_shared_mutations(self) -> None:
+        """Mutating both languages can defeat a simple comparison."""
+        from editions import check_rates
+
+        for n, old, new in [
+            (171, r"3ks(1-z-n^2)", r"3ks(1-z+n^2)"),
+            (173, r"\tfrac{16}{15}s^2", r"\tfrac{15}{16}s^2"),
+            (177, r"\sqrt{b-1}", r"\sqrt{b+1}"),
+            (184, r"2a_1g_1-LT", r"2a_1g_1+LT"),
+            (193, r"\tfrac4{15}", r"\tfrac1{15}"),
+            (196, r"\frac{3\epsilon^2}{5G}", r"\frac{5\epsilon^2}{3G}"),
+            (201, r"i/S_2-1", r"i/S_1-1"),
+            (205, r"\tfrac{41}{18}", r"\tfrac{40}{18}"),
+            (208, r"\tfrac{169}{6}", r"\tfrac{168}{6}"),
+            (209, r"\frac{1001}{1000}", r"\frac{1000}{1001}"),
+            (213, r"\lambda J(t)/2", r"\lambda J(t)/3"),
+            (217, r"\frac{4329}{3200}", r"\frac{4328}{3200}"),
+        ]:
+            for doc in [self.zh, self.en]:
+                with self.subTest(eq=n):
+                    self.assertIn(old, doc)
+                    with self.assertRaisesRegex(ValueError, "rate transcription"):
+                        check_rates(doc.replace(old, new))
+
+    def test_sharp_proof_consumers(self) -> None:
+        apps = (check.ROOT / "Applications.lean").read_text("utf-8")
+        for name in (
+            "moment_equality",
+            "equal_split",
+            "compare_cut",
+            "shear_cost",
+            "sharper_visit",
+            "fixed_information",
+            "measured_round",
+            "fails_at_a_rod",
+            "best_angle",
+            "mixed_signals",
+            "no_smaller_constant",
+            "gain_stability",
+        ):
+            self.assertIn(name, check.APPLICATIONS)
+            self.assertEqual(apps.count(f"#print axioms {name}\n"), 1)
+            self.assertRegex(apps, rf"theorem {name}\b")
+        for key in (
+            "分割面高度矩",
+            "变形后的两侧体积差",
+            "新映射的切平面与空间因子",
+            "新映射的曲率比较",
+            "平分体积的精确下界",
+            "任意连续体积扫描的加强下界",
+            "转轴扫描的代价",
+            "各向异性的双速率定律",
+            "原反例的精确优化差",
+            "完整体积记录下的最优误差",
+            "两路增益恢复两种最优值",
+            "两根标尺从历史态到物理读数",
+            "四次访问的场方程与能量条件",
+            "同一历史的四个优化总量",
+            "单标尺的全方向误差下界",
+            "单标尺试验中的取等方向",
+            "平方速率的最优误差系数",
+            "归一化增益的误差界",
+        ):
+            self.assertIn(key, check.PROOF_LINKS)
+            self.assertTrue(check.ENTRY[key].startswith("Rate.Shape.Sharp."))
+
+    def test_sharp_figures(self) -> None:
+        import xml.etree.ElementTree as ET
+        from sharp_plots import figures
+
+        output = figures()
+        self.assertEqual({path.stem for path in output}, {"axes", "transfer", "visits"})
+        for path, svg in output.items():
+            self.assertEqual(path.read_bytes(), svg.encode("utf-8"))
+            self.assertTrue(ET.fromstring(svg).tag.endswith("}svg"))
+            self.assertNotRegex(svg.lower(), r"\b(?:nan|inf)\b")
+            with self.assertRaisesRegex(ValueError, "figure"):
+                self.compare(en=self.en.replace(path.name, "gate.svg"))
+
+    def test_two_rods_including_reversal(self) -> None:
+        from fractions import Fraction as Q
+        from math import isqrt
+
+        def root(x):
+            y = Q(isqrt(x.numerator), isqrt(x.denominator))
+            self.assertEqual(y * y, x)
+            return y
+
+        for tag in (Q(1), Q(3, 17)):
+            for sign in (-1, 1):
+                for V in [Q(-1, 100), Q(-3, 400), Q(0), Q(1, 100)]:
+                    for j in range(6):
+                        S = V * sign * j / 10
+                        a, b = (tag / (1 + x * x) for x in (V, V + S))
+                        v, p = (root(tag / g - 1) for g in (a, b))
+                        recovered = (
+                            1 + p * p
+                            if p <= v
+                            else 1 + (9 * v * v + 22 * v * p - 16 * p * p) / 15
+                        )
+                        polar = 1 + (V + S) ** 2
+                        turned = 1 + V * V - Q(2, 3) * V * S - Q(16, 15) * S * S
+                        self.assertEqual(recovered, min(polar, turned))
+                        self.assertEqual(recovered, turned if sign == 1 else polar)
+
+    def test_one_rod_pairs(self) -> None:
+        from fractions import Fraction as Q
+
+        k = Q(3, 40)
+        for L in (Q(j, 40) for j in range(-80, 41)):
+            r = (1 - L) / 3
+            V = [2, 2, 2 + L, 2 - L]
+            shear = [1, -1, 0, 0]
+            x = [a + (1 - 3 * r) * b for a, b in zip(V, shear, strict=True)]
+            h = [Q(8, 5), Q(1), (2 + L) ** 2, (2 - L) ** 2]
+            self.assertEqual(x[:2], x[2:])
+
+            # A single output must serve every visit sharing an input, including L=0.
+            def best(y):
+                vals = [a for a, b in zip(h, x, strict=True) if b == y]
+                return (max(vals) + min(vals)) / 2
+
+            risk = max(abs(best(y) - a) for a, y in zip(h, x, strict=True))
+            self.assertGreaterEqual(risk, Q(4329, 3200))
+            self.assertEqual(risk == Q(4329, 3200), L == k)
+
+    def test_stability_between_branches(self) -> None:
+        from fractions import Fraction as Q
+
+        def reading(i, j):
+            v, p = Q(i, 800), Q(j, 1600)
+            value = (
+                1 + (9 * v * v + 22 * v * p - 16 * p * p) / 15 if p >= v else 1 + p * p
+            )
+            return v * v, p * p, value
+
+        pairs = [reading(i, j) for i in range(9) for j in range(i, 3 * i + 1)]
+        for v, p, D in pairs:
+            for u, q, E in pairs:
+                e = max(abs(v - u), abs(p - q))
+                a, b = abs(1 / (1 + v) - 1 / (1 + u)), abs(1 / (1 + p) - 1 / (1 + q))
+                self.assertLessEqual(abs(D - E), Q(41, 18) * e)
+                self.assertLessEqual(e, Q(1001, 1000) * max(a, b))
+
+    def test_inward_displacement(self) -> None:
+        from fractions import Fraction as Q
+
+        a = Q(1, 300)
+
+        def D(v, p):
+            return 1 + v * v - Q(2, 3) * v * (p - v) - Q(16, 15) * (p - v) ** 2
+
+        for j in [5, 10, 100, 10**6]:
+            t = a / j
+            u, q = 2 * a + 3 * t, 3 * a - 2 * t
+            delta = max(abs(u * u - 4 * a * a), abs(q * q - 9 * a * a))
+            self.assertEqual(delta, 12 * a * t + 9 * t * t)
+            diff = D(u, q) - D(2 * a, 3 * a)
+            self.assertEqual(diff / delta, Q(41, 18) - Q(169, 6) * t * t / delta)
+        self.assertGreater(diff / delta, Q(41, 18) - Q(1, 100000))
+
+    def test_sharp_moment_recurrence(self) -> None:
+        from fractions import Fraction as Q
+
+        # Parametrize a rational square B = 1+2zh-z(1-z)h².
+        for z in (Q(1, 5), Q(1, 2), Q(9, 10)):
+            t = z - Q(1, 100000)
+            h = 2 * (z - t) / (t * t + z * (1 - z))
+            q = Q(1, 20000)
+            p = h + q * z
+            self.assertTrue(0 <= q <= p <= Q(1, 1000))
+            U = 4 * t * h
+            self.assertEqual((1 + U / 4) ** 2, 1 + 2 * z * h - z * (1 - z) * h * h)
+            cs = (
+                4 * p - 2 * p * p,
+                -4 * q + 2 * p * p + 4 * p * q,
+                -4 * p * q - 2 * q * q,
+                2 * q * q,
+            )
+            self.assertLessEqual(sum(map(abs, cs)), Q(1, 4))
+            self.assertEqual(U + U * U / 8, sum(c * z**j for j, c in enumerate(cs, 1)))
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
-            ("PATHS.txt#L404", "PATHS.txt#L402"),
+            ("PATHS.txt#L422", "PATHS.txt#L420"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

@@ -1,4 +1,4 @@
-"""Draw Figure 9 from the two exact round-slice formulas in Appendix D."""
+"""Draw Figure 19 from the two exact round-slice formulas in Appendix D."""
 
 from pathlib import Path
 

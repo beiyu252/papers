@@ -1,5 +1,5 @@
-// Standalone manuscript for Typst 0.15.2 with the sixteen local SVG figures.
-// Lean declaration links target proof revision 8b24ac5978f1.
+// Standalone manuscript for Typst 0.15.2 with the nineteen local SVG figures.
+// Lean declaration links target proof revision e9792573447c.
 #let zh = false
 #set document(title: "Symmetry–order conservation, gravitational mass and spatial scale", keywords: ("symmetry–order conservation","quantum channels","predictive gain","gravitational energy","scaling laws","shear","spatial rates","quasi-local mass","Lean"), date: none)
 #let ink = rgb("#142732")
@@ -36,9 +36,16 @@
   else if n <= 113 {if zh [同比例伸缩] else [Uniform rescaling]}
   else if n <= 116 {if zh [半体积面积界] else [Half-volume bound]}
   else if n <= 122 {if zh [优化后的剪切反例] else [Shear after optimization]}
-  else if n <= 123 {if zh [结论] else [Conclusions]}
-  else if n <= 138 {if zh [附录与复验] else [Appendices]}
-  else if n <= 150 {if zh [测量与系统尺寸] else [Measurement and size]}
+  else if n <= 125 {if zh [双速率定律] else [Two rates]}
+  else if n <= 133 {if zh [分割面的精确界] else [Sharp separator bound]}
+  else if n <= 137 {if zh [取到下界的扫描] else [Attaining sweeps]}
+  else if n <= 140 {if zh [双标尺反演] else [Two-rod inversion]}
+  else if n <= 143 {if zh [反演的稳定性] else [Stability]}
+  else if n <= 149 {if zh [单标尺反例] else [A single rod]}
+  else if n <= 150 {if zh [实验检验] else [Empirical tests]}
+  else if n <= 151 {if zh [结论] else [Conclusions]}
+  else if n <= 170 {if zh [附录与复验] else [Appendices]}
+  else if n <= 182 {if zh [测量与系统尺寸] else [Measurement and size]}
   else {if zh [参考文献] else [References]}
 }
 #set page(paper:"a4",margin:(left:60pt,right:60pt,top:60pt,bottom:55pt),
@@ -56,7 +63,7 @@
     #line(length:100%,stroke:.55pt+linecol)
     #v(2pt)
     #set text(font:sans,fill:gray,size:8.9pt)
-    #if zh [预印本　·　第 4.0 版　·　2026 年 12 月 27 日] else [Preprint　·　Version 4.0　·　27 December 2026]
+    #if zh [预印本　·　第 4.1 版　·　2026 年 12 月 27 日] else [Preprint　·　Version 4.1　·　27 December 2026]
     #h(1fr) #context counter(page).display("1")　/　#context counter(page).final().first()
   ])
 #set text(font:bodyface,lang:if zh {"zh"} else {"en"},fill:ink,size:12pt)
@@ -134,24 +141,24 @@
   #h(1fr)
   #link(<scalinglaw>)[#if zh [伸缩律] else [Scaling]　111]
   #h(1fr)
-  #link(<compressed>)[#if zh [剪切反例] else [Shear]　117]
+  #link(<tworate>)[#if zh [双速率] else [Two rates]　125]
   #h(1fr)
-  #link(<proofs>)[#if zh [证明] else [Proofs]　125]
+  #link(<proofs>)[#if zh [证明] else [Proofs]　153]
 ]
 
-#let leanfrag(t) = block(width:100%,above:11pt,below:12pt,breakable:false,fill:rgb("#f1f5f6"),
+#let leanfrag(t, tight:false) = block(width:100%,above:11pt,below:12pt,breakable:false,fill:rgb("#f1f5f6"),
     stroke:(left:1pt+linecol),inset:(x:9pt,y:9pt))[
-  #set par(leading:4.9pt,justify:false)
+  #set par(leading:if tight {5.55pt} else {4.9pt},justify:false)
   #show raw: set text(font:("Consolas","DejaVu Sans Mono","New Computer Modern Math","Cambria Math"),
-    size:9.18pt,fill:deep,ligatures:false)
+    size:if tight {8.55pt} else {9.18pt},fill:deep,ligatures:false)
   #t]
 
 // Symmetry–order conservation, gravitational mass and spatial scale
 #sheet(12.8pt,8.55pt,15pt)[
 #head[Symmetry--order conservation, gravitational mass and spatial scale]
-#deck[From symmetric prediction to spatial rates and energy including gravity]
+#deck[Spatial rates, two rods and energy including gravity]
 
-#version[Preprint · Version 4.0 · 27 December 2026 · Not peer reviewed]
+#version[Preprint · Version 4.1 · 27 December 2026 · Not peer reviewed]
 
 == Abstract
 Can one quantity measure symmetry and order? We use reductions in mean squared prediction loss relative to a zero predictor. A rod's normal rate of strain selects a reflection. One experiment optimizes invariant readings. Another finds the signal predictable after a template is removed.
@@ -162,7 +169,7 @@ Write $x = R thin n \( log ell \)$ for the dimensionless rate and $I$ for the to
 
 The criterion applies to quantum or classical readings in a common history algebra. Conservation transports a reference. Flat patches, separate mixing and weak-field orbits independently calibrate local mass. Take its total variation over specified nested surfaces. Fixed lengths in all directions and fixed associated observables imply conservation of this total. The argument assumes neither time-translation symmetry nor energy conservation.
 
-Uniform rescaling gives $E_(*) = a H \( dot(a)^2 \)$ for a function fixed by the reference surfaces. A closed round universe gives $E = a \( 1 + dot(a)^2 \) \/ G$ and resolves two expanding visits to the same scale. In another closed solution the same spatial metric and volume history permit different totals even after minimizing over sweeps. Three directional gains per patch resolve the shear difference.
+Uniform rescaling gives $E_(*) = a H \( dot(a)^2 \)$ for a function fixed by the reference surfaces. A closed round universe gives $E = a \( 1 + dot(a)^2 \) \/ G$. In another closed solution shear yields an exact gap at equal metric and volume history. At round visits of a specified shape family, two preset rods recover the optimized total. Every single fixed rod has a positive worst-case error.
 
 Lean proofs and an independent coordinate calculation identify the roles of slice access, apparatus and aggregation. Isolation alone does not supply these conditions or select a universal absolute energy.
 
@@ -190,7 +197,7 @@ In the quantum part, completely positive trace-preserving maps include noisy pro
 
 An isolated whole includes the relevant matter and gravity, with no external drive or exchange of energy with an exterior. This includes a whole space without boundary. Finiteness of mass is deliberately left open.
 
-Sections 22--32 define the parts by prediction. Sections 33--48 add rates, history tests and gravitational totals. Appendix D distinguishes probe length, body size and expansion.
+Sections 22--32 define the parts by prediction. Sections 33--55 add rates, history tests and gravitational totals. Appendix D distinguishes probe length, body size and expansion.
 ]
 
 #pagebreak()
@@ -273,13 +280,13 @@ $ norm(A b_j)^2 lt.eq norm(A) chevron.l b_j \, A b_j chevron.r \, #h(2em) sum_j 
 
 Keeping finitely many columns yields a finite-rank operator. The omitted operator norm is at most the square root of the sum of squared norms of the remaining columns. Thus $A$ is compact. Restrict the operator to the orthogonal complement of a maximal orthonormal family of eigenvectors. A nonzero restriction would supply a further eigenvector by compactness, a contradiction. We may therefore take a complete eigenbasis. Expansion of the diagonal and rearrangement of nonnegative sums give $sum_j p_j = 1$. Only the nonzero eigenvalues need to be enumerated by natural numbers. The kernel may be nonseparable.
 
-#strong[Uniqueness of the operator.] For $c gt.eq 0$, assign the scalar $\( 1 + c p^2 \)^(- 1 \/ 2)$ to each eigenspace. This gives a positive solution $B$ of $B^2 \( I + c A^2 \) = I$. Any positive solution commutes with its square and takes the same positive square root on each spectral subspace. Thus $B$ is unique. Both $Y_c = A B$ and $A^(3 \/ 2)$ are independent of coordinates. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85")[compactness], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116")[uniqueness of the positive root] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30")[operator theorem].
+#strong[Uniqueness of the operator.] For $c gt.eq 0$, assign the scalar $\( 1 + c p^2 \)^(- 1 \/ 2)$ to each eigenspace. This gives a positive solution $B$ of $B^2 \( I + c A^2 \) = I$. Any positive solution commutes with its square and takes the same positive square root on each spectral subspace. Thus $B$ is unique. Both $Y_c = A B$ and $A^(3 \/ 2)$ are independent of coordinates. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85")[compactness], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116")[uniqueness of the positive root] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30")[operator theorem].
 
 #strong[Strong continuity.] Represent a Hilbert--Schmidt operator $T$ by its square-summable columns $\( T b_j \)_j$. Parseval\'s identity and interchange of two nonnegative sums show that adjoints, change of basis and unitary conjugation preserve the squared column norm. Strong continuity of $U_g$ makes every $U_g T U_g^dagger b_j$ continuous. Finite-column approximation gives weak continuity in the column space. Strong continuity follows from
 
 $ norm(V_g T - V_h T)_2^2 = 2 norm(T)_2^2 - 2 "Re" chevron.l V_g T \, V_h T chevron.r_2 . $
 
-We can now integrate in the column space and apply the result to any vector. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78")[continuity proof] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69")[Haar theorem] connect this construction to Eqs. (1) and (2). The result holds without a fixed finite-dimensional truncation.
+We can now integrate in the column space and apply the result to any vector. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78")[continuity proof] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69")[Haar theorem] connect this construction to Eqs. (1) and (2). The result holds without a fixed finite-dimensional truncation.
 ]
 
 #pagebreak()
@@ -300,7 +307,7 @@ Here $p_1 > dots.h.c > p_d gt.eq 0$, $sum_i p_i = 1$. One choice is $p_i = 2 \( 
 + There is a unitary matrix $U$ such that for every $X$ we have $cal(E) \( X \) = U X U^dagger$.
 + For every $c' gt.eq 0$ the channel preserves $F_(c')$ on every density matrix.
 
-For each $c > 4 \/ 3$ a qubit channel and a choice of Eq. (5) satisfy the first condition but violate the second. Thus $\[ 0 \, 4 \/ 3 \]$ is the exact range valid uniformly over these designs. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107")[Lean test] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72")[proof in an arbitrary orthonormal basis].
+For each $c > 4 \/ 3$ a qubit channel and a choice of Eq. (5) satisfy the first condition but violate the second. Thus $\[ 0 \, 4 \/ 3 \]$ is the exact range valid uniformly over these designs. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107")[Lean test] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72")[proof in an arbitrary orthonormal basis].
 
 == 4.1　The scalar estimate behind majorization
 For $x \, y gt.eq 0$ and $x + y lt.eq 1$, direct subtraction gives
@@ -390,7 +397,7 @@ When $c = 0$ omit the term involving $1 \/ b_c$. When $a_c = 0$ omit the term in
 
 #numberedeq("12")[$ norm(cal(E) - cal(U))_diamond.stroked.small lt.eq min {2 \, med 6 [frac(d + 1, g^2) B_D + d B_(P_(+))]} . $]
 
-Our diamond norm has no factor of $1 \/ 2$. It is the supremum of the induced trace norm over arbitrary finite ancillas \[10\]. The result takes bounds on the three errors as given. It does not include the statistical cost of estimating a spectral function from finitely many copies. The constants depend on dimension and spectral gap. For a small gap the bound may reduce to 2. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114")[Lean error theorem] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91")[proof of Eq. (12)].
+Our diamond norm has no factor of $1 \/ 2$. It is the supremum of the induced trace norm over arbitrary finite ancillas \[10\]. The result takes bounds on the three errors as given. It does not include the statistical cost of estimating a spectral function from finitely many copies. The constants depend on dimension and spectral gap. For a small gap the bound may reduce to 2. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114")[Lean error theorem] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91")[proof of Eq. (12)].
 
 == 7.1　Controlling the defect of unitality
 Let $v$ be the spectrum of $cal(E) \( u \)$ minus the uniform vector, and set $w_i \( t \) = 1 \/ d + t v_i$. Since $sum v_i = 0$,
@@ -485,7 +492,7 @@ In infinite dimension consider pure states $psi_N$ of one fixed-frequency mode. 
 
 $ chevron.l n chevron.r_N = frac(N, 1 - 2^(- N)) arrow.r oo . $
 
-The infinite superposition is still normalizable and has infinite mean excitation. Only measured energy differences enter. The ground state of this device supplies no absolute zero for the universe. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116")[two-level example] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114")[unbounded excitation example].
+The infinite superposition is still normalizable and has infinite mean excitation. Only measured energy differences enter. The ground state of this device supplies no absolute zero for the universe. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116")[two-level example] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114")[unbounded excitation example].
 
 == 10.3　Limits of general reversible transport
 A classical evolution $T_t$ that carries a record $X$ and sampling measure $mu$ to $X compose T_t^(- 1)$ and $\( T_t \)_(*) mu$ preserves the squared norm by change of variables. This describes transport of a record. For freshly measured curvature to agree, one must also establish the relevant geometry at each time.
@@ -516,7 +523,7 @@ By Eq. (3), one scale determines all other scales of the same channel at a point
 The first integral is dimensionless, the second has units of length. Nonnegative integrals may take the value $+ oo$. Finiteness is checked separately whenever a real-valued conservation law is asserted.
 
 == 11.2　Fixed space and conservation of the sum
-Write $D = D_S + D_O$. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98")[pointwise identity] and its #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27")[integrated form] allow direct accumulation of the squared response norm without storing both curves. If the spatial metric is fixed in material coordinates, so are $A \, B$ and the proper volume element. Every finite reading and any finite $J_S + J_O$ are then constant. For divergent integrals we have equality only in the extended reals. The bounded encoding $H \( v \) = v \/ \( 1 + v \)$, $H \( oo \) = 1$ is exactly invertible, although finite precision near saturation makes tail sizes hard to resolve.
+Write $D = D_S + D_O$. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98")[pointwise identity] and its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27")[integrated form] allow direct accumulation of the squared response norm without storing both curves. If the spatial metric is fixed in material coordinates, so are $A \, B$ and the proper volume element. Every finite reading and any finite $J_S + J_O$ are then constant. For divergent integrals we have equality only in the extended reals. The bounded encoding $H \( v \) = v \/ \( 1 + v \)$, $H \( oo \) = 1$ is exactly invertible, although finite precision near saturation makes tail sizes hard to resolve.
 ]
 
 #pagebreak()
@@ -530,7 +537,7 @@ $ d ell_4^2 = - N \( t \, xi \)^2 d t^2 + d xi^2 + r \( xi \)^2 d Omega^2 . $
 
 #strong[Inputs.] The proper radial coordinate runs over $\[ 0 \, oo \)$. At the center $r \( 0 \) = 0$ and $q \( 0 \) = 1$, where $q = d r \/ d xi$. Both functions are continuous. On the positive half-line require $r > 0$, $q > 0$ and $q^2 > 2 \/ 3$, with the local differentiability used below. The matter density satisfies $epsilon.alt gt.eq 0$. The normal and radial field equations are $G_(n n) = 8 pi G epsilon.alt$ and $G_11 = 0$. We assume no finite volume integral, asymptotic flatness or timelike Killing field.
 
-Lean expresses $q$ as a continuously differentiable function of $x = r^3$ on $x > 0$. Frame calculations also use local differentiability of $N$ and its radial logarithmic derivative. The slope bound and the mean value theorem make $r$ strictly increasing and unbounded. Continuity then gives every positive radius, allowing a global change of radial variable. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64")[coverage] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62")[coordinate agreement].
+Lean expresses $q$ as a continuously differentiable function of $x = r^3$ on $x > 0$. Frame calculations also use local differentiability of $N$ and its radial logarithmic derivative. The slope bound and the mean value theorem make $r$ strictly increasing and unbounded. Continuity then gives every positive radius, allowing a global change of radial variable. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64")[coverage] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62")[coordinate agreement].
 
 == 12.1　Local curvature determines a mass profile
 Within each chart the spatial coefficients are independent of chart time, so the extrinsic curvature vanishes. The torsion-free metric connection gives tangential and radial sectional curvatures $k_T = \( 1 - q^2 \) \/ r^2$ and $k_R = - \( d q \/ d xi \) \/ r$. The normal field equation and differentiation give
@@ -541,7 +548,7 @@ This is the Misner--Sharp mass in this geometry \[12, 13\]. The derivative also 
 
 #numberedeq("21")[$ A = frac(2 G m', 3 r^2) \, #h(2em) B = sqrt(2) thin G lr(|m / r^3 - frac(m', 3 r^2)|) \, #h(2em) r k'_T = 3 \( A - k_T \) . $]
 
-Both the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92")[curvature] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103")[Einstein tensor] calculations differentiate the metric coefficients. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74")[mass derivative] follows from the component equations. At this point $m$ is a geometric quantity on a sphere. Section 13 establishes its relation to an independently calibrated reading.
+Both the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92")[curvature] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103")[Einstein tensor] calculations differentiate the metric coefficients. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74")[mass derivative] follows from the component equations. At this point $m$ is a geometric quantity on a sphere. Section 13 establishes its relation to an independently calibrated reading.
 ]
 
 #pagebreak()
@@ -557,9 +564,9 @@ The radial field equation, free circular motion and tangential stress components
 
 #numberedeq("22")[$ partial_r log N = frac(u_r, r \( 1 - 2 u_r \)) \, quad q^2 = 1 - 2 u_r \, quad v^2 = frac(u_r, 1 - 2 u_r) \, quad p_T = 1 / 2 epsilon.alt v^2 . $]
 
-Since $v^2 < 1 \/ 4$, the dominant energy condition holds. Nonnegative density is a matter assumption. Positivity of an information intensity gives no sign for the matter. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114")[radial equation], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51")[transverse pressure] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102")[energy condition].
+Since $v^2 < 1 \/ 4$, the dominant energy condition holds. Nonnegative density is a matter assumption. Positivity of an information intensity gives no sign for the matter. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114")[radial equation], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51")[transverse pressure] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102")[energy condition].
 
-For fixed spatial geometry the right side of Eq. (22) is fixed. Normalize a continuous central clock by $N \( t \, 0 \) = 1$. The difference of $log N$ at two times has zero spatial derivative and zero central value. The mean value theorem gives equality. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156")[central-clock proof] is specific to this model. Energy recovery below does not require this normalization in advance.
+For fixed spatial geometry the right side of Eq. (22) is fixed. Normalize a continuous central clock by $N \( t \, 0 \) = 1$. The difference of $log N$ at two times has zero spatial derivative and zero central value. The mean value theorem gives equality. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156")[central-clock proof] is specific to this model. Energy recovery below does not require this normalization in advance.
 
 == 12.3　Where gravitational binding enters
 After angular integration $d V_h = 4 pi r^2 d r \/ q$. In a ball of radius $R$ write $I_R$ for proper matter energy and $B_R$ for the nonnegative magnitude of the binding correction. The subscript distinguishes this integral from the anisotropy $B$.
@@ -570,7 +577,7 @@ The last equality follows from Eq. (20). We have $m \( R \) + B_R = I_R$ and $m 
 
 $ E + B_(upright(b i n d)) = E_(upright(p r o p)) \, #h(2em) E lt.eq E_(upright(p r o p)) lt.eq q_(*)^(- 1) E \, #h(2em) E = lim_(R arrow.r oo) m \( R \) . $
 
-Nonnegative addition remains valid even for infinite values. Subtract only once $E$ is finite. Gravity then contributes $- B_(upright(b i n d))$ relative to the proper matter sum. This is a global relation on the specified slices and requires no prescription for a local gravitational energy density in general spacetimes. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60")[finite ball] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71")[whole-space identity].
+Nonnegative addition remains valid even for infinite values. Subtract only once $E$ is finite. Gravity then contributes $- B_(upright(b i n d))$ relative to the proper matter sum. This is a global relation on the specified slices and requires no prescription for a local gravitational energy density in general spacetimes. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60")[finite ball] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71")[whole-space identity].
 ]
 
 #pagebreak()
@@ -594,7 +601,7 @@ Multiply by the sine and cosine respectively and add. This gives $dot(beta) = Om
 
 Equation (23) is an inversion. The next section asks why independent experiments require precisely this calibration. At $m = 0$, the circular speed $v$ vanishes and a full-turn ratio is unavailable. Equation (30) supplies a tidal reading there.
 
-The Lean proofs of the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69")[phase rate], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94")[complete turn] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113")[existence of a trajectory] check the differential equation, accumulated angle and realizability separately. A final orientation measured only modulo $2 pi$ is outside this protocol.
+The Lean proofs of the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69")[phase rate], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94")[complete turn] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113")[existence of a trajectory] check the differential equation, accumulated angle and realizability separately. A final orientation measured only modulo $2 pi$ is outside this protocol.
 ]
 
 #pagebreak()
@@ -620,7 +627,7 @@ $ M lt.eq integral epsilon.alt thin d V_h = integral_0^M frac(d m, q) lt.eq M / 
 
 Fix $M$, let $L arrow.r oo$ and read at $r = 3 L$. The squeeze and the second condition give $g \( M \) = M$. Now fix $r$ and let $M arrow.b 0$. The third condition gives $F \( r \, 1 \) = 0$. Hence on the physical domain $1 \/ 2 < w lt.eq 1$ we uniquely obtain $F \( r \, w \) = r \( 1 - w \) \/ \( 3 G \)$. This function also satisfies all three requirements.
 
-The comparison uses independently prepared solutions. The preparation parameter $L$ carries no assumption of mass conservation along a time evolution. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30")[construction of standards], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97")[inertial bounds], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56")[positive-mass calibration], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63")[zero point] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159")[existence of an instrument]. This calibrates readings at finite positions. A rule for extending them to an entire space is still needed.
+The comparison uses independently prepared solutions. The preparation parameter $L$ carries no assumption of mass conservation along a time evolution. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30")[construction of standards], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97")[inertial bounds], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56")[positive-mass calibration], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63")[zero point] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159")[existence of an instrument]. This calibrates readings at finite positions. A rule for extending them to an entire space is still needed.
 ]
 
 #pagebreak()
@@ -636,18 +643,18 @@ Let $ell \( xi \)$ denote a choice of readings along the radius. The choice betw
 
 #statement[#strong[Instrument limit.] For every admissible instrument and every admissible arrangement, $ell \( xi \) arrow.r M$ for a real number $M$. On noncompact spherical spaces we adopt this common radial limit as the extension rule for the total reading.]
 
-The definition uses no $D$, matter volume integral or conservation in time. One must establish existence of arrangements to avoid a vacuous universal quantifier. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45")[existence theorem] supplies one at every positive distance. By #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73")[station equivalence] and Eqs. (20), (23) and (30), every admissible reading equals the same $m \( r \( xi \) \)$. Consequently
+The definition uses no $D$, matter volume integral or conservation in time. One must establish existence of arrangements to avoid a vacuous universal quantifier. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45")[existence theorem] supplies one at every positive distance. By #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73")[station equivalence] and Eqs. (20), (23) and (30), every admissible reading equals the same $m \( r \( xi \) \)$. Consequently
 
 $ cal(R)_t \( M \) quad arrow.l.r.double quad M gt.eq 0 quad and quad E_t = M < oo . $
 
-Here $E_t$ is the extended nonnegative integral of Section 12.3. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74")[real reading theorem] follows by uniqueness of limits. If $E_t = + oo$, every arrangement diverges to positive infinity and none gives a real value.
+Here $E_t$ is the extended nonnegative integral of Section 12.3. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74")[real reading theorem] follows by uniqueness of limits. If $E_t = + oo$, every arrangement diverges to positive infinity and none gives a real value.
 
 == 13.3　Endpoint terms and measurement conditions
 Let $cal(A)$ be the action. Along a variation $z_lambda$ add the endpoint difference $F \( b \( z_lambda \) \) - F \( a \( z_lambda \) \)$. If both endpoints are fixed in a neighborhood of $lambda = 0$, the added term is constant and
 
 $ frac(d, d lambda)\|_0 \[ cal(A) \( z_lambda \) + F \( b \( z_lambda \) \) - F \( a \( z_lambda \) \) \] = frac(d, d lambda)\|_0 cal(A) \( z_lambda \) . $
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24")[variation lemma] proves equivalence of having any given derivative on the two sides. For a fixed physical solution and fixed physical boundary conditions the local geometry, standards and readings are unchanged. This argument excludes changes of physical boundary conditions. The energy zero comes from the experimental calibration.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24")[variation lemma] proves equivalence of having any given derivative on the two sides. For a fixed physical solution and fixed physical boundary conditions the local geometry, standards and readings are unchanged. This argument excludes changes of physical boundary conditions. The energy zero comes from the experimental calibration.
 ]
 
 #pagebreak()
@@ -676,7 +683,7 @@ $ integral_0^oo D_S^q \( s \) thin d s = pi / 4 integral_Sigma q A thin d V_h = 
 
 Removing $q$ gives the same coefficient times $E_(upright(p r o p))$. For a finite system the difference of the scale integrals thus gives that coefficient times the magnitude of the binding energy. This route uses a geometric weight. The total intensity limit below needs no such additional detector weight.
 
-#strong[Proof structure.] #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55")[Agreement of the four readings] combines the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113")[station limit], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155")[weighted integral] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208")[scale limits]. Sections 14.2 and 15.1 prove the finite and unbounded cases respectively. Everything to this point concerns a single time. No comparison of energies across times has been used.
+#strong[Proof structure.] #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55")[Agreement of the four readings] combines the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113")[station limit], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155")[weighted integral] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208")[scale limits]. Sections 14.2 and 15.1 prove the finite and unbounded cases respectively. Everything to this point concerns a single time. No comparison of energies across times has been used.
 ]
 
 #pagebreak()
@@ -700,10 +707,10 @@ In the reference kernel substitute $x = k t$. At fixed $t > 0$, $mu \( k t \) ar
 
 $ lim_(k arrow.r oo) integral_0^oo W \( k t \) Phi \( mu \( k t \) \/ t \) thin d t = integral_0^oo frac(M^2, t^2 + M^2) thin d t = frac(pi M, 2) . $
 
-If $M = 0$, the profile vanishes identically. Restoring the factor gives $lim s D_O = 2 sqrt(2) pi^2 G M \/ 3$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191")[vanishing correction], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39")[kernel integral] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119")[reference limit].
+If $M = 0$, the profile vanishes identically. Restoring the factor gives $lim s D_O = 2 sqrt(2) pi^2 G M \/ 3$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191")[vanishing correction], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39")[kernel integral] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119")[reference limit].
 
 == 14.3　Why measuring the sum suffices
-For finite mass, $A gt.eq 0$, $q gt.eq q_(*)$ and Section 14.1 imply that $A$ is integrable in proper volume. Pointwise, $s^(- 2) Phi \( s^2 A \) arrow.r 0$ with majorant $A \/ 2$, so $s D_S \( s \) arrow.r 0$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164")[vanishing invariant term] gives the same large-scale coefficient for the total and the order term. If $M$ is unbounded, it will suffice to prove $s D_O \( s \) arrow.r oo$, since adding the nonnegative invariant term preserves this limit.
+For finite mass, $A gt.eq 0$, $q gt.eq q_(*)$ and Section 14.1 imply that $A$ is integrable in proper volume. Pointwise, $s^(- 2) Phi \( s^2 A \) arrow.r 0$ with majorant $A \/ 2$, so $s D_S \( s \) arrow.r 0$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164")[vanishing invariant term] gives the same large-scale coefficient for the total and the order term. If $M$ is unbounded, it will suffice to prove $s D_O \( s \) arrow.r oo$, since adding the nonnegative invariant term preserves this limit.
 ]
 
 #pagebreak()
@@ -730,7 +737,7 @@ $ integral_0^oo W \( x \) frac(Phi \( k \( mu \/ x - p \) \), k) thin d x gt.eq 
 
 The last step only uses $R gt.eq T$. For any target $n$ the bound holds for all sufficiently large $k$. Hence $s D_O \( s \) arrow.r + oo$, completing the proof of Theorem 4.
 
-#strong[Formal detail.] Lean lets $T$ grow with $k$, avoiding an estimate of the precise last crossing. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78")[last crossing] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127")[integral lower bound] use finite intervals. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152")[divergence proof] passes to a nonnegative extended integral. This avoids interpreting a default integral value for a nonintegrable real function as a physical reading.
+#strong[Formal detail.] Lean lets $T$ grow with $k$, avoiding an estimate of the precise last crossing. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78")[last crossing] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127")[integral lower bound] use finite intervals. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152")[divergence proof] passes to a nonnegative extended integral. This avoids interpreting a default integral value for a nonintegrable real function as a physical reading.
 ]
 
 #pagebreak()
@@ -744,7 +751,7 @@ From $q_(*) < q lt.eq 1$ and Theorem 4, without an exterior boundary condition,
 
 #numberedeq("25")[$ M < oo quad arrow.l.r.double quad integral_0^oo D_S \( s \) thin d s < oo quad arrow.l.r.double quad D_O \( s \) = O \( s^(- 1) \) quad \( s arrow.r oo \) . $]
 
-The total version of Eq. (24) adds the equivalent test $D \( s \) = O \( s^(- 1) \)$. Write $cal(B) \( D \)$ for this tail condition. There exist $s_0 > 0$ and finite $b$ such that whenever $s gt.eq s_0$, $s D \( s \) lt.eq b$. A finite limit is eventually bounded. Conversely, Section 15.1 implies divergence of the scaled reading whenever mass is unbounded. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70")[finiteness tests].
+The total version of Eq. (24) adds the equivalent test $D \( s \) = O \( s^(- 1) \)$. Write $cal(B) \( D \)$ for this tail condition. There exist $s_0 > 0$ and finite $b$ such that whenever $s gt.eq s_0$, $s D \( s \) lt.eq b$. A finite limit is eventually bounded. Conversely, Section 15.1 implies divergence of the scaled reading whenever mass is unbounded. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70")[finiteness tests].
 
 #strong[Constraints across scales.] For $0 < s lt.eq t$, compare the pointwise responses in Eq. (3) first and integrate over both channels to get
 
@@ -754,13 +761,13 @@ The first inequality uses monotonicity of $Phi$ on the nonnegative axis. The sec
 
 $ D \( s_(*) \) eq.not 0 med arrow.l.r.double med E > 0 med arrow.l.r.double med exists thin xi > 0 \, med epsilon.alt \( xi \) > 0 . $
 
-This tests the sign and allows infinity. Both the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50")[scale constraints] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29")[visibility test] concern the sum.
+This tests the sign and allows infinity. Both the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50")[scale constraints] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29")[visibility test] concern the sum.
 
 #strong[A volume test.] Set $V \( b \) = "Vol" { x : B \( x \) > b }$ and $z = s^(- 2)$. Layer integration gives
 
 $ z / 2 V \( z \) lt.eq s D_O \( s \) = integral_0^oo frac(2 z t thin V \( z t \), \( 1 + t^2 \)^2) thin d t . $
 
-If $J_O < oo$, then $b^(3 \/ 2) V \( b \) lt.eq J_O \/ kappa$ controls large thresholds. Boundedness of $b V \( b \)$ near zero now gives a global bound $b V \( b \) lt.eq C$. Substitution on the right gives $C pi \/ 2$ as an upper bound. Use the left side for the converse. Thus under this hypothesis finiteness of energy is equivalent to $limsup_(b arrow.b 0) b V \( b \) < oo$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50")[superlevel-set criterion].
+If $J_O < oo$, then $b^(3 \/ 2) V \( b \) lt.eq J_O \/ kappa$ controls large thresholds. Boundedness of $b V \( b \)$ near zero now gives a global bound $b V \( b \) lt.eq C$. Substitution on the right gives $C pi \/ 2$ as an upper bound. Use the left side for the converse. Thus under this hypothesis finiteness of energy is equivalent to $limsup_(b arrow.b 0) b V \( b \) < oo$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50")[superlevel-set criterion].
 ]
 
 #pagebreak()
@@ -779,15 +786,15 @@ Let $T$ be any set of times with $t_0 in T$. Each $t$ supplies metric and matter
 
 #identity[$ E_t = lim_(s arrow.r oo) C_G s D_t \( s \) = lim_(s arrow.r oo) C_G s D_(t_0) \( s \) = E_(t_0) . $]
 
-The outer equalities are single-time results. The middle equality uses only the sum of the two curvature responses in common units. The components need not be conserved separately. No time derivative is exchanged with a limit at infinity. In fact agreement at all sufficiently large scales for each $t$ suffices. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68")[proof for the unsplit squared norm].
+The outer equalities are single-time results. The middle equality uses only the sum of the two curvature responses in common units. The components need not be conserved separately. No time derivative is exchanged with a limit at infinity. In fact agreement at all sufficiently large scales for each $t$ suffices. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68")[proof for the unsplit squared norm].
 
 Section 15.2 equates the reference bound with $E_(t_0) < oo$. Section 13.2 then forces the reported real value to equal this number and supplies at least one instrument arrangement. The nonzero test gives positivity. Section 12.3 ensures finiteness of both terms in the following identity at every time,
 
 $ M = E_(upright(p r o p) \, t) - B_(upright(b i n d) \, t) = integral_(Sigma_t) epsilon.alt_t thin d V_t - integral_(Sigma_t) \( 1 - q_t \) epsilon.alt_t thin d V_t . $
 
-The conserved real number includes the negative binding contribution. No separate conservation law for proper matter energy or binding was imposed. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58")[metric theorem] gives both extended and real conclusions. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66")[finite balance identity] justifies subtraction.
+The conserved real number includes the negative binding contribution. No separate conservation law for proper matter energy or binding was imposed. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58")[metric theorem] gives both extended and real conclusions. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66")[finite balance identity] justifies subtraction.
 
-#strong[How fixed space provides the premise.] In a common proper-distance coordinate fix $r_t^2 = r_(t_0)^2$. Positive radii give $r_t = r_(t_0)$ and uniqueness of differentiation gives $q_t = q_(t_0)$. The spatial curvature and volume in Eqs. (17) and (18) are fixed, so $D_t = D_(t_0)$. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35")[static implication] stops here. It uses neither equality of energy nor stationarity of the lapse. For fixed space, Eq. (20) also fixes the enclosed mass directly. The scale argument identifies that same quantity from the observable sum and permits the weaker comparison of Section 15.5.
+#strong[How fixed space provides the premise.] In a common proper-distance coordinate fix $r_t^2 = r_(t_0)^2$. Positive radii give $r_t = r_(t_0)$ and uniqueness of differentiation gives $q_t = q_(t_0)$. The spatial curvature and volume in Eqs. (17) and (18) are fixed, so $D_t = D_(t_0)$. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35")[static implication] stops here. It uses neither equality of energy nor stationarity of the lapse. For fixed space, Eq. (20) also fixes the enclosed mass directly. The scale argument identifies that same quantity from the observable sum and permits the weaker comparison of Section 15.5.
 ]
 
 #pagebreak()
@@ -807,15 +814,15 @@ At fixed $xi$ the spatial metric gives common $r \, q$ and the radial equation g
 
 $ phi \( tau \) = Gamma v tau \/ r \, #h(2em) beta \( tau \) = v q tau \/ r \, #h(2em) tau_(*) = 2 pi r \/ \( Gamma v \) . $
 
-Substitution in the free-motion and transport equations gives a complete turn. Whenever $E > 0$, monotonicity ensures such records at every sufficiently large radius. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34")[connection invariance], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68")[trajectory construction] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45")[existence of distant records].
+Substitution in the free-motion and transport equations gives a complete turn. Whenever $E > 0$, monotonicity ensures such records at every sufficiently large radius. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34")[connection invariance], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68")[trajectory construction] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45")[existence of distant records].
 
 Thus for each $M > 0$, $cal(G) \( M \) arrow.l.r.double forall t \, med cal(R)_t \( M \)$. The reverse direction uses the nonvacuity just proved. The forward direction uses uniqueness of the limit of actual records and Section 15.3. Hence
 
 $ \( exists ! thin M > 0 \, med cal(G) \( M \) \) med arrow.l.r.double med cal(B) \( D_(t_0) \) med and med D_(t_0) \( s_(*) \) eq.not 0 . $
 
-If the tail bound fails, records exist and all diverge. Flat vacuum has no forward free circular turn. Neither case reports a positive real number. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90")[complete-turn theorem].
+If the tail bound fails, records exist and all diverge. Flat vacuum has no forward free circular turn. Neither case reports a positive real number. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90")[complete-turn theorem].
 
-#strong[Realization in coordinate time.] With real time and a continuous normalized central clock, Section 12.2 supplies a common $N \( xi \)$. For any starting time $t_i$ take $t \( tau \) = t_i + Gamma tau \/ N \( xi \)$, which increases strictly. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93")[coordinate-time theorem] verifies this realization separately.
+#strong[Realization in coordinate time.] With real time and a continuous normalized central clock, Section 12.2 supplies a common $N \( xi \)$. For any starting time $t_i$ take $t \( tau \) = t_i + Gamma tau \/ N \( xi \)$, which increases strictly. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93")[coordinate-time theorem] verifies this realization separately.
 ]
 
 #pagebreak()
@@ -847,7 +854,7 @@ $ lim_(n arrow.r oo) \| X_t \( n \) - X_(t_0) \( n \) \| = frac(\| E_t - E_(t_0)
 
 Thus equal energies are equivalent to a vanishing scaled difference along one such sequence, and then along every such sequence. The Plummer metrics of Appendix A.1 with $a = 16 G$ and $a = 32 G$ report 1 and 2. Taking $e_n = \| X_t \( n \) - X_(t_0) \( n \) \|$ gives $e_n arrow.r 1 \/ C_G$, so $C_G$ cannot be decreased. A finite prefix alone cannot test the limiting condition.
 
-Lean checks #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98")[sampled conservation], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36")[finiteness], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78")[stability], the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155")[error limit] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185")[equality case] separately.
+Lean checks #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98")[sampled conservation], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36")[finiteness], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78")[stability], the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155")[error limit] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185")[equality case] separately.
 ]
 
 #pagebreak()
@@ -872,14 +879,14 @@ Use $k_T = 2 G m \/ r^3$, $m \( r \) gt.eq m \( R \)$ outside the ball and $q lt
 
 #numberedeq("27")[$ T \( R \) gt.eq frac(8 pi^2, 3 sqrt(1 + 2 sqrt(2))) (frac(G m \( R \), R))^(3 \/ 2) . $]
 
-Thus $m \( R \) = o \( R \)$. Compactness, orbital speed and precession per revolution tend to zero. This estimate cannot be improved to $m \( R \) = O \( 1 \)$ in general. Time conservation propagates finiteness of a known information integral. The initial value itself still needs to be checked. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178")[uniform tail], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73")[compactness decay] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75")[consequences across times].
+Thus $m \( R \) = o \( R \)$. Compactness, orbital speed and precession per revolution tend to zero. This estimate cannot be improved to $m \( R \) = O \( 1 \)$ in general. Time conservation propagates finiteness of a known information integral. The initial value itself still needs to be checked. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178")[uniform tail], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73")[compactness decay] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75")[consequences across times].
 
 == 16.2　Changing the response function
 Replace $Phi$ by a measurable nonnegative $L$ satisfying $L \( v \) lt.eq C min \( v^p \, 1 \)$ with $p > 3 \/ 2$. For $0 < nu < 2 p$,
 
 $ integral_0^oo s^(3 - nu) D_(j \, L) \( s \) thin frac(d s, s) = 1 / 2 (integral_0^oo L \( v \) v^(- 1 - nu \/ 2) thin d v) integral_Sigma a_j^(nu \/ 2) thin d V_h . $
 
-Here $D_(j \, L)$ uses $L$ in Eq. (18). Substitute $v = s^2 a_j$ to obtain the formula. The logarithmic scale integral selects $nu = 3$ and the ordinary scale integral selects $nu = 2$. On a space of infinite volume these impose distinct integrability conditions. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103")[Mellin integral proof].
+Here $D_(j \, L)$ uses $L$ in Eq. (18). Substitute $v = s^2 a_j$ to obtain the formula. The logarithmic scale integral selects $nu = 3$ and the ordinary scale integral selects $nu = 2$. On a space of infinite volume these impose distinct integrability conditions. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103")[Mellin integral proof].
 ]
 
 #pagebreak()
@@ -902,7 +909,7 @@ $ integral_X^oo frac(d x, x \( log x \)^(3 \/ 2)) = 2 / sqrt(log X) \, #h(2em) X
 
 Yet $m \( r \) tilde.op r \/ \[ 32 G log \( r \/ a \) \] arrow.r oo$. Also $d log N \/ d x = \( lambda \/ 2 \) thin d log L \/ d x + 2 u_r^2 \/ \[ x \( 1 - 2 u_r \) \]$, with integrable remainder. Thus $N tilde.op C L^(lambda \/ 2)$. No constant rescaling normalizes the lapse at infinity. $square.stroked.tiny$
 
-#strong[One instrument on two metrics.] The integrand bound for Eq. (26) gives $sup_(s > 0) D \( s \) lt.eq \( J_S + J_O \) \/ kappa < oo$. Nevertheless $s D \( s \) arrow.r + oo$. Compare this metric with the finite one in Appendix A.1. Any common calibrated gyroscope admits complete turns at all sufficiently large distances in both. All readings diverge here and tend to $a \/ \( 16 G \)$ there. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99")[unbounded metric], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39")[spatial completeness] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25")[paired experiments].
+#strong[One instrument on two metrics.] The integrand bound for Eq. (26) gives $sup_(s > 0) D \( s \) lt.eq \( J_S + J_O \) \/ kappa < oo$. Nevertheless $s D \( s \) arrow.r + oo$. Compare this metric with the finite one in Appendix A.1. Any common calibrated gyroscope admits complete turns at all sufficiently large distances in both. All readings diverge here and tend to $a \/ \( 16 G \)$ there. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99")[unbounded metric], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39")[spatial completeness] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25")[paired experiments].
 
 #graphic("figures/tail.svg")[Figure 4　Mass and compactness in Eq. (28). The horizontal variable h is the base-ten logarithm of r/a. Mass grows while compactness tends to zero.]
 ]
@@ -924,10 +931,10 @@ The sum is locally finite, the mass vanishes near the center and $f lt.eq 2$. Th
 
 $ lim_j a^2 A \( x_j \) = frac(4 lambda, 3) = 1 / 12 \, #h(2em) lim_j a^2 B \( x_j \) = frac(2 sqrt(2) lambda, 3) = sqrt(2) / 24 . $
 
-Here $A \( x_j \)$ denotes the intensity at dimensionless radius $x_j$. In the gaps choose $y_j = 9 R_j$. Then $A \( y_j \) = 0$ and $a^2 B \( y_j \) = O \( y_j^(- 3) \)$. Thus neither local intensity has a limit at infinity. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67")[two subsequences] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83")[pointwise counterexample].
+Here $A \( x_j \)$ denotes the intensity at dimensionless radius $x_j$. In the gaps choose $y_j = 9 R_j$. Then $A \( y_j \) = 0$ and $a^2 B \( y_j \) = O \( y_j^(- 3) \)$. Thus neither local intensity has a limit at infinity. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67")[two subsequences] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83")[pointwise counterexample].
 
 == 17.2　Why integrated tails still vanish
-On each layer $f'$ is bounded by a constant times $R_j^2$, so both $a^2 A$ and $a^2 B$ are uniformly bounded. Its proper volume is $O \( a^3 R_j^2 h_j \) = O \( a^3 d_j \)$. Since $sum_j d_j = 1$, the layers have finite total contributions to both logarithmic integrals. In the distant gaps the integrals are bounded by a constant times $integral_1^oo x^(- 5 \/ 2) thin d x$. Thus the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106")[all-scale information is finite].
+On each layer $f'$ is bounded by a constant times $R_j^2$, so both $a^2 A$ and $a^2 B$ are uniformly bounded. Its proper volume is $O \( a^3 R_j^2 h_j \) = O \( a^3 d_j \)$. Since $sum_j d_j = 1$, the layers have finite total contributions to both logarithmic integrals. In the distant gaps the integrals are bounded by a constant times $integral_1^oo x^(- 5 \/ 2) thin d x$. Thus the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106")[all-scale information is finite].
 
 This is consistent with Eq. (26), which integrates over the exterior before taking a supremum over detector scales. The total volume occupied by distant peaks can vanish while peak heights remain bounded away from zero. Section 14.2 uses integrability of the mass derivative, which is why the recovery formula still applies to this profile.
 ]
@@ -957,7 +964,7 @@ $ L_chi = 0 \, #h(2em) a^2 L_t = N^2 F_chi \, #h(2em) N F_t + F N_t + L N_chi = 
 
 At $t = 0$, $F_chi$ is independent of $chi$. Differentiate the second equation in $t$. The third gives $F_t = - \( delta \/ a \) cos chi thin F$ on the initial slice. Interchanging mixed derivatives now makes $cos chi thin F_chi + sin chi thin F$ independent of $chi$ there. Differentiating once more in space gives $cos chi thin F = 0$. The time component vanishes on an open part of the slice, precluding an everywhere timelike field.
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68")[necessary components] follow from the full four-dimensional Killing equation without assuming a spherically symmetric candidate. See also the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98")[direct obstruction], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30")[global space] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74")[metric component equations].
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68")[necessary components] follow from the full four-dimensional Killing equation without assuming a spherically symmetric candidate. See also the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98")[direct obstruction], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30")[global space] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74")[metric component equations].
 ]
 
 #pagebreak()
@@ -977,12 +984,12 @@ Map each spatial point to the corresponding point on the unit sphere and make $Y
 
 $ T_(mu nu) = a^2 Lambda thin partial_mu Y dot.op partial_nu Y - 3 C_0 g_(mu nu) . $
 
-Since $Y$ is time independent, $T \( n \, n \) = 3 C_0$ and the mixed normal-spatial components vanish. Along each unit spatial direction the pressure is $Lambda - 3 C_0 = C_0 \( - 3 + 2 \/ N \)$. This gives precisely the stresses needed in Section 18. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71")[internal field equations] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77")[stress variation] are checked separately.
+Since $Y$ is time independent, $T \( n \, n \) = 3 C_0$ and the mixed normal-spatial components vanish. Along each unit spatial direction the pressure is $Lambda - 3 C_0 = C_0 \( - 3 + 2 \/ N \)$. This gives precisely the stresses needed in Section 18. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71")[internal field equations] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77")[stress variation] are checked separately.
 
 == 18.2　Relation to global calibration
 The constrained field and metric are consistent with each other. This tests logical compatibility. We claim neither perturbative stability nor a model of the actual matter content of the universe.
 
-For the uniqueness question alone one may set $delta = 0$, so $N = 1$. With the unconstrained Lagrangian $cal(L) = - a^2 C_0 X$ the same map gives $epsilon.alt = 3 C_0$ and $p = - C_0$. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67")[constant-lapse variant] retains the same spatial curvature and information curves. This separates two questions. Does fixed space force time-translation symmetry? Do the available instrument standards select a unique total on the universe?
+For the uniqueness question alone one may set $delta = 0$, so $N = 1$. With the unconstrained Lagrangian $cal(L) = - a^2 C_0 X$ the same map gives $epsilon.alt = 3 C_0$ and $p = - C_0$. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67")[constant-lapse variant] retains the same spatial curvature and information curves. This separates two questions. Does fixed space force time-translation symmetry? Do the available instrument standards select a unique total on the universe?
 ]
 
 #pagebreak()
@@ -1007,7 +1014,7 @@ All convex combinations of the first two prescriptions agree on standards and yi
 == 19.1　Would the complete information curves suffice?
 Put $V_(*) = lim_(s arrow.r oo) s^3 \( D_S + D_O \)$. Monotone convergence identifies it with the sum of the volumes where each channel is nonzero. Any nonempty cluster of Section 12 has $m > 0$ at all sufficiently large radii, hence $k_T > 0$ and at least one nonzero channel there. Thus $V_(*) = oo$. Flat vacuum gives zero. Equation (29) gives $V_(*) = 2 pi^2 a^3$.
 
-Only when $V_(*) < oo$, add $alpha V_(*)^(1 \/ 3) \/ G$ to the order-channel expression in Eq. (24). Every $alpha > 0$ agrees with all cluster instruments and the flat zero, yet gives a different positive finite value $alpha \( 2 pi^2 \)^(1 \/ 3) a \/ G$ on the sphere. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26")[agreement theorem] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78")[nonuniqueness proof] show that these requirements do not select $alpha$.
+Only when $V_(*) < oo$, add $alpha V_(*)^(1 \/ 3) \/ G$ to the order-channel expression in Eq. (24). Every $alpha > 0$ agrees with all cluster instruments and the flat zero, yet gives a different positive finite value $alpha \( 2 pi^2 \)^(1 \/ 3) a \/ G$ on the sphere. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26")[agreement theorem] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78")[nonuniqueness proof] show that these requirements do not select $alpha$.
 
 #graphic("figures/closed.svg")[Figure 5　Enclosed mass, running maximum and cumulative variation from pole to pole. The curves separate beyond the equator. Ordinates are scaled by G/a.]
 ]
@@ -1022,14 +1029,14 @@ Flat vacuum has $A = B = m = 0$ and the continuous calibration of Section 13 giv
 
 $ epsilon.alt = frac(m', 4 pi r^2) \, #h(2em) p_r = 0 \, #h(2em) p_T = frac(epsilon.alt thin G m, 2 \( r - 2 G m \)) . $
 
-This is a smooth anisotropic stress solution with no radial energy flux. Both $J$ values are finite and constant, yet the exterior tidal calibration (30) gives $- mu$. It violates the weak energy condition and cannot be realized by ordinary particles on circular orbits. Excluding it requires a matter restriction. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45")[flat vacuum] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135")[negative-mass stress solution].
+This is a smooth anisotropic stress solution with no radial energy flux. Both $J$ values are finite and constant, yet the exterior tidal calibration (30) gives $- mu$. It violates the weak energy condition and cannot be realized by ordinary particles on circular orbits. Excluding it requires a matter restriction. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45")[flat vacuum] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135")[negative-mass stress solution].
 
 == 20.2　A translation-invariant noncompact system
 Take the spacetime metric $- d t^2 + d z^2 + a^2 d Omega^2$, $z in bb(R)$. The principal sectional curvatures are $a^(- 2) \, 0 \, 0$, giving $A = 1 \/ \( 3 a^2 \)$ and $B = sqrt(2) \/ \( 3 a^2 \)$. The field equations give $epsilon.alt = C_0$, $p_z = - C_0$, $p_perp = 0$ with $C_0 = 1 \/ \( 8 pi G a^2 \)$. The angular identity map to the unit two-sphere with $cal(L) = - a^2 C_0 X \/ 2$ realizes this stress. Space is complete and the dominant energy condition holds.
 
-Both intensities are positive constants, so both curves in Eq. (18) are infinite at every positive scale. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69")[complete cylinder] shows that fixed geometry alone does not imply spatial integrability of information.
+Both intensities are positive constants, so both curves in Eq. (18) are infinite at every positive scale. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69")[complete cylinder] shows that fixed geometry alone does not imply spatial integrability of information.
 
-Every intrinsic local scalar respecting translations is constant along $z$. More generally take a nonnegative translation-invariant measure on space. Split space into $\[ n \, n + 1 \) times S^2$ for $n in bb(Z)$. Every slab has the same measure, so countable additivity forces a total of zero or infinity. Such a #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119")[measure] cannot give a finite nonzero total for every fixed space. General nonlocal gravitational energy need not have this additivity.
+Every intrinsic local scalar respecting translations is constant along $z$. More generally take a nonnegative translation-invariant measure on space. Split space into $\[ n \, n + 1 \) times S^2$ for $n in bb(Z)$. Every slab has the same measure, so countable additivity forces a total of zero or infinity. Such a #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119")[measure] cannot give a finite nonzero total for every fixed space. General nonlocal gravitational energy need not have this additivity.
 
 #strong[Scope of the examples.] Section 17 has no real instrument limit even with nonnegative matter, completeness, finite $J$ values and uniformly bounded readings. The negative example relaxes the matter sign. The cylinder tests countable additivity. Section 19 gives nonuniqueness on a compact space. Each example addresses its own hypotheses.
 ]
@@ -1056,7 +1063,7 @@ On binary sequence space let $A_i \( e \)$ be the output at step $i$. Locality m
 
 $ U_k = { e : exists thin i > k \, med A_i \( e \) > k } . $
 
-Locality makes $U_k$ open. Every finite prefix extends to a compact-source standard of mass greater than $k$. By correctness this extension belongs to $U_k$, so $U_k$ is dense. The Baire category theorem gives an element common to all $U_k$. Choosing successively later steps gives a subsequence tending to positive infinity. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125")[extension to a standard], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73")[diagonal selection] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87")[proof of Proposition 6].
+Locality makes $U_k$ open. Every finite prefix extends to a compact-source standard of mass greater than $k$. By correctness this extension belongs to $U_k$, so $U_k$ is dense. The Baire category theorem gives an element common to all $U_k$. Choosing successively later steps gives a subsequence tending to positive infinity. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125")[extension to a standard], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73")[diagonal selection] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87")[proof of Proposition 6].
 
 Both proofs realize smoothness, finite information and unbounded outputs on one solution. A procedure may be correct on compact sources while lacking a finite limit for some wider inputs. Section 15.5 uses an infinite sequence and gives no such universal guarantee.
 ]
@@ -1097,10 +1104,10 @@ Section 5 uses majorization and an isometric dilation. A second formal proof wor
 
 For $X = D \, P_(+)$, Eq. (8) gives identical spectra and in particular equal purities. Trace preservation makes the trace on the right zero. The trace on the left is a sum of nonnegative squares, so every $Z_a = 0$. Taking adjoints for these two self-adjoint inputs and combining the relations gives commutation of each $K_a^dagger K_b$ with both $D$ and $P_(+)$.
 
-Commutation with the simple-spectrum $D$ forces a diagonal matrix. Commuting also with $P_(+)$, whose entries are all $1 \/ d$, forces equal diagonal entries. Thus every $K_a^dagger K_b$ is scalar. Choose a nonzero $K_a$. Then $K_a^dagger K_a = lambda I$ with $lambda > 0$, so division by $sqrt(lambda)$ gives a unitary. All $K_b$ are multiples of it and trace preservation gives the same unitary conjugation. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101")[Eq. (32)], the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124")[intertwining relations] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158")[commutant proof].
+Commutation with the simple-spectrum $D$ forces a diagonal matrix. Commuting also with $P_(+)$, whose entries are all $1 \/ d$, forces equal diagonal entries. Thus every $K_a^dagger K_b$ is scalar. Choose a nonzero $K_a$. Then $K_a^dagger K_a = lambda I$ with $lambda > 0$, so division by $sqrt(lambda)$ gives a unitary. All $K_b$ are multiples of it and trace preservation gives the same unitary conjugation. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101")[Eq. (32)], the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124")[intertwining relations] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158")[commutant proof].
 
 == 21.5　What the formal proofs establish
-The quantum proofs begin with operator and Hilbert basis conditions or with finite complex matrices. For finite channels Lean starts with linearity, complete positivity and trace preservation. It applies the map to half of an unnormalized maximally entangled state, factors the positive matrix and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63")[constructs a Kraus representation]. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72")[dilation proof] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751")[matrix proof] give separate derivations. The stability proof includes the trace norm estimate with finite ancillas and the supremum over ancilla dimensions.
+The quantum proofs begin with operator and Hilbert basis conditions or with finite complex matrices. For finite channels Lean starts with linearity, complete positivity and trace preservation. It applies the map to half of an unnormalized maximally entangled state, factors the positive matrix and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63")[constructs a Kraus representation]. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72")[dilation proof] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751")[matrix proof] give separate derivations. The stability proof includes the trace norm estimate with finite ancillas and the supremum over ancilla dimensions.
 
 The gravitational inputs are the metric functions, regularity, matter restrictions and field equation components of Section 12. The formalization checks frame differentiation, coordinate changes, nonnegative integrals, limits, local measurement equations and counterexamples. The choice of physical model, empirical adequacy of the instrument rules and interpretation of the common radial limit as total energy require physical judgment and experiments.
 
@@ -1119,7 +1126,7 @@ Part I splits a structural signal by an orthogonal projection. Appendix D.8 iden
 
 #strong[Conservation.] Isolation concerns exchange with the exterior. The proof also asks whether observations at two epochs can simulate one another. Reversible closed quantum dynamics and complete gravitational data with unique reversible Cauchy development meet corresponding conditions. Partial records require a separate test.
 
-#strong[Reconstruction.] Let $I$ collect arbitrarily many invariant labels and let $L$ be the current system size. A single-valued relation $E = F \( I \, L \)$ exists exactly when any two events with equal inputs give equal target readings. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93")[factorization criterion] leaves the choice of energy experiment open. Section 30 tests the criterion within a single cosmological history.
+#strong[Reconstruction.] Let $I$ collect arbitrarily many invariant labels and let $L$ be the current system size. A single-valued relation $E = F \( I \, L \)$ exists exactly when any two events with equal inputs give equal target readings. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93")[factorization criterion] leaves the choice of energy experiment open. Section 30 tests the criterion within a single cosmological history.
 
 == 22.2　Scope
 We set the speed of light to one and retain Newton's constant. Static means that proper lengths in every spatial direction remain fixed in the orthogonal spaces of a specified comoving congruence. Clock rates may vary in time and position. Each use of a total will specify the surface family, the limit at an end, or the summation rule covering a whole slice.
@@ -1137,7 +1144,7 @@ The label $Z = plus.minus 1$ has equal prior probabilities. Two normalized posit
 
 #numberedeq("33")[$ L \( A \) = 1 / 2 \( omega_(+) \( A \) - omega_(-) \( A \) \) \, quad Q \( A \) = mu \( A^2 \) \, quad J \( A \) = 2 L \( A \) - Q \( A \) . $]
 
-Always predicting zero incurs unit loss. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L39")[mean squared loss] after a measurement is
+Always predicting zero incurs unit loss. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L39")[mean squared loss] after a measurement is
 
 $ 1 - J \( A \) = 1 / 2 omega_(+) \( \( 1 - A \)^2 \) + 1 / 2 omega_(-) \( \( 1 + A \)^2 \) gt.eq 0 . $
 
@@ -1150,7 +1157,7 @@ Write $cal(A)$ for the additive group of admissible scores. Choose physically re
 
 #numberedeq("34")[$ S_V = sup_(C in V) J \( C \) \, quad O_V = inf_(C in V) sup_(A in cal(A)) { 2 \[ L \( A \) - B \( C \, A \) \] - Q \( A \) } . $]
 
-The outer fit selects a symmetric template. The inner test measures the remaining signal. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L70")[residual experiment] requires no prior value of a total. Here “order” is structure missed by the symmetric templates. Directional arrangements or phase coherence may contribute to it. No general monotone relation with thermodynamic entropy is implied.
+The outer fit selects a symmetric template. The inner test measures the remaining signal. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L70")[residual experiment] requires no prior value of a total. Here “order” is structure missed by the symmetric templates. Directional arrangements or phase coherence may contribute to it. No general monotone relation with thermodynamic entropy is implied.
 ]
 
 #pagebreak()
@@ -1166,14 +1173,14 @@ The outer fit selects a symmetric template. The inner test measures the remainin
 
 $ 2 \[ L \( A \) - B \( C \, A \) \] - Q \( A \) + J \( C \) = J \( C + A \) . $
 
-For each $C$, translation is a bijection of the full score space. The inner optimum plus $J \( C \)$ therefore equals $I$. Taking the infimum over templates gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L113")[decomposition]. The residual predictor can always choose zero, so its optimal gain is nonnegative. Each term was defined by a separate optimization, and neither optimum needs to be attained. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L115")[bounds] also hold for a quadratic form with null directions.
+For each $C$, translation is a bijection of the full score space. The inner optimum plus $J \( C \)$ therefore equals $I$. Taking the infimum over templates gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L113")[decomposition]. The residual predictor can always choose zero, so its optimal gain is nonnegative. Each term was defined by a separate optimization, and neither optimum needs to be attained. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L115")[bounds] also hold for a quadratic form with null directions.
 
 == 23.3　What finer resolution adds
 Suppose a finer measurement enlarges the score class from $V$ to $W$. Restrict the inner search in Eq. (34) to $W$ and call the resulting gain $Delta \( V \, W \)$. The same translation argument gives
 
 #numberedeq("35")[$ S_W = S_V + Delta \( V \, W \) \, quad O_V = O_W + Delta \( V \, W \) \, quad Delta \( V \, W \) gt.eq 0 . $]
 
-Thus $U subset.eq V subset.eq W$ implies $Delta \( U \, W \) = Delta \( U \, V \) + Delta \( V \, W \)$. This is a #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L127")[constraint across scales] when experiments refine one another. The increments along any finite nested chain sum to at most one. The bound does not control how much spatial volume lies far away. Instruments at two arbitrary wavelengths need not be nested. Section 27 treats spatial integration separately.
+Thus $U subset.eq V subset.eq W$ implies $Delta \( U \, W \) = Delta \( U \, V \) + Delta \( V \, W \)$. This is a #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L127")[constraint across scales] when experiments refine one another. The increments along any finite nested chain sum to at most one. The bound does not control how much spatial volume lies far away. Instruments at two arbitrary wavelengths need not be nested. Section 27 treats spatial integration separately.
 
 Summing the nonnegative increments along $V_0 subset.eq dots.h.c subset.eq V_n$ gives
 
@@ -1195,7 +1202,7 @@ Riesz representation gives a unique vector $d$ with $L \( A \) = chevron.l d \, 
 
 #numberedeq("36")[$ J \( A \) = norm(d)^2 - norm(d - j A)^2 \, quad \( S_V \, O_V \) = \( norm(P_K d)^2 \, norm(P_(K^perp) d)^2 \) . $]
 
-Density in the full space yields $I = norm(d)^2$. On the symmetric class, orthogonality reduces the first optimization to approximation of a projection. Theorem 7 then gives the second value. The Lean #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Projection.lean#L82")[representation theorem] starts with a dense realization and a continuous linear functional. The preceding paragraph gives the boundedness argument for the quotient construction. The general optimization theorem needs neither of these data.
+Density in the full space yields $I = norm(d)^2$. On the symmetric class, orthogonality reduces the first optimization to approximation of a projection. Theorem 7 then gives the second value. The Lean #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Projection.lean#L82")[representation theorem] starts with a dense realization and a continuous linear functional. The preceding paragraph gives the boundedness argument for the quotient construction. The general optimization theorem needs neither of these data.
 
 Indeed, when $j C in K$,
 
@@ -1222,14 +1229,14 @@ Then $I_Q lt.eq I_P$. If a simulation also exists in the opposite direction, any
 
 $ S_V \( P \) + O_V \( P \) = S_W \( Q \) + O_W \( Q \) . $
 
-#strong[Proof.] By Eq. (33) a simulated score has at least the gain of the original. Taking a supremum gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L136")[processing inequality]. Apply it in the opposite direction and use Theorem 7 to obtain #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L145")[conservation]. The two simulations need not be inverse functions. The proof assumes no invariance of a structural norm.
+#strong[Proof.] By Eq. (33) a simulated score has at least the gain of the original. Taking a supremum gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L136")[processing inequality]. Apply it in the opposite direction and use Theorem 7 to obtain #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L145")[conservation]. The two simulations need not be inverse functions. The proof assumes no invariance of a structural norm.
 
 == 24.1　When simulation is available in only one direction
-For any candidate score the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L152")[loss decomposes exactly] as
+For any candidate score the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L152")[loss decomposes exactly] as
 
 $ I_P - J_Q \( b \) = \[ I_P - J_P \( f \( b \) \) \] + \[ q_Q \( b \) - q_P \( f \( b \) \) \] . $
 
-The first term is the shortfall of the simulated score from the earlier optimum. The second is the extra second moment removed by simulation. Both are nonnegative. Conservation holds exactly when for every $epsilon.alt > 0$ a single candidate makes both terms smaller than $epsilon.alt$. Necessity follows by approaching the later supremum. Conversely the sum can then be made arbitrarily small, so the later supremum is at least the earlier one. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L45")[equality criterion] covers measurements attaining the optimal value only in a limit.
+The first term is the shortfall of the simulated score from the earlier optimum. The second is the extra second moment removed by simulation. Both are nonnegative. Conservation holds exactly when for every $epsilon.alt > 0$ a single candidate makes both terms smaller than $epsilon.alt$. Necessity follows by approaching the later supremum. Conversely the sum can then be made arbitrarily small, so the later supremum is at least the earlier one. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L45")[equality criterion] covers measurements attaining the optimal value only in a limit.
 
 An instrument retaining only a constant independent of the preparation erases the label signal. Coarse graining within an isolated system may have precisely this effect.
 
@@ -1247,7 +1254,7 @@ Section 26 gives an experiment that exchanges the two components exactly.
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == 24.2　Quantum observables and gravitational Cauchy data
 ]
-#strong[Quantum systems.] Let the pullback $alpha$ from later to earlier observables be a unital star-algebra isomorphism. Evolve both states as $omega_(plus.minus \, t) = omega_(plus.minus \, 0) compose alpha$. The identity $alpha \( A^2 \) = alpha \( A \)^2$ transports the label mean and the second moment of a self-adjoint score. The inverse isomorphism supplies the reverse simulation, proving #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L86")[conservation]. In particular $alpha \( A \) = U^dagger A U$ works for any unitary. Each pair of epochs can use a different operator. No group depending only on time differences is required. The proof imposes no dimension bound on the underlying Hilbert space and applies to algebras of bounded observables.
+#strong[Quantum systems.] Let the pullback $alpha$ from later to earlier observables be a unital star-algebra isomorphism. Evolve both states as $omega_(plus.minus \, t) = omega_(plus.minus \, 0) compose alpha$. The identity $alpha \( A^2 \) = alpha \( A \)^2$ transports the label mean and the second moment of a self-adjoint score. The inverse isomorphism supplies the reverse simulation, proving #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L86")[conservation]. In particular $alpha \( A \) = U^dagger A U$ works for any unitary. Each pair of epochs can use a different operator. No group depending only on time differences is required. The proof imposes no dimension bound on the underlying Hilbert space and applies to algebras of bounded observables.
 
 #strong[Classical gravity.] Let $cal(H)$ be a space of physical solutions modulo gauge equivalence, with two probability measures for the preparations. Complete data include the spatial metric, extrinsic curvature, matter data and all retained gravitational degrees of freedom. Suppose that at both epochs evaluation $e_t : cal(H) arrow.r X_t$ is a measurable equivalence. Pull any bounded measurable score back by $e_t$. The pushforward integration formula applies to the score and its square. The sums at both epochs therefore equal the same optimum on solution space.
 
@@ -1257,9 +1264,9 @@ $ integral_(X_t) A^k thin d \( e_t \)_(*) nu = integral_(cal(H)) \( A compose e_
 
 Composition with the inverse realizes any score on solution space as a present score. Each direction supplies one of the inequalities in Theorem 8.
 
-This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L22")[history-space theorem] treats compact and noncompact slices alike. Probabilities are normalized over preparations, with no normalization of spatial volume. The interpretation requires an appropriate well-posed initial value problem and measurable structure. Maximal globally hyperbolic development in general relativity provides context \[27\]. Global well-posedness of the Einstein equations is outside the Lean proof.
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L22")[history-space theorem] treats compact and noncompact slices alike. Probabilities are normalized over preparations, with no normalization of spatial volume. The interpretation requires an appropriate well-posed initial value problem and measurable structure. Maximal globally hyperbolic development in general relativity provides context \[27\]. Global well-posedness of the Einstein equations is outside the Lean proof.
 
-#strong[Joint experiments.] A bijection of classical records with a different unitary at each record gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Joint.lean#L33")[same result] on an algebra of operator-valued functions. Both preparations may be correlated. This example specifies no general dynamics of quantum gravity.
+#strong[Joint experiments.] A bijection of classical records with a different unitary at each record gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Joint.lean#L33")[same result] on an algebra of operator-valued functions. Both preparations may be correlated. This example specifies no general dynamics of quantum gravity.
 ]
 
 #pagebreak()
@@ -1275,12 +1282,12 @@ Take two possible early data sets $x \, y$. Use their point distributions as the
 
 $ I \( delta_x \, delta_y \) = cases(delim: "{", 0 & x = y \,, 1 & x eq.not y .) $
 
-For any record map $r$, this value is preserved for every pair precisely when $r$ is injective. A merger of two points exhibits unit loss. An injection preserves whether the points coincide. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L79")[Lean proof] uses real functions on arbitrary sets. For general probability spaces, a set-theoretic injection need not have a measurable inverse.
+For any record map $r$, this value is preserved for every pair precisely when $r$ is injective. A merger of two points exhibits unit loss. An injection preserves whether the points coincide. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L79")[Lean proof] uses real functions on arbitrary sets. For general probability spaces, a set-theoretic injection need not have a measurable inverse.
 
 The quantifier “every pair” matters. A recorder can merge events three and four while preserving events one and two. Testing three against four reveals the loss. Testing one against two misses it entirely. Success for one experiment cannot certify that all degrees of freedom were recorded.
 
 == 24.4　Why a reference matters
-A statistic of just one point invariant under every bijection is #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L94")[constant], as seen by interchanging any two points. This quantifier ranges over all bijections. The realizable dynamics in a particular theory of gravity may form a much smaller class and allow other nontrivial invariants.
+A statistic of just one point invariant under every bijection is #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L94")[constant], as seen by interchanging any two points. This quantifier ranges over all bijections. The realizable dynamics in a particular theory of gravity may form a much smaller class and allow other nontrivial invariants.
 
 The preparations may be controlled initial states of one experiment, or an actual state and a theoretically selected reference. Different choices generally give different numbers. Postulating a uniform probability on an infinite space or a normalized identity density operator in infinite dimension may leave the proposed experiment undefined.
 ]
@@ -1300,7 +1307,7 @@ In an eigenbasis let $B_(*)$ have diagonal entries $\( p_i - tau \) \/ \( p_i + 
 
 $ J \( B_(*) \) - J \( A \) = Q \( A - B_(*) \) gt.eq 0 . $
 
-The optimization covers all self-adjoint matrices. Allowing off-diagonal scores gives no improvement. Substituting the optimizer and rotating back gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Spectrum.lean#L105")[spectral formula]. The two parts for any additive subgroup #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L49")[sum] to (37).
+The optimization covers all self-adjoint matrices. Allowing off-diagonal scores gives no improvement. Substituting the optimizer and rotating back gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Spectrum.lean#L105")[spectral formula]. The two parts for any additive subgroup #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L49")[sum] to (37).
 
 Writing the cross moment in matrix entries explains why the off-diagonal terms drop out,
 
@@ -1327,7 +1334,7 @@ For another input write $p$ for the decreasing input spectrum and $z$ for the de
 
 #numberedeq("38")[$ f_tau \( x \) - f_tau \( y \) - f'_tau \( y \) \( x - y \) = frac(2 tau^2 \( x - y \)^2, \( x + tau \) \( y + tau \)^2) . $]
 
-Since $f'_tau \( y \) = 1 \/ 2 - 2 tau^2 \/ \( y + tau \)^2$ increases with $y$, summation by parts gives $sum_i f'_tau \( z_i \) \( p_i - z_i \) gt.eq 0$. If the gains agree, every term on the right of (38) vanishes, so #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Rigidity.lean#L36")[the spectra agree].
+Since $f'_tau \( y \) = 1 \/ 2 - 2 tau^2 \/ \( y + tau \)^2$ increases with $y$, summation by parts gives $sum_i f'_tau \( z_i \) \( p_i - z_i \) gt.eq 0$. If the gains agree, every term on the right of (38) vanishes, so #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Rigidity.lean#L36")[the spectra agree].
 
 To see the sign explicitly, set $h_j = sum_(i = 1)^j \( p_i - z_i \)$. Majorization gives $h_d = 0$ and nonnegative remaining partial sums. Then
 
@@ -1335,7 +1342,7 @@ $ sum_i f'_tau \( z_i \) \( p_i - z_i \) = sum_(j = 1)^(d - 1) h_j [f'_tau \( z_
 
 Each term on the right is nonnegative. Even with repeated output eigenvalues, the positive coefficient in (38) forces entrywise agreement.
 
-All three inputs therefore retain their purity. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L262")[purity test] of §5 yields one common unitary conjugation. Conversely, unitary conjugation preserves every spectrum, so (37) gives the claim. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28")[full proof] uses exact equality. The error bounds in §§7--9 concern a different statistic and cannot be transferred directly.
+All three inputs therefore retain their purity. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L262")[purity test] of §5 yields one common unitary conjugation. Conversely, unitary conjugation preserves every spectrum, so (37) gives the claim. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28")[full proof] uses exact equality. The error bounds in §§7--9 concern a different statistic and cannot be transferred directly.
 ]
 
 #pagebreak()
@@ -1351,7 +1358,7 @@ $ I_(upright(t r)) \( rho_0 \) = I_(upright(t r)) \( rho_1 \) = 1 \/ 3 . $
 
 Choose an independently specified energy observable $H = "diag" \( e_0 \, e_1 \)$ with $e_0 eq.not e_1$. The mean energies are $e_0 \, e_1$, respectively. A single-valued function reading only total gain and size would have to return two different values at one input.
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Levels.lean#L53")[obstruction] applies to any state label invariant under all unitary conjugations, including an array of arbitrarily many such labels. The swap matrix only establishes that the inputs lie in the same orbit. There is no claim that $H$ generates the swap or that the energy of a given isolated system changes with time. The relative orientation of state and energy observable is physical information absent from the spectrum of the state alone.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Levels.lean#L53")[obstruction] applies to any state label invariant under all unitary conjugations, including an array of arbitrarily many such labels. The swap matrix only establishes that the inputs lie in the same orbit. There is no claim that $H$ generates the swap or that the energy of a given isolated system changes with time. The relative orientation of state and energy observable is physical information absent from the spectrum of the state alone.
 
 == 25.4　A noncommuting complex example
 Take the density matrices
@@ -1362,7 +1369,7 @@ Set $mu = \( P + Q_0 \) \/ 2 \, med Delta = \( P - Q_0 \) \/ 2$. Solving $mu A +
 
 $ A = 1 / 350 mat(delim: "(", 97, 95 - 64 i; 95 + 64 i, - 157) . $
 
-The same #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L11")[squared difference identity] yields optimal gain $81 \/ 350$. The symbolic program in Appendix C separately checks these specific matrices, the optimum and a simultaneous rotation.
+The same #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L11")[squared difference identity] yields optimal gain $81 \/ 350$. The symbolic program in Appendix C separately checks these specific matrices, the optimum and a simultaneous rotation.
 
 One more trace checks optimality. The normal equation and cyclicity give
 
@@ -1392,7 +1399,7 @@ Without restriction all four squares can vanish simultaneously. Under $c = d$ th
 
 #numberedeq("39")[$ S = u^2 / 2 \, #h(2em) O = v^2 / 2 \, #h(2em) I = frac(u^2 + v^2, 2) . $]
 
-These #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L72")[readings] allow a test of conversion. Keep the scoring rule fixed and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L104")[exchange the arms] of both preparations. The two parts switch places and the total remains unchanged.
+These #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L72")[readings] allow a test of conversion. Keep the scoring rule fixed and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L104")[exchange the arms] of both preparations. The two parts switch places and the total remains unchanged.
 
 For $u = 4 \/ 5 \, med v = 3 \/ 5$ the first readings are $\( S \, O \) = \( 8 \/ 25 \, 9 \/ 50 \)$. The exchanged readings are $\( 9 \/ 50 \, 8 \/ 25 \)$. Both totals are $1 \/ 2$. Erasing the signs in both arms instead gives identical uniform arm distributions for both preparations and the total falls to zero.
 ]
@@ -1412,7 +1419,7 @@ Denote the experiment by $cal(P) \( x \, y \)$ and its optimal total gain by $i 
 
 #numberedeq("40")[$ i \( x \, y \) = frac(x + y, 2 \( 1 + x + y \)) < 1 / 2 \, #h(2em) cal(D) \( i \) = frac(2 i, 1 - 2 i) \, #h(2em) cal(D) \( i \( x \, y \) \) = x + y . $]
 
-Thus the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L66")[total alone] recovers the sum. If both parts are read, (39) also gives $x = 2 S \/ \( 1 - 2 i \)$ and $y = 2 O \/ \( 1 - 2 i \)$. To measure only the first input, set the contrast of the second arm to zero. Any record admitting two-way simulation with that experiment can then #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L77")[recover] the input.
+Thus the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L66")[total alone] recovers the sum. If both parts are read, (39) also gives $x = 2 S \/ \( 1 - 2 i \)$ and $y = 2 O \/ \( 1 - 2 i \)$. To measure only the first input, set the contrast of the second arm to zero. Any record admitting two-way simulation with that experiment can then #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L77")[recover] the input.
 
 == 26.2　Remeasurement and storage
 #strong[Remeasurement.] At each epoch use the geometry to obtain current values $x_t \, y_t$ and generate fresh samples. Whether the two experiments simulate each other must be checked against the dynamics. Monotonicity of a scale does not imply conservation. For the totals, equality is exactly equivalent to preservation of the sum of the two raw inputs.
@@ -1440,7 +1447,7 @@ Close to saturation, a small difference between readings can represent a large i
 
 #numberedeq("41")[$ D_t \( s \) = integral_0^oo frac(cal(D) \( I_(t \, xi \, s) \), s) thin d xi \, #h(2em) E_t = frac(3, 2 sqrt(2) thin pi^2 G) lim_(s arrow.r oo) s D_t \( s \) . $]
 
-The first equality is an #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L55")[identity of nonnegative integrals], since $4 pi r_t^2 d xi$ is the shell volume. The second follows from Theorem 4. Calibration starts with local orbits, spin and the normal field equation, and the reading includes a binding correction. Pointwise conservation makes all $D_t \( s \)$ identical across epochs, so the limits agree. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110")[inference] holds in the extended nonnegative reals.
+The first equality is an #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L55")[identity of nonnegative integrals], since $4 pi r_t^2 d xi$ is the shell volume. The second follows from Theorem 4. Calibration starts with local orbits, spin and the normal field equation, and the reading includes a binding correction. Pointwise conservation makes all $D_t \( s \)$ identical across epochs, so the limits agree. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110")[inference] holds in the extended nonnegative reals.
 
 To see the sign of the gravitational term, substitute $q = d r \/ d xi$ and shell density $epsilon.alt$ in (20). In the finite case, shell integration gives
 
@@ -1449,7 +1456,7 @@ $ E_t = integral q thin epsilon.alt thin d V_h = integral epsilon.alt thin d V_h
 The last term is the binding correction. By $q^2 > 2 \/ 3$ and $q > 0$ both terms are finite when the left side is finite. For unbounded energy use the additive identity of nonnegative integrals to avoid subtracting infinities.
 
 == 27.1　When is spatial rigidity enough?
-With common radial labels, fixed lengths in every direction give $r_t^2 = r_0^2$. Away from the centre the radii are positive. The radius functions on neighbouring spheres, and their first and second derivatives, therefore agree. Both spatial sectional curvatures agree, so identity maps simulate the experiments both ways. Apply Theorem 8, then (41). The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124")[full proof] does not require identical clock rates. Regularity at the centre, vanishing radial pressure and the matter hypotheses of §12 remain in force.
+With common radial labels, fixed lengths in every direction give $r_t^2 = r_0^2$. Away from the centre the radii are positive. The radius functions on neighbouring spheres, and their first and second derivatives, therefore agree. Both spatial sectional curvatures agree, so identity maps simulate the experiments both ways. Apply Theorem 8, then (41). The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124")[full proof] does not require identical clock rates. Regularity at the centre, vanishing radial pressure and the matter hypotheses of §12 remain in force.
 ]
 
 #pagebreak()
@@ -1461,11 +1468,11 @@ With common radial labels, fixed lengths in every direction give $r_t^2 = r_0^2$
 ]
 Theorem 10 first gives a common limit. There is a unique finite real report precisely when $s D_0 \( s \)$ admits a common finite upper bound at sufficiently large scales. Given this condition, choose any one fixed $s_(*) > 0$. Strict positivity is then equivalent to $D_0 \( s_(*) \) eq.not 0$. These criteria can be checked independently on the original data, as in §15.
 
-#strong[Finite with binding.] For the Plummer profile of scale $a > 0$, the instrument gives the unique report $a \/ \( 16 G \)$ at every epoch, with strictly positive binding. On the same #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L29")[metric data] the calibration in §13 and the predictive experiment satisfy
+#strong[Finite with binding.] For the Plummer profile of scale $a > 0$, the instrument gives the unique report $a \/ \( 16 G \)$ at every epoch, with strictly positive binding. On the same #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L29")[metric data] the calibration in §13 and the predictive experiment satisfy
 
 $ E_(upright(p r o p)) - B_(upright(b i n d)) = a \/ \( 16 G \) . $
 
-#strong[Bounded readings can still diverge.] The positive-density noncompact cluster in §17 satisfies $0 lt.eq I_(t \, xi \, s) < 1 \/ 2$. Even $D_t \( s \)$ has a finite bound uniform in all epochs and scales. Yet mass grows without bound with radius, so $s D_t \( s \)$ tends to infinity. This is a #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40")[direct counterexample] for the new definition. Compressing local quantities into a finite interval leaves the volume weight in place.
+#strong[Bounded readings can still diverge.] The positive-density noncompact cluster in §17 satisfies $0 lt.eq I_(t \, xi \, s) < 1 \/ 2$. Even $D_t \( s \)$ has a finite bound uniform in all epochs and scales. Yet mass grows without bound with radius, so $s D_t \( s \)$ tends to infinity. This is a #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40")[direct counterexample] for the new definition. Compressing local quantities into a finite interval leaves the volume weight in place.
 
 In the notation of (28),
 
@@ -1473,7 +1480,7 @@ $ frac(G m \( r \), r) = frac(lambda Z, L) arrow.r 0 \, #h(2em) frac(G m \( r \)
 
 Mass relative to radius can fall while accumulated mass rises. Smallness of the first expression gives no uniform bound on the second.
 
-#strong[Zero and closed extensions.] Two zero inputs yield #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L53")[zero] gain, consistent with the calibration of a flat empty region. On the closed geometry of §18, even recovery of all original local responses through (40) still #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L59")[permits] the two different positive extensions of §19. Spaces without an outer end require a specified whole-slice rule.
+#strong[Zero and closed extensions.] Two zero inputs yield #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L53")[zero] gain, consistent with the calibration of a flat empty region. On the closed geometry of §18, even recovery of all original local responses through (40) still #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L59")[permits] the two different positive extensions of §19. Spaces without an outer end require a specified whole-slice rule.
 
 Defining the experiment, proving invariance of its readings and establishing a unique finite positive energy calibration thus have distinct tests.
 ]
@@ -1491,7 +1498,7 @@ Write $I_h \( v \, w \)$ for their total gain. Recover a squared length by repea
 
 #numberedeq("42")[$ q \( v \) = ell^2 / 2 cal(D) \( I_h \( v \, v \) \) \, #h(2em) h \( v \, w \) = frac(q \( v + w \) - q \( v \) - q \( w \), 2) . $]
 
-The first formula follows directly from (40). The second uses only symmetry and bilinearity of the metric. For any two positive definite metrics $h \, k$ this gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L61")[equivalence]
+The first formula follows directly from (40). The second uses only symmetry and bilinearity of the metric. For any two positive definite metrics $h \, k$ this gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L61")[equivalence]
 
 $ \( forall v \, w \, med I_h \( v \, w \) = I_k \( v \, w \) \) quad arrow.l.r.double quad h = k . $
 
@@ -1500,9 +1507,9 @@ This is precisely the condition of no expansion or contraction in any direction.
 In three dimensions take a basis $e_1 \, e_2 \, e_3$ and the three pairwise sums. The basis gives the three diagonal entries of the metric matrix. For each sum, subtract the two diagonal readings and halve the result to obtain the corresponding off-diagonal entry. These six settings test anisotropic changes at each point.
 
 == 28.1　Meaning of the family of readings
-Under this identification every single-valued #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L77")[functional] of the complete spatial metric and fixed markers stays constant with this family of totals. An entire family is used, with variable directions at every point. A spatial integral of them can discard data needed for polarization.
+Under this identification every single-valued #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L77")[functional] of the complete spatial metric and fixed markers stays constant with this family of totals. An entire family is used, with variable directions at every point. A spatial integral of them can discard data needed for polarization.
 
-For repeated fresh measurements this conservation is equivalent to spatial rigidity. It transmits known rigidity and cannot also serve as an independent dynamical proof of rigidity. For stored experiments recover the reference metric first. An independently measured linear deformation $B$ then gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L85")[deformed reading] $h \( B v \, B w \)$.
+For repeated fresh measurements this conservation is equivalent to spatial rigidity. It transmits known rigidity and cannot also serve as an independent dynamical proof of rigidity. For stored experiments recover the reference metric first. An independently measured linear deformation $B$ then gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L85")[deformed reading] $h \( B v \, B w \)$.
 ]
 
 #pagebreak()
@@ -1524,9 +1531,9 @@ Write $d A = J d mu \, med A = integral d A \, med R = sqrt(A \/ \( 4 pi \))$. U
 
 #numberedeq("43")[$ C = integral theta_(+) theta_(-) thin d A = integral \( T^2 - H^2 \) thin d A \, #h(2em) m_H = frac(R, 2 G) (1 + frac(C, 16 pi)) . $]
 
-If the directional totals are fixed throughout the collar, $J \, B$ remain fixed, hence $T = 0$ and $H$ is fixed. Even with clock rates depending on position and time this gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L114")[conservation on every surface]. A fixed aggregation function applied to the full family of masses therefore #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35")[stays constant].
+If the directional totals are fixed throughout the collar, $J \, B$ remain fixed, hence $T = 0$ and $H$ is fixed. Even with clock rates depending on position and time this gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L114")[conservation on every surface]. A fixed aggregation function applied to the full family of masses therefore #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35")[stays constant].
 
-Without rigidity, write $R_t \, C_t$ for the two geometric quantities. When $R_u > 0$, #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L85")[subtraction] gives
+Without rigidity, write $R_t \, C_t$ for the two geometric quantities. When $R_u > 0$, #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L85")[subtraction] gives
 
 $ m_H \( t \) - R_t / R_u m_H \( u \) = frac(R_t, 32 pi G) \( C_t - C_u \) . $
 
@@ -1550,7 +1557,7 @@ Suitable surfaces, markers and integrable area and curvature densities are requi
 
 $ M_t = frac(a_t R_0, 2 G) (1 - frac(1, 16 pi) integral H_0^2 thin d A_0 + R_0^2 v_t^2) . $
 
-The shape integral cancels between epochs, giving #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceMotion.lean#L60")[\(44)]. No smallness expansion of that integral is involved.
+The shape integral cancels between epochs, giving #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceMotion.lean#L60")[\(44)]. No smallness expansion of that integral is involved.
 
 In particular, using $A_0 = 4 pi R_0^2$ separates the contributions,
 
@@ -1559,7 +1566,7 @@ $ integral T_t^2 thin d A_t = 16 pi R_0^2 v_t^2 \, #h(2em) integral H_t^2 thin d
 The first retains squared velocity. In the second the scaling of squared mean curvature exactly cancels the scaling of area.
 
 == 28.4　An outer limit
-Along one family of surfaces suppose $R_0 arrow.r oo$ and $M_u$ has a finite limit. Then $M_t$ has a finite limit #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L118")[if and only if] $v_t^2 = v_u^2$. In that case the limits scale in proportion to the size. Otherwise the right-hand side grows without bound in magnitude as the cube of the radius. The criterion tests the second limit given the first. It does not guarantee the first. On finite surfaces the velocity term need not vanish.
+Along one family of surfaces suppose $R_0 arrow.r oo$ and $M_u$ has a finite limit. Then $M_t$ has a finite limit #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L118")[if and only if] $v_t^2 = v_u^2$. In that case the limits scale in proportion to the size. Otherwise the right-hand side grows without bound in magnitude as the cube of the radius. The criterion tests the second limit given the first. It does not guarantee the first. On finite surfaces the velocity term need not vanish.
 ]
 
 #pagebreak()
@@ -1573,13 +1580,13 @@ Use a dimensionless material label $x$. Let $R_0 \( x \) \, X_0 \( x \)$ be the 
 
 $ R_0 = ell \( 2 d_1 - d_2 \) \, #h(2em) X_0 = ell \( d_2 - d_1 \) . $
 
-Recovering functions on a neighbourhood recovers their derivatives. The first setting alone cannot #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Rods.lean#L70")[distinguish] length pairs $\( 1 \, 2 \)$ and $\( 2 \, 1 \)$.
+Recovering functions on a neighbourhood recovers their derivatives. The first setting alone cannot #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Rods.lean#L70")[distinguish] length pairs $\( 1 \, 2 \)$ and $\( 2 \, 1 \)$.
 
 Supply measured tangential and radial stretches $lambda \, beta > 0$ and a clock rate $N > 0$. Set $R = lambda R_0 \, med X = beta X_0$ and take $U = R_0 partial_t lambda \/ N \, med Q = partial_x \( lambda R_0 \) \/ X$. In spherical symmetry (43) gives $m = R \( 1 + U^2 - Q^2 \) \/ \( 2 G \)$. Subtract at the same marker,
 
 #numberedeq("45")[$ m_t - lambda_t / lambda_u m_u = frac(R_t, 2 G) (U_t^2 - U_u^2 + Q_u^2 - Q_t^2) . $]
 
-This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94")[reconstruction] distinguishes velocity and radial gradients. If the limits $m_u arrow.r M$ and $lambda_t \/ lambda_u arrow.r b$ at the outer end are finite, then $m_t arrow.r E$ precisely when the right-hand side tends to $E - b M$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L115")[criterion] allows cancellation between the two corrections.
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94")[reconstruction] distinguishes velocity and radial gradients. If the limits $m_u arrow.r M$ and $lambda_t \/ lambda_u arrow.r b$ at the outer end are finite, then $m_t arrow.r E$ precisely when the right-hand side tends to $E - b M$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L115")[criterion] allows cancellation between the two corrections.
 
 To make the required deformation data explicit, substitution gives
 
@@ -1587,7 +1594,7 @@ $ Q = frac(\( partial_x lambda \) \( 2 d_1 - d_2 \) + lambda \( 2 partial_x d_1 
 
 This requires consistent labels and units in a neighbourhood and nonzero reference radial width. Two numbers on a single sphere cannot give the spatial derivatives.
 
-When both stretches are identically one, the velocity term vanishes and the gradient is fixed. Each sphere reading and every fixed #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L140")[whole-system function] of them then stay constant.
+When both stretches are identically one, the velocity term vanishes and the gradient is fixed. Each sphere reading and every fixed #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L140")[whole-system function] of them then stay constant.
 ]
 
 #pagebreak()
@@ -1603,16 +1610,16 @@ A comoving sphere has area radius $R = a sin chi$, normal speed $v sin chi$ and 
 
 #numberedeq("46")[$ m \( t \, chi \) = M \( t \) sin^3 chi = frac(4 pi, 3) R^3 rho \, #h(2em) M \( t \) = frac(a \( 1 + v^2 \), 2 G) . $]
 
-Here $M$ is the equatorial mass and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L59")[maximum mass] in this family of spheres. It contains both spatial curvature and motion. The effective volume $4 pi R^3 \/ 3$ differs from the proper volume of a curved hemisphere. A convention is needed for the whole space.
+Here $M$ is the equatorial mass and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L59")[maximum mass] in this family of spheres. It contains both spatial curvature and motion. The effective volume $4 pi R^3 \/ 3$ differs from the proper volume of a curved hemisphere. A convention is needed for the whole space.
 
 == 29.1　Weighting both hemispheres equally
 Adding mass changes from each pole towards the equator gives the unsigned total variation on the whole slice,
 
 $ E_(upright(v a r)) = integral_0^pi \| partial_chi m \| thin d chi = 2 M . $
 
-Since $partial_chi m = 3 M sin^2 chi cos chi$, the profile rises on the first half and falls on the second. Integration on the two intervals gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L64")[this formula]. The signed change returns from zero to zero, and its integral #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L81")[vanishes].
+Since $partial_chi m = 3 M sin^2 chi cos chi$, the profile rises on the first half and falls on the second. Integration on the two intervals gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L64")[this formula]. The signed change returns from zero to zero, and its integral #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L81")[vanishes].
 
-If each monotone cap is assigned the peak less its polar value and the two caps are additive, the whole reading is #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L73")[uniquely] twice the peak. Uniqueness depends on these two measurement rules. The closed geometry alone does not prescribe them.
+If each monotone cap is assigned the peak less its polar value and the two caps are additive, the whole reading is #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L73")[uniquely] twice the peak. Uniqueness depends on these two measurement rules. The closed geometry alone does not prescribe them.
 
 For homogeneous matter we can also compare the proper matter energy $E_(upright(m a t)) = 2 pi^2 a^3 rho$. Equation (46) gives
 
@@ -1632,11 +1639,11 @@ Consider homogeneous isotropic collisionless matter \[29\]. Represent the spectr
 
 $ epsilon^2 = m_(*)^2 + \| bold(p) \|^2 \, #h(2em) epsilon dot(epsilon) + v / a \| bold(p) \|^2 = 0 . $
 
-The coefficient in the second equation follows from the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L29")[connection] of the metric. The two terms in the product derivative cancel, giving
+The coefficient in the second equation follows from the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L29")[connection] of the metric. The two terms in the product derivative cancel, giving
 
 #numberedeq("47")[$ frac(d, d t) [a^2 \( epsilon^2 - m_(*)^2 \)] = 0 \, #h(2em) epsilon \( t \) = sqrt(m_(*)^2 + k^2 \/ a_t^2) \, quad k = a_r \| bold(p)_r \| . $]
 
-The reference epoch is $r$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L59")[redshift law] allows particle energies to change. It uses only the local free-motion equations and the positive-energy branch of the mass shell.
+The reference epoch is $r$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L59")[redshift law] allows particle energies to change. It uses only the local free-motion equations and the positive-energy branch of the mass shell.
 
 The vanishing derivative is explicitly
 
@@ -1645,7 +1652,7 @@ $ 2 a v \( epsilon^2 - m_(*)^2 \) + 2 a^2 epsilon dot(epsilon) = 2 a v \| bold(p
 Evaluation at the reference epoch selects the nonnegative root in (47). Massive particles at rest are included, since the argument never divides by momentum.
 
 == 29.3　Recording occupation numbers
-Group particles by rest mass and reference momentum. Let $N_i \( t \)$ be the nonnegative total weight of group $i$. Use $cal(P) \( N_i \( t \) \, 0 \)$ to measure its total gain $I_(i \, t)$. If particles correspond bijectively between epochs and each particle retains its statistical weight, reindexing the finite sum gives the same inputs. The experiments are #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/KineticGas.lean#L54")[equivalent] and Theorem 8 applies.
+Group particles by rest mass and reference momentum. Let $N_i \( t \)$ be the nonnegative total weight of group $i$. Use $cal(P) \( N_i \( t \) \, 0 \)$ to measure its total gain $I_(i \, t)$. If particles correspond bijectively between epochs and each particle retains its statistical weight, reindexing the finite sum gives the same inputs. The experiments are #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/KineticGas.lean#L54")[equivalent] and Theorem 8 applies.
 
 This experiment records particle numbers or statistical weights. Trackability comes from the matter model. It does not specify the energy of the population, and it need not hold for sources with creation, annihilation or scattering between groups.
 ]
@@ -1662,7 +1669,7 @@ This experiment records particle numbers or statistical weights. Trackability co
 
 #numberedeq("48")[$ M_t = frac(2, 3 pi) sum_i cal(D) \( I_(i \, r) \) sqrt(m_i^2 + k_i^2 / a_t^2) \, #h(2em) a_r / a_t M_r lt.eq M_t lt.eq M_r . $]
 
-#strong[Proof.] Conservation and (40) recover later weights from early total gains. Equation (47) gives the group energies. Substitution in (46) produces the coefficient from the effective ball volume divided by the volume of the whole space. Compare squares term by term for the bounds. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43")[full argument] uses the field constraint at two epochs and free motion between them.
+#strong[Proof.] Conservation and (40) recover later weights from early total gains. Equation (47) gives the group energies. Substitution in (46) produces the coefficient from the effective ball volume divided by the volume of the whole space. Compare squares term by term for the bounds. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43")[full argument] uses the field constraint at two epochs and free motion between them.
 
 Put $b = a_r \/ a_t$. The two single-particle bounds follow from
 
@@ -1672,7 +1679,7 @@ Both right sides are nonnegative. Take positive roots before summing with nonneg
 
 #graphic("figures/kinetic.svg")[Figure 7　Mass ratio versus scale ratio. Dust at rest and massless particles attain the upper and lower bounds. The intermediate curve has reference momentum equal to rest mass.]
 
-Both bounds are #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L63")[attainable]. The whole-slice reading $E_(upright(v a r))$ satisfies the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L86")[same bounds]. Equal sizes give equal masses. This statement concerns two events satisfying the hypotheses. It does not assert that these particles alone can sustain an eternally static closed universe.
+Both bounds are #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L63")[attainable]. The whole-slice reading $E_(upright(v a r))$ satisfies the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L86")[same bounds]. Equal sizes give equal masses. This statement concerns two events satisfying the hypotheses. It does not assert that these particles alone can sustain an eternally static closed universe.
 ]
 
 #pagebreak()
@@ -1695,7 +1702,7 @@ Here $w = dot.double(a)$. Bounds on the sine function yield
 
 $ 61 / 64 lt.eq a \( t \) lt.eq 67 / 64 \, #h(2em) \| w \( t \) \| lt.eq 13 / 64 . $
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L42")[uniform estimates] hold at all real times. Each spatial slice is a three-sphere with intrinsic distances equal to the unit great-circle distances multiplied by $a \( t \)$. It is #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L24")[compact, complete and without boundary]. The coordinate poles are regular. Completeness here refers to the intrinsic distance on a slice. No claim about four-dimensional geodesic completeness is needed.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L42")[uniform estimates] hold at all real times. Each spatial slice is a three-sphere with intrinsic distances equal to the unit great-circle distances multiplied by $a \( t \)$. It is #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L24")[compact, complete and without boundary]. The coordinate poles are regular. Completeness here refers to the intrinsic distance on a slice. No claim about four-dimensional geodesic completeness is needed.
 
 The three frequencies in (49) have a simple purpose. At $t = 0 \, pi$ every sine vanishes. In the derivative the even-frequency term keeps its sign while both odd-frequency terms reverse signs. The even amplitude exceeds the sum of the two odd amplitudes, so the slopes differ and both are positive.
 
@@ -1713,7 +1720,7 @@ The orthonormal Einstein tensor gives vanishing energy flux. Its density and iso
 
 #numberedeq("50")[$ rho = frac(3 \( 1 + v^2 \), 8 pi G a^2) \, #h(2em) p = - frac(1 + v^2 + 2 a w, 8 pi G a^2) . $]
 
-Since $a \| w \| lt.eq \( 67 \/ 64 \) \( 13 \/ 64 \) < 1$, we obtain $\| 1 + v^2 + 2 a w \| < 3 \( 1 + v^2 \)$ and hence $rho > \| p \|$. The strict dominant energy condition #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L58")[holds everywhere].
+Since $a \| w \| lt.eq \( 67 \/ 64 \) \( 13 \/ 64 \) < 1$, we obtain $\| 1 + v^2 + 2 a w \| < 3 \( 1 + v^2 \)$ and hence $rho > \| p \|$. The strict dominant energy condition #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L58")[holds everywhere].
 
 Following scalar-field reconstruction \[30\], use the field argument $z$ to define two fixed functions
 
@@ -1727,7 +1734,7 @@ On the solution $phi = t$, density and pressure are $K \/ 2 + V$ and $K \/ 2 - V
 
 $ 3 v K \/ a + K' \/ 2 + V' = 0 . $
 
-Substituting (50) and differentiating cancels the acceleration terms and the remaining terms separately. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L80")[direct check] uses no global energy conservation. Both coefficients depend only on the field value. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L113")[coupled equations] hold in regular coordinates and extend to the poles by smoothness.
+Substituting (50) and differentiating cancels the acceleration terms and the remaining terms separately. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L80")[direct check] uses no global energy conservation. Both coefficients depend only on the field value. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L113")[coupled equations] hold in regular coordinates and extend to the poles by smoothness.
 
 In fact $K' \/ 2 + V' = rho'$ and
 
@@ -1735,7 +1742,7 @@ $ rho' = frac(3 v, 4 pi G a^3) [a w - \( 1 + v^2 \)] \, #h(2em) K = frac(1 + v^2
 
 These expressions cancel directly, including at the turning points $v = 0$.
 
-The pressure work relation $dot(m) = - 4 pi p R^2 dot(R)$ #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L75")[follows] from the metric and local field equations. It permits sphere mass to change without external exchange.
+The pressure work relation $dot(m) = - 4 pi p R^2 dot(R)$ #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L75")[follows] from the metric and local field equations. It permits sphere mass to change without external exchange.
 ]
 
 #pagebreak()
@@ -1762,7 +1769,7 @@ $ 2048 G M \( t \) - 1024 a \( t \) = 1024 a \( t \) v \( t \)^2 . $
 
 At the marks it equals $1$ and $9$, respectively. Subtract and divide by $2048 G$ to recover the mass gap in (51).
 
-This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L43")[difference] can be #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L32")[recovered] by the local observations of Appendix D.4, independently of distant scattering or a flux at infinity. For the rule covering both hemispheres, $E_(upright(v a r)) \( pi \) - E_(upright(v a r)) \( 0 \) = 1 \/ \( 128 G \)$, also #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L104")[strictly positive].
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L43")[difference] can be #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L32")[recovered] by the local observations of Appendix D.4, independently of distant scattering or a flux at infinity. For the rule covering both hemispheres, $E_(upright(v a r)) \( pi \) - E_(upright(v a r)) \( 0 \) = 1 \/ \( 128 G \)$, also #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L104")[strictly positive].
 
 The curves use the analytic formulas. Equality of scale and the mass gap are proved with exact trigonometric values, independently of plotting resolution and numerical tolerance.
 ]
@@ -1776,7 +1783,7 @@ The curves use the analytic formulas. Equality of scale and the mass gap are pro
 ]
 #statement[#strong[Theorem 13 (failure within one history)]　Let $I$ be constant on a history, with values in any set. Let $L$ be any single-valued function of the present intrinsic geometry and sign of expansion. No function gives $M = F \( I \, L \)$ at every epoch of (49). The same holds for $E_(upright(v a r))$.]
 
-#strong[Proof.] Every quantity conserved along the history has equal values at the two epochs. By (51) the geometry and sign agree while the masses differ, violating the factorization criterion of §22. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50")[counterexample] also covers an array of arbitrarily many invariants. Whatever the estimator, at least one of the two absolute errors is at least
+#strong[Proof.] Every quantity conserved along the history has equal values at the two epochs. By (51) the geometry and sign agree while the masses differ, violating the factorization criterion of §22. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50")[counterexample] also covers an array of arbitrarily many invariants. Whatever the estimator, at least one of the two absolute errors is at least
 
 $ 1 / 2 \| M \( pi \) - M \( 0 \) \| = 1 \/ \( 512 G \) . $
 
@@ -1784,12 +1791,12 @@ Write $c$ for the common estimate. The triangle inequality gives
 
 $ \| M \( pi \) - M \( 0 \) \| lt.eq \| M \( pi \) - c \| + \| M \( 0 \) - c \| lt.eq 2 max_(t in { 0 \, pi }) \| M \( t \) - c \| . $
 
-The midpoint attains this #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L73")[sharp lower bound]. This also illustrates §24.3. For the full events the point-pair gain is one. Keeping only the stated data merges the events and the gain #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L35")[falls to zero].
+The midpoint attains this #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L73")[sharp lower bound]. This also illustrates §24.3. For the full events the point-pair gain is one. Keeping only the stated data merges the events and the gain #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L35")[falls to zero].
 
 == 30.5　Which whole-slice rules are covered?
-Put $f \( chi \) = sin^3 chi$. Suppose that at unit scale $H \( 1 \, c f \) = c H \( 1 \, f \)$ for every $c > 0$, with $H \( 1 \, f \) eq.not 0$. The rule $H \( a \, m \)$ then gives different answers at the two events of (51). This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L100")[result] requires homogeneity on just one ray.
+Put $f \( chi \) = sin^3 chi$. Suppose that at unit scale $H \( 1 \, c f \) = c H \( 1 \, f \)$ for every $c > 0$, with $H \( 1 \, f \) eq.not 0$. The rule $H \( a \, m \)$ then gives different answers at the two events of (51). This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L100")[result] requires homogeneity on just one ray.
 
-Adding an independent measurement of $v^2$ immediately #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L114")[recovers] mass by (46). The example leaves room for laws involving rates, equations of state, histories or different measurement conventions. Renaming or enlarging a list of invariants alone cannot restore the present state of motion.
+Adding an independent measurement of $v^2$ immediately #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L114")[recovers] mass by (46). The example leaves room for laws involving rates, equations of state, histories or different measurement conventions. Renaming or enlarging a list of invariants alone cannot restore the present state of motion.
 ]
 
 #pagebreak()
@@ -1808,9 +1815,9 @@ The first uses an angular section of spacetime curvature, the second an angular 
 
 #numberedeq("52")[$ m_(upright(a c t)) - m = 4 pi r^3 p_r . $]
 
-#strong[Derivation.] The radial Einstein component in this frame is $2 cal(R)_(theta 00 theta) - cal(R)_(theta phi.alt phi.alt theta)$. Multiply by $r^3 \/ \( 2 G \)$ and use $G_(hat(r) hat(r)) = 8 pi G p_r$ to obtain the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L26")[pressure term].
+#strong[Derivation.] The radial Einstein component in this frame is $2 cal(R)_(theta 00 theta) - cal(R)_(theta phi.alt phi.alt theta)$. Multiply by $r^3 \/ \( 2 G \)$ and use $G_(hat(r) hat(r)) = 8 pi G p_r$ to obtain the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L26")[pressure term].
 
-Both readings thus pass all the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L34")[zero-radial-pressure standards] of §12. They use the metric, orthonormal frame and curvature directly. Adding an endpoint term to the action while keeping the bulk equations and physical solution fixed leaves both local numbers unchanged. Neither requires a canonical Hamiltonian, a net gravitational flux or distant light rays.
+Both readings thus pass all the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L34")[zero-radial-pressure standards] of §12. They use the metric, orthonormal frame and curvature directly. Adding an endpoint term to the action while keeping the bulk equations and physical solution fixed leaves both local numbers unchanged. Neither requires a canonical Hamiltonian, a net gravitational flux or distant light rays.
 
 Specifically, on the zero-radial-pressure standards the two instruments satisfy at every radius
 
@@ -1838,7 +1845,7 @@ The expressions extend continuously by zero at the poles. Both are bounded since
 
 $ E_(upright(a n g)) = norm(m)_oo \, #h(2em) E_(upright(m i x)) = 1 / 2 \( norm(m)_oo + norm(m_(upright(a c t)))_oo \) . $
 
-The first rule gives $E_(upright(a n g)) = a \/ \( 2 G \)$. At $t = 0$ the tidal reading vanishes everywhere, so $E_(upright(m i x)) = a \/ \( 4 G \)$. At $t = a$ the station $chi = pi \/ 3$ already gives a nonzero tidal reading and the mixed value #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140")[strictly increases]. The spatial metric and angular experiments are unchanged.
+The first rule gives $E_(upright(a n g)) = a \/ \( 2 G \)$. At $t = 0$ the tidal reading vanishes everywhere, so $E_(upright(m i x)) = a \/ \( 4 G \)$. At $t = a$ the station $chi = pi \/ 3$ already gives a nonzero tidal reading and the mixed value #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140")[strictly increases]. The spatial metric and angular experiments are unchanged.
 
 In this example $p_r = \( 2 \/ N - 3 \) \/ \( 8 pi G a^2 \)$. Substitution in (52) checks the relative sign and normalization of both readings. The pressure term changes with the lapse even though the area of each sphere remains fixed.
 
@@ -1890,7 +1897,7 @@ We set $c = 1$, take $G > 0$ and use signature $\( - \, + \, + \, + \)$. Static 
 #sheet(13.7pt,12.1pt,20.2pt)[
 #metadata("rates") <rates>
 = 34　Symmetry and order at a given rate
-Retain the equal priors and quadratic loss of (33). Randomly select one of two arms with equal probability. Keep the pairing of labels and preparations in the signal arm. Independently resample labels in the control arm. The pooled second moment is the same in both arms, and the label correlation vanishes in the control arm. This gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L44")[a two-arm gain].
+Retain the equal priors and quadratic loss of (33). Randomly select one of two arms with equal probability. Keep the pairing of labels and preparations in the signal arm. Independently resample labels in the control arm. The pooled second moment is the same in both arms, and the label correlation vanishes in the control arm. This gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L44")[a two-arm gain].
 
 #numberedeq("53")[$ J_2 \( A \, B \) = frac(2 L \( A \) - Q \( A \) - Q \( B \), 2) \, quad I = sup J_2 = 1 / 2 sup J . $]
 
@@ -1901,7 +1908,7 @@ Let a local rod have length $ell$. Express its rate along a unit normal $n$ as $
 
 #numberedeq("54")[$ V_x = { \( A \, x A \) } \, #h(2em) cal(R)_x = frac(1, 1 + x^2) mat(delim: "(", 1 - x^2, 2 x; 2 x, x^2 - 1) . $]
 
-The transformation acts on pairs of scores and preserves pooled quadratic cost. By #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Reflection.lean#L40")[the fixed-point calculation], $V_x$ consists exactly of the fixed scores. The symmetry is a reflection between experimental channels. It does not count spacetime isometries.
+The transformation acts on pairs of scores and preserves pooled quadratic cost. By #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Reflection.lean#L40")[the fixed-point calculation], $V_x$ consists exactly of the fixed scores. The symmetry is a reflection between experimental channels. It does not count spacetime isometries.
 
 Write $C \, D$ for score pairs. Obtain $L_2 \, Q_2 \, B_2$ from (53) and polarization. Define
 
@@ -1931,10 +1938,10 @@ For $u eq.not 0$ make the invertible substitution $A' = \( u^2 + w^2 \) A \/ u$.
 
 $ S \( u \, w \) = frac(u^2 I, u^2 + w^2) \, #h(2em) O \( u \, w \) = S \( - w \, u \) . $
 
-Set $\( u \, w \) = \( 1 \, x \)$ to conclude. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L127")[orthogonal implementation] provides a second way to measure order by optimizing directly in the perpendicular arm.
+Set $\( u \, w \) = \( 1 \, x \)$ to conclude. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L127")[orthogonal implementation] provides a second way to measure order by optimizing directly in the perpendicular arm.
 
 == 34.3　What belongs to the system
-For identical preparations $I = 0$ and all #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L96")[readings vanish]. Perfectly distinguishable preparations give $I = 1 \/ 2$. The amount depends on the reference preparation. Merely rotating the template can redistribute gain without changing the system.
+For identical preparations $I = 0$ and all #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L96")[readings vanish]. Perfectly distinguishable preparations give $I = 1 \/ 2$. The amount depends on the reference preparation. Merely rotating the template can redistribute gain without changing the system.
 
 Report the labels, reference, available scores and rod with the data. Equation (56) solves the optimization at one event. Equality of $I$ at two events requires a further argument.
 ]
@@ -1956,7 +1963,7 @@ The value $S_x$ alone cannot distinguish contraction from expansion. Turn the li
 
 #graphic("figures/rate.svg")[Figure 9　How the readings move with signed rate. The open point on the right is a limit at infinite speed.]
 
-#strong[Proof.] Substitute the first inverse into the circle equation and cancel $4 s$ to get $s \( 1 + x^2 \) = I$. Both readings now agree. Necessity follows from (57). #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L76")[The positive-reading condition] excludes the open point in the figure.
+#strong[Proof.] Substitute the first inverse into the circle equation and cancel $4 s$ to get $s \( 1 + x^2 \) = I$. Both readings now agree. Necessity follows from (57). #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L76")[The positive-reading condition] excludes the open point in the figure.
 ]
 
 #pagebreak()
@@ -1972,18 +1979,18 @@ Fix geometry and preparation with $I > 0$. Change the dimensionless gain $lambda
 
 One positive reference suffices to compare any two settings. Failure near half gain calls for checking noise, drift of the reference and label randomization. This operation changes detector gain. A change in the size of a body can also alter curvature and its rates.
 
-Under the conservation condition of Section 35, with $x$ differentiable in proper time, #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L64")[the transfer rate] is
+Under the conservation condition of Section 35, with $x$ differentiable in proper time, #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L64")[the transfer rate] is
 
 #numberedeq("60")[$ dot(O)_x = - dot(S)_x = frac(2 I x dot(x), \( 1 + x^2 \)^2) . $]
 
 The first derivative vanishes at zero speed even with nonzero acceleration. An instantaneously flat gain curve does not imply a static space.
 
 == 34.6　Error intervals
-Assume $I in \[ l \, j \]$, $s in \[ a \, b \]$, $l gt.eq 0$ and $a > 0$. Direct interval propagation gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L81")[the interval] without a small-error expansion.
+Assume $I in \[ l \, j \]$, $s in \[ a \, b \]$, $l gt.eq 0$ and $a > 0$. Direct interval propagation gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L81")[the interval] without a small-error expansion.
 
 $ max \( 0 \, l \/ b - 1 \) lt.eq x^2 lt.eq j \/ a - 1 . $
 
-If also $d in \[ u \, v \]$, take the smaller of $\( 2 u - j \) \/ \( 2 a \)$ and $\( 2 u - j \) \/ \( 2 b \)$ for a lower bound. For the upper bound replace the numerator by $2 v - l$ and take the larger quotient. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L88")[The signed bounds] remain valid across zero in the numerator. If the symmetric interval reaches zero, this argument gives no finite upper bound on speed.
+If also $d in \[ u \, v \]$, take the smaller of $\( 2 u - j \) \/ \( 2 a \)$ and $\( 2 u - j \) \/ \( 2 b \)$ for a lower bound. For the upper bound replace the numerator by $2 v - l$ and take the larger quotient. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L88")[The signed bounds] remain valid across zero in the numerator. If the symmetric interval reaches zero, this argument gives no finite upper bound on speed.
 ]
 
 #pagebreak()
@@ -2002,7 +2009,7 @@ $ L_t \( B \) = L \( j_t B \) \, #h(2em) Q_t \( B \) = Q \( j_t B \) . $
 Section 44.1 derives this criterion from an independent physical hypothesis. Its motivation comes from the time-slice axiom of local quantum field theory \[31\]. It asks for density in the preparation seminorm. It requires no reconstruction of the entire spacetime and refers to no energy, symmetric gain or group action.
 
 == 35.1　Proof without an optimal predictor
-Write $J_(*) \, J_t^(*)$ for the one-arm suprema on histories and on a slice, respectively. Restricting observations cannot increase the latter. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L54")[parallelogram identity] for the quadratic cost gives
+Write $J_(*) \, J_t^(*)$ for the one-arm suprema on histories and on a slice, respectively. Restricting observations cannot increase the latter. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L54")[parallelogram identity] for the quadratic cost gives
 
 $ J \( B' \) + J \( 2 A - B' \) = 2 J \( A \) - 2 Q \( A - B' \) \, #h(2em) B' = j_t B . $
 
@@ -2010,7 +2017,7 @@ Consequently,
 
 #numberedeq("62")[$ 0 lt.eq J_(*) - J_t^(*) lt.eq 2 \[ J_(*) - J \( A \) \] + 2 Q \( A - j_t B \) . $]
 
-First make the optimization error small, then use (61). This yields $I_t = J_(*) \/ 2$. The sum agrees at any two epochs even with #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L80")[different rates].
+First make the optimization error small, then use (61). This yields $I_t = J_(*) \/ 2$. The sum agrees at any two epochs even with #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L80")[different rates].
 
 Approximation of a single score suffices. For each tolerance choose a nearly optimal history score, then approximate just that score on the slice. Conversely, two instruments missing the same signal can agree at every time. A comparison with the full history can reveal the common loss.
 ]
@@ -2026,7 +2033,7 @@ To test whether (61) is too strong, fix a normalized positive state $omega$. Onl
 
 #numberedeq("63")[$ omega_plus.minus \( Y \) = frac(omega \( \( 1 plus.minus eta H \) Y \( 1 plus.minus eta H \) \), D_eta) \, #h(2em) D_eta = 1 + eta^2 q \( H \) . $]
 
-Here $H$ specifies the preparation direction. At $Y = B^(*) B$ the numerator is an expectation of a square. Centering makes the denominators equal. Real homogeneity on self-adjoint elements follows from #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Observables.lean#L64")[positivity].
+Here $H$ specifies the preparation direction. At $Y = B^(*) B$ the numerator is an expectation of a square. Centering makes the denominators equal. Real homogeneity on self-adjoint elements follows from #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Observables.lean#L64")[positivity].
 
 Use this pair in (33) and write the score as $2 eta X$. Expansion, retaining the order of factors, gives
 
@@ -2036,7 +2043,7 @@ The slice map $j$ is a unital real star-algebra homomorphism. Denote the two-arm
 
 #numberedeq("65")[$ cal(L)_j \( eta \) = q \( H \) - frac(D_eta I_j \( eta \), 2 eta^2) med arrow.r med inf_B q \( j B - H \) . $]
 
-#strong[Proof.] Scaling is bijective. By (64) the left side is the infimum of $q \( j B - H \) + eta^2 omega \( H \( j B \)^2 H \)$ over $B$. The extra term is nonnegative. Fix a score approaching the infimum of the first term, then send the amplitude to zero to obtain #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L27")[the limit]. No interchange of limits with infinite-dimensional optimization is required.
+#strong[Proof.] Scaling is bijective. By (64) the left side is the infimum of $q \( j B - H \) + eta^2 omega \( H \( j B \)^2 H \)$ over $B$. The extra term is nonnegative. Fix a score approaching the infimum of the first term, then send the amplitude to zero to obtain #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L27")[the limit]. No interchange of limits with infinite-dimensional optimization is required.
 ]
 
 #pagebreak()
@@ -2056,11 +2063,11 @@ The slice map $j$ is a unital real star-algebra homomorphism. Denote the two-arm
 
 #strong[C.] For every state and every centered direction the weak-preparation loss in (65) tends to zero.
 
-#strong[Proof.] B implies A. For a given pair apply B to #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L33")[the pooled state] to obtain (61). Use (62) and Theorem 15.
+#strong[Proof.] B implies A. For a given pair apply B to #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L33")[the pooled state] to obtain (61). Use (62) and Theorem 15.
 
-A implies C. The history experiment may choose $X = H$. By (64) its loss lies between zero and $eta^2 omega \( H^4 \)$. A transfers the same #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48")[bound] to the slice.
+A implies C. The history experiment may choose $X = H$. By (64) its loss lies between zero and $eta^2 omega \( H^4 \)$. A transfers the same #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48")[bound] to the slice.
 
-C implies B. Given $A$, take $H = A - omega \( A \) 1$. Equation (65) gives approximants to $H$. Add back the constant to approximate the original score, since $j 1 = 1$. This step explains the role of constant scores. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L82")[This proves the equivalence.]
+C implies B. Given $A$, take $H = A - omega \( A \) 1$. Equation (65) gives approximants to $H$. Add back the constant to approximate the original score, since $j 1 = 1$. This step explains the role of constant scores. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L82")[This proves the equivalence.]
 
 The quantifier covers all positive states of the chosen algebra. An observer inside a universe may have access to very few. For just one pair, (61) remains sufficient. Necessity depends on which preparations are accessible.
 ]
@@ -2072,14 +2079,14 @@ The quantifier covers all positive states of the chosen algebra. An observer ins
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == 35.4　Isolation, reversibility and access
 ]
-#strong[Quantum systems.] When each slice algebra is realized by a star isomorphism onto the history algebra, (61) holds with zero error. Any two #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L59")[unitary conjugations] are examples. They need not generate a one-parameter group. Interactions, apparatus and quantum gravitational degrees of freedom can all be included if the theory supplies the relevant physical observables and states.
+#strong[Quantum systems.] When each slice algebra is realized by a star isomorphism onto the history algebra, (61) holds with zero error. Any two #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L59")[unitary conjugations] are examples. They need not generate a one-parameter group. Interactions, apparatus and quantum gravitational degrees of freedom can all be included if the theory supplies the relevant physical observables and states.
 
 #strong[Classical gravity.] In a sector with a well-posed Cauchy problem, use the spatial metric, extrinsic curvature and full matter data subject to the constraints. Identify gauge-equivalent descriptions. If histories and full Cauchy data are measurably equivalent over their common interval of existence, (61) is exact for bounded measurable scores.
 
-The physical background is uniqueness of Cauchy development \[27\]. The measurable quotient and relational markings must still be checked. Lean proves #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L70")[the implication given this equivalence]. The space may be compact without boundary.
+The physical background is uniqueness of Cauchy development \[27\]. The measurable quotient and relational markings must still be checked. Lean proves #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L70")[the implication given this equivalence]. The space may be compact without boundary.
 
 == 35.5　An erasure test
-Use two distinct point histories as preparations. The full experiment can read the label exactly, so $I = 1 \/ 2$. If the recorder merges the histories, the conditional data are identical and $I' = 0$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L90")[counterexample] holds at every pair of rates.
+Use two distinct point histories as preparations. The full experiment can read the label exactly, so $I = 1 \/ 2$. If the recorder merges the histories, the conditional data are identical and $I' = 0$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L90")[counterexample] holds at every pair of rates.
 
 This example tests coarse graining. It does not show that a closed universe must erase information. Conversely, lack of an exterior alone cannot establish (66). Proposition 37 gives a sufficient condition based on propagation.
 ]
@@ -2116,7 +2123,7 @@ Add one normal-frame test $F \( 2 p \, q \/ 2 \) = F \( p \, q \)$ and the flat 
 ]
 Use a separate family of standards to determine the coefficient in (68). In a static spherical calibrator take proper distance $l$ as radial coordinate and write $y = d R \/ d l > 0$. Let $z$ be the squared speed of a local circular orbit and $alpha$ the radial logarithmic gradient of the static clocks.
 
-The radial geodesic equation and the Einstein equation at zero radial pressure give $alpha = z y \/ R$ and $2 alpha y \/ R = \( 1 - y^2 \) \/ R^2$, respectively. Eliminating $alpha$ gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L22")[the spatial reading].
+The radial geodesic equation and the Einstein equation at zero radial pressure give $alpha = z y \/ R$ and $2 alpha y \/ R = \( 1 - y^2 \) \/ R^2$, respectively. Eliminating $alpha$ gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L22")[the spatial reading].
 
 $ y \( z \) = 1 / sqrt(1 + 2 z) . $
 
@@ -2128,10 +2135,10 @@ Supply only the Newtonian slope. Local clocks, orbits and radii set the units th
 
 #numberedeq("70")[$ F_R \( p \, q \) = frac(R, 2 G) \( 1 + p q \) . $]
 
-#strong[Proof.] By (68) the quotient in (69) is $2 a \( R \) \/ \( 1 + 2 z \)$. The coefficient follows from #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L57")[uniqueness of limits]. Substitution verifies #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L66")[existence].
+#strong[Proof.] By (68) the quotient in (69) is $2 a \( R \) \/ \( 1 + 2 z \)$. The coefficient follows from #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L57")[uniqueness of limits]. Substitution verifies #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L66")[existence].
 
 == 36.3　Why mixing matters
-Add $\( R \/ G \) max \( p q \, 0 \)^2$ to (70). This passes every frame test and agrees everywhere on $p q lt.eq 0$, yet doubles the response at $p = q = 1$. Observations in the untrapped regime alone #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L75")[cannot determine] the extension to trapped surfaces.
+Add $\( R \/ G \) max \( p q \, 0 \)^2$ to (70). This passes every frame test and agrees everywhere on $p q lt.eq 0$, yet doubles the response at $p = q = 1$. Observations in the untrapped regime alone #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L75")[cannot determine] the extension to trapped surfaces.
 ]
 
 #pagebreak()
@@ -2146,7 +2153,7 @@ Consider a closed two-surface carried by spatial markings. Use local orthogonal 
 Here $H$ denotes the trace of the spatial second fundamental form. The area is finite and nonzero, the area density positive and the weighted moments below integrable. On a sphere (71) recovers the two rates of Section 36.
 
 == 37.1　Two later symmetric readings suffice
-Let $i > 0$ be the earlier sum. Transmit only $s = S_x \, c = S_y$ at the later event. By (61) and Theorem 15 the later sum is still $i$. Combining (58) with (70) gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L32")[the pointwise decoder].
+Let $i > 0$ be the earlier sum. Transmit only $s = S_x \, c = S_y$ at the later event. By (61) and Theorem 15 the later sum is still $i$. Combining (58) with (70) gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L32")[the pointwise decoder].
 
 #numberedeq("72")[$ hat(F)_R = frac(R, 2 G) [1 + i (1 / s - 1 / c)] = frac(R, 2 G) \( 1 + x^2 - y^2 \) . $]
 
@@ -2154,7 +2161,7 @@ Put $chevron.l f chevron.r_A = A^(- 1) integral f thin d A$ and $C = integral \(
 
 #numberedeq("73")[$ m_(upright(H)) = chevron.l hat(F)_R chevron.r_A = frac(R, 2 G) (1 + frac(C, 16 pi)) . $]
 
-The coefficient uses $R^2 = A \/ \( 4 pi \)$. This is #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L45")[the Hawking mass] \[28\]. It reduces to the Misner--Sharp mass in spherical symmetry \[12\]. The decoder needs an earlier reference and independent geometric inputs. Information conservation does not set $G$.
+The coefficient uses $R^2 = A \/ \( 4 pi \)$. This is #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L45")[the Hawking mass] \[28\]. It reduces to the Misner--Sharp mass in spherical symmetry \[12\]. The decoder needs an earlier reference and independent geometric inputs. Information conservation does not set $G$.
 
 On a standard sphere at rest in flat spacetime $x = 0$ and $y = 1$. The first channel retains the full reference and the second retains half. In (72) the spatial gradient cancels the constant term. This test explains the need for the outward rate.
 ]
@@ -2174,14 +2181,14 @@ On a standard sphere at rest in flat spacetime $x = 0$ and $y = 1$. The first ch
 
 If every directional length in the marked collar is fixed, polarization recovers the whole spatial metric. The area density $J$ and normal width $B$ on both sides are then fixed. Thus $T = 0$ and $H$ is constant in time. The lapse $N$ may depend on position and time.
 
-The raw readings can now be compared directly. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L63")[The geometric condition] gives identical settings. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L94")[The conserved reference] gives identical symmetric gains at those settings. Thus the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L101")[raw averages] in (72) agree. Calibration identifies the mass only at the last step.
+The raw readings can now be compared directly. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L63")[The geometric condition] gives identical settings. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L94")[The conserved reference] gives identical symmetric gains at those settings. Thus the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L101")[raw averages] in (72) agree. Calibration identifies the mass only at the last step.
 
 == 37.3　A test in flat vacuum
-On a Euclidean slice let $kappa_1 \, kappa_2$ be the principal curvatures of a surface. For spherical topology, the Gauss equation and Gauss--Bonnet give #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L43")[a correction to the mass]
+On a Euclidean slice let $kappa_1 \, kappa_2$ be the principal curvatures of a surface. For spherical topology, the Gauss equation and Gauss--Bonnet give #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L43")[a correction to the mass]
 
 $ m_(upright(H)) = - frac(R, 32 pi G) integral \( kappa_1 - kappa_2 \)^2 thin d A . $
 
-Given the total curvature integral, the mass #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L53")[is strictly negative] if the integral of the squared difference is positive. The trace alone leaves a shape term. The next experiment resolves two tangent directions and their cross term.
+Given the total curvature integral, the mass #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L53")[is strictly negative] if the integral of the squared difference is positive. The trace alone leaves a shape term. The next experiment resolves two tangent directions and their cross term.
 ]
 
 #pagebreak()
@@ -2226,15 +2233,15 @@ Equation (77) implies $B \( Z \, Z \) = a \( det Z \)$. Taking $Z = 0$ gives $a 
 
 $ a \( t^2 det Z \) = t^2 a \( det Z \) . $
 
-Theorem 18 fixes $a \( 1 \) = R \/ \( 2 G \)$ from round spheres and weak orbits. Let $D = upright(d i a g) \( 1 \, - 1 \)$ and write $E$ for the identity. Both $E plus.minus D$ are singular, so #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L105")[the parallelogram identity] gives
+Theorem 18 fixes $a \( 1 \) = R \/ \( 2 G \)$ from round spheres and weak orbits. Let $D = upright(d i a g) \( 1 \, - 1 \)$ and write $E$ for the identity. Both $E plus.minus D$ are singular, so #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L105")[the parallelogram identity] gives
 
 $ 0 = B \( E + D \, E + D \) + B \( E - D \, E - D \) = 2 a \( 1 \) + 2 a \( - 1 \) . $
 
-Thus $a \( k \) = k R \/ \( 2 G \)$ for either sign of curvature and at zero. Expanding $B \( Y + Z \, Y - Z \)$ proves (78). Polarization gives the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L142")[full formula] for any inputs,
+Thus $a \( k \) = k R \/ \( 2 G \)$ for either sign of curvature and at zero. Expanding $B \( Y + Z \, Y - Z \)$ proves (78). Polarization gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L142")[full formula] for any inputs,
 
 #numberedeq("79")[$ Phi \( k \, P \, Q \) = frac(R, 2 G) \( k + p_0 q_0 - p_1 q_1 - p_2 q_2 \) . $]
 
-Direct substitution proves existence and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L44")[invariance] under tangent rotations and reflections and all positive normal boosts.
+Direct substitution proves existence and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L44")[invariance] under tangent rotations and reflections and all positive normal boosts.
 ]
 
 #pagebreak()
@@ -2246,7 +2253,7 @@ Direct substitution proves existence and #link("https://github.com/beiyu252/pape
 ]
 Write the spacetime sectional curvature as $cal(K) = g \( upright(R i e m) \( e_1 \, e_2 \) e_2 \, e_1 \)$, positive on a round sphere in a positively curved spatial product. Use $T_(a b) = g \( nabla_(e_a) n \, e_b \)$ and $H_(a b) = g \( nabla_(e_a) s \, e_b \)$, so that $Y = R T \, med Z = R H$.
 
-By metric compatibility the normal part of $nabla_(e_a) e_b$ is $T_(a b) n - H_(a b) s$. Substitute this in the two iterated derivatives defining curvature. The tangential terms combine into intrinsic curvature. The remaining terms give #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L84")[the component Gauss equation].
+By metric compatibility the normal part of $nabla_(e_a) e_b$ is $T_(a b) n - H_(a b) s$. Substitute this in the two iterated derivatives defining curvature. The tangential terms combine into intrinsic curvature. The remaining terms give #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L84")[the component Gauss equation].
 
 $ cal(K) = K_(upright(i n t)) + \( T_22 T_11 - H_22 H_11 \) - \( T_12^2 - H_12^2 \) . $
 
@@ -2280,13 +2287,13 @@ If the same earlier reference $i > 0$ is transported by (61), equation (58) give
 The instrument must couple to local strain to generate these six gains. Equation (82) specifies what the receiver needs to reconstruct mass. A single constant does not predict the six new inputs.
 
 == 38.6　What the conserved reference adds
-#statement[#strong[Proposition 21 (sparse ambiguity).] At a common radius with $k = 1$, six gains alone do not identify the patch mass. Consider #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L34")[two experiments] in the triple notation.]
+#statement[#strong[Proposition 21 (sparse ambiguity).] At a common radius with $k = 1$, six gains alone do not identify the patch mass. Consider #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L34")[two experiments] in the triple notation.]
 
 $ \( i \, Y \, Z \) = #scale(x: 120%, y: 120%)[\(] 1 \/ 4 \, \( 1 \, 0 \, 0 \) \, \( 0 \, 0 \, 0 \) #scale(x: 120%, y: 120%)[\)] \, $
 
 $ \( i' \, Y' \, Z' \) = #scale(x: 120%, y: 120%)[\(] 1 \/ 2 \, \( sqrt(3) \, 1 \, 1 \) \, \( 1 \, 1 \, 1 \) #scale(x: 120%, y: 120%)[\)] . $
 
-In both cases (56) gives $s = \( 1 \/ 8 \, 1 \/ 4 \, 1 \/ 4 \)$ and $c = \( 1 \/ 4 \, 1 \/ 4 \, 1 \/ 4 \)$. The responses in (78) differ by $R \/ \( 2 G \)$. Both references are realized by the four-outcome model of Section 26. An additional #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L50")[uncoupled gain] can also determine the reference locally.
+In both cases (56) gives $s = \( 1 \/ 8 \, 1 \/ 4 \, 1 \/ 4 \)$ and $c = \( 1 \/ 4 \, 1 \/ 4 \, 1 \/ 4 \)$. The responses in (78) differ by $R \/ \( 2 G \)$. Both references are realized by the four-outcome model of Section 26. An additional #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L50")[uncoupled gain] can also determine the reference locally.
 ]
 
 #pagebreak()
@@ -2301,7 +2308,7 @@ Fix spatial markings and surfaces carried by the normal flow. Write the spatial 
 For normal evolution this excludes both expansion and shear. With a shift one must first pull back along the selected normals. Neither fixed volume nor coordinates preserving the coordinate volume element suffice.
 
 == 39.1　Compare raw instruments first
-Use (61) for the complete slice realizations and one early reference. By #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L36")[transport of gain] and Theorem 15, for every real setting $b$,
+Use (61) for the complete slice realizations and one early reference. By #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L36")[transport of gain] and Theorem 15, for every real setting $b$,
 
 $ S_t \( b \) = i \/ \( 1 + b^2 \) = S_r \( b \) . $
 
@@ -2309,7 +2316,7 @@ By polarization (83) fixes all bilinear coefficients. The area measure, radius, 
 
 $ Y_(a b) = frac(R, 2 N) thin partial_t h_t \( e_a \, e_b \) = 0 . $
 
-All six settings now agree at every patch. Equation (82) gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L78")[equality of the raw reconstructions]. Theorem 20, allowing separate calibrations at the two epochs, gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L84")[conservation on each surface]. The lapse need never be constant in time.
+All six settings now agree at every patch. Equation (82) gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L78")[equality of the raw reconstructions]. Theorem 20, allowing separate calibrations at the two epochs, gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L84")[conservation on each surface]. The lapse need never be constant in time.
 
 A clock field with a changing spatial pattern need not realize time translations of the spacetime. The comparison uses the spatial rods and adjacent patches after pullback. It needs no isometry identifying the four-dimensional metrics at different times.
 ]
@@ -2331,7 +2338,7 @@ Use an ordered family of surfaces exhausting the region under study. Write $sigm
 
 #strong[Proof.] Every feasible cost bounds every finite sum and thus the supremum. Conversely, inserting a prescribed join into a partition never decreases the sum. Combining partitions of the two parts gives the reverse inequality, proving additivity of (84). Two points give the endpoint condition.
 
-This total is invariant under #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L89")[reversal and monotone relabeling]. Its range is $\[ 0 \, oo \]$. An infinite value is not a finite physical energy. For a nonempty class $cal(A)$ specified geometrically before observing the outcome, one may further define
+This total is invariant under #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L89")[reversal and monotone relabeling]. Its range is $\[ 0 \, oo \]$. An infinite value is not a finite physical energy. For a nonempty class $cal(A)$ specified geometrically before observing the outcome, one may further define
 
 #numberedeq("85")[$ E_(*) \( t \) = inf_(sigma in cal(A)) E_sigma \( t \) . $]
 
@@ -2352,7 +2359,7 @@ A signed endpoint difference would vanish between regular centers. Adding a nonz
 
 #numberedeq("86")[$ E_sigma \( t \) = E_sigma \( r \) quad \( sigma in cal(A) \) \, #h(2em) E_(*) \( t \) = E_(*) \( r \) . $]
 
-#strong[Proof.] Section 39.1 fixes each surface value and hence each finite sum. Take the supremum and then the infimum. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53")[system theorem] needs no condition at infinity. One finite value implies the same finite value at every epoch.
+#strong[Proof.] Section 39.1 fixes each surface value and hence each finite sum. Take the supremum and then the infimum. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53")[system theorem] needs no condition at infinity. One finite value implies the same finite value at every epoch.
 
 == 39.4　When shape and speed enter
 Write $Xi_t = chevron.l k + det Y - det Z chevron.r_(A \, t)$, distinguishing this factor from the area-channel integral of (73). Suppress the sweep and leaf indices and put $lambda = R_t \/ R_r$. Equation (82) gives on each leaf
@@ -2363,7 +2370,7 @@ Set the correction to zero at a regular zero cap. Substitution of the mass in (8
 
 #numberedeq("88")[$ E_(*) \( t \) lt.eq E_(*) \( r \) + D \, #h(2em) E_(*) \( r \) lt.eq E_(*) \( t \) + D . $]
 
-Each individual sweep satisfies #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L111")[the corresponding inequalities]. These formulas avoid subtraction of infinities. Finite readings at individual leaves need not have a finite total.
+Each individual sweep satisfies #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L111")[the corresponding inequalities]. These formulas avoid subtraction of infinities. Finite readings at individual leaves need not have a finite total.
 ]
 
 #pagebreak()
@@ -2377,13 +2384,13 @@ The mass in Theorem 23 includes a geometric contribution. In the static spherica
 
 $ m \( R \) = frac(R, 2 G) \( 1 - y^2 \) \, #h(2em) d V_h = 4 pi R^2 thin d l . $
 
-Along the monotone sweep from a regular center, the constraint $d m \/ d R = 4 pi R^2 epsilon.alt$ makes the finite variation sums telescope. Taking the supremum gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L48")[the one-end identity] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L57")[the binding correction].
+Along the monotone sweep from a regular center, the constraint $d m \/ d R = 4 pi R^2 epsilon.alt$ makes the finite variation sums telescope. Taking the supremum gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L48")[the one-end identity] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L57")[the binding correction].
 
 #numberedeq("89")[$ E_sigma = integral y epsilon.alt thin d V_h \, #h(2em) E_sigma + integral \( 1 - y \) epsilon.alt thin d V_h = E_(upright(p r o p)) . $]
 
 On this branch $0 < y lt.eq 1$. The additive form remains meaningful over extended nonnegative reals. The Plummer-type example in Section 27.2 gives $a \/ \( 16 G \)$ and a positive binding correction.
 
-#strong[Convergence in space.] The noncompact cluster in (28) also fits the new calibration. Local symmetric gains stay bounded and $G m \( R \) \/ R arrow.r 0$. Yet $m \( R \) arrow.r oo$. Isotropy gives the same profile for the directional rule, so (84) #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L74")[still diverges]. A reference fixed in time cannot bound sums over arbitrarily many spatial shells.
+#strong[Convergence in space.] The noncompact cluster in (28) also fits the new calibration. Local symmetric gains stay bounded and $G m \( R \) \/ R arrow.r 0$. Yet $m \( R \) arrow.r oo$. Isotropy gives the same profile for the directional rule, so (84) #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L74")[still diverges]. A reference fixed in time cannot bound sums over arbitrarily many spatial shells.
 
 #strong[Positivity.] Every calibrated directional patch in flat vacuum reads zero even with a positive-contrast test record. Nonnegativity of the variation is a property of the aggregation rule. Strict positivity on a sweep requires a nonzero mass difference somewhere.
 
@@ -2403,7 +2410,7 @@ The angular rates are $x = v sin chi \, med y = cos chi$. The normalized intrins
 
 #numberedeq("90")[$ m \( chi \) = M sin^3 chi \, #h(2em) M = frac(a, 2 G) \( 1 + v^2 \) \, #h(2em) E_(upright(r o u n d)) = 2 M . $]
 
-The profile increases from the north pole to the equator, then falls to zero at the south pole. Equation (84) therefore #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ClosedTotal.lean#L53")[counts both hemispheres]. The signed difference of endpoint values vanishes.
+The profile increases from the north pole to the equator, then falls to zero at the south pole. Equation (84) therefore #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ClosedTotal.lean#L53")[counts both hemispheres]. The signed difference of endpoint values vanishes.
 
 On the equator the spatial normal rate vanishes. Transmit only $s = S_v$. Equation (58) gives
 
@@ -2413,7 +2420,7 @@ On the equator the spatial normal rate vanishes. Transmit only $s = S_v$. Equati
 
 #numberedeq("92")[$ s_0 / i = 1024 / 1025 \, quad s_pi / i = 1024 / 1033 \, quad E_pi - E_0 = frac(1, 128 G) . $]
 
-The sum is unchanged and the symmetric gain strictly decreases. Equation (91) recovers the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Returned.lean#L65")[mass gap] in the original example. If the scale stays fixed throughout, the speed vanishes and $E_(upright(r o u n d)) = a \/ G$ is constant.
+The sum is unchanged and the symmetric gain strictly decreases. Equation (91) recovers the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Returned.lean#L65")[mass gap] in the original example. If the scale stays fixed throughout, the speed vanishes and $E_(upright(r o u n d)) = a \/ G$ is constant.
 
 The small effect in (92) can be checked with rational arithmetic. The squared speed difference is $\( 9 - 1 \) \/ 1024$. Half enters the equatorial mass gap. Including both caps gives the full difference.
 ]
@@ -2440,7 +2447,7 @@ The normal constraint and (48) give $M_t = F_r \( a_t \)$. Combining (90) and (9
 
 #numberedeq("95")[$ lambda s_r lt.eq s_t lt.eq lambda^2 s_r \, #h(2em) lambda lt.eq 1 + v_r^2 . $]
 
-#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[The full proof] computes the right sides from the early spectrum and the specified later scale. A sign measurement is still needed to identify the direction of motion.
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[The full proof] computes the right sides from the early spectrum and the specified later scale. A sign measurement is still needed to identify the direction of motion.
 ]
 
 #pagebreak()
@@ -2456,7 +2463,7 @@ Fix the earlier spectrum. Put $c = 1 + v_r^2$ and $Delta \( b \) = 2 G F_r \( b 
 
 #numberedeq("96")[$ a_r sqrt(c) lt.eq b_(*) lt.eq a_r c \, quad exists v in bb(R) : med b \( 1 + v^2 \) = 2 G F_r \( b \) quad arrow.l.r.double quad b lt.eq b_(*) . $]
 
-#strong[Proof.] Every term of (93) is nonincreasing, so the reserve is continuous and strictly decreasing. The bounds in (48) give opposite weak signs at the endpoints. Continuity and strict monotonicity give the unique zero. When the reserve is nonnegative take $v = sqrt(Delta \( b \) \/ b)$. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Gate.lean#L70")[This proves the criterion.]
+#strong[Proof.] Every term of (93) is nonincreasing, so the reserve is continuous and strictly decreasing. The bounds in (48) give opposite weak signs at the endpoints. Continuity and strict monotonicity give the unique zero. When the reserve is nonnegative take $v = sqrt(Delta \( b \) \/ b)$. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Gate.lean#L70")[This proves the criterion.]
 
 #graphic("figures/gate.svg")[Figure 10　Initial c = 4. Symmetric fractions for massless particles, an intermediate momentum and cold dust reach one at different scales.]
 
@@ -2511,7 +2518,7 @@ Both profiles therefore increase to the equator and decrease to zero. For this s
 
 #graphic("figures/shear.svg")[Figure 11　Coincident volume records and distinct masses. On the right the static term is removed and the result divided by squared amplitude.]
 
-This holds for every admissible amplitude. To supplement the volume record, the two inputs in (100) suffice to #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L78")[recover every sphere].
+This holds for every admissible amplitude. To supplement the volume record, the two inputs in (100) suffice to #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L79")[recover every sphere].
 ]
 
 #pagebreak()
@@ -2529,7 +2536,7 @@ Put $cal(D) = e_1$, $alpha = dot(X) \/ X$, $beta = dot(R) \/ R$ and $h = Q \/ R$
 
 $ K = frac(1 - Q^2, R^2) \, quad L = - frac(cal(D) Q, R) \, quad u = dot.double(X) / X \, quad v = dot.double(R) / R . $
 
-For example, $\[ e_0 \, e_1 \] = - alpha e_1$ and $\[ e_1 \, e_2 \] = - h e_2$. The brackets, zero torsion and metric compatibility uniquely determine #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Chart.lean#L85")[the connection]. Directional derivatives of the connection retain $cal(D) alpha \, cal(D) beta$.
+For example, $\[ e_0 \, e_1 \] = - alpha e_1$ and $\[ e_1 \, e_2 \] = - h e_2$. The brackets, zero torsion and metric compatibility uniquely determine #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Chart.lean#L87")[the connection]. Directional derivatives of the connection retain $cal(D) alpha \, cal(D) beta$.
 
 Denote the normalized stress by $hat(T) = 8 pi G T$. Write $rho \, j \, p \, q$ for its $00 \, 01 \, 11 \, 22$ components, with both frame indices lowered. Contraction of the curvature gives
 
@@ -2539,7 +2546,7 @@ Denote the normalized stress by $hat(T) = 8 pi G T$. Write $rho \, j \, p \, q$ 
 
 The azimuthal pressure equals $q$, and the other independent components vanish. In particular the tangential sectional curvature is $K + beta^2$. Equation (80) thus yields the mass used in (101).
 
-In general $j$ does not vanish. It is #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Components.lean#L91")[an internal momentum component]. Setting it to zero at the outset would exclude this example.
+In general $j$ does not vanish. It is #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Components.lean#L93")[an internal momentum component]. Setting it to zero at the outset would exclude this example.
 ]
 
 #pagebreak()
@@ -2553,7 +2560,7 @@ Set $z = sin^2 chi$, $b = f z$, $P \( b \) = \( 1 + b \)^2 \( 1 + 3 b \)$ and $P
 
 #numberedeq("105")[$ K = frac(P^2 - f P_1 \( P + 1 \), a^2 w^2) \, #h(2em) L = frac(w \[ P - 2 f \( 1 - z \) P' \], a^2) . $]
 
-Also $j = - 2 dot(f) sin chi cos chi \( 5 + 9 b \) \/ a$. Write $Z = cos chi$, so $d Z = - sin chi thin d chi$. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Poles.lean#L41")[The polar factorization] shows that $X^2 - a^2 w^2$ and $p - q$ both contain the factor $z$, while $j$ contains $sin chi$.
+Also $j = - 2 dot(f) sin chi cos chi \( 5 + 9 b \) \/ a$. Write $Z = cos chi$, so $d Z = - sin chi thin d chi$. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Poles.lean#L43")[The polar factorization] shows that $X^2 - a^2 w^2$ and $p - q$ both contain the factor $z$, while $j$ contains $sin chi$.
 
 The spatial metric is a smooth multiple of the unit round metric plus a smooth multiple of $d Z^2$. The same decomposition handles the anisotropic stress and flux. The remaining coefficients are smooth global functions with only nonzero powers of $a \, w$ in denominators.
 
@@ -2561,7 +2568,7 @@ For (98) interval estimates give $17 \/ 20 lt.eq K \, L lt.eq 23 \/ 20$, $\| alp
 
 #numberedeq("106")[$ rho gt.eq 5 \/ 2 \, #h(2em) \| j \| lt.eq 1 \/ 10 \, #h(2em) - 5 \/ 4 lt.eq p \, q lt.eq - 3 \/ 4 . $]
 
-Normalize two nonzero future causal vectors to $\( 1 \, upright(bold(x)) \)$ and $\( 1 \, upright(bold(y)) \)$. The spatial bilinear term has magnitude at most $5 \/ 4$ and the combined flux terms at most $1 \/ 5$. The stress pairing is strictly positive, satisfying #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Material.lean#L51")[the strict dominant energy test].
+Normalize two nonzero future causal vectors to $\( 1 \, upright(bold(x)) \)$ and $\( 1 \, upright(bold(y)) \)$. The spatial bilinear term has magnitude at most $5 \/ 4$ and the combined flux terms at most $1 \/ 5$. The stress pairing is strictly positive, satisfying #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Material.lean#L51")[the strict dominant energy test].
 ]
 
 #pagebreak()
@@ -2581,7 +2588,7 @@ By (106) the temporal coefficient is at least $1 \/ 2$ and the spatial ones at l
 
 #numberedeq("108")[$ 8 pi G cal(L)_m = - 1 / 2 g^(mu nu) M_(a b) \( phi.alt \) partial_mu phi.alt^a partial_nu phi.alt^b - V \( phi.alt \) . $]
 
-Evaluate at the identity map with $g = g_0$. Since $1 / 2 upright(t r)_g M + V = 2$, the variational stress is exactly $M - 2 g = hat(T)_0$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Divergence.lean#L58")[algebraic identity] holds in any frame.
+Evaluate at the identity map with $g = g_0$. Since $1 / 2 upright(t r)_g M + V = 2$, the variational stress is exactly $M - 2 g = hat(T)_0$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Divergence.lean#L58")[algebraic identity] holds in any frame.
 
 The couplings depend on field values. In the variation keep the target functions fixed and vary the spacetime metric and fields independently. No external driver is present. The reconstruction makes no claim that this material occurs in nature or that its solution is stable.
 ]
@@ -2603,14 +2610,14 @@ Substitution of (107) makes both angular components vanish. The remaining compon
 
 #numberedeq("110")[$ cal(E)_1 = - dot(j) + cal(D) p - 2 \( alpha + beta \) j + 2 h \( p - q \) . $]
 
-Differentiate (98)--(105) and use $\[ partial_t \, cal(D) \] = - alpha cal(D)$. Both right sides vanish identically. Lean differentiates the functions and checks #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Equations.lean#L25")[both cancellations] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L58")[the lowered field equations]. An independent program recomputes them in coordinates. No vanishing stress divergence is supplied as an input.
+Differentiate (98)--(105) and use $\[ partial_t \, cal(D) \] = - alpha cal(D)$. Both right sides vanish identically. Lean differentiates the functions and checks #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Equations.lean#L27")[both cancellations] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60")[the lowered field equations]. An independent program recomputes them in coordinates. No vanishing stress divergence is supplied as an input.
 
 == 41.6　An identifiability bound
 #statement[#strong[Theorem 27 (shear on one history).] For the spherical sweep of (97), any prediction $b_t$ based only on conserved tags, the current spatial metric, volume scale and its speed incurs at least the following error at one of the two observations.]
 
 #numberedeq("111")[$ max { \| b_0 - E_0 \| \, \| b_pi - E_pi \| } gt.eq 4 epsilon.alt^2 \/ G . $]
 
-#strong[Proof.] Equal inputs give equal predictions. Apply #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L64")[the triangle inequality] to (102). By (99), adding the full volume history labeled by relative time still leaves the inputs equal.
+#strong[Proof.] Equal inputs give equal predictions. Apply #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L65")[the triangle inequality] to (102). By (99), adding the full volume history labeled by relative time still leaves the inputs equal.
 ]
 
 #pagebreak()
@@ -2629,7 +2636,7 @@ Only the area along the sweep remains to be studied. Write $chi$ for polar dista
 Along each direction $partial_r chi gt.eq 1 \/ 2$ and the endpoints remain $0 \, pi$. Each ray is covered exactly once. Every regular leaf is a smooth embedded two-sphere. The function $u$ is the height on the unit two-sphere, smooth also at the poles.
 
 == 42.1　Computing the area
-At fixed $r$ put $s = sin chi$. Dividing the induced metric by $a^2$ gives diagonal entries $chi_u^2 + s^2 \/ \( 1 - u^2 \)$ and $s^2 \( 1 - u^2 \)$ with zero cross term. Thus #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Corrugation.lean#L48")[the area ratio] is
+At fixed $r$ put $s = sin chi$. Dividing the induced metric by $a^2$ gives diagonal entries $chi_u^2 + s^2 \/ \( 1 - u^2 \)$ and $s^2 \( 1 - u^2 \)$ with zero cross term. Thus #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Corrugation.lean#L48")[the area ratio] is
 
 #numberedeq("114")[$ B_omega \( r \) = frac(A, 4 pi a^2) = 1 / 2 integral_(- 1)^1 s sqrt(s^2 + \( 1 - u^2 \) chi_u^2) thin d u . $]
 
@@ -2651,7 +2658,7 @@ Without deformation $B_0 \( r \) = sin^2 r$. The two endpoint areas vanish at ev
 
 $ 1 / 3 + frac(sin \( 2 omega \), 2 omega) gt.eq 1 / 4 . $
 
-Include the prefactor in (114). The partition consisting of the two endpoints and the middle leaf then gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Width.lean#L66")[the lower bound on the total] by (112).
+Include the prefactor in (114). The partition consisting of the two endpoints and the middle leaf then gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Width.lean#L66")[the lower bound on the total] by (112).
 
 #graphic("figures/sweep.svg")[Figure 12　Two sweeps in the same round space. Polar angle against height on the left and normalized area along each sweep on the right.]
 
@@ -2671,9 +2678,9 @@ Consider sweeps by spheres starting and ending at zero area. Require that the cl
 
 #numberedeq("116")[$ E_(*) = frac(a \( 1 + v^2 \), G) = frac(a i, G S_v) . $]
 
-#strong[Proof.] At the specified leaf the mass is at least $M$. The three-point partition bounds each variation below by $2 M$. The round sweep attains it by (90). Finally apply (91). This is a #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L25")[sufficient area criterion].
+#strong[Proof.] At the specified leaf the mass is at least $M$. The three-point partition bounds each variation below by $2 M$. The round sweep attains it by (90). Finally apply (91). This is a #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L25")[sufficient area criterion].
 
-Take the paths in (113) with $omega = 0$ and all $omega gt.eq 64$. Equation (115) directly verifies #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L46")[the test for every sweep]. The infimum in this class is finite and attained, while the supremum is infinite. Its #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[particle forecast] remains (94).
+Take the paths in (113) with $omega = 0$ and all $omega gt.eq 64$. Equation (115) directly verifies #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L46")[the test for every sweep]. The infimum in this class is finite and attained, while the supremum is infinite. Its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[particle forecast] remains (94).
 
 == 42.4　Limits of the example
 The area test is not imposed on arbitrary spaces. Equation (116) neither establishes the required sweep class on every topology nor identifies sweep minimization with optimization over reference isometric embeddings \[33\].
@@ -2690,13 +2697,13 @@ Different paths can use different normal frames. Normal boosts leave the patch r
 Replacing an operator rate with its mean in (56) can discard fluctuations. Distinguish a rate acting within the same preparation from a multiplier supplied by an independent copy. Both experiments can conserve the sum while their components differ substantially.
 
 == 43.1　A rate acting on the same score
-Let $X$ act real-linearly on scores. At gain $lambda$ constrain the control arm to the graph. One implementation for a self-adjoint rate $V$ uses #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L34")[the Jordan product].
+Let $X$ act real-linearly on scores. At gain $lambda$ constrain the control arm to the graph. One implementation for a self-adjoint rate $V$ uses #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L34")[the Jordan product].
 
 #numberedeq("117")[$ W_lambda = { \( A \, lambda X A \) } \, #h(2em) X A = \( V A + A V \) \/ 2 . $]
 
 Apply the two optimizations of (55) with $W_lambda$ as template set. A closed graph in a Hilbert realization is the fixed space of orthogonal reflection in it. For the general case, taking the suprema and infima over the original graph still gives the split.
 
-#statement[#strong[Theorem 30 (graph conservation).] Under the slice condition the sums agree for arbitrary choices of rate operators and gains. In particular, two #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L41")[unitary transformations] can use noncommuting rate operators.]
+#statement[#strong[Theorem 30 (graph conservation).] Under the slice condition the sums agree for arbitrary choices of rate operators and gains. In particular, two #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L41")[unitary transformations] can use noncommuting rate operators.]
 
 #strong[Proof.] The residual translation argument in Theorem 15 works for every additive subgroup. Equation (62) gives slice independence. Take a dense linear realization $j$ with $Q \( A \) = norm(j A)^2$ and $L \( A \) = chevron.l d \, j A chevron.r$, so $I = norm(d)^2 \/ 2$. Completing squares yields
 
@@ -2723,7 +2730,7 @@ $ lambda^2 norm(T d)^2 lt.eq \( 1 + lambda^2 norm(T)^2 \) #scale(x: 120%, y: 120
 Taking the infimum gives the lower bound. This moment weights the rate by the preparation contrast vector $d$.
 
 == 43.3　Without a uniform operator norm
-Suppose $d = j b$ and there is a vector $h$ satisfying $chevron.l j X b \, j X A chevron.r = chevron.l h \, j A chevron.r$ for all scores in the domain. Put $M = norm(j X b)^2 \/ 2$. A second pair of #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L35")[finite-gain bounds] is
+Suppose $d = j b$ and there is a vector $h$ satisfying $chevron.l j X b \, j X A chevron.r = chevron.l h \, j A chevron.r$ for all scores in the domain. Put $M = norm(j X b)^2 \/ 2$. A second pair of #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L35")[finite-gain bounds] is
 
 #numberedeq("120")[$ M - lambda^2 norm(h)^2 \/ 2 lt.eq q_X \( lambda \) lt.eq M . $]
 
@@ -2733,7 +2740,7 @@ $ norm(d - j A)^2 + lambda^2 norm(j X A)^2 - 2 lambda^2 M + lambda^4 norm(h)^2 $
 
 $ = norm(d - j A - lambda^2 h)^2 + lambda^2 norm(j X b - j X A)^2 . $
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L25")[domain condition] need not hold for an arbitrary unbounded rate.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L25")[domain condition] need not hold for an arbitrary unbounded rate.
 ]
 
 #pagebreak()
@@ -2747,7 +2754,7 @@ First keep the area radius classical. Extend the calibration of (70) by an indep
 
 $ F \( 0 \, 0 \) + B \( w \, w \) = F \( norm(w) \/ norm(d) \, norm(w) \/ norm(d) \) . $
 
-For $i = I > 0$, #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Polarization.lean#L49")[polarization] by sums and differences gives uniquely
+For $i = I > 0$, #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Polarization.lean#L49")[polarization] by sums and differences gives uniquely
 
 $ B \( u \, v \) = frac(R, 2 G) frac(chevron.l u \, v chevron.r, norm(d)^2) . $
 
@@ -2755,7 +2762,7 @@ Let $T \, W$ act in the temporal and spatial channels. Take $u = T d + W d \, me
 
 #numberedeq("121")[$ m_d = frac(R, 2 G) (1 + frac(M_T - M_W, i)) = lim_(lambda arrow.r 0) hat(m)_lambda . $]
 
-In $hat(m)_lambda$ replace the two limiting moments by the observable statistics $q_T \, q_W$ from (119). With $b = R lambda^2 \/ \( 2 G i \)$, subtraction of the two pairs of bounds gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumSurface.lean#L43")[the deterministic interval].
+In $hat(m)_lambda$ replace the two limiting moments by the observable statistics $q_T \, q_W$ from (119). With $b = R lambda^2 \/ \( 2 G i \)$, subtraction of the two pairs of bounds gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumSurface.lean#L43")[the deterministic interval].
 
 #numberedeq("122")[$ hat(m)_lambda - b norm(W)^2 q_W lt.eq m_d lt.eq hat(m)_lambda + b norm(T)^2 q_T . $]
 
@@ -2769,7 +2776,7 @@ The interval covers bias due to finite gain. Sampling error requires separate an
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == 43.5　An independent copy and a qubit blind spot
 ]
-Use a separate rate sample $V$ and multiply only the control score by it. Put $m = bb(E) \( V^2 \)$. The quadratic cost admits the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Independent.lean#L24")[factorization]
+Use a separate rate sample $V$ and multiply only the control score by it. Put $m = bb(E) \( V^2 \)$. The quadratic cost admits the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Independent.lean#L24")[factorization]
 
 $ bb(E) thin Q \( V B \) = m Q \( B \) . $
 
@@ -2783,7 +2790,7 @@ The last equality requires $lambda eq.not 0$ and a transported $i = I > 0$. Even
 
 #graphic("figures/spinrate.svg")[Figure 13　Both sums are one half. At unit gain the two symmetric readings are one half and one quarter.]
 
-The difference is verified with #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Contrast.lean#L89")[explicit complex matrices].
+The difference is verified with #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Contrast.lean#L89")[explicit complex matrices].
 ]
 
 #pagebreak()
@@ -2803,10 +2810,10 @@ This second moment supplies the independent control cost. Prepare the quantum co
 
 #numberedeq("125")[$ frac(b, 2 G) \[ 1 + m \( U \) - m \( V \) \] = frac(omega \( B^(*) \( 1 + U^2 - V^2 \) B \), 2 G) . $]
 
-#strong[Proof.] Even when $U V eq.not V U$, the mean of $\( U + V \) \( U - V \)$ and its reverse is $U^2 - V^2$. Theorem 18 fixes the offset and coefficient. The two moments #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumProbe.lean#L67")[are recovered exactly] from the symmetric gains on independent copies.
+#strong[Proof.] Even when $U V eq.not V U$, the mean of $\( U + V \) \( U - V \)$ and its reverse is $U^2 - V^2$. Theorem 18 fixes the offset and coefficient. The two moments #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumProbe.lean#L67")[are recovered exactly] from the symmetric gains on independent copies.
 
 == 43.7　Order can affect the result
-Take $rho = \( 1 + Z \/ 2 \) \/ 2$, $B = 2 + Z$ and $V = X$. The numerator of (124) is $7$. Reversing the order gives $upright(t r) \( rho X B^2 X \) = 3$. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Ordering.lean#L32")[The two values] differ by four. This observable consequence prevents any claim that conservation of the sum uniquely selects a quantum ordering.
+Take $rho = \( 1 + Z \/ 2 \) \/ 2$, $B = 2 + Z$ and $V = X$. The numerator of (124) is $7$. Reversing the order gives $upright(t r) \( rho X B^2 X \) = 3$. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Ordering.lean#L32")[The two values] differ by four. This observable consequence prevents any claim that conservation of the sum uniquely selects a quantum ordering.
 ]
 
 #pagebreak()
@@ -2820,17 +2827,17 @@ Represent the two directional rates by self-adjoint triples $Y \, Z$. Measure th
 
 $ cal(Q) \( Y \) = Y_0^2 - Y_1^2 - Y_2^2 \, #h(2em) macron(k) = omega \( B^(*) hat(k) B \) \/ b . $
 
-Write $s \, c$ for the two triples of symmetric readings at the same nonzero gain. Decoding componentwise by (81) and (123) yields #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102")[the ordered moment formula].
+Write $s \, c$ for the two triples of symmetric readings at the same nonzero gain. Decoding componentwise by (81) and (123) yields #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102")[the ordered moment formula].
 
 #numberedeq("126")[$ m = frac(b, 2 G) [macron(k) + frac(d_i \( s \) - d_i \( c \), lambda^2)] = frac(omega #scale(x: 120%, y: 120%)[\(] B^(*) \( hat(k) + cal(Q) \( Y \) - cal(Q) \( Z \) \) B #scale(x: 120%, y: 120%)[\)], 2 G) . $]
 
-Denote the bracket by $Xi$. This gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93")[the scale relation]
+Denote the bracket by $Xi$. This gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93")[the scale relation]
 
 $ m_t - b_t / b_r m_r = frac(b_t, 2 G) \( Xi_t - Xi_r \) . $
 
 #statement[#strong[Theorem 34 (quantum static implication).] In a common history algebra let directional length observables separate spatial records. Use fixed functions of the record for the filter, intrinsic and spatial settings. The time branch depends on the record and its derivative and vanishes at zero derivative. If each length observable is fixed and the slice condition holds, (126) is constant at each location. Ordered variations and their infimum over a fixed class are constant too.]
 
-#strong[Proof.] Separation fixes the record. Its derivative vanishes. Reference transport fixes all six #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56")[raw statistics]. Apply (126), then #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75")[aggregate].
+#strong[Proof.] Separation fixes the record. Its derivative vanishes. Reference transport fixes all six #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56")[raw statistics]. Apply (126), then #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75")[aggregate].
 
 Fixed mean lengths can hide changes in higher moments. Noncommuting filters also require an order. The theorem imposes rigidity on the observables themselves, which is stronger than constancy of selected macroscopic averages.
 ]
@@ -2856,7 +2863,7 @@ Complete data are thus required to determine the probability law of the history.
 
 #numberedeq("128")[$ p \( \( X - j B \)^2 \) < delta #h(2em) upright("for every state ") p . $]
 
-In (66) the approximating score can depend on the state. Equation (128) reverses the quantifiers. We prove this #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31")[stronger conclusion] below.
+In (66) the approximating score can depend on the state. Equation (128) reverses the quantifiers. We prove this #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31")[stronger conclusion] below.
 
 The history algebra must be specified independently. Defining histories to contain only slice-accessible data would make (127) impossible to falsify. One can include correlation measurements at separated times in the original list of experiments.
 ]
@@ -2872,7 +2879,7 @@ In the real vector space $V = frak(A)_(upright(s a))$, let $e$ denote the unit. 
 
 #numberedeq("129")[$ W \( X \, s \) quad arrow.l.r.double quad s e + X in C \, quad s e - X in C . $]
 
-Each self-adjoint reading needs some finite bound. In a unital $C^(*)$ algebra use $s = norm(X)$. Continuous functional calculus expresses both $s e plus.minus X$ as positive squares $Y^(*) Y$. Filtering preserves positivity. Lean #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L18")[uses functional calculus directly].
+Each self-adjoint reading needs some finite bound. In a unital $C^(*)$ algebra use $s = norm(X)$. Continuous functional calculus expresses both $s e plus.minus X$ as positive squares $Y^(*) Y$. Filtering preserves positivity. Lean #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L18")[uses functional calculus directly].
 
 Bounded functions can probe unbounded fields. Reconstructing an unbounded operator still needs spectral and domain information. Equation (129) places no finiteness condition on spatial volume, shell count or total energy.
 
@@ -2882,7 +2889,7 @@ $ 0 lt.eq p #scale(x: 120%, y: 120%)[\(] \( s e - X \) \( s e + X \) \( s e - X 
 
 $ = 2 s thin \[ s^2 - p \( X^2 \) \] . $
 
-From $p \( \( X - p \( X \) e \)^2 \) gt.eq 0$ we obtain #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L17")[a uniform bound] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L57")[the variance bound]
+From $p \( \( X - p \( X \) e \)^2 \) gt.eq 0$ we obtain #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L17")[a uniform bound] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L57")[the variance bound]
 
 #numberedeq("130")[$ p \( X \)^2 lt.eq p \( X^2 \) lt.eq s^2 . $]
 
@@ -2898,7 +2905,7 @@ Quantifying over all filters makes the test stable under further filtering. The 
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == 44.3　One pair witnessing a failure of approximation
 ]
-#statement[#strong[Theorem 36 (minimax witness).] Suppose every self-adjoint reading admits a finite bound in (129). For fixed $X$ and $r > 0$ the following three statements #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62")[are equivalent].]
+#statement[#strong[Theorem 36 (minimax witness).] Suppose every self-adjoint reading admits a finite bound in (129). For fixed $X$ and $r > 0$ the following three statements #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62")[are equivalent].]
 
 #numberedeq("131")[$ forall B \, med exists p : quad p \( \( X - j B \)^2 \) gt.eq r^2 . $]
 
@@ -2930,7 +2937,7 @@ The subspace in (134) contains the negatives of its vectors, so $f$ vanishes on 
 
 #numberedeq("135")[$ p \( y \) = 2 f \( 0 \, y \) \, quad q \( y \) = 2 f \( y \, 0 \) \, #h(2em) p \( X \) - q \( X \) = 2 r . $]
 
-Both states are normalized since $e in U$. Positivity and projection to the self-adjoint part let them #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/PairStates.lean#L20")[extend to the algebra]. They agree on $U$, proving (132).
+Both states are normalized since $e in U$. Positivity and projection to the self-adjoint part let them #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/PairStates.lean#L20")[extend to the algebra]. They agree on $U$, proving (132).
 
 Put $m = \( p + q \) \/ 2$ and $Y = X - j B$. By (130) and the two-square inequality,
 
@@ -2944,7 +2951,7 @@ This gives (133), which implies (131) immediately and completes the proof of The
 
 #numberedeq("136")[$ I_(upright(h i s t o r y)) gt.eq frac(r^2, 2 L^2) \, #h(2em) I_(upright(s l i c e)) = 0 . $]
 
-This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Visible.lean#L58")[lower bound on loss] holds for arbitrary choices of the two rates.
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Visible.lean#L58")[lower bound on loss] holds for arbitrary choices of the two rates.
 
 #strong[Sharpness.] Take two outcomes with readings $L \, - L$. Each preparation is concentrated on one outcome. Only constants are accessible on the slice. Then $r = L$, the full gain is $1 \/ 2$ and (136) is attained.
 ]
@@ -2968,7 +2975,7 @@ Suppose further that each history reading $X$ is recovered in expectation by one
 
 Then (127) holds. In the setting of Theorem 35, conservation for all preparations follows.
 
-#strong[Proof.] The states agree initially. Equation (137) #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L38")[propagates] their agreement by induction. Uniqueness of the limit in (138) gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L52")[identifiability]. Apply Theorem 35.
+#strong[Proof.] The states agree initially. Equation (137) #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L38")[propagates] their agreement by induction. Uniqueness of the limit in (138) gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L52")[identifiability]. Apply Theorem 35.
 
 The updates can change at every stage. Inputs may include correlations of arbitrary order. The criterion applies to models with local propagation or a convergent truncation scheme. Closing an approximate system on finitely many moments need not give (138).
 
@@ -2990,11 +2997,11 @@ In finite dimensions a self-adjoint matrix basis turns each prescribed unitary s
 
 With the local calibration and scan rules of Sections 38--39, the classical geometry obeys the static and moving conclusions of (86)--(88) as applicable. With the independent geometry copy, positive filter weights and nonzero detector gain of Sections 43.6--43.8, the quantum readings obey (126) and the two conclusions following it.
 
-#strong[Proof.] Theorems 35 and 15 give equality in (139). Take a separating score $X$ with a positive bound $L$. Use the trial score of the first part of (136) with $r$ equal to half the expectation gap. This gives strictly positive #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Anchor.lean#L23")[gain]. Identical states give zero.
+#strong[Proof.] Theorems 35 and 15 give equality in (139). Take a separating score $X$ with a positive bound $L$. Use the trial score of the first part of (136) with $r$ equal to half the expectation gap. This gives strictly positive #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Anchor.lean#L23")[gain]. Identical states give zero.
 
-For classical geometry the two calibrations need only pass the same independent tests. Equation (128) applies in the pooled state, and (139) supplies the denominator for inversion. Theorem 23 gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46")[the static result] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56")[the dynamic bounds].
+For classical geometry the two calibrations need only pass the same independent tests. Equation (128) applies in the pooled state, and (139) supplies the denominator for inversion. Theorem 23 gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46")[the static result] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56")[the dynamic bounds].
 
-The quantum branch keeps the filter order. Invert the independent-copy moments with the same reference and apply Theorem 34 for #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75")[the static total] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L87")[the moving correction].
+The quantum branch keeps the filter order. Invert the independent-copy moments with the same reference and apply Theorem 34 for #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75")[the static total] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L87")[the moving correction].
 
 The label preparations supply a positive reference. It ensures neither strictly positive mass nor a finite global total.
 
@@ -3013,13 +3020,13 @@ Fix spatial labels and normal proper time $tau$. Give the reference metric $h_0$
 
 #numberedeq("140")[$ h_tau = a \( tau \)^2 h_0 \, quad a > 0 \, quad v = frac(d a, d tau) \, quad R = a R_0 \, quad R thin partial_tau log \( a ell_0 \) = R_0 v . $]
 
-On a fixed leaf the normalized area measure is unchanged. Gaussian curvature is divided by $a^2$ and the outward shape operator by $a$, keeping the dimensionless $k \, Z$ fixed. Each tangential rod in (140) has the same #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L22")[temporal rate], giving $Y = R_0 v thin upright(bold(1))$.
+On a fixed leaf the normalized area measure is unchanged. Gaussian curvature is divided by $a^2$ and the outward shape operator by $a$, keeping the dimensionless $k \, Z$ fixed. Each tangential rod in (140) has the same #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L22")[temporal rate], giving $Y = R_0 v thin upright(bold(1))$.
 
 With $chevron.l dot.op chevron.r_0$ denoting the reference area average, (82) gives two time-independent coefficients
 
 #numberedeq("141")[$ A = frac(R_0, 2 G) chevron.l k - det Z chevron.r_0 \, #h(2em) B = frac(R_0^3, 2 G) \, #h(2em) m = a \( A + v^2 B \) . $]
 
-Here $A \, B$ vary over the leaves. The first term contains the reference geometry. The second comes from the rate. Equation (141) can be #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L73")[measured independently] using the earlier reference and six current symmetric gains.
+Here $A \, B$ vary over the leaves. The first term contains the reference geometry. The second comes from the rate. Equation (141) can be #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L73")[measured independently] using the earlier reference and six current symmetric gains.
 
 This kinematic condition restricts the deformation. A prescribed $a \( tau \)$ and matter model need not jointly solve the gravitational equations.
 ]
@@ -3045,7 +3052,7 @@ $ omega \( F_a^(*) \( hat(k) + cal(Q) \( Y \) - cal(Q) \( Z \) \) F_a \) $
 
 $ = a [omega \( F^(*) \( hat(k) - cal(Q) \( Z \) \) F \) + v^2 omega \( F^(*) L^2 F \)] . $
 
-Thus $m = a \( A + v^2 B \)$ once again. The calculation never moves $F$ past $L$ or a directional observable. The six independent-copy gains of (123) #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledQuantum.lean#L88")[recover this value].
+Thus $m = a \( A + v^2 B \)$ once again. The calculation never moves $F$ past $L$ or a directional observable. The six independent-copy gains of (123) #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledQuantum.lean#L88")[recover this value].
 
 Taking a scalar filter $F = sqrt(R_0) thin upright(bold(1))$ and area averaging as the state gives (141). In general $B$ can differ from $omega \( L \)^3 \/ \( 2 G \)$.
 
@@ -3068,11 +3075,11 @@ Fix a family of comoving sweeps. Use zero coefficients at regular zero ends. Den
 
 #numberedeq("145")[$ E_sigma \( tau \) = a \( tau \) H_sigma \( v^2 \) \, #h(2em) E_(*) \( tau \) = a \( tau \) H \( v^2 \) . $]
 
-#strong[Proof.] For every finite partition, first express the calibrated masses in terms of six gains. Equation (141) or (143) factors the constant $a > 0$ out of each absolute value. Take the supremum, then the infimum. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33")[Classical] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47")[quantum] proofs both derive the reference from identifiability.
+#strong[Proof.] For every finite partition, first express the calibrated masses in terms of six gains. Equation (141) or (143) factors the constant $a > 0$ out of each absolute value. Take the supremum, then the infimum. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33")[Classical] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47")[quantum] proofs both derive the reference from identifiability.
 
 At equal absolute speeds $a_r E_(*) \( t \) = a_t E_(*) \( r \)$, even between expansion and contraction. With every direction fixed, $v = 0$ and $a$ is constant. Equation (145) then gives static conservation.
 
-Combine two inputs on a fixed sweep. The triangle inequality shows that $H_sigma$ #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L46")[is convex]. An infimum need not preserve convexity. With $D = sup_sigma upright(V a r)_sigma B_sigma$ we still have #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L59")[two-sided control]
+Combine two inputs on a fixed sweep. The triangle inequality shows that $H_sigma$ #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L46")[is convex]. An infimum need not preserve convexity. With $D = sup_sigma upright(V a r)_sigma B_sigma$ we still have #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L59")[two-sided control]
 
 #numberedeq("146")[$ H \( p \) lt.eq H \( q \) + \| p - q \| D \, #h(2em) H \( q \) lt.eq H \( p \) + \| p - q \| D . $]
 
@@ -3094,7 +3101,7 @@ The function $H$ in (145) depends on the whole space. Two totals generally do no
 
 #numberedeq("147")[$ m_3 = frac(a_3, q_2 - q_1) [\( q_2 - q_3 \) m_1 / a_1 + \( q_3 - q_1 \) m_2 / a_2] . $]
 
-#strong[Proof.] Each surface satisfies $m_j \/ a_j = A + q_j B$. Substitute the first two values in (147). The normalized weights sum to one and their weighted squared speed equals $q_3$. Apply the original variation and selection rules to this predicted profile for the third #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ReadScale.lean#L55")[global result].
+#strong[Proof.] Each surface satisfies $m_j \/ a_j = A + q_j B$. Substitute the first two values in (147). The normalized weights sum to one and their weighted squared speed equals $q_3$. Apply the original variation and selection rules to this predicted profile for the third #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ReadScale.lean#L55")[global result].
 
 The forecast does not use the third symmetric gains or require all three masses as inputs. Fresh gains and the same reference give an independent check. A disagreement indicates a failure of at least one condition, such as changed leaf labels or additional shear.
 
@@ -3116,13 +3123,13 @@ Fix a sweep and suppress its index. Take any two distinct real numbers $p \, q$.
 
 #numberedeq("148")[$ H_sigma \( p \) \, H_sigma \( q \) < oo quad arrow.l.r.double quad upright(V a r) thin A \, upright(V a r) thin B < oo . $]
 
-#strong[Proof.] For a real constant $c$ the partition definition gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L21")[homogeneity] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L98")[the triangle inequality]
+#strong[Proof.] For a real constant $c$ the partition definition gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L21")[homogeneity] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L98")[the triangle inequality]
 
 $ upright(V a r) \( c f \) = \| c \| thin upright(V a r) \( f \) \, #h(2em) upright(V a r) \( f + g \) lt.eq upright(V a r) \( f \) + upright(V a r) \( g \) . $
 
 Given two finite values, subtract the normalized profiles. This gives finite variation of $\( p - q \) B$. Since $p eq.not q$, the profile $B$ has finite variation. Subtraction then gives the same for $A$. The converse is immediate and gives finiteness at every finite input.
 
-If the reference areal radius is unbounded on the sweep, $B$ in (141) is unbounded. Comparing with one fixed point shows that #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L32")[its total variation is infinite]. Hence
+If the reference areal radius is unbounded on the sweep, $B$ in (141) is unbounded. Comparing with one fixed point shows that #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L32")[its total variation is infinite]. Hence
 
 #numberedeq("149")[$ E_sigma \( t \) \, E_sigma \( u \) < oo quad arrow.r.double quad v_t^2 = v_u^2 . $]
 
@@ -3179,7 +3186,7 @@ Here $A \( s \)$ is the area at signed distance. Substitution in (151) gives
 
 #strong[Proof.] The intermediate value theorem gives a leaf enclosing half the volume. Equation (152) forces its normalized area to be at least one. Apply Proposition 29.
 
-Lean verifies #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L23")[the angular constant], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L36")[the directional mean] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79")[the area implication and minimization]. The next section specifies the geometric data used for the path estimate and limits.
+Lean verifies #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L23")[the angular constant], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L36")[the directional mean] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79")[the area implication and minimization]. The next section specifies the geometric data used for the path estimate and limits.
 ]
 
 #pagebreak()
@@ -3193,19 +3200,19 @@ Measure lengths in units of the sphere radius and write $b = A \/ \( 4 pi a^2 \)
 
 $ \| Q_0 - P_0 \| = P_0 + Q_0 - 2 P_0 Q_0 . $
 
-Both means equal $z$. Independence gives product mean $z^2$. We can therefore #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/EndpointLaw.lean#L35")[integrate this identity]. Write $t in \[ 0 \, 1 \]$ for the parameter along each arc and $F_n \( t \)$ for the smooth approximating reading.
+Both means equal $z$. Independence gives product mean $z^2$. We can therefore #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/EndpointLaw.lean#L35")[integrate this identity]. Write $t in \[ 0 \, 1 \]$ for the parameter along each arc and $F_n \( t \)$ for the smooth approximating reading.
 
 Let $A_0 \( s \)$ be normalized parallel area. Let $nu$ have probability density $eta'$ and let $r_n$ denote tube widths tending to zero. At every fixed arc parameter, rotation invariance and change of variables give
 
 #numberedeq("154")[$ g_n = integral A_0 \( r_n u \) thin d nu \( u \) \, #h(2em) bb(E) \| partial_t F_n \( t \) \| = pi / 2 thin 1 / 2 thin 2 / pi thin g_n . $]
 
-The factors are the mean angle, mean absolute projection and ratio of area to volume normalizations. Given this factorization, apply the fundamental theorem of calculus on almost every arc, then #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L50")[interchange the integrals] to obtain
+The factors are the mean angle, mean absolute projection and ratio of area to volume normalizations. Given this factorization, apply the fundamental theorem of calculus on almost every arc, then #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L50")[interchange the integrals] to obtain
 
 $ bb(E) \| F_n \( 1 \) - F_n \( 0 \) \| lt.eq g_n \/ 2 . $
 
 Bounded convergence gives the limit $2 z \( 1 - z \)$ on the left. Area is bounded in a fixed small tube and continuous at zero. Thus $g_n arrow.r b$. This proves (152).
 
-Lean obtains #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80")[the area bound] from endpoint moments, arc derivatives, integrability, (154) and the local convergence data. The spherical rotation measure, tubular coordinates and geometric changes of variables are justified in the text.
+Lean obtains #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80")[the area bound] from endpoint moments, arc derivatives, integrability, (154) and the local convergence data. The spherical rotation measure, tubular coordinates and geometric changes of variables are justified in the text.
 
 The test functions for each fixed tube width are differentiable along almost every arc. Their absolute derivatives are integrable along the arcs and jointly integrable. Endpoint differences are bounded by one. Interchanging the integrals for each width does not require a uniform derivative bound across all widths.
 ]
@@ -3254,7 +3261,7 @@ Here $h$ is the unit round metric. Write $eta = epsilon.alt^2$. The Gauss equati
 
 #numberedeq("158")[$ D_(+) = \( 3 - x^2 \) \( 2 x^2 + 3 n^2 \) \, #h(2em) D_(-) = \( 1 + x^2 \) \( 1 + x^2 + 3 u^2 + 3 v^2 \) . $]
 
-Consequently we have #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L49")[the bounds]
+Consequently we have #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L49")[the bounds]
 
 #numberedeq("159")[$ D_(+) gt.eq 4 x^2 + 6 n^2 \, #h(2em) D_(-) gt.eq 1 . $]
 
@@ -3284,7 +3291,7 @@ Use two tangent vectors for surface area and three for volume. The positive squa
 
 #numberedeq("162")[$ J = sqrt(1 - d + d n^2) / H^(3 \/ 2) \, #h(2em) W = sqrt(1 - d) / H^2 gt.eq 1 - d . $]
 
-The volume bound follows from $0 < H lt.eq 1$ and $sqrt(1 - d) gt.eq 1 - d$. Lean checks both determinant expansions and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L62")[the volume bound].
+The volume bound follows from $0 < H lt.eq 1$ and $sqrt(1 - d) gt.eq 1 - d$. Lean checks both determinant expansions and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L62")[the volume bound].
 
 For two tangents the matrix is a multiple of the identity with a rank-one correction. Its determinant is $H^(- 3) \[ H - d \( u^2 + v^2 \) \]$. Including the normal gives the three-dimensional determinant $H^(- 4) \[ H - d \( u^2 + v^2 + n^2 \) \]$. These are precisely the squares of (162).
 ]
@@ -3330,7 +3337,7 @@ On any sweep the intermediate value theorem gives a half-volume surface $Sigma$.
 
 $ z' gt.eq \( 1 - d \) \/ 2 \, #h(2em) 1 - z' gt.eq \( 1 - d \) \/ 2 . $
 
-Apply (152) to the surface and its image. This gives #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L81")[two lower bounds]
+Apply (152) to the surface and its image. This gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L81")[two lower bounds]
 
 #numberedeq("165")[$ b gt.eq 1 \, #h(2em) b' gt.eq 4 z' \( 1 - z' \) = 1 - \( 2 z' - 1 \)^2 gt.eq 1 - d^2 . $]
 
@@ -3340,7 +3347,7 @@ Integrate with $d mu = d A \/ \( 4 pi \)$. Since $b' = integral J thin d mu$ and
 
 Equation (80) gives $2 G m_plus.minus = sqrt(b) integral cal(K)_plus.minus thin d mu$. A partition at the start, this surface and the end makes the total at least twice the mass here. This holds for every sweep and passes to the infimum.
 
-The latitude sweep gives the upper bounds in (102). The second equals the lower bound. This proves (155). Since the specified inputs agree by (98)--(99), the triangle inequality gives (156), #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72")[proving Theorem 43].
+The latitude sweep gives the upper bounds in (102). The second equals the lower bound. This proves (155). Since the specified inputs agree by (98)--(99), the triangle inequality gives (156), #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72")[proving Theorem 43].
 
 #graphic("figures/minimized.svg")[Figure 15　Bounds for the first infimum and exact value for the second. The enlarged view shows the guaranteed gap.]
 ]
@@ -3362,7 +3369,7 @@ The right side is the spacetime sectional curvature from (157). Use the integral
 
 #numberedeq("168")[$ E_(*)^(upright(o b s)) \( pi \) = frac(1 + epsilon.alt^2, G) \, #h(2em) E_(*)^(upright(o b s)) \( 0 \) - E_(*)^(upright(o b s)) \( pi \) gt.eq frac(epsilon.alt^2, 4 G) . $]
 
-#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65")[The proof] derives the reference from (127) and retains the geometry of Theorem 43. Equation (156) excludes a forecast from volume data alone. Equation (168) uses additional directional readings.
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65")[The proof] derives the reference from (127) and retains the geometry of Theorem 43. Equation (156) excludes a forecast from volume data alone. Equation (168) uses additional directional readings.
 
 When the spatial sectional curvature is unknown, the intrinsic and outward readings in (82) are still required.
 
@@ -3371,16 +3378,697 @@ The first infimum is known here only through bounds. Reconstruction means that t
 
 #pagebreak()
 
-// 48　Conclusions and empirical scope
+// 48　An exact total from volume change and shear
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 48　An exact total from volume change and shear
+Section 47 separates two infima but bounds the first only within an interval. We now vary volume speed and shear independently and compute the infima on a family of round slices. The two directional readings needed at the end can be taken at the same point.
+
+== 48.1　Different motions at an identical shape
+Use the synchronous coordinates of (97). Allow separate smooth functions $a \( t \) > 0$ and $f \( t \)$ for scale and shape. Write
+
+#numberedeq("169")[$ W = 1 + f sin^2 chi > 0 \, #h(2em) X = a \/ W^2 \, #h(2em) R = a W sin chi . $]
+
+At a visit with $f = 0$, space is a round three-sphere of radius $rho = a$. Put $V = dot(a)$ and $Sigma = rho dot(f)$, with dots for normal proper time. The volume determines the first term since $X R^2 = a^3 sin^2 chi$. Logarithmic derivatives of radial and angular lengths give
+
+#numberedeq("170")[$ rho alpha = V - 2 Sigma sin^2 chi \, #h(2em) rho beta = V + Sigma sin^2 chi . $]
+
+The two #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L49")[directional responses] agree at the poles. Averaging over the three principal directions gives $V$. Cancellation of the second term in the volume is exact to all orders.
+
+Set $V = tau v$ and $Sigma = tau k s$ with $tau \, k in { - 1 \, 1 }$. We work on
+
+$ 0 lt.eq 2 s lt.eq v lt.eq 1 \/ 100 . $
+
+Reversing time orientation changes both signed rates together. The sign $k$ records their relative orientation. Either branch can be used when $s = 0$. The range covers both closed examples. Its maximal extent remains open.
+]
+
+#pagebreak()
+
+// 48.2　Mass of an arbitrary cut
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 48.2　Mass of an arbitrary cut
+]
+On the unit reference sphere put $x = cos chi$ and $z = x^2$. Resolve the polar unit vector into components $n$ along the surface normal and $u_1 \, u_2$ along two orthonormal surface tangents. Thus $z + n^2 + u_1^2 + u_2^2 = 1$. Areas below refer to the unit sphere.
+
+Write $P_k = v + k s \( 1 - z \)$. By (170) the tangential rate matrix multiplied by $rho$ is $tau \( P_k upright(bold(1)) - 3 k s thin u u^top \)$ with $u = \( u_1 \, u_2 \)^top$. Take its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L63")[determinant] and use the Gauss equation. Spacetime sectional curvature multiplied by radius squared is
+
+#numberedeq("171")[$ F_k = 1 + P_k #scale(x: 120%, y: 120%)[\[] P_k - 3 k s \( 1 - z - n^2 \) #scale(x: 120%, y: 120%)[\]] . $]
+
+The sign $tau$ drops out on squaring. For a reference surface of area $4 pi b$ the physical area radius is $rho sqrt(b)$. Substituting (171) into (80) with $d mu = d A \/ \( 4 pi \)$ gives
+
+#numberedeq("172")[$ m_k = frac(rho, 2 G) sqrt(b) integral F_k thin d mu . $]
+
+Here $b$ is the normalized area. The total measure of $d mu$ is also $b$. Replacing this integral by an average would lose two powers of radius.
+
+We use three geometric conditions. Each sweep starts and ends at zero area. Interior cuts are smooth embedded closed separators. Enclosed volume fraction varies continuously from zero to one. A sweep may double back. Equation (84) takes total variation along it and (85) takes the infimum over a prescribed nonempty class.
+
+The class may contain only sweeps available to certain observers or include all sweeps satisfying the conditions. Specify a common class before comparing events. Changing the admissible class in response to the measurements would mix a change of prescription with the change of the total.
+]
+
+#pagebreak()
+
+// 48.3　The choice between two axes
+#sheet(13.7pt,12.1pt,22.2pt)[
+#metadata("tworate") <tworate>
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 48.3　The choice between two axes
+]
+#statement[#strong[Theorem 45 (two speeds on a round slice).] Assume the rates in Section 48.1, calibration (172) and the geometric conditions in Section 48.2. Define]
+
+#numberedeq("173")[$ L_(+) = 1 + v^2 - 2 / 3 v s - 16 / 15 s^2 \, #h(2em) L_(-) = 1 + \( v - s \)^2 . $]
+
+Then $G E_(* \, k) \/ rho gt.eq L_k$. Equality on the positive branch holds if the class contains a latitude sweep about an axis perpendicular to the original polar axis. Equality on the negative branch holds for a class containing the original latitude sweep. With both families present,
+
+#numberedeq("174")[$ E_(* \, +) = rho / G L_(+) \, #h(2em) E_(* \, -) = rho / G L_(-) . $]
+
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65")[result] exhibits sweeps attaining the infimum. Uniqueness of the minimizer is unnecessary. When $s = 0$, both expressions reduce to (153). When $s > 0$,
+
+$ L_(+) - L_(-) = 4 / 3 v s - 31 / 15 s^2 gt.eq 3 / 5 s^2 . $
+
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRates.lean#L67")[effect of the relative sign] leaves a binary choice if only the magnitudes of the two rates are given.
+
+#strong[Proof plan.] First bound (172) from below on every surface dividing volume equally. This requires control of area, curvature and the volume bias of an auxiliary map. Then exhibit two perpendicular sweeps attaining the respective bounds. Section 51 gives a measurement procedure that avoids scanning every surface.
+]
+
+#pagebreak()
+
+// 49　Sharp bounds at half volume
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 49　Sharp bounds at half volume
+== 49.1　Weighting pairs of endpoints
+Normalize spatial volume to a probability measure $nu$. Denote the sides of the cut by $phi.alt$, equal to $1$ inside and $- 1$ outside. We use a half-volume cut, so $integral phi.alt thin d nu = 0$. Let $P \, Q$ be independent uniform points with angular separation $theta$. For every integer $j gt.eq 0$, give the whole shortest arc the same weight
+
+#numberedeq("175")[$ W_j = 1 - \( P dot.op Q \)^(2 j) = 1 - cos^(2 j) theta . $]
+
+Since $0 lt.eq W_j lt.eq 1$, the smooth cutoffs, dominated convergence and exchange of integrals in Section 46 still apply. At fixed angular distance, rotation invariance makes the point at each fixed fraction of the arc uniform. Conditional on that point, the direction is uniform on the unit two-sphere. Its mean absolute projection is still $1 \/ 2$. Replacing $Q$ by $- Q$ preserves the distribution and weight but changes the angle to $pi - theta$. Thus
+
+$ bb(E) \[ W_j theta \] = pi / 2 thin bb(E) W_j . $
+
+Integrate a smooth approximation of the inside indicator along the arc. This length moment multiplies the directional bound. The normalized gradient integral in the tube still tends to $2 b \/ pi$. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/WeightedArc.lean#L68")[weighted endpoint inequality] follows,
+
+#numberedeq("176")[$ bb(E) #h(-1em) [W_j lr(|frac(phi.alt \( P \) - phi.alt \( Q \), 2)|)] lt.eq b / 2 thin bb(E) W_j . $]
+
+The weight is constant along each arc. Reweighting the endpoint pairs leaves the spatial metric unchanged.
+]
+
+#pagebreak()
+
+// 49.2　What excess area controls
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.2　What excess area controls
+]
+#statement[#strong[Theorem 46 (height moments of a separator).] Consider a smooth half-volume separator with normalized area $b$. Choose any polar axis and let $z$ be squared height along it. Then]
+
+#numberedeq("177")[$ lr(|integral phi.alt thin z^j thin d nu|) lt.eq sqrt(b - 1) #h(2em) \( j = 0 \, 1 \, dots.h \) . $]
+
+#strong[Proof.] Equation (152) gives $b gt.eq 1$. The absolute value in (176) is $\( 1 - phi.alt \( P \) phi.alt \( Q \) \) \/ 2$ by the sign convention. The endpoints are independent and the sign has zero mean. Expand and rearrange to get
+
+#numberedeq("178")[$ bb(E) \[ phi.alt \( P \) phi.alt \( Q \) \( P dot.op Q \)^(2 j) \] lt.eq \( b - 1 \) bb(E) W_j lt.eq b - 1 . $]
+
+Use the polar direction as first coordinate. Expanding the power of the dot product gives the left side as
+
+$ sum_(i_1 \, dots.h \, i_(2 j) = 1)^4 (integral phi.alt \( P \) P_(i_1) dots.h.c P_(i_(2 j)) thin d nu \( P \))^2 . $
+
+Every term is nonnegative. Keeping only the term with all indices equal to one gives (177). For $j = 0$ its left side vanishes. The shape of the separator is unrestricted.
+
+Lean establishes the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarMoment.lean#L52")[independent product expansion] by induction on the exponent. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Deficit.lean#L81")[height moment bound] also uses (176). Rotation averages for each weight enter as geometric inputs. At exactly the equatorial area all these even moments agree on both sides for every polar axis.
+]
+
+#pagebreak()
+
+// 49.3　Matching a height map to curvature
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.3　Matching a height map to curvature
+]
+We treat the positive branch first. Separate the normal component in (171) and write
+
+$ A = 1 + \( v + s \) \( v - 2 s \) \, #h(2em) C = v s + 4 s^2 \, #h(2em) D = 2 s^2 \, $
+
+#numberedeq("179")[$ F_(+) = A + C z - D z^2 + 3 s P_(+) n^2 \, #h(2em) L = L_(+) = A + C \/ 3 - D \/ 5 . $]
+
+On tangent planes with $n = 0$ we want the first part to be exactly a constant times the surface Jacobian. Change the height at fixed longitude using
+
+$ p = frac(C \/ 3 - D \/ 5, L) \, #h(2em) q = frac(D, 5 L) \, #h(2em) h = p - q z \, $
+
+#numberedeq("180")[$ y \( x \) = x \[ 1 - \( 1 - z \) h \] \, #h(2em) a_1 \( z \) = 1 - p + 3 \( p + q \) z - 5 q z^2 . $]
+
+Here $a_1$ denotes the derivative of the auxiliary map. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L29")[Differentiation] gives $d y \/ d x = a_1 \( z \)$ and $L a_1 = A + C z - D z^2$. Conversely, integrating this derivative with the endpoint conditions gives (180). The construction uses no fit to the total energy of a candidate sweep.
+
+From $2 s lt.eq v$ we have $A gt.eq 1$ and $2 D lt.eq C lt.eq 3 v s$. The rate bounds in Section 48.1 give
+
+$ 1 lt.eq L lt.eq 2 \, #h(2em) 0 lt.eq q lt.eq p lt.eq 1 \/ 1000 \, #h(2em) L p lt.eq v s . $
+
+The map is odd, fixes both poles and has #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L60")[positive derivative] throughout. Every latitude has exactly one image and one preimage.
+]
+
+#pagebreak()
+
+// 49.4　Factors for area and volume
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.4　Factors for area and volume
+]
+Write a point on the unit sphere as $\( x \, upright(bold(w)) \)$ with $\| upright(bold(w)) \|^2 = 1 - z$. Put
+
+#numberedeq("181")[$ B = 1 + 2 z h - z \( 1 - z \) h^2 \, #h(2em) Psi \( x \, upright(bold(w)) \) = \( y \( x \) \, sqrt(B) thin upright(bold(w)) \) . $]
+
+Since $1 - y^2 = \( 1 - z \) B$, the image lies on the sphere. The bounds in (180) give $1 \/ 2 lt.eq a_1 lt.eq 2$ and $1 lt.eq B lt.eq 5 \/ 4$. At each pole the tangent derivative is a positive scalar multiple of the identity. The map is a smooth diffeomorphism everywhere.
+
+Write the reference metric as $d x^2 \/ \( 1 - x^2 \) + \( 1 - x^2 \) d Omega^2$. The pullback metric has relative eigenvalues $a_1^2 \/ B \, B \, B$. Set
+
+$ H = h - 2 z q - z h^2 \, #h(2em) T = H \( B + a_1 \) . $
+
+The identity $B - a_1 = \( 1 - z \) H$ writes the pullback as $B g - \( T \/ B \) thin d x ⊗ d x$ with no polar denominator. Its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L32")[Gram determinants] on a tangent pair and a full frame give the area and volume factors
+
+#numberedeq("182")[$ J_2^2 = a_1^2 + T n^2 \, #h(2em) J_3 = a_1 sqrt(B) . $]
+
+Indeed the first determinant equals $B^2 - T \( u_1^2 + u_2^2 \)$. Substitute the frame identity just before (171) to obtain the result. Both factors are positive.
+
+On a latitude the squared normal projection takes its largest possible value at that height. The area factor is the product of the two angular stretches. When the polar gradient lies in the tangent plane, the normal projection vanishes and the area factor is the derivative of the height map. Both extremes check the determinant independently.
+]
+
+#pagebreak()
+
+// 49.5　Pointwise comparison
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.5　Pointwise comparison
+]
+#strong[Lemma.] On every tangent plane,
+
+#numberedeq("183")[$ F_(+) gt.eq 1 \, #h(2em) F_(+) gt.eq L J_2 \, #h(2em) F_(-) gt.eq L_(-) . $]
+
+#strong[Proof.] For the positive branch, $C z - D z^2 gt.eq 0$, $A gt.eq 1$ and the normal term is nonnegative. This gives the first inequality. The third follows directly from (171). On the negative branch $P_(-) gt.eq v - s gt.eq 0$ and the other factor in brackets is at least $P_(-)$.
+
+For the middle inequality set $g_1 = 3 s P_(+)$. From $H lt.eq p$, $B + a_1 lt.eq 6 a_1$ and $L p lt.eq v s$ we get
+
+$ L T lt.eq L p \( B + a_1 \) lt.eq 6 a_1 v s lt.eq 2 a_1 g_1 . $
+
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L58")[coefficient bound] lets the extra curvature compensate for an increase of area as the normal turns. Substituting (179) and (182) gives
+
+#numberedeq("184")[$ F_(+)^2 - L^2 J_2^2 = L \( 2 a_1 g_1 - L T \) n^2 + g_1^2 n^4 gt.eq 0 . $]
+
+Both quantities being compared are nonnegative. Taking square roots gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L76")[second inequality].
+
+Equality in (184) holds at $n = 0$. A great two-sphere whose ambient three-plane contains the original polar axis has this property everywhere. It is the middle cut of the rotated sweep.
+
+Applying an area bound to the image still requires care. A surface dividing the original volume equally can have an image with unequal volumes.
+]
+
+#pagebreak()
+
+// 49.6　The square root in the volume factor
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.6　The square root in the volume factor
+]
+Put $d = sqrt(b - 1)$. We need the signed mean $integral phi.alt J_3 thin d nu$. Equation (177) handles every integer power. The remaining square root in $J_3$ can be treated by a bounded recursion.
+
+Set $U = 4 \( sqrt(B) - 1 \)$. By (181), $0 lt.eq U lt.eq 1$. Expand $2 \( B - 1 \)$ and use the defining identity of the square root to obtain
+
+#numberedeq("185")[$ U = c_1 z + c_2 z^2 + c_3 z^3 + c_4 z^4 - U^2 \/ 8 \, $]
+
+$ c_1 = 4 p - 2 p^2 \, quad c_2 = - 4 q + 2 p^2 + 4 p q \, $
+
+$ c_3 = - 4 p q - 2 q^2 \, #h(2em) c_4 = 2 q^2 . $
+
+The coefficient bounds in (180) give $sum_(i = 1)^4 \| c_i \| lt.eq 1 \/ 4$ with room to spare. Define
+
+$ M_(j l) = integral phi.alt z^j U^l thin d nu \, #h(2em) M = sup_(j \, l gt.eq 0) \| M_(j l) \| lt.eq 1 . $
+
+Equation (177) gives $\| M_(j 0) \| lt.eq d$. Multiply (185) by $phi.alt z^j U^l$ and integrate for the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L38")[recursion]
+
+#numberedeq("186")[$ M_(j \, l + 1) = sum_(i = 1)^4 c_i M_(j + i \, l) - M_(j \, l + 2) \/ 8 . $]
+
+The absolute value on the right is at most $3 M \/ 8$. Hence $M lt.eq max \( d \, 3 M \/ 8 \)$ and $M lt.eq d$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L58")[uniform estimate] requires neither exchange of an infinite series with an integral nor closure at finite order.
+]
+
+#pagebreak()
+
+// 49.7　Volume bias and area compensation
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.7　Volume bias and area compensation
+]
+Let the image enclose volume fraction $w'$ with area $4 pi b'$. Change of variables and (182) give
+
+#numberedeq("187")[$ delta = 2 w' - 1 = integral phi.alt J_3 thin d nu \, #h(2em) b' = integral J_2 thin d mu . $]
+
+Substitute $J_3 = a_1 \( 1 + U \/ 4 \)$. Since $M_00 = 0$,
+
+$ delta = 3 \( p + q \) M_10 - 5 q M_20 + 1 / 4 \( 1 - p \) M_01 $
+
+$ #h(2em) + 3 / 4 \( p + q \) M_11 - 5 / 4 q M_21 . $
+
+The sum of the five absolute coefficients is less than $1 \/ 2$. Use the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeTilt.lean#L73")[mixed moment estimate] in Section 49.6 and apply (152) to the image region. Then
+
+#numberedeq("188")[$ \| delta \| lt.eq 1 / 2 sqrt(b - 1) \, #h(2em) b' gt.eq 1 - delta^2 gt.eq 1 - \( b - 1 \) \/ 4 . $]
+
+This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeBias.lean#L52")[bias bound] vanishes at $b = 1$. The coarser estimate (165) missed this property.
+
+#strong[Geometric inputs.] Uniform rotations at fixed angle give the directional moment used in (176). The area and volume changes of variables use the smooth bijection $Psi$. Lean takes the weighted directional averages, smooth cutoff and tubular data, and corresponding image data as inputs. It proves the integral inequalities and recursion. The article supplies the construction of these coordinates and measures on continuous manifolds.
+]
+
+#pagebreak()
+
+// 49.8　A bound simultaneous over all sweeps
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 49.8　A bound simultaneous over all sweeps
+]
+#statement[#strong[Theorem 47 (separator bound).] Under the hypotheses of Theorem 45 every half-volume separator satisfies]
+
+#numberedeq("189")[$ sqrt(b) integral F_k thin d mu gt.eq L_k . $]
+
+#strong[Proof.] For the negative branch this follows from (183) and $b gt.eq 1$. For the positive branch put $I = integral F_(+) thin d mu$. By (183) and (187),
+
+$ I gt.eq b \, #h(2em) I gt.eq L b' . $
+
+If $b gt.eq 2$, use $L lt.eq 2$. Otherwise $1 lt.eq b lt.eq 2$. Write $r = sqrt(b)$, so $r \( r + 1 \) lt.eq 4$. Substitution into (188) yields
+
+#numberedeq("190")[$ r b' - 1 gt.eq \( r - 1 \) #scale(x: 120%, y: 120%)[\[] 1 - r \( r + 1 \) \/ 4 #scale(x: 120%, y: 120%)[\]] gt.eq 0 . $]
+
+Thus $sqrt(b) I gt.eq L$, completing the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74")[separator proof]. The area radius in (172) is essential. It compensates for the possible volume bias of the image.
+
+Along every sweep the enclosed fraction varies continuously from zero to one. The intermediate value theorem supplies a half-volume cut. A partition with the two endpoints and this cut gives at least twice its positive mass in (84). Hence
+
+#numberedeq("191")[$ E_(sigma \, k) gt.eq rho / G L_k . $]
+
+Taking the infimum over all sweeps gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CrossSections.lean#L63")[lower bound] in Theorem 45. No calculation on a named competitor or assumption that the infimum is attained enters this step.
+]
+
+#pagebreak()
+
+// 50　Two sweeps attaining the bounds
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 50　Two sweeps attaining the bounds
+== 50.1　Average after rotating the axis
+Consider the positive branch. Take a unit vector $E$ perpendicular to the original polar axis. With $E$ as new axis, a point of each latitude has the form
+
+$ P = cos theta thin E + r Q \, #h(2em) r = sin theta \, #h(2em) Q in S^2 subset E^perp . $
+
+Let $y$ denote the component of $Q$ along the original polar axis. Its area distribution is uniform on $\[ - 1 \, 1 \]$ because a band on a unit two-sphere has area equal to its height difference times $2 pi$. The unit surface normal $- sin theta thin E + cos theta thin Q$ gives
+
+#numberedeq("192")[$ z = r^2 y^2 \, quad n^2 = \( 1 - r^2 \) y^2 \, quad chevron.l y^2 chevron.r = 1 \/ 3 \, quad chevron.l y^4 chevron.r = 1 \/ 5 . $]
+
+Substitution into (171) before averaging gives
+
+$ F_(+) = A + s \[ 3 v + 3 s - \( 2 v - s \) r^2 \] y^2 - s^2 r^2 \( 3 - r^2 \) y^4 . $
+
+Using the two moments yields the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Rotated.lean#L59")[rotated average]
+
+#numberedeq("193")[$ overline(F)_(+) \( r \) = 1 + v^2 - s^2 - (2 / 3 v s + 4 / 15 s^2) r^2 + 1 / 5 s^2 r^4 . $]
+
+On the middle cut at $r = 1$, (193) equals $L_(+)$. This great two-sphere contains the original poles. It has the same area as the equator but a different orientation relative to the shear.
+]
+
+#pagebreak()
+
+// 50.2　From the middle mass to the entire curve
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 50.2　From the middle mass to the entire curve
+]
+For the negative branch keep the original axis. The two tangential rods have the same angular rate at any latitude. Thus
+
+#numberedeq("194")[$ overline(F)_(-) \( r \) = 1 + \( v - s r^2 \)^2 . $]
+
+Both families have $b = r^2$, so (172) gives $m_k = rho r^3 overline(F)_k \( r \) \/ \( 2 G \)$. The middle mass alone cannot give the total variation of the curve. We must rule out extra cost from reversals.
+
+Equations (193) and (194) have the form $A_0 - D_0 r^2 + C_0 r^4$ with $A_0 gt.eq 1$, $0 lt.eq D_0 lt.eq 1 \/ 10$ and $C_0 gt.eq 0$. Consequently
+
+#numberedeq("195")[$ frac(d, d r) (r^3 overline(F)_k \( r \)) = r^2 \( 3 A_0 - 5 D_0 r^2 + 7 C_0 r^4 \) gt.eq 0 $]
+
+on $0 lt.eq r lt.eq 1$. As $theta$ runs from zero to $pi$, the radius first increases and then decreases. Both endpoint masses vanish. Total variation is exactly twice the middle mass.
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L47")[costs of these sweeps] and (191) give the two equalities in (174). #strong[This proves Theorem 45.]
+
+With only the original latitude sweep, the positive value changes to $rho \[ 1 + \( v + s \)^2 \] \/ G$ by direct differentiation of that mass. Specifying the admissible class has physical content. Optimization can use (193) only when the class permits the rotated axis.
+]
+
+#pagebreak()
+
+// 50.3　An exact gap in one universe
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 50.3　An exact gap in one universe
+]
+#statement[#strong[Theorem 48 (optimized gap for the original example).] In the single matter and gravity solution of Section 41, under the sweep conditions in Section 48.2, $G E_(*) \( 0 \) gt.eq 1 + 8 epsilon.alt^2 \/ 5$. If the class contains latitude sweeps for both axes, then]
+
+#numberedeq("196")[$ G E_(*) \( 0 \) = 1 + 8 / 5 epsilon.alt^2 \, #h(2em) G E_(*) \( pi \) = 1 + epsilon.alt^2 \, #h(2em) E_(*) \( 0 \) - E_(*) \( pi \) = frac(3 epsilon.alt^2, 5 G) . $]
+
+#strong[Proof.] Both visits have $rho = 1$, $v = 2 epsilon.alt$ and $s = epsilon.alt$, with opposite relative signs. Equation (171) reduces to (158), so the surface masses are the same as in Section 47. Substitution into (173) and (174) yields the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68")[exact gap]. If the class is only known to contain the original latitude sweep, use the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L50")[stronger lower bound] and the upper bound in (102) for the first value.
+
+The fixed-sweep difference, the general lower bound and the attained optimized difference now have separate meanings. The vertical axis subtracts the static contribution common to the visits.
+
+#graphic("figures/axes.svg")[Figure 16　Normalized mass increments for the two axes. The heavy curves attain the respective minima at the two visits.]
+
+The parallel symbol denotes the original axis and the perpendicular symbol the rotated one. The horizontal coordinate is the latitude's area radius on the unit three-sphere. The thin curve at right follows by reversing shear in (193).
+]
+
+#pagebreak()
+
+// 50.4　Ambiguity with the entire volume history
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 50.4　Ambiguity with the entire volume history
+]
+Retain the forecast inputs in Theorem 43. Even if they include the entire relative volume history at each point, (99) keeps the inputs identical. The forecast must give a common number $e$ on both visits. By (196),
+
+#numberedeq("197")[$ min_(e in bb(R)) max { \| E_(*) \( 0 \) - e \| \, \| E_(*) \( pi \) - e \| } = frac(3 epsilon.alt^2, 10 G) . $]
+
+The triangle inequality gives the lower bound. The midpoint attains it, as verified in the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74")[two-event minimax result]. A predictor may be designed for this known pair of possible events. Performance in other universes is a separate question.
+
+At $epsilon.alt = 1 \/ 200$ and $G = 1$ the four quantities are
+
+#figure(
+  align(center)[#table(
+    columns: (1fr,2.55fr),
+    align: (auto,auto,),
+    table.header([Comparison], [Value],),
+
+    [Fixed polar sweep difference, (102)], [$1 \/ 5000$],
+    [Earlier lower bound on the gap, (155)], [$1 \/ 160000$],
+    [Exact difference with both axes, (196)], [$3 \/ 200000$],
+    [Least worst error for the pair, (197)], [$3 \/ 400000$],
+  )]
+  , kind: table
+  )
+
+#strong[Scope.] The lower bound permits arbitrary additional smooth separators in the sweep class. Once both axes are admitted, adding further admissible sweeps cannot lower (196). Cutting the surfaces open, changing coverage or cancelling signed endpoint differences changes the global prescription.
+]
+
+#pagebreak()
+
+// 51　Measuring the optimized total with two rods
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 51　Measuring the optimized total with two rods
+== 51.1　A rod insensitive to shear
+Let $r$ be the squared radial projection of the rod's unit direction, so $0 lt.eq r lt.eq 1$. Here $r$ labels orientation only. With the notation of Section 48, multiply the relative rate by the curvature radius. Equation (170) gives
+
+#numberedeq("198")[$ x_r = rho \[ r alpha + \( 1 - r \) beta \] = V + lambda Sigma \, #h(2em) lambda = \( 1 - 3 r \) sin^2 chi . $]
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L28")[orientation bound] gives $- 2 lt.eq lambda lt.eq 1$. Conversely every such value is realized on the equator by $r = \( 1 - lambda \) \/ 3$. A fixed direction can be any preassigned oblique direction.
+
+Use a single location on the equator. Set $r = 1 \/ 3$ on the first rod and $r = 0$ on the second. Then
+
+#numberedeq("199")[$ x_(1 \/ 3) = V \, #h(2em) x_0 = V + Sigma . $]
+
+The first #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L33")[response] equals the mean of the three principal rates. It requires no simultaneous volume measurement elsewhere. The second rod is angular. Since $2 s lt.eq v$, the two magnitudes are
+
+#numberedeq("200")[$ v = \| V \| \, #h(2em) p = \| V + Sigma \| = v + k s . $]
+
+From here on $p$ denotes the magnitude for the second rod. The coefficient in (180) is no longer used. The two magnitudes preserve the relative sign. Reversing both signs leaves (171) unchanged.
+
+The radius agrees with Section 34. At the equator the symmetry sphere has area radius equal to the curvature radius. The same common radius sets the units for single rods at other locations.
+]
+
+#pagebreak()
+
+// 51.2　From an early reference to two later measurements
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 51.2　From an early reference to two later measurements
+]
+#statement[#strong[Theorem 49 (two-rod inversion).] Use the history-state condition and distinguishable preparations of Theorem 38. At a round slice of Section 48 allow sweeps about both axes. The inputs are an early symmetry--order sum $i$, the current radius $rho$ and later symmetric gains $S_1 \, S_2$ at the two settings of (199). With calibrated $G$ put]
+
+#numberedeq("201")[$ v = sqrt(i \/ S_1 - 1) \, #h(2em) p = sqrt(i \/ S_2 - 1) . $]
+
+For $p gt.eq v$ set
+
+#numberedeq("202")[$ D \( v \, p \) = 1 + v^2 - 2 / 3 v \( p - v \) - 16 / 15 \( p - v \)^2 . $]
+
+For $p lt.eq v$ set $D \( v \, p \) = 1 + p^2$. Both agree at equality. Then
+
+#numberedeq("203")[$ E_(*) = rho / G D \( v \, p \) > 0 . $]
+
+#strong[Proof.] Theorem 38 gives a common positive reference at every setting. By (56), (201) recovers the two quantities in (200). If $s > 0$, comparing them determines the relative sign. Substitute $s = \| p - v \|$ in (174) for the two branches. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50")[complete implication] covers expansion, contraction and zero rates.
+
+The instrument receives no later total energy, shear sign or minimizing axis. A local reading determines a global quantity here because (169) and the round visit already restrict the entire spatial rate field. Beyond this family a local measurement need not be representative.
+]
+
+#pagebreak()
+
+// 51.3　Response to the second reading
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 51.3　Response to the second reading
+]
+Fix the radius and a positive $v$. Write $z = p \/ v$. Equation (202) gives
+
+#numberedeq("204")[$ frac(D - 1, v^2) = cases(delim: "{", z^2 \, & 1 \/ 2 lt.eq z lt.eq 1 \,, \( 9 + 22 z - 16 z^2 \) \/ 15 \, & 1 lt.eq z lt.eq 3 \/ 2 .) $]
+
+At $1$ the slope tends to $2$ from the left and to $- 2 \/ 3$ from the right. The total peaks at zero shear. Reversing the shear also switches the axis attaining the minimum.
+
+#graphic("figures/transfer.svg")[Figure 17　Response at fixed volume rate. The endpoints represent the two visits in Theorem 48.]
+
+In Section 50.4, for example, the first setting gives $S_1 \/ i = 10000 \/ 10001$ on both visits. The second gives $S_2 \/ i = 40000 \/ 40009$ and $40000 \/ 40001$ in turn. Substitution in (201) gives $z = 3 \/ 2$ and $z = 1 \/ 2$. The vertical separation is $3 \/ 20$. Multiplication by $v^2 = 1 \/ 10000$ gives the exact difference in the table.
+]
+
+#pagebreak()
+
+// 52　Stability of the inversion
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 52　Stability of the inversion
+#statement[#strong[Theorem 50 (best coefficient for squared rates).] Take two pairs $\( v \, p \)$ and $\( u \, q \)$ in the region defined by $0 lt.eq v lt.eq 1 \/ 100$ and $v \/ 2 lt.eq p lt.eq 3 v \/ 2$. Put $e = max { \| v^2 - u^2 \| \, \| p^2 - q^2 \| }$. Then]
+
+#numberedeq("205")[$ \| D \( v \, p \) - D \( u \, q \) \| lt.eq 41 / 18 e . $]
+
+The smallest coefficient valid throughout this region is $41 \/ 18$. The readings may cross the corner in Figure 17. We compare $G E_(*) \/ rho$, so for a common calibration and radius one multiplies by $rho \/ G$ to recover the energy error.
+
+#strong[Proof.] First let $p gt.eq v$ and $q gt.eq u$. If $v + u = 0$, both points are the origin. Otherwise set $y = \( p + q \) \/ \( v + u \)$, so $1 lt.eq y lt.eq 3 \/ 2$. Expanding (202) gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Secant.lean#L20")[secant identity]
+
+#numberedeq("206")[$ D \( v \, p \) - D \( u \, q \) = frac(9 + 11 y, 15) \( v^2 - u^2 \) + frac(11 \/ y - 16, 15) \( p^2 - q^2 \) . $]
+
+For the product difference use $2 \( v p - u q \) = \( p + q \) \( v - u \) + \( v + u \) \( p - q \)$. The two absolute coefficients are bounded by $17 \/ 10$ and $26 \/ 45$, respectively. Their sum gives (205).
+
+If $p lt.eq v$ and $q lt.eq u$, the absolute difference is exactly $\| p^2 - q^2 \|$ and the coefficient $1$ suffices.
+]
+
+#pagebreak()
+
+// 52.1　Crossing the corner and proving optimality
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 52.1　Crossing the corner and proving optimality
+]
+When $p gt.eq v$ and $q lt.eq u$, join the points in #strong[squared coordinates]. The difference of the coordinates is affine along the segment, with opposite weak signs at its ends. Thus there are $0 lt.eq t lt.eq 1$ and $m gt.eq 0$ satisfying
+
+#numberedeq("207")[$ m^2 = \( 1 - t \) v^2 + t u^2 = \( 1 - t \) p^2 + t q^2 . $]
+
+The first expression gives $m lt.eq 1 \/ 100$. Splitting at the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L21")[intersection] $\( m \, m \)$ gives squared-coordinate errors exactly $t e$ and $\( 1 - t \) e$. Apply the previous estimates on the two pieces and use the triangle inequality. Interchanging the endpoints handles the other order and completes the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L64")[global bound]. In rate coordinates the two maximum errors need not add up to the original one.
+
+For example (207) gives $m^2 - v^2 = t \( u^2 - v^2 \)$ and the same coefficient for the other coordinate. The common factor is nonnegative and can be taken outside the maximum of the two absolute differences.
+
+To show that the coefficient cannot be reduced take $b = 1 \/ 300$ and $0 < d lt.eq b \/ 5$. Move inward from the boundary point $\( v \, p \) = \( 2 b \, 3 b \)$ to $\( u \, q \) = \( 2 b + 3 d \, 3 b - 2 d \)$. Both points fall in the first case. Substitution gives
+
+#numberedeq("208")[$ e = 12 b d + 9 d^2 \, #h(2em) D \( u \, q \) - D \( v \, p \) = 41 / 18 e - 169 / 6 d^2 . $]
+
+As $d$ decreases to zero, $d^2 \/ e$ tends to zero. This proves #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35")[optimality] over all input pairs in the specified region. A particular history may realize only a curve within it.
+]
+
+#pagebreak()
+
+// 52.2　Comparing instrument readings directly
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 52.2　Comparing instrument readings directly
+]
+Equation (201) involves square roots. Near a reading of $i$, a small change can produce a relatively large change in the recovered speed. The total can still be controlled directly in normalized gains.
+
+Write $g \( x \) = 1 \/ \( 1 + x^2 \)$ for the symmetric gain divided by the early symmetry--order sum. Define $delta = max { \| g \( v \) - g \( u \) \| \, \| g \( p \) - g \( q \) \| }$. In the region of Theorem 50,
+
+#numberedeq("209")[$ \| D \( v \, p \) - D \( u \, q \) \| lt.eq 41 / 18 1001 / 1000 thin delta . $]
+
+#strong[Derivation.] Each squared rate is at most $9 \/ 40000$. For any two such rates $x \, y$,
+
+$ \| x^2 - y^2 \| = \( 1 + x^2 \) \( 1 + y^2 \) \| g \( x \) - g \( y \) \| . $
+
+Since $\( 1 + 9 \/ 40000 \)^2 < 1001 \/ 1000$, (205) gives the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77")[gain bound]. This rounded coefficient is convenient. We make no optimality claim for it.
+
+#strong[Use.] Suppose two physical fits agree with the observations to within $eta$ on each normalized gain. Then $delta lt.eq 2 eta$ between fits. Equation (209) bounds the possible separation of their totals. Even a central reading outside the allowed region permits this comparison if physical fits exist within the error bands.
+
+The estimate omits systematic errors in the radius, gravitational unit and reference preparation. It offers no guarantee for a misspecified spatial deformation.
+]
+
+#pagebreak()
+
+// 53　Can one fixed rod replace two?
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 53　Can one fixed rod replace two?
+Section 50 rules out a pure volume record, but an oblique rod also responds to shear. Can one choose an optimal direction in advance and infer the total uniquely from its signal? Fix the following observation protocol.
+
+Preselect $chi \, r$ in (198), fixing $lambda in \[ - 2 \, 1 \]$. Give the estimator the full signed rate $x_r$, both intrinsic profile functions and any tag $C$ constant on the whole history. Allow an arbitrary function
+
+#numberedeq("210")[$ hat(E) \( t \) = F #scale(x: 120%, y: 120%)[\(] C \, X \( t \, dot.op \) \, R \( t \, dot.op \) \, x_r \( t \) #scale(x: 120%, y: 120%)[\)] . $]
+
+The tag can include every conserved quantity, the experimental design and even the candidate history. Inputs omit the visit time, readings in other directions and past records that change between visits. Given $x_r$ and the normalization rule, one can compute both gains for that direction. Granting the signed rate therefore strengthens the observer.
+
+Evaluate the largest absolute error at four visits,
+
+#numberedeq("211")[$ cal(R)_lambda \( F \) = max_(j = 0 \, 1 \, 2 \, 3) lr(|E_(*) \( j pi \) - hat(E) \( j pi \)|) . $]
+
+#strong[Order of quantifiers.] For each preselected direction we construct one admissible history depending only on the direction and amplitude. The estimator may then be tailored to this history. The four events being compared lie in the same history. Changing direction may change the construction.
+
+The extreme cases help interpret the protocol. A radial rod at the equator is most sensitive to shear. Moving away from the equator weakens that sensitivity. Even a designer free to choose both location and orientation receives only one signed linear combination.
+]
+
+#pagebreak()
+
+// 53.1　Constructing four visits
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 53.1　Constructing four visits
+]
+Use (169) with $0 < epsilon.alt lt.eq 1 \/ 1000$. To reproduce the two sheared readings at two shear-free visits, put
+
+#numberedeq("212")[$ J \( t \) & = 1 / 2 \[ cos t - cos \( t \/ 2 \) + sin \( t \/ 2 \) \] \,\ M \( t \) & = 1 / 2 \[ 1 + cos \( t \/ 2 \) + sin \( t \/ 2 \) \] . $]
+
+Choose the scale and deformation as
+
+#numberedeq("213")[$ a \( t \) & = 1 + epsilon.alt sin \( 2 t \) \[ 1 + lambda J \( t \) \/ 2 \] \,\ f \( t \) & = epsilon.alt sin t thin M \( t \) . $]
+
+Both functions have period $4 pi$. At the four visits $sin t = sin \( 2 t \) = 0$, so $a = 1$ and $f = 0$. The same intrinsic geometry recurs. Differentiation leaves just $V = epsilon.alt \( 2 + lambda J \)$ and $Sigma = epsilon.alt cos t thin M$.
+
+#figure(
+  align(center)[#table(
+    columns: 5,
+    align: (auto,auto,auto,auto,auto,),
+    table.header([$t$], [$J$], [$M$], [$V \/ epsilon.alt$], [$Sigma \/ epsilon.alt$],),
+
+    [$0$], [$0$], [$1$], [$2$], [$1$],
+    [$pi$], [$0$], [$1$], [$2$], [$- 1$],
+    [$2 pi$], [$1$], [$0$], [$2 + lambda$], [$0$],
+    [$3 pi$], [$- 1$], [$0$], [$2 - lambda$], [$0$],
+  )]
+  , kind: table
+  )
+
+All rows satisfy $2 \| Sigma \| lt.eq V lt.eq 1 \/ 100$. At $lambda = - 2$ both rates in the third row vanish. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Visits.lean#L34")[four evaluations] include this endpoint. Periodicity belongs to this particular solution. The derivation uses no continuous time translation symmetry.
+]
+
+#pagebreak()
+
+// 53.2　Field equations between visits
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 53.2　Field equations between visits
+]
+Matching four visits alone would allow arbitrary splicing. Check (213) at all real times. Write $B = 1 + lambda J \/ 2$. Bounding sines and cosines by one and differentiating twice gives componentwise estimates
+
+#numberedeq("214")[$ \( \| B \| \, \| dot(B) \| \, \| dot.double(B) \| \) & lt.eq \( 5 \/ 2 \, 1 \, 3 \/ 4 \) \,\ \( \| M \| \, \| dot(M) \| \, \| dot.double(M) \| \) & lt.eq \( 3 \/ 2 \, 1 \/ 2 \, 1 \/ 4 \) . $]
+
+For example $\| dot.double(a) \| lt.eq epsilon.alt \( 4 dot.op 5 \/ 2 + 4 + 3 \/ 4 \)$ and $\| dot.double(f) \| lt.eq epsilon.alt \( 3 \/ 2 + 1 + 1 \/ 4 \)$. The amplitude restriction gives #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/UniformBands.lean#L38")[uniform bounds]
+
+#numberedeq("215")[$ \( \| a - 1 \| \, \| dot(a) \| \, \| dot.double(a) \| \) & lt.eq \( 1 \/ 200 \, 1 \/ 100 \, 1 \/ 50 \) \,\ max { \| f \| \, \| dot(f) \| \, \| dot.double(f) \| } & lt.eq 1 \/ 200 . $]
+
+The component calculations, pole cancellations and stress estimates of Sections 41.2--41.5 need only the derivative relations and these bounds. For each fixed direction and amplitude, specify the matter target functions once by (107) and (108), then vary independently. The identity field and the metric from (213) satisfy the Einstein and matter Euler equations and the strict dominant energy condition.
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71")[component check] spans the history. All four visits use one matter model. Examples for different directions can have different couplings. Existence for a prescribed standard matter model remains open.
+
+A common period only guarantees equal readings one full period apart. It leaves open what happens to the chosen total within a period, where the next section compares four events.
+]
+
+#pagebreak()
+
+// 53.3　Identical signals, different totals
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 53.3　Identical signals, different totals
+]
+Write $y = x_r \/ epsilon.alt$ and subtract the static contribution from the optimized total,
+
+#numberedeq("216")[$ h = frac(G E_(*) - 1, epsilon.alt^2) . $]
+
+Insert the four rows of Section 53.1 in (198) and Theorem 45. With both axes available the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L40")[optimized results] are as follows.
+
+#figure(
+  align(center)[#table(
+    columns: (1fr,1.45fr,1.45fr),
+    align: (auto,auto,auto,),
+    table.header([$t$], [$y$], [$h$],),
+
+    [$0$], [$2 + lambda$], [$8 \/ 5$],
+    [$pi$], [$2 - lambda$], [$1$],
+    [$2 pi$], [$2 + lambda$], [$\( 2 + lambda \)^2$],
+    [$3 pi$], [$2 - lambda$], [$\( 2 - lambda \)^2$],
+  )]
+  , kind: table
+  )
+
+Rows 1 and 3 have the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L60")[same signal], as do rows 2 and 4. All rows have $X = 1$ and $R = sin chi$. Even the full spatial shape together with one directional rate leaves at least one pair of visits indistinguishable with unequal totals.
+
+#graphic("figures/visits.svg")[Figure 18　Four visits at the optimal orientation. Each vertical midpoint gives the best estimate for that reading.]
+]
+
+#pagebreak()
+
+// 53.4　An error bound for every orientation
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 53.4　An error bound for every orientation
+]
+#statement[#strong[Theorem 51 (best one-rod guarantee).] In the protocol of Section 53, fix $G > 0$, $0 < epsilon.alt lt.eq 1 \/ 1000$ and a sweep class satisfying both attainment conditions of Theorem 45. For each $lambda in \[ - 2 \, 1 \]$ take the history (213). Every tag and estimator satisfy]
+
+#numberedeq("217")[$ cal(R)_lambda \( F \) gt.eq 4329 / 3200 epsilon.alt^2 / G . $]
+
+The coefficient is optimal for this family of four-visit tests.
+
+#strong[Proof.] Equal inputs in each pair force equal estimates. The larger error on a pair is at least half the distance between the true values. From the table the two normalized differences, later minus earlier, are
+
+#numberedeq("218")[$ d_1 = \( 2 + lambda \)^2 - 8 / 5 \, #h(2em) d_2 = \( 2 - lambda \)^2 - 1 . $]
+
+For $lambda gt.eq 3 \/ 40$ the first is at least $\( 83 \/ 40 \)^2 - 8 \/ 5 = 4329 \/ 1600$. For $lambda lt.eq 3 \/ 40$ the second is at least $\( 77 \/ 40 \)^2 - 1 = 4329 \/ 1600$. One difference may be negative. Only the one attaining the bound is used. Multiplying it by $epsilon.alt^2 \/ \( 2 G \)$ gives (217).
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80")[joint proof] connects the field equations, energy condition, identical inputs and strictly positive error bound on the same solution. A conserved information total appended to the rod still leaves the missing direction unresolved.
+]
+
+#pagebreak()
+
+// 53.5　Attaining the bound
+#sheet(13.7pt,12.1pt,22.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== 53.5　Attaining the bound
+]
+Choose $lambda = 3 \/ 40$, realized by $r = 37 \/ 120$ on the equator. The signals $83 epsilon.alt \/ 40$ and $77 epsilon.alt \/ 40$ differ. Define a function of the raw rate alone that returns the arithmetic mean of the two true values at each signal and any value elsewhere. By (218) the two distances agree, so all four errors equal the right side of (217). With this #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55")[attainment construction],
+
+#numberedeq("219")[$ min_(- 2 lt.eq lambda lt.eq 1) med min_F cal(R)_lambda \( F \) = 4329 / 3200 epsilon.alt^2 / G . $]
+
+Moving away from this value makes at least one inequality in the proof strict. The optimal orientation coefficient can be realized at different locations and directions. In particular, at $lambda = 0$ all four signals coincide and one cannot return distinct midpoints for the pairs. Equation (217) still applies.
+
+#strong[Comparison with two rods.] Two preset directions achieve zero error on every admissible round visit of this model. Each single fixed direction fails on at least one history. Thus two settings are necessary and sufficient for this instantaneous, local protocol with separate directional measurements.
+
+This count places no limit on arbitrary encodings. An instrument that combines several directional readings into one real number already uses extra inputs. A spatial survey, a record of a rod's history or a rotation based on another reading is also outside Theorem 51.
+]
+
+#pagebreak()
+
+// 54　How to test the relation
+#sheet(13.7pt,12.1pt,22.2pt)[
+= 54　How to test the relation
+Equation (203) offers a cross-check. Specify the sweeps, reference rods and preparations. Infer the mass (80) from geometry and local curvature readings. At the specified round visits measure the profile variations for the two axes and take the smaller one. Separately predict the total from the early symmetry--order sum and two later gains. Neither route takes the target total as an input.
+
+#strong[Three distinct tests.] First, look for two history states agreeing on every test at one slice but distinguishable elsewhere. Such a pair violates the identifiability condition of Theorem 35. Second, use rods elsewhere to test the directional and spatial dependence in (170). A mismatch invalidates reconstruction of the rate field from two readings. Third, within the verified range propagate reading errors by (209) and compare with direct curvature measurements. An experiment must also budget for calibration and geometric errors.
+
+#strong[Machine checks.] Lean checks the state criterion, rate readout, explicit component equations, moment estimates, sweep bounds, attaining curves and error proofs. Interpreting abstract surface data as smooth embeddings, applying spherical isoperimetry and the area formula, and realizing preparations, clocks and gravitational calibration still rely on the geometric and physical arguments in the text.
+
+#strong[Scope.] Away from round visits, or with a different shape family or total, (203) needs a new derivation. Section 53 rules out a particular single reading. It leaves theories using an entire directional field open. Quantum geometries lacking common slices and comparable rods would require a separate definition of the inputs.
+]
+
+#pagebreak()
+
+// 55　Conclusions and empirical scope
 #sheet(13.7pt,12.1pt,20.2pt)[
-= 48　Conclusions and empirical scope
+= 55　Conclusions and empirical scope
 #strong[Can one quantity measure both symmetry and order?] Equation (55) uses gains in mean square prediction. A measured rate sets the reflection axis. A restriction of the template measures symmetry. A residual experiment measures order. Equations (57) and (59) test the dependence on detector gain for a given preparation and choice of readings.
 
 #strong[Does isolation suffice?] On the full state space of a unital $C^(*)$ algebra, Theorem 35 equates conservation relative to histories for all preparations with identifiability. Proposition 37 supplies a separate propagation test. A pair of distinct histories indistinguishable on a slice incurs the loss in (136). Isolation alone does not rule out such a pair.
 
 #strong[Why is static energy constant?] Theorem 38 links four steps. Conservation transports a positive reference. Rigidity fixes the settings. A gravitational calibration supplies masses. A rule for combining them gives the total. With complete geometry there is a direct curvature proof. Proposition 21 isolates the role of the reference with partial data.
 
-#strong[What determines a moving total?] Under uniform rescaling, (145) separates scale and rate and (147) predicts a third profile. A round universe gives (153). General geometries also need curvature, shear and sweep data by Theorems 27 and 28. The shear obstruction survives minimization. Directional gains recover the two totals in Theorems 43 and 44. Theorem 41 limits cancellation of a divergent rate term to at most one squared speed on a fixed sweep.
+#strong[What determines a moving total?] Under uniform rescaling, (145) separates scale and rate and (147) predicts a third profile. A round universe gives (153). General geometries also need curvature, shear and sweep data by Theorems 27 and 28. Theorem 41 limits cancellations on noncompact slices. Theorems 45--51 give exact optima for a family of round visits. A volume history misses shear. Two rods recover the total. One fixed rod incurs irreducible error on the four-visit test.
 
 The proofs assume neither time-translation symmetry nor conservation of energy. They do not establish these conditions for every theory of quantum gravity or a unique, finite and strictly positive absolute energy for every isolated system.
 ]
@@ -3443,31 +4131,31 @@ Names below are clickable declaration suffixes. Each points to a line in the pro
     align: (left,left,left),
     table.header([Section], [Claim to inspect], [Lean declaration],),
 
-    [2--3], [Projection and quantum signal], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69")[Density.HS.haar\_signal]],
-    [4--6], [Three-state test], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107")[Kraus.theorem2]],
-    [7--9], [Diamond-norm bound], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114")[Kraus.theorem3]],
-    [11--12], [Metric to Einstein tensor], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103")[MetricChart.einstein\_eq]],
-    [13.1], [Instrument calibration], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151")[Apparatus.measured]],
-    [13.2], [Real instrument limit], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74")[EinsteinInput.station\_value]],
-    [14--15.1], [Agreement of four readings], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55")[Data.theorem4]],
-    [15.3], [Fixed space implies the law], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35")[EinsteinInput.static\_law]],
-    [15.3], [Gravitational energy], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58")[EinsteinInput.gravitational\_energy]],
-    [15.4], [Complete turns alone], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90")[EinsteinInput.gyroscope\_energy]],
-    [15.4], [Coordinate time], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93")[EinsteinInput.timed\_limit]],
-    [15.5], [Sparse-scale law], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98")[EinsteinInput.sampled\_energy]],
-    [15.5], [Sharp coefficient], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185")[EinsteinInput.sampled\_sharp]],
-    [17, A.1], [Finite and divergent readings], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25")[Radial.spin\_examples]],
-    [18--19], [Closed universe], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110")[World.full\_counterexample]],
-    [20], [Three obstructions], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85")[Radial.energy\_obstructions]],
-    [20.3], [Finite-region procedure], [#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87")[Stream.finite\_observer]],
+    [2--3], [Projection and quantum signal], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69")[Density.HS.haar\_signal]],
+    [4--6], [Three-state test], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107")[Kraus.theorem2]],
+    [7--9], [Diamond-norm bound], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114")[Kraus.theorem3]],
+    [11--12], [Metric to Einstein tensor], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103")[MetricChart.einstein\_eq]],
+    [13.1], [Instrument calibration], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151")[Apparatus.measured]],
+    [13.2], [Real instrument limit], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74")[EinsteinInput.station\_value]],
+    [14--15.1], [Agreement of four readings], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55")[Data.theorem4]],
+    [15.3], [Fixed space implies the law], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35")[EinsteinInput.static\_law]],
+    [15.3], [Gravitational energy], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58")[EinsteinInput.gravitational\_energy]],
+    [15.4], [Complete turns alone], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90")[EinsteinInput.gyroscope\_energy]],
+    [15.4], [Coordinate time], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93")[EinsteinInput.timed\_limit]],
+    [15.5], [Sparse-scale law], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98")[EinsteinInput.sampled\_energy]],
+    [15.5], [Sharp coefficient], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185")[EinsteinInput.sampled\_sharp]],
+    [17, A.1], [Finite and divergent readings], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25")[Radial.spin\_examples]],
+    [18--19], [Closed universe], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110")[World.full\_counterexample]],
+    [20], [Three obstructions], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85")[Radial.energy\_obstructions]],
+    [20.3], [Finite-region procedure], [#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87")[Stream.finite\_observer]],
   )]
   , kind: table
   )
 
 == B.1　Dependencies in the gravitational proof
-Read the static implication before the metric theorem. The former takes fixed spatial geometry only as far as invariance of the signal. The latter starts with that invariance and uses separate scale limits at each time to prove energy equality. Its #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L404")[20 checked paths] include metric differentiation, field equations, instruments, the lower bound for divergent integrals and the finite binding correction.
+Read the static implication before the metric theorem. The former takes fixed spatial geometry only as far as invariance of the signal. The latter starts with that invariance and uses separate scale limits at each time to prove energy equality. Its #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L422")[20 checked paths] include metric differentiation, field equations, instruments, the lower bound for divergent integrals and the finite binding correction.
 
-The complete-turn theorem has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L350")[18 checked paths], with records defined from differential equations for spin components. The sampling theorem has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L321")[13 paths] and uses single-time limits directly. It does not call the metric theorem for exact conservation at every scale. See Appendix C for commands.
+The complete-turn theorem has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L368")[18 checked paths], with records defined from differential equations for spin components. The sampling theorem has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L339")[13 paths] and uses single-time limits directly. It does not call the metric theorem for exact conservation at every scale. See Appendix C for commands.
 
 The audit fails if `conserved` depends directly or indirectly on `energy`, `reports` or `tailBound`. This guards against specific ways of assuming the conclusion. Physical interpretation still requires separate scrutiny.
 ]
@@ -3481,7 +4169,7 @@ The audit fails if `conserved` depends directly or indirectly on `energy`, `repo
 ]
 These extracts and the proof overleaf use the original module contexts in \[21\]. The first block defines conservation and translates the metric sum into radial data. Here `S` is a family of metrics. The predicate `conserved` mentions neither energy nor a tail bound.
 
-#leanfrag[
+#leanfrag(tight:true)[
 ```lean
 open Real Operational
 variable {G : ℝ} {T : Type*} (S : T → EinsteinInput G) (t₀ : T)
@@ -3498,7 +4186,7 @@ theorem law (h : conserved S t₀) :
 
 For fixed space the following proof transfers equality of the angular coefficients to the signal. This supplies one route to the premise used on the next page.
 
-#leanfrag[
+#leanfrag(tight:true)[
 ```lean
 theorem static_law (fixed : ∀ t x, 0 < x → (S t).g.r x^2 = (S t₀).g.r x^2) :
     conserved S t₀ := by
@@ -3514,7 +4202,7 @@ theorem static_law (fixed : ∀ t x, 0 < x → (S t).g.r x^2 = (S t₀).g.r x^2)
 
 In the radial layer, `D` denotes a data family and `signalNorm` integrates the squared norm of the unsplit response. The relation `=ᶠ[atTop]` means equality at all sufficiently large scales. The two applications of `signal_recovery` meet in uniqueness of limits.
 
-#leanfrag[
+#leanfrag(tight:true)[
 ```lean
 theorem from_signal (h : ∀ t, (D t).signalNorm =ᶠ[atTop] (D t₀).signalNorm) :
     (∀ t, (D t).energy = (D t₀).energy ∧
@@ -3636,7 +4324,7 @@ theorem fixed_prediction (h : ∀ t x, 0 < x → (S t).g.r x^2 = (S t₀).g.r x^
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110")[information-to-energy theorem] uses B.3 and changes the estimator. It also gives the finiteness and positivity criteria. The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L170")[22 checked paths] include both optimizations in (34), decoding, pointwise integration and the gravitational conclusion with binding.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110")[information-to-energy theorem] uses B.3 and changes the estimator. It also gives the finiteness and positivity criteria. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L188")[22 checked paths] include both optimizations in (34), decoding, pointwise integration and the gravitational conclusion with binding.
 ]
 
 #pagebreak()
@@ -3670,10 +4358,10 @@ theorem particles_to_gravity (hg : 0 < G)
 ```
 ]
 
-The two calls to #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L30")[source\_from\_tracks] use (47) at the two epochs. The last line derives two-way simulation from weight-preserving bijections. There are #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L252")[21 checked paths].
+The two calls to #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L30")[source\_from\_tracks] use (47) at the two epochs. The last line derives two-way simulation from weight-preserving bijections. There are #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L270")[21 checked paths].
 
 == B.6　Scope of the conserved-label test
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L283")[25 checked paths] of the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50")[counterexample] cover the scalar field equation, dominant energy, spatial distances, measured sphere mass, total variation and failure of general reconstruction. The label type is unrestricted. The only hypothesis on its value is constancy along one history. Geometry and the field equations determine the mass gap.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L301")[25 checked paths] of the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50")[counterexample] cover the scalar field equation, dominant energy, spatial distances, measured sphere mass, total variation and failure of general reconstruction. The label type is unrestricted. The only hypothesis on its value is constancy along one history. Geometry and the field equations determine the mass gap.
 
 Lean checks statements given their definitions and hypotheses. Physical access to the inputs in one experiment still calls for the separate arguments in §§24, 26 and 29.
 ]
@@ -3685,7 +4373,7 @@ Lean checks statements given their definitions and hypotheses. Physical access t
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.7　Both directions of the universal criterion
 ]
-In #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L72")[Scope.lean], `law` compares the slice and history totals for every pair of preparations. The predicate `complete` is density in (66). The two equivalences below compare conditions A and B, then A and C in Theorem 17.
+In #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L72")[Scope.lean], `law` compares the slice and history totals for every pair of preparations. The predicate `complete` is density in (66). The two equivalences below compare conditions A and B, then A and C in Theorem 17.
 
 #leanfrag[
 ```lean
@@ -3706,10 +4394,10 @@ theorem iff_weak : law j ↔ ∀ p : State A, ∀ H : selfAdjoint A, ∀ h : mea
 ```
 ]
 
-The first equivalence has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L786")[15 checked paths] including centering, positivity of the weak states, loss bounds and pooling. For the converse, read #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L59")[criterion] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48")[vanishing]. The definition of `complete` contains no equality of totals.
+The first equivalence has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L804")[15 checked paths] including centering, positivity of the weak states, loss bounds and pooling. For the converse, read #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L59")[criterion] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48")[vanishing]. The definition of `complete` contains no equality of totals.
 
 == B.8　Inputs to mass calibration
-Under the tests `h` of Section 38, #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L136")[Directions.lean] yields (78). Here `A` and `B` give dimensionless directional rates along the two normals.
+Under the tests `h` of Section 38, #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L136")[Directions.lean] yields (78). Here `A` and `B` give dimensionless directional rates along the two normals.
 
 #leanfrag[
 ```lean
@@ -3721,7 +4409,7 @@ theorem resolve (k : ℝ) (A B : Form) :
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L94")[mixed increment] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L122")[zero-rate intercept] are fixed separately. Neither a slice state nor a comparison of times enters this step.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L94")[mixed increment] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L122")[zero-rate intercept] are fixed separately. Neither a slice state nor a comparison of times enters this step.
 ]
 
 #pagebreak()
@@ -3731,7 +4419,7 @@ The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.9　From slice completeness to global conservation
 ]
-In #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53")[Bridge.lean], `full` is (61), `hp` requires a positive reference and `cal` requires independent calibration. The family `C` marks collars. An empty slot denotes a regular zero end. The functions `total` and `low` implement (84) and (85).
+In #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53")[Bridge.lean], `full` is (61), `hp` requires a positive reference and `cal` requires independent calibration. The family `C` marks collars. An empty slot denotes a regular zero end. The functions `total` and `low` implement (84) and (85).
 
 #leanfrag[
 ```lean
@@ -3764,7 +4452,7 @@ theorem moving (t u : ℝ) :
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L874")[28 checked paths] for `whole` connect gains at different times through local readings to the static result. The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L904")[11 checked paths] for `moving` retain the change bounds without the static condition. The collar compatibility and fixed geometry conditions are explicit in the types.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L892")[28 checked paths] for `whole` connect gains at different times through local readings to the static result. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L922")[11 checked paths] for `moving` retain the change bounds without the static condition. The collar compatibility and fixed geometry conditions are explicit in the types.
 ]
 
 #pagebreak()
@@ -3774,7 +4462,7 @@ The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.10　Different inputs for prediction and its obstruction
 ]
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[track forecast] has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L946")[20 checked paths] using collisionless transport. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Solution.lean#L44")[shear example] below has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L975")[24 checked paths]. The tag type `Z` is arbitrary. Its only condition `hc` is constancy on one history.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29")[track forecast] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L964")[20 checked paths] using collisionless transport. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Solution.lean#L52")[shear example] below has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L993")[24 checked paths]. The tag type `Z` is arbitrary. Its only condition `hc` is constancy on one history.
 
 #leanfrag[
 ```lean
@@ -3783,6 +4471,8 @@ theorem sky :
     CompactSpace Radial.Round.Sky :=
   ⟨(Radial.Round.closed_space one_pos).1,(Radial.Round.closed_space one_pos).2.1,
     by infer_instance⟩
+
+variable {G ε : ℝ} (hg : 0 < G) (h : small ε)
 
 include hg h in
 theorem counterexample {Z : Type*} {tag : ℝ → Z} (hc : ∀ t u, tag t = tag u) :
@@ -3808,7 +4498,7 @@ theorem counterexample {Z : Type*} {tag : ℝ → Z} (hc : ∀ t u, tag t = tag 
 ```
 ]
 
-The result `sky` concerns the underlying space. Component equations hold in regular charts. Pole factors and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L58")[matter equations] have separate checks. Section 41 gives the geometric argument for smooth gluing.
+The result `sky` concerns the underlying space. Component equations hold in regular charts. Pole factors and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60")[matter equations] have separate checks. Section 41 gives the geometric argument for smooth gluing.
 ]
 
 #pagebreak()
@@ -3818,9 +4508,9 @@ The result `sky` concerns the underlying space. Component equations hold in regu
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.11　Static quantum geometry readings
 ]
-#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75")[QuantumHistory.lean] connects two experiments. The link `L` carries the label reference. The condition `pos` requires positive filter weights on an independent geometry copy. The condition `fix` is the operator hypothesis of Section 43.8. Check preparation, filtering and directional rates separately.
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75")[QuantumHistory.lean] connects two experiments. The link `L` carries the label reference. The condition `pos` requires positive filter weights on an independent geometry copy. The condition `fix` is the operator hypothesis of Section 43.8. Check preparation, filtering and directional rates separately.
 
-#leanfrag[
+#leanfrag(tight:true)[
 ```lean
 variable (L : ∀ t, Link P Q (U t)) (hp : 0 < reference Q z) (hl : l ≠ 0)
     (pos : ∀ w i g, C₀ w i = some g → ∀ t, 0 < weight p (g.patch t).filter)
@@ -3845,10 +4535,10 @@ theorem conservation (fix : ∀ w i g, C₀ w i = some g → g.fixed)
 ```
 ]
 
-Among the #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1064")[14 checked paths], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102")[reconstruction] expresses the ordered expectation in six gains. The result #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56")[same\_data] compares the readings at two times using the fixed geometry. The last two lines pass surface equality to the scan total.
+Among the #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1082")[14 checked paths], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102")[reconstruction] expresses the ordered expectation in six gains. The result #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56")[same\_data] compares the readings at two times using the fixed geometry. The last two lines pass surface equality to the scan total.
 
 == B.12　Limits of the verification
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93")[change law] omits `fix`. These results do not construct quantum states for arbitrary gravitational systems or infer static operators from a static classical metric. Both extensions require an independent physical theory.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93")[change law] omits `fix`. These results do not construct quantum states for arbitrary gravitational systems or infer static operators from a static classical metric. Both extensions require an independent physical theory.
 ]
 
 #pagebreak()
@@ -3858,7 +4548,7 @@ The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.13　From identifiable histories to all preparations
 ]
-In #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Identify.lean#L30")[Identify.lean], `determines` means that agreement on a slice implies agreement on histories. The hypothesis `bounded` supplies the order bounds (129). A contradiction gives uniform approximation. Evaluation at a single state then gives approximation for that state.
+In #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Identify.lean#L30")[Identify.lean], `determines` means that agreement on a slice implies agreement on histories. The hypothesis `bounded` supplies the order bounds (129). A contradiction gives uniform approximation. Evaluation at a single state then gives approximation for that state.
 
 #leanfrag[
 ```lean
@@ -3883,7 +4573,7 @@ theorem equivalent (h : bounded A) : Test.law j ↔ determines j :=
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62")[minimax result] has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1089")[12 checked paths] for the witness states. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31")[equivalence for all states] has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1111")[10 checked paths] including the order bounds and converse. A restricted set of physical states needs a separate argument.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62")[minimax result] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1107")[12 checked paths] for the witness states. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31")[equivalence for all states] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1129")[10 checked paths] including the order bounds and converse. A restricted set of physical states needs a separate argument.
 ]
 
 #pagebreak()
@@ -3893,7 +4583,7 @@ The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.14　Obtaining a positive reference and static energy
 ]
-In #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46")[Physical.lean], `unique` is identifiability and `sep` distinguishes the two label preparations. The result `anchor` deduces a positive reference. The hypothesis `cal` contains only the local tests.
+In #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46")[Physical.lean], `unique` is identifiability and `sep` distinguishes the two label preparations. The result `anchor` deduces a positive reference. The hypothesis `cal` contains only the local tests.
 
 #leanfrag[
 ```lean
@@ -3915,9 +4605,9 @@ theorem stationary (loc : ∀ w i a, C w i = some a → a.Local)
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1137")[23 checked paths] cover the state criterion, the inversion denominator, a common reference across time and conservation for each sweep and for the total. Geometric compatibility `loc` and fixed lengths `fixed` remain hypotheses. There is no energy equality among the inputs.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1155")[23 checked paths] cover the state criterion, the inversion denominator, a common reference across time and conservation for each sweep and for the total. Geometric compatibility `loc` and fixed lengths `fixed` remain hypotheses. There is no energy equality among the inputs.
 
-The same file proves the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56")[moving relation] without `fixed`. Its #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75")[quantum branch] needs a way to compare filters and operators on the geometry copy at different times.
+The same file proves the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56")[moving relation] without `fixed`. Its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75")[quantum branch] needs a way to compare filters and operators on the geometry copy at different times.
 ]
 
 #pagebreak()
@@ -3927,7 +4617,7 @@ The same file proves the #link("https://github.com/beiyu252/papers/blob/8b24ac59
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.15　From a past reference to scale and squared speed
 ]
-#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33")[TwoScales.lean] uses a reference at `r` and symmetric readings at `t`. Here `a` is the scale factor and `v` its proper time derivative. The conclusion `law` gives both parts of (145).
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33")[TwoScales.lean] uses a reference at `r` and symmetric readings at `t`. Here `a` is the scale factor and `v` its proper time derivative. The conclusion `law` gives both parts of (145).
 
 #leanfrag[
 ```lean
@@ -3956,7 +4646,7 @@ theorem spatial {X : Type*} [MeasurableSpace X] (C : W → ι → Option (Templa
 ```
 ]
 
-The classical branch has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1199")[14 checked paths] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47")[quantum branch] has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1215")[15 checked paths]. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79")[minimum on a round space] has #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1241")[7 checked paths]. Section 46 identifies the inputs to the area estimate.
+The classical branch has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1217")[14 checked paths] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47")[quantum branch] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1233")[15 checked paths]. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79")[minimum on a round space] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1259")[7 checked paths]. Section 46 identifies the inputs to the area estimate.
 ]
 
 #pagebreak()
@@ -3966,7 +4656,7 @@ The classical branch has #link("https://github.com/beiyu252/papers/blob/f0a9894a
 #[#show heading.where(level:2):it=>firstsub(it.body)
 == B.16　The optimized counterexample
 ]
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1256")[10 checked paths] for the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80")[area estimate] cover independent endpoints, arc derivatives, order of integration and the tube limit. They enter the #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1275")[10 checked paths] in #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L95")[HalfLeaf.lean]. Here `f` supplies geometric data and `e` bounds the amplitude.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1274")[10 checked paths] for the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80")[area estimate] cover independent endpoints, arc derivatives, order of integration and the tube limit. They enter the #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1293")[10 checked paths] in #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L95")[HalfLeaf.lean]. Here `f` supplies geometric data and `e` bounds the amplitude.
 
 #leanfrag[
 ```lean
@@ -3980,10 +4670,10 @@ theorem integrated (half : s.volume = 1/2) :
 ```
 ]
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/AllSweeps.lean#L92")[bounds for the total] have #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1287")[12 checked paths] including latitude sweeps. The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1301")[20 checked paths] for the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72")[single-history example] reach the gravitational solution, volume history and prediction error.
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/AllSweeps.lean#L92")[bounds for the total] have #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1305")[12 checked paths] including latitude sweeps. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1319")[20 checked paths] for the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72")[single-history example] reach the gravitational solution, volume history and prediction error.
 
 == B.17　From identifiability to the observed gap
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PATHS.txt#L1323")[19 checked paths] in #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65")[Minimized.lean] recover the gap using the reference and three directional gains.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1341")[19 checked paths] in #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65")[Minimized.lean] recover the gap using the reference and three directional gains.
 
 #leanfrag[
 ```lean
@@ -4007,11 +4697,162 @@ The lower bound in Theorem 43 uses no conservation of gains. Theorem 44 uses the
 
 #pagebreak()
 
+// B.18　Two rates and the exact gap in one history
+#sheet(13.45pt,11.4pt,21.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== B.18　Two rates and the exact gap in one history
+]
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74")[separator estimate] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1398")[12 checked paths] including moments, volume bias and area compensation. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65")[two axes] have #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1432")[14 checked paths]. Here `d` supplies both sweeps and `c` supplies the required geometry at bisections for every sweep in the class.
+
+#leanfrag[
+```lean
+theorem two_speed {ρ G : ℝ} (hr : 0 < ρ) (hg : 0 < G) (c : S.smooth w) :
+    S.E w (ρ/(2*G)) 1 = ENNReal.ofReal (ρ/G*(1+w.v^2-2/3*w.v*w.s-16/15*w.s^2)) ∧
+    S.E w (ρ/(2*G)) (-1) = ENNReal.ofReal (ρ/G*(1+(w.v-w.s)^2)) := by
+  obtain ⟨a,b⟩ := exact_pair d w (by positivity : 0 < ρ/(2*G)) c
+  rw [a,b,w.exact_form.1,Rates.reverse]
+  constructor <;> congr 1 <;> ring
+```
+]
+
+For the original periodic solution the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68")[specific gap] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1448")[9 checked paths] including agreement of the two surface mass formulas.
+
+#leanfrag[
+```lean
+theorem optimized_gap :
+    (S.E G 1).toReal - (S.E G (-1)).toReal = 3*ε^2/(5*G) := by
+  obtain ⟨a,b⟩ := both e S d c hg
+  rw [a,b,ENNReal.toReal_ofReal (by positivity),ENNReal.toReal_ofReal (by positivity)]
+  ring
+```
+]
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74")[two-point error with full volume history] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1459")[5 checked paths]. Geometry determines the gap before equality of inputs restricts prediction.
+
+#strong[Reading the proof.] The first two values cover equal and opposite signs of the shear and volume rates. The second excerpt sets the radius to one and inserts the rates of Section 41. The extended nonnegative reals allow infinite variation on individual sweeps. The conversion to real numbers for subtraction takes place only after finiteness of the two optima has been established.
+]
+
+#pagebreak()
+
+// B.19　The two-rod proof
+#sheet(13.45pt,11.4pt,21.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== B.19　The two-rod proof
+]
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50")[TwoRods.lean] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1477")[16 checked paths] to identifiability, reference, rods and optimization. The function `report` uses the radius, gravitational unit, early reference and two symmetric gains.
+
+#leanfrag(tight:true)[
+```lean
+theorem physical (ha : 0 < scale p t) (hf : f p t = 0)
+    (ht : τ^2 = 1) (hv : speed p t = τ*w.v)
+    (hk : k = 1 ∨ k = -1) (hs : anisotropy p t = τ*(k*w.s)) (r z : ℝ) :
+    let i := reference (detector m n j r) z
+    let s := (detector m n j t).even
+    let E := report (scale p t) G i (s (probe p t (π/2) (1/3))) (s (probe p t (π/2) 0))
+    0 < i ∧ (∀ u x, i = reference (detector m n j u) x) ∧
+    0 < E ∧ event S p G t = ENNReal.ofReal E ∧ value S p G t = E := by
+  have hp := Tomography.anchor m n j unique sep r z
+  have l := transport m n j (fun u => Tomography.complete (j u) Tomography.cstar
+    (unique u) _) r t
+  have decode (x : ℝ) (hx : 0 ≤ x) :
+      √(squared (reference (detector m n j r) z) ((detector m n j t).even (τ*x))) = x := by
+    rw [(l.decode hp _).2.2,mul_pow,ht,one_mul,Real.sqrt_sq hx]
+  have eq : event S p G t = S.E w (scale p t/(2*G)) k := by
+    unfold event
+    rw [reversed p w ht hv hs]
+    rfl
+  have e := Family.two_speed d w ha hg c
+  rw [← w.exact_form.1] at e
+  obtain ⟨a,b⟩ := two_rods p ha hf
+  refine ⟨hp,fun u x => Tomography.all_gains m n j unique r u z x,?_⟩
+  have pos : 0 < w.target := by linarith [w.sizes.1]
+  have rev : 0 < w.reverse := by unfold Rates.reverse; positivity
+  dsimp only [value,report]
+  rw [a,b,hv,hs,← mul_add,decode _ w.speeds.1,eq]
+  rcases hk with h|h
+  · rw [h,one_mul,decode _ (add_nonneg w.speeds.1 w.nonneg),(branches w).1,e.1,
+      ENNReal.toReal_ofReal (by positivity)]
+    exact ⟨by positivity,rfl,rfl⟩
+  · rw [h,neg_one_mul,← sub_eq_add_neg,decode _ (by linarith [w.ordered,w.nonneg] :
+      0 ≤ w.v-w.s),(branches w).2,e.2]
+    change 0 < scale p t/G*w.reverse ∧ _ ∧
+      (ENNReal.ofReal (scale p t/G*w.reverse)).toReal = _
+    exact ⟨by positivity,rfl,ENNReal.toReal_ofReal (by positivity)⟩
+```
+]
+]
+
+#pagebreak()
+
+// B.20　Stability of two-rod inversion
+#sheet(13.45pt,11.4pt,21.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== B.20　Stability of two-rod inversion
+]
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35")[Optimality in squared coordinates] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1544")[8 checked paths]. A coefficient works for all admissible input pairs exactly when it is at least $41 \/ 18$. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L17")[boundary perturbation] proves necessity. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L50")[mixed estimate] covers a crossing of the corner for sufficiency.
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77")[normalized bound] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1554")[7 checked paths]. Here `band` specifies the region and `ratio` is the normalized gain introduced before (209). Each gain is first converted to squared rates, to which the optimal estimate applies.
+
+#leanfrag(tight:true)[
+```lean
+theorem normalized {v p u q : ℝ} (h : band v p) (k : band u q) :
+    |inferred v p-inferred u q| ≤
+      (41/18)*(1001/1000)*max |ratio v-ratio u| |ratio p-ratio q| := by
+  have s := box h
+  have t := box k
+  rw [mul_assoc]
+  apply (stable h k).trans
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  exact max_le ((invert (by linarith [s.2.1] : v^2 ≤ 9/40000)
+    (by linarith [t.2.1] : u^2 ≤ 9/40000)).trans
+    (mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)))
+    ((invert s.2.2 t.2.2).trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (by norm_num)))
+```
+]
+
+This compares two feasible real input pairs. Translating instrument noise, uncertainty in the positive reference and radius errors to intervals requires additional experimental data.
+
+When both rates vanish, the branch label identifying a minimizing axis is ambiguous but the two mass readings agree. Stability controls error in the total. It imposes no requirement that noisy measurements identify which axis attains the minimum.
+]
+
+#pagebreak()
+
+// B.21　A joint obstruction
+#sheet(13.45pt,11.4pt,21.2pt)[
+#[#show heading.where(level:2):it=>firstsub(it.body)
+== B.21　A joint obstruction
+]
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71")[four-visit field equations] have #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1495")[11 checked paths]. Both histories satisfy the same derivative and range conditions. These are established before readings and masses are computed on each history.
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80")[one-rod error bound] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1519")[15 checked paths]. Here `w` fixes the orientation coefficient and amplitude, `hl` links the actual position and orientation to that coefficient, and `hc` makes the tag constant on this history. The estimator `F` is arbitrary.
+
+#leanfrag[
+```lean
+theorem obstruction :
+    (∀ t x θ, 0 < sin x → sin θ ≠ 0 → ein w t x θ = source w t x) ∧
+    (∀ t x θ, 0 < sin x → euler w t x θ = 0) ∧
+    (∀ t x, Warp.strict (density w t x) (j w t x) (firstP w t x) (secondP w t x)) ∧
+    0 < w.threshold G ∧ w.threshold G ≤ w.worst S G (w.guess tag F x r) := by
+  obtain ⟨f,g,h⟩ := w.fields
+  have e := w.positive
+  exact ⟨f,g,h,by unfold threshold; positivity,w.one_probe S tag F d c hg hl hc⟩
+```
+]
+
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55")[attainment result] has #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PATHS.txt#L1536")[6 checked paths] and does not use the lower bound. It returns the midpoint of a pair of energies at each of two distinct readings. The audit also checks that the two arguments are separate.
+
+The code blocks reproduce the linked sources line by line. Their modules give the surrounding variables, spaces and function definitions.
+
+For a direct check, read the equal-input proof before the mass table. The first uses the direction projection and intrinsic metric. Only the second uses the separator estimate. They meet at the error comparison.
+]
+
+#pagebreak()
+
 // Appendix C　Verification results and reproduction
 #sheet(12.7pt,9.4pt,16.3pt,td:true)[
 = Appendix C　Verification results and reproduction
 == C.1　Replay record
-#link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder.lean")[Proof revision 8b24ac5978f1] uses Lean 4.24.0 and pinned Mathlib. Independent checks use Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0 \[19--21\]. The table summarizes the #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/RESULTS.txt")[run log].
+#link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder.lean")[Proof revision e9792573447c] uses Lean 4.24.0 and pinned Mathlib. Independent checks use Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0 \[19--21\]. The table summarizes the #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/RESULTS.txt")[run log].
 
 #figure(
   align(center)[#table(
@@ -4019,19 +4860,19 @@ The lower bound in Theorem 43 uses no conservation of gains. Theorem 44 uses the
     align: (left,left),
     table.header([Check], [Result],),
 
-    [Build and replay], [303 modules, 7,248 declarations, 5,236 theorem constants],
+    [Build and replay], [332 modules, 7,818 declarations, 5,559 theorem constants],
     [Transitive axioms], [Only `propext`, `Classical.choice`, `Quot.sound`],
-    [Proof dependencies], [115 roots, 987 paths, 99 dependency separation checks],
-    [Paper index], [532 entries, 168 numbered equations, 1,202 distinct proof citations],
+    [Proof dependencies], [133 roots, 1,152 paths, 120 dependency separation checks],
+    [Paper index], [637 entries, 219 numbered equations, 1,322 distinct proof citations],
     [Algebra and numerics], [30 groups, 181 exact scalar residuals, 56 assertions, 21 numerical comparisons],
-    [Four supplements], [11 groups, 90 exact residuals, 9 groups, 80 exact residuals, 13 groups, 86 exact residuals, 32 groups, 194 exact residuals],
+    [Five supplements], [11 groups, 90 exact residuals, 9 groups, 80 exact residuals, 13 groups, 86 exact residuals, 32 groups, 194 exact residuals, 27 groups, 130 exact residuals],
   )]
   , kind: table
   )
 
 Replay imports only external dependencies. Counts include generated helpers. One theorem identical to an upstream entry was replayed under a fresh name. Local axioms, incomplete proofs and unsafe or partial definitions fail the audit. Dependency exclusions check specified names. Physical hypotheses still need review.
 
-The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/REVIEW.txt")[first] and #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/MOVING.txt")[second] supplements check Appendix D. The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/PREDICTION.txt")[third] checks prediction, surface mass and the scalar counterexample. The #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/RATE.txt")[fourth] checks rates, curvature and matter equations. #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/Applications.lean")[36 external applications] use the built library. #link("https://github.com/beiyu252/papers/blob/f0a9894a047afb3458454de6c84a4fa7dadef08c/symmetry-order/verification/TESTS.txt")[55 regression tests] include damaged formulas, proof extracts, links and declarations that should fail.
+The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/REVIEW.txt")[first] and #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/MOVING.txt")[second] supplements check Appendix D. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/PREDICTION.txt")[third] checks prediction, surface mass and the scalar counterexample. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/RATE.txt")[fourth] checks rates, curvature and matter equations. The #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/SHARP.txt")[fifth] checks the two rates and four visits. #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/Applications.lean")[48 external applications] use the built library. #link("https://github.com/beiyu252/papers/blob/51794b963219ffd52fa39c1e5107b387c9c4a5c9/symmetry-order/verification/TESTS.txt")[63 regression tests] include damaged formulas, proof extracts, links and declarations that should fail.
 
 == C.2　Reproduction
 With Git, elan and Python 3.10 or later, run the following in `symmetry-order/verification`. The first run downloads pinned dependencies.
@@ -4063,13 +4904,13 @@ Fix an implementable finite-group unitary representation $U_g$ with average $P$.
 
 $ w_0 = "Tr" rho^2 \, #h(2em) w_G = frac(1, \| G \|) sum_(g in G) "Tr" \[ W \( rho ⊗ U_g rho U_g^dagger \) \] . $
 
-Here $G$ denotes a group only in this discussion. Since $P$ is a Hilbert--Schmidt orthogonal projection, $w_G = "Tr" \[ rho thin P \( rho \) \] = "Tr" \[ \( P rho \)^2 \]$. Thus $S = w_G$ and $O = w_0 - w_G$. Subtracting expectations avoids preparing an indefinite residual as a state. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L30")[observable], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L38")[trace identity] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L67")[two protocols].
+Here $G$ denotes a group only in this discussion. Since $P$ is a Hilbert--Schmidt orthogonal projection, $w_G = "Tr" \[ rho thin P \( rho \) \] = "Tr" \[ \( P rho \)^2 \]$. Thus $S = w_G$ and $O = w_0 - w_G$. Subtracting expectations avoids preparing an indefinite residual as a state. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L30")[observable], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L38")[trace identity] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L67")[two protocols].
 
 Closed unitary evolution preserves purity while allowing conversion between components. Order here quantifies deviation from the chosen symmetry. A link to crystallinity or thermodynamic order would require separate evidence. Dividing both terms by their sum makes the normalized sum one and removes the dynamical test.
 
 For example, average identity and phase flip on a qubit. A diagonal pure state gives $\( S \, O \) = \( 1 \, 0 \)$. A balanced pure superposition twirls to the maximally mixed state and gives $\( 1 \/ 2 \, 1 \/ 2 \)$. Both components change at fixed total. Specifying the group is part of the experiment.
 
-#strong[Reconstruction.] For readings $I$ and a target $E$ on a state space, equality of readings implies equality of energies for every pair exactly when some function $F$ on attained readings satisfies $E = F compose I$. Choose one representative at each reading. Equality on each fiber makes its energy independent of that choice. The converse follows by substitution. Distinct levels in Section 10.2 show that purity fails this #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93")[test]. Physical trajectories may obey additional dynamical constraints.
+#strong[Reconstruction.] For readings $I$ and a target $E$ on a state space, equality of readings implies equality of energies for every pair exactly when some function $F$ on attained readings satisfies $E = F compose I$. Choose one representative at each reading. Equality on each fiber makes its energy independent of that choice. The converse follows by substitution. Distinct levels in Section 10.2 show that purity fails this #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93")[test]. Physical trajectories may obey additional dynamical constraints.
 ]
 
 #pagebreak()
@@ -4087,7 +4928,7 @@ $ E / L = C_G lim_(u arrow.r oo) u F \( u \) . $
 
 $ lim_(n arrow.r oo) u_n \[ F_1 \( u_n \) - F_0 \( u_n \) \] = 1 / C_G (E_1 / L_1 - E_0 / L_0) . $
 
-Thus vanishing of the left side is necessary and sufficient for energy to scale with size between the two preparations. Their profiles can differ at small scales. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L31")[extended limit] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92")[proportionality test].
+Thus vanishing of the left side is necessary and sufficient for energy to scale with size between the two preparations. Their profiles can differ at small scales. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L31")[extended limit] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92")[proportionality test].
 
 If the absolute discrepancy on the left is eventually bounded by $delta$, the energies per unit length differ by at most $C_G delta$. The raw difference tending to zero says little. Curves with different finite energies both tend to zero. The comparison must include relative probe length.
 
@@ -4095,9 +4936,9 @@ If $D_1 \( lambda s \) = D_0 \( s \)$ for all sufficiently large $s$ with $lambd
 
 $ E_1 = lambda E_0 . $
 
-Evaluate the same limit with a rescaled argument. If the tails also agree at the same physical probe lengths and $0 < E_0 < oo$, then $lambda = 1$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L48")[scaling identity], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L58")[instrument reading] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L64")[rigidity result].
+Evaluate the same limit with a rescaled argument. If the tails also agree at the same physical probe lengths and $0 < E_0 < oo$, then $lambda = 1$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L48")[scaling identity], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L58")[instrument reading] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L64")[rigidity result].
 
-For a common dimensionless cluster profile, the spatial metric scales by $lambda^2$, the volume element by $lambda^3$ and curvature intensities by $lambda^(- 2)$. In Eqs. (18)--(19) both curves dilate horizontally while each logarithmic integral stays fixed. The energy $E = a \/ \( 16 G \)$ in Appendix A.1 doubles with $a$. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L114")[comparison] does not specify the evolution of one expanding object. That requires a calculation with a moving metric.
+For a common dimensionless cluster profile, the spatial metric scales by $lambda^2$, the volume element by $lambda^3$ and curvature intensities by $lambda^(- 2)$. In Eqs. (18)--(19) both curves dilate horizontally while each logarithmic integral stays fixed. The energy $E = a \/ \( 16 G \)$ in Appendix A.1 doubles with $a$. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L114")[comparison] does not specify the evolution of one expanding object. That requires a calculation with a moving metric.
 ]
 
 #pagebreak()
@@ -4123,7 +4964,7 @@ $ G_00 & = K_t + 2 K_r + 2 H_parallel H + H^2 \,\ G_01 & = 2 \( H_parallel - H \
 
 For example, in the time component the Ricci term contributes $- alpha - 2 beta$. Half the scalar curvature restores $alpha + 2 beta$. The remaining intrinsic and expansion terms together determine density. This cancellation checks the signature in the contraction.
 
-The proof proceeds from #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L93")[normalization], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L129")[connection uniqueness] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L214")[differentiation] to the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Evolving.lean#L102")[sectional terms] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L238")[field tensor]. It assumes no time translation symmetry and recomputes the geometry with a moving spatial metric.
+The proof proceeds from #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L93")[normalization], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L129")[connection uniqueness] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L214")[differentiation] to the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Evolving.lean#L102")[sectional terms] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L238")[field tensor]. It assumes no time translation symmetry and recomputes the geometry with a moving spatial metric.
 ]
 
 #pagebreak()
@@ -4137,7 +4978,7 @@ Write $U = dot(R) = H R$ and $Q = R'$. Use the Misner--Sharp mass in spherical s
 
 $ m = frac(R, 2 G) \( 1 + U^2 - Q^2 \) = frac(R^3, 2 G) \( K_t + H^2 \) . $
 
-This geometric quantity belongs to a specified sphere. Its definition is insensitive to action endpoint terms. The expansion term vanishes on fixed space. In motion, even known intrinsic curvature must be supplemented by the magnitude of angular expansion. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L33")[two derivatives] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L50")[mass decomposition].
+This geometric quantity belongs to a specified sphere. Its definition is insensitive to action endpoint terms. The expansion term vanishes on fixed space. In motion, even known intrinsic curvature must be supplemented by the magnitude of angular expansion. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L33")[two derivatives] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L50")[mass decomposition].
 
 Use the local responses $w_S \, w_O$ in Eq. (18) before spatial integration. Put $macron(K) = \( K_t + 2 K_r \) \/ 3$. At a fixed positive probe length $s$, inverting $phi.alt \( z \) = z^2 \/ \( 1 + z^2 \)$ gives
 
@@ -4147,11 +4988,11 @@ The last term is the root mean square deviation of the three principal values. S
 
 $ K_t = sigma b_s \( w_S \) + sqrt(2) thin tau b_s \( w_O \) . $
 
-Substitution recovers $m$ on this sphere. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L31")[inverse response], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L49")[tangential curvature] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L80")[local recovery theorem]. The two components, signs and motion data provide more information than their spatially integrated sum.
+Substitution recovers $m$ on this sphere. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L31")[inverse response], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L49")[tangential curvature] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L80")[local recovery theorem]. The two components, signs and motion data provide more information than their spatially integrated sum.
 
 At finite intensity the response is strictly below one. Near saturation the inverse can amplify measurement errors. Section 15.5 bounds discrepancies in the tail of an integrated curve and supplies no noise bound for this local inverse.
 
-#strong[Loss of sign.] In common curvature units consider $\( K_t \, K_r \) = \( 5 \, 2 \)$ or $\( 1 \, 4 \)$. Both have mean $3$ and spread $sqrt(2)$. Each channel agrees at every probe length, yet the tangential curvatures differ. This #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L64")[pointwise counterexample] makes no claim of two global solutions satisfying all of Section 12.
+#strong[Loss of sign.] In common curvature units consider $\( K_t \, K_r \) = \( 5 \, 2 \)$ or $\( 1 \, 4 \)$. Both have mean $3$ and spread $sqrt(2)$. Each channel agrees at every probe length, yet the tangential curvatures differ. This #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L64")[pointwise counterexample] makes no claim of two global solutions satisfying all of Section 12.
 ]
 
 #pagebreak()
@@ -4165,7 +5006,7 @@ Choose the outward radial frame vector. Put $p = T_11$ and $j = T_01$, so outwar
 
 $ dot(m) = frac(R^2, 2 G) \( - U G_11 + Q G_01 \) = 4 pi R^2 \( - p U + j Q \) . $
 
-For $j = 0$ this gives $d m = - p thin 4 pi R^2 d R$. The factor $4 pi R^2 d R$ is generally different from a change of proper volume on a curved slice. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L86")[geometric derivative], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L99")[flux term] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L109")[pressure work].
+For $j = 0$ this gives $d m = - p thin 4 pi R^2 d R$. The factor $4 pi R^2 d R$ is generally different from a change of proper volume on a curved slice. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L86")[geometric derivative], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L99")[flux term] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L109")[pressure work].
 
 #strong[Radial end test.] Specify an end on which the total is defined by the sphere-mass limit as $x arrow.r oo$. At each sufficiently large $x$, assume regularity and the stated equations between the two times, and time integrability of the following integrand. Integration on a finite sphere gives
 
@@ -4175,11 +5016,11 @@ Given a finite initial limit $m \( t_0 \, x \) arrow.r E_0$, for every real $E_1
 
 $ m \( t_1 \, x \) arrow.r E_1 quad arrow.l.r.double quad W_x arrow.r E_1 - E_0 . $
 
-In particular, conservation is equivalent to $W_x arrow.r 0$. The proof adds and subtracts limits. It never interchanges time differentiation with a limit at infinity. The readings in D.4 satisfy the same #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88")[equivalence].
+In particular, conservation is equivalent to $W_x arrow.r 0$. The proof adds and subtracts limits. It never interchanges time differentiation with a limit at infinity. The readings in D.4 satisfy the same #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88")[equivalence].
 
 Retain the signs of both contributions. A zero limit permits cancellation of pressure work against flux. Even when flux across a comoving surface vanishes, the pressure work must be checked. The fixed spheres of Section 12 satisfy a stronger geometric restriction.
 
-If $R arrow.r oo$ and $m arrow.r E$ is finite, D.4 further requires $K_t = - H^2 + 2 G E \/ R^3 + o \( R^(- 3) \)$. Finiteness implies this asymptotic form. Conservation of the sum alone does not supply the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L121")[necessary limit]. A closed three-sphere has no such end.
+If $R arrow.r oo$ and $m arrow.r E$ is finite, D.4 further requires $K_t = - H^2 + 2 G E \/ R^3 + o \( R^(- 3) \)$. Finiteness implies this asymptotic form. Conservation of the sum alone does not supply the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L121")[necessary limit]. A closed three-sphere has no such end.
 ]
 
 #pagebreak()
@@ -4193,7 +5034,7 @@ In D.3 take proper time, $N = 1$, $X = Y = a \( t \) > 0$, with a fixed profile 
 
 $ m \( t \, x \) = frac(a f, 2 G) [1 + dot(a)^2 f^2 - f_x^2] . $
 
-#strong[Dilation test.] Subscripts denote evaluation at two times. Assume the initial sphere-mass limit $E_0$ is real. For every real $E_1$ the following #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58")[equivalence] holds.
+#strong[Dilation test.] Subscripts denote evaluation at two times. Assume the initial sphere-mass limit $E_0$ is real. For every real $E_1$ the following #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58")[equivalence] holds.
 
 $ lim_(x arrow.r oo) m \( t_1 \, x \) = E_1 med arrow.l.r.double med (dot(a)_1^2 = dot(a)_0^2 med and med E_1 = a_1 / a_0 E_0) . $
 
@@ -4201,7 +5042,7 @@ $ lim_(x arrow.r oo) m \( t_1 \, x \) = E_1 med arrow.l.r.double med (dot(a)_1^2
 
 $ m \( t_1 \, x \) - a_1 / a_0 m \( t_0 \, x \) = frac(a_1 f^3, 2 G) \( dot(a)_1^2 - dot(a)_0^2 \) . $
 
-If both limits are finite, the parenthesis on the right must vanish. Conversely, when it vanishes, sphere masses are already proportional at every radius and one may take the limit. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L47")[finite-sphere identity] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L34")[profile limit].
+If both limits are finite, the parenthesis on the right must vanish. Conversely, when it vanishes, sphere masses are already proportional at every radius and one may take the limit. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L47")[finite-sphere identity] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L34")[profile limit].
 
 The initial finite limit also constrains the profile. Rearranging the initial sphere-mass identity yields
 
@@ -4235,13 +5076,13 @@ $ cal(N)_r gt.eq 0 med arrow.r.double med E_(*) lt.eq 0 \, #h(2em) cal(N)_theta 
 Together they give $E_(*) = 0$ and zero end mass on all slices of this profile with finite limits. The scale may still vary.
 ]
 
-#strong[Step 1. Acceleration.] By D.6, $dot(a)^2$ is constant near the observation time. If $dot(a)_(*) eq.not 0$, differentiation gives $dot.double(a)_(*) = 0$. If $dot(a)_(*) = 0$, the speed vanishes throughout the neighbourhood, again giving $dot.double(a)_(*) = 0$. This includes the static case. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L179")[two speed cases].
+#strong[Step 1. Acceleration.] By D.6, $dot(a)^2$ is constant near the observation time. If $dot(a)_(*) eq.not 0$, differentiation gives $dot.double(a)_(*) = 0$. If $dot(a)_(*) = 0$, the speed vanishes throughout the neighbourhood, again giving $dot.double(a)_(*) = 0$. This includes the static case. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L179")[two speed cases].
 
 #strong[Step 2. Radial derivative.] Evaluate all quantities at $t_(*)$. Finiteness gives
 
 $ f_x^2 = 1 + dot(a)^2 f^2 - frac(2 G m, a f) \, #h(2em) frac(2 G m, a f) arrow.r 0 . $
 
-Hence $f_x^2 > 1 \/ 2$ on a tail. Since $f arrow.r oo$, for each point on this tail there is a later point with larger value. The mean value theorem gives $f_x > 0$ somewhere between them. The derivative is continuous and has no zero on the tail, so $f_x > 0$ throughout it. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142")[orientation proof].
+Hence $f_x^2 > 1 \/ 2$ on a tail. Since $f arrow.r oo$, for each point on this tail there is a later point with larger value. The mean value theorem gives $f_x > 0$ somewhere between them. The derivative is continuous and has no zero on the tail, so $f_x > 0$ throughout it. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142")[orientation proof].
 
 The first step compares nearby times. The second uses only a single mass limit and spatial regularity. Neither assumes a mass sign or an outward orientation of the profile.
 ]
@@ -4257,7 +5098,7 @@ The first step compares nearby times. The second uses only a single mass limit a
 
 $ R = a f \, #h(2em) A = dot(a)^2 f - f_(x x) \, #h(2em) B = 1 + dot(a)^2 f^2 - f_x^2 . $
 
-Here $A \, B$ are local abbreviations. Set $dot.double(a) = 0$ in the tensor of D.3. Its #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L78")[radial] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L214")[tangential] contractions give
+Here $A \, B$ are local abbreviations. Set $dot.double(a) = 0$ in the tensor of D.3. Its #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L78")[radial] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L214")[tangential] contractions give
 
 $ cal(N)_r = frac(2 A, a^2 f) \, #h(2em) cal(N)_theta = frac(f A + B, a^2 f^2) . $
 
@@ -4265,15 +5106,15 @@ Since $m = R B \/ \( 2 G \)$ and $B_x = 2 f_x A$, differentiation with two diffe
 
 $ partial_x \( m \/ R \) = frac(a^2 f f_x, 2 G) cal(N)_r \, #h(2em) partial_x \( m R \) = frac(a^4 f^3 f_x, G) cal(N)_theta . $
 
-Both coefficients are strictly positive on a tail. See the derivatives of the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L95")[ratio] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L231")[product].
+Both coefficients are strictly positive on a tail. See the derivatives of the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L95")[ratio] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L231")[product].
 
-#strong[Step 4. Limits.] If $cal(N)_r gt.eq 0$, then $m \/ R$ is nondecreasing on a tail. Since $m$ has a finite limit and $R arrow.r oo$, the ratio tends to zero. It must therefore be nonpositive on that tail, giving $E_(*) lt.eq 0$. This proves the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200")[radial bound].
+#strong[Step 4. Limits.] If $cal(N)_r gt.eq 0$, then $m \/ R$ is nondecreasing on a tail. Since $m$ has a finite limit and $R arrow.r oo$, the ratio tends to zero. It must therefore be nonpositive on that tail, giving $E_(*) lt.eq 0$. This proves the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200")[radial bound].
 
 If $cal(N)_theta gt.eq 0$, then $m R$ is nondecreasing on a tail. Fix a point $x_0$ there. We have
 
 $ m \( x \) gt.eq frac(m \( x_0 \) R \( x_0 \), R \( x \)) arrow.r 0 #h(2em) \( x arrow.r oo \) . $
 
-Thus $E_(*) gt.eq 0$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251")[tangential bound]. Combine both bounds, then apply D.6 to any time with positive scale and a finite mass limit. The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287")[result across times] is
+Thus $E_(*) gt.eq 0$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251")[tangential bound]. Combine both bounds, then apply D.6 to any time with positive scale and a finite mass limit. The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287")[result across times] is
 
 #identity[$ E \( t \) = frac(a \( t \), a \( t_(*) \)) E_(*) = 0 . $]
 
@@ -4291,19 +5132,19 @@ Take $a \( t \) = t > 0$, $b in bb(R)$ and $y = e^(- x)$. On a spherical exterio
 
 $ f \( x \) = e^x - y \/ 4 + b y^2 \, #h(2em) f_x = e^x + y \/ 4 - 2 b y^2 \, #h(2em) f_(x x) = f + 3 b y^2 . $
 
-The #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L27")[first] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L34")[second derivatives] give an exterior with $f \, f_x > 0$ and $f arrow.r oo$. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L42")[unbounded growth] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L46")[regularity].
+The #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L27")[first] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L34")[second derivatives] give an exterior with $f \, f_x > 0$ and $f arrow.r oo$. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L42")[unbounded growth] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L46")[regularity].
 
 #strong[Determine the mass.] Substitute into D.6 and collect powers of $y$ to obtain
 
 $ m = frac(t, 2 G) \( 1 - y^2 \/ 4 + b y^3 \) \( 6 b + b y^2 \/ 2 - 3 b^2 y^3 \) \, #h(2em) E \( t \) = frac(3 b t, G) . $
 
-Every $b$ gives a finite limit. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L51")[finite-sphere identity] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L63")[limit].
+Every $b$ gives a finite limit. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L51")[finite-sphere identity] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L63")[limit].
 
 #strong[Test the two conditions.] Substitution into the contractions in D.7.1 gives
 
 $ cal(N)_r = frac(- 6 b y^2, t^2 f) \, #h(2em) cal(N)_theta = frac(b y \( 3 + 5 y^2 \/ 4 - 6 b y^3 \), t^2 f^2) . $
 
-The parenthesis tends to $3$. On a tail the radial condition is equivalent to $b lt.eq 0$ and the tangential one to $b gt.eq 0$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L72")[contractions], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L92")[sign tests] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113")[family theorem].
+The parenthesis tends to $3$. On a tail the radial condition is equivalent to $b lt.eq 0$ and the tangential one to $b gt.eq 0$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L72")[contractions], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L92")[sign tests] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113")[family theorem].
 
 #figure(
   align(center)[#table(
@@ -4318,7 +5159,7 @@ The parenthesis tends to $3$. On a tail the radial condition is equivalent to $b
   , kind: table
   )
 
-The middle row can be checked pointwise. At $b = 0$ the mass and the Einstein tensor vanish at every regular sphere, with $dot(a) = 1$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125")[vacuum example].
+The middle row can be checked pointwise. At $b = 0$ the mass and the Einstein tensor vanish at every regular sphere, with $dot(a) = 1$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125")[vacuum example].
 
 Finiteness and both null conditions are compatible, and zero end mass allows a varying scale. These examples specify only an exterior. They require no regular centre and assign no total energy to a closed universe.
 ]
@@ -4334,9 +5175,9 @@ Take spatial topology $S^1 times S^2$ with $z$ of period $2 pi$. For $t \, b > 0
 
 $ d ell_4^2 = - d t^2 + t^2 d z^2 + b^2 d Omega^2 . $
 
-Space is compact without boundary. The change $T = t cosh z$, $Z = t sinh z$ exhibits local flatness in the first two dimensions. Periodic identification in $z$ acts by an isometry. Only the circle expands. See #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L40")[compactness] and the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L50")[local metric identity].
+Space is compact without boundary. The change $T = t cosh z$, $Z = t sinh z$ exhibits local flatness in the first two dimensions. Periodic identification in $z$ acts by an isometry. Only the circle expands. See #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L40")[compactness] and the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L50")[local metric identity].
 
-Substituting $N = 1 \, X = t \, Y = b \, f = 1$ in D.3 gives the mixed Einstein tensor $b^(- 2) "diag" \( - 1 \, - 1 \, 0 \, 0 \)$. As in Section 20.2, $epsilon.alt = 1 \/ \( 8 pi G b^2 \)$, longitudinal pressure is $- epsilon.alt$, and transverse pressure and flux vanish. The dominant energy condition holds. Each symmetry sphere has mass $b \/ \( 2 G \)$. A single sphere does not encompass all positions along the circle. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L49")[metric calculation].
+Substituting $N = 1 \, X = t \, Y = b \, f = 1$ in D.3 gives the mixed Einstein tensor $b^(- 2) "diag" \( - 1 \, - 1 \, 0 \, 0 \)$. As in Section 20.2, $epsilon.alt = 1 \/ \( 8 pi G b^2 \)$, longitudinal pressure is $- epsilon.alt$, and transverse pressure and flux vanish. The dominant energy condition holds. Each symmetry sphere has mass $b \/ \( 2 G \)$. A single sphere does not encompass all positions along the circle. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L49")[metric calculation].
 
 Set $A = 1 \/ \( 3 b^2 \)$ and $B = sqrt(2) \/ \( 3 b^2 \)$. The spatial volume is $V = 8 pi^2 t b^2$. Integration over one period gives
 
@@ -4348,7 +5189,7 @@ $ J_S + J_O = frac(8 pi^2 kappa \( 1 + 2^(3 \/ 4) \), 3 sqrt(3)) t / b . $
 
 At fixed $b$, both kernels are time independent and strictly positive at positive scales. Equal proper lengths contribute equally. The circumference grows in proportion to $t$. Dividing by volume would change the quantity and its mass calibration in Section 15.
 
-Both terms increase strictly at every fixed positive scale, as do their logarithmic integrals. All are finite at finite positive times. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L97")[period integral], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L81")[exact coefficient] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L146")[strict inequalities]. This rules out universal conservation for the proposed curvature definition.
+Both terms increase strictly at every fixed positive scale, as do their logarithmic integrals. All are finite at finite positive times. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L97")[period integral], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L81")[exact coefficient] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L146")[strict inequalities]. This rules out universal conservation for the proposed curvature definition.
 ]
 
 #pagebreak()
@@ -4362,7 +5203,7 @@ Use conformal time $eta$ in a closed universe. Write $v = d a \/ d eta$, $w = d 
 
 $ D_S \( s \; a \) = frac(2 pi^2 a^3 s, a^4 + s^4) \, #h(2em) D_O = 0 \, #h(2em) J_S + J_O = pi^3 / sqrt(2) . $
 
-At fixed $s$, the sums for $a = s$ and $a = 2 s$ are $pi^2$ and $16 pi^2 \/ 17$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L89")[local projections], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L25")[log integrals] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L40")[fixed-probe test].
+At fixed $s$, the sums for $a = s$ and $a = 2 s$ are $pi^2$ and $16 pi^2 \/ 17$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L89")[local projections], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L25")[log integrals] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L40")[fixed-probe test].
 
 All the field equations of D.3 reduce to the following pair \[23\].
 
@@ -4374,9 +5215,9 @@ $ p = 0 : quad & a = L \( 1 - cos eta \) \/ 2 \, quad E_(upright(m a t)) = E_L \
 
 The densities satisfy $8 pi G epsilon.alt = 3 L \/ a^3$ and $8 pi G epsilon.alt = 3 L^2 \/ a^4$, respectively. Both panels use the same unit of length.
 
-#graphic("figures/size.svg")[Figure 16　Left, probe length on two round slices. Right, matter energy versus physical radius for dust and radiation. Dots mark one half on each horizontal axis.]
+#graphic("figures/size.svg")[Figure 19　Left, probe length on two round slices. Right, matter energy versus physical radius for dust and radiation. Dots mark one half on each horizontal axis.]
 
-Both solutions obey $d E_(upright(m a t)) = - p thin d \( 2 pi^2 a^3 \)$. Pressure work accounts for the difference. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L122")[metric equations], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L70")[dust], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L90")[radiation] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L116")[work identity].
+Both solutions obey $d E_(upright(m a t)) = - p thin d \( 2 pi^2 a^3 \)$. Pressure work accounts for the difference. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L122")[metric equations], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L70")[dust], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L90")[radiation] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L116")[work identity].
 ]
 
 #pagebreak()
@@ -4390,13 +5231,13 @@ Both solutions obey $d E_(upright(m a t)) = - p thin d \( 2 pi^2 a^3 \)$. Pressu
 
 $ R = a sin chi \, #h(2em) m = frac(R, 2 G) (1 + frac(v^2 sin^2 chi - a^2 cos^2 chi, a^2)) = frac(4 pi, 3) epsilon.alt R^3 . $
 
-Take $eta = pi \/ 2$ for dust and $eta = pi \/ 6$ for radiation. Both solutions are expanding at radius $a = L \/ 2$. Their full spatial curves agree pointwise. Radiation has twice the matter energy and twice the sphere mass at $chi = pi \/ 2$. By D.1 even radius and both curves together fail to determine either quantity across these solutions. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L136")[mass formula], #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24")[metric comparison] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L177")[reconstruction obstruction].
+Take $eta = pi \/ 2$ for dust and $eta = pi \/ 6$ for radiation. Both solutions are expanding at radius $a = L \/ 2$. Their full spatial curves agree pointwise. Radiation has twice the matter energy and twice the sphere mass at $chi = pi \/ 2$. By D.1 even radius and both curves together fail to determine either quantity across these solutions. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L136")[mass formula], #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24")[metric comparison] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L177")[reconstruction obstruction].
 
 #strong[One trajectory.] Consider a noncompact spatially flat radiation solution. In fixed length units take $N = X = Y = eta > 0$ and $f \( x \) = x$. D.3 yields
 
 $ 8 pi G epsilon.alt = 3 \/ eta^4 \, quad p = epsilon.alt \/ 3 \, #h(2em) K_t = K_r = 0 \, #h(2em) m \( eta \, x \) = frac(x^3, 2 G eta) . $
 
-At every time and every positive probe length both components and their logarithmic integrals vanish. Yet the sphere mass at any $x > 0$ decreases strictly in time and diverges as $x arrow.r oo$. See the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L70")[field equations] and #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110")[trajectory counterexample]. A conserved spatial signal guarantees neither a constant sphere mass nor a finite total on the end.
+At every time and every positive probe length both components and their logarithmic integrals vanish. Yet the sphere mass at any $x > 0$ decreases strictly in time and diverges as $x arrow.r oo$. See the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L70")[field equations] and #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110")[trajectory counterexample]. A conserved spatial signal guarantees neither a constant sphere mass nor a finite total on the end.
 
 The tests answer different questions. In D.8 a compact space fails conservation of the readings. D.9 compares states and tests uniqueness of reconstruction. Here one noncompact trajectory preserves the readings despite pressure work. This last example does not exhibit a finite global mass that changes in time.
 
@@ -4455,7 +5296,7 @@ The tests answer different questions. In D.8 a compact space fails conservation 
 
 \[20\] A. Meurer et al. SymPy: Symbolic computing in Python. #link("https://doi.org/10.7717/peerj-cs.103")[PeerJ Computer Science 3, e103 (2017)]. Symbolic checks used #link("https://pypi.org/project/sympy/1.14.0/")[SymPy 1.14.0]. Numerical integration used #link("https://pypi.org/project/mpmath/1.3.0/")[mpmath 1.3.0].
 
-\[21\] Lean proofs accompanying this article. #link("https://github.com/beiyu252/papers/tree/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal")[Archived sources and kernel replay driver], revision 8b24ac5978f1, 27 December 2026.
+\[21\] Lean proofs accompanying this article. #link("https://github.com/beiyu252/papers/tree/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal")[Archived sources and kernel replay driver], revision e9792573447c, 27 December 2026.
 
 == Further reading for Appendix D
 \[22\] A. K. Ekert, C. Moura Alves, D. K. L. Oi, M. Horodecki, P. Horodecki and L. C. Kwek. Direct estimations of linear and nonlinear functionals of a quantum state. #link("https://doi.org/10.1103/PhysRevLett.88.217901")[Physical Review Letters 88, 217901 (2002)].
@@ -4513,7 +5354,7 @@ Sections 37--38 compare (73) and (80) with \[28\] and \[32\]. References \[33\] 
 == From order bounds to states
 \[35\] J. B. Conway. #emph[A Course in Functional Analysis]. 2nd ed. #link("https://doi.org/10.1007/978-1-4757-4383-8")[Graduate Texts in Mathematics 96, Springer (1990)].
 
-Reference \[35\] gives background on extending linear functionals and on operator algebras. Equation (134) in Section 44 specifies the cone in a product space. The Lean proof of Theorem 36 leads to the #link("https://github.com/beiyu252/papers/blob/8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69/symmetry-order/verification/formal/SymmetryOrder/Rate/Margin.lean#L88")[positive extension step].
+Reference \[35\] gives background on extending linear functionals and on operator algebras. Equation (134) in Section 44 specifies the cone in a product space. The Lean proof of Theorem 36 leads to the #link("https://github.com/beiyu252/papers/blob/e9792573447c3a8f91d0c865d3018624ddf43a16/symmetry-order/verification/formal/SymmetryOrder/Rate/Margin.lean#L88")[positive extension step].
 
 == From volume to area
 \[36\] R. Osserman. The isoperimetric inequality. #link("https://doi.org/10.1090/S0002-9904-1978-14553-4")[Bulletin of the American Mathematical Society 84, 1182--1238 (1978)].

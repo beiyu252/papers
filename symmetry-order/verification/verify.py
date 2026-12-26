@@ -745,7 +745,7 @@ def check_files():
     from size_plot import figure, OUTPUT
 
     if OUTPUT.read_bytes() != figure().encode("utf-8"):
-        raise ArithmeticError("Figure 16 differs from its two formulas")
+        raise ArithmeticError("Figure 19 differs from its two formulas")
     from prediction_plots import figures
 
     for svg, content in figures().items():
@@ -758,9 +758,16 @@ def check_files():
     for svg, content in rate_figures().items():
         if svg.read_bytes() != content.encode("utf-8"):
             raise ArithmeticError(f"Rate figure {svg.name} differs from its formulas")
-    print("  Rebuilt Figures 6–16, exact SVG matches.")
+    from sharp_plots import figures as sharp_figures
+
+    for svg, content in sharp_figures().items():
+        if svg.read_bytes() != content.encode("utf-8"):
+            raise ArithmeticError(
+                f"Two-rate figure {svg.name} differs from its formulas"
+            )
+    print("  Rebuilt Figures 6–19, exact SVG matches.")
     print(
-        "  All seventeen printed Lean extracts match the original source in both languages and formats."
+        "  All twenty-two printed Lean extracts match the original source in both languages and formats."
     )
     print("  Checked preprint files:", len(paths))
     print(
@@ -776,6 +783,7 @@ def run_supplements(check_files: bool):
         ("moving_checks.py", "MOVING.txt"),
         ("prediction_checks.py", "PREDICTION.txt"),
         ("rate_checks.py", "RATE.txt"),
+        ("sharp_checks.py", "SHARP.txt"),
     ]:
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / script)],

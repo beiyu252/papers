@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "8b24ac5978f1be3b4cfc27eeaa2e3c945989cc69"
-RUN_REVISION = "f0a9894a047afb3458454de6c84a4fa7dadef08c"
+PROOF_REVISION = "e9792573447c3a8f91d0c865d3018624ddf43a16"
+RUN_REVISION = "51794b963219ffd52fa39c1e5107b387c9c4a5c9"
 TRACE_ROOTS = (
     ("gravitational_energy", 20),
     ("gyroscope_energy", 18),
@@ -37,6 +37,16 @@ TRACE_ROOTS = (
     ("Rate.Shape.Lens.Scans.bounds", 12),
     ("Rate.Shape.Lens.Scans.counterexample", 20),
     ("Rate.Shape.Lens.Scans.gap_from_gains", 19),
+    ("Rate.Shape.Sharp.separator", 12),
+    ("Rate.Shape.Sharp.Family.two_speed", 14),
+    ("Rate.Shape.Sharp.optimized_gap", 9),
+    ("Rate.Shape.Sharp.minimax", 5),
+    ("Rate.Shape.Sharp.physical", 16),
+    ("Rate.Shape.Sharp.Stability.optimal", 8),
+    ("Rate.Shape.Sharp.Stability.normalized", 7),
+    ("Rate.Shape.Sharp.Rod.fields", 11),
+    ("Rate.Shape.Sharp.Rod.obstruction", 15),
+    ("Rate.Shape.Sharp.Rod.attains", 6),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -44,7 +54,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 169)]
+TAGS = [str(i) for i in range(1, 220)]
 FIGURES = (
     "split",
     "threshold",
@@ -61,6 +71,9 @@ FIGURES = (
     "spinrate",
     "profiles",
     "minimized",
+    "axes",
+    "transfer",
+    "visits",
     "size",
 )
 FILES = {
@@ -98,6 +111,13 @@ CLAIMS = [
     "Theorem 42",
     "Theorem 43",
     "Theorem 44",
+    "Theorem 45",
+    "Theorem 46",
+    "Theorem 47",
+    "Theorem 48",
+    "Theorem 49",
+    "Theorem 50",
+    "Theorem 51",
 ]
 
 
@@ -145,7 +165,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 532 or len(b) != len(a):
+    if len(a) != 637 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -214,6 +234,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         "REVIEW.txt",
         "PREDICTION.txt",
         "RATE.txt",
+        "SHARP.txt",
         "TESTS.txt",
     ):
         if archive + name not in article:
@@ -245,13 +266,18 @@ EXTRACTS = (
     ("Rate/Scope", 72, 85),
     ("Rate/Directions", 136, 140),
     ("Rate/Bridge", 40, 65),
-    ("Rate/Solution", 37, 63),
+    ("Rate/Solution", 43, 71),
     ("Rate/QuantumHistory", 70, 89),
     ("Rate/Identify", 30, 47),
     ("Rate/Physical", 40, 54),
     ("Rate/TwoScales", 24, 45),
     ("Rate/HalfLeaf", 95, 101),
     ("Rate/Minimized", 65, 76),
+    ("Rate/OptimalPair", 65, 70),
+    ("Rate/ExactVisits", 68, 72),
+    ("Rate/TwoRods", 50, 84),
+    ("Rate/SharpConstant", 77, 88),
+    ("Rate/SingleSignal", 80, 87),
 )
 
 
@@ -300,7 +326,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 8]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 10]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -477,9 +503,64 @@ def check_rates(article: str) -> None:
         166: r"b'+\tfrac{13}{10}\etab\ge1+\tfrac54\eta,\quad\int\mathcalK_-\,d\mu\ge1+\eta.",
         167: r"s=\big(S_{(A+B)/2},S_{(A-B)/2},S_C\big),\qquad1+d_i(s)=1+AB-C^2.",
         168: r"(0)-E_*^{\mathrm{obs}}(\pi)\ge\frac{\epsilon^2}{4G}.",
+        169: r"W=1+f\sin^2\chi>0,\qquadX=a/W^2,\qquadR=aW\sin\chi.",
+        170: r"\rho\alpha=V-2\Sigma\sin^2\chi,\qquad\rho\beta=V+\Sigma\sin^2\chi.",
+        171: r"F_k=1+P_k\big[P_k-3ks(1-z-n^2)\big].",
+        172: r"m_k=\frac{\rho}{2G}\sqrtb\intF_k\,d\mu.",
+        173: r"L_+=1+v^2-\tfrac23vs-\tfrac{16}{15}s^2,\qquadL_-=1+(v-s)^2.",
+        174: r"E_{*,+}=\frac{\rho}{G}L_+,\qquadE_{*,-}=\frac{\rho}{G}L_-.",
+        175: r"W_j=1-(P\cdotQ)^{2j}=1-\cos^{2j}\theta.",
+        176: r"\mathbbE\!\left[W_j\left|\frac{\phi(P)-\phi(Q)}2\right|\right]\le\fracb2\,\mathbbEW_j.",
+        177: r"\left|\int\phi\,z^j\,d\nu\right|\le\sqrt{b-1}\qquad(j=0,1,\ldots).",
+        178: r"\mathbbE[\phi(P)\phi(Q)(P\cdotQ)^{2j}]\le(b-1)\mathbbEW_j\leb-1.",
+        179: r"F_+=A+Cz-Dz^2+3sP_+n^2,\qquadL=L_+=A+C/3-D/5.",
+        180: r"y(x)=x[1-(1-z)h],\qquada_1(z)=1-p+3(p+q)z-5qz^2.",
+        181: r"B=1+2zh-z(1-z)h^2,\qquad\Psi(x,\mathbfw)=(y(x),\sqrtB\,\mathbfw).",
+        182: r"J_2^2=a_1^2+Tn^2,\qquadJ_3=a_1\sqrtB.",
+        183: r"F_+\ge1,\qquadF_+\geLJ_2,\qquadF_-\geL_-.",
+        184: r"F_+^2-L^2J_2^2=L(2a_1g_1-LT)n^2+g_1^2n^4\ge0.",
+        185: r"U=c_1z+c_2z^2+c_3z^3+c_4z^4-U^2/8,",
+        186: r"M_{j,l+1}=\sum_{i=1}^4c_iM_{j+i,l}-M_{j,l+2}/8.",
+        187: r"\delta=2w'-1=\int\phiJ_3\,d\nu,\qquadb'=\intJ_2\,d\mu.",
+        188: r"|\delta|\le\tfrac12\sqrt{b-1},\qquadb'\ge1-\delta^2\ge1-(b-1)/4.",
+        189: r"\sqrtb\intF_k\,d\mu\geL_k.",
+        190: r"rb'-1\ge(r-1)\big[1-r(r+1)/4\big]\ge0.",
+        191: r"E_{\sigma,k}\ge\frac{\rho}{G}L_k.",
+        192: r"z=r^2y^2,\quadn^2=(1-r^2)y^2,\quad\langley^2\rangle=1/3,\quad\langley^4\rangle=1/5.",
+        193: r"\overlineF_+(r)=1+v^2-s^2-\left(\tfrac23vs+\tfrac4{15}s^2\right)r^2+\tfrac15s^2r^4.",
+        194: r"\overlineF_-(r)=1+(v-sr^2)^2.",
+        195: r"\frac{d}{dr}\left(r^3\overlineF_k(r)\right)=r^2(3A_0-5D_0r^2+7C_0r^4)\ge0",
+        196: r"GE_*(0)=1+\tfrac85\epsilon^2,\qquadGE_*(\pi)=1+\epsilon^2,\qquadE_*(0)-E_*(\pi)=\frac{3\epsilon^2}{5G}.",
+        197: r"\min_{e\in\mathbbR}\max\{|E_*(0)-e|,|E_*(\pi)-e|\}=\frac{3\epsilon^2}{10G}.",
+        198: r"x_r=\rho[r\alpha+(1-r)\beta]=V+\lambda\Sigma,\qquad\lambda=(1-3r)\sin^2\chi.",
+        199: r"x_{1/3}=V,\qquadx_0=V+\Sigma.",
+        200: r"v=|V|,\qquadp=|V+\Sigma|=v+ks.",
+        201: r"v=\sqrt{i/S_1-1},\qquadp=\sqrt{i/S_2-1}.",
+        202: r"D(v,p)=1+v^2-\tfrac23v(p-v)-\tfrac{16}{15}(p-v)^2.",
+        203: r"E_*=\frac{\rho}{G}D(v,p)>0.",
+        204: r"\frac{D-1}{v^2}=\begin{cases}z^2,&1/2\lez\le1,\\(9+22z-16z^2)/15,&1\lez\le3/2.\end{cases}",
+        205: r"|D(v,p)-D(u,q)|\le\tfrac{41}{18}e.",
+        206: r"D(v,p)-D(u,q)=\frac{9+11y}{15}(v^2-u^2)+\frac{11/y-16}{15}(p^2-q^2).",
+        207: r"m^2=(1-t)v^2+tu^2=(1-t)p^2+tq^2.",
+        208: r"e=12bd+9d^2,\qquadD(u,q)-D(v,p)=\tfrac{41}{18}e-\tfrac{169}{6}d^2.",
+        209: r"|D(v,p)-D(u,q)|\le\frac{41}{18}\frac{1001}{1000}\,\delta.",
+        210: r"\widehatE(t)=F\big(C,X(t,\cdot),R(t,\cdot),x_r(t)\big).",
+        211: r"\mathcalR_\lambda(F)=\max_{j=0,1,2,3}\left|E_*(j\pi)-\widehatE(j\pi)\right|.",
+        212: r"\begin{aligned}J(t)&=\tfrac12[\cost-\cos(t/2)+\sin(t/2)],\\M(t)&=\tfrac12[1+\cos(t/2)+\sin(t/2)].\end{aligned}",
+        213: r"\begin{aligned}a(t)&=1+\epsilon\sin(2t)[1+\lambdaJ(t)/2],\\f(t)&=\epsilon\sint\,M(t).\end{aligned}",
+        214: r"\begin{aligned}(|B|,|\dotB|,|\ddotB|)&\le(5/2,1,3/4),\\(|M|,|\dotM|,|\ddotM|)&\le(3/2,1/2,1/4).\end{aligned}",
+        215: r"\begin{aligned}(|a-1|,|\dota|,|\ddota|)&\le(1/200,1/100,1/50),\\\max\{|f|,|\dotf|,|\ddotf|\}&\le1/200.\end{aligned}",
+        216: r"h=\frac{GE_*-1}{\epsilon^2}.",
+        217: r"\mathcalR_\lambda(F)\ge\frac{4329}{3200}\frac{\epsilon^2}{G}.",
+        218: r"d_1=(2+\lambda)^2-\tfrac85,\qquadd_2=(2-\lambda)^2-1.",
+        219: r"\min_{-2\le\lambda\le1}\\min_F\mathcalR_\lambda(F)=\frac{4329}{3200}\frac{\epsilon^2}{G}.",
     }
     for n, target in expected.items():
-        if tagged.get(n, "").count(target) != 1:
+        if (
+            tagged.get(n) != target
+            if n >= 169
+            else tagged.get(n, "").count(target) != 1
+        ):
             raise ValueError(f"Incorrect rate transcription in ({n})")
 
 
@@ -502,8 +583,8 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 155 or len(pages[1]) != 155:
-        raise ValueError("Expected 155 aligned text sections in each edition")
+    if len(pages[0]) != 187 or len(pages[1]) != 187:
+        raise ValueError("Expected 187 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
@@ -525,8 +606,8 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (1816, 373, 397, 359):
-        raise ValueError("Unexpected v4.0 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (2097, 442, 447, 399):
+        raise ValueError("Unexpected v4.1 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)
