@@ -219,6 +219,71 @@ theorem pressure_choice (W : Closed.World) :
     W.model ∧ 0 < W.mix 0 ∧ W.mix 0 < W.mix W.a :=
   ⟨W.static_choice.1,W.static_choice.2.2.2⟩
 
+section RateApplications
+
+open Rate
+
+variable {A B : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [StarModule ℝ A]
+    [Ring B] [StarRing B] [Algebra ℝ B] [StarModule ℝ B]
+    (p q : Prediction.State A) (j : ℝ → B →⋆ₐ[ℝ] A)
+
+theorem universal_test (t : ℝ) :
+    Test.law (j t) ↔ ∀ p : Prediction.State A, Test.complete p (j t) :=
+  Test.iff_all (j t)
+
+theorem weak_states (t : ℝ) (H : selfAdjoint A) (h : Test.meanZero p H)
+    (law : Test.law (j t)) : Tendsto (Test.loss p h (j t)) (𝓝[≠] 0) (𝓝 0) :=
+  (Test.iff_weak (j t)).mp law p H h
+
+variable {X V : Type*} [MeasurableSpace X] [AddCommGroup V] [Module ℝ V]
+    {ι W : Type*} [LinearOrder ι] {r z : ℝ}
+    (full : ∀ t, Test.complete (Test.pool p q) (j t))
+    (C : W → ι → Option (Rate.Directions.Rods X V)) (J : Set ι)
+    (F : W → ι → ℝ → Rate.Directions.Rule)
+    (hp : 0 < Rate.reference (detector p q j r) z)
+    (cal : ∀ w i a, C w i = some a → ∀ t,
+      Rate.Directions.Tests G (a.screen t).R (F w i t))
+
+include full hp cal in
+theorem first_principles (loc : ∀ w i a, C w i = some a → a.Local)
+    (fix : ∀ w i a, C w i = some a → a.room.fixed) (t u : ℝ) :
+    Rate.Directions.low (Rate.Directions.actual C F t) J =
+    Rate.Directions.low (Rate.Directions.actual C F u) J :=
+  (Rate.whole p q j full C J F hp cal loc fix t u).2.2
+
+include full hp cal in
+theorem moving_profile (t u : ℝ) :
+    Rate.Directions.low (Rate.Directions.actual C F t) J ≤
+    Rate.Directions.low (Rate.Directions.actual C F u) J +
+      ⨆ w, Rate.total (Rate.Directions.delta C F G t u w) J :=
+  (Rate.moving p q j full C J F hp cal t u).2.1
+
+theorem spin_controls :
+    let P := observe (Spin.basisState 0) (Spin.basisState 1)
+    let ω := Prediction.MatrixStates.white (Fin 2)
+    remainder P (jordan Spin.x) 1 = 0 ∧ reading ω 1 P Spin.x 1 = 1/4 := by
+  obtain ⟨_,_,a,_,b⟩ := Spin.example_spin 1
+  exact ⟨a,b.trans (by norm_num)⟩
+
+theorem sweep_dependence (w : ℝ) (hw : 64 ≤ w) :
+    Ripple.budget 1 0 < Ripple.budget 1 w := Ripple.distinct one_pos hw
+
+theorem shear_test {ε : ℝ} (h : Shape.small ε) (hg : 0 < G) :
+    Shape.X ε 0 = Shape.X ε π ∧ Shape.speed ε 0 = Shape.speed ε π ∧
+    0 < Shape.finiteValue G ε 0 - Shape.finiteValue G ε π := by
+  obtain ⟨_,_,a,_,_,_,b,_,_,_,_,d,_⟩ :=
+    Shape.counterexample hg h (tag := fun _ => ()) (fun _ _ => rfl)
+  have hh := h.1
+  exact ⟨a,b,d.symm ▸ (by positivity : 0 < 8*ε^2/G)⟩
+
+theorem shear_fields {ε x : ℝ} (h : Shape.small ε) (hx : 0 < sin x) (t θ : ℝ) :
+    Shape.euler ε t x θ = 0 ∧
+    Warp.strict (Shape.density ε t x) (Shape.j ε t x) (Shape.firstP ε t x)
+      (Shape.secondP ε t x) :=
+  ⟨Shape.material_equation h hx t θ,(Shape.regular_source h t x).1⟩
+
+end RateApplications
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -235,4 +300,12 @@ theorem pressure_choice (W : Closed.World) :
 #print axioms changing_whole
 #print axioms cap_band
 #print axioms pressure_choice
+#print axioms universal_test
+#print axioms weak_states
+#print axioms first_principles
+#print axioms moving_profile
+#print axioms spin_controls
+#print axioms sweep_dependence
+#print axioms shear_test
+#print axioms shear_fields
 end ApplicationCheck

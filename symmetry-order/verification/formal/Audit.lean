@@ -650,6 +650,325 @@ def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
     `SymmetryOrder.Radial.Frame.Evolving.einstein,
     `SymmetryOrder.Radial.angular_pair]
+  checkLinks c details `SymmetryOrder.Rate.Experiment.residual #[
+    `SymmetryOrder.Rate.Experiment.sum,
+    `SymmetryOrder.Rate.Experiment.symmetric,
+    `SymmetryOrder.Rate.Experiment.pooled,
+    `SymmetryOrder.Rate.Experiment.rescale,
+    `SymmetryOrder.Prediction.Trial.decompose,
+    `SymmetryOrder.Prediction.Trial.best_residual]
+  checkLinks c details `SymmetryOrder.Rate.Experiment.characterize #[
+    `SymmetryOrder.Rate.Experiment.readings,
+    `SymmetryOrder.Rate.Experiment.tilt,
+    `SymmetryOrder.Rate.Experiment.circle,
+    `SymmetryOrder.Rate.Experiment.inverse]
+  checkLinks c details `SymmetryOrder.Rate.pooled_invariant #[
+    `SymmetryOrder.Rate.cost_mix,
+    `SymmetryOrder.Rate.flip_mix,
+    `SymmetryOrder.Rate.right]
+  checkLinks c details `SymmetryOrder.Rate.polar #[
+    `SymmetryOrder.Rate.scale_sa,
+    `SymmetryOrder.Rate.scale_square,
+    `SymmetryOrder.Rate.real_map]
+  checkLinks c details `SymmetryOrder.Rate.Slice.full #[
+    `SymmetryOrder.Rate.Slice.deficit,
+    `SymmetryOrder.Rate.Slice.mirror,
+    `SymmetryOrder.Rate.Slice.equal_gain,
+    `SymmetryOrder.Rate.Slice.restrict,
+    `SymmetryOrder.Prediction.Trial.processing]
+  checkLinks c details `SymmetryOrder.Rate.quantum #[
+    `SymmetryOrder.Rate.Slice.conserved,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.complete_equiv,
+    `SymmetryOrder.Rate.Slice.exact_data,
+    `SymmetryOrder.Rate.quadratic,
+    `SymmetryOrder.Rate.Experiment.sum]
+  checkLinks c details `SymmetryOrder.Rate.classical_data #[
+    `SymmetryOrder.Rate.Slice.conserved,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.complete_equiv,
+    `SymmetryOrder.Rate.quadratic,
+    `SymmetryOrder.Prediction.Classical.push]
+  checkLinks c details `SymmetryOrder.Rate.erase #[
+    `SymmetryOrder.Rate.Experiment.panel,
+    `SymmetryOrder.Prediction.Point.distinct,
+    `SymmetryOrder.Prediction.Point.same]
+  checkLinks c details `SymmetryOrder.Rate.Test.iff_all #[
+    `SymmetryOrder.Rate.Test.vanishing,
+    `SymmetryOrder.Rate.Test.criterion,
+    `SymmetryOrder.Rate.Test.limit,
+    `SymmetryOrder.Rate.Test.upper,
+    `SymmetryOrder.Rate.Test.lower,
+    `SymmetryOrder.Rate.Test.scaled,
+    `SymmetryOrder.Rate.Test.observed,
+    `SymmetryOrder.Rate.Test.score,
+    `SymmetryOrder.Rate.Test.formula,
+    `SymmetryOrder.Rate.Test.positive,
+    `SymmetryOrder.Rate.Test.centered,
+    `SymmetryOrder.Rate.Test.pair,
+    `SymmetryOrder.Rate.Test.translate,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.Experiment.panel]
+  checkLinks c details `SymmetryOrder.Rate.Test.iff_weak #[
+    `SymmetryOrder.Rate.Test.iff_all,
+    `SymmetryOrder.Rate.Test.criterion,
+    `SymmetryOrder.Rate.Test.limit,
+    `SymmetryOrder.Rate.Test.positive]
+  checkLinks c details `SymmetryOrder.Rate.Standard.unique #[
+    `SymmetryOrder.Rate.Mixing.flat,
+    `SymmetryOrder.Rate.Mixing.product,
+    `SymmetryOrder.Rate.Mixing.axes,
+    `SymmetryOrder.Rate.linear_blend,
+    `SymmetryOrder.Rate.weak]
+  checkLinks c details `SymmetryOrder.Rate.beyond #[
+    `SymmetryOrder.Rate.Standard.unique,
+    `SymmetryOrder.Rate.standard,
+    `SymmetryOrder.Rate.Mixing.boost]
+  checkLinks c details `SymmetryOrder.Rate.from_information #[
+    `SymmetryOrder.Rate.rigid,
+    `SymmetryOrder.Rate.Survey.static,
+    `SymmetryOrder.Rate.Survey.settings,
+    `SymmetryOrder.Rate.Survey.gains,
+    `SymmetryOrder.Rate.identify,
+    `SymmetryOrder.Rate.Cut.both,
+    `SymmetryOrder.Rate.Cut.identify,
+    `SymmetryOrder.Rate.Cut.expansion_integral,
+    `SymmetryOrder.Rate.calibrate,
+    `SymmetryOrder.Rate.Standard.unique,
+    `SymmetryOrder.Rate.Mixing.flat,
+    `SymmetryOrder.Rate.Mixing.product,
+    `SymmetryOrder.Rate.Link.between,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.Slice.mirror,
+    `SymmetryOrder.Rate.Experiment.symmetric,
+    `SymmetryOrder.Prediction.Trial.decompose]
+  checkLinks c details `SymmetryOrder.Rate.whole_change #[
+    `SymmetryOrder.Rate.deform,
+    `SymmetryOrder.Rate.Cut.growth,
+    `SymmetryOrder.Rate.Survey.measured,
+    `SymmetryOrder.Rate.Cut.surface,
+    `SymmetryOrder.Rate.identify,
+    `SymmetryOrder.Rate.change,
+    `SymmetryOrder.Rate.triangle]
+  checkLinks c details `SymmetryOrder.Rate.Directions.Tests.unique #[
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Directions.Tests.polar,
+    `SymmetryOrder.Rate.Directions.Tests.intercept,
+    `SymmetryOrder.Rate.Directions.Tests.parallelogram,
+    `SymmetryOrder.Rate.Directions.Tests.scaled,
+    `SymmetryOrder.Rate.Directions.Tests.scalar,
+    `SymmetryOrder.Rate.Directions.Tests.lines,
+    `SymmetryOrder.Rate.Directions.affine.sum,
+    `SymmetryOrder.Rate.Standard.unique]
+  checkLinks c details `SymmetryOrder.Rate.Directions.gauss #[
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Directions.determinant,
+    `SymmetryOrder.Rate.Directions.Tests.intercept,
+    `SymmetryOrder.Rate.Standard.unique]
+  checkLinks c details `SymmetryOrder.Rate.Directions.sparse #[
+    `SymmetryOrder.Rate.Directions.size,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Experiment.readings,
+    `SymmetryOrder.Prediction.Analyzer.unrestricted]
+  checkLinks c details `SymmetryOrder.Rate.whole #[
+    `SymmetryOrder.Rate.all_times,
+    `SymmetryOrder.Rate.Directions.constant,
+    `SymmetryOrder.Rate.Directions.Rods.conservation,
+    `SymmetryOrder.Rate.Directions.Rods.readings,
+    `SymmetryOrder.Rate.Directions.Rods.same,
+    `SymmetryOrder.Rate.Directions.Rods.zero,
+    `SymmetryOrder.Rate.Directions.Rods.field,
+    `SymmetryOrder.Rate.Directions.Screen.local_rule,
+    `SymmetryOrder.Rate.Directions.six,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Directions.Tests.intercept,
+    `SymmetryOrder.Rate.Directions.Tests.polar,
+    `SymmetryOrder.Rate.Directions.Tests.scalar,
+    `SymmetryOrder.Rate.Standard.unique,
+    `SymmetryOrder.Rate.Mixing.flat,
+    `SymmetryOrder.Rate.weak,
+    `SymmetryOrder.Rate.Directions.read_det,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Slice.conserved,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.Slice.deficit,
+    `SymmetryOrder.Rate.Slice.mirror,
+    `SymmetryOrder.Rate.Survey.gains,
+    `SymmetryOrder.Rate.Test.pair,
+    `SymmetryOrder.Rate.Test.translate,
+    `SymmetryOrder.Rate.Experiment.symmetric,
+    `SymmetryOrder.Prediction.Trial.decompose]
+  checkLinks c details `SymmetryOrder.Rate.moving #[
+    `SymmetryOrder.Rate.Directions.relation,
+    `SymmetryOrder.Rate.Directions.history,
+    `SymmetryOrder.Rate.Directions.perturb,
+    `SymmetryOrder.Rate.Directions.Screen.scale,
+    `SymmetryOrder.Rate.Directions.Screen.local_rule,
+    `SymmetryOrder.Rate.Directions.six,
+    `SymmetryOrder.Rate.change,
+    `SymmetryOrder.Rate.triangle,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Test.pair,
+    `SymmetryOrder.Rate.Slice.full]
+  checkLinks c details `SymmetryOrder.Rate.binding #[
+    `SymmetryOrder.Rate.end_identity,
+    `SymmetryOrder.Rate.monotone_end,
+    `SymmetryOrder.Rate.recover_eq,
+    `SymmetryOrder.Rate.Link.between,
+    `SymmetryOrder.Radial.Slice.proper_split]
+  checkLinks c details `SymmetryOrder.Rate.divergent #[
+    `SymmetryOrder.Rate.end_identity,
+    `SymmetryOrder.Rate.monotone_end,
+    `SymmetryOrder.Radial.infinite_prediction,
+    `SymmetryOrder.Radial.LogStar.proposition5]
+  checkLinks c details `SymmetryOrder.Rate.closed #[
+    `SymmetryOrder.Rate.round_profile,
+    `SymmetryOrder.Rate.two_sides,
+    `SymmetryOrder.Rate.calibrated_equator,
+    `SymmetryOrder.Radial.ProperRound.two_caps,
+    `SymmetryOrder.Radial.ProperRound.profile,
+    `SymmetryOrder.Rate.Standard.unique,
+    `SymmetryOrder.Rate.Link.decode]
+  checkLinks c details `SymmetryOrder.Rate.resolve #[
+    `SymmetryOrder.Rate.Link.across,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Experiment.readings,
+    `SymmetryOrder.Radial.ScalarCycle.gap,
+    `SymmetryOrder.Radial.ScalarCycle.events]
+  checkLinks c details `SymmetryOrder.Rate.predict #[
+    `SymmetryOrder.Rate.forecast,
+    `SymmetryOrder.Rate.gate,
+    `SymmetryOrder.Rate.decreasing,
+    `SymmetryOrder.Rate.bracket,
+    `SymmetryOrder.Rate.partition_bounds,
+    `SymmetryOrder.Rate.calibrated_equator,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Ripple.result,
+    `SymmetryOrder.Rate.Ripple.select,
+    `SymmetryOrder.Rate.Ripple.crossing,
+    `SymmetryOrder.Rate.Ripple.lower,
+    `SymmetryOrder.Rate.Ripple.strip,
+    `SymmetryOrder.Radial.Kinetic.Gas.source_from_tracks,
+    `SymmetryOrder.Radial.Kinetic.Gas.tracking,
+    `SymmetryOrder.Radial.Kinetic.redshift,
+    `SymmetryOrder.Radial.Kinetic.first_integral,
+    `SymmetryOrder.Radial.Kinetic.Gas.constraint_mass,
+    `SymmetryOrder.Radial.Kinetic.Gas.predict,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq]
+  checkLinks c details `SymmetryOrder.Rate.Ripple.unbounded #[
+    `SymmetryOrder.Rate.Ripple.large,
+    `SymmetryOrder.Rate.Ripple.trip,
+    `SymmetryOrder.Rate.Ripple.lower,
+    `SymmetryOrder.Rate.Ripple.antiderivative,
+    `SymmetryOrder.Rate.Ripple.strip]
+  checkLinks c details `SymmetryOrder.Rate.Shape.counterexample #[
+    `SymmetryOrder.Rate.Shape.no_rule,
+    `SymmetryOrder.Rate.Shape.gap,
+    `SymmetryOrder.Rate.Shape.readings,
+    `SymmetryOrder.Rate.Shape.shape_budget,
+    `SymmetryOrder.Rate.Shape.gradient_sign,
+    `SymmetryOrder.Rate.Shape.profiles,
+    `SymmetryOrder.Rate.Shape.all_volumes,
+    `SymmetryOrder.Rate.Shape.indistinguishable,
+    `SymmetryOrder.Rate.Shape.solution,
+    `SymmetryOrder.Rate.Shape.components,
+    `SymmetryOrder.Rate.Shape.sectional,
+    `SymmetryOrder.Rate.Shape.curvature_eq,
+    `SymmetryOrder.Rate.Shape.diff_connection,
+    `SymmetryOrder.Rate.Shape.acceleration,
+    `SymmetryOrder.Rate.Shape.regular_source,
+    `SymmetryOrder.Rate.Shape.bounds,
+    `SymmetryOrder.Rate.Warp.dominant,
+    `SymmetryOrder.Rate.Warp.material,
+    `SymmetryOrder.Rate.Shape.momentum_band,
+    `SymmetryOrder.Rate.Warp.einstein,
+    `SymmetryOrder.Rate.Warp.contraction,
+    `SymmetryOrder.Rate.Shape.tangential,
+    `SymmetryOrder.Rate.Shape.radial,
+    `SymmetryOrder.Rate.Shape.momentum]
+  checkLinks c details `SymmetryOrder.Rate.Shape.material_equation #[
+    `SymmetryOrder.Rate.Warp.reduced,
+    `SymmetryOrder.Rate.Shape.equations,
+    `SymmetryOrder.Rate.Warp.bianchi,
+    `SymmetryOrder.Rate.Shape.time_density,
+    `SymmetryOrder.Rate.Shape.space_pressure,
+    `SymmetryOrder.Rate.Shape.time_flux,
+    `SymmetryOrder.Rate.Shape.space_flux,
+    `SymmetryOrder.Rate.Shape.temporal_K,
+    `SymmetryOrder.Rate.Shape.temporal_L,
+    `SymmetryOrder.Rate.Shape.spatial_K,
+    `SymmetryOrder.Rate.Shape.spatial_s,
+    `SymmetryOrder.Rate.Shape.spatial_v]
+  checkLinks c details `SymmetryOrder.Rate.Shape.repair #[
+    `SymmetryOrder.Rate.recover_eq,
+    `SymmetryOrder.Rate.Link.between,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Slice.full]
+  checkLinks c details `SymmetryOrder.Rate.quantum_graph #[
+    `SymmetryOrder.Rate.transported,
+    `SymmetryOrder.Rate.partition,
+    `SymmetryOrder.Rate.complete_equiv,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.quadratic,
+    `SymmetryOrder.Prediction.Trial.decompose]
+  checkLinks c details `SymmetryOrder.Rate.operator_limit #[
+    `SymmetryOrder.Rate.Extension.on_normals,
+    `SymmetryOrder.Rate.Lift.limit,
+    `SymmetryOrder.Rate.Lift.sandwich,
+    `SymmetryOrder.Rate.Lift.test,
+    `SymmetryOrder.Rate.Representation.upper,
+    `SymmetryOrder.Rate.Representation.lower,
+    `SymmetryOrder.Rate.Representation.loss_eq,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Standard.unique]
+  checkLinks c details `SymmetryOrder.Rate.Representation.domain_limit #[
+    `SymmetryOrder.Rate.Representation.domain_bound,
+    `SymmetryOrder.Rate.Representation.complete_squares,
+    `SymmetryOrder.Rate.Representation.upper,
+    `SymmetryOrder.Rate.Representation.lower,
+    `SymmetryOrder.Rate.Representation.loss_eq]
+  checkLinks c details `SymmetryOrder.Rate.Spin.example_spin #[
+    `SymmetryOrder.Rate.blind,
+    `SymmetryOrder.Rate.partition,
+    `SymmetryOrder.Rate.pair_mean,
+    `SymmetryOrder.Rate.match_scores,
+    `SymmetryOrder.Rate.Experiment.readings]
+  checkLinks c details `SymmetryOrder.Rate.calibrated_copy #[
+    `SymmetryOrder.Rate.mean_square,
+    `SymmetryOrder.Rate.match_scores,
+    `SymmetryOrder.Rate.effective,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.order_eq,
+    `SymmetryOrder.Rate.mixed,
+    `SymmetryOrder.Rate.Standard.unique]
+  checkLinks c details `SymmetryOrder.Rate.QShape.conservation #[
+    `SymmetryOrder.Rate.QShape.Geometry.frozen,
+    `SymmetryOrder.Rate.QShape.same_data,
+    `SymmetryOrder.Rate.QShape.reconstruction,
+    `SymmetryOrder.Rate.QShape.component,
+    `SymmetryOrder.Rate.QShape.expect,
+    `SymmetryOrder.Rate.QShape.split,
+    `SymmetryOrder.Rate.QShape.squares,
+    `SymmetryOrder.Rate.mean_square,
+    `SymmetryOrder.Rate.pair_mean,
+    `SymmetryOrder.Rate.mixed,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.Directions.tests,
+    `SymmetryOrder.Rate.Directions.Tests.unique]
+  checkLinks c details `SymmetryOrder.Rate.QShape.change #[
+    `SymmetryOrder.Rate.QShape.reconstruction,
+    `SymmetryOrder.Rate.QShape.component,
+    `SymmetryOrder.Rate.QShape.expect,
+    `SymmetryOrder.Rate.QShape.split,
+    `SymmetryOrder.Rate.mean_square,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Directions.Tests.unique]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -961,7 +1280,157 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Radial.Frame.Separated.mass,
       `SymmetryOrder.Radial.Frame.Separated.rateOfMass,
       `SymmetryOrder.Radial.FlatRadiation.sphere_mass,
-      `SymmetryOrder.Radial.FlatRadiation.counterexample])]
+      `SymmetryOrder.Radial.FlatRadiation.counterexample]),
+    (`SymmetryOrder.Rate.Experiment.S, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Kinetic.Gas.source]),
+    (`SymmetryOrder.Rate.Experiment.O, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Kinetic.Gas.source]),
+    (`SymmetryOrder.Rate.Experiment.I, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Kinetic.Gas.source]),
+    (`SymmetryOrder.Rate.Slice.full, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Kinetic.Gas.source]),
+    (`SymmetryOrder.Rate.Test.iff_all, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Kinetic.Gas.source]),
+    (`SymmetryOrder.Rate.Slice.dense, #[
+      `SymmetryOrder.Rate.Experiment.S,
+      `SymmetryOrder.Rate.Experiment.O,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Experiment.sum,
+      `SymmetryOrder.Rate.Slice.full,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass]),
+    (`SymmetryOrder.Rate.Test.complete, #[
+      `SymmetryOrder.Rate.Experiment.S,
+      `SymmetryOrder.Rate.Experiment.O,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Experiment.sum,
+      `SymmetryOrder.Rate.Slice.full,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass]),
+    (`SymmetryOrder.Rate.Standard.unique, #[
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Link.transport,
+      `SymmetryOrder.Rate.Cut.measure,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.EinsteinInput.energy]),
+    (`SymmetryOrder.Rate.Directions.Tests.resolve, #[
+      `SymmetryOrder.Rate.Directions.answer,
+      `SymmetryOrder.Rate.Directions.gauss,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Directions.constant,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass]),
+    (`SymmetryOrder.Rate.Survey.static, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Cut.identify,
+      `SymmetryOrder.Rate.Cut.both,
+      `SymmetryOrder.Rate.Cut.surface,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Surface.static_mass,
+      `SymmetryOrder.Radial.Surface.hawking,
+      `SymmetryOrder.Rate.from_information]),
+    (`SymmetryOrder.Rate.Directions.Rods.readings, #[
+      `SymmetryOrder.Rate.Standard.unique,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.Directions.constant,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Radial.Surface.static_mass]),
+    (`SymmetryOrder.Rate.Directions.Rods.same, #[
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Directions.constant,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.Survey.gains,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.Directions.Rods.conservation]),
+    (`SymmetryOrder.Rate.whole, #[
+      `SymmetryOrder.Rate.from_information,
+      `SymmetryOrder.Rate.Survey.static,
+      `SymmetryOrder.Rate.Survey.frozen_response,
+      `SymmetryOrder.Radial.Surface.static_mass,
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.EinsteinInput.gravitational_energy]),
+    (`SymmetryOrder.Rate.QShape.same_data, #[
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Rate.QShape.calibrated,
+      `SymmetryOrder.Rate.QShape.reconstruction,
+      `SymmetryOrder.Radial.Surface.mass,
+      `SymmetryOrder.Rate.QShape.conservation]),
+    (`SymmetryOrder.Rate.Shape.material_equation, #[
+      `SymmetryOrder.Rate.Shape.gap,
+      `SymmetryOrder.Rate.Shape.no_rule,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Rate.Shape.repair,
+      `SymmetryOrder.Rate.Shape.readings,
+      `SymmetryOrder.Rate.Shape.counterexample]),
+    (`SymmetryOrder.Rate.Shape.counterexample, #[
+      `SymmetryOrder.Rate.Directions.constant,
+      `SymmetryOrder.Rate.Directions.Tests.resolve,
+      `SymmetryOrder.Rate.Shape.repair,
+      `SymmetryOrder.Rate.Shape.material_equation,
+      `SymmetryOrder.Rate.Shape.equations,
+      `SymmetryOrder.Rate.Experiment.I]),
+    (`SymmetryOrder.Rate.Ripple.lower, #[
+      `SymmetryOrder.Rate.Ripple.budget,
+      `SymmetryOrder.Rate.Ripple.mass,
+      `SymmetryOrder.Rate.Ripple.large,
+      `SymmetryOrder.Rate.Ripple.select,
+      `SymmetryOrder.Rate.Ripple.result,
+      `SymmetryOrder.Rate.Experiment.I]),
+    (`SymmetryOrder.Rate.Test.criterion, #[
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Test.iff_all,
+      `SymmetryOrder.Rate.Slice.full,
+      `SymmetryOrder.Rate.complete_equiv]),
+    (`SymmetryOrder.Rate.QShape.Geometry.frozen, #[
+      `SymmetryOrder.Rate.QShape.ordered,
+      `SymmetryOrder.Rate.QShape.calibrated,
+      `SymmetryOrder.Rate.QShape.reconstruction,
+      `SymmetryOrder.Rate.Experiment.I,
+      `SymmetryOrder.Rate.QShape.conservation])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do

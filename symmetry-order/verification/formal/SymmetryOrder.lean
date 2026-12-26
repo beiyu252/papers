@@ -25,6 +25,17 @@ import SymmetryOrder.Quantum.MomentDerivative
 import SymmetryOrder.Quantum.Swap
 import SymmetryOrder.Quantum.Tests
 import SymmetryOrder.Quantum.Transport
+import SymmetryOrder.Rate.Bridge
+import SymmetryOrder.Rate.Contrast
+import SymmetryOrder.Rate.Domain
+import SymmetryOrder.Rate.Ends
+import SymmetryOrder.Rate.Euler
+import SymmetryOrder.Rate.Prediction
+import SymmetryOrder.Rate.QuantumHistory
+import SymmetryOrder.Rate.QuantumSurface
+import SymmetryOrder.Rate.Solution
+import SymmetryOrder.Rate.Sparse
+import SymmetryOrder.Rate.Sweeps
 
 /-!
 # Symmetry–order conservation
@@ -60,6 +71,13 @@ In Appendix D, start with `Kraus.Swap.readings`, `factor_iff`,
 For the signs on a moving end, see `Radial.DilationEnd.Example.family`.
 The expanding examples are `Radial.GrowingCircle.counterexample`,
 `Radial.Friedmann.comparison` and `Radial.FlatRadiation.counterexample`.
+
+In Part III, start with the Rate namespace. The conservation argument is
+in Slice.full, Link.transport and quantum_graph. Standard.unique calibrates
+one cut independently. Survey.static works directly with readouts, and
+from_information identifies the result on a specified sweep. See also
+Shape.counterexample, Shape.material_equation, Shape.repair, forecast,
+gate, operator_limit and calibrated_copy.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.
