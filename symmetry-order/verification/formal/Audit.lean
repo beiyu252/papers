@@ -325,6 +325,155 @@ def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Projection.Action.distance,
     `SymmetryOrder.Projection.Action.invariant,
     `SymmetryOrder.Projection.Action.orthogonal]
+  checkLinks c details `SymmetryOrder.Kraus.Swap.readings #[
+    `SymmetryOrder.Kraus.Swap.exchange,
+    `SymmetryOrder.Kraus.Swap.fixed,
+    `SymmetryOrder.Kraus.Swap.preserves]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.scale_rigid #[
+    `SymmetryOrder.Radial.EinsteinInput.report_scales,
+    `SymmetryOrder.Radial.EinsteinInput.station_value,
+    `SymmetryOrder.Radial.EinsteinInput.energy_scales,
+    `SymmetryOrder.Radial.EinsteinInput.fixed_limit,
+    `SymmetryOrder.Radial.EinsteinInput.energy_eq,
+    `SymmetryOrder.Radial.Data.theorem4]
+  checkLinks c details `SymmetryOrder.Radial.EinsteinInput.proportional_iff #[
+    `SymmetryOrder.Radial.EinsteinInput.per_length,
+    `SymmetryOrder.Radial.EinsteinInput.reports_iff,
+    `SymmetryOrder.Radial.Data.measured_balance]
+  checkLinks c details `SymmetryOrder.Radial.Cluster.similar_clusters #[
+    `SymmetryOrder.Radial.Cluster.channels_scale,
+    `SymmetryOrder.Radial.Cluster.energy_scale,
+    `SymmetryOrder.Radial.Cluster.log_invariant]
+  checkLinks c details `SymmetryOrder.Radial.GrowingCircle.counterexample #[
+    `SymmetryOrder.Radial.GrowingCircle.components,
+    `SymmetryOrder.Radial.GrowingCircle.channel,
+    `SymmetryOrder.Radial.GrowingCircle.grows,
+    `SymmetryOrder.Radial.GrowingCircle.pair,
+    `SymmetryOrder.Radial.angular_pair,
+    `SymmetryOrder.Radial.Cylinder.intensities,
+    `SymmetryOrder.Radial.homogeneous_log,
+    `SymmetryOrder.Radial.scale_log]
+  checkLinks c details `SymmetryOrder.Radial.GrowingCircle.log_value #[
+    `SymmetryOrder.Radial.GrowingCircle.components,
+    `SymmetryOrder.Radial.homogeneous_log,
+    `SymmetryOrder.Radial.scale_log]
+  checkLinks c details `SymmetryOrder.Radial.Friedmann.logs #[
+    `SymmetryOrder.Radial.Closed.World.logs,
+    `SymmetryOrder.Radial.Closed.World.volume_value,
+    `SymmetryOrder.Radial.scale_log]
+  checkLinks c details `SymmetryOrder.Radial.Friedmann.no_matter_rule #[
+    `SymmetryOrder.Radial.Friedmann.same_radius,
+    `SymmetryOrder.Radial.Friedmann.dust_solution,
+    `SymmetryOrder.Radial.Friedmann.radiation_solution,
+    `SymmetryOrder.Radial.Friedmann.quasi_local]
+  checkLinks c details `SymmetryOrder.Radial.Frame.Separated.connection #[
+    `SymmetryOrder.Radial.Frame.Separated.rate_eq,
+    `SymmetryOrder.Radial.Frame.Separated.bracket_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.torsion_free,
+    `SymmetryOrder.Radial.Frame.Evolving.metric_compatible,
+    `SymmetryOrder.Radial.Frame.Evolving.koszul,
+    `SymmetryOrder.Radial.Frame.Evolving.connection_unique]
+  checkLinks c details `SymmetryOrder.Radial.LocalRecovery.sphere #[
+    `SymmetryOrder.Radial.LocalRecovery.tangential,
+    `SymmetryOrder.Radial.LocalRecovery.inverse,
+    `SymmetryOrder.Radial.LocalRecovery.oriented,
+    `SymmetryOrder.Radial.LocalRecovery.deviation,
+    `SymmetryOrder.Radial.angular_pair,
+    `SymmetryOrder.Radial.Frame.Separated.sphere_data,
+    `SymmetryOrder.Radial.Frame.Separated.sphere_mass]
+  checkLinks c details `SymmetryOrder.Radial.LocalRecovery.balance #[
+    `SymmetryOrder.Radial.LocalRecovery.sphere,
+    `SymmetryOrder.Radial.LocalRecovery.tangential,
+    `SymmetryOrder.Radial.Frame.Separated.end_iff,
+    `SymmetryOrder.Radial.Frame.Separated.change,
+    `SymmetryOrder.Radial.Frame.Separated.transport,
+    `SymmetryOrder.Radial.Frame.Separated.mass_deriv,
+    `SymmetryOrder.Radial.Frame.Separated.radius_deriv,
+    `SymmetryOrder.Radial.Frame.Separated.speed_deriv,
+    `SymmetryOrder.Radial.Frame.Separated.radial_deriv,
+    `SymmetryOrder.Radial.Frame.Separated.sphere_data,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Separated.curvature_eq,
+    `SymmetryOrder.Radial.Frame.Separated.D_gamma,
+    `SymmetryOrder.Radial.Frame.Separated.D_expansion,
+    `SymmetryOrder.Radial.Frame.Separated.D_h,
+    `SymmetryOrder.Radial.Frame.Separated.D_c,
+    `SymmetryOrder.Radial.Frame.Separated.bracket_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein,
+    `SymmetryOrder.Radial.Frame.Evolving.ricci]
+  checkLinks c details `SymmetryOrder.Radial.DilationEnd.scale_iff #[
+    `SymmetryOrder.Radial.DilationEnd.compare,
+    `SymmetryOrder.Radial.DilationEnd.curvature_limit,
+    `SymmetryOrder.Radial.DilationEnd.value]
+  checkLinks c details `SymmetryOrder.Radial.DilationEnd.vanishing #[
+    `SymmetryOrder.Radial.DilationEnd.scale_iff,
+    `SymmetryOrder.Radial.DilationEnd.compare,
+    `SymmetryOrder.Radial.DilationEnd.no_positive_coasting,
+    `SymmetryOrder.Radial.DilationEnd.ratio_deriv,
+    `SymmetryOrder.Radial.DilationEnd.null_formula,
+    `SymmetryOrder.Radial.DilationEnd.curvature_limit,
+    `SymmetryOrder.Radial.DilationEnd.outward,
+    `SymmetryOrder.Radial.DilationEnd.zero_accel,
+    `SymmetryOrder.Radial.DilationEnd.nonpositive,
+    `SymmetryOrder.Radial.DilationEnd.tangent_formula,
+    `SymmetryOrder.Radial.DilationEnd.product_deriv,
+    `SymmetryOrder.Radial.DilationEnd.nonnegative,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Separated.curvature_eq,
+    `SymmetryOrder.Radial.Frame.Separated.D_gamma,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein]
+  checkLinks c details `SymmetryOrder.Radial.DilationEnd.Example.family #[
+    `SymmetryOrder.Radial.DilationEnd.Example.df,
+    `SymmetryOrder.Radial.DilationEnd.Example.df₂,
+    `SymmetryOrder.Radial.DilationEnd.Example.unbounded,
+    `SymmetryOrder.Radial.DilationEnd.Example.regular,
+    `SymmetryOrder.Radial.DilationEnd.Example.mass,
+    `SymmetryOrder.Radial.DilationEnd.Example.limit,
+    `SymmetryOrder.Radial.DilationEnd.Example.contractions,
+    `SymmetryOrder.Radial.DilationEnd.Example.signs,
+    `SymmetryOrder.Radial.DilationEnd.value,
+    `SymmetryOrder.Radial.DilationEnd.null_formula,
+    `SymmetryOrder.Radial.DilationEnd.tangent_formula,
+    `SymmetryOrder.Radial.DilationEnd.outward,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq]
+  checkLinks c details `SymmetryOrder.Radial.DilationEnd.Example.vacuum #[
+    `SymmetryOrder.Radial.DilationEnd.Example.mass,
+    `SymmetryOrder.Radial.DilationEnd.Example.df₂,
+    `SymmetryOrder.Radial.Frame.Separated.sphere_mass,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein]
+  checkLinks c details `SymmetryOrder.Radial.GrowingCircle.actual #[
+    `SymmetryOrder.Radial.GrowingCircle.field,
+    `SymmetryOrder.Radial.GrowingCircle.regular,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein,
+    `SymmetryOrder.Radial.angular_pair,
+    `SymmetryOrder.Radial.Cylinder.intensities,
+    `SymmetryOrder.Radial.Cylinder.matter]
+  checkLinks c details `SymmetryOrder.Radial.Friedmann.comparison #[
+    `SymmetryOrder.Radial.Friedmann.same_radius,
+    `SymmetryOrder.Radial.Friedmann.dust_field,
+    `SymmetryOrder.Radial.Friedmann.radiation_field,
+    `SymmetryOrder.Radial.Friedmann.from_metric,
+    `SymmetryOrder.Radial.Friedmann.field,
+    `SymmetryOrder.Radial.Friedmann.sectional,
+    `SymmetryOrder.Radial.Friedmann.regular,
+    `SymmetryOrder.Radial.Friedmann.dust_solution,
+    `SymmetryOrder.Radial.Friedmann.radiation_solution,
+    `SymmetryOrder.Radial.Friedmann.spherical_mass,
+    `SymmetryOrder.Radial.Friedmann.quasi_local,
+    `SymmetryOrder.Radial.LocalRecovery.sphere,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.angular_pair]
+  checkLinks c details `SymmetryOrder.Radial.FlatRadiation.counterexample #[
+    `SymmetryOrder.Radial.FlatRadiation.zero,
+    `SymmetryOrder.Radial.FlatRadiation.empty,
+    `SymmetryOrder.Radial.FlatRadiation.field,
+    `SymmetryOrder.Radial.FlatRadiation.regular,
+    `SymmetryOrder.Radial.FlatRadiation.sphere_mass,
+    `SymmetryOrder.Radial.Frame.Separated.einstein_eq,
+    `SymmetryOrder.Radial.Frame.Evolving.einstein,
+    `SymmetryOrder.Radial.angular_pair]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -426,7 +575,101 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Geometry.conserved_mass, `SymmetryOrder.Geometry.total_limit]),
     (`SymmetryOrder.Kraus.Extension.any_basis, #[
       `SymmetryOrder.Kraus.defect, `SymmetryOrder.Kraus.theorem2,
-      `SymmetryOrder.Kraus.theorem3])]
+      `SymmetryOrder.Kraus.theorem3]),
+    (`SymmetryOrder.Radial.EinsteinInput.similarTail, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.fixed_limit,
+      `SymmetryOrder.Radial.EinsteinInput.energy_scales,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.shapeGap, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.EinsteinInput.reports,
+      `SymmetryOrder.Radial.EinsteinInput.proportional_iff,
+      `SymmetryOrder.Radial.estimate]),
+    (`SymmetryOrder.Radial.EinsteinInput.energy_scales, #[
+      `SymmetryOrder.Radial.EinsteinInput.static_law,
+      `SymmetryOrder.Radial.EinsteinInput.gravitational_energy,
+      `SymmetryOrder.Radial.EinsteinInput.sampled_energy,
+      `SymmetryOrder.Radial.EinsteinInput.scale_rigid]),
+    (`SymmetryOrder.Radial.Friedmann.S, #[
+      `SymmetryOrder.Radial.Friedmann.matter,
+      `SymmetryOrder.Radial.Friedmann.mass,
+      `SymmetryOrder.Radial.Friedmann.equations,
+      `SymmetryOrder.Radial.Friedmann.light,
+      `SymmetryOrder.Radial.Friedmann.dust]),
+    (`SymmetryOrder.Radial.Friedmann.O, #[
+      `SymmetryOrder.Radial.Friedmann.matter,
+      `SymmetryOrder.Radial.Friedmann.mass,
+      `SymmetryOrder.Radial.Friedmann.equations,
+      `SymmetryOrder.Radial.Friedmann.light,
+      `SymmetryOrder.Radial.Friedmann.dust]),
+    (`SymmetryOrder.Radial.GrowingCircle.D, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.GrowingCircle.counterexample,
+      `SymmetryOrder.Radial.GrowingCircle.source,
+      `SymmetryOrder.Radial.GrowingCircle.log_value]),
+    (`SymmetryOrder.Kraus.Swap.twirl, #[
+      `SymmetryOrder.Kraus.Swap.W,
+      `SymmetryOrder.Kraus.Swap.read,
+      `SymmetryOrder.Kraus.Swap.readings]),
+    (`SymmetryOrder.Radial.Frame.Separated.mass, #[
+      `SymmetryOrder.Radial.Frame.Separated.einstein,
+      `SymmetryOrder.Radial.Frame.Separated.onSlab,
+      `SymmetryOrder.Radial.Frame.Separated.rateOfMass,
+      `SymmetryOrder.Radial.Frame.Separated.integrated,
+      `SymmetryOrder.Radial.LocalRecovery.measured]),
+    (`SymmetryOrder.Radial.Frame.Separated.onSlab, #[
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.Frame.Separated.end_iff,
+      `SymmetryOrder.Radial.LocalRecovery.measured]),
+    (`SymmetryOrder.Radial.LocalRecovery.measured, #[
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.Frame.Separated.integrated,
+      `SymmetryOrder.Radial.Frame.Separated.onSlab,
+      `SymmetryOrder.Radial.LocalRecovery.balance]),
+    (`SymmetryOrder.Radial.Frame.Separated.rateOfMass, #[
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.Frame.Separated.integrated,
+      `SymmetryOrder.Radial.LocalRecovery.measured]),
+    (`SymmetryOrder.Radial.DilationEnd.scale_iff, #[
+      `SymmetryOrder.Radial.DilationEnd.vanishing,
+      `SymmetryOrder.Radial.DilationEnd.outer,
+      `SymmetryOrder.Radial.Frame.Separated.end_iff,
+      `SymmetryOrder.Radial.DilationEnd.no_positive_coasting]),
+    (`SymmetryOrder.Radial.DilationEnd.outer, #[
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.DilationEnd.scale_iff,
+      `SymmetryOrder.Radial.DilationEnd.vanishing,
+      `SymmetryOrder.Radial.DilationEnd.ratio]),
+    (`SymmetryOrder.Radial.DilationEnd.outward, #[
+      `SymmetryOrder.Radial.DilationEnd.zero_accel,
+      `SymmetryOrder.Radial.DilationEnd.nonpositive,
+      `SymmetryOrder.Radial.DilationEnd.nonnegative,
+      `SymmetryOrder.Radial.DilationEnd.outer,
+      `SymmetryOrder.Radial.DilationEnd.null_formula,
+      `SymmetryOrder.Radial.DilationEnd.tangent_formula]),
+    (`SymmetryOrder.Radial.DilationEnd.nonpositive, #[
+      `SymmetryOrder.Radial.DilationEnd.nonnegative,
+      `SymmetryOrder.Radial.DilationEnd.tangent_formula,
+      `SymmetryOrder.Radial.DilationEnd.product_deriv,
+      `SymmetryOrder.Radial.DilationEnd.Example.family]),
+    (`SymmetryOrder.Radial.DilationEnd.nonnegative, #[
+      `SymmetryOrder.Radial.DilationEnd.nonpositive,
+      `SymmetryOrder.Radial.DilationEnd.no_positive_coasting,
+      `SymmetryOrder.Radial.DilationEnd.null_formula,
+      `SymmetryOrder.Radial.DilationEnd.ratio_deriv,
+      `SymmetryOrder.Radial.DilationEnd.Example.family]),
+    (`SymmetryOrder.Radial.DilationEnd.Example.family, #[
+      `SymmetryOrder.Radial.DilationEnd.nonnegative,
+      `SymmetryOrder.Radial.DilationEnd.nonpositive,
+      `SymmetryOrder.Radial.DilationEnd.vanishing,
+      `SymmetryOrder.Radial.DilationEnd.scale_iff]),
+    (`SymmetryOrder.Radial.FlatRadiation.reading, #[
+      `SymmetryOrder.Radial.Frame.Separated.mass,
+      `SymmetryOrder.Radial.Frame.Separated.rateOfMass,
+      `SymmetryOrder.Radial.FlatRadiation.sphere_mass,
+      `SymmetryOrder.Radial.FlatRadiation.counterexample])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do

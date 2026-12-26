@@ -71,7 +71,106 @@ theorem no_uniform_rule (hg : 0 < G) :
   obtain ⟨M,hM⟩ := every A.sample (fun _ _ _ => rfl) hc hp hb
   exact (hn 0).2.2 ⟨M,hM 0⟩
 
+/-- Compare independent preparations with a common dimensionless
+profile. Only the reference preparation needs a real report. -/
+theorem family_scale (a : T → ℝ) (ha : ∀ t, 0 < a t)
+    {M : ℝ} (hm : (S t₀).reports M) (hp : 0 < M)
+    (shape : ∀ t, (S t).similarTail (S t₀) (a t / a t₀)) :
+    (∀ t, (S t).reports (a t / a t₀ * M)) ∧
+    (∀ t, (∀ᶠ s in atTop, (S t).sum s = (S t₀).sum s) → a t = a t₀) := by
+  refine ⟨fun t => report_scales _ _ (div_pos (ha t) (ha t₀)) (shape t) hm,?_⟩
+  intro t agree
+  have eq := scale_rigid _ _ (div_pos (ha t) (ha t₀)) (shape t) agree hp hm
+  exact (div_eq_one_iff_eq (ha t₀).ne').mp eq
+
+/-- The two expanding examples rule out a single function that returns
+quasi-local mass from radius and spatial signals. -/
+theorem no_sphere_rule {L : ℝ} (hg : 0 < G) (hl : 0 < L) :
+    ¬ ∃ F : ℝ → (ℝ → ℝ≥0∞) → (ℝ → ℝ≥0∞) → ℝ,
+      let answer := fun a => F a (Friedmann.S a) (Friedmann.O a)
+      let d := Friedmann.dust L (π/2)
+      let r := Friedmann.light L (π/6)
+      answer d = Friedmann.mass G d (Friedmann.dustV L (π/2)) (π/2) ∧
+      answer r = Friedmann.mass G r (Friedmann.lightV L (π/6)) (π/2) := by
+  rintro ⟨F,hd,hr⟩
+  obtain ⟨eq,_,_,_,_,_,_,_,he,hp⟩ := Friedmann.same_radius hg hl
+  rw [he,← eq,hd] at hr
+  linarith
+
+/-- At a specified radial end the same finite value at two times
+is equivalent to zero net integrated boundary term in the limit.
+No limit of a time derivative is assumed. -/
+theorem end_conservation {g : Frame.Separated} {r u θ s M : ℝ} {p j : ℝ → ℝ → ℝ}
+    (hg : 0 < G) (hs : 0 < s) (he : ∀ᶠ x in atTop, g.onSlab G p j r u θ x)
+    (hM : Tendsto (LocalRecovery.measured g G r θ s) atTop (𝓝 M)) :
+    Tendsto (LocalRecovery.measured g G u θ s) atTop (𝓝 M) ↔
+      Tendsto (g.integrated p j r u) atTop (𝓝 0) := by
+  simpa only [sub_self] using LocalRecovery.balance hg hs he hM M
+
+/-- Existence at a second time is equivalent to matching squared
+speeds. A value at the second time is not supplied as input. -/
+theorem finite_iff_speed {a f : ℝ → ℝ} {r u M : ℝ} (hg : 0 < G)
+    (hf : Tendsto f atTop atTop) (hr : 0 < a r) (hu : 0 < a u)
+    (hM : Tendsto ((DilationEnd.metric a f).mass G r) atTop (𝓝 M)) :
+    (∃ E, Tendsto ((DilationEnd.metric a f).mass G u) atTop (𝓝 E)) ↔
+      (deriv a u)^2 = (deriv a r)^2 := by
+  constructor
+  · rintro ⟨E,hE⟩
+    exact ((DilationEnd.scale_iff hg hf hr hu hM E).mp hE).1
+  · intro eq
+    exact ⟨a u/a r*M,(DilationEnd.scale_iff hg hf hr hu hM _).mpr ⟨eq,rfl⟩⟩
+
+open DilationEnd Frame Frame.Axis
+
+/-- No assumed simultaneous satisfiability of the hypotheses.
+An actual moving end satisfies both null tests and the finite
+neighbourhood condition. The general sign theorem applies to it. -/
+theorem moving_zero (hg : 0 < G) {t : ℝ} (ht : 0 < t) :
+    let g := Example.g 0
+    deriv (id : ℝ → ℝ) t = 1 ∧ Tendsto (g.mass G t) atTop (𝓝 0) ∧
+    ∀ᶠ x in atTop, g.Regular t x (π/2) ∧
+      0 ≤ g.einstein t x (π/2) time time + g.einstein t x (π/2) ray ray ∧
+      0 ≤ g.einstein t x (π/2) time time + g.einstein t x (π/2) pol pol ∧
+      g.mass G t x = 0 ∧ ∀ i j, g.einstein t x (π/2) i j = 0 := by
+  have hs : sin (π/2) ≠ 0 := by simp
+  obtain ⟨hf,hm,hr⟩ := Example.family 0 hg ht hs
+  have hn := hr.mono (fun _ h => h.2.2.1.mpr le_rfl)
+  have hk := hr.mono (fun _ h => h.2.2.2.mpr le_rfl)
+  have hfin : ∀ᶠ u in 𝓝 t, 0 < id u ∧ ∃ m : ℝ,
+      Tendsto ((Example.g 0).mass G u) atTop (𝓝 m) := by
+    filter_upwards [lt_mem_nhds ht] with u hu
+    exact ⟨hu,_,Example.limit 0 G hu⟩
+  have hz := vanishing hg hf hfin hm (hr.mono fun _ h => h.1) hn hk
+  rw [hz.1] at hm
+  refine ⟨by simp,hm,?_⟩
+  filter_upwards [hr,hn,hk] with _ hx h₁ h₂
+  obtain ⟨hM,hE⟩ := Example.vacuum hx.1
+  exact ⟨hx.1,h₁,h₂,hM G,hE⟩
+
+/-- A positive and changing finite limit on an end is attainable
+when the radial inequality fails. This is an exterior example. -/
+theorem moving_positive (hg : 0 < G) {t u : ℝ} (ht : 0 < t) (hu : t < u) :
+    let g := Example.g 1
+    ∃ M E : ℝ, 0 < M ∧ M < E ∧ Tendsto (g.mass G t) atTop (𝓝 M) ∧
+      Tendsto (g.mass G u) atTop (𝓝 E) ∧
+      ∀ᶠ x in atTop, g.Regular t x (π/2) ∧
+        g.einstein t x (π/2) time time + g.einstein t x (π/2) ray ray < 0 ∧
+        0 ≤ g.einstein t x (π/2) time time + g.einstein t x (π/2) pol pol := by
+  obtain ⟨_,hm,hr⟩ := Example.family 1 hg ht (by simp : sin (π/2) ≠ 0)
+  refine ⟨_,_,?_,?_,hm,Example.limit 1 G (ht.trans hu),?_⟩
+  · positivity
+  · exact div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hu (by norm_num)) hg
+  filter_upwards [hr] with _ h
+  exact ⟨h.1,lt_of_not_ge (fun he => (not_le.mpr one_pos) (h.2.2.1.mp he)),
+    h.2.2.2.mpr zero_le_one⟩
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
+#print axioms family_scale
+#print axioms no_sphere_rule
+#print axioms end_conservation
+#print axioms finite_iff_speed
+#print axioms moving_zero
+#print axioms moving_positive
 end ApplicationCheck
