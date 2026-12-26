@@ -1,7 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
-  Rebuilt Figures 6–9, exact SVG matches.
-  All seven printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 15
+  Rebuilt Figures 6–14, exact SVG matches.
+  All fifteen printed Lean extracts match the original source in both languages and formats.
+  Checked preprint files: 20
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -56,15 +56,16 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   Eq. 31, G/a times maximum and variation = 0.5, 1.0
   All nine reported appendix values agree in both editions after rounding.
 
-[8] Appendix D and Part II, independent symbolic checks
+[8] Appendix D and Parts II–III, independent symbolic checks
   review_checks.py: 11 groups, 90 exact residuals.
   moving_checks.py: 9 groups, 80 exact residuals.
   prediction_checks.py: 13 groups, 86 exact residuals.
+  rate_checks.py: 27 groups, 152 exact residuals.
 
 [9] Lean build, kernel replay and proof index
-Building 208 Lean modules with warnings as errors.
+Building 295 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 208 project modules, 5354 declarations
+Read 295 project modules, 7017 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -124,13 +125,63 @@ Proof links: SymmetryOrder.Radial.DilationEnd.Example.vacuum (5 required theorem
 Proof links: SymmetryOrder.Radial.GrowingCircle.actual (7 required theorems)
 Proof links: SymmetryOrder.Radial.Friedmann.comparison (14 required theorems)
 Proof links: SymmetryOrder.Radial.FlatRadiation.counterexample (8 required theorems)
-Separation checks passed: 58 dependency sets
+Proof links: SymmetryOrder.Rate.Experiment.residual (6 required theorems)
+Proof links: SymmetryOrder.Rate.Experiment.characterize (4 required theorems)
+Proof links: SymmetryOrder.Rate.pooled_invariant (3 required theorems)
+Proof links: SymmetryOrder.Rate.polar (3 required theorems)
+Proof links: SymmetryOrder.Rate.Slice.full (5 required theorems)
+Proof links: SymmetryOrder.Rate.quantum (6 required theorems)
+Proof links: SymmetryOrder.Rate.classical_data (5 required theorems)
+Proof links: SymmetryOrder.Rate.erase (3 required theorems)
+Proof links: SymmetryOrder.Rate.Test.iff_all (15 required theorems)
+Proof links: SymmetryOrder.Rate.Test.iff_weak (4 required theorems)
+Proof links: SymmetryOrder.Rate.Standard.unique (5 required theorems)
+Proof links: SymmetryOrder.Rate.beyond (3 required theorems)
+Proof links: SymmetryOrder.Rate.from_information (19 required theorems)
+Proof links: SymmetryOrder.Rate.whole_change (7 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.Tests.unique (9 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.gauss (4 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.sparse (4 required theorems)
+Proof links: SymmetryOrder.Rate.whole (28 required theorems)
+Proof links: SymmetryOrder.Rate.moving (11 required theorems)
+Proof links: SymmetryOrder.Rate.binding (5 required theorems)
+Proof links: SymmetryOrder.Rate.divergent (4 required theorems)
+Proof links: SymmetryOrder.Rate.closed (7 required theorems)
+Proof links: SymmetryOrder.Rate.resolve (5 required theorems)
+Proof links: SymmetryOrder.Rate.predict (20 required theorems)
+Proof links: SymmetryOrder.Rate.Ripple.unbounded (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.counterexample (24 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.material_equation (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.repair (5 required theorems)
+Proof links: SymmetryOrder.Rate.quantum_graph (6 required theorems)
+Proof links: SymmetryOrder.Rate.operator_limit (9 required theorems)
+Proof links: SymmetryOrder.Rate.Representation.domain_limit (5 required theorems)
+Proof links: SymmetryOrder.Rate.Spin.example_spin (5 required theorems)
+Proof links: SymmetryOrder.Rate.calibrated_copy (7 required theorems)
+Proof links: SymmetryOrder.Rate.QShape.conservation (14 required theorems)
+Proof links: SymmetryOrder.Rate.QShape.change (7 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.minimax (12 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.failure (6 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.cstar_iff (10 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.Propagation.conserve (5 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.reference_iff (5 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.stationary (23 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.evolution (11 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.quantum_fixed (12 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.quantum_change (8 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.spatial (14 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.quantum (15 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.third (1 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.exceptional (4 required theorems)
+Proof links: SymmetryOrder.Rate.Ripple.optimal (7 required theorems)
+Proof links: SymmetryOrder.Rate.Cut.negative (4 required theorems)
+Separation checks passed: 89 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 5354 declarations (3997 theorem constants)
+Kernel replay passed: 7017 declarations (5127 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 235 proof-index entries, 52 numbered equations, 757 distinct citations.
-Validated 490 proof paths across 59 roots.
-Bilingual check: 1256 inline and 213 display formulas, 256 paper citations to 238 Lean source locations.
+Checked 501 proof-index entries, 153 numbered equations, 1162 distinct citations.
+Validated 911 proof paths across 109 roots.
+Bilingual check: 1742 inline and 351 display formulas, 384 paper citations to 349 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -147,7 +198,23 @@ Bilingual check: 1256 inline and 213 display formulas, 256 paper citations to 23
 'ApplicationCheck.changing_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.cap_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.pressure_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 16 outside the replayed library.
+'ApplicationCheck.universal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.weak_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.first_principles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spin_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.sweep_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.history_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.worst_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.derived_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.identified_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spatial_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.quantum_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.exceptional_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.filter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 32 outside the replayed library.
 AUDIT OK
 
 PASS: main suite, 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.

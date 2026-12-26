@@ -1,6 +1,6 @@
-Building 208 Lean modules with warnings as errors.
+Building 295 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 208 project modules, 5354 declarations
+Read 295 project modules, 7017 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -60,13 +60,63 @@ Proof links: SymmetryOrder.Radial.DilationEnd.Example.vacuum (5 required theorem
 Proof links: SymmetryOrder.Radial.GrowingCircle.actual (7 required theorems)
 Proof links: SymmetryOrder.Radial.Friedmann.comparison (14 required theorems)
 Proof links: SymmetryOrder.Radial.FlatRadiation.counterexample (8 required theorems)
-Separation checks passed: 58 dependency sets
+Proof links: SymmetryOrder.Rate.Experiment.residual (6 required theorems)
+Proof links: SymmetryOrder.Rate.Experiment.characterize (4 required theorems)
+Proof links: SymmetryOrder.Rate.pooled_invariant (3 required theorems)
+Proof links: SymmetryOrder.Rate.polar (3 required theorems)
+Proof links: SymmetryOrder.Rate.Slice.full (5 required theorems)
+Proof links: SymmetryOrder.Rate.quantum (6 required theorems)
+Proof links: SymmetryOrder.Rate.classical_data (5 required theorems)
+Proof links: SymmetryOrder.Rate.erase (3 required theorems)
+Proof links: SymmetryOrder.Rate.Test.iff_all (15 required theorems)
+Proof links: SymmetryOrder.Rate.Test.iff_weak (4 required theorems)
+Proof links: SymmetryOrder.Rate.Standard.unique (5 required theorems)
+Proof links: SymmetryOrder.Rate.beyond (3 required theorems)
+Proof links: SymmetryOrder.Rate.from_information (19 required theorems)
+Proof links: SymmetryOrder.Rate.whole_change (7 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.Tests.unique (9 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.gauss (4 required theorems)
+Proof links: SymmetryOrder.Rate.Directions.sparse (4 required theorems)
+Proof links: SymmetryOrder.Rate.whole (28 required theorems)
+Proof links: SymmetryOrder.Rate.moving (11 required theorems)
+Proof links: SymmetryOrder.Rate.binding (5 required theorems)
+Proof links: SymmetryOrder.Rate.divergent (4 required theorems)
+Proof links: SymmetryOrder.Rate.closed (7 required theorems)
+Proof links: SymmetryOrder.Rate.resolve (5 required theorems)
+Proof links: SymmetryOrder.Rate.predict (20 required theorems)
+Proof links: SymmetryOrder.Rate.Ripple.unbounded (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.counterexample (24 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.material_equation (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.repair (5 required theorems)
+Proof links: SymmetryOrder.Rate.quantum_graph (6 required theorems)
+Proof links: SymmetryOrder.Rate.operator_limit (9 required theorems)
+Proof links: SymmetryOrder.Rate.Representation.domain_limit (5 required theorems)
+Proof links: SymmetryOrder.Rate.Spin.example_spin (5 required theorems)
+Proof links: SymmetryOrder.Rate.calibrated_copy (7 required theorems)
+Proof links: SymmetryOrder.Rate.QShape.conservation (14 required theorems)
+Proof links: SymmetryOrder.Rate.QShape.change (7 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.minimax (12 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.failure (6 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.cstar_iff (10 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.Propagation.conserve (5 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.reference_iff (5 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.stationary (23 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.evolution (11 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.quantum_fixed (12 required theorems)
+Proof links: SymmetryOrder.Rate.Tomography.quantum_change (8 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.spatial (14 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.quantum (15 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.third (1 required theorems)
+Proof links: SymmetryOrder.Rate.Stretch.exceptional (4 required theorems)
+Proof links: SymmetryOrder.Rate.Ripple.optimal (7 required theorems)
+Proof links: SymmetryOrder.Rate.Cut.negative (4 required theorems)
+Separation checks passed: 89 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 5354 declarations (3997 theorem constants)
+Kernel replay passed: 7017 declarations (5127 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 235 proof-index entries, 52 numbered equations, 757 distinct citations.
-Validated 490 proof paths across 59 roots.
-Bilingual check: 1256 inline and 213 display formulas, 256 paper citations to 238 Lean source locations.
+Checked 501 proof-index entries, 153 numbered equations, 1162 distinct citations.
+Validated 911 proof paths across 109 roots.
+Bilingual check: 1742 inline and 351 display formulas, 384 paper citations to 349 Lean source locations.
 
 Prediction.Trial.chain
   -> Prediction.Trial.split -> Prediction.Trial.best_residual
@@ -675,6 +725,527 @@ Radial.FlatRadiation.counterexample
   -> Radial.FlatRadiation.field -> Radial.Frame.Separated.einstein_eq
   -> Radial.FlatRadiation.field -> Radial.Frame.Evolving.einstein
   -> Radial.FlatRadiation.zero -> Radial.FlatRadiation.empty -> Radial.angular_pair
+
+Rate.Experiment.residual
+  -> Rate.Experiment.sum
+  -> Rate.Experiment.symmetric
+  -> Rate.Experiment.symmetric -> Rate.Experiment.line_gain -> Rate.Experiment.pooled
+  -> Rate.Experiment.symmetric -> Rate.Experiment.rescale
+  -> Rate.Experiment.sum -> Prediction.Trial.decompose
+  -> Rate.Experiment.sum -> Prediction.Trial.decompose -> Prediction.Trial.split -> Prediction.Trial.best_residual
+
+Rate.Experiment.characterize
+  -> Rate.Experiment.readings
+  -> Rate.Experiment.tilt
+  -> Rate.Experiment.circle
+  -> Rate.Experiment.inverse
+
+Rate.pooled_invariant
+  -> Rate.cost_mix
+  -> Rate.flip_mix
+  -> Rate.right
+
+Rate.polar
+  -> Rate.scale_sa
+  -> Rate.scale_sa -> Rate.scale_square
+  -> Rate.scale_sa -> Rate.scale_square -> Rate.real_map
+
+Rate.Slice.full
+  -> Rate.Slice.deficit
+  -> Rate.Slice.deficit -> Rate.Slice.mirror
+  -> Rate.Slice.deficit -> Rate.Slice.equal_gain
+  -> Rate.Slice.restrict
+  -> Rate.Slice.restrict -> Prediction.Trial.processing
+
+Rate.quantum
+  -> Rate.Slice.conserved
+  -> Rate.Slice.conserved -> Rate.Slice.full
+  -> Rate.complete_equiv
+  -> Rate.complete_equiv -> Rate.Slice.exact_data
+  -> Rate.quadratic
+  -> Rate.Slice.conserved -> Rate.Experiment.sum
+
+Rate.classical_data
+  -> Rate.Slice.conserved
+  -> Rate.Slice.conserved -> Rate.Slice.full
+  -> Rate.complete_equiv
+  -> Rate.quadratic
+  -> Prediction.Classical.push
+
+Rate.erase
+  -> Rate.Experiment.panel
+  -> Prediction.Point.distinct
+  -> Prediction.Point.same
+
+Rate.Test.iff_all
+  -> Rate.Test.vanishing
+  -> Rate.Test.criterion
+  -> Rate.Test.criterion -> Rate.Test.limit
+  -> Rate.Test.criterion -> Rate.Test.limit -> Rate.Test.upper
+  -> Rate.Test.vanishing -> Rate.Test.lower
+  -> Rate.Test.vanishing -> Rate.Test.scaled
+  -> Rate.Test.vanishing -> Rate.Test.lower -> Rate.Test.observed
+  -> Rate.Test.vanishing -> Rate.Test.scaled -> Rate.Test.score
+  -> Rate.Test.vanishing -> Rate.Test.state -> Rate.Test.state._proof_3 -> Rate.Test.formula
+  -> Rate.Test.vanishing -> Rate.Test.positive
+  -> Rate.Test.criterion -> Rate.Test.centered
+  -> Rate.Test.pair
+  -> Rate.Test.pair -> Rate.Test.translate
+  -> Rate.Slice.full
+  -> Rate.Experiment.panel
+
+Rate.Test.iff_weak
+  -> Rate.Test.iff_all
+  -> Rate.Test.criterion
+  -> Rate.Test.criterion -> Rate.Test.limit
+  -> Rate.Test.iff_all -> Rate.Test.vanishing -> Rate.Test.positive
+
+Rate.Standard.unique
+  -> Rate.Mixing.flat
+  -> Rate.Mixing.flat -> Rate.Mixing.product
+  -> Rate.Mixing.flat -> Rate.Mixing.product -> Rate.Mixing.axes
+  -> Rate.Mixing.flat -> Rate.Mixing.product -> Rate.linear_blend
+  -> Rate.weak
+
+Rate.beyond
+  -> Rate.Standard.unique
+  -> Rate.standard
+  -> Rate.Mixing.boost
+
+Rate.from_information
+  -> Rate.rigid
+  -> Rate.rigid -> Rate.Survey.static
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.settings
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains
+  -> Rate.identify
+  -> Rate.identify -> Rate.Cut.both
+  -> Rate.identify -> Rate.Cut.both -> Rate.Cut.identify
+  -> Rate.identify -> Rate.Cut.both -> Rate.Cut.identify -> Rate.Cut.expansion_integral
+  -> Rate.identify -> Rate.Cut.both -> Rate.calibrate
+  -> Rate.identify -> Rate.Cut.both -> Rate.calibrate -> Rate.Standard.unique
+  -> Rate.identify -> Rate.Cut.both -> Rate.calibrate -> Rate.Standard.unique -> Rate.Mixing.flat
+  -> Rate.identify -> Rate.Cut.both -> Rate.calibrate -> Rate.Standard.unique -> Rate.Mixing.flat -> Rate.Mixing.product
+  -> Rate.identify -> Rate.Cut.both -> Rate.calibrate -> Rate.recover_eq -> Rate.Link.between
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Link.decode
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Link.transport
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Link.transport -> Rate.Slice.baseline -> Rate.Slice.conserved -> Rate.Slice.full
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Link.transport -> Rate.Slice.baseline -> Rate.Slice.conserved -> Rate.Slice.full -> Rate.Slice.deficit -> Rate.Slice.mirror
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Experiment.readings -> Rate.Experiment.symmetric
+  -> Rate.rigid -> Rate.Survey.static -> Rate.Survey.gains -> Rate.Experiment.readings -> Rate.Experiment.residual -> Rate.Experiment.sum -> Prediction.Trial.decompose
+
+Rate.whole_change
+  -> Rate.deform
+  -> Rate.deform -> Rate.Cut.growth
+  -> Rate.deform -> Rate.Survey.measured
+  -> Rate.deform -> Rate.Survey.measured -> Rate.Cut.surface
+  -> Rate.identify
+  -> Rate.change
+  -> Rate.change -> Rate.triangle
+
+Rate.Directions.Tests.unique
+  -> Rate.Directions.Tests.resolve
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.polar
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.parallelogram
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.scaled
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.scalar
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.scalar -> Rate.Directions.Tests.lines
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.polar -> Rate.Directions.affine.sum
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Standard.unique
+
+Rate.Directions.gauss
+  -> Rate.Directions.Tests.resolve
+  -> Rate.Directions.determinant
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Standard.unique
+
+Rate.Directions.sparse
+  -> Rate.Directions.size
+  -> Rate.Directions.Tests.resolve
+  -> Rate.Experiment.readings
+  -> Rate.Directions.size -> Prediction.Analyzer.unrestricted
+
+Rate.whole
+  -> Rate.all_times
+  -> Rate.Directions.constant
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Directions.Rods.same
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Directions.Rods.same -> Rate.Directions.Rods.zero
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Directions.Rods.same -> Rate.Directions.Rods.field
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.six
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.polar
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.scalar
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Standard.unique
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Standard.unique -> Rate.Mixing.flat
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Standard.unique -> Rate.weak
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.six -> Rate.Directions.read_det
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Survey.gains -> Rate.Link.decode
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Survey.gains -> Rate.Link.transport
+  -> Rate.all_times -> Rate.Link.across -> Rate.Slice.conserved
+  -> Rate.all_times -> Rate.Link.across -> Rate.Slice.conserved -> Rate.Slice.full
+  -> Rate.all_times -> Rate.Link.across -> Rate.Slice.conserved -> Rate.Slice.full -> Rate.Slice.deficit
+  -> Rate.all_times -> Rate.Link.across -> Rate.Slice.conserved -> Rate.Slice.full -> Rate.Slice.deficit -> Rate.Slice.mirror
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Survey.gains
+  -> Rate.transport -> Rate.transport._proof_1 -> Rate.Test.pair
+  -> Rate.transport -> Rate.transport._proof_1 -> Rate.Test.pair -> Rate.Test.translate
+  -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Survey.gains -> Rate.Experiment.readings -> Rate.Experiment.symmetric
+  -> Rate.all_times -> Rate.Link.across -> Rate.Slice.conserved -> Rate.Experiment.sum -> Prediction.Trial.decompose
+
+Rate.moving
+  -> Rate.Directions.relation
+  -> Rate.Directions.relation -> Rate.Directions.history
+  -> Rate.Directions.relation -> Rate.Directions.perturb
+  -> Rate.Directions.relation -> Rate.Directions.Screen.scale
+  -> Rate.Directions.relation -> Rate.Directions.history -> Rate.Directions.Screen.local_rule
+  -> Rate.Directions.relation -> Rate.Directions.history -> Rate.Directions.Screen.local_rule -> Rate.Directions.six
+  -> Rate.Directions.relation -> Rate.Directions.perturb -> Rate.change
+  -> Rate.Directions.relation -> Rate.Directions.perturb -> Rate.change -> Rate.triangle
+  -> Rate.Directions.relation -> Rate.Directions.history -> Rate.Directions.Screen.local_rule -> Rate.Directions.six -> Rate.Directions.read_det -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.transport -> Rate.transport._proof_1 -> Rate.Test.pair
+  -> Rate.Directions.relation -> Rate.Directions.history -> Rate.Directions.Screen.local_rule -> Rate.Directions.six -> Rate.Directions.read_det -> Rate.Link.decode -> Rate.Link.transport -> Rate.Slice.baseline -> Rate.Slice.conserved -> Rate.Slice.full
+
+Rate.binding
+  -> Rate.end_identity
+  -> Rate.end_identity -> Rate.monotone_end
+  -> Rate.end_identity -> Rate.recover_eq
+  -> Rate.end_identity -> Rate.recover_eq -> Rate.Link.between
+  -> Radial.Slice.proper_split
+
+Rate.divergent
+  -> Rate.end_identity
+  -> Rate.end_identity -> Rate.monotone_end
+  -> Radial.infinite_prediction
+  -> Radial.infinite_prediction -> Radial.LogStar.infinite_metric -> Radial.LogStar.proposition5
+
+Rate.closed
+  -> Rate.round_profile
+  -> Rate.round_profile -> Rate.two_sides
+  -> Rate.calibrated_equator
+  -> Radial.ProperRound.two_caps
+  -> Radial.ProperRound.profile
+  -> Rate.calibrated_equator -> Rate.Standard.unique
+  -> Rate.calibrated_equator -> Rate.Link.decode
+
+Rate.resolve
+  -> Rate.Link.across
+  -> Rate.Link.transport
+  -> Rate.Experiment.readings
+  -> Radial.ScalarCycle.gap
+  -> Radial.ScalarCycle.events
+
+Rate.predict
+  -> Rate.forecast
+  -> Rate.gate
+  -> Rate.gate -> Rate.decreasing
+  -> Rate.gate -> Rate.bracket
+  -> Rate.forecast -> Rate.partition_bounds
+  -> Rate.forecast -> Rate.calibrated_equator
+  -> Rate.Ripple.result -> Rate.Link.decode
+  -> Rate.forecast -> Rate.Link.transport
+  -> Rate.Ripple.result
+  -> Rate.Ripple.result -> Rate.Ripple.select
+  -> Rate.Ripple.result -> Rate.Ripple.crossing
+  -> Rate.Ripple.result -> Rate.Ripple.crossing -> Rate.Ripple.lower
+  -> Rate.Ripple.result -> Rate.Ripple.crossing -> Rate.Ripple.lower -> Rate.Ripple.strip
+  -> Radial.Kinetic.Gas.source_from_tracks
+  -> Radial.Kinetic.Gas.tracking
+  -> Radial.Kinetic.Gas.source_from_tracks -> Radial.Kinetic.redshift
+  -> Radial.Kinetic.Gas.source_from_tracks -> Radial.Kinetic.redshift -> Radial.Kinetic.first_integral
+  -> Rate.forecast -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass
+  -> Rate.forecast -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.predict
+  -> Rate.forecast -> Radial.Kinetic.Gas.scale_law -> Radial.Kinetic.Gas.information_mass -> Radial.Kinetic.Gas.constraint_mass -> Radial.ProperRound.field -> Radial.Frame.Separated.einstein_eq
+
+Rate.Ripple.unbounded
+  -> Rate.Ripple.large
+  -> Rate.Ripple.large -> Rate.Ripple.trip
+  -> Rate.Ripple.large -> Rate.Ripple.lower
+  -> Rate.Ripple.large -> Rate.Ripple.lower -> Rate.Ripple.antiderivative
+  -> Rate.Ripple.large -> Rate.Ripple.lower -> Rate.Ripple.strip
+
+Rate.Shape.counterexample
+  -> Rate.Shape.no_rule
+  -> Rate.Shape.gap
+  -> Rate.Shape.readings
+  -> Rate.Shape.readings -> Rate.Shape.shape_budget
+  -> Rate.Shape.readings -> Rate.Shape.shape_budget -> Rate.Shape.increasing -> Rate.Shape.gradient_sign
+  -> Rate.Shape.readings -> Rate.Shape.profiles
+  -> Rate.Shape.all_volumes
+  -> Rate.Shape.no_rule -> Rate.Shape.indistinguishable
+  -> Rate.Shape.solution
+  -> Rate.Shape.solution -> Rate.Shape.components
+  -> Rate.Shape.solution -> Rate.Shape.sectional
+  -> Rate.Shape.solution -> Rate.Shape.sectional -> Rate.Shape.curvature_eq
+  -> Rate.Shape.solution -> Rate.Shape.sectional -> Rate.Shape.curvature_eq -> Rate.Shape.diff_connection
+  -> Rate.Shape.solution -> Rate.Shape.sectional -> Rate.Shape.curvature_eq -> Rate.Shape.diff_connection -> Rate.Shape.diff_a -> Rate.Shape.acceleration
+  -> Rate.Shape.regular_source
+  -> Rate.Shape.regular_source -> Rate.Shape.bounds
+  -> Rate.Shape.regular_source -> Rate.Warp.dominant
+  -> Rate.Shape.regular_source -> Rate.Warp.material
+  -> Rate.Shape.regular_source -> Rate.Shape.bounds -> Rate.Shape.momentum_band
+  -> Rate.Shape.solution -> Rate.Shape.components -> Rate.Warp.einstein
+  -> Rate.Shape.solution -> Rate.Shape.components -> Rate.Warp.einstein -> Rate.Warp.contraction
+  -> Rate.Shape.solution -> Rate.Shape.tangential
+  -> Rate.Shape.solution -> Rate.Shape.sectional -> Rate.Shape.curvature_eq -> Rate.Shape.diff_connection -> Rate.Shape.diff_h -> Rate.Shape.mixed -> Rate.Shape.radial
+  -> Rate.Shape.solution -> Rate.Shape.components -> Rate.Shape.momentum
+
+Rate.Shape.material_equation
+  -> Rate.Warp.reduced
+  -> Rate.Shape.equations
+  -> Rate.Shape.equations -> Rate.Warp.bianchi
+  -> Rate.Shape.equations -> Rate.Shape.time_density
+  -> Rate.Shape.equations -> Rate.Shape.space_pressure
+  -> Rate.Shape.equations -> Rate.Shape.time_flux
+  -> Rate.Shape.equations -> Rate.Shape.space_flux
+  -> Rate.Shape.equations -> Rate.Shape.time_density -> Rate.Shape.temporal_K
+  -> Rate.Shape.equations -> Rate.Shape.time_density -> Rate.Shape.temporal_L
+  -> Rate.Shape.equations -> Rate.Shape.space_pressure -> Rate.Shape.spatial_K
+  -> Rate.Shape.equations -> Rate.Shape.space_flux -> Rate.Shape.spatial_s
+  -> Rate.Shape.equations -> Rate.Shape.space_pressure -> Rate.Shape.spatial_v
+
+Rate.Shape.repair
+  -> Rate.recover_eq
+  -> Rate.recover_eq -> Rate.Link.between
+  -> Rate.recover_eq -> Rate.Link.between -> Rate.Link.decode
+  -> Rate.recover_eq -> Rate.Link.between -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.recover_eq -> Rate.Link.between -> Rate.Link.decode -> Rate.Link.transport -> Rate.Slice.baseline -> Rate.Slice.conserved -> Rate.Slice.full
+
+Rate.quantum_graph
+  -> Rate.transported
+  -> Rate.transported -> Rate.partition
+  -> Rate.complete_equiv
+  -> Rate.transported -> Rate.Slice.full
+  -> Rate.quadratic
+  -> Rate.transported -> Rate.partition -> Prediction.Trial.decompose
+
+Rate.operator_limit
+  -> Rate.Extension.on_normals
+  -> Rate.Lift.limit
+  -> Rate.Lift.limit -> Rate.Lift.sandwich
+  -> Rate.Lift.limit -> Rate.Lift.sandwich -> Rate.Lift.test
+  -> Rate.Lift.limit -> Rate.Lift.sandwich -> Rate.Lift.test -> Rate.Representation.upper
+  -> Rate.Lift.limit -> Rate.Lift.sandwich -> Rate.Representation.lower
+  -> Rate.Lift.limit -> Rate.Lift.sandwich -> Rate.Representation.lower -> Rate.Representation.loss_eq
+  -> Rate.Link.transport
+  -> Rate.Extension.on_normals -> Rate.Standard.unique
+
+Rate.Representation.domain_limit
+  -> Rate.Representation.domain_bound
+  -> Rate.Representation.domain_bound -> Rate.Representation.complete_squares
+  -> Rate.Representation.domain_bound -> Rate.Representation.upper
+  -> Rate.Representation.domain_bound -> Rate.Representation.lower
+  -> Rate.Representation.domain_bound -> Rate.Representation.lower -> Rate.Representation.loss_eq
+
+Rate.Spin.example_spin
+  -> Rate.blind
+  -> Rate.blind -> Rate.partition
+  -> Rate.blind -> Rate.pair_mean
+  -> Rate.blind -> Rate.pair_mean -> Rate.match_scores
+  -> Rate.blind -> Rate.pair_mean -> Rate.Experiment.readings
+
+Rate.calibrated_copy
+  -> Rate.mean_square
+  -> Rate.mean_square -> Rate.match_scores
+  -> Rate.mean_square -> Rate.match_scores -> Rate.effective
+  -> Rate.mean_square -> Rate.Link.decode
+  -> Rate.order_eq
+  -> Rate.mixed
+  -> Rate.Standard.unique
+
+Rate.QShape.conservation
+  -> Rate.QShape.same_data -> Rate.QShape.Geometry.frozen
+  -> Rate.QShape.same_data
+  -> Rate.QShape.reconstruction
+  -> Rate.QShape.reconstruction -> Rate.QShape.component
+  -> Rate.QShape.reconstruction -> Rate.QShape.expect
+  -> Rate.QShape.reconstruction -> Rate.QShape.split
+  -> Rate.QShape.reconstruction -> Rate.QShape.expect -> Rate.QShape.squares
+  -> Rate.QShape.reconstruction -> Rate.QShape.component -> Rate.mean_square
+  -> Rate.QShape.same_data -> Rate.pair_mean
+  -> Rate.QShape.reconstruction -> Rate.QShape.split -> Rate.mixed
+  -> Rate.QShape.same_data -> Rate.Link.transport
+  -> Rate.QShape.same_data -> Rate.Link.transport -> Rate.Slice.baseline -> Rate.Slice.conserved -> Rate.Slice.full
+  -> Rate.Directions.tests
+  -> Rate.QShape.reconstruction -> Rate.QShape.split -> Rate.Directions.Tests.unique
+
+Rate.QShape.change
+  -> Rate.QShape.reconstruction
+  -> Rate.QShape.reconstruction -> Rate.QShape.component
+  -> Rate.QShape.reconstruction -> Rate.QShape.expect
+  -> Rate.QShape.split
+  -> Rate.QShape.reconstruction -> Rate.QShape.component -> Rate.mean_square
+  -> Rate.QShape.reconstruction -> Rate.QShape.component -> Rate.mean_square -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.QShape.split -> Rate.Directions.Tests.unique
+
+Rate.Tomography.minimax
+  -> Rate.Tomography.hidden
+  -> Rate.Tomography.hidden -> Rate.Tomography.order
+  -> Rate.Tomography.hidden -> Rate.Tomography.extend
+  -> Rate.Tomography.hidden -> Rate.Margin.dual
+  -> Rate.Tomography.hidden -> Rate.Margin.dual -> Rate.Margin.witness
+  -> Rate.Tomography.hidden -> Rate.Margin.dual -> Rate.Margin.shifts
+  -> Rate.Tomography.hidden -> Rate.Margin.dual -> Rate.Margin.witness -> Rate.Margin.diagonal
+  -> Rate.Tomography.to_order
+  -> Rate.Tomography.pooled
+  -> Rate.Tomography.pooled -> Rate.Tomography.variance
+  -> Rate.Tomography.to_order -> Rate.Tomography.interval
+  -> Rate.Tomography.to_order -> Rate.Tomography.widen
+
+Rate.Tomography.failure
+  -> Rate.Tomography.minimax
+  -> Rate.Tomography.minimax -> Rate.Tomography.hidden
+  -> Rate.Tomography.visible
+  -> Rate.Tomography.invisible
+  -> Rate.Experiment.panel
+  -> Rate.Tomography.visible -> Prediction.Trial.universal
+
+Rate.Tomography.cstar_iff
+  -> Rate.Tomography.equivalent
+  -> Rate.Tomography.cstar
+  -> Rate.Tomography.cstar -> Rate.Tomography.certified
+  -> Rate.Tomography.equivalent -> Rate.Tomography.complete
+  -> Rate.Tomography.equivalent -> Rate.Tomography.complete -> Rate.Tomography.uniform
+  -> Rate.Tomography.equivalent -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.equivalent -> Rate.Tomography.necessary
+  -> Rate.Tomography.equivalent -> Rate.Test.iff_all
+  -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Test.vanishing
+  -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Test.pair
+
+Rate.Tomography.Propagation.conserve
+  -> Rate.Tomography.Propagation.unique -> Rate.Tomography.Propagation.forward
+  -> Rate.Tomography.Propagation.unique
+  -> Rate.Tomography.equivalent
+  -> Rate.Tomography.equivalent -> Rate.Tomography.complete -> Rate.Tomography.uniform
+  -> Rate.Tomography.equivalent -> Rate.Test.iff_all
+
+Rate.Tomography.reference_iff
+  -> Rate.Tomography.reference_pos
+  -> Rate.Tomography.reference_pos -> Rate.Tomography.signal
+  -> Rate.Tomography.invisible
+  -> Rate.Tomography.reference_pos -> Rate.Tomography.signal -> Rate.Tomography.visible
+  -> Rate.Tomography.reference_pos -> Rate.Tomography.equivalent
+
+Rate.Tomography.stationary
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.cstar_iff
+  -> Rate.Tomography.cstar
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax -> Rate.Tomography.hidden
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax -> Rate.Tomography.hidden -> Rate.Margin.dual
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos -> Rate.Tomography.signal -> Rate.Tomography.visible
+  -> Rate.Tomography.cstar_iff -> Rate.Tomography.equivalent -> Rate.Test.iff_all
+  -> Rate.Tomography.cstar_iff -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Test.vanishing
+  -> Rate.whole
+  -> Rate.whole -> Rate.all_times
+  -> Rate.whole -> Rate.Directions.constant
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Directions.Rods.same -> Rate.Directions.Rods.field
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings -> Rate.Directions.Rods.same -> Rate.Directions.Rods.zero
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Rods.readings
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.six
+  -> Rate.whole -> Rate.Directions.constant -> Rate.Directions.Rods.conservation -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos -> Rate.Experiment.panel -> Rate.Experiment.sum
+  -> Rate.Tomography.cstar_iff -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Slice.full
+
+Rate.Tomography.evolution
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.all_gains
+  -> Rate.Tomography.all_gains -> Rate.Tomography.conserve
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.cstar
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.moving
+  -> Rate.moving -> Rate.Directions.relation
+  -> Rate.moving -> Rate.Directions.relation -> Rate.Directions.history
+  -> Rate.moving -> Rate.Directions.relation -> Rate.Directions.Screen.scale
+  -> Rate.moving -> Rate.Directions.relation -> Rate.Directions.perturb
+
+Rate.Tomography.quantum_fixed
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.cstar
+  -> Rate.QShape.conservation
+  -> Rate.QShape.conservation -> Rate.QShape.reconstruction
+  -> Rate.QShape.conservation -> Rate.QShape.same_data -> Rate.QShape.Geometry.frozen
+  -> Rate.QShape.conservation -> Rate.QShape.same_data
+  -> Rate.QShape.conservation -> Rate.QShape.reconstruction -> Rate.QShape.component
+  -> Rate.QShape.conservation -> Rate.QShape.reconstruction -> Rate.QShape.split
+  -> Rate.QShape.conservation -> Rate.QShape.reconstruction -> Rate.QShape.expect
+  -> Rate.QShape.conservation -> Rate.QShape.same_data -> Rate.Link.transport
+
+Rate.Tomography.quantum_change
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.cstar
+  -> Rate.QShape.change
+  -> Rate.QShape.change -> Rate.QShape.reconstruction -> Rate.QShape.expect
+  -> Rate.QShape.change -> Rate.QShape.reconstruction -> Rate.QShape.component
+  -> Rate.QShape.change -> Rate.QShape.reconstruction
+
+Rate.Stretch.spatial
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.cstar
+  -> Rate.Stretch.combine
+  -> Rate.Stretch.combine -> Rate.Stretch.split
+  -> Rate.Stretch.combine -> Rate.Stretch.split -> Rate.Stretch.multiply
+  -> Rate.Stretch.Template.read
+  -> Rate.Stretch.Template.read -> Rate.Stretch.Template.shape
+  -> Rate.Stretch.Template.read -> Rate.Directions.Screen.local_rule
+  -> Rate.Stretch.Template.read -> Rate.Directions.Screen.local_rule -> Rate.Directions.six
+  -> Rate.Directions.tests
+  -> Rate.Stretch.Template.read -> Rate.Directions.Screen.local_rule -> Rate.Directions.Tests.resolve
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Slice.full
+
+Rate.Stretch.quantum
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.cstar
+  -> Rate.Stretch.combine
+  -> Rate.Stretch.combine -> Rate.Stretch.split
+  -> Rate.Stretch.combine -> Rate.Stretch.split -> Rate.Stretch.multiply
+  -> Rate.Stretch.Quantum.read
+  -> Rate.Stretch.Quantum.read -> Rate.Stretch.Quantum.shape
+  -> Rate.Stretch.Quantum.read -> Rate.Stretch.Quantum.scale_filter
+  -> Rate.Stretch.Quantum.read -> Rate.QShape.reconstruction
+  -> Rate.Stretch.Quantum.read -> Rate.QShape.reconstruction -> Rate.QShape.component
+  -> Rate.Stretch.Quantum.read -> Rate.QShape.reconstruction -> Rate.QShape.expect
+  -> Rate.Stretch.Quantum.read -> Rate.QShape.reconstruction -> Rate.QShape.split
+  -> Rate.Stretch.Quantum.read -> Rate.QShape.reconstruction -> Rate.QShape.split -> Rate.Directions.Tests.unique
+
+Rate.Stretch.third
+  -> Rate.Stretch.extrapolate
+
+Rate.Stretch.exceptional
+  -> Rate.Stretch.difference
+  -> Rate.Stretch.difference -> Rate.Stretch.multiply
+  -> Rate.Stretch.difference -> Rate.Stretch.add_finite
+  -> Rate.Stretch.difference -> Rate.Stretch.add_finite -> Rate.triangle
+
+Rate.Ripple.optimal
+  -> Rate.Ripple.volume
+  -> Rate.Ripple.volume -> Rate.Ripple.area_bound
+  -> Rate.Ripple.volume -> Rate.Ripple.area_bound -> Rate.Ripple.angle_mean
+  -> Rate.Ripple.volume -> Rate.Ripple.area_bound -> Rate.Ripple.cosine_mean
+  -> Rate.Ripple.select
+  -> Rate.Ripple.select -> Rate.Ripple.trip
+  -> Rate.Ripple.select -> Rate.round_profile
+
+Rate.Cut.negative
+  -> Rate.Cut.shear_penalty
+  -> Rate.Cut.shear_penalty -> Rate.Cut.trace
+  -> Rate.Cut.shear_penalty -> Rate.Cut.identify
+  -> Rate.Cut.shear_penalty -> Rate.Cut.identify -> Rate.Cut.expansion_integral
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -691,5 +1262,21 @@ Radial.FlatRadiation.counterexample
 'ApplicationCheck.changing_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.cap_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.pressure_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 16 outside the replayed library.
+'ApplicationCheck.universal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.weak_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.first_principles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spin_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.sweep_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.history_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.worst_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.derived_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.identified_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spatial_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.quantum_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.exceptional_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.filter_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 32 outside the replayed library.
 AUDIT OK
