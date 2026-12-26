@@ -1204,6 +1204,191 @@ def checkProofs (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Rate.Ripple.Arc.estimate,
     `SymmetryOrder.Rate.Shape.readings]
 
+def checkSharp (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Sampling.even #[
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.deficit,
+    `SymmetryOrder.Rate.Shape.Sharp.positive_kernel,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.area,
+    `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.endpoint,
+    `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.estimate,
+    `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.step,
+    `SymmetryOrder.Rate.Ripple.Arc.segment,
+    `SymmetryOrder.Rate.Ripple.angle_mean,
+    `SymmetryOrder.Rate.Ripple.cosine_mean,
+    `SymmetryOrder.Rate.Ripple.Tube.limit]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound #[
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_identity,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.mixed,
+    `SymmetryOrder.Rate.Shape.Sharp.Mixed.shift,
+    `SymmetryOrder.Rate.Shape.Sharp.Mixed.control,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.even,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.small_sum,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.recurs,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.improve]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rates.gram #[
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.full,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.residual,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.interval,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.coeff,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.constants]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rates.compare #[
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.response,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.normal,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.slope,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.coeff,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.interval]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.separator #[
+    `SymmetryOrder.Rate.Shape.Sharp.compare_averages,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.compare,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.floor_one,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.negative,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.area,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.even,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.deficit,
+    `SymmetryOrder.Rate.Shape.Sharp.positive_kernel,
+    `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.estimate,
+    `SymmetryOrder.Rate.Shape.Sharp.absorb,
+    `SymmetryOrder.Rate.Ripple.sampled_bound]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Family.lower #[
+    `SymmetryOrder.Rate.Shape.Sharp.Family.sweep,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.crossing,
+    `SymmetryOrder.Rate.Shape.Sharp.separator,
+    `SymmetryOrder.Rate.Ripple.trip,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.compare]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs #[
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.east_mass,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.north_mass,
+    `SymmetryOrder.Rate.Shape.Sharp.Uniform.average,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.mean_value,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.meridian_value,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.latitude_value,
+    `SymmetryOrder.Rate.Shape.Sharp.Curve.variation,
+    `SymmetryOrder.Rate.Shape.Sharp.Curve.derivative,
+    `SymmetryOrder.Rate.Shape.Sharp.Curve.increasing,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.peaks]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed #[
+    `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.sweep,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.crossing,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+    `SymmetryOrder.Rate.Shape.Sharp.Uniform.average,
+    `SymmetryOrder.Rate.Shape.Sharp.separator,
+    `SymmetryOrder.Rate.Shape.Sharp.absorb,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.compare,
+    `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.endpoint,
+    `SymmetryOrder.Rate.Shape.Sharp.positive_kernel,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+    `SymmetryOrder.Rate.Shape.Sharp.Curve.variation,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.exact_form]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.optimized_gap #[
+    `SymmetryOrder.Rate.Shape.Sharp.both,
+    `SymmetryOrder.Rate.Shape.Sharp.visit_values,
+    `SymmetryOrder.Rate.Shape.Sharp.same_energy,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+    `SymmetryOrder.Rate.Shape.Sharp.Rates.compare,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+    `SymmetryOrder.Rate.Shape.Sharp.Uniform.average]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.minimax #[
+    `SymmetryOrder.Rate.Shape.Sharp.optimized_gap,
+    `SymmetryOrder.Rate.Shape.Lens.Scans.equal_inputs,
+    `SymmetryOrder.Rate.Shape.Lens.same,
+    `SymmetryOrder.Rate.Shape.all_volumes,
+    `SymmetryOrder.Rate.Shape.events]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.from_two #[
+    `SymmetryOrder.Rate.Shape.Sharp.read,
+    `SymmetryOrder.Rate.Shape.Sharp.branches,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.all_gains,
+    `SymmetryOrder.Rate.Tomography.complete,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.physical #[
+    `SymmetryOrder.Rate.Shape.Sharp.two_rods,
+    `SymmetryOrder.Rate.Shape.Sharp.reversed,
+    `SymmetryOrder.Rate.Shape.Sharp.rod_read,
+    `SymmetryOrder.Rate.Shape.Sharp.polar,
+    `SymmetryOrder.Rate.Shape.Sharp.branches,
+    `SymmetryOrder.Rate.Link.decode,
+    `SymmetryOrder.Rate.Link.transport,
+    `SymmetryOrder.Rate.Slice.full,
+    `SymmetryOrder.Rate.Tomography.anchor,
+    `SymmetryOrder.Rate.Tomography.minimax,
+    `SymmetryOrder.Rate.Tomography.uniform,
+    `SymmetryOrder.Rate.Tomography.all_gains,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+    `SymmetryOrder.Rate.Shape.Sharp.separator,
+    `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rod.fields #[
+    `SymmetryOrder.Rate.Shape.solution,
+    `SymmetryOrder.Rate.Shape.regular_source,
+    `SymmetryOrder.Rate.Shape.components,
+    `SymmetryOrder.Rate.Shape.material_equation,
+    `SymmetryOrder.Rate.Shape.equations,
+    `SymmetryOrder.Rate.Shape.bounds,
+    `SymmetryOrder.Rate.Warp.dominant,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.jet,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.bands,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.amplitudes,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.harmonics]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rod.table #[
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.visits,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.sample,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.rounded,
+    `SymmetryOrder.Rate.Shape.Sharp.exact_event,
+    `SymmetryOrder.Rate.Shape.Sharp.identified,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.thresholds]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction #[
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.fields,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.one_probe,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.floor,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.spread,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.paired,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.repeats,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.signal,
+    `SymmetryOrder.Rate.Shape.Sharp.rod_read,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.visits,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+    `SymmetryOrder.Rate.Shape.Sharp.separator,
+    `SymmetryOrder.Rate.Shape.solution,
+    `SymmetryOrder.Rate.Shape.material_equation,
+    `SymmetryOrder.Rate.Warp.dominant]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Rod.attains #[
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.sharp,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.repeats,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.signal,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+    `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.visits]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Stability.optimal #[
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.stable,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.mixed,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.slope,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.line,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.other,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.piece,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.crossing,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.displacement]
+  checkLinks c details `SymmetryOrder.Rate.Shape.Sharp.Stability.normalized #[
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.invert,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.stable,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.slope,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.other,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.crossing,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.piece,
+    `SymmetryOrder.Rate.Shape.Sharp.Stability.box]
+
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
 statistical independence or of any interpretation of an instrument. -/
@@ -1838,7 +2023,123 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Rate.Shape.Lens.Scans.gap_from_gains,
       `SymmetryOrder.Rate.Ripple.sampled_bound,
       `SymmetryOrder.Rate.Shape.energy,
-      `SymmetryOrder.Rate.total])]
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Sampling, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Sampling.even,
+      `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+      `SymmetryOrder.Rate.Shape.Sharp.separator,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.sweep,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]),
+    (`SymmetryOrder.Rate.Shape.Sharp.EvenWeight, #[
+      `SymmetryOrder.Rate.Shape.Sharp.EvenWeight.endpoint,
+      `SymmetryOrder.Rate.Shape.Sharp.Sampling.even,
+      `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound,
+      `SymmetryOrder.Rate.Shape.Sharp.separator]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Mixed, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Mixed.shift,
+      `SymmetryOrder.Rate.Shape.Sharp.Mixed.control,
+      `SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rates.a, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Rates.compare,
+      `SymmetryOrder.Rate.Shape.Sharp.Rates.gram,
+      `SymmetryOrder.Rate.Shape.Sharp.Rates.meridian_value,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rates.faceJac, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Rates.compare,
+      `SymmetryOrder.Rate.Shape.Sharp.separator,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Chart, #[
+      `SymmetryOrder.Rate.Shape.Sharp.separator,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.sweep,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Uniform, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Uniform.average,
+      `SymmetryOrder.Rate.Shape.Sharp.Rates.mean_value,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Family.Axes, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.Shape.Sharp.physical]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Family.lower, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.Axes,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.optimized_gap]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+      `SymmetryOrder.Rate.Shape.Sharp.separator,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.exact_pair,
+      `SymmetryOrder.Rate.Shape.Sharp.optimized_gap]),
+    (`SymmetryOrder.Rate.Shape.Sharp.inferred, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.lower,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.fields,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Shape.Sharp.report, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.total,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Rate.Experiment.characterize]),
+    (`SymmetryOrder.Rate.Shape.Sharp.probe, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.threshold,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.fields,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.total]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rod.fields, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.visits,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.paired,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.floor,
+      `SymmetryOrder.Rate.Tomography.determines]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rod.paired, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.floor]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rod.guess, #[
+      `SymmetryOrder.Rate.Shape.Sharp.event,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.threshold,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.table]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Rod.attains, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.one_probe,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.floor]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Stability.error, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.stable,
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.optimal,
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.normalized,
+      `SymmetryOrder.Rate.Shape.Sharp.inferred]),
+    (`SymmetryOrder.Rate.Shape.Sharp.Stability.mixed, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.optimal,
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.normalized,
+      `SymmetryOrder.Rate.Shape.Sharp.Stability.displacement]),
+    (`SymmetryOrder.Rate.Tomography.determines, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.inferred,
+      `SymmetryOrder.Rate.Shape.Sharp.physical,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction]),
+    (`SymmetryOrder.Rate.Shape.Motion, #[
+      `SymmetryOrder.Rate.Shape.Sharp.Family.E,
+      `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
+      `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
+      `SymmetryOrder.Rate.Test.law])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do
@@ -1887,6 +2188,7 @@ def run (details : Bool) : IO Unit := do
       if details then
         IO.println s!"THEOREM {c.owners[n]!} {n}"
   checkProofs c details
+  checkSharp c details
   checkSeparation c
   if copies > 0 then
     IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"

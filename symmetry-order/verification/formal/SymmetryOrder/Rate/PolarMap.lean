@@ -55,7 +55,7 @@ theorem volume_gram {d : ℝ} (h : d ≤ 1/1000) (f : Frame) :
 theorem visits (ε θ : ℝ) :
     β ε 0 θ = ε*(3-cos θ^2) ∧ α ε 0 θ = 2*ε*cos θ^2 ∧
     β ε π θ = ε*(1+cos θ^2) ∧ α ε π θ = ε*(4-2*cos θ^2) := by
-  simp [α,β,c,Shape.D,W,fp,f,drift,scale,Real.cos_sq' θ]
+  simp [α,β,c,Shape.D,W,fp,f,drift,scale,wave,Original.scale,Original.f,Original.fp,Original.drift,Real.cos_sq' θ]
   repeat' apply And.intro
   all_goals ring
 

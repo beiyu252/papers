@@ -43,6 +43,10 @@ import SymmetryOrder.Rate.Ordering
 import SymmetryOrder.Rate.Propagation
 import SymmetryOrder.Rate.TwoScales
 import SymmetryOrder.Rate.Minimized
+import SymmetryOrder.Rate.ExactVisits
+import SymmetryOrder.Rate.TwoRods
+import SymmetryOrder.Rate.SingleSignal
+import SymmetryOrder.Rate.SharpConstant
 
 /-!
 # Symmetry–order conservation
@@ -98,6 +102,14 @@ separately from the proof of the scalar limit and selection arguments.
 The estimate on random arcs is in Ripple.Arc.estimate. For the
 counterexample after optimizing over sweeps see Shape.Lens.Scans.bounds,
 Shape.Lens.Scans.counterexample and Shape.Lens.Scans.gap_from_gains.
+
+The sharp two-speed law is Shape.Sharp.Family.two_speed. To trace its
+lower bound see Sampling.even, Sampling.bias_bound and separator in
+the same namespace. For the measurements on a round visit see physical.
+The one-rod error floor and its realization on four visits are in
+Rod.obstruction and Rod.attains. Stability.optimal gives the sharp
+constant in squared variables. The original pair is evaluated in
+optimized_gap and minimax.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

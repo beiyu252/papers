@@ -7,11 +7,13 @@ open scoped Topology
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Differentiate stress components rather than assume their balance
 -/
 
-variable {ε x : ℝ} (h : small ε) (hx : 0 < sin x)
+variable {ε : P} {x : ℝ} (h : small ε) (hx : 0 < sin x)
 include h hx
 
 theorem time_density (t : ℝ) :

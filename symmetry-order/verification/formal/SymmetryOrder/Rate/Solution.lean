@@ -9,6 +9,8 @@ open scoped ENNReal ContDiff Manifold
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 open Radial.Frame.Axis
 
 /-!
@@ -19,9 +21,11 @@ manifold. The metric and its source are checked in regular coordinates,
 with explicit regular factors at the chart poles.
 -/
 
-variable {G ε : ℝ} (hg : 0 < G) (h : small ε)
+section
 
-def source (ε t x : ℝ) := Warp.field (density ε t x) (j ε t x) (firstP ε t x) (secondP ε t x)
+variable {ε : P} (h : small ε)
+
+def source (ε : P) (t x : ℝ) := Warp.field (density ε t x) (j ε t x) (firstP ε t x) (secondP ε t x)
 
 include h in
 theorem solution (t x θ : ℝ) (hx : 0 < sin x) (hs : sin θ ≠ 0) :
@@ -34,11 +38,15 @@ theorem solution (t x θ : ℝ) (hx : 0 < sin x) (hs : sin θ ≠ 0) :
   simp only [Warp.ρ,Warp.radial,Warp.lateral,tangential ha hw hx]
   simp only [Warp.L,jet,neg_neg,source,density,firstP,secondP]
 
+end
+
 theorem sky :
     IsManifold (𝓡 3) ω Radial.Round.Sky ∧ (𝓡 3).boundary Radial.Round.Sky = ∅ ∧
     CompactSpace Radial.Round.Sky :=
   ⟨(Radial.Round.closed_space one_pos).1,(Radial.Round.closed_space one_pos).2.1,
     by infer_instance⟩
+
+variable {G ε : ℝ} (hg : 0 < G) (h : small ε)
 
 include hg h in
 theorem counterexample {Z : Type*} {tag : ℝ → Z} (hc : ∀ t u, tag t = tag u) :

@@ -394,6 +394,94 @@ theorem measured_minima {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrd
 
 end MinimizedSweeps
 
+section SharpTests
+
+open Rate Rate.Shape Rate.Shape.Sharp
+
+variable {Y L : Type*} [MeasurableSpace L] {w : Sharp.Rates}
+    {b : ℝ} {μ : MeasureTheory.Measure L} [MeasureTheory.IsProbabilityMeasure μ]
+
+theorem moment_equality (t : Sampling μ 1) (m : ℕ) :
+    (∫ x, t.f x * t.height x ^ m ∂μ) = 0 := by
+  have h := t.even m
+  simpa using h
+
+theorem equal_split (t : Sampling μ 1) :
+    (1+t.bias w)/2 = 1/2 := by
+  have h : t.bias w = 0 := by simpa using t.bias_bound w
+  rw [h,add_zero]
+
+theorem compare_cut {s : Lens.Leaf L} (h : Chart w s) (hs : s.volume = 1/2) :
+    1 ≤ Sharp.mass w s 1 1 :=
+  w.sizes.1.trans (by simpa using (separator h hs one_pos).1)
+
+theorem shear_cost (F : Sharp.Family Y L) (d : F.Axes) (c : F.smooth w)
+    {ρ : ℝ} (hr : 0 < ρ) (hg : 0 < G) :
+    F.E w (ρ/(2*G)) (-1) ≤ F.E w (ρ/(2*G)) 1 := by
+  obtain ⟨p,q⟩ := Sharp.Family.exact_pair d w (by positivity : 0 < ρ/(2*G)) c
+  have h : w.reverse ≤ w.target := by linarith [w.sign_gap,sq_nonneg w.s]
+  rw [p,q]
+  exact ENNReal.ofReal_le_ofReal (by gcongr)
+
+theorem sharper_visit {ε : ℝ} (u : Lens.Scans Y L ε) (e : small ε)
+    (d : (marked u).Axes) (c : (marked u).smooth (visitRates e)) (hg : 0 < G) :
+    (u.E G 1).toReal - (u.E G (-1)).toReal = 3*ε^2/(5*G) :=
+  optimized_gap e u d c hg
+
+theorem fixed_information {ε : ℝ} (u : Lens.Scans Y L ε) (e : small ε)
+    (d : (marked u).Axes) (c : (marked u).smooth (visitRates e)) (hg : 0 < G)
+    (predict : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → (ℝ → ℝ → ℝ) → ℝ) :
+    let g := Lens.Scans.forecast (fun _ => 1) predict ε
+    3*ε^2/(10*G) ≤ max |(u.E G 1).toReal - g 0| |(u.E G (-1)).toReal - g π| :=
+  (Sharp.minimax e u d c hg (tag := fun _ => 1) (fun _ _ => rfl) predict).1
+
+theorem measured_round {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
+    [Ring B] [StarRing B] [Algebra ℝ B] [StarModule ℝ B]
+    (m n : Prediction.State A) (j : ℝ → B →⋆ₐ[ℝ] A)
+    (u : ∀ t, Tomography.determines (j t)) (h : Tomography.distinguish m n)
+    (F : Sharp.Family Y L) (d : F.Axes) (c : F.smooth w) (hg : 0 < G)
+    {P : Type} [Motion P] (p : P) (t : ℝ) (ha : 0 < scale p t) (hf : f p t = 0)
+    (hv : speed p t = -w.v) (hs : anisotropy p t = w.s) :
+    let i := reference (Rate.detector m n j 0) 1
+    let s := (Rate.detector m n j t).even
+    value F p G t = Sharp.report (scale p t) G i
+      (s (probe p t (π/2) (1/3))) (s (probe p t (π/2) 0)) :=
+  (physical p w m n j u h F d c hg ha hf (τ := -1) (k := -1)
+    (by norm_num) (by rwa [neg_one_mul]) (Or.inr rfl) (by simpa using hs) 0 1).2.2.2.2
+
+theorem fails_at_a_rod (z : Rod) (F : Sharp.Family Y L) (d : F.Axes)
+    (c : ∀ u, F.smooth u) (hg : 0 < G) (read : ℝ → ℝ) :
+    ∃ r ∈ Set.Icc (0:ℝ) 1, 0 < z.worst F G (fun t => read (probe z t (π/2) r)) := by
+  obtain ⟨r,hr,he⟩ := every_rod z.orientation
+  obtain ⟨_,_,_,a,b⟩ := z.obstruction F (fun _ => ()) (fun _ _ _ => read)
+    d c hg he (fun _ _ => rfl)
+  exact ⟨r,hr,a.trans_le b⟩
+
+theorem best_angle (z : Rod) (F : Sharp.Family Y L) (d : F.Axes)
+    (c : ∀ u, F.smooth u) (hg : 0 < G) (h : z.L = 3/40) :
+    ∃ read : ℝ → ℝ, z.worst F G (fun t => read (probe z t (π/2) (37/120))) = z.threshold G :=
+  z.attains F d c hg (by rw [coefficient,sin_pi_div_two,h]; norm_num) h
+
+theorem mixed_signals {v p u q : ℝ} (a : Stability.band v p) (b : Stability.band u q)
+    (h : v ≤ p) (k : q ≤ u) :
+    |inferred v p-inferred u q| ≤ 41/18*Stability.error v p u q :=
+  Stability.mixed a b h k
+
+theorem no_smaller_constant {C : ℝ} (c : C < 41/18) :
+    ∃ v p u q, Stability.band v p ∧ Stability.band u q ∧
+      C*Stability.error v p u q < |inferred v p-inferred u q| := by
+  have a := mt (Stability.optimal C).mp c.not_ge
+  push Not at a
+  exact a
+
+theorem gain_stability {v p u q : ℝ} (h : Stability.band v p) (k : Stability.band u q) :
+    |inferred v p-inferred u q| ≤
+      23/10*max |Stability.ratio v-Stability.ratio u| |Stability.ratio p-Stability.ratio q| :=
+  (Stability.normalized h k).trans (mul_le_mul_of_nonneg_right (by norm_num)
+    ((abs_nonneg _).trans (le_max_left _ _)))
+
+end SharpTests
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -430,4 +518,16 @@ end MinimizedSweeps
 #print axioms separation_of_visits
 #print axioms no_volume_forecast
 #print axioms measured_minima
+#print axioms moment_equality
+#print axioms equal_split
+#print axioms compare_cut
+#print axioms shear_cost
+#print axioms sharper_visit
+#print axioms fixed_information
+#print axioms measured_round
+#print axioms fails_at_a_rod
+#print axioms best_angle
+#print axioms mixed_signals
+#print axioms no_smaller_constant
+#print axioms gain_stability
 end ApplicationCheck

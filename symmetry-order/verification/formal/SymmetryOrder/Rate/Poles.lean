@@ -6,6 +6,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Removing polar-coordinate denominators
 
@@ -34,11 +36,11 @@ theorem polar_polynomial (f z : ℝ) :
   unfold B Bq Bp polynomialK
   ring
 
-def pressureFactor (ε t x : ℝ) :=
+def pressureFactor (ε : P) (t x : ℝ) :=
   polynomialK (f ε t) (sin x^2)/(scale ε t^2*W ε t x^2) -
     9*D ε t*(fp ε t/W ε t x)+3*sin x^2*(fp ε t/W ε t x)^2-3*fpp ε t/W ε t x
 
-theorem axes {ε : ℝ} (h : small ε) (t x : ℝ) :
+theorem axes {ε : P} (h : small ε) (t x : ℝ) :
     X ε t x^2 - (scale ε t*W ε t x)^2 =
       sin x^2*(scale ε t^2 * (-f ε t*band (W ε t x)/W ε t x^4)) ∧
     j ε t x = sin x * (-2*fp ε t*cos x*(5+9*y ε t x)/scale ε t) ∧

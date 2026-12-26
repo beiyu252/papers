@@ -8,6 +8,8 @@ open scoped Topology
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Third derivatives needed by the two independent field equations
 
@@ -15,11 +17,11 @@ The possibly singular frame is only used where 0 < sin χ.
 The polar limits are handled by regular coefficients.
 -/
 
-def H (ε t x : ℝ) := Q ε t x / R ε t x
-def Ds (ε t x : ℝ) := 2*fp ε t*(cos x^2-sin x^2)/scale ε t/X ε t x
-def Dv (ε t x : ℝ) := 2*D ε t*s ε t x+2*fpp ε t*sin x*cos x/scale ε t
+def H (ε : P) (t x : ℝ) := Q ε t x / R ε t x
+def Ds (ε : P) (t x : ℝ) := 2*fp ε t*(cos x^2-sin x^2)/scale ε t/X ε t x
+def Dv (ε : P) (t x : ℝ) := 2*D ε t*s ε t x+2*fpp ε t*sin x*cos x/scale ε t
 
-variable {ε : ℝ} (h : small ε)
+variable {ε : P} (h : small ε)
 include h
 
 theorem spatial_s (t x : ℝ) : HasDerivAt (s ε t) (Ds ε t x*X ε t x) x := by

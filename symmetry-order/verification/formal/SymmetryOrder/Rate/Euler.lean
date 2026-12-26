@@ -45,17 +45,19 @@ end SymmetryOrder.Rate.Warp
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 open Radial.Frame Radial.Frame.Axis
 
-def gradient (ε t x θ : ℝ) (F : ℝ → ℝ → ℝ → ℝ) :=
+def gradient (ε : P) (t x θ : ℝ) (F : P → ℝ → ℝ → ℝ) :=
   diff ε t x θ (fun u z _ => F ε u z)
 
-def euler (ε t x θ : ℝ) :=
+def euler (ε : P) (t x θ : ℝ) :=
   Warp.force (jet ε t x θ) (density ε t x) (j ε t x) (firstP ε t x) (secondP ε t x)
     (gradient ε t x θ density) (gradient ε t x θ j)
     (gradient ε t x θ firstP) (gradient ε t x θ secondP)
 
-theorem material_equation {ε x : ℝ} (h : small ε) (hx : 0 < sin x) (t θ : ℝ) :
+theorem material_equation {ε : P} {x : ℝ} (h : small ε) (hx : 0 < sin x) (t θ : ℝ) :
     euler ε t x θ = 0 := by
   obtain ⟨a,b⟩ := equations h hx t
   rw [euler,Warp.reduced]

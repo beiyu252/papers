@@ -6,11 +6,13 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Directional rates from the actual metric, including spatial gradients
 -/
 
-variable {ε t x : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x)
+variable {ε : P} {t x : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x)
 include ha hw
 
 theorem first :

@@ -72,6 +72,6 @@ theorem profiles (G ε : ℝ) :
     mass G ε 0 = (fun x => cap G ε 1 (sin x)) ∧
     mass G ε π = (fun x => cap G ε (-1) (sin x)) := by
   constructor <;> funext x <;>
-    simp [mass,cap,U,Q,R,scale,W,f,fp,drift,Real.cos_sq' x] <;> ring
+    simp [mass,cap,U,Q,R,scale,W,f,fp,drift,wave,Original.scale,Original.f,Original.fp,Original.drift,Real.cos_sq' x] <;> ring
 
 end SymmetryOrder.Rate.Shape

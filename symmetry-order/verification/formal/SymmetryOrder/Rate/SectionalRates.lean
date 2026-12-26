@@ -7,7 +7,9 @@ open scoped Topology
 
 namespace SymmetryOrder.Rate.Shape
 
-variable {ε : ℝ} (h : small ε) {x : ℝ} (hx : 0 < sin x)
+variable {P : Type} [Motion P]
+
+variable {ε : P} (h : small ε) {x : ℝ} (hx : 0 < sin x)
 include h hx
 
 theorem K_formula (t : ℝ) : kt ε t x = 1/R ε t x^2 - H ε t x^2 := by

@@ -6,6 +6,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Uniform rational estimates; no sampling of spacetime points
 -/
@@ -28,29 +30,15 @@ theorem quotient {a b l u m M : ℝ} (ha : l ≤ a ∧ a ≤ u) (hb : m ≤ b �
   ⟨div_le_div₀ (hl.trans ha.1) ha.1 (hm.trans_le hb.1) hb.2,
    div_le_div₀ ((hl.trans ha.1).trans ha.2) ha.2 hm hb.1⟩
 
-def small (ε : ℝ) := 0 < ε ∧ ε ≤ 1/200
+def small (ε : P) := Motion.ok ε
 def near (r : ℝ) := 199/200 ≤ r ∧ r ≤ 201/200
 
-variable {ε : ℝ} (h : small ε)
+variable {ε : P} (h : small ε)
 include h
 
 theorem times (t : ℝ) :
     near (scale ε t) ∧ |drift ε t| ≤ 1/100 ∧ |second ε t| ≤ 1/50 ∧
-    |f ε t| ≤ 1/200 ∧ |fp ε t| ≤ 1/200 ∧ |fpp ε t| ≤ 1/200 := by
-  have e : |ε| ≤ 1/200 := (abs_of_pos h.1).trans_le h.2
-  have a := prod e (abs_sin_le_one (2*t))
-  have b := prod e (prod (by norm_num : |(2:ℝ)| ≤ 2) (abs_cos_le_one (2*t)))
-  have c := prod e (prod (by norm_num : |(-4:ℝ)| ≤ 4) (abs_sin_le_one (2*t)))
-  have d := prod e (abs_sin_le_one t)
-  have hfp := prod e (abs_cos_le_one t)
-  norm_num only at a b c d hfp
-  have p := abs_le.mp a
-  refine ⟨⟨?_,?_⟩,b,c,d,hfp,?_⟩
-  · unfold scale
-    linarith
-  · unfold scale
-    linarith
-  · simpa [fpp] using d
+    |f ε t| ≤ 1/200 ∧ |fp ε t| ≤ 1/200 ∧ |fpp ε t| ≤ 1/200 := Motion.band ε h t
 
 theorem points (t x : ℝ) :
     near (W ε t x) ∧ 0 < scale ε t ∧ 0 < W ε t x ∧

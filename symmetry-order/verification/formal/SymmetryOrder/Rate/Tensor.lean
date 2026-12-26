@@ -6,6 +6,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 open Radial.Frame Radial.Frame.Axis
 
 /-!
@@ -16,9 +18,9 @@ factors before contraction. The off-diagonal Einstein component is
 not discarded.
 -/
 
-def change (ε t x θ : ℝ) := Warp.direction (jet ε t x θ) (-2*s ε t x) (s ε t x)
+def change (ε : P) (t x θ : ℝ) := Warp.direction (jet ε t x θ) (-2*s ε t x) (s ε t x)
 
-variable {ε t x θ : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x) (hx : 0 < sin x)
+variable {ε : P} {t x θ : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x) (hx : 0 < sin x)
     (hs : sin θ ≠ 0)
 
 include ha hw hx
@@ -71,14 +73,14 @@ theorem diff_connection (i j k l : Axis) :
     simp only [Evolving.gamma,diff_zero,diff_neg,diff_a ha hw hx,diff_b ha hw hx,
       diff_h ha hw hx,diff_c ha hw hx hs]
 
-def curvature (ε t x θ : ℝ) (i j k l : Axis) :=
+def curvature (ε : P) (t x θ : ℝ) (i j k l : Axis) :=
   let Γ := (jet ε t x θ).gamma
   diff ε t x θ (fun r y z => (jet ε r y z).gamma j k l) i -
     diff ε t x θ (fun r y z => (jet ε r y z).gamma i k l) j +
     sum4 (fun b => Γ j k b * Γ i b l - Γ i k b * Γ j b l -
       bracket ε t x θ i j b * Γ b k l)
-def ricci (ε t x θ : ℝ) (i j : Axis) := sum4 (fun k => curvature ε t x θ k i j k)
-def ein (ε t x θ : ℝ) (i j : Axis) :=
+def ricci (ε : P) (t x θ : ℝ) (i j : Axis) := sum4 (fun k => curvature ε t x θ k i j k)
+def ein (ε : P) (t x θ : ℝ) (i j : Axis) :=
   ricci ε t x θ i j - if i=j then
     sign i*sum4 (fun k => sign k*ricci ε t x θ k k)/2 else 0
 

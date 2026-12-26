@@ -6,6 +6,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 open Radial.Frame Radial.Frame.Axis
 
 /-!
@@ -15,32 +17,32 @@ The derivative of the radial basis vector along itself cancels in
 the bracket. No separation of radial and time dependence is made.
 -/
 
-def entry (ε t x θ : ℝ) : Axis → ℝ
+def entry (ε : P) (t x θ : ℝ) : Axis → ℝ
   | time => -1
   | ray => X ε t x^2
   | pol => R ε t x^2
   | azi => (R ε t x*sin θ)^2
 
-def basis (ε t x θ : ℝ) : Axis → ℝ
+def basis (ε : P) (t x θ : ℝ) : Axis → ℝ
   | time => 1
   | ray => (X ε t x)⁻¹
   | pol => (R ε t x)⁻¹
   | azi => (R ε t x*sin θ)⁻¹
 
-def diff (ε t x θ : ℝ) (F : ℝ → ℝ → ℝ → ℝ) : Axis → ℝ
+def diff (ε : P) (t x θ : ℝ) (F : ℝ → ℝ → ℝ → ℝ) : Axis → ℝ
   | time => deriv (fun z => F z x θ) t
   | ray => deriv (fun z => F t z θ) x / X ε t x
   | pol => deriv (fun z => F t x z) θ / R ε t x
   | azi => 0
 
-def logRate (ε t x θ : ℝ) (i j : Axis) :=
+def logRate (ε : P) (t x θ : ℝ) (i j : Axis) :=
   diff ε t x θ (fun u y z => basis ε u y z j) i / basis ε t x θ j
 
-def bracket (ε t x θ : ℝ) (i j k : Axis) :=
+def bracket (ε : P) (t x θ : ℝ) (i j k : Axis) :=
   (if j = k then logRate ε t x θ i j else 0) -
   (if i = k then logRate ε t x θ j i else 0)
 
-variable {ε t x θ : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x) (hx : 0 < sin x)
+variable {ε : P} {t x θ : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x) (hx : 0 < sin x)
     (hs : sin θ ≠ 0)
 
 theorem diff_neg (F : ℝ → ℝ → ℝ → ℝ) (i : Axis) :

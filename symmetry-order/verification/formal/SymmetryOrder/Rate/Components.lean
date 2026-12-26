@@ -7,6 +7,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 open Radial.Frame
 
 /-!
@@ -16,29 +18,29 @@ The trigonometric arguments enter the curvature scalars only through
 z=sin²χ, sinχ cosχ and functions of the material clock.
 -/
 
-def y (ε t x : ℝ) := f ε t * sin x^2
+def y (ε : P) (t x : ℝ) := f ε t * sin x^2
 def B (r : ℝ) := (1+r)^2*(1+3*r)
 def Bp (r : ℝ) := (1+r)*(5+9*r)
 def Bq (r : ℝ) := 5+7*r+3*r^2
-def D (ε t : ℝ) := drift ε t / scale ε t
-def E (ε t : ℝ) := second ε t / scale ε t
-def c (ε t x : ℝ) := fp ε t * sin x^2/W ε t x
-def g (ε t x : ℝ) := fpp ε t * sin x^2/W ε t x
-def α (ε t x : ℝ) := D ε t - 2*c ε t x
-def β (ε t x : ℝ) := D ε t + c ε t x
-def u (ε t x : ℝ) := E ε t - 4*D ε t*c ε t x + 6*(c ε t x)^2 - 2*g ε t x
-def v (ε t x : ℝ) := E ε t + 2*D ε t*c ε t x + g ε t x
-def s (ε t x : ℝ) := 2*fp ε t*sin x*cos x/scale ε t
+def D (ε : P) (t : ℝ) := drift ε t / scale ε t
+def E (ε : P) (t : ℝ) := second ε t / scale ε t
+def c (ε : P) (t x : ℝ) := fp ε t * sin x^2/W ε t x
+def g (ε : P) (t x : ℝ) := fpp ε t * sin x^2/W ε t x
+def α (ε : P) (t x : ℝ) := D ε t - 2*c ε t x
+def β (ε : P) (t x : ℝ) := D ε t + c ε t x
+def u (ε : P) (t x : ℝ) := E ε t - 4*D ε t*c ε t x + 6*(c ε t x)^2 - 2*g ε t x
+def v (ε : P) (t x : ℝ) := E ε t + 2*D ε t*c ε t x + g ε t x
+def s (ε : P) (t x : ℝ) := 2*fp ε t*sin x*cos x/scale ε t
 
-def kt (ε t x : ℝ) :=
+def kt (ε : P) (t x : ℝ) :=
   (B (y ε t x)^2 - f ε t*Bq (y ε t x)*(B (y ε t x)+1))/
     (scale ε t^2*W ε t x^2)
-def kr (ε t x : ℝ) :=
+def kr (ε : P) (t x : ℝ) :=
   W ε t x * (B (y ε t x)-2*f ε t*cos x^2*Bp (y ε t x))/scale ε t^2
-def j (ε t x : ℝ) :=
+def j (ε : P) (t x : ℝ) :=
   -2*fp ε t*sin x*cos x*(5+9*y ε t x)/scale ε t
 
-def jet (ε t x θ : ℝ) : Evolving where
+def jet (ε : P) (t x θ : ℝ) : Evolving where
   a := α ε t x
   b := β ε t x
   h := Q ε t x/R ε t x
@@ -52,9 +54,9 @@ theorem polynomial (r : ℝ) : B r-1 = r*Bq r := by
   unfold B Bq
   ring
 
-theorem equivalent_Q (ε t x : ℝ) : Q ε t x = B (y ε t x)*cos x := rfl
+theorem equivalent_Q (ε : P) (t x : ℝ) : Q ε t x = B (y ε t x)*cos x := rfl
 
-theorem Qx (ε t x : ℝ) :
+theorem Qx (ε : P) (t x : ℝ) :
     HasDerivAt (Q ε t)
       ((2*f ε t*cos x^2*Bp (y ε t x)-B (y ε t x))*sin x) x := by
   have hy := ((hasDerivAt_sin x).pow 2).const_mul (f ε t)
@@ -63,7 +65,7 @@ theorem Qx (ε t x : ℝ) :
   simp only [Pi.mul_apply,Pi.pow_apply,W,y,B,Bp]
   ring
 
-variable {ε t x : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x)
+variable {ε : P} {t x : ℝ} (ha : 0 < scale ε t) (hw : 0 < W ε t x)
     (hx : 0 < sin x)
 
 include ha hw hx

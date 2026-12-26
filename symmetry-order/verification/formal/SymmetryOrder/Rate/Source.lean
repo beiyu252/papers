@@ -8,6 +8,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 /-!
 # Regular stress components and a positive material target
 
@@ -16,12 +18,12 @@ denominators. Their equality to the contracted curvature is checked
 on each regular chart in Solution.lean.
 -/
 
-def density (ε t x : ℝ) :=
+def density (ε : P) (t x : ℝ) :=
   kt ε t x + 2*kr ε t x + 2*α ε t x*β ε t x + β ε t x^2
-def firstP (ε t x : ℝ) := -kt ε t x - β ε t x^2 - 2*v ε t x
-def secondP (ε t x : ℝ) := -kr ε t x - α ε t x*β ε t x - u ε t x - v ε t x
+def firstP (ε : P) (t x : ℝ) := -kt ε t x - β ε t x^2 - 2*v ε t x
+def secondP (ε : P) (t x : ℝ) := -kr ε t x - α ε t x*β ε t x - u ε t x - v ε t x
 
-variable {ε : ℝ} (h : small ε)
+variable {ε : P} (h : small ε)
 include h
 
 theorem bounds (t x : ℝ) :

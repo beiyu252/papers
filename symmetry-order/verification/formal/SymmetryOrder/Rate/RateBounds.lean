@@ -7,13 +7,15 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 theorem small_rate {x m y r : ℝ} (h : |x| ≤ m) (hy : near y)
     (hr : 0 ≤ r) (e : m ≤ r*(199/200)) : |x/y| ≤ r := by
   have hp : 0 < y := by linarith [hy.1]
   rw [abs_div,abs_of_pos hp,div_le_iff₀ hp]
   exact h.trans (e.trans (mul_le_mul_of_nonneg_left hy.1 hr))
 
-variable {ε : ℝ} (h : small ε)
+variable {ε : P} (h : small ε)
 include h
 
 theorem rates (t x : ℝ) :

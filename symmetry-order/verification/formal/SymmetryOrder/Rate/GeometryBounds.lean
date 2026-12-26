@@ -7,6 +7,8 @@ open Real
 
 namespace SymmetryOrder.Rate.Shape
 
+variable {P : Type} [Motion P]
+
 theorem cubic {z : ℝ} (h : |z| ≤ 1/200) :
     97/100 ≤ B z ∧ B z ≤ 103/100 ∧ |Bq z| ≤ 6 ∧ |Bp z| ≤ 6 ∧ |5+9*z| ≤ 6 := by
   obtain ⟨hl,hu⟩ := abs_le.mp h
@@ -25,7 +27,7 @@ theorem square_near {a : ℝ} (h : near a) : 99/100 ≤ a^2 ∧ a^2 ≤ 1011/100
   rw [← pow_two] at he
   constructor <;> linarith
 
-variable {ε : ℝ} (h : small ε)
+variable {ε : P} (h : small ε)
 include h
 
 theorem angular_band (t x : ℝ) : 17/20 ≤ kt ε t x ∧ kt ε t x ≤ 23/20 := by

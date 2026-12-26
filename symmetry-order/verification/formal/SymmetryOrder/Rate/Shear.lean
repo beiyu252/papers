@@ -25,7 +25,8 @@ include h in
 theorem all_volumes (t x : ℝ) :
     scale ε (t+π) = scale ε t ∧ X ε (t+π) x * R ε (t+π) x^2 = X ε t x * R ε t x^2 := by
   have e : scale ε (t+π) = scale ε t := by
-    rw [scale,scale,mul_add,Real.sin_add_two_pi]
+    change 1+ε*sin (2*(t+π)) = 1+ε*sin (2*t)
+    rw [mul_add,Real.sin_add_two_pi]
   rw [volume h,volume h,e]
   exact ⟨rfl,rfl⟩
 
