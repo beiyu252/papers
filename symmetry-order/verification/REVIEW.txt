@@ -1,0 +1,14 @@
+SymPy 1.14.0
+  01  qubit purity, retained part and orthogonal remainder  [4]
+  02  isospectral pure states with different energy readings  [3]
+  03  common dilation of lengths in three dimensions  [3]
+  04  expanding circle times sphere, mixed Einstein and spatial curvature  [25]
+  05  linear growth at every detector scale and after logarithmic integration  [5]
+  06  round slice, all spatial curvature components  [9]
+  07  closed radiation model, mixed Einstein tensor  [16]
+  08  radiation matter work and enclosed Misner-Sharp mass  [3]
+  09  closed dust model, mixed Einstein tensor  [16]
+  10  dust matter work and enclosed Misner-Sharp mass  [3]
+  11  fixed detector and invariant logarithmic integral on a round slice  [3]
+PASS: 11 groups, 90 exact scalar residuals.
+No global energy of a closed universe is assigned by these tests.

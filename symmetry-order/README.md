@@ -2,6 +2,8 @@
 
 *A three-state test for symmetry–order conservation and a scale limit for gravitational mass*
 
+[原始目标复查](REVIEW.md) · [Review of the original questions](REVIEW.en.md) · [复查记录 · Checks](verification/REVIEW.txt)
+
 中文预印本，第 1 版，2026 年 12 月 24 日，共 25 页，含英文摘要。未经同行评议。
 
 [阅读 PDF](paper.pdf) · [浏览正文与公式](paper.md) · [Typst 排版源文件](paper.typ) · [矢量图](figures/)

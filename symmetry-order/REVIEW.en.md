@@ -1,0 +1,120 @@
+# Reviewing symmetry–order conservation against the original questions
+
+26 December 2026 · [Paper reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+
+## Findings
+
+| Original question | Finding | Important distinction |
+| --- | --- | --- |
+| Can one measured physical quantity describe symmetry and order with a conserved sum in an isolated system? | There is an operational quantum realization. The geometric realization in the paper is not universally conserved. | A decomposition is an identity. Time conservation requires dynamics. |
+| Does conservation of the sum imply energy conservation in a spatially fixed isolated system? | Yes for the clusters of Section 12 with independent calibration and a radial extension rule. The inference fails in general. | Time independence, a finite real report and uniqueness of calibration are different issues. |
+| Does the law determine how total energy depends on system size? | Energy is proportional to length for similar clusters with a common dimensionless profile. Conservation alone gives no universal expansion law. | Detector length, physical size and evolution in time play different roles. |
+
+Here “static” means that proper distances remain fixed in every direction in material coordinates. No time-translation symmetry is assumed. The two expanding universes below test claims about **general isolated systems** only.
+
+## 1　Two orthogonal parts measured with the same observable
+
+Specify a signal $X$, an inner product and a symmetry group. Write $P$ for the orthogonal projection given by averaging over the group. Equation (1) gives
+
+$$
+S=\|PX\|^2,\qquad O=\|(1-P)X\|^2,\qquad S+O=\|X\|^2.
+$$
+
+Isometric evolution preserves the right-hand side. A linear map preserving the sum for all inputs is necessarily isometric. The absence of external exchange by itself does not specify how the signal transforms.
+
+Take $c=0$ and $X=\rho$ in Eq. (2). We have $S+O=\operatorname{Tr}\rho^2$. Let $W$ swap two copies of the system. Then
+
+$$
+S=\int \operatorname{Tr}\big[W(\rho\otimes U_g\rho U_g^\dagger)\big]\,dg,\qquad
+S+O=\operatorname{Tr}\big[W(\rho\otimes\rho)\big].
+$$
+
+Since $\operatorname{Tr}[W(A\otimes B)]=\operatorname{Tr}(AB)$ and $P$ is orthogonal, one may use the same swap observable in two preparations. Subtraction gives $O$. This assumes access to two independently prepared copies and the group operations. Arbitrary unitary conjugation preserves purity while allowing transfer between components. “Order” here measures departure from the chosen symmetry. Crystallinity, complexity or thermodynamic order would require a link to the corresponding physical order parameter.
+
+The ratios $S/(S+O)$ and $O/(S+O)$ describe relative contributions when the denominator is nonzero. Their sum is identically one and cannot test dynamics. For swap measurements see [Ekert et al., 2002](https://doi.org/10.1103/PhysRevLett.88.217901).
+
+## 2　Scope of the energy implication
+
+To deduce conservation of energy solely from equality of readings one must explain why equal readings force equal energies. For all pairs of admissible states this is equivalent to energy being a function of the reading. Choose a representative of each realized reading and check that its energy is independent of the choice. If only particular physical trajectories are compared, their independent restrictions matter.
+
+Section 10.2 gives two eigenstates at distinct energies with identical $F_c$ for all parameters. That blocks unique energy reconstruction from those numbers. It shows no violation of energy conservation in an actual isolated quantum system.
+
+For Section 12 take the speed of light equal to one, $G>0$, vanishing cosmological constant, a regular center, nonnegative density, zero radial pressure and the increasing branch with $q^2>2/3$. Here $q=dr/d\xi$, $r$ is areal radius and $\xi$ is proper radial distance.
+
+1. Fixed space fixes the curvature and volume in Eqs. (17)–(18). At each positive detector length $s$ the sum $D_t(s)=D_{S,t}(s)+D_{O,t}(s)$ is constant.
+2. Equation (20) gives the derivative of the enclosed mass. Local spin and tidal experiments, weak-field standards and a radial limit specify the physical reading. Equation (24) gives $E_t=C_G\lim_{s\to\infty}sD_t(s)$ separately at each time, with $C_G=3/(2\sqrt2\,\pi^2G)$.
+3. Equality at every scale gives $E_t=E_{t_0}$ by taking the same limit. Both sides may diverge. Equation (25) and the total version of Eq. (24) give a real-value criterion. The quantity $sD_{t_0}(s)$ must be bounded at large scales. Under this condition,
+
+$$
+E_t=\int_{\Sigma_t}\epsilon_t\,dV_t-\int_{\Sigma_t}(1-q_t)\epsilon_t\,dV_t .
+$$
+
+The second term is the nonnegative magnitude of gravitational binding. In this finite case a nonzero reading at one prescribed positive scale is equivalent to strictly positive energy. The field equations also fix enclosed mass directly for fixed space. The recovery theorem identifies this quantity from independent readings and allows comparison on a tail of scales alone.
+
+Section 17 gives a noncompact positive-density solution with finite information integrals and unbounded mass. Flat vacuum calibrates to zero. The closed example in Sections 18–19 permits two totals $a/(2G)$ and $a/G$ consistent with the same local standards. Each is constant. This example concerns uniqueness. See the [metric theorem](verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) and [three obstructions](verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85).
+
+## 3　The conditional size law
+
+In common physical units with fixed $G$, compare similar clusters with $h_\lambda=\lambda^2h$ for $\lambda>0$. Lengths scale by $\lambda$, the volume element by $\lambda^3$ and curvature amplitudes by $\lambda^{-2}$. Equations (18)–(19) give
+
+$$
+D_{j,\lambda}(s)=D_j(s/\lambda),\qquad J_{j,\lambda}=J_j,\qquad j=S,O .
+$$
+
+Where Eq. (24) applies, substitute $u=s/\lambda$ to obtain
+
+$$
+E_\lambda=C_G\lim_{s\to\infty}sD(s/\lambda)=\lambda E .
+$$
+
+For example, at fixed $G$ the profile in Appendix A.1 has $E=a/(16G)$. Doubling $a$ preserves both logarithmic integrals and doubles the energy. The [Lean change of scale](verification/formal/SymmetryOrder/Gravity/Units.lean#L136) starts with a normalized profile. The [mass conversion](verification/formal/SymmetryOrder/Gravity/Units.lean#L102) applied at two different length parameters gives the stated ratio. The physical comparison is between separately prepared solutions in common units. Changing units does not cause physical expansion.
+
+For finite positive energy, if the entire curve is also unchanged **at each fixed physical detector length**, we have $E_\lambda=E$, forcing $\lambda=1$. Conservation of the logarithmic integrals alone does not have that implication. For a system with independently measurable length $L_t$, put $F_t(u)=D_t(L_tu)$. Wherever the recovery formula remains valid,
+
+$$
+\frac{E_t}{L_t}=C_G\lim_{u\to\infty}uF_t(u).
+$$
+
+Thus proportionality to length requires the coefficient on the right to stay fixed. An integral does not determine this tail coefficient. In a genuinely evolving space the mass formula also needs a new derivation, since extrinsic curvature need not vanish.
+
+## 4　Two new dynamical checks
+
+### Both components can grow on a compact isolated space
+
+Take $t>0$, $b>0$ and spatial topology $S^1\times S^2$. With $z$ of period $2\pi$, use
+
+$$
+d\ell_4^2=-dt^2+t^2dz^2+b^2d\Omega^2 .
+$$
+
+The substitution $T=t\cosh z,\ Z=t\sinh z$ proves local flatness in the first two dimensions. The periodic identification is an isometry. Thus the local fields and stresses of the cylinder in Section 20.2 apply, with mixed Einstein tensor $b^{-2}\operatorname{diag}(-1,-1,0,0)$. The energy density is $1/(8\pi Gb^2)$. Longitudinal pressure is its negative, transverse pressure and energy flux vanish, and the dominant energy condition holds. Space is compact without boundary.
+
+The spatial curvature amplitudes $A=1/(3b^2)$ and $B=\sqrt2/(3b^2)$ are fixed. Volume is $8\pi^2tb^2$. For each fixed $s>0$ both $D_j(s)$ are positive and proportional to $t$. Equation (19) gives
+
+$$
+J_S+J_O=\frac{8\pi^2\kappa (1+2^{3/4})}{3\sqrt3}\frac{t}{b},
+\qquad \kappa=\frac{\pi}{2\sqrt2}.
+$$
+
+Both integrals are finite at every finite positive time. Isolation alone guarantees neither conservation at each scale nor conservation after logarithmic integration for these curvature readings. This tests the particular geometric definition in the paper and leaves other definitions open.
+
+### A conserved integral does not select the energy law in expansion
+
+For a closed universe with round three-sphere slices, set $d\ell_4^2=a^2(\eta)(-d\eta^2+d\chi^2+\sin^2\chi\,d\Omega^2)$. Equations (18)–(19) give
+
+$$
+D_S(s;a)=\frac{2\pi^2a^3s}{a^4+s^4},\quad D_O=0,\qquad J_S+J_O=\pi^3/\sqrt2 .
+$$
+
+At one fixed detector length, $a=s$ and $a=2s$ give $\pi^2$ and $16\pi^2/17$ respectively. Compare the expanding intervals of two solutions with maximum radius $L$ and zero cosmological constant.
+
+| Matter | Scale factor | $8\pi G\epsilon$ | Proper matter energy $2\pi^2a^3\epsilon$ |
+| --- | --- | --- | --- |
+| Dust | $L(1-\cos\eta)/2$ | $3L/a^3$ | $3\pi L/(4G)$ |
+| Radiation | $L\sin\eta$ | $3L^2/a^4$ | $3\pi L^2/(4Ga)$ |
+
+At equal $a$ the two models have the same intrinsic curvature readings. Pressure work accounts for the different energy laws. For a fixed comoving sphere, $R=a\sin\chi$ and the Misner–Sharp mass $4\pi\epsilon R^3/3$ is respectively constant and proportional to $1/a$. Neither the matter integral nor a quasi-local mass automatically gives a unique total including gravity for a whole closed universe. For background see [Carroll, Lecture Notes on General Relativity, Section 8](https://arxiv.org/abs/gr-qc/9712019).
+
+## Scope of the checks
+
+In `symmetry-order/verification` install the dependencies in `requirements.txt` and run `python review_checks.py`. The program calculates the connection, Ricci tensor and mixed Einstein tensor from diagonal metrics. It checks swap readings, size scaling, curvature signals and the energy relations in both cosmologies. All 90 exact scalar residuals in 11 groups vanish. Symbolic tests of explicit examples cannot exclude alternative definitions or replace general proofs.
