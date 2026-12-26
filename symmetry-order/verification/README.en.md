@@ -184,6 +184,14 @@ lake env lean -DwarningAsError=true --run Audit.lean
 lake env lean -DwarningAsError=true ../Applications.lean
 ```
 
+### Trace a proof
+
+Download and open the [bilingual proof guide](proof-map.html). It starts at Theorem 38 and traces the static total through surface conservation, readout inversion and local calibration. Change target to inspect the positive reference or identifiability. Underlined links open pinned sources. The reader and search work offline.
+
+Paths displays 1,152 requested paths from 133 roots in [PATHS.txt](PATHS.txt). Exclusions displays the 120 checked groups from [Audit.lean](formal/Audit.lean), containing 636 entries including repeats across groups. Excluding a name cannot rule out an equivalent premise. Check the physical annotations against the paper and declaration types.
+
+In this directory with Python 3.10 or later run `python proof_map.py --check` to compare the reader with the archive. Run `python proof_map.py` to regenerate it. Both commands process stored records. The Lean commands above perform the actual kernel replay and dependency traversal.
+
 ### Offline experiments
 
 Download [explore.html](explore.html) and open it locally. The first eight bilingual experiments cover a qubit swap, finite-scale cluster estimates, moving ends, closed slices, the four-outcome experiment, particle bounds, two events on one history and the pressure calibration test. In “One history”, reverse the epochs to reverse the mass gap. In “Static pressure”, vary the clock at a fixed station. Experiments 9–12 show the signed rate, shear, the exceptional speed at an unbounded end and filter order. Experiment 13 compares two-rod inversion with the geometric total. Experiment 14 compares two pairs of visits with a single fixed rod. The shear experiment now gives exact gaps for the original axis and optimization with both axes.

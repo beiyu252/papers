@@ -11,6 +11,8 @@ Preprint 4.1, 27 December 2026. Two page-aligned editions of 187 pages each. Not
 | 中文 | [PDF](paper.pdf) · [在线阅读](paper.md) | [Typst](paper.typ) | [原始问题](REVIEW.md) | [637 项](verification/PROOFS.md) | [中文说明](verification/README.md) |
 | English | [PDF](paper.en.pdf) · [Read online](paper.en.md) | [Typst](paper.en.typ) | [Original questions](REVIEW.en.md) | [637 entries](verification/PROOFS.en.md) | [English guide](verification/README.en.md) |
 
+[双语证明导读 · Bilingual proof guide](verification/proof-map.html)　下载并打开即可逐步跟踪静态总量的推导。可切换到量子情形、双标尺、反例和依赖排除检查。Open the downloaded file to trace the static total, the quantum case, two rods, counterexamples and exclusion checks.
+
 [十四组离线实验 · Fourteen offline experiments](verification/explore.html)　下载后用浏览器打开。第 13 组用两个标尺读出总量，第 14 组让一根固定标尺经历四次访问。Open the download locally. Experiment 13 recovers the total with two rods. Experiment 14 tests one fixed rod on four visits.
 
 ## 第 4.1 版的主要结果

@@ -1,0 +1,463 @@
+"""Build or verify the self-contained bilingual proof reader.
+
+Run "python proof_map.py --check" to compare the published HTML with the
+checked-in audit and proof indices. This compares records and presentation.
+The actual dependency traversal takes place in Lean (formal/Audit.lean).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+
+import check_lean as check
+import editions
+
+ROOT = Path(__file__).resolve().parent
+
+
+def ensure(ok: bool, message: str) -> None:
+    if not ok:
+        raise ValueError(message)
+
+
+def data() -> dict:
+    def read(f: str) -> str:
+        return (ROOT / f).read_text("utf-8")
+
+    report = read("PATHS.txt")
+    lines = report.splitlines()
+    audit = read("formal/Audit.lean")
+    zh, en = read("PROOFS.md"), read("PROOFS.en.md")
+    editions.paired_index(zh, en)
+    rows = list(zip(editions.index_rows(zh), editions.index_rows(en), strict=True))
+    labels = {key: (key, english) for (key, _), (english, _) in rows}
+    locations = {}
+    for (_, links), _ in rows:
+        for th, path, number in links:
+            line = int(number)
+            ensure(path.startswith("formal/SymmetryOrder/") and line > 0, th)
+            mark = path.removeprefix("formal/SymmetryOrder/") + "#L" + str(line)
+            ensure(locations.setdefault(th, mark) == mark, f"Two locations for {th}")
+    ordered = [check.ENTRY[k] for k in check.PROOF_LINKS]
+    roots = []
+    all_names = set(ordered)
+    for key, expected in check.PROOF_LINKS.items():
+        root = check.ENTRY[key]
+        ensure(lines.count(root) == 1 and root in locations, root)
+        num = lines.index(root) + 1
+        targets = set()
+        branches = []
+        for j in range(num, len(lines)):
+            if not lines[j].startswith("  -> "):
+                break
+            path = lines[j][5:].split(" -> ")
+            ensure(all(path) and root not in path and len(path) == len(set(path)), root)
+            ensure(path[-1] not in targets, path[-1])
+            targets.add(path[-1])
+            all_names.update(path)
+            branches.append([j + 1, path])
+        ensure(len(branches) == expected and key in labels, key)
+        ensure(
+            f"Proof links: SymmetryOrder.{root} ({expected} required theorems)"
+            in lines,
+            root,
+        )
+        roots.append([root, num, labels[key], branches])
+    size = sum(len(k[3]) for k in roots)
+    ensure(
+        len(set(ordered)) == len(roots) and size == report.count("\n  -> "),
+        "path coverage",
+    )
+    ensure(
+        f"Validated {size} proof paths across {len(roots)} roots." in lines
+        and lines[-1] == "AUDIT OK",
+        "audit status",
+    )
+    begin = audit.index("def checkSeparation")
+    end = audit.index("for (root, blocked)", begin)
+    fragment = audit[begin:end]
+    exclusions = []
+    pairs = 0
+    for hit in re.finditer(
+        r"\(\x60SymmetryOrder\.([^,\s]+),\s*#\[(.*?)\]\)", fragment, re.S
+    ):
+        root = hit[1]
+        forbidden = re.findall(r"\x60SymmetryOrder\.([^,\s\]]+)", hit[2])
+        ensure(forbidden and len(forbidden) == len(set(forbidden)), root)
+        loc = audit.count("\n", 0, begin + hit.start()) + 1
+        exclusions.append([root, loc, forbidden])
+        pairs += len(forbidden)
+    ensure(
+        pairs + len(exclusions) == fragment.count("\x60SymmetryOrder."),
+        "exclusion coverage",
+    )
+    ensure(
+        f"Separation checks passed: {len(exclusions)} dependency sets" in lines,
+        "exclusion total",
+    )
+    # A trace witnessing any of the forbidden subpaths would contradict the report.
+    for node, _, ban in exclusions:
+        for root, _, _, branches in roots:
+            for _, tail in branches:
+                route = [root, *tail]
+                if node in route:
+                    ensure(set(ban).isdisjoint(route[route.index(node) + 1 :]), node)
+    relevant = all_names | {q for k, _, items in exclusions for q in [k, *items]}
+    return {
+        "proof": editions.PROOF_REVISION,
+        "run": editions.RUN_REVISION,
+        "source": {k: locations[k] for k in sorted(relevant & locations.keys())},
+        "paths": roots,
+        "exclusions": exclusions,
+        "count": size,
+        "pairs": pairs,
+    }
+
+
+def render() -> str:
+    packed = json.dumps(data(), ensure_ascii=False, separators=(",", ":")).replace(
+        "<", r"\u003c"
+    )
+    ensure(TEMPLATE.count("%%DATA%%") == 1, "template")
+    return TEMPLATE.replace("%%DATA%%", packed)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="check the stored file without writing it"
+    )
+    args = parser.parse_args()
+    out = ROOT / "proof-map.html"
+    body = render().encode("utf-8")
+    if args.check:
+        ensure(out.read_bytes() == body, "proof-map.html differs from its sources")
+    else:
+        out.write_bytes(body)
+    print(f"{out.name} matches the trace, exclusion lists and both proof indices.")
+
+
+TEMPLATE = r"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>称序守恒 · Lean 证明导读</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153548;--mute:#486270;--accent:#006c63;--soft:#e8f4ef;--edge:#c7d7d7;--paper:#f5f5f0;--gold:#924527}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--paper)}
+main{max-width:1250px;padding:clamp(14px,4vw,52px);margin:auto}
+h1,h2,p{margin:0}
+h1{font:600 clamp(1.76rem,3vw,2.6rem)/1.22 Cambria,Georgia,"SimSun",serif;margin:.65em 0 .24em;letter-spacing:-.012em}
+h2{font-size:1.3rem;line-height:1.38;margin:.28em 0}
+button,input,select{color:inherit;font:inherit;min-width:0}
+button,a,select{cursor:pointer}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--gold)}
+button{background:none;border:1px solid var(--edge);border-radius:6px;padding:.5rem .87rem;line-height:1.28;font-size:.93rem}
+button:hover{background:var(--soft)}
+button[aria-pressed="true"]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #b64f1e;outline-offset:3px}
+.flex{display:flex;gap:.62rem;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.eyebrow{font-size:.82rem;font-weight:680;color:var(--accent);letter-spacing:.07em}
+#lead{color:var(--mute);max-width:83ch}
+#guide{margin:1.4rem 0 1rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.42rem}
+#guide button{text-align:left;display:flex;align-items:center;gap:.62rem;padding:.68rem .65rem;font-weight:620}
+#guide button span{font:normal .76rem Consolas,monospace;color:var(--accent)}
+#guide button[aria-pressed=true] span{color:#89ded3}
+#note{border-left:4px solid var(--accent);background:#e7f0ec;padding:1.04rem 1.25rem;line-height:1.74}
+#note b{margin-right:.7rem;color:var(--accent)}
+.board{margin-top:1.42rem;display:grid;grid-template-columns:minmax(0,33fr) minmax(0,67fr);border:1px solid var(--edge);background:white;border-radius:10px;overflow:hidden}
+.board>*{padding:1.35rem;min-width:0}
+aside{background:#f8fbfa;border-right:1px solid var(--edge)}
+.small{font-size:.86rem;color:var(--mute);line-height:1.58}
+code{font: .88rem/1.42 Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;margin:.18rem 0 1rem}
+#tabs button{padding:.52rem .3rem;font-weight:600}
+input,select{padding:.62rem .68rem;width:100%;border:1px solid #94b1b8;border-radius:6px;background:white;max-width:100%}
+input{margin:.45rem 0}
+#list{margin-top:.65rem;overflow:auto;max-height:492px;scrollbar-color:#9bb7b9 transparent}
+#list button{border:1px solid transparent;border-bottom-color:#dae4e3;background:none;display:block;width:100%;text-align:left;padding:.65rem .4rem;overflow-wrap:anywhere}
+#list button:hover{background:#e6f1ed}
+#list button[aria-pressed=true]{background:#dfeee9;color:var(--ink);border-left:3px solid var(--accent);font-weight:640}
+#list code{display:block;color:var(--mute);font-size:.78rem;margin-top:.27rem}
+#mainname{display:block;font-size:1rem;margin:.5rem 0}
+#how{margin:1.18rem 0}
+#caption{font-weight:660;font-size:.91rem}
+.options{display:flex;gap:.37rem;margin:.36rem 0 .68rem}
+.options select{font-family:Consolas,monospace;font-size:.9rem;flex:1}
+.options button{width:2.25rem;padding:0}
+button:disabled{opacity:.42;cursor:default}
+ol{list-style:none;margin:1rem 0 .72rem;padding:0}
+li{position:relative;display:flex;align-items:baseline;gap:.93rem;padding:.49rem 0 .56rem}
+li em{flex:0 0 1.74rem;width:1.74rem;height:1.74rem;position:relative;z-index:2;background:#f6faf9;border-radius:50%;border:1px solid #95acb4;text-align:center;font:600 .78rem/1.62rem system-ui;color:var(--mute)}
+li em+div{flex:1;min-width:0}
+li:first-child em{background:var(--ink);border-color:var(--ink);color:white}
+li:last-child em{background:var(--accent);border-color:var(--accent);color:white}
+li:not(:last-child):before{content:"";position:absolute;top:1.38rem;bottom:-1.4rem;left:.84rem;border-left:1.8px solid #9cb8bb}
+li code{font-size:.93rem}
+#trail[data-absent=true] li:last-child em{background:var(--gold);border-color:var(--gold)}
+#trail[data-absent=true] li:before{border-left:1.8px dashed var(--gold)}
+#record{font-size:.88rem}
+.bottom{margin-top:1.02rem;padding-top:1.03rem;border-top:1px solid var(--edge)}
+details{margin-top:1.4rem}
+summary{color:var(--ink);font-weight:640;cursor:pointer}
+details p{margin:.65rem 0;max-width:90ch}
+#all{padding-left:1.25rem;max-height:270px;overflow:auto;margin:.8rem 0 0}
+#all button{padding:.35rem .58rem;font: .83rem/1.36 Consolas,monospace;text-align:left;display:block;max-width:100%;overflow-wrap:anywhere;margin-bottom:.35rem;background:white}
+#all button[aria-pressed=true]{background:var(--ink)}
+@media(max-width:920px){#guide{grid-template-columns:repeat(3,minmax(0,1fr))}.board{grid-template-columns:36fr 64fr}.board>*{padding:1rem}}
+@media(max-width:680px){#guide{grid-template-columns:repeat(2,minmax(0,1fr))}#guide button{gap:.36rem;font-size:.85rem}main{padding:17px 13px}.board{display:flex;flex-direction:column-reverse}.board>*{padding:1rem .94rem}aside{border-right:0;border-top:1px solid var(--edge)}#list{max-height:300px}#note{font-size:.94rem;padding:.8rem 1rem}li{gap:.52rem}.options select{font-size:.83rem}.eyebrow{letter-spacing:0;font-size:.77rem}#all{padding:0}}
+@media print{body{background:white}.board{display:block;border:0}.board>*{padding:0}a{color:inherit}aside,button,input,#all,.options,#guide{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="flex between"><div class="eyebrow" id="series"></div><button id="language" type="button">English</button></header>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<nav id="guide"></nav>
+<div id="note" aria-live="polite"></div>
+<div class="board">
+<aside>
+<div id="tabs"><button id="yes"></button><button id="no"></button></div>
+<label for="search" id="filter" class="small"></label>
+<input id="search" type="search" autocapitalize="off" spellcheck="false">
+<div id="hits" class="small" role="status"></div>
+<div id="list"></div>
+</aside>
+<section>
+<div class="eyebrow" id="kind"></div>
+<h2 id="headline"></h2>
+<code id="mainname"></code>
+<p class="small" id="how"></p>
+<div class="flex between"><label for="pick" id="caption"></label><span class="small" id="counter"></span></div>
+<div class="options"><button type="button" id="prev">←</button><select id="pick"></select><button type="button" id="next">→</button></div>
+<ol id="trail" aria-live="polite"></ol>
+<a id="record" target="_blank" rel="noopener noreferrer"></a>
+<details class="bottom"><summary id="alltitle"></summary><div id="all"></div></details>
+</section>
+</div>
+<details class="small" open><summary id="limits"></summary><p id="limits1"></p><p id="limits2"></p></details>
+<footer class="flex between small bottom"><span id="totals"></span><div class="flex" id="pins"></div></footer>
+</main>
+<script id="report" type="application/json">%%DATA%%</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const D=JSON.parse(get('report').textContent);
+const base='https://github.com/beiyu252/papers/blob/';
+const proof=base+D.proof+'/symmetry-order/verification/formal/';
+const archive=base+D.run+'/symmetry-order/verification/';
+let lang=0,mode=0,index=0,path=0;
+const tr=(zh,en)=>lang?en:zh;
+const write=(id,v)=>{get(id).textContent=v};
+function node(type,t=''){let n=document.createElement(type);n.textContent=t;return n}
+function link(t,u){const n=node('a',t);n.href=u;n.target='_blank';n.rel='noopener noreferrer';return n}
+function press(n,yes){n.setAttribute('aria-pressed',String(yes))}
+function btn(title,act,yes){const n=node('button',title);n.type='button';n.onclick=act;press(n,yes);return n}
+function declaration(k){const code=node('code');code.append(D.source[k]?link(k,proof+'SymmetryOrder/'+D.source[k]):document.createTextNode(k));return code}
+const short=k=>k.replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
+const explain={
+ 'Tomography.Propagation.conserve':['把演化条件接到全制备守恒判据。','Pass from propagation to conservation for all preparation pairs.'],
+ 'Tomography.Propagation.unique':['用共同的逼近序列和极限唯一性区分历史。','Use a common approximating sequence and uniqueness of limits.'],
+ 'Tomography.Propagation.forward':['初层读数相同，则逐层更新的读数相同。','Agreement at the initial layer propagates to every subsequent layer.'],
+ 'Tomography.cstar_iff':['在带单位的 C* 代数上建立等价。','Establish equivalence on unital C* algebras.'],
+ 'Tomography.equivalent':['把可辨识性转成读数的逼近条件。','Connect identifiability with approximation of observables.'],
+ 'Test.iff_all':['比较切片增益与完整历史增益。','Compare slice gain with full-history gain.'],
+ 'Tomography.stationary':['组合可辨识性、非零参照、标定与空间固定。','Combine identifiability, a positive reference, calibration and rigidity.'],
+ 'Tomography.anchor':['可区分制备给出正的早期参照。','Distinguishable preparations give a positive early reference.'],
+ 'whole':['得到各条扫描及其下确界在两时刻的相等关系。','Obtain equality at two times for each sweep and the infimum.'],
+ 'all_times':['每个时刻和倍率使用同一个称序和。','A common sum holds at all times and gains.'],
+ 'Directions.constant':['把逐面相等传给每一剖分，再取上确界与下确界。','Transfer pointwise equality through partitions, suprema and infima.'],
+ 'Directions.Rods.conservation':['固定全部方向的长度，比较同一曲面在两时刻的质量。','Fix lengths in all directions and compare the mass of one surface at two times.'],
+ 'Directions.Screen.local_rule':['以早期参照反演后期增益，使实测质量与局部标定一致。','Decode later gains with the early reference to match the calibrated mass.'],
+ 'Directions.Tests.resolve':['独立局部检验确定切平面曲率中的行列式组合。','Independent local tests fix the determinant terms in the sectional response.'],
+ 'Directions.six':['由六个方向增益恢复所需的两组二次型信息。','Recover the relevant data of two quadratic forms from six gains.'],
+ 'Tomography.quantum_fixed':['在给定量子读数规则下比较两次总量。','Compare two totals under the chosen quantum readout rule.'],
+ 'QShape.conservation':['把相同的量子读数传到剖面和整体。','Pass equality of quantum readings to profiles and totals.'],
+ 'QShape.same_data':['比较各次滤波、内禀几何和方向测量。','Compare filters, intrinsic geometry and directional measurements.'],
+ 'QShape.Geometry.frozen':['在长度观测量固定时，时间支路的响应为零。','With fixed length observables, the temporal response vanishes.'],
+ 'Stretch.spatial':['在经典同比伸缩中应用已标定的质量公式。','Apply calibrated masses to classical rescaling.'],
+ 'Stretch.combine':['把逐个面片的分解合并成整套扫描。','Combine patch decompositions over the sweep family.'],
+ 'Stretch.split':['将正尺度提出，保留速率平方项。','Extract the positive scale and retain the squared-rate term.'],
+ 'Stretch.multiply':['总变差随常数倍的绝对值缩放。','Variation scales by the absolute value of a constant multiplier.'],
+ 'Shape.Sharp.Family.two_speed':['求出正负两支各自的确值。','Compute both branch values.'],
+ 'Shape.Sharp.Family.exact_pair':['合并任意扫描的下界与两种极轴的取等例。','Combine a bound for all sweeps with two attaining axes.'],
+ 'Shape.Sharp.Family.lower':['各条扫描服从共同下界，取下确界后仍成立。','A common lower bound survives the infimum.'],
+ 'Shape.Sharp.Family.sweep':['连续体积扫描必经过一张平分体积的曲面。','A continuous volume sweep passes a bisection.'],
+ 'Shape.Sharp.separator':['由面积和曲率比较控制平分曲面的质量。','Control a separator mass by area and curvature comparisons.'],
+ 'Shape.Sharp.physical':['把早期参照和两项后期增益连到几何最优值。','Link an early reference and two later gains to the geometric optimum.'],
+ 'Shape.Sharp.two_rods':['在赤道取径向投影平方为 1/3 和 0 的两个方向。','Use equatorial rods with squared radial projections 1/3 and 0.'],
+ 'Shape.Sharp.rod_read':['沿标尺方向投影，把伸缩率写成体积与剪切的组合。','Project onto a rod to combine volume rate and shear.'],
+ 'Shape.Sharp.Rod.obstruction':['同一解既满足场方程又有严格正的单标尺误差。','The same solution satisfies the field equations and has a positive one-rod error floor.'],
+ 'Shape.Sharp.Rod.one_probe':['将相同预测与两对总量间距比较。','Compare identical predictions against the gaps for the two pairs.'],
+ 'Shape.Sharp.Rod.paired':['输入相同，同一个函数只能给出相同的预测。','Identical inputs force identical predictions.'],
+ 'Shape.Sharp.Rod.repeats':['四次访问给出两对重复的有符号标尺读数。','The signed reading repeats in pairs on the four visits.']
+};
+const featured=['forward','iff_all','resolve','frozen','multiply','separator','rod_read','repeats'];
+const route=[
+  [0,'Rate.Tomography.Propagation.conserve','分层演化','Propagation','§44.5 · 107',
+    '先检查局部更新以及对整段历史读数的逼近。每层规则允许不同。这两个动力学条件可推出切片可辨识性，未要求时间平移对称性。',
+    'Check local updates and approximation of history observables. Update rules may vary with the layer. These conditions imply identifiability without a time translation symmetry.'],
+  [0,'Rate.Tomography.cstar_iff','称序守恒','Conservation','§44.1 · 103',
+    '在带单位的 C* 代数全体态上，切片区分历史态与所有制备相对历史的总增益守恒等价。对一般系统，物理隔离本身还没有给出这个条件。',
+    'On all states of a unital C* algebra, distinguishing history states is equivalent to preserving total gain relative to history for every preparation pair. Isolation alone has not supplied this condition.'],
+  [0,'Rate.Tomography.stationary','静态总量','Static total','§44.6 · 108',
+    '守恒传递正参照。各向长度不变使规定的几何读数固定。独立标定给出曲面质量，再对固定扫描取总变差及下确界。审查时需分别看这几项假设。',
+    'Conservation transports a positive reference. Rigidity fixes the prescribed geometric readings. Independent calibration gives surface mass. The total uses variation and an infimum over fixed sweeps. Inspect each assumption separately.'],
+  [0,'Rate.Tomography.quantum_fixed','量子静态','Quantum case','§43.8 · 102',
+    '量子分支还要给出共同的历史代数、独立几何副本和正的滤波权重。长度观测量本身应固定，固定均值可能遗漏涨落。',
+    'This branch also requires a common history algebra, independent geometry copies and positive filter weights. Fix the length observables themselves. Means alone may miss fluctuations.'],
+  [0,'Rate.Stretch.spatial','同比伸缩','Rescaling','§45.3 · 111',
+    '形状固定的同比例伸缩给出 E* = a H(ȧ²)。H 由参考曲面及扫描类决定。另查 Rate.Stretch.quantum 可见带滤波的量子版本。',
+    'A fixed shape rescaled uniformly gives E* = a H(ȧ²). Reference surfaces and the sweep class determine H. Search for Rate.Stretch.quantum for the filtered quantum version.'],
+  [0,'Rate.Shape.Sharp.Family.two_speed','两种速率','Two rates','§48–50 · 125',
+    '在指定形变族的圆切片上，先求任意平分体积曲面的质量下界，再用两种极轴的扫描取到下界。几何计算保留了体积速率和剪切的相对符号。',
+    'On round visits in the specified shape family, a lower bound on every volume bisection is attained using two axes. The geometric calculation keeps the relative sign of expansion and shear.'],
+  [0,'Rate.Shape.Sharp.physical','双标尺反演','Two rods','§51.2 · 139',
+    '利用早期称序和、半径、两个方向的后期对称增益和已标定的 G 恢复优化总量。换用其他形变族时，局部读数未必能确定整体。',
+    'Use an early sum, radius, two later symmetric gains and calibrated G to recover the optimized total. In other shape families local readings may fail to determine it.'],
+  [0,'Rate.Shape.Sharp.Rod.obstruction','单标尺反例','One rod','§53.4 · 148',
+    '先选固定方向，再按该方向构造一个解。比较同一解的四次访问。相同的内禀度规与成对相同的读数造成严格正的误差下界。',
+    'Fix the direction first and construct a solution for it. Four visits in this solution have the same intrinsic metric and pairwise equal readings. A strictly positive error floor follows.'],
+  [1,'Rate.Tomography.Propagation.rule','检查演化前提','Test premises','§44.5 · 107',
+    '审计逐项检查演化规则是否调用了指定的守恒命题、总增益或能量构造。用下拉框逐一查看所排除的声明。',
+    'The auditor checks the propagation rule against selected conservation, total gain and energy declarations. Use the selector to inspect the excluded names.'],
+  [1,'Rate.Shape.Sharp.report','检查循环依赖','Test decoder','§51.2 · 139',
+    '反演函数可使用增益、半径和单位。此组检查排除对目标总量和相关定理的依赖。即使检查通过，仍要判断模型是否有实验依据。',
+    'The decoder may use gains, radius and units. This group excludes dependencies on the target total and selected theorems. Experimental support for the model is a separate question.']
+];
+const table=()=>mode?D.exclusions:D.paths;
+const current=()=>table()[index];
+const items=()=>mode?current()[2]:current()[3];
+const ending=row=>mode?row:row[1].at(-1);
+const preset=(m,name)=>route.find(r=>r[0]===m&&r[1]===name);
+function go(m,i,h=0,reset=true){
+  mode=m;index=i;path=h;
+  if(reset)get('search').value='';
+  render();
+}
+function choose(j){
+  const [m,name]=route[j];
+  const idx=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
+  if(idx<0)throw Error(name);
+  const h=m?0:D.paths[idx][3].findIndex(item=>item[1].at(-1).endsWith('.'+featured[j]));
+  if(h<0)throw Error('No guide target for '+name);
+  go(m,idx,h);
+}
+function list(){
+  const q=get('search').value.trim().toLowerCase();
+  const el=get('list');
+  const old=el.scrollTop;
+  const hits=[];
+  table().forEach((row,i)=>{
+    const [k,num,labels,branches]=row;
+    const own=(!mode?[k,...labels]:[k]).join(' ').toLowerCase().includes(q);
+    const which=own?0:(mode?labels.findIndex(x=>x.toLowerCase().includes(q)):branches.findIndex(x=>x[1].some(t=>t.toLowerCase().includes(q))));
+    if(which<0)return;
+    const title=mode?short(k):labels[lang];
+    const b=btn(title,()=>{
+      go(mode,i,which,false);
+      if(window.innerWidth<=680)get('kind').scrollIntoView({block:'start'});
+      get('pick').focus({preventScroll:true});
+    },i===index);
+    b.append(node('code',mode?'Audit.lean · L'+num:k));hits.push(b);
+  });
+  el.replaceChildren(...hits);
+  el.scrollTop=old;
+  write('hits',hits.length+' / '+table().length+tr(' 项匹配',' matches'));
+  return hits;
+}
+function locate(){
+  const box=get('list'),b=box.querySelector('button[aria-pressed="true"]');
+  if(!b)return;
+  const o=box.getBoundingClientRect(),i=b.getBoundingClientRect();
+  if(i.top<o.top||i.bottom>o.bottom)box.scrollTop+=i.top-o.top-26;
+}
+function branch(n){
+  path=n;
+  const line=items()[path],start=current()[0];
+  const steps=mode?[start,line]:[start,...line[1]];
+  get('pick').selectedIndex=path;
+  write('counter',(path+1)+' / '+items().length);
+  get('prev').disabled=path===0;get('next').disabled=path===items().length-1;
+  const list=get('trail');list.dataset.absent=String(!!mode);
+  list.replaceChildren(...steps.map((k,i)=>{
+    const li=node('li'),div=node('div');
+    const label=!i?tr('检查起点','Starting declaration'):mode?tr('已排除该项依赖','Dependency excluded'):
+      i===steps.length-1?tr('指定依赖','Required dependency'):tr('中间声明','Intermediate declaration');
+    const sub=node('span',label);sub.className='small';
+    div.append(sub,node('br'),declaration(k));
+    const meaning=explain[k.replace(/^Rate\./,'')];
+    if(meaning){const words=node('p',meaning[lang]);words.className='small';div.append(words)}
+    li.append(node('em',mode&&i?'×':String(i+1)),div);
+    return li;
+  }));
+  const ln=mode?current()[1]:line[0];
+  get('record').href=mode?proof+'Audit.lean#L'+ln:archive+'PATHS.txt#L'+ln;
+  write('record',tr('查看原始记录','View source record')+'  ↗  '+(mode?'Audit.lean':'PATHS.txt')+' · L'+ln);
+  Array.from(get('all').children).forEach((b,j)=>press(b,j===path));
+}
+function render(){
+  const k=current()[0],ref=preset(mode,k);
+  document.documentElement.lang=lang?'en':'zh-CN';
+  document.title=tr('称序守恒 · Lean 证明导读','Symmetry and order · Lean proof guide');
+  write('series',tr('称序守恒　/　证明审查　4.1','SYMMETRY AND ORDER   /   PROOF AUDIT  4.1'));
+  write('language',tr('English','中文'));
+  write('title',tr('从称序守恒到引力总量，证明用了什么？','Which assumptions lead to the gravitational total?'));
+  write('lead',tr('按主题阅读核查路径，或搜索声明名称。点击带下划线的名称可在 GitHub 查看源码。','Follow checked Lean paths by topic or search a root or path name. Underlined names open the pinned source on GitHub.'));
+  get('guide').setAttribute('aria-label',tr('按主题阅读','Reading topics'));
+  get('guide').replaceChildren(...route.map((r,j)=>{
+    const b=btn(r[2+lang],()=>choose(j),r===ref);
+    b.prepend(node('span',String(j+1).padStart(2,'0')));return b;
+  }));
+  get('note').replaceChildren(node('b',ref?ref[4]:tr('阅读提示','Reading note')),document.createTextNode(ref?ref[5+lang]:tr('下方给出选定声明的核查记录。入口标题来自双语证明索引。逐项阅读所链接的类型和假设，才能判断该证明的适用范围。','The record below concerns the selected declaration. Root labels come from the bilingual proof index. Inspect the linked types and hypotheses to judge the scope.')));
+  write('yes',tr('依赖路径','Paths')+' '+D.paths.length);press(get('yes'),!mode);
+  write('no',tr('排除检查','Exclusions')+' '+D.exclusions.length);press(get('no'),mode);
+  write('filter',tr('搜索入口或依赖','Search roots or dependencies'));
+  get('search').placeholder=mode?'report, rule, probe…':tr('标尺、量子、stationary…','Rods, quantum, stationary…');
+  list();locate();
+  write('kind',mode?tr('已检查排除的依赖','CHECKED EXCLUSIONS'):tr('已核对的依赖路径','VERIFIED PROOF PATHS'));
+  write('headline',mode?tr('排除检查组 ','Exclusion group ')+(index+1):current()[2][lang]);
+  get('mainname').replaceChildren(declaration(k));
+  write('how',mode?tr('Lean 从起点的类型和证明或定义出发，遍历项目依赖，确认没有到所选名称的路径。虚线表示这项排除检查。','Lean traversed project dependencies from the type and body. It found no path to the selected name. The dashed line marks this exclusion test.'):tr('从上往下读。相邻声明之间存在 Lean 检查过的依赖。对每个指定目标，记录保留一条最短路径。','Read from top to bottom. Each step is a checked dependency. The report retains one shortest path to each requested target.'));
+  write('caption',mode?tr('选择被排除的名称','Excluded name'):tr('选择要追踪的依赖','Required dependency'));
+  get('pick').replaceChildren(...items().map((r,j)=>new Option(short(ending(r)),String(j))));
+  get('prev').setAttribute('aria-label',tr('上一项','Previous'));
+  get('next').setAttribute('aria-label',tr('下一项','Next'));
+  write('alltitle',tr('本组全部目标','All targets in this group')+' ('+items().length+')');
+  get('all').replaceChildren(...items().map((r,j)=>btn(ending(r),()=>{
+    branch(j);get('caption').scrollIntoView({block:'nearest'});get('pick').focus({preventScroll:true});
+  },path===j)));
+  branch(path);
+  write('limits',tr('怎样理解这些记录','How to interpret the records'));
+  write('limits1',tr('这份离线导读展示 4.1 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v4.1 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
+  write('limits2',tr('排除某个名称不能证明两个物理命题逻辑独立，也不能排除把同一内容改写成别的假设。几何模型、标定和整体计数规则的物理依据请独立复核。重新运行须使用仓库中的 Lean 程序。','Excluding a name does not establish logical independence or rule out an equivalent premise under another name. Review the geometry, calibration and aggregation assumptions separately. Use the Lean programs in the repository for a new audit.'));
+  write('totals',D.count+tr(' 条指定路径',' requested paths')+'  ·  '+D.pairs+tr(' 项排除目标（含重复）',' exclusion entries including repeats'));
+  get('pins').replaceChildren(link('Audit.lean',proof+'Audit.lean'),link('PATHS.txt',archive+'PATHS.txt'),link('RESULTS.txt',archive+'RESULTS.txt'));
+}
+get('language').onclick=()=>{lang=1-lang;render()};
+get('yes').onclick=()=>choose(2);
+get('no').onclick=()=>choose(9);
+get('search').oninput=()=>{get('list').scrollTop=0;list()};
+get('search').onkeydown=e=>{if(e.key==='Enter')get('list').querySelector('button')?.click()};
+get('pick').onchange=()=>branch(get('pick').selectedIndex);
+get('prev').onclick=()=>branch(path-1);
+get('next').onclick=()=>branch(path+1);
+choose(2);
+</script>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    main()
