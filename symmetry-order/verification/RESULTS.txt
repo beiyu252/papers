@@ -1,7 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
-  Rebuilt Figures 6–16, exact SVG matches.
-  All seventeen printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 22
+  Rebuilt Figures 6–19, exact SVG matches.
+  All twenty-two printed Lean extracts match the original source in both languages and formats.
+  Checked preprint files: 25
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -61,11 +61,12 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   moving_checks.py: 9 groups, 80 exact residuals.
   prediction_checks.py: 13 groups, 86 exact residuals.
   rate_checks.py: 32 groups, 194 exact residuals.
+  sharp_checks.py: 27 groups, 130 exact residuals.
 
 [9] Lean build, kernel replay and proof index
-Building 303 Lean modules with warnings as errors.
+Building 332 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 303 project modules, 7248 declarations
+Read 332 project modules, 7818 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -181,13 +182,31 @@ Proof links: SymmetryOrder.Rate.Shape.Lens.Leaf.integrated (10 required theorems
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.bounds (12 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.counterexample (20 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.gap_from_gains (19 required theorems)
-Separation checks passed: 99 dependency sets
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Sampling.even (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound (8 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rates.gram (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rates.compare (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.separator (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.lower (6 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.two_speed (14 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.optimized_gap (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.minimax (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.from_two (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.physical (16 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.fields (11 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.table (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction (15 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.attains (6 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.optimal (8 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.normalized (7 required theorems)
+Separation checks passed: 120 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 7248 declarations (5236 theorem constants)
+Kernel replay passed: 7818 declarations (5559 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 532 proof-index entries, 168 numbered equations, 1202 distinct citations.
-Validated 987 proof paths across 115 roots.
-Bilingual check: 1816 inline and 373 display formulas, 397 paper citations to 359 Lean source locations.
+Checked 637 proof-index entries, 219 numbered equations, 1322 distinct citations.
+Validated 1152 proof paths across 133 roots.
+Bilingual check: 2097 inline and 442 display formulas, 447 paper citations to 399 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -224,7 +243,19 @@ Bilingual check: 1816 inline and 373 display formulas, 397 paper citations to 35
 'ApplicationCheck.separation_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_volume_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.measured_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 36 outside the replayed library.
+'ApplicationCheck.moment_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.equal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.compare_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.sharper_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.fixed_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.measured_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.fails_at_a_rod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.best_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.mixed_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_smaller_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.gain_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 48 outside the replayed library.
 AUDIT OK
 
 PASS: main suite, 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.

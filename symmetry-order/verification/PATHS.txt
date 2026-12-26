@@ -1,6 +1,6 @@
-Building 303 Lean modules with warnings as errors.
+Building 332 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 303 project modules, 7248 declarations
+Read 332 project modules, 7818 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -116,13 +116,31 @@ Proof links: SymmetryOrder.Rate.Shape.Lens.Leaf.integrated (10 required theorems
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.bounds (12 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.counterexample (20 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Lens.Scans.gap_from_gains (19 required theorems)
-Separation checks passed: 99 dependency sets
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Sampling.even (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Sampling.bias_bound (8 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rates.gram (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rates.compare (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.separator (12 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.lower (6 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.Axes.costs (10 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Family.two_speed (14 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.optimized_gap (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.minimax (5 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.from_two (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.physical (16 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.fields (11 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.table (9 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction (15 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.attains (6 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.optimal (8 required theorems)
+Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.normalized (7 required theorems)
+Separation checks passed: 120 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 7248 declarations (5236 theorem constants)
+Kernel replay passed: 7818 declarations (5559 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 532 proof-index entries, 168 numbered equations, 1202 distinct citations.
-Validated 987 proof paths across 115 roots.
-Bilingual check: 1816 inline and 373 display formulas, 397 paper citations to 359 Lean source locations.
+Checked 637 proof-index entries, 219 numbered equations, 1322 distinct citations.
+Validated 1152 proof paths across 133 roots.
+Bilingual check: 2097 inline and 442 display formulas, 447 paper citations to 399 Lean source locations.
 
 Prediction.Trial.chain
   -> Prediction.Trial.split -> Prediction.Trial.best_residual
@@ -1340,6 +1358,207 @@ Rate.Shape.Lens.Scans.gap_from_gains
   -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound
   -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.Lens.Scans.sweep -> Rate.Shape.Lens.Leaf.half_mass -> Rate.Shape.Lens.Leaf.images -> Rate.Ripple.sampled_bound -> Rate.Ripple.tested -> Rate.Ripple.Arc.checked -> Rate.Ripple.Arc.estimate
   -> Rate.Shape.Lens.Scans.bounds -> Rate.Shape.readings
+
+Rate.Shape.Sharp.Sampling.even
+  -> Rate.Shape.Sharp.Sampling.deficit
+  -> Rate.Shape.Sharp.positive_kernel
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.Sampling.area
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.estimate
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.step
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.estimate -> Rate.Ripple.Arc.segment
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.estimate -> Rate.Ripple.angle_mean
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.estimate -> Rate.Ripple.cosine_mean
+  -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Ripple.Tube.limit
+
+Rate.Shape.Sharp.Sampling.bias_bound
+  -> Rate.Shape.Sharp.Sampling.bias_identity
+  -> Rate.Shape.Sharp.Sampling.mixed
+  -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Mixed.control -> Rate.Shape.Sharp.Mixed.shift
+  -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Mixed.control
+  -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even
+  -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Rates.small_sum
+  -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Rates.recurs
+  -> Rate.Shape.Sharp.Sampling.data -> Rate.Shape.Sharp.Sampling.tilt -> Rate.Shape.Sharp.Rates.improve
+
+Rate.Shape.Sharp.Rates.gram
+  -> Rate.Shape.Sharp.Rates.full
+  -> Rate.Shape.Sharp.Rates.full -> Rate.Shape.Sharp.Rates.residual
+  -> Rate.Shape.Sharp.Rates.interval
+  -> Rate.Shape.Sharp.Rates.interval -> Rate.Shape.Sharp.Rates.coeff
+  -> Rate.Shape.Sharp.Rates.interval -> Rate.Shape.Sharp.Rates.coeff -> Rate.Shape.Sharp.Rates.constants
+
+Rate.Shape.Sharp.Rates.compare
+  -> Rate.Shape.Sharp.Rates.response
+  -> Rate.Shape.Sharp.Rates.response -> Rate.Shape.Sharp.Rates.normal
+  -> Rate.Shape.Sharp.Rates.slope
+  -> Rate.Shape.Sharp.Rates.interval -> Rate.Shape.Sharp.Rates.coeff
+  -> Rate.Shape.Sharp.Rates.interval
+
+Rate.Shape.Sharp.separator
+  -> Rate.Shape.Sharp.compare_averages
+  -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.compare
+  -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.floor_one
+  -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.negative
+  -> Rate.Shape.Sharp.Sampling.area
+  -> Rate.Shape.Sharp.Sampling.bias_bound
+  -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even
+  -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even -> Rate.Shape.Sharp.Sampling.deficit
+  -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even -> Rate.Shape.Sharp.positive_kernel
+  -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint -> Rate.Shape.Sharp.EvenWeight.estimate
+  -> Rate.Shape.Sharp.absorb
+  -> Rate.Ripple.sampled_bound
+
+Rate.Shape.Sharp.Family.lower
+  -> Rate.Shape.Sharp.Family.sweep
+  -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.Family.crossing
+  -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator
+  -> Rate.Shape.Sharp.Family.sweep -> Rate.Ripple.trip
+  -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound
+  -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.compare
+
+Rate.Shape.Sharp.Family.Axes.costs
+  -> Rate.Shape.Sharp.Family.Axes.east_mass
+  -> Rate.Shape.Sharp.Family.Axes.north_mass
+  -> Rate.Shape.Sharp.Family.Axes.east_mass -> Rate.Shape.Sharp.Uniform.average
+  -> Rate.Shape.Sharp.Family.Axes.east_mass -> Rate.Shape.Sharp.Uniform.average -> Rate.Shape.Sharp.Rates.mean_value
+  -> Rate.Shape.Sharp.Family.Axes.east_mass -> Rate.Shape.Sharp.Uniform.average -> Rate.Shape.Sharp.Rates.meridian_value
+  -> Rate.Shape.Sharp.Family.Axes.north_mass -> Rate.Shape.Sharp.Rates.latitude_value
+  -> Rate.Shape.Sharp.Curve.variation
+  -> Rate.Shape.Sharp.Curve.variation -> Rate.Shape.Sharp.Curve.increasing -> Rate.Shape.Sharp.Curve.derivative
+  -> Rate.Shape.Sharp.Curve.variation -> Rate.Shape.Sharp.Curve.increasing
+  -> Rate.Shape.Sharp.Rates.peaks
+
+Rate.Shape.Sharp.Family.two_speed
+  -> Rate.Shape.Sharp.Family.exact_pair
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.Family.crossing
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs -> Rate.Shape.Sharp.Family.Axes.east_mass -> Rate.Shape.Sharp.Uniform.average
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.absorb
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.compare
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even -> Rate.Shape.Sharp.Sampling.deficit -> Rate.Shape.Sharp.EvenWeight.endpoint
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound -> Rate.Shape.Sharp.Sampling.mixed -> Rate.Shape.Sharp.Sampling.even -> Rate.Shape.Sharp.positive_kernel
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound
+  -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs -> Rate.Shape.Sharp.Curve.variation
+  -> Rate.Shape.Sharp.Rates.exact_form
+
+Rate.Shape.Sharp.optimized_gap
+  -> Rate.Shape.Sharp.both
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.visit_values
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.same_energy
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.compare_averages -> Rate.Shape.Sharp.Rates.compare
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound
+  -> Rate.Shape.Sharp.both -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs -> Rate.Shape.Sharp.Family.Axes.east_mass -> Rate.Shape.Sharp.Uniform.average
+
+Rate.Shape.Sharp.minimax
+  -> Rate.Shape.Sharp.optimized_gap
+  -> Rate.Shape.Lens.Scans.equal_inputs
+  -> Rate.Shape.Lens.Scans.equal_inputs -> Rate.Shape.Lens.same
+  -> Rate.Shape.Lens.Scans.equal_inputs -> Rate.Shape.Lens.same -> Rate.Shape.all_volumes
+  -> Rate.Shape.Lens.Scans.equal_inputs -> Rate.Shape.events
+
+Rate.Shape.Sharp.from_two
+  -> Rate.Shape.Sharp.read
+  -> Rate.Shape.Sharp.read -> Rate.Shape.Sharp.branches
+  -> Rate.Shape.Sharp.read -> Rate.Link.decode
+  -> Rate.Shape.Sharp.read -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.all_gains
+  -> Rate.Tomography.complete
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Shape.Sharp.Family.two_speed
+
+Rate.Shape.Sharp.physical
+  -> Rate.Shape.Sharp.two_rods
+  -> Rate.Shape.Sharp.reversed
+  -> Rate.Shape.Sharp.two_rods -> Rate.Shape.Sharp.rod_read
+  -> Rate.Shape.Sharp.reversed -> Rate.Shape.Sharp.polar
+  -> Rate.Shape.Sharp.branches
+  -> Rate.Link.decode
+  -> Rate.Link.decode -> Rate.Link.transport
+  -> Rate.Tomography.anchor -> Rate.Tomography.reference_pos -> Rate.Tomography.equivalent -> Rate.Test.iff_all -> Rate.Slice.full
+  -> Rate.Tomography.anchor
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform -> Rate.Tomography.minimax
+  -> Rate.Tomography.complete -> Rate.Tomography.uniform
+  -> Rate.Tomography.all_gains
+  -> Rate.Shape.Sharp.Family.two_speed
+  -> Rate.Shape.Sharp.Family.two_speed -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs
+  -> Rate.Shape.Sharp.Family.two_speed -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator
+  -> Rate.Shape.Sharp.Family.two_speed -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator -> Rate.Shape.Sharp.Sampling.bias_bound
+
+Rate.Shape.Sharp.Rod.fields
+  -> Rate.Shape.solution
+  -> Rate.Shape.regular_source
+  -> Rate.Shape.solution -> Rate.Shape.components
+  -> Rate.Shape.material_equation
+  -> Rate.Shape.material_equation -> Rate.Shape.equations
+  -> Rate.Shape.regular_source -> Rate.Shape.bounds
+  -> Rate.Shape.regular_source -> Rate.Warp.dominant
+  -> Rate.Shape.Sharp.history -> Rate.Shape.Sharp.Rod.jet
+  -> Rate.Shape.Sharp.history -> Rate.Shape.Sharp.Rod.bands
+  -> Rate.Shape.Sharp.history -> Rate.Shape.Sharp.Rod.bands -> Rate.Shape.Sharp.Rod.amplitudes
+  -> Rate.Shape.Sharp.history -> Rate.Shape.Sharp.Rod.jet -> Rate.Shape.Sharp.Rod.harmonics
+
+Rate.Shape.Sharp.Rod.table
+  -> Rate.Shape.Sharp.Rod.visits
+  -> Rate.Shape.Sharp.Rod.visits -> Rate.Shape.Sharp.Rod.sample
+  -> Rate.Shape.Sharp.Rod.rounded
+  -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event
+  -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.identified
+  -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair
+  -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower
+  -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.Axes.costs
+  -> Rate.Shape.Sharp.Rod.thresholds
+
+Rate.Shape.Sharp.Rod.obstruction
+  -> Rate.Shape.Sharp.Rod.fields
+  -> Rate.Shape.Sharp.Rod.one_probe
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.floor
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.floor -> Rate.Shape.Sharp.Rod.spread
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.paired
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.paired -> Rate.Shape.Sharp.Rod.repeats
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.paired -> Rate.Shape.Sharp.Rod.repeats -> Rate.Shape.Sharp.Rod.signal
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.paired -> Rate.Shape.Sharp.Rod.repeats -> Rate.Shape.Sharp.Rod.signal -> Rate.Shape.Sharp.rod_read
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.table
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.table -> Rate.Shape.Sharp.Rod.visits
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.table -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair
+  -> Rate.Shape.Sharp.Rod.one_probe -> Rate.Shape.Sharp.Rod.table -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair -> Rate.Shape.Sharp.Family.lower -> Rate.Shape.Sharp.Family.sweep -> Rate.Shape.Sharp.separator
+  -> Rate.Shape.Sharp.Rod.fields -> Rate.Shape.solution
+  -> Rate.Shape.Sharp.Rod.fields -> Rate.Shape.material_equation
+  -> Rate.Shape.Sharp.Rod.fields -> Rate.Shape.regular_source -> Rate.Warp.dominant
+
+Rate.Shape.Sharp.Rod.attains
+  -> Rate.Shape.Sharp.Rod.sharp
+  -> Rate.Shape.Sharp.Rod.repeats
+  -> Rate.Shape.Sharp.Rod.repeats -> Rate.Shape.Sharp.Rod.signal
+  -> Rate.Shape.Sharp.Rod.table
+  -> Rate.Shape.Sharp.Rod.table -> Rate.Shape.Sharp.Rod.rounded -> Rate.Shape.Sharp.exact_event -> Rate.Shape.Sharp.Family.exact_pair
+  -> Rate.Shape.Sharp.Rod.table -> Rate.Shape.Sharp.Rod.visits
+
+Rate.Shape.Sharp.Stability.optimal
+  -> Rate.Shape.Sharp.Stability.stable
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.slope
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.slope -> Rate.Shape.Sharp.Stability.line
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.other
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.piece
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.crossing
+  -> Rate.Shape.Sharp.Stability.displacement
+
+Rate.Shape.Sharp.Stability.normalized
+  -> Rate.Shape.Sharp.Stability.invert
+  -> Rate.Shape.Sharp.Stability.stable
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.slope
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.other
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.crossing
+  -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.piece
+  -> Rate.Shape.Sharp.Stability.box
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1376,5 +1595,17 @@ Rate.Shape.Lens.Scans.gap_from_gains
 'ApplicationCheck.separation_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_volume_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.measured_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 36 outside the replayed library.
+'ApplicationCheck.moment_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.equal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.compare_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.sharper_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.fixed_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.measured_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.fails_at_a_rod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.best_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.mixed_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_smaller_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.gain_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 48 outside the replayed library.
 AUDIT OK
