@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "e9792573447c3a8f91d0c865d3018624ddf43a16"
-RUN_REVISION = "51794b963219ffd52fa39c1e5107b387c9c4a5c9"
+PROOF_REVISION = "a97184e52f0bb7c60bd2a2df2f80421de73680d2"
+RUN_REVISION = "32485ad2380e9f1d8de715f257891e615dc33306"
 TRACE_ROOTS = (
     ("gravitational_energy", 20),
     ("gyroscope_energy", 18),
@@ -47,6 +47,87 @@ TRACE_ROOTS = (
     ("Rate.Shape.Sharp.Rod.fields", 11),
     ("Rate.Shape.Sharp.Rod.obstruction", 15),
     ("Rate.Shape.Sharp.Rod.attains", 6),
+    ("Directional.Branch.isolated_pair", 14),
+    ("Directional.Branch.faithful", 6),
+    ("Directional.Branch.steep", 4),
+    ("Directional.Response.propagate", 8),
+    ("Directional.Response.finite", 7),
+    ("Directional.Response.real_test", 13),
+    ("Directional.Response.Network.full", 5),
+    ("Directional.Response.Network.identifies", 5),
+    ("Directional.Response.Spin.tomography", 5),
+    ("Directional.Response.Quadratic.tomography", 10),
+    ("Directional.Response.cauchy", 5),
+    ("Directional.Field.Model.isolate", 9),
+    ("Directional.Axes.all_lengths", 4),
+    ("Directional.Axes.shear_gain", 4),
+    ("Directional.Axes.rest", 4),
+    ("Directional.Axes.rotate", 3),
+    ("Directional.Axes.optimal", 2),
+    ("Directional.Axes.seven", 3),
+    ("Directional.Axes.necessary", 4),
+    ("Directional.Axes.independent", 3),
+    ("Directional.Axes.dark_seven", 6),
+    ("Directional.Axes.sharp", 4),
+    ("Directional.Axes.saturation", 3),
+    ("Directional.Axes.rods", 5),
+    ("Directional.Survey.criterion", 5),
+    ("Directional.Survey.gravity", 4),
+    ("Directional.Survey.stationary", 3),
+    ("Directional.Survey.closed_system", 15),
+    ("Directional.Survey.field_system", 8),
+    ("Directional.Survey.quantum_system", 8),
+    ("Directional.Revisit.blind", 4),
+    ("Directional.Revisit.resolves", 3),
+    ("Directional.Filtered.shear_gain", 6),
+    ("Directional.Filtered.Pauli.blind", 6),
+    ("Directional.Filtered.radius", 5),
+    ("Directional.Filtered.Twin.exact_range", 5),
+    ("Directional.Filtered.Twin.minimax", 5),
+    ("Directional.Filtered.Twin.minimum", 9),
+    ("Directional.Filtered.change", 4),
+    ("Directional.Filtered.chain", 10),
+    ("Directional.Survey.from_rods", 16),
+    ("Directional.Hopf.whole", 7),
+    ("Directional.Hopf.two_totals", 5),
+    ("Directional.Berger.At.full", 2),
+    ("Directional.Berger.forecast", 5),
+    ("Directional.Berger.Orbit.predict", 10),
+    ("Directional.Berger.Ensemble.chain", 18),
+    ("Directional.Taub.vacuum", 9),
+    ("Directional.Taub.anchor_pair", 6),
+    ("Directional.Taub.equal", 3),
+    ("Directional.Taub.no_factor", 8),
+    ("Directional.Taub.axis", 5),
+    ("Directional.Berger.Matter.Path.reduce", 9),
+    ("Directional.Berger.Matter.Path.comoving", 7),
+    ("Directional.Berger.Matter.same", 6),
+    ("Directional.Berger.Matter.Path.forecast", 6),
+    ("Directional.Berger.Matter.Laboratory.forced", 5),
+    ("Directional.Berger.Matter.Laboratory.full", 21),
+    ("Directional.Berger.Matter.Standing.stress_same", 5),
+    ("Directional.Berger.Matter.Standing.observe_all", 6),
+    ("Directional.Berger.Matter.Standing.realized", 16),
+    ("Directional.Taub.crossing", 10),
+    ("Directional.Outer.separates", 4),
+    ("Directional.Outer.radial", 7),
+    ("Directional.Outer.compare", 12),
+    ("Directional.Berger.Output.coupled", 6),
+    ("Directional.Berger.Output.test", 6),
+    ("Directional.Berger.Matter.Laboratory.power_test", 13),
+    ("Directional.Berger.Output.descends", 6),
+    ("Directional.Berger.Output.zero_crossing", 5),
+    ("Directional.Berger.Output.maximum", 8),
+    ("Directional.Berger.Ensemble.drift", 10),
+    ("Directional.Taub.synchronized", 6),
+    ("Directional.Taub.two_histories", 11),
+    ("Directional.Berger.Trace.reads", 8),
+    ("Directional.Berger.Trace.invert", 6),
+    ("Directional.Berger.Trace.found", 7),
+    ("Directional.Berger.Trace.timed", 14),
+    ("Directional.Berger.Trace.identifies", 7),
+    ("Directional.Taub.third_gap", 7),
+    ("Directional.Taub.optimal", 18),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -54,7 +135,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 220)]
+TAGS = [str(i) for i in range(1, 355)]
 FIGURES = (
     "split",
     "threshold",
@@ -74,6 +155,15 @@ FIGURES = (
     "axes",
     "transfer",
     "visits",
+    "directional-branch",
+    "directional-cascade",
+    "directional-frame",
+    "directional-quantum",
+    "directional-scans",
+    "directional-pair",
+    "directional-zero",
+    "directional-static",
+    "directional-temporal",
     "size",
 )
 FILES = {
@@ -118,6 +208,7 @@ CLAIMS = [
     "Theorem 49",
     "Theorem 50",
     "Theorem 51",
+    *(f"Theorem {i}" for i in range(52, 92)),
 ]
 
 
@@ -165,7 +256,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 637 or len(b) != len(a):
+    if len(a) != 1019 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -228,6 +319,16 @@ def check_run_links(article: str, trace: str, source: str) -> None:
     found = re.findall(r'https://[^"\s)]+/PATHS\.txt#L\d+', article)
     if found != expected or article.count("PATHS.txt") != len(expected):
         raise ValueError(f"{source} unpinned or misdirected dependency paths")
+    # Each new appendix pointer also prints a count next to the theorem.
+    for (theorem, size), url in zip(TRACE_ROOTS, expected):
+        if theorem.startswith("Directional."):
+            labels = (f"{size} 条路径", f"{size} paths")
+            if source == "Markdown":
+                anchored = any(f"[{s}]({url})" in article for s in labels)
+            else:
+                anchored = any(f'#link("{url}")[{s}]' in article for s in labels)
+            if not anchored:
+                raise ValueError(f"Incorrect printed path count for {theorem}")
     for name in (
         "RESULTS.txt",
         "MOVING.txt",
@@ -235,6 +336,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         "PREDICTION.txt",
         "RATE.txt",
         "SHARP.txt",
+        "DIRECTIONAL.txt",
         "TESTS.txt",
     ):
         if archive + name not in article:
@@ -249,7 +351,7 @@ def typst_check(typ: str, locations: list[str]) -> None:
     targets = re.findall(r'#link\("([^"]+\.lean#L\d+)"\)', typ)
     if targets != locations:
         raise ValueError("Different Typst proof references")
-    if re.findall(r'#graphic\("figures/(\w+)\.svg"\)', typ) != list(FIGURES):
+    if re.findall(r'#graphic\("figures/([\w-]+)\.svg"\)', typ) != list(FIGURES):
         raise ValueError("Missing or reordered Typst figure")
     if any(marker in typ for marker in (r"\$\$", "FIGURETOKEN", "VBAR")):
         raise ValueError("Unconverted Typst content")
@@ -278,6 +380,70 @@ EXTRACTS = (
     ("Rate/TwoRods", 50, 84),
     ("Rate/SharpConstant", 77, 88),
     ("Rate/SingleSignal", 80, 87),
+    ("Directional/ScalarRicci", 38, 46),
+    ("Directional/NoGo", 26, 33),
+    ("Directional/Arrival", 73, 85),
+    ("Directional/OptimalTime", 24, 33),
+    ("Directional/Histories", 25, 31),
+    ("Directional/Histories", 37, 55),
+    ("Directional/Cauchy", 20, 33),
+    ("Directional/Lengths", 92, 98),
+    ("Directional/Gains", 23, 25),
+    ("Directional/Gains", 34, 50),
+    ("Directional/Gains", 66, 73),
+    ("Directional/Calibration", 93, 98),
+    ("Directional/Calibration", 42, 45),
+    ("Directional/Noise", 53, 55),
+    ("Directional/RodExperiment", 38, 45),
+    ("Directional/Screen", 52, 56),
+    ("Directional/Ledger", 85, 96),
+    ("Directional/Total", 32, 45),
+    ("Directional/Total", 47, 62),
+    ("Directional/Total", 64, 70),
+    ("Directional/Revisit", 54, 57),
+    ("Directional/Revisit", 72, 78),
+    ("Directional/QuantumGain", 48, 53),
+    ("Directional/Pauli", 75, 86),
+    ("Directional/SharpInterval", 49, 51),
+    ("Directional/MinimumTaps", 36, 43),
+    ("Directional/QuantumChain", 38, 48),
+    ("Directional/ReadingChain", 81, 85),
+    ("Directional/HopfSweep", 56, 70),
+    ("Directional/PathChoice", 39, 43),
+    ("Directional/Einstein", 59, 70),
+    ("Directional/VacuumUnique", 54, 58),
+    ("Directional/VacuumMeter", 37, 43),
+    ("Directional/TaubJet", 79, 81),
+    ("Directional/Unbounded", 40, 45),
+    ("Directional/Unbounded", 31, 38),
+    ("Directional/VacuumPair", 51, 54),
+    ("Directional/Physical", 41, 42),
+    ("Directional/MatterBalance", 38, 47),
+    ("Directional/MatterHistory", 19, 25),
+    ("Directional/MatterTransport", 81, 85),
+    ("Directional/Laboratory", 21, 31),
+    ("Directional/Complete", 38, 54),
+    ("Directional/StaticUniverse", 52, 59),
+    ("Directional/Realization", 38, 57),
+    ("Directional/Crossing", 52, 57),
+    ("Directional/OuterMeter", 42, 50),
+    ("Directional/EndsPair", 45, 52),
+    ("Directional/Power", 20, 29),
+    ("Directional/BalanceTest", 61, 65),
+    ("Directional/PowerMeter", 38, 50),
+    ("Directional/Critical", 69, 72),
+    ("Directional/Extrema", 24, 28),
+    ("Directional/Extrema", 69, 76),
+    ("Directional/VacuumDrift", 52, 58),
+    ("Directional/Synchronized", 22, 28),
+    ("Directional/MovingPair", 37, 44),
+    ("Directional/MovingPair", 46, 58),
+    ("Directional/ScalarJet", 46, 57),
+    ("Directional/ScaleFromTime", 39, 53),
+    ("Directional/TemporalMeter", 24, 39),
+    ("Directional/TemporalMeter", 50, 55),
+    ("Directional/TemporalLimit", 20, 28),
+    ("Directional/TemporalLimit", 30, 49),
 )
 
 
@@ -326,7 +492,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 10]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 12]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -410,7 +576,8 @@ def check_cycle(article: str) -> None:
 def check_rates(article: str) -> None:
     """Check high-impact transcriptions even when both editions share a typo.
 
-    The comparisons only bind selected formulas to this version. Lean handles
+    The comparisons bind selected earlier formulas and every equation from
+    (169) through (354) to this edition. Lean handles
     the implications. Recompute the two visit gaps here using rational arithmetic.
     """
     from fractions import Fraction
@@ -554,6 +721,141 @@ def check_rates(article: str) -> None:
         217: r"\mathcalR_\lambda(F)\ge\frac{4329}{3200}\frac{\epsilon^2}{G}.",
         218: r"d_1=(2+\lambda)^2-\tfrac85,\qquadd_2=(2-\lambda)^2-1.",
         219: r"\min_{-2\le\lambda\le1}\\min_F\mathcalR_\lambda(F)=\frac{4329}{3200}\frac{\epsilon^2}{G}.",
+        220: r"q=(\max\{x,0\})^{1/4},\quadf=-1-\tfrac87xq^3,\quadV(x)=3f^2-8xq^2.",
+        221: r"V-\tfrac{13}7=\tfrac{192}{49}q^{14}+\tfrac87(q-1)^2\sum_{j=0}^5(j+1)q^j\\ge0.",
+        222: r"3H^2=\rho,\quad2\dotH=-3H^2-p,\quad\doty=-3Hy-V'(\phi).",
+        223: r"\phi=u^4,\quady=4u^3,\quadH=-1-\tfrac87u^7,\quada=\exp(-t-u^8/7).",
+        224: r"S_s+O_s=0,\qquadS_c+O_c=1/2.",
+        225: r"\dotX_{ni}-P_{ni}\in\overline{\left\{\sum_kc_kX_{n+1,j_k}:\c_k\in\mathbbR,\\sum_k|c_k|\lew_n\right\}}.",
+        226: r"\sum_{n=0}^{\infty}\frac1{w_n}=\infty.",
+        227: r"|d_{ki}(t)-d_{ki}(s)|\lew_k|t-s|M.",
+        228: r"B_{n+m}(s),\quad|t-s|\le\sum_{k=n}^{n+m-1}\delta_k\quad\Longrightarrow\quadB_n(t).",
+        229: r"B_{n2^m}(s),\quad|t-s|\lem/(8C)\quad\Longrightarrow\quadB_n(t).",
+        230: r"2^{-k}|d_{ki}(u)|\le2^{-n-1}+\tfrac14\,2(2^{-n}+A)=2^{-n}+A/2.",
+        231: r"\|T\dotX_{ki}\|\lew_kM,\quad|d_{ki}(t)-d_{ki}(s)|\le\|TX_{ki}(t)-TX_{ki}(s)\|.",
+        232: r"x_n=\tfrac12w_n(t-T_{n+1}),\quadd_n=r(x_n),\quada_n=\tfrac12w_nr'(x_n).",
+        233: r"\overline{j_s(\mathfrakB_s)}=\mathfrakA,\qquadp\circj_s=q\circj_s\\Longrightarrow\p=q.",
+        234: r"I_s(p,q)=I_{\mathrm{h}}(p,q)=I_t(p,q).",
+        235: r"\dotX=P+\sum_\alphai[H_\alpha,X],\qquad2\sum_\alpha\|H_\alpha\|\leC(n+1).",
+        236: r"\frac{d}{dt}(z_1\cdotsz_m)=\sum_{j=1}^mz_1\cdotsz_{j-1}\dotz_jz_{j+1}\cdotsz_m.",
+        237: r"\dotx=NF(x)+P,\quad\doty=NF(y)+P,\quad\|\dotx-\doty\|\leC\|x-y\|.",
+        238: r"(f_s^{-1})_*(f_s)_*p=p,\qquad(f_s)_*p=(f_s)_*q\\Longrightarrow\p=q.",
+        239: r"I_{\mathrm{h}}(p,q)\ge\tfrac12[p(B)-q(B)]^2>0.",
+        240: r"K=\fracR{2N}\partial_th,\qquad\ell_d=\sqrt{h(d,d)},\qquadd^\topKd=\fracRN\,\partial_t\log\ell_d.",
+        241: r"\theta=\tfrac13\operatorname{tr}K,\qquad\sigma=K-\theta\mathbf{1},\qquadd^\topKd=\theta+d^\top\sigmad.",
+        242: r"d_{ij}^{\pm}=\sqrtp\,e_i\pm\sqrtq\,e_j,\qquadx_{ij}^{\pm}=pK_{ii}+qK_{jj}\pm2gK_{ij}.",
+        243: r"Q(x)=\tfrac16\sum_{j=1}^6x_j^2=\frac{(\operatorname{tr}K)^2+2\|K\|_F^2}{15}=\theta^2+\tfrac2{15}\|\sigma\|_F^2.",
+        244: r"K_{11}=\tfrac{3-5g}4a-\tfrac12b+\tfrac{3+5g}4c,\quadK_{12}=\tfrac{5g}4(x_{12}^+-x_{12}^-).",
+        245: r"a\|K\|_F^2\leQ_D(K)\leb\|K\|_F^2.",
+        246: r"3[Q_D(D)+Q_D(F)+Q_D(L)+Q_D(M)]+Q_D(E)=4.",
+        247: r"\tfrac16\sum_jQ_{\mathrm{p}}((x_j-c_j)B)=D_cQ_{\mathrm{p}}(B),\qquadD_c=Q(x-c).",
+        248: r"S_{s,c}=\frac{I_s}{1+D_c},\qquadO_{s,c}=\frac{D_cI_s}{1+D_c},\qquadS_{s,c}+O_{s,c}=I_s.",
+        249: r"\frac{O_{s,0}}{S_{s,0}}=\theta^2+\tfrac2{15}\|\sigma\|_F^2,\qquadI_s>0.",
+        250: r"D_c=i/S_{t,c}-1,\qquadx_j=\frac{1+6(D_0-D_{e_j})}{2}.",
+        251: r"I_t^{-1}=3\left(\frac1{S_{t,e_1}}+\frac1{S_{t,-e_1}}-\frac2{S_{t,0}}\right).",
+        252: r"1+Q(y-c)=2[1+Q(x-c)].",
+        253: r"\|K-K'\|_F^2\le\tfrac{225}2\varepsilon^2.",
+        254: r"\|K-K'\|_F^2=\tfrac54\sum_jv_j^2-\tfrac18s^2\le\tfrac{135}2\varepsilon^2+45a^2-\tfrac18(s-30a)^2.",
+        255: r"K=\operatorname{diag}(v+s,v+s,v-2s),\quad\theta=v,\quadQ(x)=v^2+\tfrac45s^2.",
+        256: r"d_\nu(K)=\detY=K(u,u)K(v,v)-K(u,v)^2=\nu^\top\operatorname{cof}(K)\nu.",
+        257: r"d_\nu(K)=\theta^2-\theta\,\nu^\top\sigma\nu+\|\sigma\nu\|^2-\tfrac12\|\sigma\|_F^2.",
+        258: r"d_\nu(K)=\nu_1^2r_2r_3+\nu_2^2r_3r_1+\nu_3^2r_1r_2.",
+        259: r"m(S,t)=\fracR{2G}\left\langlek-\detZ+d_\nu(K)\right\rangle_A=\frac{R^3}{2G}\langle\mathcalK\rangle_A.",
+        260: r"E_{\mathcalW}(t)=\inf_{w\in\mathcalW}\operatorname{Var}_Jm_w(\cdot,t)\\in[0,+\infty].",
+        261: r"m_w^{\mathrm{gains}}(l,t)=m_w^{\mathrm{rods}}(l,t)=m_w^{\mathrm{cal}}(l,t).",
+        262: r"E_{\mathcalW}=\inf_w\operatorname{Var}_J\left[\fracR{2G}\left\langlek-\detZ+\sum_{\mathrm{cyc}}\nu_i^2r_jr_k\right\rangle_A\right].",
+        263: r"E_{\mathcalW}(t)\leE_{\mathcalW}(u)+\Delta,\qquadE_{\mathcalW}(u)\leE_{\mathcalW}(t)+\Delta.",
+        264: r"m(X)=\omega(B^*X^2B)/b,\qquadq(Y)=\tfrac16\sum_{i=1}^6m(Y_i).",
+        265: r"S=\fracI{1+q(Y)},\quadO=\frac{Iq(Y)}{1+q(Y)},\quadS+O=I.",
+        266: r"q(Y)=m(\theta)+\tfrac2{15}\left(\sum_im(\sigma_{ii})+2\sum_{i<j}m(\sigma_{ij})\right).",
+        267: r"d=m((X+Y)/2)-m((X-Y)/2)-m(P).",
+        268: r"K_1=\operatorname{diag}(A,A,C),\quadK_2=\operatorname{diag}(A,C,A),\qquad(d_1,d_2)=(1,0).",
+        269: r"-\tfrac{15}4q\led\le\tfrac94q,\qquad|d+\tfrac34q|\le3q.",
+        270: r"15q=\tfrac53m(X+Y)+3m(Z+(X+Y)/3)+m(X-Y)+4[m(P)+m(Q)+m(T)].",
+        271: r"u^2=\frac{45q+12d}{32},\qquadv^2=\frac{45q-20d}{32}.",
+        272: r"K=\operatorname{diag}((u+v)A,(u-v)A,-2uA/3).",
+        273: r"15q=\tfrac{20}3u^2+4v^2,\qquadd=u^2-v^2.",
+        274: r"A_0=(X+Y)/2,\qquadA_1=(X-Y)/2,\qquadA_2=P.",
+        275: r"d=(i/s_0-1)-(i/s_1-1)-(i/s_2-1).",
+        276: r"J(a,b)=(a_0+a_1,a_0-a_1,b_0-2a_0/3,a_2,b_1,b_2).",
+        277: r"15q=\tfrac{20}3a_0^2+4(a_1^2+a_2^2)+W(b),\quadd=a_0^2-a_1^2-a_2^2.",
+        278: r"\gamma=-\frac{20a_0^2/3-4(a_1^2+a_2^2)}{W(b)},\quadK_\pm=J(w\pma,(\gamma\pm1)b).",
+        279: r"F=\frac{\omega(B^*kB)}b+d-m(Z_0)+m(Z_1)+m(Z_2),\qquadm_{\mathrm{f}}=\fracb{2G}F.",
+        280: r"m_{\mathrm{f}}(t)-\frac{b_t}{b_u}m_{\mathrm{f}}(u)=\frac{b_t}{2G}(F_t-F_u).",
+        281: r"\alpha=\sin\chi\cos\chi\,(d\phi-d\psi),\qquad\beta=\cos^2\chi\,d\phi+\sin^2\chi\,d\psi.",
+        282: r"ds_4^2=-N^2ds^2+a^2(d\chi^2+\alpha^2)+b^2\beta^2,\qquadD=N^{-1}\partial_s.",
+        283: r"x=1/a,\quady=b/a^2,\qquadU=Da/a,\quadV=Db/b.",
+        284: r"A=4\pi^2ab\sin\chi\cos\chi,\quadR=R_0\sqrt{\sin(2\chi)},\quadR_0=\sqrt{\piab/2}.",
+        285: r"Y=R\begin{pmatrix}U&0\\0&V\end{pmatrix},\qquadZ=R\begin{pmatrix}2x\cot(2\chi)&-y\\-y&0\end{pmatrix}.",
+        286: r"m(u)=\frac{R_0^3}{2G}\Psi\,(\sinu)^{3/2},\qquadE_{\mathrm{H}}=\frac{R_0^3}{G}|\Psi|.",
+        287: r"E_{\mathrm{S}}=\fracaG(1+a^2U^2),\qquadE_{\mathrm{H}}=(\pi/2)^{3/2}E_{\mathrm{S}}>E_{\mathrm{S}}>0.",
+        288: r"\lambda_1=\cos\eta\,d\chi+\sin\eta\,\alpha,\quad\lambda_2=-\sin\eta\,d\chi+\cos\eta\,\alpha,\quad\lambda_3=\beta.",
+        289: r"[X,Y]=2yZ,\qquad[Y,Z]=hX,\qquad[Z,X]=hY.",
+        290: r"\mathrm{Ric}_{TT}=-2(DU+U^2)-(DV+V^2),",
+        291: r"\mathrm{Ric}_{XX}=\mathrm{Ric}_{YY}=DU+HU+4x^2-2y^2,\quad\mathrm{Ric}_{ZZ}=DV+HV+2y^2.",
+        292: r"C=4x^2-y^2+U^2+2UV-\Lambda=0,",
+        293: r"DU=\Lambda-4x^2+2y^2-HU,\qquadDV=\Lambda-2y^2-HV.",
+        294: r"w_n=(|\Lambda|+9M^2)(n+1).",
+        295: r"D\Psi=U(\Lambda-3\Psi)+3(V-U)y^2,\qquadDJ=3a^3y^2(V-U).",
+        296: r"J(t)=J(s)+\int_s^t3Na^3y^2(V-U)\,dz.",
+        297: r"E_{\mathrm{H}}(t)=\frac{R_0(t)^3}G\left|\frac{\Lambda}3+\frac{J(t)}{a(t)^3}\right|.",
+        298: r"2\Psi=\Lambda-4x^2+3y^2-\frac{i/s_h-1}{a^2}.",
+        299: r"g=1+s^2,\quadf=(1+2\mus-s^2)/g,\quadN=\fracL{2\sqrtf},\quada=L\sqrtg,\quadb=2L\sqrtf.",
+        300: r"U=\frac{2s\sqrtf}{Lg},\quadV=\frac{f'}{L\sqrtf},\quadgf'=2\mu-2s-2sf.",
+        301: r"sgf'=(1-s^2)f-g,\qquadgf''=-2-2f-4sf'.",
+        302: r"s=r,\qquadL=g(r)^{-1/2},\qquad\mu=\frac{g(r)^2/4-1+r^2}{2r}.",
+        303: r"V=-\frac{3+r^2}{2r},\qquad\vartheta=\frac{2U+V}{3}=\frac{r-1/r}{2},\qquadz=\frac{U-V}3=\frac{r+1/r}{2}.",
+        304: r"Q_R=R^2(\vartheta^2+\tfrac45z^2).",
+        305: r"E(r)=\frac{(\pi/2)^{3/2}}{2G}(1+r^2),\qquadE(r)=r^2E(-1/r).",
+        306: r"E>BF\qquad\lor\qquadF>BE.",
+        307: r"\Psi=\frac{4(1-s)(1+4s+s^2)}{(1+s^2)^3},\qquadg(\mathcalR(T,X)Y,Z)=(V-U)y.",
+        308: r"\mathcalF=E\theta^{03}+B\theta^{12},\qquad{*}\mathcalF=B\theta^{03}-E\theta^{12}.",
+        309: r"DE=2yB-2UE,\qquadDB=-2yE-2UB.",
+        310: r"L/2-\Lambda+W,\quadL/2+\Lambda+W,\quadL/2+\Lambda+W,\quadL/2+\Lambda-W.",
+        311: r"L=4x^2-y^2+U^2+2UV-\Lambda-W,",
+        312: r"\begin{aligned}DU&=\Lambda-4x^2+2y^2-HU+L/2+W,\\DV&=\Lambda-2y^2-HV+L/2-W.\end{aligned}",
+        313: r"DW=-4UW,\qquadDL=-(2U+V)L.",
+        314: r"D(a^4W)=0,\qquadD(a^2bL)=0.",
+        315: r"D(C-W)=-HL-2H(C-L-W).",
+        316: r"z=(x,y,U,V,E,B),\qquad\partial_sz=N(s)F_\Lambda(z).",
+        317: r"\mathcalS=(V-U)(3y^2-L/2)-UW,\qquadD\Psi=U(\Lambda-3\Psi)+\mathcalS.",
+        318: r"J(t)=J(s)+\int_s^tNa^3\mathcalS\,dz.",
+        319: r"E_{\mathrm{H}}=\frac{R_0^3}{2G}\left|\Lambda+L+W-4x^2+3y^2-\frac{i/s_h-1}{a^2}\right|,",
+        320: r"E_{\mathrm{H}}(t)=\frac{R_0(t)^3}G\left|\frac{\Lambda}3+\frac{J(s)+\int_s^tNa^3\mathcalS\,dz}{a(t)^3}\right|.",
+        321: r"0<E_{\mathrm{H}}(t)=E_{\mathrm{H}}(s)=\frac1G\left(\frac{\piab}2\right)^{3/2}\frac{b^2}{a^4}<\infty.",
+        322: r"S_{t,c}+O_{t,c}=i>0\qquad(\forallt,c).",
+        323: r"L=2y^2>0,\qquadW=2(x^2-y^2),\qquad\Lambda=2x^2-y^2,\quadb\lea.",
+        324: r"0=L/2-\Lambda+W,\quad4x^2-2y^2=L/2+\Lambda+W,\quad2y^2=L/2+\Lambda-W.",
+        325: r"A=2\sqrt{x^2-y^2},\qquadE=A\sin(2yt+c),\qquadB=A\cos(2yt+c).",
+        326: r"i=1/2,\qquadS_{t,0}=1/2,\qquadO_{t,0}=0.",
+        327: r"L=\tfrac18,\quadW=\tfrac38,\quad\Lambda=\tfrac7{16},\quadA=\tfrac{\sqrt3}2,\quad2y=\tfrac12.",
+        328: r"R_0=\sqrt\pi,\quadE_{\mathrm{H}}=\frac{\pi^{3/2}}{16G},\qquad\dotE(0)=\sqrt3/4\quad(c=0).",
+        329: r"1-q_P^2=\frac1{16\sqrt2},\qquad1-q_L^2=\frac1{16(1+\log2)}.",
+        330: r"S_{t,c}=i/(1+Q(c)),\quadS_{t,c}+O_{t,c}=i,\quadO_{t,0}=0.",
+        331: r"E_P=\fraca{16G},\qquadE_L=+\infty.",
+        332: r"C_0=R_0^3/G,\qquadF=C_0\Psi,\qquadE_{\mathrm{H}}=|F|,\qquadDC_0=\tfrac32(U+V)C_0.",
+        333: r"DF=C_0\mathcalP,\qquad\mathcalP=U(\Lambda-W)+(V-U)(\tfrac32\Psi+3y^2-L/2).",
+        334: r"(\foralls,t\inJ_0,\E_{\mathrm{H}}(s)=E_{\mathrm{H}}(t))\quad\Longleftrightarrow\quad(\forallt\inJ_0,\\mathcalP(t)=0).",
+        335: r"\delta=V-U,\qquadZ_*=\Psi+2y^2,\qquad\mathcalP=\tfrac32\deltaZ_*.",
+        336: r"g_*=\Psi\deltaZ_*,\qquad\frac{d}{dt}E_{\mathrm{H}}^2=3NC_0^2g_*.",
+        337: r"\begin{aligned}D\delta&=4(x^2-y^2)-(2U+V)\delta,\\DZ_*&=-3UZ_*+(7V-5U)y^2.\end{aligned}",
+        338: r"|u-t|<\epsilon,\qquadE_{\mathrm{H}}(u)\neE_{\mathrm{H}}(t).",
+        339: r"\tau(s)=\int_{s_*}^sN(v)\,dv,\qquad\frac{ds}{d\tau}=\frac1{N(s)}.",
+        340: r"S_{\tau,c}+O_{\tau,c}=\tfrac12,\qquadE_r(0)=r^2E_{-1/r}(0)>0.",
+        341: r"Q(t)=i/S_{t,0}-1=T^2+\tfrac45w,\quadT=(2U+V)/3,\quadz=(U-V)/3,\quadw=z^2.",
+        342: r"\begin{aligned}\dotT&=-T^2-2w,&\dotz&=\tfrac43(Y-X)-3Tz,\\\dotX&=-2(T+z)X,&\dotY&=-2(T+4z)Y.\end{aligned}",
+        343: r"\begin{aligned}\dotw&=\tfrac83m-6Tw,&\dotm&=\tfrac43A^2-5Tm-2wB,\\\dotA&=-2TA-2zB,&\dotB&=-2TB-2z(16Y-X).\end{aligned}",
+        344: r"m=0,\quad\dotm=-6wX,\qquad\ddotm=78TwX+60wzX.",
+        345: r"\begin{aligned}0&\leu,\qquad9u<5q,\qquadf=-T(11q-9u),\\2g&=15q^2+186qu-189u^2.\end{aligned}",
+        346: r"c=31q/63,\qquadu_\pm=c\pm\sqrt{c^2+(15q^2-2g)/189}.",
+        347: r"u+v=\frac{62}{63}q,\qquad81uv=[11q-9(u+v)]^2=(15q/7)^2.",
+        348: r"X=\frac{5q-9u}{4},\quada=b=\frac1{\sqrtX},\quadT=-\frac{f}{11q-9u},\quadw=u+X.",
+        349: r"\begin{aligned}T_1&=-T^2-2w,\qquadw_1=-6Tw,\\T_2&=-2TT_1-2w_1,\\w_2&=-16wX-6(T_1w+Tw_1),\\T_3&=-2(T_1^2+TT_2)-2w_2,\\w_3&=208TwX-6(T_2w+2T_1w_1+Tw_2)+160Xwz.\end{aligned}",
+        350: r"\begin{aligned}B_3&=6T_1T_2+2TT_3+\tfrac45w_3^+,\\Q^{(3)}&=B_3+128Xwz.\end{aligned}",
+        351: r"\begin{aligned}z&=\frac{Q^{(3)}-B_3}{128Xw},\quadU=T+z,\quadV=T-2z,\\E_{\mathrm{H}}&=\frac{(\pia^2/2)^{3/2}}{G}|X+UV|.\end{aligned}",
+        352: r"Q_1^{(j)}(0)=Q_2^{(j)}(0)\quad(0\lej\le2),\qquadE_1(0)>CE_2(0)>0.",
+        353: r"Q_1^{(3)}(0)-Q_2^{(3)}(0)=256z^3\ne0.",
+        354: r"\begin{aligned}(q,f,g)&=(29/16,-357/32,11463/128),\\(Q_1^{(3)},Q_2^{(3)})&=(-94879/128,-158879/128).\end{aligned}",
     }
     for n, target in expected.items():
         if (
@@ -576,15 +878,15 @@ def compare(
         check_fragments(doc)
         if re.findall(r"\\tag\{(\d+)\}", doc) != TAGS or numbered_labels(doc) != CLAIMS:
             raise ValueError("Incorrect equation or statement numbering")
-        if re.findall(r"!\[.*?\]\(figures/(\w+)\.svg\)", doc) != list(FIGURES):
+        if re.findall(r"!\[.*?\]\(figures/([\w-]+)\.svg\)", doc) != list(FIGURES):
             raise ValueError("Missing or reordered figure")
     if printed_counts(zh) != printed_counts(en):
         raise ValueError("Different verification counts in Appendix C")
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 187 or len(pages[1]) != 187:
-        raise ValueError("Expected 187 aligned text sections in each edition")
+    if len(pages[0]) != 259 or len(pages[1]) != 259:
+        raise ValueError("Expected 259 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
@@ -606,8 +908,8 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (2097, 442, 447, 399):
-        raise ValueError("Unexpected v4.1 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (2680, 583, 668, 566):
+        raise ValueError("Unexpected v5.0 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)

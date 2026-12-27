@@ -2,11 +2,64 @@
 
 [English text](../paper.en.md) · [PDF](../paper.en.pdf) · [Proof index](PROOFS.en.md) · [Run log](RESULTS.txt) · [Regression tests](TESTS.txt) · [中文说明](README.md) · [中文正文](../paper.md)
 
-Version 4.1, 27 December 2026. The Chinese and English editions have 187 aligned pages. Part I introduces scale probes and the Einstein cluster. Part II (pp. 36–63) tests prediction gains. Part III (pp. 64–151) adds directional rates, a test on history states and optimized totals. See pp. 153–170 for proof extracts and logs, pp. 171–182 for Appendix D and [version 3.0](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier comparisons. The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
+Version 5.0, 27 December 2026. The Chinese and English editions have 259 aligned pages. Part I introduces scale probes and the Einstein cluster. Part II (pp. 36–63) tests prediction gains. Part III (pp. 64–150) adds directional rates, a test on history states and optimized totals. See pp. 199–240 for proof extracts and logs, pp. 241–252 for Appendix D and [version 3.0](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier comparisons. The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
 
 Version 4.1 develops the two-rate law and the single-rod counterexample on pp. 123–150. [Version 4.0](https://github.com/beiyu252/papers/tree/5d8c63860b126d5043bd7091b249b24a64ce706d/symmetry-order) preserves the earlier bounds and proofs.
 
 **Part I.** In the spherical Einstein clusters of Section 12, conservation of the sum at every scale implies conservation of the calibrated energy including gravitational binding. The equality allows positive infinity. A separate necessary and sufficient condition decides when the common value is a real number. The proof has a specified class of local instruments and a specified extension from spheres to the whole system. The counterexamples delimit what follows outside these hypotheses.
+
+## Checking Part IV
+
+Version 5.0 adds directions, shear and a hierarchy of internal response bounds on pp. 151–196. Conclusions appear on p. 197. The [previous edition](https://github.com/beiyu252/papers/tree/8c87353e070e00673acd89ac069f5db4dab44b67/symmetry-order) preserves the earlier two-rate analysis.
+
+### Tracing a conclusion to its physical inputs
+
+1. Start with [source-free branching](formal/SymmetryOrder/Directional/ScalarRicci.lean#L38). Keep one scalar potential and compare histories with identical pasts and different futures. Here isolation cannot imply identification. A [more general statement](formal/SymmetryOrder/Directional/NoGo.lean#L26) requires only faithful separation of unequal past records.
+2. Inspect the [network inputs](formal/SymmetryOrder/Directional/Histories.lean#L25). Each slice sees the current fields. The fields at all times together generate the history algebra. The next level and outside inputs control local changes. Isolation removes the inputs. The [threshold](formal/SymmetryOrder/Directional/OptimalTime.lean#L32) includes sufficiency and the converse construction. [Density](formal/SymmetryOrder/Directional/Histories.lean#L44) and [state identification](formal/SymmetryOrder/Directional/Histories.lean#L54) are conclusions.
+3. The [reading criterion](formal/SymmetryOrder/Directional/Conservation.lean#L49) quantifies over preparations and offsets. A positive reference further needs distinguishable preparations. To check the [rod theorem](formal/SymmetryOrder/Directional/ReadingChain.lean#L81), inspect markings, clock conversion, reference length, local surface geometry and independent gravitational calibration. Use one sweep family across times. Rigidity fixes lengths in every direction.
+4. For [gravity with dust and electromagnetism](formal/SymmetryOrder/Directional/Complete.lean#L30), start with the [laboratory inputs](formal/SymmetryOrder/Directional/Laboratory.lean#L21). Full time records separate the labels. Only after the field equations imply orbit uniqueness can we replace those records by one snapshot. Compare the [static realization](formal/SymmetryOrder/Directional/Realization.lean#L38) with the [power test](formal/SymmetryOrder/Directional/PowerMeter.lean#L38). Vanishing power throughout the open interval is equivalent to constancy of the total.
+5. [Inversion of a scalar trace](formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) and [failure at order two](formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) use a shared proper clock, zero cosmological constant and a known round slice. The radius is unknown. Both orbits share one preparation pair. The formal version of Theorem 91 returns the inversion identities on each orbit as well.
+
+**Scope.** Kernel checks cover implications, dependencies and selected exclusions. The interpretation of frames, areas and sweep data needs geometric review. Independent [coordinate calculations](directional_checks.py) check components from explicit metrics and differential forms. Global chart assemblies and experimental validation remain separate questions. The quantum results use specified algebras and filters. A universal definition of energy in quantum gravity remains open.
+
+| Pages | Result | Entry point | Checked paths |
+| --- | --- | --- | --- |
+| 152–153 | Isolated Einstein–scalar branching | [`Branch.isolated_pair`](formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) | [14](PATHS.txt#L1644) |
+| 154–156 | Sharp threshold for closed subalgebras | [`Response.real_test`](formal/SymmetryOrder/Directional/OptimalTime.lean#L32) | [13](PATHS.txt#L1693) |
+| 157 | Generating the full history in isolation | [`Response.Network.full`](formal/SymmetryOrder/Directional/Histories.lean#L44) | [5](PATHS.txt#L1708) |
+| 158 | Quantum evolution with local coupling bounds | [`Response.Spin.tomography`](formal/SymmetryOrder/Directional/Quantum.lean#L61) | [5](PATHS.txt#L1722) |
+| 160–162 | Expansion and shear in the two gains | [`Axes.shear_gain`](formal/SymmetryOrder/Directional/Gains.lean#L40) | [4](PATHS.txt#L1765) |
+| 163 | Seven settings with a reference | [`Axes.seven`](formal/SymmetryOrder/Directional/Gains.lean#L66) | [3](PATHS.txt#L1786) |
+| 164 | Sharp calibrated error bound | [`Axes.sharp`](formal/SymmetryOrder/Directional/Noise.lean#L32) | [4](PATHS.txt#L1810) |
+| 165–166 | Isolation, conserved gains and the total | [`Survey.closed_system`](formal/SymmetryOrder/Directional/Total.lean#L60) | [15](PATHS.txt#L1846) |
+| 166–167 | Measured lengths to whole-sweep energy | [`Survey.from_rods`](formal/SymmetryOrder/Directional/ReadingChain.lean#L81) | [16](PATHS.txt#L1960) |
+| 169–170 | Attainable quantum interval | [`Filtered.Twin.exact_range`](formal/SymmetryOrder/Directional/SharpInterval.lean#L49) | [5](PATHS.txt#L1917) |
+| 171–172 | Filtered quantum measurements to the total | [`Filtered.chain`](formal/SymmetryOrder/Directional/QuantumChain.lean#L38) | [10](PATHS.txt#L1948) |
+| 173–174 | Two totals on a single round three-sphere | [`Hopf.two_totals`](formal/SymmetryOrder/Directional/PathChoice.lean#L39) | [5](PATHS.txt#L1987) |
+| 175–177 | Closed vacuum measurement chain | [`Berger.Ensemble.chain`](formal/SymmetryOrder/Directional/VacuumMeter.lean#L27) | [18](PATHS.txt#L2017) |
+| 178–179 | No bounded-factor scalar prediction | [`Taub.no_factor`](formal/SymmetryOrder/Directional/Unbounded.lean#L31) | [8](PATHS.txt#L2061) |
+| 180 | Zero and cusp in a nonflat vacuum | [`Taub.crossing`](formal/SymmetryOrder/Directional/Crossing.lean#L52) | [10](PATHS.txt#L2177) |
+| 181–182 | Physical equations to evolution equations | [`Berger.Matter.Path.reduce`](formal/SymmetryOrder/Directional/Physical.lean#L41) | [9](PATHS.txt#L2078) |
+| 183 | Shear, electromagnetic field and total change | [`Berger.Matter.Path.forecast`](formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [6](PATHS.txt#L2106) |
+| 184 | Full chain for matter and gravity | [`Berger.Matter.Laboratory.full`](formal/SymmetryOrder/Directional/Complete.lean#L30) | [21](PATHS.txt#L2121) |
+| 185–186 | Static closed universe with evolving fields | [`Berger.Matter.Standing.realized`](formal/SymmetryOrder/Directional/Realization.lean#L38) | [16](PATHS.txt#L2159) |
+| 187 | One reference with finite and divergent totals | [`Outer.compare`](formal/SymmetryOrder/Directional/EndsPair.lean#L41) | [12](PATHS.txt#L2204) |
+| 189 | Constancy of the complete instrument | [`Berger.Matter.Laboratory.power_test`](formal/SymmetryOrder/Directional/PowerMeter.lean#L38) | [13](PATHS.txt#L2234) |
+| 190–191 | Conserved contrast and arbitrarily nearby change | [`Berger.Ensemble.drift`](formal/SymmetryOrder/Directional/VacuumDrift.lean#L52) | [10](PATHS.txt#L2274) |
+| 191 | Moving vacuum pair on a common population | [`Taub.two_histories`](formal/SymmetryOrder/Directional/MovingPair.lean#L46) | [11](PATHS.txt#L2294) |
+| 192–194 | One scalar time series through to the total | [`Berger.Trace.timed`](formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) | [14](PATHS.txt#L2334) |
+| 195–196 | Sharp temporal order on the same physical pair | [`Taub.optimal`](formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) | [18](PATHS.txt#L2368) |
+
+With the dependencies installed, run any command below from this directory. Each command replays the full library. For inspection alone use [the archive](PATHS.txt) or the [interactive guide](proof-map.html).
+
+~~~sh
+python check_lean.py --trace Directional.Response.Network.full
+python check_lean.py --trace Directional.Survey.from_rods
+python check_lean.py --trace Directional.Berger.Matter.Laboratory.full
+python check_lean.py --trace Directional.Berger.Matter.Laboratory.power_test
+python check_lean.py --trace Directional.Berger.Trace.timed
+python check_lean.py --trace Directional.Taub.optimal
+~~~
 
 ## Checking Part III
 
@@ -16,37 +69,37 @@ Next check the distinguishable pair, calibration and sweep assumptions in the st
 
 | Pages | What to inspect | Lean declaration | Paths |
 | --- | --- | --- | --- |
-| 65–72 | Independent optimizations for reflection and residuals | [`Experiment.characterize`](formal/SymmetryOrder/Rate/Readings.lean#L76) | [4](PATHS.txt#L761) |
-| 73–80 | Patch mixing, flat tests and normalization | [`Directions.Tests.unique`](formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](PATHS.txt#L869) |
-| 81–84 | From a positive reference and rigidity to the sweep total | [`whole`](formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](PATHS.txt#L892) |
-| 88–93 | Two visits in one solution at a fixed sweep | [`Shape.counterexample`](formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](PATHS.txt#L993) |
-| 97–102 | Quantum directional tests and fixed geometry | [`QShape.conservation`](formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](PATHS.txt#L1082) |
-| 103–107 | Identifiability on the full history state space | [`Tomography.cstar_iff`](formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](PATHS.txt#L1129) |
-| 103–107 | A sufficient condition using successive layers | [`Tomography.Propagation.conserve`](formal/SymmetryOrder/Rate/Propagation.lean#L59) | [5](PATHS.txt#L1141) |
-| 108 | Identifiability to static totals | [`Tomography.stationary`](formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](PATHS.txt#L1155) |
-| 108 | Variation under a general deformation | [`Tomography.evolution`](formal/SymmetryOrder/Rate/Physical.lean#L56) | [11](PATHS.txt#L1180) |
-| 108 | Static total in the quantum branch | [`Tomography.quantum_fixed`](formal/SymmetryOrder/Rate/Physical.lean#L75) | [12](PATHS.txt#L1193) |
-| 109–113 | Classical homotheties | [`Stretch.spatial`](formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](PATHS.txt#L1217) |
-| 109–113 | Quantum homotheties | [`Stretch.quantum`](formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](PATHS.txt#L1233) |
-| 109–113 | Exceptional speed and unbounded ends | [`Stretch.exceptional`](formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | [4](PATHS.txt#L1253) |
-| 114–116 | Random arcs and a separator area bound | [`Ripple.sampled_bound`](formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](PATHS.txt#L1274) |
-| 117–121 | Strict separation for the infima | [`Shape.Lens.Scans.counterexample`](formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](PATHS.txt#L1319) |
-| 122 | Recovering the gap using directions and a reference | [`Shape.Lens.Scans.gap_from_gains`](formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](PATHS.txt#L1341) |
-| 123–125, 135 | Two rates | [`Sharp.Family.two_speed`](formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](PATHS.txt#L1432) |
-| 126–127 | Height moments | [`Sharp.Sampling.even`](formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](PATHS.txt#L1362) |
-| 128–130 | Tangent planes | [`Sharp.Rates.compare`](formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](PATHS.txt#L1391) |
-| 131–132 | Volume bias | [`Sharp.Sampling.bias_bound`](formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](PATHS.txt#L1374) |
-| 133 | Separators | [`Sharp.separator`](formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](PATHS.txt#L1398) |
-| 134–135 | Attainment | [`Sharp.Family.Axes.costs`](formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](PATHS.txt#L1420) |
-| 136 | Exact gap | [`Sharp.optimized_gap`](formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](PATHS.txt#L1448) |
-| 137 | Volume-history error | [`Sharp.minimax`](formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](PATHS.txt#L1459) |
-| 138–140 | Two rods | [`Sharp.physical`](formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](PATHS.txt#L1477) |
-| 141–142 | Sharp stability | [`Sharp.Stability.optimal`](formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](PATHS.txt#L1544) |
-| 143 | Gain error | [`Sharp.Stability.normalized`](formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](PATHS.txt#L1554) |
-| 144–146 | Four-visit solution | [`Sharp.Rod.fields`](formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](PATHS.txt#L1495) |
-| 147 | Signals and totals | [`Sharp.Rod.table`](formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](PATHS.txt#L1508) |
-| 148 | One-rod floor | [`Sharp.Rod.obstruction`](formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](PATHS.txt#L1519) |
-| 149 | Optimal orientation | [`Sharp.Rod.attains`](formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](PATHS.txt#L1536) |
+| 65–72 | Independent optimizations for reflection and residuals | [`Experiment.characterize`](formal/SymmetryOrder/Rate/Readings.lean#L76) | [4](PATHS.txt#L842) |
+| 73–80 | Patch mixing, flat tests and normalization | [`Directions.Tests.unique`](formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](PATHS.txt#L950) |
+| 81–84 | From a positive reference and rigidity to the sweep total | [`whole`](formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](PATHS.txt#L973) |
+| 88–93 | Two visits in one solution at a fixed sweep | [`Shape.counterexample`](formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](PATHS.txt#L1074) |
+| 97–102 | Quantum directional tests and fixed geometry | [`QShape.conservation`](formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](PATHS.txt#L1163) |
+| 103–107 | Identifiability on the full history state space | [`Tomography.cstar_iff`](formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](PATHS.txt#L1210) |
+| 103–107 | A sufficient condition using successive layers | [`Tomography.Propagation.conserve`](formal/SymmetryOrder/Rate/Propagation.lean#L59) | [5](PATHS.txt#L1222) |
+| 108 | Identifiability to static totals | [`Tomography.stationary`](formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](PATHS.txt#L1236) |
+| 108 | Variation under a general deformation | [`Tomography.evolution`](formal/SymmetryOrder/Rate/Physical.lean#L56) | [11](PATHS.txt#L1261) |
+| 108 | Static total in the quantum branch | [`Tomography.quantum_fixed`](formal/SymmetryOrder/Rate/Physical.lean#L75) | [12](PATHS.txt#L1274) |
+| 109–113 | Classical homotheties | [`Stretch.spatial`](formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](PATHS.txt#L1298) |
+| 109–113 | Quantum homotheties | [`Stretch.quantum`](formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](PATHS.txt#L1314) |
+| 109–113 | Exceptional speed and unbounded ends | [`Stretch.exceptional`](formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | [4](PATHS.txt#L1334) |
+| 114–116 | Random arcs and a separator area bound | [`Ripple.sampled_bound`](formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](PATHS.txt#L1355) |
+| 117–121 | Strict separation for the infima | [`Shape.Lens.Scans.counterexample`](formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](PATHS.txt#L1400) |
+| 122 | Recovering the gap using directions and a reference | [`Shape.Lens.Scans.gap_from_gains`](formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](PATHS.txt#L1422) |
+| 123–125, 135 | Two rates | [`Sharp.Family.two_speed`](formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](PATHS.txt#L1513) |
+| 126–127 | Height moments | [`Sharp.Sampling.even`](formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](PATHS.txt#L1443) |
+| 128–130 | Tangent planes | [`Sharp.Rates.compare`](formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](PATHS.txt#L1472) |
+| 131–132 | Volume bias | [`Sharp.Sampling.bias_bound`](formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](PATHS.txt#L1455) |
+| 133 | Separators | [`Sharp.separator`](formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](PATHS.txt#L1479) |
+| 134–135 | Attainment | [`Sharp.Family.Axes.costs`](formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](PATHS.txt#L1501) |
+| 136 | Exact gap | [`Sharp.optimized_gap`](formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](PATHS.txt#L1529) |
+| 137 | Volume-history error | [`Sharp.minimax`](formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](PATHS.txt#L1540) |
+| 138–140 | Two rods | [`Sharp.physical`](formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](PATHS.txt#L1558) |
+| 141–142 | Sharp stability | [`Sharp.Stability.optimal`](formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](PATHS.txt#L1625) |
+| 143 | Gain error | [`Sharp.Stability.normalized`](formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](PATHS.txt#L1635) |
+| 144–146 | Four-visit solution | [`Sharp.Rod.fields`](formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](PATHS.txt#L1576) |
+| 147 | Signals and totals | [`Sharp.Rod.table`](formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](PATHS.txt#L1589) |
+| 148 | One-rod floor | [`Sharp.Rod.obstruction`](formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](PATHS.txt#L1600) |
+| 149 | Optimal orientation | [`Sharp.Rod.attains`](formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](PATHS.txt#L1617) |
 
 From `verification`, inspect one route at a time. The first follows the static proof. The second checks the counterexample after optimization. The last command recomputes the coordinate identities independently.
 
@@ -71,19 +124,19 @@ The [symbolic check](sharp_checks.py) covers area and volume Jacobians, mass cur
 
 ## Checking Part II
 
-Start with the measurement assumptions on pages 36–42, then pages 48, 56 and 59. Appendices B.4–B.5 reproduce the static and moving proofs. The paper uses fixed revisions of the [source](https://github.com/beiyu252/papers/commit/e9792573447c3a8f91d0c865d3018624ddf43a16) and [run records](https://github.com/beiyu252/papers/commit/51794b963219ffd52fa39c1e5107b387c9c4a5c9).
+Start with the measurement assumptions on pages 36–42, then pages 48, 56 and 59. Appendices B.4–B.5 reproduce the static and moving proofs. The paper uses fixed revisions of the [source](https://github.com/beiyu252/papers/commit/a97184e52f0bb7c60bd2a2df2f80421de73680d2) and [run records](https://github.com/beiyu252/papers/commit/32485ad2380e9f1d8de715f257891e615dc33306).
 
 | Question | Entry point | Inputs to inspect |
 | --- | --- | --- |
-| Are both terms defined independently? | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [scales](PATHS.txt#L145) | Signed means, second moments, cross moments and the subgroup of invariant scores. Neither optimum need be attained. |
-| Closed quantum evolution | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [paths](PATHS.txt#L151) | Unitary transport of both preparations, possibly different for every pair of epochs. The [fixed-reference test](PATHS.txt#L171) also requires a same-dimension completely positive trace-preserving channel. |
-| Gravity and matter | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [classical](PATHS.txt#L159) · [joint](PATHS.txt#L166) | Preparation measures on physical solutions and measurable equivalences to complete records. Reversibility needs physical support. General well-posedness of the Einstein equations is outside this formalization. |
-| Static energy | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 paths](PATHS.txt#L188) | Cluster data, common proper radial labels and fixed squared radius. Equality of energies is a conclusion. |
-| Spatial ends and fixed surfaces | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [divergence](PATHS.txt#L212) | An integral bounded without the scale factor allows infinite energy. Fixed families require regular collars, specified measures and meaningful derivatives. |
-| Deformation | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [two settings](PATHS.txt#L227) · [nonspherical dilation](PATHS.txt#L254) | Stored reference geometry, current stretches and their derivatives. The criterion for a second outer limit starts from a finite first limit. |
-| Collisionless bounds | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 paths](PATHS.txt#L270) | Particle matching and weights, the mass shell, the time geodesic equation and the normal field constraint at both epochs. |
-| Closed counterexample | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 paths](PATHS.txt#L301) · [sharp error](PATHS.txt#L334) | Conserved labels have arbitrary type. All current intrinsic distances and the expansion sign agree at both events. |
-| Calibration limits | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [pressure test](PATHS.txt#L218) | Two local curvature readings agree at zero radial pressure. The mixed peak tests ambiguity of extension. |
+| Are both terms defined independently? | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [scales](PATHS.txt#L226) | Signed means, second moments, cross moments and the subgroup of invariant scores. Neither optimum need be attained. |
+| Closed quantum evolution | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [paths](PATHS.txt#L232) | Unitary transport of both preparations, possibly different for every pair of epochs. The [fixed-reference test](PATHS.txt#L252) also requires a same-dimension completely positive trace-preserving channel. |
+| Gravity and matter | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [classical](PATHS.txt#L240) · [joint](PATHS.txt#L247) | Preparation measures on physical solutions and measurable equivalences to complete records. Reversibility needs physical support. General well-posedness of the Einstein equations is outside this formalization. |
+| Static energy | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 paths](PATHS.txt#L269) | Cluster data, common proper radial labels and fixed squared radius. Equality of energies is a conclusion. |
+| Spatial ends and fixed surfaces | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [divergence](PATHS.txt#L293) | An integral bounded without the scale factor allows infinite energy. Fixed families require regular collars, specified measures and meaningful derivatives. |
+| Deformation | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [two settings](PATHS.txt#L308) · [nonspherical dilation](PATHS.txt#L335) | Stored reference geometry, current stretches and their derivatives. The criterion for a second outer limit starts from a finite first limit. |
+| Collisionless bounds | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 paths](PATHS.txt#L351) | Particle matching and weights, the mass shell, the time geodesic equation and the normal field constraint at both epochs. |
+| Closed counterexample | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 paths](PATHS.txt#L382) · [sharp error](PATHS.txt#L415) | Conserved labels have arbitrary type. All current intrinsic distances and the expansion sign agree at both events. |
+| Calibration limits | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [pressure test](PATHS.txt#L299) | Two local curvature readings agree at zero radial pressure. The mixed peak tests ambiguity of extension. |
 
 ### The order of inference in Theorem 10
 
@@ -186,19 +239,19 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 ### Trace a proof
 
-Download and open the [bilingual proof guide](proof-map.html). It starts at Theorem 38 and traces the static total through surface conservation, readout inversion and local calibration. Change target to inspect the positive reference or identifiability. Underlined links open pinned sources. The reader and search work offline.
+Download and open the [bilingual proof guide](proof-map.html). It starts with the static result in Theorem 66. Follow the path through recovery, a positive reference and the independent surface calibration. The guide has 30 topics. Underlined links open pinned sources. Reading and search work offline.
 
-Paths displays 1,152 requested paths from 133 roots in [PATHS.txt](PATHS.txt). Exclusions displays the 120 checked groups from [Audit.lean](formal/Audit.lean), containing 636 entries including repeats across groups. Excluding a name cannot rule out an equivalent premise. Check the physical annotations against the paper and declaration types.
+Paths displays 1,734 requested paths from 214 roots in [PATHS.txt](PATHS.txt). Exclusions displays the 176 checked groups from [Audit.lean](formal/Audit.lean), containing 918 entries including repeats across groups. Excluding a name cannot rule out an equivalent premise. Check the physical annotations against the paper and declaration types.
 
 In this directory with Python 3.10 or later run `python proof_map.py --check` to compare the reader with the archive. Run `python proof_map.py` to regenerate it. Both commands process stored records. The Lean commands above perform the actual kernel replay and dependency traversal.
 
 ### Offline experiments
 
-Download [explore.html](explore.html) and open it locally. The first eight bilingual experiments cover a qubit swap, finite-scale cluster estimates, moving ends, closed slices, the four-outcome experiment, particle bounds, two events on one history and the pressure calibration test. In “One history”, reverse the epochs to reverse the mass gap. In “Static pressure”, vary the clock at a fixed station. Experiments 9–12 show the signed rate, shear, the exceptional speed at an unbounded end and filter order. Experiment 13 compares two-rod inversion with the geometric total. Experiment 14 compares two pairs of visits with a single fixed rod. The shear experiment now gives exact gaps for the original axis and optimization with both axes.
+Download [explore.html](explore.html) and open it locally. The first eight bilingual experiments cover a qubit swap, finite-scale cluster estimates, moving ends, closed slices, the four-outcome experiment, particle bounds, two events on one history and the pressure calibration test. In “One history”, reverse the epochs to reverse the mass gap. In “Static pressure”, vary the clock at a fixed station. Experiments 9–12 show the signed rate, shear, the exceptional speed at an unbounded end and filter order. Experiment 13 compares two-rod inversion with the geometric total. Experiment 14 compares two pairs of visits with a single fixed rod. The shear experiment now gives exact gaps for the original axis and optimization with both axes. Experiments 15–20 test isolation, the response threshold, gains, noise, quantum ambiguity and noncompact tails. Experiments 21–26 cover two sweeps, static geometry with evolving fields, a vacuum cusp, opposite shears, radius recovery and time derivatives.
 
-The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 63 regression tests.
+The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 77 regression tests. The tolerance applies to the selected values only. It provides no error bound for an entire plot.
 
-### Forty-eight applications of the public library
+### Seventy-seven applications of the public library
 
 [Applications.lean](Applications.lean) imports the built `SymmetryOrder` library. The first three checks use the same metric input type and instrument predicate as the article.
 
@@ -250,8 +303,37 @@ The page uses double precision and its own Simpson rule on log radius. It checks
 - [Perturbation across branches](Applications.lean#L465)
 - [Best stability coefficient](Applications.lean#L470)
 - [Gain stability](Applications.lean#L477)
+- [Linear response and recovery](Applications.lean#L490)
+- [Geometric budget failure](Applications.lean#L494)
+- [Finite-time tolerance](Applications.lean#L506)
+- [Delayed release](Applications.lean#L512)
+- [Pure shear gains](Applications.lean#L519)
+- [Six-setting collision](Applications.lean#L527)
+- [An extra reference measurement](Applications.lean#L532)
+- [Error saturation](Applications.lean#L537)
+- [Oblique cofactor projection](Applications.lean#L544)
+- [Two identical operator combinations](Applications.lean#L556)
+- [Quantum interval endpoints](Applications.lean#L565)
+- [Error floor for every estimator](Applications.lean#L571)
+- [Radius bound in general states](Applications.lean#L579)
+- [Ninefold vacuum gap](Applications.lean#L593)
+- [Failure of a tenfold guarantee](Applications.lean#L598)
+- [Two static sweeps](Applications.lean#L603)
+- [Transport at zero shear](Applications.lean#L609)
+- [No static lengths without dust in the model](Applications.lean#L613)
+- [Evolving electromagnetic field](Applications.lean#L631)
+- [Finite static total](Applications.lean#L641)
+- [Cusp in curved vacuum](Applications.lean#L649)
+- [Single-radius identification](Applications.lean#L656)
+- [Common reference with divergence](Applications.lean#L660)
+- [No vacuum plateau](Applications.lean#L675)
+- [Power at zero shear](Applications.lean#L680)
+- [Criterion on measured totals](Applications.lean#L684)
+- [Recovering an unknown radius](Applications.lean#L691)
+- [Two third-order inversions](Applications.lean#L697)
+- [A thousandfold gap](Applications.lean#L703)
 
-Both `python check_lean.py` and `python verify.py --check-files --lean` separately compile these applications and check all 48 names and their `#print axioms` outputs. These tests are outside the 332 modules and 7,818 replayed library declarations. The [run log](RESULTS.txt) lists them separately.
+Both `python check_lean.py` and `python verify.py --check-files --lean` separately compile these applications and check all 77 names and their `#print axioms` outputs. These tests are outside the 458 modules and 9,935 replayed library declarations. The [run log](RESULTS.txt) lists them separately.
 
 ### Kernel replay and axioms
 
@@ -260,15 +342,15 @@ The [entry module](formal/SymmetryOrder.lean) imports all branches. The [driver]
 [Audit.lean](formal/Audit.lean) reads project `.olean` files as data. In an environment containing only the external dependencies, it calls `Lean.Environment.replay` and checks the presence of every project declaration after replay. This uses Lean's own kernel and the pinned Mathlib library. There is no second independent kernel or new proof of Mathlib.
 
 - Local axioms and `unsafe` or `partial` declarations fail the audit. Transitive dependencies of proofs and definitions may use only `propext`, `Classical.choice` and `Quot.sound`. Any `sorryAx` fails the check.
-- Generated auxiliary theorems can share a name across imports. The auditor requires identical theorem records, including type and proof. When the same record already exists upstream, the local proof is replayed under a fresh name.
-- The audit follows types and proof terms from 133 principal declarations, checks 1,152 required paths and runs 120 separation checks. For example, the conservation premise must be independent of total energy, the common instrument limit and the tail bound. The metric theorem must be independent of the fixed-space proof. Gyroscope records cannot invoke the derived spin ratio or energy formula. These tests detect specific dependencies. Assessing the definitions and physical assumptions still requires reading the statements. The audit also checks that each sign proof omits the other sign proof and that the examples use neither as a premise. The audit also checks that the decoding formula omits the target total, the field equations omit the optimum and attainment omits the single-rod lower bound.
-- The recorded run covers 332 project modules and 7,818 declarations. The 5,559 theorem constants include compiler-generated auxiliary lemmas. The index has 637 entries citing 1,322 distinct declarations. The owner, name and line of every cited declaration are checked. These counts are not a count of independent scientific results.
-- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 2,097 inline and 442 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 447 citations to 399 distinct Lean locations. Twenty-two code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 179. The event speeds, mass gap, two-cap difference and sharp error are recomputed with rational arithmetic to detect identical transcription mistakes in both languages. Additional tests check the squared-speed criterion, directional decoder, compression coefficients and distinction between an exact difference and a lower bound. The full mathematical text of (169)–(219) is checked. Negative tests change coefficients, branches and signs.
+- Generated auxiliary theorems can share a name across imports. The auditor requires identical theorem records, including type and proof. When the same record already exists upstream, the local proof is replayed under a fresh name. A separate check rejects distinct internal names that collide after private names are converted to their public spelling.
+- The audit follows types and proof terms from 214 principal declarations, checks 1,734 required paths and runs 176 separation checks. For example, the conservation premise must be independent of total energy, the common instrument limit and the tail bound. The metric theorem must be independent of the fixed-space proof. Gyroscope records cannot invoke the derived spin ratio or energy formula. These tests detect specific dependencies. Assessing the definitions and physical assumptions still requires reading the statements. The audit also checks that each sign proof omits the other sign proof and that the examples use neither as a premise. The audit also checks that the decoding formula omits the target total, the field equations omit the optimum and attainment omits the single-rod lower bound.
+- The recorded run covers 458 project modules and 9,935 declarations. The 6,957 theorem constants include compiler-generated auxiliary lemmas. The index has 1,019 entries citing 1,852 distinct declarations. The owner, name and line of every cited declaration are checked. These counts are not a count of independent scientific results.
+- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 2,680 inline and 583 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 668 citations to 566 distinct Lean locations. Eighty-six code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 249. The event speeds, mass gap, two-cap difference and sharp error are recomputed with rational arithmetic to detect identical transcription mistakes in both languages. Additional tests check the squared-speed criterion, directional decoder, compression coefficients and distinction between an exact difference and a lower bound. The full mathematical text of (169)–(354) is checked. Negative tests change coefficients, branches and signs.
 
 ### Inspecting dependencies
 
-In `verification` request paths after kernel replay. See the [complete trace](PATHS.txt) or jump to the [metric theorem](PATHS.txt#L422), [gyroscope experiment](PATHS.txt#L368) or [sparse sampling](PATHS.txt#L339). The default shows the 20 paths for the metric theorem. The gyroscope theorem and the unsplit signal proof each have 18 paths. The sparse-scale theorem has 13. Select `--trace all` to print every path.
-Appendix D paths include the [size test](PATHS.txt#L599), [end balance](PATHS.txt#L652), [dilation speed](PATHS.txt#L673), [opposite bounds](PATHS.txt#L678), [explicit profiles](PATHS.txt#L696), [vacuum](PATHS.txt#L711), [equal radii](PATHS.txt#L727) and [flat radiation](PATHS.txt#L743).
+In `verification` request paths after kernel replay. See the [complete trace](PATHS.txt) or jump to the [metric theorem](PATHS.txt#L503), [gyroscope experiment](PATHS.txt#L449) or [sparse sampling](PATHS.txt#L420). The default shows the 20 paths for the metric theorem. The gyroscope theorem and the unsplit signal proof each have 18 paths. The sparse-scale theorem has 13. Select `--trace all` to print every path.
+Appendix D paths include the [size test](PATHS.txt#L680), [end balance](PATHS.txt#L733), [dilation speed](PATHS.txt#L754), [opposite bounds](PATHS.txt#L759), [explicit profiles](PATHS.txt#L777), [vacuum](PATHS.txt#L792), [equal radii](PATHS.txt#L808) and [flat radiation](PATHS.txt#L824).
 
 ```sh
 python check_lean.py --trace
@@ -281,19 +363,19 @@ An arrow leads from a declaration to a project declaration that it uses. The aud
 
 ### Regression tests
 
-Run `python -m unittest` in `verification` for 60 fast tests. The three kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 63 tests from `formal`.
+Run `python -m unittest` in `verification` for 73 fast tests. The four kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 77 tests from `formal`.
 
 ```sh
 lake env python ../test_check_lean.py --kernel
 ```
 
-The [test program](test_check_lean.py) compiles temporary examples containing a local axiom, an unsafe definition and an unfinished proof. The same auditor must reject each for the expected reason. These examples stay outside the formal project. See the [test run](TESTS.txt).
+The [test program](test_check_lean.py) compiles temporary examples containing a local axiom, an unsafe definition, an unfinished proof and a pair of private names that collide. The same auditor must reject each for the expected reason. These examples stay outside the formal project. See the [test run](TESTS.txt).
 
 ## Independent algebra and numerical checks
 
-By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 25 files covering three formats per language and nineteen shared figures, reads nine printed numerical values in both versions of Appendix A and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
+By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 34 files covering three formats per language and twenty-eight shared figures, reads nine printed numerical values in both versions of Appendix A and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
 
-Five supplements run in separate processes with independent group and scalar counts. With `--check-files`, the driver compares the reports line by line, checks Appendix C and rebuilds [Figures 6–8](prediction_plots.py), [Figures 9–15](rate_plots.py), [Figures 16–18](sharp_plots.py) and [Figure 19](size_plot.py) from the formulas for a bytewise comparison.
+Six supplements run in separate processes with independent group and scalar counts. With `--check-files`, the driver compares the reports line by line, checks Appendix C and rebuilds [Figures 6–8](prediction_plots.py), [Figures 9–15](rate_plots.py), [Figures 16–18](sharp_plots.py), [Figures 19–27](directional_plots.py) and [Figure 28](size_plot.py) from the formulas for a bytewise comparison.
 
 | Material | Check |
 | --- | --- |
@@ -307,6 +389,7 @@ Five supplements run in separate processes with independent group and scalar cou
 | [Part II](prediction_checks.py) | [13 groups, 86 exact residuals](PREDICTION.txt) for dual optimizations, noncommuting preparations, surface motion, redshift, the scalar solution and pressure calibration |
 | [Part III](rate_checks.py) | [32 groups, 194 exact residuals](RATE.txt) covering rate experiments, geometry, matter equations, forecasting errors, filtering and sweep optimization |
 | [Two rates](sharp_checks.py) | [27 groups, 130 exact residuals](SHARP.txt) for separators, curvature comparison, inversion errors and the single-rod optimum |
+| [Part IV](directional_checks.py) | [36 groups, 341 exact residuals](DIRECTIONAL.txt) for branching, shear, quantum bounds, surface contractions, coupled field equations and inversion of proper-time data |
 
 The numerical run uses 42 decimal digits of working precision. The two finite-cluster grids are compared at an absolute tolerance of $10^{-18}$, the logarithmic integrals at $10^{-24}$. Printed values retain ten decimal places with half a final digit allowed. Agreement between computations supplies no rigorous quadrature error enclosure.
 

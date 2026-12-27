@@ -24,7 +24,7 @@ p{margin:0}
 #intro{font-size:1rem;max-width:79ch}
 nav{display:grid;grid-template-columns:repeat(4,1fr);margin:1.4rem 0 1rem;gap:5px}
 nav button{display:flex;overflow-wrap:anywhere;align-items:center;gap:10px;padding:.8rem 1rem;border-color:transparent;border-radius:7px;font-weight:650;font-size:1rem;text-align:left}
-nav button:before{flex-shrink:0;content:attr(data-id);font:normal .82rem/1.2 ui-monospace,monospace;color:var(--teal)}
+#cases button:before{flex-shrink:0;content:attr(data-id);font:normal .82rem/1.2 ui-monospace,monospace;color:var(--teal)}
 nav [aria-pressed=true]{background:var(--ink);color:white}
 nav [aria-pressed=true]:before{color:#a4e6d8}
 .panel{display:grid;grid-template-columns:minmax(272px,32%) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
@@ -78,6 +78,20 @@ summary{cursor:pointer;color:var(--teal);font-weight:640}
  nav button{font-size:.84rem;padding:.55rem .39rem}nav button:before{font-size:.71rem}
  #intro{font-size:.9rem}#values b{font-size:clamp(.70rem,3.45vw,1.03rem)}#legend{font-size:.77rem}
  .ctl label{font-size:.78rem}.ctl output{font-size:.89rem}.controls{gap:.47rem .92rem}}
+#sections{margin-bottom:.36rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#sections button{padding:.6rem .8rem;justify-content:center;border-color:#b9cbc6;font-size:.92rem;text-align:center}
+#sections button:before{content:none}
+#cases{margin:.55rem 0 1rem}
+#cases button{padding:.53rem .72rem}
+#reading{display:flex;align-items:center;gap:.7rem 1.45rem;flex-wrap:wrap;margin:1.4rem 0 .75rem;font-size:.94rem}
+#reading a{color:var(--teal);text-underline-offset:.2em}
+#reading a:focus-visible{outline:3px solid #c57132;outline-offset:4px}
+@media(max-width:720px){
+ #sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #sections button,#cases button{padding:.49rem .42rem;font-size:.82rem}
+ #reading{font-size:.86rem}
+}
+@media print{#reading{display:none}}
 @media print{html{background:white}button,nav,input,#presets,.ticks{display:none!important}.panel{break-inside:avoid}main{width:100%}.controls{gap:.6rem}}
 </style>
 </head>
@@ -89,6 +103,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:640}
 </header>
 <h1 id="question"></h1>
 <p id="intro"></p>
+<nav id="sections"></nav>
 <nav id="cases"></nav>
 <section class="panel" aria-labelledby="question">
  <div class="controls">
@@ -116,6 +131,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:640}
 </section>
 <div class="note"><p id="result"></p><p id="scope"></p></div>
 <details id="details"><summary id="how"></summary><p id="method"></p><p class="muted" id="checks"></p></details>
+<div id="reading"><a id="paper" target="_blank" rel="noopener"></a><a id="trace" target="_blank" rel="noopener"></a><a id="mark"></a></div>
 <p class="foot" id="foot"></p>
 <noscript>请启用本地脚本来计算示例。Enable JavaScript to use the local examples.</noscript>
 </main>
@@ -240,7 +256,98 @@ const Model=(()=>{
     const risk=Math.max(left,right), r=(1-L)/3;
     return {A,B,left,right,risk,r,error:risk*e*e};
   }
-  return {rods,single,qubit,cluster,estimate,moving,closed,analyzer,kinetic,cycle,pressure,rate,shear,endMass,order};
+  function release(t,lag) {
+    const left=Math.max(t,0)**4,right=Math.max(t-lag,0)**4;
+    return {left,right,gap:left-right,total:t>0&&lag>0 ? .5 : 0};
+  }
+  function budget(p,n){
+    let partial=0,harmonic=0,squares=0;
+    for(let k=1;k<=n;k++){
+      partial+=k**(-p);harmonic+=1/k;squares+=1/(k*k);
+    }
+    return {partial,harmonic,squares};
+  }
+  function strain(t,z){
+    const u=t+z,v=t-2*z,d=t*t+.8*z*z;
+    const S=.5/(1+d),O=d*S;
+    return {u,v,d,S,O,I:S+O};
+  }
+  function noisy(e,i){
+    // The last coordinate is zero in both readings.
+    function samples(e){
+      const b=.1+3*e;
+      const offsets=[0,1,2,3,4,5];
+      const distance=(j,sign=1)=>offsets.reduce((s,k)=>
+        s+((k===5?0:b)-(k===j?sign:0))**2/6,0);
+      const read=(j,m=1)=>i/(1+distance(j,m)),base=read(-1);
+      const restored=offsets.map(j=>(1+6*(i/base-i/read(j)))/2);
+      const own=1/(3*(1/read(0)+1/read(0,-1)-2/base));
+      return {base,restored,own,center:read(0)};
+    }
+    const a=samples(e),b=samples(-e),v=a.restored.map((t,j)=>t-b.restored[j]);
+    const norm2=1.25*v.reduce((s,t)=>s+t*t,0)-v.reduce((s,t)=>s+t,0)**2/8;
+    return {first:a.base,second:b.base,norm2,own:a.own,x:a.restored[0],y:b.restored[0]};
+  }
+  function interval(k,q){
+    const d=k*q,u2=(45*q+12*d)/32,v2=(45*q-20*d)/32;
+    return {d,u2,v2,S:1/(1+q),error:Math.abs(d+.75*q),radius:3*q};
+  }
+  function tails(log,a){
+    const x=10**log,n=a*x**3/(1+x*x);
+    const P=n/Math.sqrt(1+x*x),L=n/(1+Math.log1p(x*x));
+    return {P,L,lp:Math.log10(1+P),ll:Math.log10(1+L)};
+  }
+  function sweeps(turn,speed){
+    const a=Math.max(0,Math.sin(PI*turn)),sphere=1+speed**2,hopf=(PI/2)**1.5*sphere;
+    return {sphere,hopf,s:sphere*a**3,h:hopf*a**1.5};
+  }
+  function standing(turn,phase){
+    const angle=PI*(turn/2+phase),amp=Math.sqrt(3)/2;
+    const e=amp*Math.sin(angle),b=amp*Math.cos(angle),density=(e*e+b*b)/2;
+    return {e,b,density,E:PI**1.5/16};
+  }
+  function crossing(s,G){
+    const psi=4*(1-s)*(1+4*s+s*s)/(1+s*s)**3;
+    const curvature=4*(1-3*s-3*s*s+s**3)/(1+s*s)**3;
+    const f=(1+2*s-s*s)**.75*psi/(4*G);
+    return {psi,curvature,f,E:Math.abs(f)};
+  }
+  function paired(r,R){
+    const T=(r-1/r)/2,z=(r+1/r)/2,b=-1/r;
+    return {T,z,mean:1/(1+R*R*(T*T+.8*z*z)),
+            u:1/(1+(R*r)**2),v:1/(1+(R*b)**2),ratio:r*r};
+  }
+  function radiusTest(r,a){
+    const t=(r-1/r)/(2*a),z=(r+1/r)/(2*a),u=t*t;
+    const q=u+.8*z*z,f=-t*(11*q-9*u),g=(15*q*q+186*q*u-189*u*u)/2;
+    const m=31*q/63,delta=Math.sqrt(Math.max(0,m*m+(15*q*q-2*g)/189));
+    const roots=[m-delta,m+delta];
+    const valid=roots.filter(k=>k>=-1e-12*q&&9*k<5*q);
+    const residual=k=>Math.abs(k*(11*q-9*k)**2-f*f)/q**3;
+    const pick=valid.sort((l,h)=>residual(l)-residual(h))[0];
+    return {q,f,g,small:roots[0]/q,large:roots[1]/q,limit:5/9,count:valid.length,
+            choice:pick/q,recovered:2/Math.sqrt(5*q-9*pick)};
+  }
+  // Integrate ds/dτ = 1/N directly; P2 is fixed by the common low orders.
+  function temporal(r,ms){
+    if(ms===0)return {q:29/16,rest:(r===2?-94879:-158879)/768};
+    const L=1/Math.sqrt(1+r*r),mu=((1+r*r)**2/4-1+r*r)/(2*r);
+    const f=x=>(1+2*mu*x-x*x)/(1+x*x),rate=x=>2*Math.sqrt(f(x))/L;
+    const t=ms/1000,n=Math.ceil(Math.abs(ms)*12),h=t/n;
+    let s=r;
+    for(let j=0;j<n;j++){
+      const v=rate(s),w=rate(s+h*v/2),x=rate(s+h*w/2),y=rate(s+h*x);
+      s+=h*(v+2*w+2*x+y)/6;
+    }
+    const u=rate(s)*s/(1+s*s),v=(2*mu-2*s-2*s*f(s))/((1+s*s)*L*Math.sqrt(f(s)));
+    const q=((2*u+v)/3)**2+.8*((u-v)/3)**2;
+    return {q,rest:(q-29/16+357*t/32-11463*t*t/256)/t**3};
+  }
+  function timePair(ms,R){
+    const a=temporal(2,ms),b=temporal(-.5,ms),rr=R*R;
+    return {q:rr*a.q,p:rr*b.q,first:rr*a.rest,second:rr*b.rest};
+  }
+  return {release,budget,strain,noisy,interval,tails,sweeps,standing,crossing,paired,radiusTest,timePair,rods,single,qubit,cluster,estimate,moving,closed,analyzer,kinetic,cycle,pressure,rate,shear,endMass,order};
 })();
 // Check displayed examples against the high-precision appendix and exact special cases.
 function examplesAgree() {
@@ -323,6 +430,34 @@ function examplesAgree() {
     same(t.risk,Math.max(...labels.map(x=>(Math.max(...span(x))-Math.min(...span(x)))/2)));
     good=good && t.risk+1e-12>=star.risk;
   }
+  same(Model.release(.5,.25).left,1/16);
+  same(Model.release(0,.25).total,0);
+  same(Model.release(.01,.25).total,.5);
+  same(Model.release(.5,0).total,0);
+  for(const n of [1,5,70,128]){
+    same(Model.budget(1,n).partial,Model.budget(2,n).harmonic);
+    same(Model.budget(2,n).partial,Model.budget(1,n).squares);
+  }
+  for(const v of [-1,0,.7,2])for(const z of [-1.5,0,1.5]){
+    const d=Model.strain(v,z);
+    same(d.I,.5);same(d.d,((2*d.u+d.v)**2+2*(2*d.u**2+d.v**2))/15);
+  }
+  for(const e of [0,.01,.05,.15,.3])for(const r of [.1,.25,.5]){
+    const d=Model.noisy(e,r);same(d.norm2,112.5*e*e);same(d.own,r);
+    same(d.x-d.y,6*e);
+  }
+  for(const k of [-3.75,-1,-.75,0,2.25]){
+    const d=Model.interval(k,.7);same(d.u2-d.v2,d.d);same((20*d.u2/3+4*d.v2)/15,.7);
+  }
+  same(Model.tails(0,1).P,1/(2*Math.SQRT2));
+  same(Model.tails(0,1).L,1/(2*(1+Math.log(2))));
+  same(Model.sweeps(.5,1).s,2);same(Model.sweeps(.5,1).h,2*(PI/2)**1.5);
+  for(const turn of [0,.5,2,4])same(Model.standing(turn,.3).density,3/8);
+  same(Model.crossing(1,1).E,0);same(Model.crossing(1,1).curvature,-2);
+  same(Model.paired(2,1).mean,16/45);same(Model.paired(2,1).ratio,4);
+  same(Model.radiusTest(6,1).count,2);same(Model.radiusTest(6,1).q,1289/80);
+  for(const r of [1,2,3,5,6])for(const a of [.5,1,1.5,2])same(Model.radiusTest(r,a).recovered,a);
+  same(Model.timePair(0,1).first-Model.timePair(0,1).second,500/6);
   return good;
 }
 const examplesOK=examplesAgree();
@@ -330,7 +465,7 @@ const examplesOK=examplesAgree();
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let lang=0, scene=12;
+let lang=0, scene=16;
 const T=(zh,en)=>lang?en:zh;
 const colors=['#006e66','#ae501e','#133145'];
 const fmt=(n,k=4)=>Math.abs(n)<0.5*10**(-k)?(0).toFixed(k):n.toFixed(k).replace('-','−');
@@ -344,7 +479,7 @@ function makeButton(text,fn){
 }
 function draw({xmin,xmax,ymin,ymax,xt,yt,series,names,current,values,labels,second}){
   const small=$('chart').clientWidth<500,w=small?374:710,h=small?278:302;
-  const l=small?35:48,r=w-(small?19:28),u=17,d=h-36;
+  const l=small?(scene===25?46:35):48,r=w-(small?19:28),u=17,d=h-36;
   const X=v=>l+(r-l)*(v-xmin)/(xmax-xmin),Y=v=>d-(d-u)*(v-ymin)/(ymax-ymin);
   const line=(x,y,x2,y2,stroke,extra='')=>'<line x1="'+x+'" x2="'+x2+'" y1="'+y+'" y2="'+y2+'" stroke="'+stroke+'" '+extra+'/>';
   const text=(x,y,label,end='middle')=>'<text x="'+x+'" y="'+y+'" fill="#506674" text-anchor="'+end+'">'+label+'</text>';
@@ -384,7 +519,10 @@ function series(lo,hi,f,n=180){
   return Array.from({length:n+1},(_,i)=>{const x=lo+(hi-lo)*i/n; return [x,f(x)]});
 }
 const ticks=(values,suffix='')=>values.map(v=>[v,String(v)+suffix]);
-const initial=[[60,1],[1,2],[2,.45],[.5,1],[30,1],[2,.8],[0,1],[1,60],[1,1],[90,.005],[4,1.25],[.5,1],[1.5,.01],[.075,.001]];
+const newReference=(s,n)=>'§'+s+'  ·  '+T('第 '+n+' 页','p. '+n);
+const initial=[[60,1],[1,2],[2,.45],[.5,1],[30,1],[2,.8],[0,1],[1,60],[1,1],[90,.005],[4,1.25],[.5,1],[1.5,.01],[.075,.001],
+  [.6,.4],[64,1.5],[1,0],[.1,.5],[-.75,1],[4,1],
+  [.5,0],[1,0],[1,1],[2,1],[6,1],[0,1]];
 const state=initial.map(s=>s.slice());
 let profile=null;
 function choose(i){
@@ -392,7 +530,7 @@ function choose(i){
   const cases=[
     [T('量子交换','Quantum swap'),T('同一观测量如何分出称与序？','Can one observable resolve both components?'),
       T('比较同一量子比特的两种制备。群平均只包含恒等操作与相位翻转。','Compare two preparations of a qubit. Average over the identity and the phase flip.'),
-      'D.1  ·  '+T('第 171 页','p. 171'),'S + O = Tr(ρ²) = (1 + r²)/2',
+      'D.1  ·  '+T('第 241 页','p. 241'),'S + O = Tr(ρ²) = (1 + r²)/2',
       [T('旋转角 θ','Rotation θ'),0,180,1,v=>v+'°'],[T('布洛赫矢量长度 r','Bloch length r'),0,1,.01,v=>fmt(v,2)],
       [['0°',0,1],['90°',90,1],['180°',180,1],[T('最大混合','Maximally mixed'),90,0]],
       T('无量纲读数','Dimensionless'),T('分量与总量随旋转角的变化','Components and total vs rotation'),
@@ -400,7 +538,7 @@ function choose(i){
       T('ρ = (I + r sin θ X + r cos θ Z)/2，X、Z 是泡利矩阵。测两份独立同态样品的交换算符，得到总量。只对第二份随机施加相位翻转再测，得 S = (1 + r² cos²θ)/2。两次期望作差得到 O。能级比较取 H = Δ |1⟩⟨1|，仅比较不同制备，未给出固定 H 的孤立演化。','Use ρ = (I + r sin θ X + r cos θ Z)/2 with Pauli X and Z. The swap mean on two independent copies gives the total. Flip the phase of the second copy with probability one half for S = (1 + r² cos²θ)/2. The difference gives O. The comparison uses H = Δ |1⟩⟨1| across preparations. It does not specify isolated evolution under that fixed H.')],
     [T('静态星团','Static cluster'),T('有限探测长度能读出多少引力能量？','How close is a finite probe to the gravitational mass?'),
       T('把探测长度和物体尺寸分开。实线是由称序总读数得到的估计，目标值含引力结合修正。','Separate probe length from physical size. The solid curve uses the summed structural signal. The target includes gravitational binding.'),
-      '§15.3 · A.1  ·  '+T('第 23、152 页','pp. 23, 152'),'E = C<sub>G</sub> lim<sub>s→∞</sub> s D(s) = a / 16',
+      '§15.3 · A.1  ·  '+T('第 23、198 页','pp. 23, 198'),'E = C<sub>G</sub> lim<sub>s→∞</sub> s D(s) = a / 16',
       [T('星团尺度 a','Cluster size a'),.5,2.5,.05,v=>fmt(v,2)],[T('探测长度 s','Probe length s'),0,8,.05,uLabel],
       [['s/a = 10²',1,2],['10⁴',1,4],['10⁸',1,8],[T('尺度加倍','Double size'),2,2]],
       'G = 1',T('能量估计与极限之比，横轴为 s/a','Estimated / limiting mass vs s/a'),
@@ -408,7 +546,7 @@ function choose(i){
       T('取附录 A.1 的 m(r) = (a/16) x³/(1 + x²)³ᐟ²，x = r/a。对 log x 在 −22 至 38 上用 2,400 个等分区间作辛普森积分。C_G = 3/(2√2 π²)，探测长度滑块为对数刻度。极限由解析证明给出。有限长度的估计可能高于极限。','Use Appendix A.1 with m(r) = (a/16) x³/(1 + x²)³ᐟ² and x = r/a. Simpson integration uses 2,400 intervals in log x from −22 to 38. C_G = 3/(2√2 π²). The probe slider is logarithmic. The limit is analytic. The finite estimate can overshoot it.')],
     [T('整体伸缩','Moving end'),T('零质量是否意味着空间静止？','Does a zero mass imply a fixed size?'),
       T('固定 a(t) = t。改变参数 b 可选择不同空间剖面，每个剖面都以相同速度伸展。','Set a(t) = t. Vary b to select another spatial profile at the same expansion speed.'),
-      'D.6 – D.7.2  ·  '+T('第 176 至 179 页','pp. 176–179'),'E(t) = 3bt / G',
+      'D.6 – D.7.2  ·  '+T('第 246 至 249 页','pp. 246–249'),'E(t) = 3bt / G',
       [T('固有时间 t','Proper time t'),.5,4,.05,v=>fmt(v,2)],[T('剖面参数 b','Profile b'),-1,1,.05,v=>fmt(v,2)],
       [['b = −1',2,-1],['b = 0',2,0],['b = 1',2,1]],
       'G = 1 · x = 2',T('端质量随固有时间 t 的变化','End mass vs proper time t'),
@@ -416,7 +554,7 @@ function choose(i){
       T('y = exp(−x)，f = 1/y − y/4 + b y²。球质量 m = tf(1 + f² − fₓ²)/(2G)。取足够大的 x，径向条件等价于 b ≤ 0，切向条件等价于 b ≥ 0。两者同时成立时极限为零，尺度速度仍为 1。图中有限球取 x = 2。','With y = exp(−x), set f = 1/y − y/4 + b y². Sphere mass is m = tf(1 + f² − fₓ²)/(2G). Far out, the radial bound requires b ≤ 0 and the tangential bound requires b ≥ 0. When both hold, the limit is zero while the scale speed is one. The finite sphere is at x = 2.')],
     [T('闭合宇宙','Closed slices'),T('空间读数相同，能量是否相同？','Do identical spatial readings determine energy?'),
       T('比较同一最大半径 L 的尘埃与辐射宇宙。取相同的当前半径，两种空间读数逐尺度相同。','Compare closed dust and radiation universes with the same maximum radius L. At equal current radii their intrinsic signals agree at every probe length.'),
-      'D.9 – D.10  ·  '+T('第 181 至 182 页','pp. 181–182'),'J = π³/√2,　D<sub>O</sub> = 0',
+      'D.9 – D.10  ·  '+T('第 251 至 252 页','pp. 251–252'),'J = π³/√2,　D<sub>O</sub> = 0',
       [T('半径 a/L','Radius a/L'),.25,1,.01,v=>fmt(v,2)],[T('探测长度 s/L','Probe s/L'),.1,2,.01,v=>fmt(v,2)],
       [['a/L = ¼',.25,1],['½',.5,1],['1',1,1]],
       'G = L = 1',T('归一化物质能量，横轴为 a/L','Normalised matter energy vs a/L'),
@@ -504,22 +642,141 @@ function choose(i){
       'ρ = 1',T('各对 h 的半间距随 λ 变化，较大者决定最优误差','Half-gap in h per pair versus λ. The larger controls the error.'),
       T('实验允许完整瞬时形状、固定标签和一根标尺。不使用时间戳或其他方向。改变方向会重新构造历史。','Inputs are the full instantaneous shape, a fixed tag and one rod. No time stamp or other directions. The history changes with orientation.'),
       T('每对的最小最大误差是两项真值差的一半。λ = 0 时两对读数也重合，用四个真值的极差之半。λ = 3/40 时两条曲线同高并使较大者最小。','Each pair has minimax error equal to half its gap. At λ = 0 all readings coincide, so use half the full range. At λ = 3/40 the curves meet and the larger value is minimized.')]
+,
+    [T('相同过去','Shared past'),T('没有外源，为什么过去仍可能相同？','How can histories share a past without an external input?'),
+     T('让第一个场在零时刻离开静止解，另一个场延迟 δ。两者遵循相同的标量与引力方程。','Release one field at time zero and the other after a delay δ. Both obey the same scalar and gravitational equations.'),
+     newReference(56,152),'φ<sub>b</sub>(t) = max(t − b, 0)⁴',
+     [T('时间 t','Time t'),-.4,1.2,.01,v=>fmt(v,2)],[T('延迟 δ','Delay δ'),0,.8,.01,v=>fmt(v,2)],
+     [[T('相同过去','Same past'),-.2,.4],[T('分叉点','Release'),0,.4],[T('已分开','Separated'),.6,.4],[T('同一条解','Same path'),1,0]],
+     T('两点制备','Two point preparations'),T('标量场随时间的变化','Scalar fields against time'),
+     T('比较的是两个过去记录上的点制备。给出完整未来将改变可用数据。','The point preparations refer to past records. Providing the full future changes the data.'),
+     T('空间为紧致三环面。两条解在较早释放时刻以前有相同的场和度规。力在起点没有局部线性响应界。只要延迟为正，任一正时刻的记录都可区分。','Space is a compact three-torus. Both solutions share the fields and metric through the first release. The force lacks a local linear bound there. For positive delay the records separate at every positive time.')],
+    [T('响应阈值','Response bound'),T('内部耦合要受到怎样的限制？','How strong may the internal couplings be?'),
+     T('给第 k 层的响应一个幂次上界。观察逐层时间估计中倒数的累加。','Give level k a power-law budget. Inspect the reciprocal sum in the propagation estimate.'),
+     newReference(57,156),'w<sub>k</sub> = (k + 1)ᵖ<br>H<sub>n</sub> = Σ<sub>k&lt;n</sub> 1 / w<sub>k</sub>',
+     [T('层数 n','Levels n'),1,128,1,String],[T('指数 p','Exponent p'),1,2,.01,v=>fmt(v,2)],
+     [[T('线性','Linear'),128,1],['p = 1.05',128,1.05],['p = 1.5',64,1.5],[T('平方','Quadratic'),128,2]],
+     T('层数从一开始','Count from one'),T('有限项倒数和与两个参照','Finite sums and two references'),
+     T('收敛只意味着允许反例，不能据此断定某个指定系统已丧失信息。','Convergence permits counterexamples. It does not imply loss in a particular system.'),
+     T('内部方程、场的归一化、切片可测性与历史生成均按正文。图只到 128 层。无穷级数的分界由p 级数判别给出，恢复的充要阈值由定理 54 证明。','Use the field, normalization, slice and generation conditions of the paper. The plot stops at 128 levels. The p-series test classifies the infinite sum. Theorem 54 proves sharpness for recovery.')],
+    [T('剪切与称序','Shear gains'),T('平均伸缩为零时，剪切能改变两个分量吗？','Can shear shift both gains at zero mean rate?'),
+     T('取主速率 T + z、T + z、T − 2z。固定正参照 I = 1/2，分别改变平均伸缩与带符号剪切。','Set principal rates T + z, T + z and T − 2z. Vary mean strain and signed shear at fixed positive reference I = 1/2.'),
+     newReference(60,162),'D = T² + 4z² / 5<br>S = I / (1 + D),　O = DS',
+     [T('剪切参数 z','Shear z'),-2,2,.02,v=>fmt(v,2)],[T('平均速率 T','Mean rate T'),-1,1,.02,v=>fmt(v,2)],
+     [[T('全静止','At rest'),0,0],[T('纯剪切','Pure shear'),1,0],[T('反向','Reversed'),-1,0],[T('各向同性','Isotropic'),0,1]],
+     'I = 1/2',T('零偏置下两项增益与总量','Zero-offset gains and their sum'),
+     T('这里比较同一正参照下的局部实验。改变滑块不指定一条物理解。跨时使用同一参照需检验历史可辨识性。','These are local experiments at common reference. Moving the sliders does not specify a trajectory. Test identification before transporting the reference across time.'),
+     T('先以共同模板对六个方向等权取平均，再优化预测器。无偏置两项都只依赖 z 的平方，因此不能分辨 z 与 −z。','Average the loss over six directions with a shared template before optimizing. Both unbiased gains see z squared, leaving a sign ambiguity.')],
+    [T('标定误差','Calibration'),T('七次测量的误差界真的能取等吗？','Can seven measurements attain the error bound?'),
+     T('两组真实张量的前五个轴线读数分别为 1/10 ± 3ε，第六项为零。调节标定后距离平方的最大误差。','The first five readings of two real tensors are 1/10 ± 3ε. The last is zero. Vary the maximum error in calibrated squared distances.'),
+     newReference('60.5',164),'‖ΔK‖² = (225/2) ε²',
+     [T('距离平方误差 ε','Squared-distance error ε'),0,.3,.001,v=>fmt(v,3)],[T('正参照 i','Reference i'),.1,.5,.01,v=>fmt(v,2)],
+     [['ε = 0',0,.5],['ε = 0.01',.01,.5],['ε = 0.1',.1,.5],[T('弱信号','Weak signal'),.1,.1]],
+     T('七组偏置','Seven offsets'),T('两组零偏置对称增益随 ε 的变化','Zero-offset symmetry gains vs ε'),
+     T('误差约束施加在 i/S − 1 上。直接控制原始增益误差需要另一个条件数。','The error bound acts on i/S − 1. Bounds on raw gain errors require a separate conditioning analysis.'),
+     T('对每组实际生成七个增益并反演坐标。记两组解码坐标差为 v，张量差的范数平方为 5Σv²/4 − (Σv)²/8。再用一个反向偏置复算 i。','Generate seven gains and invert their coordinates. With coordinate difference v the squared tensor error is 5Σv²/4 − (Σv)²/8. One extra opposite offset independently recovers i.')],
+    [T('量子区间','Quantum range'),T('知道全部偏置，仍有多大不确定性？','How much ambiguity survives every offset?'),
+     T('让平面曲率项 d 在一个二能级模型中移动。相同 q 下全部经典偏置的读数保持相同。','Vary the plane curvature term d in a two-level model. At fixed q every classical offset retains identical readings.'),
+     newReference('62.4',170),'−15q/4 ≤ d ≤ 9q/4<br>d = u² − v²',
+     ['d / q',-3.75,2.25,.05,v=>fmt(v,2)],[T('二阶矩 q','Second moment q'),.1,1,.01,v=>fmt(v,2)],
+     [[T('左端点','Lower'),-3.75,1],[T('中点','Center'),-.75,1],[T('右端点','Upper'),2.25,1]],
+     T('中心化曲线族','Centered curves'),T('实现同一曲线的系数与中点误差','Realizing coefficients and midpoint error'),
+     T('图中给出同一观测曲线的一族实现。三组额外测量先组合算符再取二次量，可以恢复 d。','This family realizes one observed curve. Three further measurements combine operators before taking moments to recover d.'),
+     T('式（271）给出 u² 与 v²，均非负。每一组偏置的对称增益除以参照都是 1/(1+q+Q(c))。中点估计为 −3q/4，两端误差均为 3q。','Equation (271) gives nonnegative u² and v². The relative symmetry gain at offset c is 1/(1+q+Q(c)). The midpoint −3q/4 errs by 3q at both ends.')],
+    [T('空间尾部','Spatial tails'),T('同一守恒参照能否保证空间收敛？','Does a conserved reference ensure convergence at infinity?'),
+     T('两个静态星团的时间方向增益相同。测量面积半径 R 处的空间梯度，比较球质量的增长。','Two static clusters have identical temporal gains. Measure spatial gradients at areal radius R and compare the growth of sphere masses.'),
+     newReference(70,187),'16Gm = a x³ / [(1+x²) h(x)]<br>x = R / a',
+     ['R / a',-2,8,.05,uLabel],[T('尺度 a','Scale a'),.5,2,.05,v=>fmt(v,2)],
+     [['R = a',0,1],['10² a',2,1],['10⁴ a',4,1],['10⁸ a',8,1]],
+     T('固定单位','Fixed units'),T('log₁₀(1 + 16Gm) 对 log₁₀(R/a)','log₁₀(1 + 16Gm) vs log₁₀(R/a)'),
+     T('图只显示有限半径。无穷远的结论另由解析极限和变差定理给出。','The plot stops at finite radius. Limits and the variation theorem establish the asymptotics.'),
+     T('P 取 h = √(1+x²)，L 取 h = 1 + log(1+x²)。前者 16Gm 趋于 a，后者约按 a x/(2 log x) 增长。两者均有空间伸缩率为零的固定度规。','P uses h = √(1+x²) and L uses h = 1 + log(1+x²). For P, 16Gm approaches a. For L it grows as a x/(2 log x). Both have fixed spatial metrics and zero strain rates.')],
+    [T('两种扫描','Two sweeps'),T('同一个闭宇宙能读出两个不同总量吗？','Can two sweeps assign different totals to one closed universe?'),
+     T('在同一个单位圆三球上比较测地球面和霍普夫环面。改变共同的尺度速度，不改变覆盖规则。','Compare geodesic spheres and Hopf tori on one unit round three-sphere. Vary their common scale speed while keeping both coverage rules fixed.'),
+     newReference('64.3',174),'E<sub>H</sub> / E<sub>S</sub> = (π/2)³ᐟ²',
+     ['u / π',0,1,.01,v=>fmt(v,2)],[T('尺度速度 v','Scale speed v'),-1,1,.01,v=>fmt(v,2)],
+     [[T('首端','Start'),0,0],[T('静止中点','Rest, peak'),.5,0],[T('非零速率','Moving'),.5,1],[T('末端','End'),1,1]],
+     'a = 1',T('剖面 2Gm 随扫描进度 u/π 的变化','Profiles 2Gm vs sweep position u/π'),
+     T('整体量取剖面总变差。两条曲线的端点都为零，局部标定相同，整体结果仍取决于允许的曲面。','Totals use profile variation. Endpoints vanish and local calibration agrees. Admissible surfaces still affect the total.'),
+     T('球面剖面为 (1+v²) sin³u，环面剖面为 (π/2)³ᐟ²(1+v²) sin³ᐟ²u。二者均先升后降。下方给出完整扫描的总量乘 G。','Profiles are (1+v²) sin³u and (π/2)³ᐟ²(1+v²) sin³ᐟ²u. Both rise and fall once. Values below report G times each whole-sweep total.')],
+    [T('静态闭宇宙','Static cosmos'),T('电磁场变化时，含引力总量为何不变？','Why can the gravitational total stay fixed as fields evolve?'),
+     T('取 a = 2、b = 1。空间各方向的长度固定，电磁场在同一时钟下旋转。调节时间和制备相位。','Fix a = 2 and b = 1. All spatial lengths stay fixed as the electromagnetic field rotates. Adjust time and preparation phase.'),
+     newReference(69,185),'E = A sin(t/2 + c)<br>B = A cos(t/2 + c)　·　A = √3/2',
+     ['t / π',0,4,.01,v=>fmt(v,2)],['c / π',0,2,.01,v=>fmt(v,2)],
+     [['t = 0',0,0],['t = π',1,0],['t = 2π',2,0],[T('反相','Opposite'),0,1]],
+     'G = 1',T('电磁场与含引力总量随 t/π 的变化','Electromagnetic fields and total vs t/π'),
+     T('常数线是规定的霍普夫总量。改变相位是在选择不同的初始电磁场，几何及应力相同。','The constant line is the specified Hopf total. Changing phase selects different initial fields with the same stress and geometry.'),
+     T('两主速率为零，W = (E²+B²)/2 = 3/8，L = 1/8，Λ = 7/16。曲面质量的总变差为 π³ᐟ²/16。没有使用场本身的时间平移不变性。','Both principal rates vanish. W = (E²+B²)/2 = 3/8, L = 1/8 and Λ = 7/16. Surface mass variation is π³ᐟ²/16. Time independence of the fields is unnecessary.')],
+    [T('真空零点','Vacuum zero'),T('含引力总量为零，时空一定平直吗？','Must spacetime be flat at zero total?'),
+     T('在 Taub 真空区取 L = μ = 1。沿时间坐标 s 穿过 1。检查带符号量变号时总量的尖点。','Take L = μ = 1 in a Taub region. Pass through coordinate s = 1 and inspect the cusp as the signed quantity changes sign.'),
+     newReference('66.4',180),'F = R₀³ Ψ/G　·　E<sub>H</sub> = |F|',
+     ['s',0,2,.01,v=>fmt(v,2)],[T('引力常数 G','Gravity G'),.5,2,.05,v=>fmt(v,2)],
+     [['s = 0',0,1],['s = 0.9',.9,1],[T('零点','Zero'),1,1],['s = 1.1',1.1,1]],
+     'L = μ = 1',T('带符号与绝对读数，单位 4π³ᐟ²','Signed and absolute readings in units of 4π³ᐟ²'),
+     T('虚线与实线在 F 为正时重合。另一个曲率分量 R(T,X,Y,Z) 在零点为 −2。每条曲线的 G 为常数。','Curves overlap for positive F. A separate curvature component R(T,X,Y,Z) equals −2 at the zero. G stays constant on each curve.'),
+     T('Ψ = 4(1−s)(1+4s+s²)/(1+s²)³，R₀³ = π³ᐟ²(1+2s−s²)³ᐟ⁴。这里的 s 是局部坐标。无须把坐标时间当作固有时间。','Ψ = 4(1−s)(1+4s+s²)/(1+s²)³ and R₀³ = π³ᐟ²(1+2s−s²)³ᐟ⁴. The local coordinate s need not be proper time.')],
+    [T('相反剪切','Vacuum twins'),T('两条历史的称序读数相同，总量能差多少？','How different can totals be at identical unbiased gains?'),
+     T('比较水平速率 r 与 −1/r 的两支真空解。两边都在单位圆切片测量，并使用相同的制备对。','Compare vacuum histories with horizontal rates r and −1/r. Both are measured on unit round slices with the same preparations.'),
+     newReference('66.3',179),'S₀ / I = 1 / [1 + R²(T² + 4z²/5)]<br>E₁ / E₂ = r²',
+     ['r',1,6,.05,v=>fmt(v,2)],[T('参考长度 R','Reference R'),.25,2,.05,v=>fmt(v,2)],
+     [['r = 1',1,1],[T('四倍差','Fourfold'),2,1],[T('九倍差','Ninefold'),3,1],['r = 6',6,1]],
+     'a = b = 1',T('共同零偏置增益与水平补测，均除以 I','Shared unbiased gain and horizontal taps, divided by I'),
+     T('任意 R 下两支都有相同零偏置曲线。水平补测增加了方向资料。滑块 r 改变比较的解对。','Both histories have the same unbiased curve for every R. The additional horizontal tap keeps directional data. The r slider selects a pair of solutions.'),
+     T('T = (r−1/r)/2，z = ±(r+1/r)/2。水平补测读出 1/(1+R²U²)。式（305）给出两支的总量比。即使只比较单个时刻也没有统一的近似倍数。','T = (r−1/r)/2 and z = ±(r+1/r)/2. The horizontal tap reads 1/(1+R²U²). Equation (305) gives the total ratio. No uniform factor works even at a single event.')],
+    [T('半径反演','Solve radius'),T('两个候选半径怎样选？','Which candidate gives the radius?'),
+     T('用 r 和半径 a 生成圆真空事件，再只用标量记录到二阶的数据求解。图中显示两个候选的 u/q。','Generate round vacuum data with r and radius a, then invert using only scalar data through order two. The chart shows both candidate ratios u/q.'),
+     newReference('72.3',193),'189u² − 186qu + 2g − 15q² = 0<br>u(11q−9u)² = f²',
+     ['r',1,6,.05,v=>fmt(v,2)],[T('物理半径 a','Radius a'),.5,2,.05,v=>fmt(v,2)],
+     [[T('零均值','Zero mean'),1,1],['r = 2',2,1],[T('两根均正','Two candidates'),6,1],[T('半径加倍','Double radius'),6,2]],
+     'a = b',T('两个候选 u/q 与严格上界 5/9','Two candidate ratios u/q and the strict bound 5/9'),
+     T('满足正性并不总能定根。恢复步骤使用 f² 检验，输入应是精确的固有时间导数。','Positivity can leave a choice. Inversion also checks f² and requires exact proper-time derivatives.'),
+     T('生成时用 T = (r−1/r)/(2a) 和 z = (r+1/r)/(2a)。反演时限制 0 ≤ u < 5q/9，比较一阶导数平方的残差，最后用 2/√(5q−9u) 恢复 a。','Generate with T = (r−1/r)/(2a) and z = (r+1/r)/(2a). During inversion impose 0 ≤ u < 5q/9, compare squared first derivative residuals and return 2/√(5q−9u).')],
+    [T('三阶差','Third order'),T('哪一个时间导数能辨认剪切符号？','Which derivative identifies the shear sign?'),
+     T('用同一固有时钟比较 r = 2 和 −1/2。减掉共同的二次多项式，再除以时间立方。','Compare r = 2 and −1/2 on one proper clock. Subtract the common quadratic and divide by time cubed.'),
+     newReference('72.8',195),'Q<sub>R</sub> = R² Q<br>R² (Q − P₂) / τ³ → R² Q⁽³⁾(0) / 6',
+     ['1000 τ',-55,55,1,String],[T('参考长度 R','Reference R'),.5,1,.01,v=>fmt(v,2)],
+     [['τ = −0.04',-40,1],[T('圆切片','Round slice'),0,1],['τ = 0.04',40,1],[T('标尺减半','Half length'),0,.5]],
+     'a(0) = b(0) = 1',T('扣除二阶趋势后的两条曲线，对 1000 τ','Remainders after quadratic subtraction vs 1000 τ'),
+     T('零点用精确三阶系数。其余点用数值积分。缩短参考长度会改变信号振幅，标定后的几何不变。','The origin uses exact cubic coefficients. Other points use numerical integration. Shortening the reference length changes the signal amplitude but leaves calibrated geometry fixed.'),
+     T('分别对两支求解 ds/dτ = 1/N，使用四阶龙格–库塔法。P₂ = 29/16 − 357τ/32 + 11463τ²/256。R = 1 时两个极限相差 500/6。三阶反演的证明另用精确方程。','Integrate ds/dτ = 1/N on each branch by fourth-order Runge–Kutta. P₂ = 29/16 − 357τ/32 + 11463τ²/256. At R = 1 the limits differ by 500/6. The inversion proof uses exact equations.')]
   ];
   const [_,question,intro,ref,formula,x,y,presets,units,axis,scope,method]=cases[i];
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=question+' · '+T('称序守恒','Symmetry and order');
-  write('brand',T('称序守恒　/　十四组实验　4.1','SYMMETRY & ORDER   /   4.1'));
+  write('brand',T('称序守恒　/　二十六组实验　5.0','SYMMETRY & ORDER   /   5.0'));
   write('language',T('English','中文'));
+  const groups=[
+    [14,19,16,T('隔离与方向','Isolation and strain')],
+    [20,25,23,T('引力与时间','Gravity and time')],
+    [0,7,0,T('制备与质量','States and mass')],
+    [8,13,12,T('速率与反演','Rates and inversion')]];
+  const selected=groups.findIndex(([start,stop])=>start<=i&&i<=stop);
+  $('sections').setAttribute('aria-label',T('实验主题','Topics'));
+  $('sections').replaceChildren(...groups.map(([,,target,title],j)=>{
+    const tab=makeButton(title,()=>{choose(target);$('sections').children[j].focus({preventScroll:true})});
+    tab.setAttribute('aria-pressed',String(j===selected));return tab;
+  }));
+  const [begin,stop]=groups[selected];
   $('cases').setAttribute('aria-label',T('选择示例','Choose an example'));
-  $('cases').replaceChildren(...cases.map((c,j)=>{
-    const b=makeButton(c[0],()=>{choose(j);$('cases').children[j].focus({preventScroll:true})});
+  $('cases').replaceChildren(...cases.slice(begin,stop+1).map((c,k)=>{
+    const j=begin+k,b=makeButton(c[0],()=>{choose(j);$('cases').children[k].focus({preventScroll:true})});
     b.dataset.id=String(j+1).padStart(2,'0');b.setAttribute('aria-pressed',String(i===j));return b;
   }));
+  const proofs=['Branch.isolated_pair','Response.real_test','Axes.shear_gain','Axes.saturation',
+    'Filtered.Twin.exact_range','Outer.compare','Hopf.two_totals','Berger.Matter.Standing.realized',
+    'Taub.crossing','Taub.two_histories','Berger.Trace.found','Taub.optimal'];
+  const pages=[241,23,246,251,46,56,57,62,65,88,113,101,138,144,152,156,162,164,170,187,174,185,180,179,193,195];
+  $('paper').href=(lang?'../paper.en.pdf':'../paper.pdf')+'#page='+pages[i];
+  write('paper',T('论文第 '+pages[i]+' 页','Paper p. '+pages[i])+' ↗');
+  $('trace').href='proof-map.html#'+(lang?'en':'zh')+'/path/'+(i>=14?'Directional.'+proofs[i-14]:'');
+  write('trace',(i>=14?T('本例证明路径','Proof for this case'):T('证明导读','Proof guide'))+' ↗');
+  $('mark').href='#'+(lang?'en':'zh')+'/'+(i+1);
+  write('mark',T('本例链接','Case link'));
   for(const [id,text] of Object.entries({question,intro,ref,units,axis,scope,method})) write(id,text);
   $('formula').innerHTML=formula;
   write('reset',T('重置本例','Reset case'));
   write('how',T('计算方法和适用条件','Methods and assumptions'));
-  write('checks',examplesOK?T('附录 A.1 数值及十二组特例自检通过，绝对误差阈值 10⁻¹⁰。','Appendix A.1 values and sample cases passed the local check at absolute tolerance 10⁻¹⁰.'):T('计算检查失败，请参照论文核实。','Numerical check failed. Refer to the paper.'));
+  write('checks',examplesOK?T('附录 A.1 数值及所列特例自检通过，绝对误差阈值 10⁻¹⁰。','Appendix A.1 values and sample cases passed the local check at absolute tolerance 10⁻¹⁰.'):T('计算检查失败，请参照论文核实。','Numerical check failed. Refer to the paper.'));
   if(!examplesOK)$('details').open=true;
   write('foot',T('《称序守恒、引力质量与空间尺度》配套示例　·　曲线为数值演示。证明和适用条件见正文与 Lean 源码。','Companion to the symmetry–order preprint. These plots illustrate calculations. See the paper and Lean sources for proofs and assumptions.'));
   for(const [j,[label,min,max,step,display]] of [x,y].entries()){
@@ -663,7 +920,7 @@ function plot(i,a,b){
       a===1?T('剪切为零。两种扫描的总量相同。','Zero shear. Both sweeps give the same total.'):
       a>1?T('转轴取得较小值。反转两个速率不改变这个结果。','The perpendicular axis wins. Reversing both rates leaves this unchanged.'):
       T('原极轴取得较小值。反转两个速率不改变这个结果。','The original axis wins. Reversing both rates leaves this unchanged.'));
-  } else {
+  } else if(i===13){
     const t=Model.single(a,b);
     draw({xmin:-2,xmax:1,ymin:0,ymax:8,
       xt:ticks([-2,-1.5,-1,-.5,0,.5,1]),yt:[0,2,4,6,8],
@@ -673,6 +930,112 @@ function plot(i,a,b){
     write('caption','G ℛ = '+sci(t.error)+'   ·   r = '+fmt(t.r,6)+T(' （赤道）',' (equator)'));
     const note=a===0?T('四个信号都相同。','All four signals agree.'): Math.abs(a-.075)<1e-9?T('两项误差相等，达到最小值。','The errors agree at the optimum.'):a>.075?T('第一对给出较大的误差。','The first pair controls the error.'):T('第二对给出较大的误差。','The second pair controls the error.');
     write('result',note+T(' 全方向下界为 4329/3200 = 1.3528125。',' The uniform floor is 4329/3200 = 1.3528125.'));
+  } else if(i===14){
+    const d=Model.release(a,b);
+    draw({xmin:-.4,xmax:1.2,ymin:0,ymax:2.2,xt:ticks([-.4,0,.4,.8,1.2]),yt:[0,.5,1,1.5,2],
+      series:['left','right'].map(k=>series(-.4,1.2,x=>Model.release(x,b)[k],192)),
+      names:['φ₀','φδ'],current:a,values:[d.left,d.right],
+      labels:[['φ₀',fmt(d.left)],['φδ',fmt(d.right)],['S + O',d.total?'1/2':'0']]});
+    write('caption','Δφ = '+sci(d.gap));
+    write('result',b===0?T('两条解完全重合。','Both solutions coincide.'):a<=0?
+      T('过去相同，两种记录给出的增益和为零。','The past records agree. Their gain sum vanishes.'):
+      T('现在可以区分两个历史，增益和升至 1/2。','The two histories are now distinguishable. Total gain rises to 1/2.'));
+  } else if(i===15){
+    const d=Model.budget(b,a);
+    draw({xmin:1,xmax:128,ymin:0,ymax:5.6,xt:ticks([1,32,64,96,128]),yt:[0,1,2,3,4,5],
+      series:['partial','harmonic','squares'].map(k=>series(1,128,x=>Model.budget(b,Math.round(x))[k],127)),
+      names:['p = '+fmt(b,2),'p = 1','p = 2'],current:a,values:[d.partial,d.harmonic,d.squares],
+      labels:[['n',a],['Hₙ',fmt(d.partial)],['Hₙ / 4',fmt(d.partial/4)]]});
+    write('caption',T('每层预算为 wₖ，相应时间估计为 1/(4wₖ)。','Each budget wₖ contributes 1/(4wₖ) to the time estimate.'));
+    write('result',b===1?T('调和级数发散，所有满足这些条件的演化都可恢复。','The harmonic sum diverges. All dynamics meeting these conditions permit recovery.'):
+      T('p > 1，倒数和收敛。该组上界不足以对所有演化保证恢复。','With p > 1 the reciprocal sum converges. This budget cannot guarantee recovery for every evolution.'));
+  } else if(i===16){
+    const d=Model.strain(b,a);
+    draw({xmin:-2,xmax:2,ymin:0,ymax:.55,xt:ticks([-2,-1,0,1,2]),yt:[0,.1,.2,.3,.4,.5],
+      series:['S','O','I'].map(k=>series(-2,2,z=>Model.strain(b,z)[k])),
+      names:['S','O','S + O'],current:a,values:[d.S,d.O,d.I],
+      labels:[['S',fmt(d.S)],['O',fmt(d.O)],['S + O',fmt(d.I)]]});
+    write('caption','U = '+fmt(d.u,2)+'　·　V = '+fmt(d.v,2)+'　·　D = '+fmt(d.d));
+    write('result',a===0&&b===0?T('全部方向静止，有序通道为零。','All rates vanish. The order channel reads zero.'):
+      b===0?T('平均伸缩为零，只有剪切贡献有序增益。','At zero mean rate, shear alone supplies the order gain.'):
+      T('反转非零剪切保持两项读数，但会改变方向速率。','Reversing nonzero shear preserves the gains while changing directional rates.'));
+  } else if(i===17){
+    const d=Model.noisy(a,b);
+    draw({xmin:0,xmax:.3,ymin:0,ymax:.53,xt:ticks([0,.05,.1,.15,.2,.25,.3]),yt:[0,.1,.2,.3,.4,.5],
+      series:['first','second'].map(k=>series(0,.3,x=>Model.noisy(x,b)[k])),
+      names:['S₊','S₋'],current:a,values:[d.first,d.second],
+      labels:[['‖ΔK‖²',fmt(d.norm2,5)],['112.5 ε²',fmt(112.5*a*a,5)],[T('复算 i','Inferred i'),fmt(d.own,3)]]});
+    write('caption',T('解码得到前五项均为 ','First five decoded values are ')+fmt(d.x,3)+T(' 与 ',' and ')+fmt(d.y,3));
+    write('result',T('两组实际增益反演的范数平方恰好达到误差上界。','Inverting both sets of actual gains attains the exact squared error bound.'));
+  } else if(i===18){
+    const d=Model.interval(a,b);
+    draw({xmin:-3.75,xmax:2.25,ymin:0,ymax:4,xt:ticks([-3.75,-2,-.75,1,2.25]),yt:[0,1,2,3,4],
+      series:['u2','v2','error'].map(k=>series(-3.75,2.25,x=>Model.interval(x,b)[k])),
+      names:['u²','v²',T('误差','Error')],current:a,values:[d.u2,d.v2,d.error],
+      labels:[['S₀ / I',fmt(d.S)],['d',fmt(d.d)],[T('误差','Error'),fmt(d.error)]]});
+    write('caption',T('可达区间 ','Range ')+'['+fmt(-3.75*b,3)+', '+fmt(2.25*b,3)+']　·　3q = '+fmt(d.radius,3));
+    write('result',T('固定 q 移动第一个滑块。读数曲线不变，d 从负变正。','Hold q fixed and vary the first slider. The gain curve stays fixed as d changes sign.'));
+  } else if(i===19){
+    const d=Model.tails(a,b);
+    draw({xmin:-2,xmax:8,ymin:0,ymax:7,xt:ticks([-2,0,2,4,6,8]),yt:[0,1,2,3,4,5,6,7],
+      series:['lp','ll'].map(k=>series(-2,8,x=>Model.tails(x,b)[k])),
+      names:['P','L'],current:a,values:[d.lp,d.ll],
+      labels:[['16Gmₚ',sci(d.P)],['16Gmʟ',sci(d.L)],['S₀ / I','1']]});
+    write('caption','R/a = '+uLabel(a)+'　·　16GEₚ = '+fmt(b,2)+'　·　16GEʟ = ∞');
+    write('result',T('共同的时间方向读数没有给出空间质量的可积上界。','The common temporal gains supply no integrable bound on the mass tail.'));
+  } else if(i===20){
+    const d=Model.sweeps(a,b);
+    draw({xmin:0,xmax:1,ymin:0,ymax:4.15,xt:ticks([0,.25,.5,.75,1]),yt:[0,1,2,3,4],
+      series:['s','h'].map(k=>series(0,1,x=>Model.sweeps(x,b)[k])),
+      names:[T('球面','Spheres'),T('环面','Tori')],current:a,values:[d.s,d.h],
+      labels:[['GEₛ',fmt(d.sphere)],['GEₕ',fmt(d.hopf)],['Eₕ / Eₛ',fmt(d.hopf/d.sphere)]]});
+    write('caption','2Gmₛ = '+fmt(d.s)+'　·　2Gmₕ = '+fmt(d.h));
+    write('result',T('同一时刻、同一几何和同一局部规则，两种覆盖给出不同的总量。','One instant, one geometry and one local rule give different totals under the two coverage choices.'));
+  } else if(i===21){
+    const d=Model.standing(a,b);
+    draw({xmin:0,xmax:4,ymin:-1,ymax:1,xt:ticks([0,1,2,3,4]),yt:[-1,-.5,0,.5,1],
+      series:['e','b','E'].map(k=>series(0,4,x=>Model.standing(x,b)[k],240)),
+      names:[T('电','Electric'),T('磁','Magnetic'),'Eₕ'],current:a,values:[d.e,d.b,d.E],
+      labels:[['W',fmt(d.density)],['Eₕ',fmt(d.E,6)],['S + O','1/2']]});
+    write('caption','E = '+fmt(d.e)+'　·　B = '+fmt(d.b)+'　·　U = V = 0');
+    write('result',T('状态在变。空间尺度、物质密度和规定的含引力总量都保持不变。','The state evolves at fixed lengths, densities and specified gravitational total.'));
+  } else if(i===22){
+    const d=Model.crossing(a,b);
+    draw({xmin:0,xmax:2,ymin:-3.5,ymax:3.5,xt:ticks([0,.5,1,1.5,2]),yt:[-3,-2,-1,0,1,2,3],
+      series:['f','E'].map(k=>series(0,2,x=>Model.crossing(x,b)[k],240)),
+      names:['F','|F|'],current:a,values:[d.f,d.E],
+      labels:[['Ψ',fmt(d.psi)],['R(T,X,Y,Z)',fmt(d.curvature)],['Eₕ / 4π³ᐟ²',fmt(d.E)]]});
+    write('caption','F / 4π³ᐟ² = '+fmt(d.f,5));
+    write('result',a===1?T('此处总量为零，另一个曲率分量为 −2，时空不平直。','Here the total vanishes. Curvature −2 rules out flatness.'):
+      T('在 s = 1 处总量有尖点。零点两侧带符号量的符号相反。','The total has a cusp at s = 1. The signed reading changes sign there.'));
+  } else if(i===23){
+    const d=Model.paired(a,b);
+    draw({xmin:1,xmax:6,ymin:0,ymax:1.04,xt:ticks([1,2,3,4,5,6]),yt:[0,.25,.5,.75,1],
+      series:['mean','u','v'].map(k=>series(1,6,x=>Model.paired(x,b)[k],200)),
+      names:['S₀ / I',T('水平 1','Tap 1'),T('水平 2','Tap 2')],current:a,values:[d.mean,d.u,d.v],
+      labels:[['S₀ / I',fmt(d.mean)],['O₀ / I',fmt(1-d.mean)],['E₁ / E₂',fmt(d.ratio,3)]]});
+    write('caption','T = '+fmt(d.T)+'　·　z = ±'+fmt(d.z)+'　·　I = 1/2');
+    write('result',a===1?T('两支真值在 r = 1 时相等，但剪切符号仍相反。','At r = 1 the totals agree even though shear signs differ.'):
+      T('两支均值相同，无偏置两项相同。总量比为 ','Both mean rates and unbiased gains agree. The ratio of totals is ')+fmt(d.ratio,4)+T('。','.'));
+  } else if(i===24){
+    const d=Model.radiusTest(a,b);
+    draw({xmin:1,xmax:6,ymin:0,ymax:1.02,xt:ticks([1,2,3,4,5,6]),yt:[0,.25,.5,.75,1],
+      series:['small','large','limit'].map(k=>series(1,6,x=>Model.radiusTest(x,b)[k],400)),
+      names:['u₋ / q','u₊ / q','5/9'],current:a,values:[d.small,d.large,d.limit],
+      labels:[['q',fmt(d.q,4)],['u / q',fmt(d.choice,5)],[T('反演 a','Recovered a'),fmt(d.recovered,4)]]});
+    write('caption','f = '+fmt(d.f,3)+'　·　g = '+fmt(d.g,3));
+    write('result',d.count===2?T('两根都满足正性。只有一根还符合一阶导数。','Both roots pass positivity. Only one fits the first derivative.'):
+      T('正性已选出一根。一阶导数给出独立的相容性检验。','Positivity already selects a root. The first derivative checks consistency.'));
+  } else if(i===25){
+    const d=Model.timePair(a,b);
+    const grid=Array.from({length:111},(_,k)=>[k-55,Model.timePair(k-55,b)]);
+    draw({xmin:-55,xmax:55,ymin:-278,ymax:0,xt:ticks([-55,-30,0,30,55]),yt:[-250,-200,-150,-100,-50,0],
+      series:['first','second'].map(k=>grid.map(([x,y])=>[x,y[k]])),
+      names:['r = 2','r = −1/2'],current:a,values:[d.first,d.second],
+      labels:[['Q₁,R',fmt(d.q,6)],['Q₂,R',fmt(d.p,6)],[T('余项差','Gap'),fmt(d.first-d.second,4)]]});
+    write('caption',T('三阶导数差（零时刻）','Third derivative gap at zero')+' = '+fmt(500*b*b,4));
+    write('result',a===0?T('二阶内无法区分。三阶系数的差给出剪切符号的信息。','Data through order two coincide. The third-order difference reveals the shear sign.'):
+      T('两条记录在零点附近非常接近。扣除共同的二阶项后可看到分叉。','The records nearly coincide near zero. Removing the common quadratic reveals the separation.'));
   }
 }
 $('language').addEventListener('click',()=>{lang=1-lang;choose(scene)});
@@ -681,7 +1044,14 @@ window.addEventListener('resize',()=>{
   clearTimeout(resizeTimer);
   resizeTimer=setTimeout(()=>plot(scene,...state[scene]),100);
 });
-choose(scene);
+function openExample(){
+  const [language,num]=location.hash.slice(1).split('/');
+  if(language==='en'||language==='zh')lang=Number(language==='en');
+  const next=Number(num)-1;
+  choose(Number.isInteger(next)&&next>=0&&next<initial.length?next:16);
+}
+window.addEventListener('hashchange',openExample);
+openExample();
 </script>
 </body>
 </html>

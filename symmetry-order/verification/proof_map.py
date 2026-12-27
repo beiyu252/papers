@@ -23,6 +23,190 @@ def ensure(ok: bool, message: str) -> None:
         raise ValueError(message)
 
 
+TOPICS = [
+    [
+        "Directional.Branch.isolated_pair",
+        "Directional.Branch.identical",
+        "隔离的反例",
+        "Branching",
+        "§56 · 152",
+        "无外源的两条标量引力解先完全相同，再分开。只看相同的过去，任何能够区分后来记录的忠实增益都无法始终守恒。",
+        "Two source-free scalar gravity solutions share a past and then separate. Any faithful gain based on the past and capable of telling the later records apart must change.",
+    ],
+    [
+        "Directional.Response.real_test",
+        "Directional.Response.Binary.escaped",
+        "响应阈值",
+        "Threshold",
+        "§57 · 156",
+        "逐层限制内部耦合。倒数和发散保证差异不能从无穷深处传入。若收敛，二点代数已允许一个反例。阈值针对上界容许的全部演化。",
+        "Bound the couplings level by level. Divergence of the reciprocal sum prevents a difference arriving from infinity. Convergence permits a two-point example. This is a uniform test over the allowed dynamics.",
+    ],
+    [
+        "Directional.Response.Network.full",
+        "Directional.Response.propagate",
+        "辨识历史",
+        "Histories",
+        "§58 · 157",
+        "以切片可测代数的闭包取商，把无输入方程变成差异的逐层估计。这一步给出稠密性，再用连续性分辨全部历史态。",
+        "Pass to the quotient by the closed observable space on one slice. The zero-input equations bound successive errors. Density then identifies all history states by continuity.",
+    ],
+    [
+        "Directional.Axes.shear_gain",
+        "Rate.pair_mean",
+        "称序分解",
+        "Two gains",
+        "§60 · 162",
+        "六条正二十面体轴线均匀采样。一次共同模板和一次残差预测分别给出两项增益。剪切与平均伸缩共同决定它们的比。跨时守恒另需历史辨识。",
+        "Sample six icosahedral axes uniformly. A shared template and a residual prediction give the two gains. Mean rate and shear fix their ratio. Persistence also requires identification.",
+    ],
+    [
+        "Directional.Axes.seven",
+        "Directional.Axes.inverse",
+        "七组读数",
+        "Seven settings",
+        "§60.3 · 163",
+        "用先前保存的正参照把对称增益换成距离平方。零偏置和六个坐标偏置确定全部六个张量分量。若没有参照，再加一个相反偏置。",
+        "A saved positive reference converts symmetry gains to squared distances. Zero and six coordinate offsets determine the tensor. Without a reference add an opposite offset.",
+    ],
+    [
+        "Directional.Survey.closed_system",
+        "Directional.Survey.stationary",
+        "静态守恒",
+        "Static total",
+        "§61 · 166",
+        "内部耦合与隔离给出称序守恒，传递正参照。各方向长度固定使伸缩为零。还需要同一空间几何、独立曲面标定和固定扫描族。此处允许无穷总量。",
+        "Isolation and the response bound transport a positive reference. Fixed lengths make all rates vanish. Retain the geometry, independent surface calibration and a fixed sweep family. This theorem allows infinite totals.",
+    ],
+    [
+        "Directional.Survey.from_rods",
+        "Directional.Axes.all_lengths",
+        "实际标尺",
+        "Rod readings",
+        "§61.3 · 166",
+        "测量方向长度的对数导数。标尺须有固定标记、可微度规、正时间换算因子及正交标架。分解切平面曲率后才能积分到总量。",
+        "Measure logarithmic length rates. Rods require fixed labels, a differentiable metric, positive lapse and orthonormal frames. Resolve tangential curvature before integrating.",
+    ],
+    [
+        "Directional.Filtered.Twin.minimax",
+        "Directional.Filtered.Twin.reach",
+        "量子歧义",
+        "Quantum range",
+        "§62.4 · 170",
+        "全部经典偏置也不能解出一般量子平面曲率。在中心化曲线族上，区间两端均可实现，中点的最坏误差恰为三倍二阶矩。",
+        "All classical offsets can leave quantum plane curvature unresolved. In the centered family both endpoints are attained and the midpoint error is exactly three times the second moment.",
+    ],
+    [
+        "Directional.Filtered.chain",
+        "Directional.Filtered.decode",
+        "量子补测",
+        "Quantum taps",
+        "§63.3 · 172",
+        "先把方向算符作三个线性组合，再分别测量。滤波权重须为正。这里核对的是给定算符与标定规则下的读数。",
+        "Combine direction operators in three ways before measurement. Filter weights must be positive. The result concerns the specified operators and calibration.",
+    ],
+    [
+        "Directional.Response.Network",
+        "",
+        "检查前提",
+        "Check premises",
+        "§58 · 157",
+        "查看内部耦合的登记表是否调用了可辨识性、称序律或总量结论。排除清单只检验指定名称，仍需人工审查假设的含义。",
+        "Inspect the network definition for selected dependencies on identifiability, the law or the total. Exclusion checks test names. Review the meaning of each premise separately.",
+    ],
+    [
+        "Directional.Hopf.two_totals",
+        "Directional.Hopf.factor_gt",
+        "两种总量",
+        "Two sweeps",
+        "§64 · 174",
+        "同一圆三球上，两种扫描得到严格不同的有限正值。局部质量标定还不能唯一选择如何覆盖整个空间。",
+        "Two sweeps on a common round three-sphere give strictly different positive finite totals. Local mass calibration leaves a choice of global coverage.",
+    ],
+    [
+        "Directional.Taub.no_factor",
+        "Directional.Taub.ratio",
+        "真空简并",
+        "Vacuum twins",
+        "§66 · 179",
+        "单位圆切片上，相反剪切的两支共享全部无偏置曲线，真值之比却可任意大。一个水平方向的补测可在该族中恢复总量。",
+        "At a unit round slice two opposite shears agree in all unbiased readings. Their totals can have arbitrarily large ratio. A horizontal measurement suffices in this family.",
+    ],
+    [
+        "Directional.Berger.Matter.Path.forecast",
+        "Directional.Berger.Matter.Path.transport",
+        "尺度变化",
+        "Transport",
+        "§68 · 183",
+        "两个方向尺度和主速率决定瞬时几何。跨时预报还需剪切、尘埃和电磁场沿轨道的积分。先输运有符号量，最后取绝对值。",
+        "Two lengths and principal rates fix instantaneous geometry. Transport integrates shear, dust and electromagnetic sources along the orbit. Take the absolute value at the end.",
+    ],
+    [
+        "Directional.Berger.Matter.Laboratory.full",
+        "Directional.Berger.Matter.Path.reduce",
+        "完整推导",
+        "Coupled system",
+        "§68.2 · 184",
+        "从几何和无源电磁分量方程出发，以六个量确定轨道。制备对给出正参照，霍普夫扫描给出含引力总量。空间固定时证明正性、有限性与守恒。",
+        "Start from geometry and the source-free Maxwell equations. Six values fix the orbit. A preparation pair supplies the reference. The Hopf total is positive, finite and conserved at spatial rest.",
+    ],
+    [
+        "Directional.Berger.Matter.Standing.realized",
+        "Directional.Berger.Matter.Standing.moving",
+        "静态闭宇宙",
+        "Static example",
+        "§69 · 186",
+        "两尺度固定的闭宇宙里，电场导数可以非零。两条场历史的应力完全相同。分别保留电场和磁场才能检验这里的历史辨识。",
+        "In a closed universe the electric field changes while both lengths stay fixed. Two field histories have identical stress. Record electric and magnetic fields separately to test identification.",
+    ],
+    [
+        "Directional.Outer.compare",
+        "Radial.LogStar.infinite_metric",
+        "非紧星团",
+        "Spatial infinity",
+        "§70 · 187",
+        "同一有限半径的测量能区分两条星团历史。两者共用正的称序参照和相同的伸缩读数，一个总量有限，另一个发散。",
+        "Measurements at a finite radius separate two cluster histories. They share the positive reference and strain data. One total is finite and the other diverges.",
+    ],
+    [
+        "Directional.Berger.Matter.Laboratory.power_test",
+        "Directional.Berger.Output.test",
+        "功率判据",
+        "Power test",
+        "§71 · 189",
+        "开区间上，仪器总量恒定当且仅当功率式在整个区间为零。证明处理了有符号曲率过零的情形。",
+        "On an open interval the measured total is constant exactly when power vanishes everywhere. The proof includes zeros of the signed curvature.",
+    ],
+    [
+        "Directional.Berger.Ensemble.drift",
+        "Directional.Berger.Output.maximum",
+        "真空变化",
+        "Vacuum drift",
+        "§71.3 · 190",
+        "零宇宙学常数的双轴真空中，零点是尖点极小值，可微驻点是严格极大值。即使称序参照恒定，总量也不会在任何开区间上恒定。",
+        "In biaxial vacuum with zero cosmological constant, zeros are cusp minima and differentiable stationary points are strict maxima. A constant reference permits no plateau here.",
+    ],
+    [
+        "Directional.Berger.Trace.timed",
+        "Directional.Berger.Trace.unique_root",
+        "三阶反演",
+        "Time inversion",
+        "§72 · 194",
+        "圆事件处的一条标量记录通过两阶导数解出尺度。三阶中的奇项再解出剪切符号。依赖共同的固有时钟和真空动力学。",
+        "At a round event a single scalar record through second order recovers scale. The odd term at third order resolves shear sign. This needs a common proper clock and vacuum dynamics.",
+    ],
+    [
+        "Directional.Taub.optimal",
+        "Directional.Taub.third_gap",
+        "二阶不足",
+        "Order limit",
+        "§72.7 · 195",
+        "同一制备对和时钟下，二阶数据可完全相同，总量比值却任意大。三阶区分这对历史，并在同一次实验上恢复两个真值。",
+        "On a common clock with shared preparations identical data through order two permit arbitrary ratios of totals. Order three distinguishes the histories and recovers both values.",
+    ],
+]
+
+
 def data() -> dict:
     def read(f: str) -> str:
         return (ROOT / f).read_text("utf-8")
@@ -106,7 +290,29 @@ def data() -> dict:
                 if node in route:
                     ensure(set(ban).isdisjoint(route[route.index(node) + 1 :]), node)
     relevant = all_names | {q for k, _, items in exclusions for q in [k, *items]}
+
+    required, trails = set(), {}
+    for root, _, _, paths in roots:
+        trails[root] = {path[-1] for _, path in paths}
+    negative = {root for root, _, _ in exclusions}
+    descriptors = []
+    for item in TOPICS:
+        root, target, zh, en, section, cn_note, en_note = item
+        absent = not target
+        if absent:
+            ensure(root in negative, f"Missing exclusion group for {root}")
+        else:
+            required.add(root)
+            ensure(
+                target in trails.get(root, set()),
+                f"Missing topic path {root} to {target}",
+            )
+        descriptors.append(
+            [int(absent), root, zh, en, section, cn_note, en_note, target]
+        )
+    ensure(len(required) == 19 and len(descriptors) == 20, "topic coverage")
     return {
+        "topics": descriptors,
         "proof": editions.PROOF_REVISION,
         "run": editions.RUN_REVISION,
         "source": {k: locations[k] for k in sorted(relevant & locations.keys())},
@@ -168,7 +374,8 @@ button[aria-pressed="true"]{color:white;background:var(--ink);border-color:var(-
 .between{justify-content:space-between}
 .eyebrow{font-size:.82rem;font-weight:680;color:var(--accent);letter-spacing:.07em}
 #lead{color:var(--mute);max-width:83ch}
-#guide{margin:1.4rem 0 1rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.42rem}
+#groups{margin:1rem 0 .76rem}#groups button{flex:1 1 auto}#note a{font-weight:620;margin-left:.67rem;white-space:nowrap}
+#guide{margin:0 0 1rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.42rem}
 #guide button{text-align:left;display:flex;align-items:center;gap:.62rem;padding:.68rem .65rem;font-weight:620}
 #guide button span{font:normal .76rem Consolas,monospace;color:var(--accent)}
 #guide button[aria-pressed=true] span{color:#89ded3}
@@ -215,7 +422,7 @@ details p{margin:.65rem 0;max-width:90ch}
 #all button[aria-pressed=true]{background:var(--ink)}
 @media(max-width:920px){#guide{grid-template-columns:repeat(3,minmax(0,1fr))}.board{grid-template-columns:36fr 64fr}.board>*{padding:1rem}}
 @media(max-width:680px){#guide{grid-template-columns:repeat(2,minmax(0,1fr))}#guide button{gap:.36rem;font-size:.85rem}main{padding:17px 13px}.board{display:flex;flex-direction:column-reverse}.board>*{padding:1rem .94rem}aside{border-right:0;border-top:1px solid var(--edge)}#list{max-height:300px}#note{font-size:.94rem;padding:.8rem 1rem}li{gap:.52rem}.options select{font-size:.83rem}.eyebrow{letter-spacing:0;font-size:.77rem}#all{padding:0}}
-@media print{body{background:white}.board{display:block;border:0}.board>*{padding:0}a{color:inherit}aside,button,input,#all,.options,#guide{display:none!important}}
+@media print{body{background:white}.board{display:block;border:0}.board>*{padding:0}a{color:inherit}aside,button,input,#all,.options,#guide,#groups{display:none!important}}
 </style>
 </head>
 <body>
@@ -223,6 +430,7 @@ details p{margin:.65rem 0;max-width:90ch}
 <header class="flex between"><div class="eyebrow" id="series"></div><button id="language" type="button">English</button></header>
 <h1 id="title"></h1>
 <p id="lead"></p>
+<nav id="groups" class="flex"></nav>
 <nav id="guide"></nav>
 <div id="note" aria-live="polite"></div>
 <div class="board">
@@ -256,7 +464,7 @@ const D=JSON.parse(get('report').textContent);
 const base='https://github.com/beiyu252/papers/blob/';
 const proof=base+D.proof+'/symmetry-order/verification/formal/';
 const archive=base+D.run+'/symmetry-order/verification/';
-let lang=0,mode=0,index=0,path=0;
+let lang=0,mode=0,index=0,path=0,group=0;
 const tr=(zh,en)=>lang?en:zh;
 const write=(id,v)=>{get(id).textContent=v};
 function node(type,t=''){let n=document.createElement(type);n.textContent=t;return n}
@@ -264,7 +472,7 @@ function link(t,u){const n=node('a',t);n.href=u;n.target='_blank';n.rel='noopene
 function press(n,yes){n.setAttribute('aria-pressed',String(yes))}
 function btn(title,act,yes){const n=node('button',title);n.type='button';n.onclick=act;press(n,yes);return n}
 function declaration(k){const code=node('code');code.append(D.source[k]?link(k,proof+'SymmetryOrder/'+D.source[k]):document.createTextNode(k));return code}
-const short=k=>k.replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
+const short=k=>k.replace(/^Directional\./,"").replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
 const explain={
  'Tomography.Propagation.conserve':['把演化条件接到全制备守恒判据。','Pass from propagation to conservation for all preparation pairs.'],
  'Tomography.Propagation.unique':['用共同的逼近序列和极限唯一性区分历史。','Use a common approximating sequence and uniqueness of limits.'],
@@ -303,7 +511,7 @@ const explain={
  'Shape.Sharp.Rod.repeats':['四次访问给出两对重复的有符号标尺读数。','The signed reading repeats in pairs on the four visits.']
 };
 const featured=['forward','iff_all','resolve','frozen','multiply','separator','rod_read','repeats'];
-const route=[
+const route=[...D.topics,
   [0,'Rate.Tomography.Propagation.conserve','分层演化','Propagation','§44.5 · 107',
     '先检查局部更新以及对整段历史读数的逼近。每层规则允许不同。这两个动力学条件可推出切片可辨识性，未要求时间平移对称性。',
     'Check local updates and approximation of history observables. Update rules may vary with the layer. These conditions imply identifiability without a time translation symmetry.'],
@@ -335,6 +543,7 @@ const route=[
     '反演函数可使用增益、半径和单位。此组检查排除对目标总量和相关定理的依赖。即使检查通过，仍要判断模型是否有实验依据。',
     'The decoder may use gains, radius and units. This group excludes dependencies on the target total and selected theorems. Experimental support for the model is a separate question.']
 ];
+const glossary = new Map(D.paths.filter(([key])=>key.startsWith('Directional.')).map(([key,_,labels])=>[key,labels]));
 const table=()=>mode?D.exclusions:D.paths;
 const current=()=>table()[index];
 const items=()=>mode?current()[2]:current()[3];
@@ -349,8 +558,9 @@ function choose(j){
   const [m,name]=route[j];
   const idx=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
   if(idx<0)throw Error(name);
-  const h=m?0:D.paths[idx][3].findIndex(item=>item[1].at(-1).endsWith('.'+featured[j]));
+  const h=m?0:D.paths[idx][3].findIndex(item=>j<20?item[1].at(-1)===route[j][7]:item[1].at(-1).endsWith('.'+featured[j-20]));
   if(h<0)throw Error('No guide target for '+name);
+  group=Math.floor(j/10);
   go(m,idx,h);
 }
 function list(){
@@ -396,8 +606,8 @@ function branch(n){
       i===steps.length-1?tr('指定依赖','Required dependency'):tr('中间声明','Intermediate declaration');
     const sub=node('span',label);sub.className='small';
     div.append(sub,node('br'),declaration(k));
-    const meaning=explain[k.replace(/^Rate\./,'')];
-    if(meaning){const words=node('p',meaning[lang]);words.className='small';div.append(words)}
+    const meaning=explain[k.replace(/^Rate\./,'')] || (k.startsWith('Directional.') && glossary.get(k));
+    if(meaning && (i>0||mode)){const words=node('p',meaning[lang]);words.className='small';div.append(words)}
     li.append(node('em',mode&&i?'×':String(i+1)),div);
     return li;
   }));
@@ -408,18 +618,30 @@ function branch(n){
 }
 function render(){
   const k=current()[0],ref=preset(mode,k);
+  if(ref)group=Math.floor(route.indexOf(ref)/10);
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=tr('称序守恒 · Lean 证明导读','Symmetry and order · Lean proof guide');
-  write('series',tr('称序守恒　/　证明审查　4.1','SYMMETRY AND ORDER   /   PROOF AUDIT  4.1'));
+  write('series',tr('称序守恒　/　证明审查　5.0','SYMMETRY AND ORDER   /   PROOF AUDIT  5.0'));
   write('language',tr('English','中文'));
   write('title',tr('从称序守恒到引力总量，证明用了什么？','Which assumptions lead to the gravitational total?'));
   write('lead',tr('按主题阅读核查路径，或搜索声明名称。点击带下划线的名称可在 GitHub 查看源码。','Follow checked Lean paths by topic or search a root or path name. Underlined names open the pinned source on GitHub.'));
   get('guide').setAttribute('aria-label',tr('按主题阅读','Reading topics'));
-  get('guide').replaceChildren(...route.map((r,j)=>{
+  get('groups').setAttribute('aria-label',tr('证明主题组','Groups of topics'));
+  const tabs=[
+    [tr('隔离、称序与标尺','Isolation, gains and rods'),5],
+    [tr('含引力总量与时间反演','Gravity and time inversion'),13],
+    [tr('原有尺度与标定证明','Earlier scale and calibration proofs'),22]];
+  get('groups').replaceChildren(...tabs.map(([label,n],j)=>btn(label,()=>choose(n),j===group)));
+  get('guide').replaceChildren(...route.slice(10*group,10*group+10).map((r,offset)=>{
+    const j=10*group+offset;
     const b=btn(r[2+lang],()=>choose(j),r===ref);
     b.prepend(node('span',String(j+1).padStart(2,'0')));return b;
   }));
   get('note').replaceChildren(node('b',ref?ref[4]:tr('阅读提示','Reading note')),document.createTextNode(ref?ref[5+lang]:tr('下方给出选定声明的核查记录。入口标题来自双语证明索引。逐项阅读所链接的类型和假设，才能判断该证明的适用范围。','The record below concerns the selected declaration. Root labels come from the bilingual proof index. Inspect the linked types and hypotheses to judge the scope.')));
+  if(ref){
+    const page=Number(ref[4].split(' · ').at(-1));
+    if(Number.isFinite(page))get('note').append(link(tr('论文第 '+page+' 页','Paper p. '+page)+' ↗',(lang?'../paper.en.pdf':'../paper.pdf')+'#page='+page));
+  }
   write('yes',tr('依赖路径','Paths')+' '+D.paths.length);press(get('yes'),!mode);
   write('no',tr('排除检查','Exclusions')+' '+D.exclusions.length);press(get('no'),mode);
   write('filter',tr('搜索入口或依赖','Search roots or dependencies'));
@@ -439,20 +661,31 @@ function render(){
   },path===j)));
   branch(path);
   write('limits',tr('怎样理解这些记录','How to interpret the records'));
-  write('limits1',tr('这份离线导读展示 4.1 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v4.1 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
+  write('limits1',tr('这份离线导读展示 5.0 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.0 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
   write('limits2',tr('排除某个名称不能证明两个物理命题逻辑独立，也不能排除把同一内容改写成别的假设。几何模型、标定和整体计数规则的物理依据请独立复核。重新运行须使用仓库中的 Lean 程序。','Excluding a name does not establish logical independence or rule out an equivalent premise under another name. Review the geometry, calibration and aggregation assumptions separately. Use the Lean programs in the repository for a new audit.'));
   write('totals',D.count+tr(' 条指定路径',' requested paths')+'  ·  '+D.pairs+tr(' 项排除目标（含重复）',' exclusion entries including repeats'));
   get('pins').replaceChildren(link('Audit.lean',proof+'Audit.lean'),link('PATHS.txt',archive+'PATHS.txt'),link('RESULTS.txt',archive+'RESULTS.txt'));
 }
 get('language').onclick=()=>{lang=1-lang;render()};
-get('yes').onclick=()=>choose(2);
+get('yes').onclick=()=>choose(5);
 get('no').onclick=()=>choose(9);
 get('search').oninput=()=>{get('list').scrollTop=0;list()};
 get('search').onkeydown=e=>{if(e.key==='Enter')get('list').querySelector('button')?.click()};
 get('pick').onchange=()=>branch(get('pick').selectedIndex);
 get('prev').onclick=()=>branch(path-1);
 get('next').onclick=()=>branch(path+1);
-choose(2);
+function fromHash(){
+  const [code,kind,name,n]=location.hash.slice(1).split('/');
+  const m=kind==='exclude'?1:0;
+  const found=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
+  if(code==='en'||code==='zh')lang=Number(code==='en');
+  if(found<0){choose(5);return}
+  const size=m?D.exclusions[found][2].length:D.paths[found][3].length;
+  const j=Number(n)-1;
+  go(m,found,Number.isInteger(j)&&j>=0&&j<size?j:0);
+}
+window.addEventListener('hashchange',fromHash);
+fromHash();
 </script>
 </body>
 </html>

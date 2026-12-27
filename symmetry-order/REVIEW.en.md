@@ -2,6 +2,43 @@
 
 27 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
+## Version 5.0 review
+
+Sections 55–73 of the [English paper](paper.en.md) revisit the original questions using six directions, internal response bounds, biaxial gravitational models and tests of the converse. See the [formal proofs](verification/PROOFS.en.md), [coordinate checks](verification/DIRECTIONAL.txt) and [audit](verification/RESULTS.txt).
+
+| Original question | Result | Limitation to check |
+| --- | --- | --- |
+| Can symmetry and order share a unit? | Given preparations, a symmetry template and a loss, measure two prediction gains. | [Shear affects both gains](verification/formal/SymmetryOrder/Directional/Gains.lean#L40). The sum loses its direction. |
+| Can isolation imply history identification? | Yes, with the response condition, slice access and generation of histories. | [Two isolated solutions](verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) share a past and then separate. |
+| Can the framework accommodate quantum and gravitational models? | [Local quantum interactions](verification/formal/SymmetryOrder/Directional/Quantum.lean#L61) and [coupled gravitational dynamics](verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19) each give a route to recovery. | [Quantum ambiguity at all offsets](verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49) needs additional measurements. Arbitrary quantum gravity is outside the result. |
+| Is the total including gravity conserved at spatial rest? | The [rod experiment](verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81) gives conservation for a fixed sweep prescription. The [static closed example](verification/formal/SymmetryOrder/Directional/Realization.lean#L38) has a positive finite total. | [Choice of sweep](verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39) affects the value. Temporal conservation permits [spatial divergence](verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41). |
+| How does the total depend on changing scales? | The general expression retains directional and surface data. Given field equations, one can [integrate the change](verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81). | In [biaxial vacuum](verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30), an unbiased scalar through second order still permits arbitrary ratios of totals. |
+
+### Why adding shear leaves an ambiguity
+
+On one slice fix the preparations, loss and reference length. Write $\theta$ for the mean rate and $\sigma$ for the traceless part. The gain ratio is captured by $D=\theta^2+2\|\sigma\|_F^2/15$. It cannot tell opposite shears apart. A tangent-plane determinant requires directions relative to the surface normal. With a saved positive reference, [seven settings](verification/formal/SymmetryOrder/Directional/Gains.lean#L66) recover the classical tensor. One fewer admits [collisions](verification/formal/SymmetryOrder/Directional/Gains.lean#L70) even with both gains. The bound concerns fixed settings and general tensors. A particular gravitational family may need less.
+
+### Where isolation enters
+
+The response principle bounds which next-level fields can produce each derivative and at what cost. Isolation sets the outside input to zero. Passing to the quotient by the closed space observable on one slice leaves only invisible differences. For positive nondecreasing coupling budgets, divergence of the reciprocal sum [eliminates the discrepancies](verification/formal/SymmetryOrder/Directional/Arrival.lean#L73) and gives [identification of history states](verification/formal/SymmetryOrder/Directional/Histories.lean#L54). If the sum converges, the [converse construction](verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32) exhibits an admissible failure.
+
+The principle can be tested separately. Measure local couplings and the registered observables before checking whether later gains preserve the reference. A single pair with constant gain sum cannot establish identification of all histories. Giving every slice a complete history label would skip the step requiring proof.
+
+### Is the static implication circular?
+
+Trace the [main proof](verification/formal/SymmetryOrder/Directional/Total.lean#L60) back to its inputs. Given distinguishable preparations, conservation transports the early positive reference. Dividing by the later symmetry gain allows directional reconstruction. Use areal radius, spatial curvature and normal data to compute mass. Compare it with a surface rule passing independent physical tests. At fixed lengths in every direction, all temporal rates vanish and the spatial terms agree. Surface equality implies identical variation sums on every partition, hence identical suprema and equal infima over the given sweep family.
+
+Here conservation saves a later calibration. Complete geometric data would also allow direct evaluation. A dimensionless conserved sum cannot by itself supply the gravitational constant or a sweep prescription. The dependency audit checks specified reverse calls. Assessing the physical assumptions still requires an argument.
+
+### Two reproducible experiments
+
+1. [Fix space and vary the electromagnetic field](verification/formal/SymmetryOrder/Directional/Realization.lean#L38). Take $a=2,\ b=1,\ G=1$. The reference is $1/2$. Both electromagnetic components change while the Hopf total stays at $\pi^{3/2}/16$. An opposite phase history has the same stress. Registering stress alone would break identification in this experiment.
+2. [Fix the reference and change the vacuum history](verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46). Take $r=2$ and $-1/2$. At a common unit round slice the mean rate, squared shear and all unbiased gains agree. The totals differ by a factor of four. The recorded values and first two derivatives agree. The third derivatives differ by $500$. **This number uses both a unit radius and a unit reference length.** With a common arbitrary radius, (350) gives $256z^3/a^2$ for opposite shears. See the [exact inversion application](verification/Applications.lean#L697).
+
+### What could falsify the inference?
+
+If histories collide in a device thought to satisfy the response bounds, check for omitted degrees of freedom, outside inputs, insufficient precision or inadequate regularity. If eight-setting calibration disagrees with the saved reference, stop using seven-setting inversion. If two independent local tests agree but two global sweeps differ, that is precisely the phenomenon in Theorem 72. These premises still leave absolute total energy, strict positivity and spatial convergence undetermined for arbitrary isolated systems.
+
 ## Version 4.1 review
 
 ### What the earlier counterexample measures
@@ -74,11 +111,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L188). The [collisionless calculation](verification/PATHS.txt#L270) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L269). The [collisionless calculation](verification/PATHS.txt#L351) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L301) and [error bound](verification/PATHS.txt#L334).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L382) and [error bound](verification/PATHS.txt#L415).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 
@@ -203,7 +240,7 @@ In `symmetry-order/verification` install the dependencies in `requirements.txt` 
 
 ## Proofs added after the review
 
-Pages 171–182 of [the current paper](paper.en.md) carry this review forward. Pages 176–179 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
+Pages 241–252 of [the current paper](paper.en.md) carry this review forward. Pages 246–249 give criteria for dilation of one system over time. This question has different metric assumptions from the comparison of two static preparations above.
 
 1. [Swap measurements](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67) and the [reconstruction test](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93) now have general proofs. For finite-group protocols the expectations give purity and the projected term. For arbitrary reading and energy maps one needs a reconstruction function only on attained values.
 2. The [exact test](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92) for independent finite clusters is $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$ on any $u_n\to\infty$. Similarity at small scales is unnecessary.

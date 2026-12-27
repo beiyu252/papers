@@ -193,6 +193,87 @@ ENTRY = {
     "单标尺试验中的取等方向": "Rate.Shape.Sharp.Rod.attains",
     "平方速率的最优误差系数": "Rate.Shape.Sharp.Stability.optimal",
     "归一化增益的误差界": "Rate.Shape.Sharp.Stability.normalized",
+    "无源标量引力分叉": "Directional.Branch.isolated_pair",
+    "任意忠实的过去读数": "Directional.Branch.faithful",
+    "力场缺少局部利普希茨界": "Directional.Branch.steep",
+    "逐层消去初始差异": "Directional.Response.propagate",
+    "有限精度与截断阶数": "Directional.Response.finite",
+    "任意闭子代数的精确阈值": "Directional.Response.real_test",
+    "由输入隔离生成全部历史": "Directional.Response.Network.full",
+    "历史态可辨识性": "Directional.Response.Network.identifies",
+    "有局部耦合界的量子演化": "Directional.Response.Spin.tomography",
+    "非交换二次方程的可辨识性": "Directional.Response.Quadratic.tomography",
+    "光滑场的局部响应": "Directional.Response.cauchy",
+    "引力四变量的算符推广": "Directional.Field.Model.isolate",
+    "由各方向长度变化读出张量": "Directional.Axes.all_lengths",
+    "膨胀与剪切的两个增益": "Directional.Axes.shear_gain",
+    "有序通道的静止判据": "Directional.Axes.rest",
+    "转动标架下的客观性": "Directional.Axes.rotate",
+    "六条直线的最优条件数": "Directional.Axes.optimal",
+    "有参照的七组读数": "Directional.Axes.seven",
+    "有参照的六组反例": "Directional.Axes.necessary",
+    "无参照的第八组读数": "Directional.Axes.independent",
+    "无参照的七组反例": "Directional.Axes.dark_seven",
+    "标定误差的最优上界": "Directional.Axes.sharp",
+    "两个真实张量达到误差界": "Directional.Axes.saturation",
+    "六个标记方向的长度": "Directional.Axes.rods",
+    "新实验的必要充分条件": "Directional.Survey.criterion",
+    "由长度恢复曲面引力质量": "Directional.Survey.gravity",
+    "固定各方向空间长度": "Directional.Survey.stationary",
+    "隔离、称序守恒与总量": "Directional.Survey.closed_system",
+    "二次场的含引力总量": "Directional.Survey.field_system",
+    "局域量子系统的标定链": "Directional.Survey.quantum_system",
+    "四次回访中的平均读数简并": "Directional.Revisit.blind",
+    "用方向信息消除回访简并": "Directional.Revisit.resolves",
+    "含涨落的算符剪切": "Directional.Filtered.shear_gain",
+    "泡利对的全部偏置曲线": "Directional.Filtered.Pauli.blind",
+    "量子曲率项的误差半径": "Directional.Filtered.radius",
+    "量子可达区间": "Directional.Filtered.Twin.exact_range",
+    "全部偏置的最坏误差": "Directional.Filtered.Twin.minimax",
+    "三组固定量子测量的最小性": "Directional.Filtered.Twin.minimum",
+    "带滤波的局部尺度关系": "Directional.Filtered.change",
+    "量子滤波到含引力总量": "Directional.Filtered.chain",
+    "从实际长度读数到整体能量": "Directional.Survey.from_rods",
+    "环面扫描的精确变差": "Directional.Hopf.whole",
+    "同一圆三球的两种总量": "Directional.Hopf.two_totals",
+    "真空里奇张量的所有分量": "Directional.Berger.At.full",
+    "含剪切源的真空输运": "Directional.Berger.forecast",
+    "同一时钟的真空解唯一性": "Directional.Berger.Orbit.predict",
+    "封闭真空解的全过程": "Directional.Berger.Ensemble.chain",
+    "Taub 解的场方程": "Directional.Taub.vacuum",
+    "两个单位半径的真空切片": "Directional.Taub.anchor_pair",
+    "无偏置称序读数完全相同": "Directional.Taub.equal",
+    "标量预测没有统一倍数界": "Directional.Taub.no_factor",
+    "一个水平方向恢复真空总量": "Directional.Taub.axis",
+    "从物理分量方程到常微分方程": "Directional.Berger.Matter.Path.reduce",
+    "推出两条物质密度方程": "Directional.Berger.Matter.Path.comoving",
+    "六个瞬时量确定耦合轨道": "Directional.Berger.Matter.same",
+    "剪切、电磁场与总量变化": "Directional.Berger.Matter.Path.forecast",
+    "静态物质源的必要条件": "Directional.Berger.Matter.Laboratory.forced",
+    "含物质和引力的完整推导": "Directional.Berger.Matter.Laboratory.full",
+    "相同应力下的不同场历史": "Directional.Berger.Matter.Standing.stress_same",
+    "显式参照与静态总量": "Directional.Berger.Matter.Standing.observe_all",
+    "电磁场变化的静态闭宇宙": "Directional.Berger.Matter.Standing.realized",
+    "非平直真空中的零点与尖点": "Directional.Taub.crossing",
+    "以有限半径识别非紧星团": "Directional.Outer.separates",
+    "从方向增益恢复径向引力总量": "Directional.Outer.radial",
+    "相同守恒参照与不同空间收敛性": "Directional.Outer.compare",
+    "含物质的带符号总量变化率": "Directional.Berger.Output.coupled",
+    "开区间上恒定的充要条件": "Directional.Berger.Output.test",
+    "直接检验仪器总量恒定": "Directional.Berger.Matter.Laboratory.power_test",
+    "两支临界点的导数符号": "Directional.Berger.Output.descends",
+    "任意双轴真空零点的尖点": "Directional.Berger.Output.zero_crossing",
+    "真空可微驻点必为严格极大值": "Directional.Berger.Output.maximum",
+    "守恒参照与任意短时间内的总量变化": "Directional.Berger.Ensemble.drift",
+    "两条相反剪切解的固有时同步": "Directional.Taub.synchronized",
+    "同一制备空间上的运动真空反例": "Directional.Taub.two_histories",
+    "标量时间记录的前三阶导数": "Directional.Berger.Trace.reads",
+    "圆切片上三阶项恢复剪切符号": "Directional.Berger.Trace.invert",
+    "两个低阶导数恢复未知半径": "Directional.Berger.Trace.found",
+    "单个标量时间记录恢复含引力总量": "Directional.Berger.Trace.timed",
+    "圆切片的三阶数据确定真空历史": "Directional.Berger.Trace.identifies",
+    "相反剪切的三阶差": "Directional.Taub.third_gap",
+    "同一对真空解的精确时间阶数": "Directional.Taub.optimal",
 }
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
@@ -330,6 +411,87 @@ PROOF_LINKS = {
     "单标尺试验中的取等方向": 6,
     "平方速率的最优误差系数": 8,
     "归一化增益的误差界": 7,
+    "无源标量引力分叉": 14,
+    "任意忠实的过去读数": 6,
+    "力场缺少局部利普希茨界": 4,
+    "逐层消去初始差异": 8,
+    "有限精度与截断阶数": 7,
+    "任意闭子代数的精确阈值": 13,
+    "由输入隔离生成全部历史": 5,
+    "历史态可辨识性": 5,
+    "有局部耦合界的量子演化": 5,
+    "非交换二次方程的可辨识性": 10,
+    "光滑场的局部响应": 5,
+    "引力四变量的算符推广": 9,
+    "由各方向长度变化读出张量": 4,
+    "膨胀与剪切的两个增益": 4,
+    "有序通道的静止判据": 4,
+    "转动标架下的客观性": 3,
+    "六条直线的最优条件数": 2,
+    "有参照的七组读数": 3,
+    "有参照的六组反例": 4,
+    "无参照的第八组读数": 3,
+    "无参照的七组反例": 6,
+    "标定误差的最优上界": 4,
+    "两个真实张量达到误差界": 3,
+    "六个标记方向的长度": 5,
+    "新实验的必要充分条件": 5,
+    "由长度恢复曲面引力质量": 4,
+    "固定各方向空间长度": 3,
+    "隔离、称序守恒与总量": 15,
+    "二次场的含引力总量": 8,
+    "局域量子系统的标定链": 8,
+    "四次回访中的平均读数简并": 4,
+    "用方向信息消除回访简并": 3,
+    "含涨落的算符剪切": 6,
+    "泡利对的全部偏置曲线": 6,
+    "量子曲率项的误差半径": 5,
+    "量子可达区间": 5,
+    "全部偏置的最坏误差": 5,
+    "三组固定量子测量的最小性": 9,
+    "带滤波的局部尺度关系": 4,
+    "量子滤波到含引力总量": 10,
+    "从实际长度读数到整体能量": 16,
+    "环面扫描的精确变差": 7,
+    "同一圆三球的两种总量": 5,
+    "真空里奇张量的所有分量": 2,
+    "含剪切源的真空输运": 5,
+    "同一时钟的真空解唯一性": 10,
+    "封闭真空解的全过程": 18,
+    "Taub 解的场方程": 9,
+    "两个单位半径的真空切片": 6,
+    "无偏置称序读数完全相同": 3,
+    "标量预测没有统一倍数界": 8,
+    "一个水平方向恢复真空总量": 5,
+    "从物理分量方程到常微分方程": 9,
+    "推出两条物质密度方程": 7,
+    "六个瞬时量确定耦合轨道": 6,
+    "剪切、电磁场与总量变化": 6,
+    "静态物质源的必要条件": 5,
+    "含物质和引力的完整推导": 21,
+    "相同应力下的不同场历史": 5,
+    "显式参照与静态总量": 6,
+    "电磁场变化的静态闭宇宙": 16,
+    "非平直真空中的零点与尖点": 10,
+    "以有限半径识别非紧星团": 4,
+    "从方向增益恢复径向引力总量": 7,
+    "相同守恒参照与不同空间收敛性": 12,
+    "含物质的带符号总量变化率": 6,
+    "开区间上恒定的充要条件": 6,
+    "直接检验仪器总量恒定": 13,
+    "两支临界点的导数符号": 6,
+    "任意双轴真空零点的尖点": 5,
+    "真空可微驻点必为严格极大值": 8,
+    "守恒参照与任意短时间内的总量变化": 10,
+    "两条相反剪切解的固有时同步": 6,
+    "同一制备空间上的运动真空反例": 11,
+    "标量时间记录的前三阶导数": 8,
+    "圆切片上三阶项恢复剪切符号": 6,
+    "两个低阶导数恢复未知半径": 7,
+    "单个标量时间记录恢复含引力总量": 14,
+    "圆切片的三阶数据确定真空历史": 7,
+    "相反剪切的三阶差": 7,
+    "同一对真空解的精确时间阶数": 18,
 }
 
 
@@ -423,7 +585,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 120 dependency sets") != 1:
+    if lines.count("Separation checks passed: 176 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -468,7 +630,7 @@ def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
 def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
     """Check the cross-reference as an index. Semantic review still requires a reader."""
     equations = re.findall(r"\\tag\{(\d+)\}", paper)
-    if equations != [str(n) for n in range(1, 220)]:
+    if equations != [str(n) for n in range(1, 355)]:
         raise ValueError("Unexpected equation numbering in the paper")
     labels = set(re.findall(r"\*\*((?:定理|引理|命题) \d+)", paper))
     required = labels | set(ENTRY) | {f"式（{n}）" for n in equations}
@@ -498,7 +660,9 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
             start = int(number) - 1
             if not 0 <= start < len(sources[path]):
                 raise ValueError(f"Source link outside file for {name}")
-            token = re.search(r"^(?:lemma|theorem)\s+([^\s(:{]+)", sources[path][start])
+            token = re.search(
+                r"^(?:@\[simp\] )?(?:lemma|theorem)\s+([^\s(:{]+)", sources[path][start]
+            )
             if not token or not ("." + name).endswith("." + token[1]):
                 raise ValueError(f"Source line mismatch for {name} in {path}#{number}")
             cited.add(name)
@@ -556,6 +720,35 @@ APPLICATIONS = (
     "mixed_signals",
     "no_smaller_constant",
     "gain_stability",
+    "bounded_contacts",
+    "geometric_cascade",
+    "one_bit",
+    "delayed_branch",
+    "trace_free_record",
+    "six_settings",
+    "without_reference",
+    "error_one_tenth",
+    "oblique_projector",
+    "same_filter",
+    "band_example",
+    "no_precision",
+    "worst_filter",
+    "vacuum_ratio_nine",
+    "no_tenfold_bound",
+    "static_two_scans",
+    "shear_source_is_zero",
+    "no_vacuum_rest",
+    "nonstationary_source",
+    "static_finite",
+    "finite_cusp",
+    "single_radius",
+    "same_saved_sum",
+    "no_interval",
+    "zero_shear_power",
+    "constancy_from_readings",
+    "radius_blind",
+    "third_reading",
+    "temporal_factor",
 )
 
 
@@ -608,7 +801,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         {
             0: [len(paths), int(replayed[1]), int(replayed[2])],
             1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
-            2: [rows, 219, cited],
+            2: [rows, 354, cited],
         }
     )
     if edition.rows != rows:
@@ -626,7 +819,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         ):
             print(line)
     print(
-        f"Checked {rows} proof-index entries, 219 numbered equations, {cited} distinct citations."
+        f"Checked {rows} proof-index entries, 354 numbered equations, {cited} distinct citations."
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."

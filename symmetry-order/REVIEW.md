@@ -2,6 +2,43 @@
 
 2026 年 12 月 27 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
 
+## 第 5.0 版复查结论
+
+[中文论文](paper.md)第 55 至 73 节从同一组问题出发，加入六方向实验、逐层耦合上界、双轴引力模型和反向检验。对应[形式化证明](verification/PROOFS.md)、[坐标复算](verification/DIRECTIONAL.txt)和[原始审计记录](verification/RESULTS.txt)。
+
+| 最初的要求 | 本版得到的结论 | 可直接查验的限制 |
+| --- | --- | --- |
+| 同一单位表示对称和有序 | 选定制备、对称模板和预测损失，分别测两项增益 | [剪切进入两个分量](verification/formal/SymmetryOrder/Directional/Gains.lean#L40)，和本身不再携带剪切方向 |
+| 由物理隔离推出历史态可辨识性 | 结合内部响应、切片可读性和历史生成可以推出 | [两条孤立解](verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38)先有相同过去，随后分开 |
+| 兼容量子和广义相对论模型 | [量子局域耦合](verification/formal/SymmetryOrder/Directional/Quantum.lean#L61)与[引力耦合方程](verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19)分别给出恢复机制 | [完整偏置的量子歧义](verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49)仍需补测，未覆盖任意量子引力系统 |
+| 静态时含引力总量守恒 | [标尺实验](verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81)给出指定扫描的守恒量。[静态闭宇宙](verification/formal/SymmetryOrder/Directional/Realization.lean#L38)中它正且有限 | [扫描选择](verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39)影响数值，[空间发散](verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41)不由时间守恒排除 |
+| 运动时求出尺度关系 | 一般公式保留全部方向和曲面数据。给定场方程时可作[积分预报](verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [双轴真空](verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30)中，零偏置标量到二阶仍允许任意大的总量比 |
+
+### 为何加入剪切还不够
+
+在给定切片上，选同一对制备、同一损失、同一标尺。以 $\theta$ 表示平均伸缩率，$\sigma$ 表示去迹部分。对称增益与有序增益的比值信息归结为 $D=\theta^2+2\|\sigma\|_F^2/15$。该式不区分相反剪切。若需要切平面行列式，必须知道相对于曲面法向的方向。保存正参照后，[七组设置](verification/formal/SymmetryOrder/Directional/Gains.lean#L66)足以恢复经典张量。把偏置实验减少一组，即使读取两项也存在[数据碰撞](verification/formal/SymmetryOrder/Directional/Gains.lean#L70)。该下界针对固定设置和一般张量，不限制某个特殊引力解族。
+
+### 隔离具体在哪一步起作用
+
+内部响应原理限制导数可由哪些相邻层自由度产生，以及产生它们的最大系数。隔离只把外部输入设为零。将场投到切片可测空间的商空间后，只剩不可见的差异。在正的单调耦合预算下，倒数和发散给出[逐层消去差异](verification/formal/SymmetryOrder/Directional/Arrival.lean#L73)，进而得到[所有历史态的可辨识性](verification/formal/SymmetryOrder/Directional/Histories.lean#L54)。若倒数和收敛，[逆向构造](verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32)给出同类约束允许的反例。
+
+这说明原理可独立检验。可以先测局域耦合与读数生成，再检验后来的增益和是否保持原参照。只看一对制备的和恒定，无法反推所有历史都可辨识。把全历史标签直接交给每个切片，会跳过需要论证的步骤。
+
+### 静态推导是否循环
+
+沿[主证明](verification/formal/SymmetryOrder/Directional/Total.lean#L60)反查。给定可区分的制备，称序守恒把早期的正参照传到后期。除以对称增益即可反演方向数据。用面积半径、空间曲率和曲面法向资料计算质量，再与独立通过物理测试的曲面规则比较。当所有方向的长度始终固定时，时间伸缩为零，空间项相同。逐面相同意味着规定扫描上任意分割的读数变差相同，故上确界以及扫描族下确界相同。
+
+守恒在这条推导中节省了后期标定。若已有全部几何资料，直接代入同一曲面公式也能算总量。由此不能把称序和当成能量，或由无量纲守恒单独导出引力常数和扫描规则。依赖审计能检查选定的反向调用，不能代替对物理假设的逐条判断。
+
+### 两个可以重复的实验
+
+1. [固定空间，改变电磁场](verification/formal/SymmetryOrder/Directional/Realization.lean#L38)。取 $a=2,\ b=1,\ G=1$。共同参照为 $1/2$。电场随时间变化，磁场随之变化，霍普夫总量为 $\pi^{3/2}/16$。换一条相位相反的历史，应力仍相同。仅登记应力会破坏本实验的辨识条件。
+2. [固定参照，改变真空历史](verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46)。取 $r=2$ 和 $-1/2$。两条历史在同一单位圆切片有相同的平均速率和剪切平方，全部零偏置增益相同，总量却相差四倍。两条时间记录有相同的值及一、二阶导数，三阶导数差为 $500$。**这个数使用单位半径与单位参考长度。** 对共同的任意半径，式（350）给出相反剪切的差 $256z^3/a^2$。见[精确反演调用](verification/Applications.lean#L697)。
+
+### 可以证伪什么
+
+若对已确认满足响应上界的装置发现历史碰撞，先查被遗漏的自由度、外部输入、测量精度和模型正则性。若八组自标定与保存的参照不符，就不能继续用七组反演。若两种独立的局部标定一致而两种整体扫描仍有差异，这恰是定理 72 预言的现象。任意孤立系统的绝对总能量、严格正性与空间收敛性仍不能由现有前提推出。
+
 ## 第 4.1 版复查结论
 
 ### 原反例说明什么
@@ -74,11 +111,11 @@
 
 先指定两个物理制备、对称作用和可用读数。对一次实验，预测增益是标签均方误差相对恒报零的降低量。对不同时刻，需从态的搬运或记录映射验证模拟条件。把整个时空解保存在任一时刻可用的外部档案中，会把该条件变成记账约定。第 24 节要求说明实际的完整记录。
 
-能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L188)。无碰撞模型的[运动推导](verification/PATHS.txt#L270)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
+能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L269)。无碰撞模型的[运动推导](verification/PATHS.txt#L351)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
 
 ### 一个可复算的否定检验
 
-第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L301)和[误差下界](verification/PATHS.txt#L334)。
+第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L382)和[误差下界](verification/PATHS.txt#L415)。
 
 在[离线实验](verification/explore.html)中选择“同一宇宙”，把两时刻对调，差值变号。选择“静态压力”，固定测站并改变时刻，可以单独查看压力响应。示例采用数值计算，精确证明见[索引](verification/PROOFS.md)。
 
@@ -203,7 +240,7 @@ $$
 
 ## 复查后的补证
 
-[本版论文](paper.md)第 171 至 182 页给出了这次复查后的结果。第 176 至 179 页增加了同一系统随时间整体伸缩的判据。它与上文比较两个静态制备的结论使用不同的度规与适用条件。
+[本版论文](paper.md)第 241 至 252 页给出了这次复查后的结果。第 246 至 249 页增加了同一系统随时间整体伸缩的判据。它与上文比较两个静态制备的结论使用不同的度规与适用条件。
 
 1. [交换观测](verification/formal/SymmetryOrder/Quantum/Swap.lean#L67)和[可重建性](verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)现有一般形式的证明。对同一有限群测量方案，交换期望给出投影分量和纯度。对任意读数映射和能量映射，重建函数只需定义在实际取值域。
 2. 对有限星团的独立制备，[精确判据](verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92)为 $\lim_{n\to\infty}u_n(F_1(u_n)-F_0(u_n))=(E_1/L_1-E_0/L_0)/C_G$。任意 $u_n\to\infty$ 即可。小尺度相似性并非必要。

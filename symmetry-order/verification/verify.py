@@ -745,7 +745,7 @@ def check_files():
     from size_plot import figure, OUTPUT
 
     if OUTPUT.read_bytes() != figure().encode("utf-8"):
-        raise ArithmeticError("Figure 19 differs from its two formulas")
+        raise ArithmeticError("Figure 28 differs from its two formulas")
     from prediction_plots import figures
 
     for svg, content in figures().items():
@@ -765,9 +765,16 @@ def check_files():
             raise ArithmeticError(
                 f"Two-rate figure {svg.name} differs from its formulas"
             )
-    print("  Rebuilt Figures 6–19, exact SVG matches.")
+    from directional_plots import figures as directional_figures
+
+    for svg, content in directional_figures().items():
+        if svg.read_bytes() != content.encode("utf-8"):
+            raise ArithmeticError(
+                f"Directional figure {svg.name} differs from its formulas"
+            )
+    print("  Rebuilt Figures 6–28, exact SVG matches.")
     print(
-        "  All twenty-two printed Lean extracts match the original source in both languages and formats."
+        "  All 86 printed Lean extracts match the original source in both languages and formats."
     )
     print("  Checked preprint files:", len(paths))
     print(
@@ -784,6 +791,7 @@ def run_supplements(check_files: bool):
         ("prediction_checks.py", "PREDICTION.txt"),
         ("rate_checks.py", "RATE.txt"),
         ("sharp_checks.py", "SHARP.txt"),
+        ("directional_checks.py", "DIRECTIONAL.txt"),
     ]:
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / script)],
@@ -832,7 +840,7 @@ def main():
         match_counts(
             {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
         )
-    print("\n[8] Appendix D and Parts II–III, independent symbolic checks", flush=True)
+    print("\n[8] Appendix D and Parts II–IV, independent symbolic checks", flush=True)
     run_supplements(args.check_files)
     if args.lean:
         from check_lean import check_lean
