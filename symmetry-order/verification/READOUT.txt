@@ -1,0 +1,36 @@
+test_all_nine_values (__main__.Receiver.test_all_nine_values) ... ok
+test_exact_brackets (__main__.Receiver.test_exact_brackets) ... ok
+test_inconsistent_or_dark (__main__.Receiver.test_inconsistent_or_dark) ... ok
+test_noisy_limits (__main__.Receiver.test_noisy_limits) ... ok
+test_raw_settings (__main__.Receiver.test_raw_settings) ... ok
+test_signed_hopf (__main__.Receiver.test_signed_hopf) ... ok
+test_six_marked_axes (__main__.Receiver.test_six_marked_axes) ... ok
+test_static (__main__.Receiver.test_static) ... ok
+test_unidentified_or_incompatible (__main__.Receiver.test_unidentified_or_incompatible) ... ok
+test_wrong_frame (__main__.Receiver.test_wrong_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.254s
+
+OK
+'SymmetryOrder.Receiver.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.decode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.from_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.seven_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.calibrated_hopf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.static_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.cubic_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.cubic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.realize_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.determinant_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.bisection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.invert_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.from_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.forecast_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Receiver.midpoint_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 20 external receiver theorems and their axiom reports.
