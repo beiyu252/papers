@@ -1,8 +1,16 @@
+test_branch_force_at_delay (__main__.EditionTests.test_branch_force_at_delay) ... ok
+test_calibration_and_sharp_noise (__main__.EditionTests.test_calibration_and_sharp_noise) ... ok
 test_changed_physical_value (__main__.EditionTests.test_changed_physical_value) ... ok
 test_circle_and_signed_inverse (__main__.EditionTests.test_circle_and_signed_inverse) ... ok
 test_compression_rational_grid (__main__.EditionTests.test_compression_rational_grid) ... ok
 test_cycle_both_editions (__main__.EditionTests.test_cycle_both_editions) ... ok
+test_directional_consumers (__main__.EditionTests.test_directional_consumers) ... ok
+test_directional_figures (__main__.EditionTests.test_directional_figures) ... ok
 test_directional_patch_decoder (__main__.EditionTests.test_directional_patch_decoder) ... ok
+test_directional_paths_and_counts (__main__.EditionTests.test_directional_paths_and_counts) ... ok
+test_directional_shared_mutations (__main__.EditionTests.test_directional_shared_mutations)
+Reject identical errors in both languages, including a quantifier. ... ok
+test_exact_quantum_endpoints (__main__.EditionTests.test_exact_quantum_endpoints) ... ok
 test_exceptional_squared_speed (__main__.EditionTests.test_exceptional_squared_speed) ... ok
 test_extended_consumers (__main__.EditionTests.test_extended_consumers) ... ok
 test_forecast_and_shape_formulas (__main__.EditionTests.test_forecast_and_shape_formulas) ... ok
@@ -21,16 +29,20 @@ test_numbering_and_figure_order (__main__.EditionTests.test_numbering_and_figure
 test_old_gaps_and_shear_gap (__main__.EditionTests.test_old_gaps_and_shear_gap) ... ok
 test_one_rod_pairs (__main__.EditionTests.test_one_rod_pairs) ... ok
 test_pooled_obstruction_is_sharp (__main__.EditionTests.test_pooled_obstruction_is_sharp) ... ok
+test_power_from_field_equations (__main__.EditionTests.test_power_from_field_equations) ... ok
 test_prediction_definitions (__main__.EditionTests.test_prediction_definitions) ... ok
 test_prediction_plots (__main__.EditionTests.test_prediction_plots) ... ok
 test_prediction_proof_links (__main__.EditionTests.test_prediction_proof_links) ... ok
 test_prediction_records (__main__.EditionTests.test_prediction_records) ... ok
 test_printed_lean (__main__.EditionTests.test_printed_lean) ... ok
 test_proof_revision_and_line (__main__.EditionTests.test_proof_revision_and_line) ... ok
+test_proper_time_inversion (__main__.EditionTests.test_proper_time_inversion)
+Build a Taylor jet directly from both vacuum accelerations. ... ok
 test_published_counts (__main__.EditionTests.test_published_counts) ... ok
 test_rate_boundaries (__main__.EditionTests.test_rate_boundaries) ... ok
 test_rate_plots (__main__.EditionTests.test_rate_plots) ... ok
 test_rate_proof_locations (__main__.EditionTests.test_rate_proof_locations) ... ok
+test_response_budget_tails (__main__.EditionTests.test_response_budget_tails) ... ok
 test_scalar_samples (__main__.EditionTests.test_scalar_samples) ... ok
 test_separator_consumers (__main__.EditionTests.test_separator_consumers) ... ok
 test_separator_mutations (__main__.EditionTests.test_separator_mutations) ... ok
@@ -44,11 +56,14 @@ Mutating both languages can defeat a simple comparison. ... ok
 test_sign_table (__main__.EditionTests.test_sign_table) ... ok
 test_size_figure (__main__.EditionTests.test_size_figure) ... ok
 test_stability_between_branches (__main__.EditionTests.test_stability_between_branches) ... ok
+test_static_sources_and_rates (__main__.EditionTests.test_static_sources_and_rates) ... ok
 test_supplement_records (__main__.EditionTests.test_supplement_records) ... ok
 test_sweep_samples (__main__.EditionTests.test_sweep_samples) ... ok
+test_temporal_plot_against_derivatives (__main__.EditionTests.test_temporal_plot_against_derivatives) ... ok
 test_third_profile_before_variation (__main__.EditionTests.test_third_profile_before_variation) ... ok
 test_two_rods_including_reversal (__main__.EditionTests.test_two_rods_including_reversal) ... ok
 test_typst_drift (__main__.EditionTests.test_typst_drift) ... ok
+test_vacuum_critical_cases (__main__.EditionTests.test_vacuum_critical_cases) ... ok
 test_incorrect_line (__main__.IndexTests.test_incorrect_line) ... ok
 test_missing_theorem (__main__.IndexTests.test_missing_theorem) ... ok
 test_omitted_claims (__main__.IndexTests.test_omitted_claims) ... ok
@@ -60,10 +75,11 @@ test_corrupted_report (__main__.InventoryTests.test_corrupted_report) ... ok
 test_dependency_paths (__main__.InventoryTests.test_dependency_paths) ... ok
 test_orphan_source (__main__.InventoryTests.test_orphan_source) ... ok
 test_local_axiom (__main__.KernelTests.test_local_axiom) ... ok
+test_private_normalization_collision (__main__.KernelTests.test_private_normalization_collision) ... ok
 test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_project) ... ok
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 63 tests in 243.272s
+Ran 77 tests in 316.296s
 
 OK

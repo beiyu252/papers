@@ -1,6 +1,6 @@
-Building 332 Lean modules with warnings as errors.
+Building 458 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 332 project modules, 7818 declarations
+Read 458 project modules, 9935 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -134,13 +134,94 @@ Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction (15 required theorem
 Proof links: SymmetryOrder.Rate.Shape.Sharp.Rod.attains (6 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.optimal (8 required theorems)
 Proof links: SymmetryOrder.Rate.Shape.Sharp.Stability.normalized (7 required theorems)
-Separation checks passed: 120 dependency sets
+Proof links: SymmetryOrder.Directional.Branch.isolated_pair (14 required theorems)
+Proof links: SymmetryOrder.Directional.Branch.faithful (6 required theorems)
+Proof links: SymmetryOrder.Directional.Branch.steep (4 required theorems)
+Proof links: SymmetryOrder.Directional.Response.propagate (8 required theorems)
+Proof links: SymmetryOrder.Directional.Response.finite (7 required theorems)
+Proof links: SymmetryOrder.Directional.Response.real_test (13 required theorems)
+Proof links: SymmetryOrder.Directional.Response.Network.full (5 required theorems)
+Proof links: SymmetryOrder.Directional.Response.Network.identifies (5 required theorems)
+Proof links: SymmetryOrder.Directional.Response.Spin.tomography (5 required theorems)
+Proof links: SymmetryOrder.Directional.Response.Quadratic.tomography (10 required theorems)
+Proof links: SymmetryOrder.Directional.Response.cauchy (5 required theorems)
+Proof links: SymmetryOrder.Directional.Field.Model.isolate (9 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.all_lengths (4 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.shear_gain (4 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.rest (4 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.rotate (3 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.optimal (2 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.seven (3 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.necessary (4 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.independent (3 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.dark_seven (6 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.sharp (4 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.saturation (3 required theorems)
+Proof links: SymmetryOrder.Directional.Axes.rods (5 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.criterion (5 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.gravity (4 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.stationary (3 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.closed_system (15 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.field_system (8 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.quantum_system (8 required theorems)
+Proof links: SymmetryOrder.Directional.Revisit.blind (4 required theorems)
+Proof links: SymmetryOrder.Directional.Revisit.resolves (3 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.shear_gain (6 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.Pauli.blind (6 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.radius (5 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.Twin.exact_range (5 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.Twin.minimax (5 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.Twin.minimum (9 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.change (4 required theorems)
+Proof links: SymmetryOrder.Directional.Filtered.chain (10 required theorems)
+Proof links: SymmetryOrder.Directional.Survey.from_rods (16 required theorems)
+Proof links: SymmetryOrder.Directional.Hopf.whole (7 required theorems)
+Proof links: SymmetryOrder.Directional.Hopf.two_totals (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.At.full (2 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.forecast (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Orbit.predict (10 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Ensemble.chain (18 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.vacuum (9 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.anchor_pair (6 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.equal (3 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.no_factor (8 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.axis (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Path.reduce (9 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Path.comoving (7 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.same (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Path.forecast (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Laboratory.forced (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Laboratory.full (21 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Standing.stress_same (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Standing.observe_all (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Standing.realized (16 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.crossing (10 required theorems)
+Proof links: SymmetryOrder.Directional.Outer.separates (4 required theorems)
+Proof links: SymmetryOrder.Directional.Outer.radial (7 required theorems)
+Proof links: SymmetryOrder.Directional.Outer.compare (12 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Output.coupled (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Output.test (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Matter.Laboratory.power_test (13 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Output.descends (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Output.zero_crossing (5 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Output.maximum (8 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Ensemble.drift (10 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.synchronized (6 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.two_histories (11 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Trace.reads (8 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Trace.invert (6 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Trace.found (7 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Trace.timed (14 required theorems)
+Proof links: SymmetryOrder.Directional.Berger.Trace.identifies (7 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.third_gap (7 required theorems)
+Proof links: SymmetryOrder.Directional.Taub.optimal (18 required theorems)
+Separation checks passed: 176 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 7818 declarations (5559 theorem constants)
+Kernel replay passed: 9935 declarations (6957 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 637 proof-index entries, 219 numbered equations, 1322 distinct citations.
-Validated 1152 proof paths across 133 roots.
-Bilingual check: 2097 inline and 442 display formulas, 447 paper citations to 399 Lean source locations.
+Checked 1019 proof-index entries, 354 numbered equations, 1852 distinct citations.
+Validated 1734 proof paths across 214 roots.
+Bilingual check: 2680 inline and 583 display formulas, 668 paper citations to 566 Lean source locations.
 
 Prediction.Trial.chain
   -> Prediction.Trial.split -> Prediction.Trial.best_residual
@@ -1559,6 +1640,750 @@ Rate.Shape.Sharp.Stability.normalized
   -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.crossing
   -> Rate.Shape.Sharp.Stability.stable -> Rate.Shape.Sharp.Stability.mixed -> Rate.Shape.Sharp.Stability.piece
   -> Rate.Shape.Sharp.Stability.box
+
+Directional.Branch.isolated_pair
+  -> Directional.Branch.full
+  -> Directional.Branch.full -> Directional.Berger.tensor
+  -> Directional.Branch.obstruction
+  -> Directional.Branch.obstruction -> Directional.Branch.measured
+  -> Directional.Branch.obstruction -> Directional.Branch.dominant
+  -> Directional.Branch.obstruction -> Directional.Branch.solves
+  -> Directional.Branch.full -> Directional.Branch.balance
+  -> Directional.Branch.obstruction -> Directional.Branch.solves -> Directional.Branch.dV
+  -> Directional.Branch.full -> Directional.Branch.d_rate
+  -> Directional.Branch.obstruction -> Directional.Branch.solves -> Directional.Branch.d_scale
+  -> Directional.Branch.full -> Directional.Branch.d_rate -> Directional.Branch.d_pow -> Directional.Branch.d_gate
+  -> Directional.Branch.obstruction -> Directional.Branch.dominant -> Directional.Branch.floor_bound
+  -> Directional.Branch.obstruction -> Directional.Branch.measured -> Directional.Branch.identical
+  -> Directional.Branch.obstruction -> Directional.Branch.measured -> Directional.Axes.formula
+
+Directional.Branch.faithful
+  -> Directional.Branch.identical
+  -> Directional.Branch.later
+  -> Directional.Branch.later -> Directional.Branch.branching
+  -> Directional.Branch.later -> Directional.Branch.branching -> Directional.Branch.separate
+  -> Directional.Branch.later -> Directional.Branch.branching -> Directional.Branch.solves
+  -> Directional.Branch.later -> Directional.Branch.branching -> Directional.Branch.solves -> Directional.Branch.dV
+
+Directional.Branch.steep
+  -> Directional.Branch.dV
+  -> Directional.Branch.read_fourth
+  -> Directional.Branch.d_shift
+  -> Directional.Branch.inactive
+
+Directional.Response.propagate
+  -> Directional.Response.finite_bound
+  -> Directional.Response.finite_bound -> Directional.Response.split_window
+  -> Directional.Response.finite_bound -> Directional.Response.add_stage
+  -> Directional.Response.finite_bound -> Directional.Response.descend
+  -> Directional.Response.finite_bound -> Directional.Response.descend -> Directional.Response.shrink
+  -> Directional.Response.finite_bound -> Directional.Response.descend -> Directional.Response.shrink -> Directional.Response.improve
+  -> Directional.Response.finite_bound -> Directional.Response.descend -> Directional.Response.shrink -> Directional.Response.improve -> Directional.Response.half
+  -> Directional.Response.finite_bound -> Directional.Response.descend -> Directional.Response.shrink -> Directional.Response.improve -> Directional.Response.high
+
+Directional.Response.finite
+  -> Directional.Response.observed
+  -> Directional.Response.resolution
+  -> Directional.Response.resolution -> Directional.Response.doubling
+  -> Directional.Response.resolution -> Directional.Response.finite_data
+  -> Directional.Response.resolution -> Directional.Response.finite_data -> Directional.Response.descend
+  -> Directional.Response.observed -> Directional.Response.test
+  -> Directional.Response.observed -> Directional.Response.difference
+
+Directional.Response.real_test
+  -> Directional.Response.all_orders
+  -> Directional.Response.all_orders -> Directional.Response.Binary.escaped
+  -> Directional.Response.all_orders -> Directional.Response.Binary.escaped -> Directional.Response.Binary.fits
+  -> Directional.Response.sharp -> Directional.Response.admissible -> Directional.Response.law
+  -> Directional.Response.sharp -> Directional.Response.admissible -> Directional.Response.drive_bound
+  -> Directional.Response.sharp -> Directional.Response.ready
+  -> Directional.Response.sharp -> Directional.Response.off
+  -> Directional.Response.sharp
+  -> Directional.Response.sharp -> Directional.Response.admissible -> Directional.Response.law -> Directional.Response.smooth_pulse
+  -> Directional.Response.all_orders -> Directional.Response.closed
+  -> Directional.Response.all_orders -> Directional.Response.closed -> Directional.Response.observed
+  -> Directional.Response.all_orders -> Directional.Response.closed -> Directional.Response.propagate
+  -> Directional.Response.sharp -> Directional.Response.unique
+
+Directional.Response.Network.full
+  -> Directional.Response.closed
+  -> Directional.Response.closed -> Directional.Response.propagate
+  -> Directional.Response.closed -> Directional.Response.observed
+  -> Directional.Response.closed -> Directional.Response.observed -> Directional.Response.test
+  -> Directional.Response.closed -> Directional.Response.observed -> Directional.Response.difference
+
+Directional.Response.Network.identifies
+  -> Directional.Response.Network.full
+  -> Directional.Response.determines_of_dense
+  -> Directional.Response.determines_of_dense -> Directional.Response.continuous
+  -> Directional.Response.determines_of_dense -> Directional.Response.continuous -> Directional.Response.contract_sa
+  -> Directional.Response.Network.full -> Directional.Response.closed
+
+Directional.Response.Spin.tomography
+  -> Directional.Response.Spin.network -> Directional.Response.Spin.network._proof_1 -> Directional.Response.commutators
+  -> Directional.Response.Spin.network -> Directional.Response.Spin.network._proof_1 -> Directional.Response.commutators -> Directional.Response.single -> Directional.Response.kick_bound
+  -> Directional.Response.Network.identifies
+  -> Directional.Response.Spin.network -> Directional.Response.Spin.network._proof_1 -> Directional.Response.divergent
+  -> Directional.Response.Spin.network -> Directional.Response.Spin.network._proof_1 -> Directional.Response.linear_ok
+
+Directional.Response.Quadratic.tomography
+  -> Directional.Response.Quadratic.full
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation -> Directional.Response.product
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation -> Directional.Response.weaken
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation -> Directional.Response.short
+  -> Directional.Response.Quadratic.full -> Directional.Response.evaluation
+  -> Directional.Response.Quadratic.full -> Directional.Response.closed
+  -> Directional.Response.Quadratic.full -> Directional.Response.divergent
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation -> Directional.Response.Expansion.row
+  -> Directional.Response.determines_of_dense
+
+Directional.Response.cauchy
+  -> Directional.Response.tube
+  -> Directional.Response.silent_curve
+  -> Directional.Response.silent_curve -> Directional.Response.propagate
+  -> Directional.Response.silent_curve -> Directional.Response.divergent
+  -> Directional.Response.silent_curve -> Directional.Response.difference
+
+Directional.Field.Model.isolate
+  -> Directional.Survey.nonlinear
+  -> Directional.Field.Model.fields -> Directional.Field.Model.fields._proof_1 -> Directional.Field.window
+  -> Directional.Field.Model.fields -> Directional.Field.Model.fields._proof_1 -> Directional.Field.window -> Directional.Field.bound
+  -> Directional.Field.Model.fields -> Directional.Field.Model.fields._proof_1 -> Directional.Field.window -> Directional.Field.row
+  -> Directional.Field.Model.fields -> Directional.Field.Model.fields._proof_1 -> Directional.Field.window -> Directional.Field.row -> Directional.Field.pair
+  -> Directional.Field.Model.fields -> Directional.Field.Model.fields._proof_1 -> Directional.Field.window -> Directional.Field.row -> Directional.Field.constant
+  -> Directional.Response.Quadratic.tomography
+  -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation
+  -> Directional.Response.Quadratic.tomography -> Directional.Response.determines_of_dense
+
+Directional.Axes.all_lengths
+  -> Directional.Axes.logarithm
+  -> Directional.Axes.ray_rate
+  -> Directional.Axes.ray_rate -> Directional.Axes.combine
+  -> Radial.Directions.positive_sq
+
+Directional.Axes.shear_gain
+  -> Directional.Axes.formula
+  -> Directional.Axes.split
+  -> Directional.Axes.split -> Directional.Axes.g_sq
+  -> Directional.Axes.formula -> Rate.pair_mean
+
+Directional.Axes.rest
+  -> Directional.Axes.zero
+  -> Directional.Axes.zero -> Directional.Axes.null
+  -> Directional.Axes.zero -> Directional.Axes.inverse
+  -> Directional.Axes.formula
+
+Directional.Axes.rotate
+  -> Directional.Axes.matrix_rule
+  -> Directional.Axes.traces
+  -> Directional.Axes.matrix_rule -> Directional.Axes.energy
+
+Directional.Axes.optimal
+  -> Directional.Axes.average5 -> Directional.Axes.traceless
+  -> Directional.Axes.average5
+
+Directional.Axes.seven
+  -> Directional.Axes.calibrated
+  -> Directional.Axes.recover -> Directional.Axes.diff
+  -> Directional.Axes.inverse
+
+Directional.Axes.necessary
+  -> Directional.Axes.too_few
+  -> Directional.Axes.too_few -> Directional.Axes.orthogonal
+  -> Directional.Axes.too_few -> Directional.Axes.mirror
+  -> Directional.Axes.too_few -> Directional.Axes.onto
+
+Directional.Axes.independent
+  -> Directional.Axes.eighth
+  -> Directional.Axes.eighth -> Directional.Axes.opposite
+  -> Directional.Axes.seven
+
+Directional.Axes.dark_seven
+  -> Directional.Axes.possible
+  -> Directional.Axes.double
+  -> Directional.Axes.reflected
+  -> Directional.Axes.double -> Directional.Axes.flat_square
+  -> Directional.Axes.sphere
+  -> Directional.Axes.onto
+
+Directional.Axes.sharp
+  -> Directional.Axes.scalar_bound
+  -> Directional.Axes.norm_decode
+  -> Directional.Axes.norm_decode -> Directional.Axes.norm
+  -> Directional.Axes.norm_decode -> Directional.Axes.linear
+
+Directional.Axes.saturation
+  -> Directional.Axes.norm_decode
+  -> Directional.Axes.diff
+  -> Directional.Axes.recover
+
+Directional.Axes.rods
+  -> Directional.Axes.all_lengths
+  -> Directional.Axes.all_lengths -> Directional.Axes.logarithm
+  -> Directional.Axes.directions
+  -> Directional.Axes.roots
+  -> Directional.Axes.weights
+
+Directional.Survey.criterion
+  -> Directional.Survey.iff_old
+  -> Directional.Survey.iff_old -> Directional.Survey.value
+  -> Rate.Tomography.equivalent
+  -> Rate.Tomography.equivalent -> Rate.Tomography.necessary
+  -> Rate.Tomography.equivalent -> Rate.Tomography.complete
+
+Directional.Survey.gravity
+  -> Directional.Axes.restrict
+  -> Directional.Survey.gravity._simp_1_1 -> Directional.Axes.shear_section -> Directional.Axes.tangent
+  -> Directional.Survey.gravity._simp_1_1 -> Directional.Axes.shear_section
+  -> Rate.Directions.Tests.resolve
+
+Directional.Survey.stationary
+  -> Directional.Survey.readout
+  -> Directional.Axes.fixed
+  -> Directional.Survey.independent -> Directional.Survey.gravity
+
+Directional.Survey.closed_system
+  -> Directional.Survey.energy
+  -> Directional.Survey.isolate
+  -> Directional.Survey.isolate -> Directional.Survey.criterion
+  -> Directional.Survey.energy -> Directional.Survey.lit
+  -> Directional.Survey.energy -> Directional.Survey.transfer
+  -> Directional.Survey.energy -> Directional.Survey.earlier
+  -> Directional.Survey.energy -> Directional.Survey.moving
+  -> Directional.Survey.energy -> Directional.Survey.stationary
+  -> Directional.Survey.isolate -> Directional.Response.Network.identifies
+  -> Directional.Survey.isolate -> Directional.Response.Network.identifies -> Directional.Response.Network.full -> Directional.Response.closed
+  -> Directional.Survey.isolate -> Directional.Response.Network.identifies -> Directional.Response.Network.full -> Directional.Response.closed -> Directional.Response.propagate
+  -> Directional.Survey.energy -> Directional.Survey.earlier -> Directional.Axes.seven
+  -> Directional.Survey.energy -> Directional.Survey.moving -> Directional.Survey.independent -> Directional.Survey.gravity -> Directional.Survey.gravity._simp_1_1 -> Directional.Axes.shear_section
+  -> Directional.Survey.energy -> Directional.Survey.moving -> Directional.Survey.independent -> Directional.Survey.gravity -> Rate.Directions.Tests.resolve
+  -> Directional.Survey.energy -> Directional.Survey.lit -> Rate.Tomography.signal
+
+Directional.Survey.field_system
+  -> Directional.Survey.energy
+  -> Directional.Survey.nonlinear
+  -> Directional.Survey.energy -> Directional.Survey.moving
+  -> Directional.Survey.energy -> Directional.Survey.stationary
+  -> Directional.Survey.nonlinear -> Directional.Response.Quadratic.tomography
+  -> Directional.Survey.nonlinear -> Directional.Response.Quadratic.tomography -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation
+  -> Directional.Survey.nonlinear -> Directional.Response.Quadratic.tomography -> Directional.Response.Quadratic.full -> Directional.Response.lift_equation -> Directional.Response.product
+  -> Directional.Survey.nonlinear -> Directional.Response.Quadratic.tomography -> Directional.Response.Quadratic.full -> Directional.Response.closed -> Directional.Response.propagate
+
+Directional.Survey.quantum_system
+  -> Directional.Survey.energy
+  -> Directional.Survey.spin
+  -> Directional.Survey.spin -> Directional.Survey.isolate
+  -> Directional.Survey.spin -> Directional.Response.Spin.network -> Directional.Response.Spin.network._proof_1 -> Directional.Response.commutators
+  -> Directional.Survey.spin -> Directional.Survey.isolate -> Directional.Response.Network.identifies
+  -> Directional.Survey.energy -> Directional.Survey.transfer
+  -> Directional.Survey.energy -> Directional.Survey.moving
+  -> Directional.Survey.energy -> Directional.Survey.stationary
+
+Directional.Revisit.blind
+  -> Directional.Revisit.codes
+  -> Directional.Axes.formula
+  -> Directional.Revisit.codes -> Directional.Axes.split
+  -> Rate.Shape.Sharp.Rod.visits
+
+Directional.Revisit.resolves
+  -> Directional.Revisit.arrives
+  -> Directional.Revisit.arrives -> Directional.Revisit.event
+  -> Directional.Revisit.arrives -> Directional.Survey.earlier -> Directional.Axes.seven
+
+Directional.Filtered.shear_gain
+  -> Directional.Filtered.isotropic
+  -> Directional.Filtered.isotropic -> Directional.Filtered.decomposition
+  -> Directional.Filtered.isotropic -> Directional.Filtered.split6
+  -> Directional.Filtered.isotropic -> Directional.Filtered.split6 -> Directional.Filtered.threefold
+  -> Directional.Filtered.isotropic -> Directional.Filtered.split6 -> Directional.Filtered.avg
+  -> Directional.Filtered.settings
+
+Directional.Filtered.Pauli.blind
+  -> Directional.Filtered.Pauli.distinguish
+  -> Directional.Filtered.Pauli.indistinguishable
+  -> Directional.Filtered.Pauli.distinguish -> Directional.Filtered.Pauli.algebra
+  -> Directional.Filtered.Pauli.indistinguishable -> Directional.Filtered.offsets
+  -> Directional.Filtered.decode
+  -> Directional.Filtered.settings
+
+Directional.Filtered.radius
+  -> Directional.Filtered.interval
+  -> Directional.Filtered.interval -> Directional.Filtered.boxes
+  -> Directional.Filtered.interval -> Directional.Filtered.boxes -> Directional.Filtered.split6
+  -> Directional.Filtered.interval -> Directional.Filtered.boxes -> Directional.Filtered.opposite
+  -> Directional.Filtered.interval -> Directional.Filtered.boxes -> Directional.Filtered.avg
+
+Directional.Filtered.Twin.exact_range
+  -> Directional.Filtered.interval
+  -> Directional.Filtered.Twin.reach
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.pair
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.every_shift
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.pair -> Directional.Filtered.Twin.marked
+
+Directional.Filtered.Twin.minimax
+  -> Directional.Filtered.Twin.reach
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.pair
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.every_shift
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.every_shift -> Directional.Filtered.Twin.unbiased
+  -> Directional.Filtered.Twin.reach -> Directional.Filtered.Twin.pair -> Directional.Filtered.Twin.marked
+
+Directional.Filtered.Twin.minimum
+  -> Directional.Filtered.Twin.obstruction
+  -> Directional.Filtered.Twin.obstruction -> Directional.Axes.Two.fewer
+  -> Directional.Filtered.Twin.obstruction -> Directional.Axes.Two.fewer -> Directional.Axes.Two.constant
+  -> Directional.Filtered.Twin.obstruction -> Directional.Axes.Two.fewer -> Directional.Axes.Two.kernel
+  -> Directional.Filtered.Twin.obstruction -> Directional.Axes.Two.fewer -> Directional.Axes.Two.gap
+  -> Directional.Filtered.Twin.obstruction -> Directional.Axes.Two.fewer -> Directional.Axes.Two.even
+  -> Directional.Filtered.Twin.obstruction -> Directional.Filtered.Twin.evaluate
+  -> Directional.Filtered.Twin.obstruction -> Directional.Filtered.Twin.every_shift
+  -> Directional.Filtered.decode
+
+Directional.Filtered.change
+  -> Rate.QShape.split
+  -> Directional.Filtered.reconstruct -> Directional.Filtered.decode
+  -> Directional.Filtered.reconstruct -> Directional.Filtered.measure
+  -> Rate.Directions.tests
+
+Directional.Filtered.chain
+  -> Directional.Survey.isolate
+  -> Directional.Survey.lit
+  -> Directional.Survey.isolate -> Directional.Response.Network.identifies
+  -> Directional.Filtered.control
+  -> Directional.Filtered.both
+  -> Directional.Filtered.both -> Directional.Filtered.exact_profile
+  -> Directional.Filtered.both -> Directional.Filtered.Instrument.unchanged
+  -> Directional.Filtered.both -> Directional.Filtered.exact_profile -> Directional.Filtered.directly
+  -> Directional.Filtered.both -> Directional.Filtered.exact_profile -> Directional.Filtered.directly -> Directional.Filtered.reconstruct -> Directional.Filtered.decode
+  -> Directional.Filtered.both -> Directional.Filtered.exact_profile -> Directional.Filtered.directly -> Directional.Filtered.reconstruct -> Directional.Filtered.measure
+
+Directional.Survey.from_rods
+  -> Directional.Survey.equals
+  -> Directional.Survey.equals -> Directional.Axes.rods
+  -> Directional.Survey.equals -> Directional.Axes.rods -> Directional.Axes.all_lengths
+  -> Directional.Survey.equals -> Directional.Axes.rods -> Directional.Axes.directions
+  -> Directional.Survey.closed_system
+  -> Directional.Survey.closed_system -> Directional.Survey.energy
+  -> Directional.Survey.closed_system -> Directional.Survey.isolate
+  -> Directional.Survey.closed_system -> Directional.Survey.isolate -> Directional.Response.Network.identifies
+  -> Directional.Survey.closed_system -> Directional.Survey.isolate -> Directional.Response.Network.identifies -> Directional.Response.Network.full -> Directional.Response.closed -> Directional.Response.propagate
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.moving
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.stationary
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.moving -> Directional.Survey.independent -> Directional.Survey.gravity
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.moving -> Directional.Survey.readout -> Directional.Survey.surface
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.earlier
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.earlier -> Directional.Axes.seven
+  -> Directional.Survey.closed_system -> Directional.Survey.energy -> Directional.Survey.moving -> Directional.Survey.independent -> Directional.Survey.gravity -> Rate.Directions.Tests.resolve
+
+Directional.Hopf.whole
+  -> Directional.Hopf.mass
+  -> Directional.Hopf.mass -> Directional.Hopf.tile
+  -> Directional.Hopf.energy_eq
+  -> Directional.Hopf.energy_eq -> Directional.Hopf.absolute
+  -> Directional.Hopf.energy_eq -> Directional.Hopf.absolute -> Directional.Hopf.positive
+  -> Directional.Hopf.energy_eq -> Directional.Hopf.absolute -> Directional.Hopf.positive -> Directional.Hopf.ends
+  -> Directional.Hopf.energy_eq -> Directional.Hopf.absolute -> Directional.Hopf.positive -> Rate.two_sides
+
+Directional.Hopf.two_totals
+  -> Directional.Hopf.energy_eq
+  -> Directional.Hopf.factorization
+  -> Directional.Hopf.factor_gt
+  -> Rate.round_profile
+  -> Radial.ProperRound.profile
+
+Directional.Berger.At.full
+  -> Directional.Berger.einstein -> Directional.Berger.tensor
+  -> Directional.Berger.einstein
+
+Directional.Berger.forecast
+  -> Directional.Berger.integrate
+  -> Directional.Berger.integrate -> Directional.Berger.flux
+  -> Directional.Berger.integrate -> Directional.Berger.flux -> Directional.Berger.rate
+  -> Directional.Berger.integrate -> Directional.Berger.At.dy
+  -> Directional.Berger.integrate -> Directional.Berger.flux -> Directional.Berger.rate -> Directional.Berger.off_shell
+
+Directional.Berger.Orbit.predict
+  -> Directional.Berger.Orbit.unique
+  -> Directional.Berger.Orbit.unique -> Directional.Berger.Orbit.system
+  -> Directional.Berger.Orbit.unique -> Directional.Berger.Orbit.system -> Directional.Berger.Orbit.equation
+  -> Directional.Berger.Orbit.unique -> Directional.Berger.Orbit.system -> Directional.Berger.Orbit.equation -> Directional.Berger.At.dx
+  -> Directional.Berger.Orbit.unique -> Directional.Berger.Orbit.system -> Directional.Berger.Orbit.equation -> Directional.Berger.At.dy
+  -> Directional.Berger.Orbit.unique -> Directional.Field.moves
+  -> Directional.Berger.Orbit.unique -> Directional.Field.moves -> Directional.Field.window -> Directional.Field.row
+  -> Directional.Berger.Orbit.unique -> Directional.Field.moves -> Directional.Field.window -> Directional.Field.bound
+  -> Directional.Berger.Orbit.unique -> Directional.Field.moves -> Directional.Response.closed -> Directional.Response.propagate
+  -> Directional.Berger.Orbit.unique -> Directional.Field.moves -> Directional.Response.lift_equation -> Directional.Response.product
+
+Directional.Berger.Ensemble.chain
+  -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject
+  -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject -> Directional.Berger.Orbit.predict
+  -> Directional.View.determines
+  -> Directional.View.equal -> Directional.View.history
+  -> Directional.View.determines -> Directional.View.embeds
+  -> Directional.View.positive
+  -> Directional.View.positive -> Directional.different
+  -> Directional.View.positive -> Directional.different -> Directional.event
+  -> Directional.Hopf.two_methods
+  -> Directional.Hopf.two_methods -> Directional.Hopf.measured
+  -> Directional.Hopf.two_methods -> Directional.Hopf.measured -> Directional.Hopf.horizontal_rod
+  -> Directional.Hopf.two_methods -> Directional.Hopf.whole
+  -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all -> Directional.Hopf.mass
+  -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all
+  -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all -> Directional.Survey.earlier
+  -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all -> Directional.Survey.earlier -> Directional.Axes.seven
+  -> Directional.Berger.forecast
+  -> Directional.Berger.forecast -> Directional.Berger.integrate -> Directional.Berger.flux
+
+Directional.Taub.vacuum
+  -> Directional.Taub.temporal
+  -> Directional.Taub.du
+  -> Directional.Taub.dv
+  -> Directional.Taub.vertical -> Directional.Taub.dq
+  -> Directional.Taub.vertical -> Directional.Taub.dq -> Directional.Taub.first
+  -> Directional.Taub.dv -> Directional.Taub.next
+  -> Directional.Taub.horizontal
+  -> Directional.Taub.vertical
+  -> Directional.Taub.dv -> Directional.Taub.reduction -> Directional.Taub.constraint
+
+Directional.Taub.anchor_pair
+  -> Directional.Taub.alpha
+  -> Directional.Taub.beta
+  -> Directional.Taub.initial
+  -> Directional.Taub.beta -> Directional.Taub.unit -> Directional.Taub.vacuum
+  -> Directional.Taub.readout
+  -> Directional.Hopf.regular
+
+Directional.Taub.equal
+  -> Directional.Taub.pair
+  -> Directional.Taub.readout
+  -> Directional.Taub.equal._simp_1_1 -> Directional.Axes.formula
+
+Directional.Taub.no_factor
+  -> Directional.Taub.collapse
+  -> Directional.Taub.unbounded
+  -> Directional.Taub.unbounded -> Directional.Taub.event
+  -> Directional.Taub.unbounded -> Directional.Taub.event -> Directional.Taub.unit -> Directional.Taub.vacuum
+  -> Directional.Taub.unbounded -> Directional.Taub.ratio
+  -> Directional.Taub.unbounded -> Directional.Taub.energy_pos
+  -> Directional.Taub.unbounded -> Directional.Taub.ratio -> Directional.Taub.form
+  -> Directional.Taub.unbounded -> Directional.Taub.ratio -> Directional.Taub.form -> Directional.Hopf.regular
+
+Directional.Taub.axis
+  -> Directional.Taub.initial
+  -> Directional.Taub.event
+  -> Directional.Hopf.round
+  -> Directional.Hopf.round -> Directional.Hopf.horizontal_rod
+  -> Directional.Hopf.round -> Directional.Hopf.regular
+
+Directional.Berger.Matter.Path.reduce
+  -> Directional.Berger.Matter.field_equations
+  -> Directional.Berger.Matter.field_equations -> Directional.Berger.tensor
+  -> Directional.Berger.Matter.field_equations -> Directional.Berger.Matter.principal -> Directional.Berger.Matter.components
+  -> Directional.Berger.Matter.field_equations -> Directional.Berger.Matter.principal -> Directional.Berger.Matter.components -> Directional.Berger.Matter.contraction
+  -> Directional.Berger.Matter.source_free
+  -> Directional.Berger.Matter.source_free -> Directional.Berger.Matter.exterior
+  -> Directional.Berger.Matter.Path.einstein
+  -> Directional.Berger.Matter.Path.maxwell
+  -> Directional.Berger.Matter.Path.proper
+
+Directional.Berger.Matter.Path.comoving
+  -> Directional.Berger.Matter.Path.dust_rate
+  -> Directional.Berger.Matter.Path.photon
+  -> Directional.Berger.Matter.Path.dust_rate -> Directional.Berger.Matter.Path.constraint
+  -> Directional.Berger.Matter.Path.dust_rate -> Directional.Berger.Matter.divergence
+  -> Directional.Berger.Matter.Path.dust_rate -> Directional.Berger.Matter.work
+  -> Directional.Berger.Matter.Path.dust_rate -> Directional.Berger.Matter.Path.dy
+  -> Directional.Berger.Matter.Path.dust_rate -> Directional.Berger.Matter.Path.dx
+
+Directional.Berger.Matter.same
+  -> Directional.Berger.Matter.Path.jet
+  -> Directional.Berger.Matter.smooth
+  -> Directional.Response.cauchy
+  -> Directional.Response.cauchy -> Directional.Response.tube
+  -> Directional.Response.cauchy -> Directional.Response.silent_curve
+  -> Directional.Response.cauchy -> Directional.Response.silent_curve -> Directional.Response.propagate
+
+Directional.Berger.Matter.Path.forecast
+  -> Directional.Berger.Matter.Path.integrate
+  -> Directional.Berger.Matter.Path.integrate -> Directional.Berger.Matter.Path.transport
+  -> Directional.Berger.Matter.Path.integrate -> Directional.Berger.Matter.Path.transport -> Directional.Berger.Matter.Path.rate
+  -> Directional.Berger.Matter.Path.integrate -> Directional.Berger.Matter.Path.transport -> Directional.Berger.Matter.Path.rate -> Directional.Berger.Matter.difference
+  -> Directional.Berger.Matter.Path.integrate -> Directional.Berger.Matter.Path.photon
+  -> Directional.Berger.Matter.Path.integrate -> Directional.Berger.Matter.Path.dust_rate
+
+Directional.Berger.Matter.Laboratory.forced
+  -> Directional.Berger.Matter.static_sources
+  -> Directional.Berger.Matter.static_sources -> Directional.Berger.Matter.field_equations
+  -> Directional.Berger.Matter.Laboratory.rest
+  -> Directional.Berger.Matter.static_sources -> Directional.Berger.Matter.field_equations -> Directional.Berger.tensor
+  -> Directional.Berger.Matter.static_sources -> Directional.Berger.Matter.field_equations -> Directional.Berger.Matter.principal -> Directional.Berger.Matter.components
+
+Directional.Berger.Matter.Laboratory.full
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.source_free -> Directional.Berger.Matter.exterior
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.source_free
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.field_equations
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.field_equations -> Directional.Berger.tensor
+  -> Directional.Berger.Matter.Laboratory.balance
+  -> Directional.Berger.Matter.Laboratory.rest
+  -> Directional.Berger.Matter.Laboratory.balance -> Directional.Berger.Matter.Path.dust_rate
+  -> Directional.Berger.Matter.Sample.chain
+  -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same
+  -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same -> Directional.Response.cauchy
+  -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same -> Directional.Response.cauchy -> Directional.Response.silent_curve -> Directional.Response.propagate
+  -> Directional.Berger.Matter.Sample.chain -> Directional.View.determines
+  -> Directional.Berger.Matter.Sample.chain -> Directional.View.equal -> Directional.View.history
+  -> Directional.Berger.Matter.Sample.chain -> Directional.View.positive
+  -> Directional.Berger.Matter.Sample.chain -> Directional.View.positive -> Directional.different -> Directional.event
+  -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.reconstruct_all
+  -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.reconstruct_all -> Directional.Survey.earlier -> Directional.Axes.seven
+  -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.whole
+  -> Directional.Berger.Matter.Sample.chain -> Directional.Berger.Matter.Path.instantaneous
+  -> Directional.Berger.Matter.Sample.chain -> Directional.Berger.Matter.Path.forecast
+
+Directional.Berger.Matter.Standing.stress_same
+  -> Directional.Berger.Matter.Standing.same_metric
+  -> Directional.Berger.Matter.Standing.sample -> Directional.Berger.Matter.Standing.distinguish -> Directional.Berger.Matter.Standing.apart
+  -> Directional.Berger.Matter.Standing.same_metric -> Directional.Berger.Matter.Standing.energy
+  -> Directional.Berger.Matter.components
+  -> Directional.Berger.Matter.Standing.same_metric -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same
+
+Directional.Berger.Matter.Standing.observe_all
+  -> Directional.Berger.Matter.Standing.control
+  -> Directional.Berger.Matter.Standing.distinct
+  -> Directional.Berger.Matter.Standing.positive
+  -> Directional.Berger.Matter.Sample.chain
+  -> Directional.View.history
+  -> Directional.Berger.Matter.Standing.control -> Directional.event
+
+Directional.Berger.Matter.Standing.realized
+  -> Directional.Berger.Matter.Standing.moving
+  -> Directional.Berger.Matter.Standing.moving -> Directional.Berger.Matter.Standing.rotation
+  -> Directional.Berger.Matter.Standing.lab -> Directional.Berger.Matter.Standing.lab._proof_4 -> Directional.Berger.Matter.Standing.solves
+  -> Directional.Berger.Matter.Standing.lab -> Directional.Berger.Matter.Standing.lab._proof_4 -> Directional.Berger.Matter.Standing.density
+  -> Directional.Berger.Matter.Standing.lab -> Directional.Berger.Matter.Standing.sample -> Directional.Berger.Matter.Standing.distinguish -> Directional.Berger.Matter.Standing.apart
+  -> Directional.Berger.Matter.positive_energy
+  -> Directional.Berger.Matter.Laboratory.full
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.source_free
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce -> Directional.Berger.Matter.field_equations
+  -> Directional.Berger.Matter.Sample.Outcome -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same
+  -> Directional.Berger.Matter.Sample.Outcome -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same -> Directional.Response.cauchy -> Directional.Response.tube
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.View.determines
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.View.equal -> Directional.View.history
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.View.positive -> Directional.different -> Directional.event
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.whole
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.Berger.Matter.Path.forecast
+
+Directional.Taub.crossing
+  -> Directional.Taub.along
+  -> Directional.Taub.magnetic
+  -> Directional.Taub.values
+  -> Directional.Taub.vacuum
+  -> Directional.Taub.window
+  -> Directional.Taub.magnetic -> Directional.Berger.transverse
+  -> Directional.Berger.turning
+  -> Directional.Berger.turning -> Directional.Berger.cusp
+  -> Directional.Berger.rate
+  -> Directional.Taub.magnetic -> Directional.Berger.At.proper
+
+Directional.Outer.separates
+  -> Directional.Outer.gap
+  -> Directional.Outer.gap -> Directional.Outer.plummer
+  -> Directional.Outer.gap -> Directional.Outer.logarithmic
+  -> Directional.Outer.gap -> Directional.Outer.plummer -> Radial.radius_of_cube
+
+Directional.Outer.radial
+  -> Directional.Outer.local_meter
+  -> Directional.Outer.local_meter -> Directional.Survey.earlier
+  -> Directional.Outer.local_meter -> Directional.Survey.earlier -> Directional.Axes.seven
+  -> Rate.monotone_end
+  -> Radial.Slice.energy_identity
+  -> Radial.Data.massEnergy_eq
+  -> Radial.EinsteinInput.energy_eq
+
+Directional.Outer.compare
+  -> Directional.Outer.view -> Directional.Outer.separates
+  -> Directional.Outer.quiet
+  -> Directional.View.determines
+  -> Directional.View.equal
+  -> Directional.View.positive
+  -> Directional.View.positive -> Directional.different -> Directional.event
+  -> Directional.Outer.temporal
+  -> Directional.Outer.radial
+  -> Directional.Outer.finite
+  -> Directional.Outer.infinite
+  -> Directional.Outer.finite -> Radial.finite_prediction -> Radial.Plummer.finite_metric
+  -> Radial.LogStar.infinite_metric
+
+Directional.Berger.Output.coupled
+  -> Directional.Berger.Output.general
+  -> Directional.Berger.Output.general -> Directional.Berger.Output.identity
+  -> Directional.Berger.Output.general -> Directional.Berger.Output.area
+  -> Directional.Berger.Matter.Path.rate
+  -> Directional.Berger.Matter.Path.rate -> Directional.Berger.Matter.Path.constraint
+  -> Directional.Berger.Matter.Path.rate -> Directional.Berger.Matter.difference
+
+Directional.Berger.Output.test
+  -> Directional.Berger.Output.criterion
+  -> Directional.Berger.Output.coupled
+  -> Directional.Berger.Output.criterion -> Directional.Berger.Output.flat
+  -> Directional.Berger.Output.absolute
+  -> Directional.Berger.Output.criterion -> Directional.Berger.Output.flat -> Directional.Berger.Output.off_zero
+  -> Directional.Berger.Output.criterion -> Directional.Berger.Output.flat -> Directional.Berger.cusp
+
+Directional.Berger.Matter.Laboratory.power_test
+  -> Directional.Berger.Matter.Laboratory.read_eq
+  -> Directional.Berger.Matter.Laboratory.infer_dust
+  -> Directional.Berger.Matter.Laboratory.full
+  -> Directional.Berger.Output.test
+  -> Directional.Berger.Output.test -> Directional.Berger.Output.coupled
+  -> Directional.Berger.Output.test -> Directional.Berger.Output.criterion -> Directional.Berger.Output.flat
+  -> Directional.Berger.Output.test -> Directional.Berger.Output.coupled -> Directional.Berger.Output.general -> Directional.Berger.Output.area
+  -> Directional.Berger.Matter.Laboratory.infer_dust -> Directional.Berger.Matter.Path.reduce
+  -> Directional.Berger.Matter.Sample.view -> Directional.Berger.Matter.Sample.view._proof_2 -> Directional.Berger.Matter.same
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.View.equal -> Directional.View.history
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.View.positive
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.reconstruct_all
+  -> Directional.Berger.Matter.Laboratory.full -> Directional.Berger.Matter.Sample.chain -> Directional.Hopf.whole
+
+Directional.Berger.Output.descends
+  -> Directional.Berger.Output.level_rate
+  -> Directional.Berger.Output.opposite
+  -> Directional.Berger.Output.same_rate
+  -> Directional.Berger.rate -> Directional.Berger.At.dy
+  -> Directional.Berger.rate
+  -> Directional.Berger.rate -> Directional.Berger.off_shell
+
+Directional.Berger.Output.zero_crossing
+  -> Directional.Berger.Output.factors
+  -> Directional.Berger.Output.descends
+  -> Directional.Berger.Output.vacuum
+  -> Directional.Berger.cusp
+  -> Directional.Berger.Output.absolute
+
+Directional.Berger.Output.maximum
+  -> Directional.Berger.Output.ledger
+  -> Directional.Berger.Output.stationary
+  -> Directional.Berger.Output.descends
+  -> Directional.Berger.Output.stationary -> Directional.Berger.Output.zero_crossing
+  -> Directional.Berger.Output.peak_test
+  -> Directional.Berger.Output.stationary -> Directional.Berger.Output.off_zero
+  -> Directional.Berger.Output.ledger -> Directional.Berger.Output.vacuum
+  -> Directional.Berger.Output.ledger -> Directional.Berger.Output.product
+
+Directional.Berger.Ensemble.drift
+  -> Directional.Berger.Ensemble.decodes
+  -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain
+  -> Directional.Berger.Output.no_plateau
+  -> Directional.Berger.Output.no_plateau -> Directional.Berger.Output.maximum
+  -> Directional.Berger.Output.no_plateau -> Directional.Berger.Output.maximum -> Directional.Berger.Output.stationary -> Directional.Berger.Output.zero_crossing
+  -> Directional.Berger.Output.no_plateau -> Directional.Berger.Output.maximum -> Directional.Berger.Output.peak_test
+  -> Directional.View.equal
+  -> Directional.View.positive
+  -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods
+  -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.whole
+
+Directional.Taub.synchronized
+  -> Directional.Taub.apart
+  -> Directional.Taub.calibrated
+  -> Directional.Taub.calibrated -> Directional.Taub.event
+  -> Directional.Taub.calibrated -> Directional.Taub.vacuum
+  -> Directional.Taub.calibrated -> Directional.Berger.Orbit.synchronize
+  -> Directional.Taub.calibrated -> Directional.Berger.Orbit.synchronize -> Directional.Berger.Orbit.change
+
+Directional.Taub.two_histories
+  -> Directional.Taub.synchronized
+  -> Directional.Taub.at_origin
+  -> Directional.Taub.ratio
+  -> Directional.Taub.equal
+  -> Directional.Berger.Ensemble.drift
+  -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject
+  -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject -> Directional.Berger.Orbit.predict
+  -> Directional.Berger.Ensemble.drift -> Directional.Berger.Output.no_plateau -> Directional.Berger.Output.maximum
+  -> Directional.Berger.Matter.Standing.control
+  -> Directional.Taub.at_origin -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.whole
+  -> Directional.View.history
+
+Directional.Berger.Trace.reads
+  -> Directional.Berger.Trace.dq
+  -> Directional.Berger.Trace.dq₁
+  -> Directional.Berger.Trace.dq₂
+  -> Directional.Berger.Trace.dq₂ -> Directional.Berger.Trace.dw₂ -> Directional.Berger.Trace.dm₁
+  -> Directional.Berger.Trace.dq₂ -> Directional.Berger.Trace.dw₂
+  -> Directional.Berger.Trace.dq₂ -> Directional.Berger.Trace.mean_rate
+  -> Directional.Berger.Trace.dq -> Directional.Berger.Trace.dw -> Directional.Berger.Trace.shear_rate
+  -> Directional.Berger.Trace.dq₂ -> Directional.Berger.Trace.dw₂ -> Directional.Berger.Trace.dm₁ -> Directional.Berger.Trace.derivativeB
+
+Directional.Berger.Trace.invert
+  -> Directional.Berger.Trace.round
+  -> Directional.Berger.Trace.algebra
+  -> Directional.Berger.Trace.coefficients
+  -> Directional.Berger.Trace.coefficients -> Directional.Berger.Trace.at_round
+  -> Directional.Berger.Trace.reads
+  -> Directional.Berger.Trace.reads -> Directional.Berger.Trace.dq₂ -> Directional.Berger.Trace.dw₂ -> Directional.Berger.Trace.dm₁
+
+Directional.Berger.Trace.found
+  -> Directional.Berger.Trace.polynomial
+  -> Directional.Berger.Trace.selects
+  -> Directional.Berger.Trace.selects -> Directional.Berger.Trace.either_root
+  -> Directional.Berger.Trace.selects -> Directional.Berger.Trace.unique_root
+  -> Directional.Berger.Trace.round
+  -> Directional.Berger.Trace.coefficients
+  -> Directional.Berger.Trace.reads
+
+Directional.Berger.Trace.timed
+  -> Directional.Berger.Trace.complete
+  -> Directional.Berger.Trace.on_window
+  -> Directional.Berger.Trace.on_window -> Directional.Berger.Trace.evaluates
+  -> Directional.Berger.Trace.on_window -> Directional.Berger.Trace.evaluates -> Directional.Berger.Trace.measured
+  -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.invert
+  -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found
+  -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found -> Directional.Berger.Trace.selects -> Directional.Berger.Trace.unique_root
+  -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found -> Directional.Berger.Trace.reads
+  -> Directional.Berger.Ensemble.decodes
+  -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain
+  -> Directional.View.equal
+  -> Directional.View.positive
+  -> Directional.Berger.Trace.on_window -> Directional.Berger.Trace.evaluates -> Directional.Axes.calibrated
+  -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods
+
+Directional.Berger.Trace.identifies
+  -> Directional.Berger.Trace.timed
+  -> Directional.Berger.Trace.from_data
+  -> Directional.Berger.Ensemble.inject
+  -> Directional.Berger.Ensemble.inject -> Directional.Berger.Orbit.predict
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.invert
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found
+
+Directional.Taub.third_gap
+  -> Directional.Taub.profiles
+  -> Directional.Taub.pair
+  -> Directional.Taub.profiles -> Directional.Berger.Trace.coefficients
+  -> Directional.Taub.profiles -> Directional.Berger.Trace.on_window
+  -> Directional.Taub.profiles -> Directional.Berger.Trace.on_window -> Directional.Berger.Trace.evaluates -> Directional.Berger.Trace.measured
+  -> Directional.Taub.profiles -> Directional.Berger.Trace.reads
+  -> Directional.Taub.profiles -> Directional.Berger.Trace.coefficients -> Directional.Berger.Trace.at_round
+
+Directional.Taub.optimal
+  -> Directional.Taub.two_histories
+  -> Directional.Taub.third_gap
+  -> Directional.Taub.two_histories -> Directional.Taub.synchronized
+  -> Directional.Taub.two_histories -> Directional.Taub.ratio
+  -> Directional.Taub.two_histories -> Directional.Berger.Ensemble.drift
+  -> Directional.Berger.Trace.timed
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.invert
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found
+  -> Directional.Taub.third_gap -> Directional.Taub.profiles -> Directional.Berger.Trace.reads
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.found -> Directional.Berger.Trace.selects -> Directional.Berger.Trace.unique_root
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.complete -> Directional.Berger.Trace.invert -> Directional.Berger.Trace.algebra
+  -> Directional.Taub.third_gap -> Directional.Taub.profiles -> Directional.Berger.Trace.coefficients -> Directional.Berger.Trace.at_round
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Trace.on_window -> Directional.Berger.Trace.evaluates -> Directional.Berger.Trace.measured
+  -> Directional.Taub.two_histories -> Directional.Berger.Ensemble.drift -> Directional.Berger.Output.no_plateau -> Directional.Berger.Output.maximum
+  -> Directional.Taub.two_histories -> Directional.Taub.synchronized -> Directional.Taub.calibrated -> Directional.Berger.Orbit.synchronize
+  -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject -> Directional.Berger.Orbit.predict
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all
+  -> Directional.Berger.Trace.timed -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.whole
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1607,5 +2432,34 @@ Rate.Shape.Sharp.Stability.normalized
 'ApplicationCheck.mixed_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_smaller_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.gain_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 48 outside the replayed library.
+'ApplicationCheck.bounded_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.geometric_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.delayed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.trace_free_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.six_settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.without_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.error_one_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.oblique_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.same_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.band_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.worst_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.vacuum_ratio_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_tenfold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.static_two_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shear_source_is_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_vacuum_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.nonstationary_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.static_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.finite_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.single_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.same_saved_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.zero_shear_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.constancy_from_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.radius_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.third_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.temporal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 77 outside the replayed library.
 AUDIT OK
