@@ -1907,6 +1907,162 @@ def checkDirectional4 (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Directional.Outer.infinite,
     `SymmetryOrder.Radial.Plummer.finite_metric,
     `SymmetryOrder.Radial.LogStar.infinite_metric]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Output.coupled #[
+    `SymmetryOrder.Directional.Berger.Output.general,
+    `SymmetryOrder.Directional.Berger.Output.identity,
+    `SymmetryOrder.Directional.Berger.Output.area,
+    `SymmetryOrder.Directional.Berger.Matter.Path.rate,
+    `SymmetryOrder.Directional.Berger.Matter.Path.constraint,
+    `SymmetryOrder.Directional.Berger.Matter.difference]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Output.test #[
+    `SymmetryOrder.Directional.Berger.Output.criterion,
+    `SymmetryOrder.Directional.Berger.Output.coupled,
+    `SymmetryOrder.Directional.Berger.Output.flat,
+    `SymmetryOrder.Directional.Berger.Output.absolute,
+    `SymmetryOrder.Directional.Berger.Output.off_zero,
+    `SymmetryOrder.Directional.Berger.cusp]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Laboratory.power_test #[
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.read_eq,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.infer_dust,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.full,
+    `SymmetryOrder.Directional.Berger.Output.test,
+    `SymmetryOrder.Directional.Berger.Output.coupled,
+    `SymmetryOrder.Directional.Berger.Output.flat,
+    `SymmetryOrder.Directional.Berger.Output.area,
+    `SymmetryOrder.Directional.Berger.Matter.Path.reduce,
+    `SymmetryOrder.Directional.Berger.Matter.same,
+    `SymmetryOrder.Directional.View.history,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.Hopf.reconstruct_all,
+    `SymmetryOrder.Directional.Hopf.whole]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Output.descends #[
+    `SymmetryOrder.Directional.Berger.Output.level_rate,
+    `SymmetryOrder.Directional.Berger.Output.opposite,
+    `SymmetryOrder.Directional.Berger.Output.same_rate,
+    `SymmetryOrder.Directional.Berger.At.dy,
+    `SymmetryOrder.Directional.Berger.rate,
+    `SymmetryOrder.Directional.Berger.off_shell]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Output.zero_crossing #[
+    `SymmetryOrder.Directional.Berger.Output.factors,
+    `SymmetryOrder.Directional.Berger.Output.descends,
+    `SymmetryOrder.Directional.Berger.Output.vacuum,
+    `SymmetryOrder.Directional.Berger.cusp,
+    `SymmetryOrder.Directional.Berger.Output.absolute]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Output.maximum #[
+    `SymmetryOrder.Directional.Berger.Output.ledger,
+    `SymmetryOrder.Directional.Berger.Output.stationary,
+    `SymmetryOrder.Directional.Berger.Output.descends,
+    `SymmetryOrder.Directional.Berger.Output.zero_crossing,
+    `SymmetryOrder.Directional.Berger.Output.peak_test,
+    `SymmetryOrder.Directional.Berger.Output.off_zero,
+    `SymmetryOrder.Directional.Berger.Output.vacuum,
+    `SymmetryOrder.Directional.Berger.Output.product]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Ensemble.drift #[
+    `SymmetryOrder.Directional.Berger.Ensemble.decodes,
+    `SymmetryOrder.Directional.Berger.Ensemble.chain,
+    `SymmetryOrder.Directional.Berger.Output.no_plateau,
+    `SymmetryOrder.Directional.Berger.Output.maximum,
+    `SymmetryOrder.Directional.Berger.Output.zero_crossing,
+    `SymmetryOrder.Directional.Berger.Output.peak_test,
+    `SymmetryOrder.Directional.View.equal,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.Hopf.two_methods,
+    `SymmetryOrder.Directional.Hopf.whole]
+  checkLinks c details `SymmetryOrder.Directional.Taub.synchronized #[
+    `SymmetryOrder.Directional.Taub.apart,
+    `SymmetryOrder.Directional.Taub.calibrated,
+    `SymmetryOrder.Directional.Taub.event,
+    `SymmetryOrder.Directional.Taub.vacuum,
+    `SymmetryOrder.Directional.Berger.Orbit.synchronize,
+    `SymmetryOrder.Directional.Berger.Orbit.change]
+  checkLinks c details `SymmetryOrder.Directional.Taub.two_histories #[
+    `SymmetryOrder.Directional.Taub.synchronized,
+    `SymmetryOrder.Directional.Taub.at_origin,
+    `SymmetryOrder.Directional.Taub.ratio,
+    `SymmetryOrder.Directional.Taub.equal,
+    `SymmetryOrder.Directional.Berger.Ensemble.drift,
+    `SymmetryOrder.Directional.Berger.Ensemble.inject,
+    `SymmetryOrder.Directional.Berger.Orbit.predict,
+    `SymmetryOrder.Directional.Berger.Output.maximum,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.control,
+    `SymmetryOrder.Directional.Hopf.whole,
+    `SymmetryOrder.Directional.View.history]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Trace.reads #[
+    `SymmetryOrder.Directional.Berger.Trace.dq,
+    `SymmetryOrder.Directional.Berger.Trace.dq₁,
+    `SymmetryOrder.Directional.Berger.Trace.dq₂,
+    `SymmetryOrder.Directional.Berger.Trace.dm₁,
+    `SymmetryOrder.Directional.Berger.Trace.dw₂,
+    `SymmetryOrder.Directional.Berger.Trace.mean_rate,
+    `SymmetryOrder.Directional.Berger.Trace.shear_rate,
+    `SymmetryOrder.Directional.Berger.Trace.derivativeB]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Trace.invert #[
+    `SymmetryOrder.Directional.Berger.Trace.round,
+    `SymmetryOrder.Directional.Berger.Trace.algebra,
+    `SymmetryOrder.Directional.Berger.Trace.coefficients,
+    `SymmetryOrder.Directional.Berger.Trace.at_round,
+    `SymmetryOrder.Directional.Berger.Trace.reads,
+    `SymmetryOrder.Directional.Berger.Trace.dm₁]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Trace.found #[
+    `SymmetryOrder.Directional.Berger.Trace.polynomial,
+    `SymmetryOrder.Directional.Berger.Trace.selects,
+    `SymmetryOrder.Directional.Berger.Trace.either_root,
+    `SymmetryOrder.Directional.Berger.Trace.unique_root,
+    `SymmetryOrder.Directional.Berger.Trace.round,
+    `SymmetryOrder.Directional.Berger.Trace.coefficients,
+    `SymmetryOrder.Directional.Berger.Trace.reads]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Trace.timed #[
+    `SymmetryOrder.Directional.Berger.Trace.complete,
+    `SymmetryOrder.Directional.Berger.Trace.on_window,
+    `SymmetryOrder.Directional.Berger.Trace.evaluates,
+    `SymmetryOrder.Directional.Berger.Trace.measured,
+    `SymmetryOrder.Directional.Berger.Trace.invert,
+    `SymmetryOrder.Directional.Berger.Trace.found,
+    `SymmetryOrder.Directional.Berger.Trace.unique_root,
+    `SymmetryOrder.Directional.Berger.Trace.reads,
+    `SymmetryOrder.Directional.Berger.Ensemble.decodes,
+    `SymmetryOrder.Directional.Berger.Ensemble.chain,
+    `SymmetryOrder.Directional.View.equal,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.Axes.calibrated,
+    `SymmetryOrder.Directional.Hopf.two_methods]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Trace.identifies #[
+    `SymmetryOrder.Directional.Berger.Trace.timed,
+    `SymmetryOrder.Directional.Berger.Trace.from_data,
+    `SymmetryOrder.Directional.Berger.Ensemble.inject,
+    `SymmetryOrder.Directional.Berger.Orbit.predict,
+    `SymmetryOrder.Directional.Berger.Trace.complete,
+    `SymmetryOrder.Directional.Berger.Trace.invert,
+    `SymmetryOrder.Directional.Berger.Trace.found]
+  checkLinks c details `SymmetryOrder.Directional.Taub.third_gap #[
+    `SymmetryOrder.Directional.Taub.profiles,
+    `SymmetryOrder.Directional.Taub.pair,
+    `SymmetryOrder.Directional.Berger.Trace.coefficients,
+    `SymmetryOrder.Directional.Berger.Trace.on_window,
+    `SymmetryOrder.Directional.Berger.Trace.measured,
+    `SymmetryOrder.Directional.Berger.Trace.reads,
+    `SymmetryOrder.Directional.Berger.Trace.at_round]
+
+def checkDirectional5 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Taub.optimal #[
+    `SymmetryOrder.Directional.Taub.two_histories,
+    `SymmetryOrder.Directional.Taub.third_gap,
+    `SymmetryOrder.Directional.Taub.synchronized,
+    `SymmetryOrder.Directional.Taub.ratio,
+    `SymmetryOrder.Directional.Berger.Ensemble.drift,
+    `SymmetryOrder.Directional.Berger.Trace.timed,
+    `SymmetryOrder.Directional.Berger.Trace.invert,
+    `SymmetryOrder.Directional.Berger.Trace.found,
+    `SymmetryOrder.Directional.Berger.Trace.reads,
+    `SymmetryOrder.Directional.Berger.Trace.unique_root,
+    `SymmetryOrder.Directional.Berger.Trace.algebra,
+    `SymmetryOrder.Directional.Berger.Trace.at_round,
+    `SymmetryOrder.Directional.Berger.Trace.measured,
+    `SymmetryOrder.Directional.Berger.Output.maximum,
+    `SymmetryOrder.Directional.Berger.Orbit.synchronize,
+    `SymmetryOrder.Directional.Berger.Orbit.predict,
+    `SymmetryOrder.Directional.Hopf.reconstruct_all,
+    `SymmetryOrder.Directional.Hopf.whole]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -2923,7 +3079,80 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Directional.Outer.infinite,
       `SymmetryOrder.Directional.Outer.compare,
       `SymmetryOrder.Radial.Plummer.finite_metric,
-      `SymmetryOrder.Radial.LogStar.infinite_metric])]
+      `SymmetryOrder.Radial.LogStar.infinite_metric]),
+    (`SymmetryOrder.Directional.Berger.Output.power, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Berger.Output.signed,
+      `SymmetryOrder.Directional.Berger.Output.test,
+      `SymmetryOrder.Directional.Berger.Matter.Laboratory.power_test]),
+    (`SymmetryOrder.Directional.Berger.Output.testField, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Berger.Output.signed,
+      `SymmetryOrder.Directional.Berger.Output.reading,
+      `SymmetryOrder.Directional.Berger.Output.peak_test]),
+    (`SymmetryOrder.Directional.Berger.Matter.Laboratory.full, #[
+      `SymmetryOrder.Directional.Berger.Output.power,
+      `SymmetryOrder.Directional.Berger.Output.test,
+      `SymmetryOrder.Directional.Berger.Matter.Laboratory.power_test]),
+    (`SymmetryOrder.Directional.Berger.Ensemble.totalRead, #[
+      `SymmetryOrder.Directional.Berger.Output.power,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.whole,
+      `SymmetryOrder.Directional.Berger.Ensemble.drift,
+      `SymmetryOrder.Directional.Berger.Trace.infer]),
+    (`SymmetryOrder.Directional.Berger.Orbit.synchronize, #[
+      `SymmetryOrder.Directional.Berger.Ensemble.inject,
+      `SymmetryOrder.Directional.Berger.Output.power,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.View.history,
+      `SymmetryOrder.Directional.Taub.optimal]),
+    (`SymmetryOrder.Directional.Taub.matched, #[
+      `SymmetryOrder.Directional.Taub.trial,
+      `SymmetryOrder.Directional.Taub.comparison,
+      `SymmetryOrder.Directional.Taub.E,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Trace.record,
+      `SymmetryOrder.Directional.Berger.Trace.infer]),
+    (`SymmetryOrder.Directional.Berger.Trace.Q, #[
+      `SymmetryOrder.Directional.Berger.Trace.Q₁,
+      `SymmetryOrder.Directional.Berger.Trace.h₁,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Trace.infer,
+      `SymmetryOrder.Directional.View.history]),
+    (`SymmetryOrder.Directional.Berger.Trace.record, #[
+      `SymmetryOrder.Directional.Berger.Trace.Q,
+      `SymmetryOrder.Directional.Berger.Trace.infer,
+      `SymmetryOrder.Directional.Berger.Trace.radius,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Ensemble.totalRead,
+      `SymmetryOrder.Directional.Berger.Trace.timed]),
+    (`SymmetryOrder.Directional.Berger.Trace.infer, #[
+      `SymmetryOrder.Directional.Berger.Orbit.snapshot,
+      `SymmetryOrder.Directional.Berger.Trace.record,
+      `SymmetryOrder.Directional.Berger.Trace.Q,
+      `SymmetryOrder.Directional.Berger.Trace.reads,
+      `SymmetryOrder.Directional.Berger.Trace.total,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Berger.Trace.reads, #[
+      `SymmetryOrder.Directional.Berger.Trace.infer,
+      `SymmetryOrder.Directional.Berger.Trace.radius,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Trace.at_round,
+      `SymmetryOrder.Directional.Taub.matched]),
+    (`SymmetryOrder.Directional.Berger.Trace.found, #[
+      `SymmetryOrder.Directional.Berger.Trace.infer,
+      `SymmetryOrder.Directional.Berger.Trace.invert,
+      `SymmetryOrder.Directional.Berger.Trace.total,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Trace.third]),
+    (`SymmetryOrder.Directional.Taub.third_gap, #[
+      `SymmetryOrder.Directional.Berger.Trace.timed,
+      `SymmetryOrder.Directional.Berger.Trace.total,
+      `SymmetryOrder.Directional.Berger.Trace.invert,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Taub.at_origin])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do
@@ -2990,6 +3219,7 @@ def run (details : Bool) : IO Unit := do
   checkDirectional2 c details
   checkDirectional3 c details
   checkDirectional4 c details
+  checkDirectional5 c details
   checkSeparation c
   if copies > 0 then
     IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"

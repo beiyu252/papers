@@ -58,14 +58,14 @@ import SymmetryOrder.Directional.Objectivity
 import SymmetryOrder.Directional.Optimal
 import SymmetryOrder.Directional.OptimalTime
 import SymmetryOrder.Directional.PathChoice
+import SymmetryOrder.Directional.PowerMeter
 import SymmetryOrder.Directional.QuantumChain
 import SymmetryOrder.Directional.ReadingChain
 import SymmetryOrder.Directional.Realization
 import SymmetryOrder.Directional.Revisit
 import SymmetryOrder.Directional.ScalarRicci
 import SymmetryOrder.Directional.SharpInterval
-import SymmetryOrder.Directional.Unbounded
-import SymmetryOrder.Directional.VacuumMeter
+import SymmetryOrder.Directional.TemporalLimit
 
 /-!
 # Symmetry–order conservation
@@ -141,8 +141,13 @@ For explicit gravitational models see Berger.Ensemble.chain,
 Berger.Matter.Laboratory.full and Berger.Matter.Standing.realized.
 For limitations read Taub.no_factor, Taub.crossing and Hopf.two_totals.
 They cover exact vacuum pairs, a nonflat zero and the effect of
-changing the scan class on one geometry. Outer.compare separates the
-two noncompact Einstein systems by one radius before computing mass.
+changing the scan class on one geometry.
+
+For an exact power criterion with matter see Laboratory.power_test
+in Berger.Matter. Berger.Output.maximum, Berger.Ensemble.drift and
+Taub.two_histories concern moving vacuum solutions. In proper time,
+Berger.Trace.timed and Taub.optimal recover the radius, both rates
+and the calibrated total at a round event from one scalar channel.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

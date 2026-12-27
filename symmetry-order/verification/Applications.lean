@@ -669,6 +669,43 @@ theorem same_saved_sum (s t : ℝ) :
   have h := (Outer.compare ha one_pos Standing.left Standing.right s t Standing.distinct).2.2
   exact ⟨h.1,h.2.1,by simpa only [show (2:ℝ)/(16*1)=1/8 by norm_num] using h.2.2.2.2.1,h.2.2.2.2.2.1⟩
 
+open Filter
+
+open scoped Topology in
+theorem no_interval {a b u v n : ℝ → ℝ} {t : ℝ}
+    (vac : ∀ᶠ s in 𝓝 t, At a b u v (n s) 0 s) :
+    ¬ ∀ᶠ s in 𝓝 t, Output.reading 1 a b u v s = Output.reading 1 a b u v t :=
+  Output.no_plateau one_pos vac
+
+theorem zero_shear_power (y u Λ L W : ℝ) :
+    Output.power y u u Λ L W = u*(Λ-W) := by
+  simp [Output.power]
+
+theorem constancy_from_readings {J : Set ℝ} (M : Laboratory Bool J) (s : J) :
+    let E := M.sample.totalRead Standing.left Standing.right s 0 0 1 true
+    let v := M.path true
+    (∀ t u, E t = E u) ↔
+      ∀ t ∈ J, Output.power (v.y t) (v.U t) (v.V t) M.Λ (M.L true t) (v.light t) = 0 :=
+  (M.power_test Standing.left Standing.right s 0 0 true Standing.distinct one_pos).2.2
+
+theorem radius_blind :
+    Trace.inverseRadius (29/16) (-357/32) (11463/128) = 1 := by
+  have h : Trace.Fits (29/16) (-357/32) (11463/128) (9/16) := by norm_num [Trace.Fits]
+  rw [Trace.inverseRadius,Trace.selects h]
+  norm_num
+
+theorem third_reading :
+    Trace.rates 1 (29/16) (-357/32) (-94879/128) = (2,-7/4) ∧
+    Trace.rates 1 (29/16) (-357/32) (-158879/128) = (-1/2,13/4) := by
+  norm_num [Trace.rates,Trace.meanRead,Trace.shearRead,Trace.bias,Trace.shearSq,Trace.meanSq,
+    Trace.t1,Trace.t2,Trace.t3,Trace.b1,Trace.b2,Trace.even3]
+
+theorem temporal_factor :
+    ∃ (r : ℝ) (J : Set ℝ) (M : Ensemble Bool J) (h : Taub.matched M r),
+      Taub.comparison M ⟨0,h.2.1⟩ 1 1000 := by
+  obtain ⟨r,J,M,h,_,e⟩ := Taub.optimal one_pos 1000
+  exact ⟨r,J,M,h,e⟩
+
 end GeometryTests
 
 #print axioms fixed_report
@@ -742,4 +779,10 @@ end GeometryTests
 #print axioms finite_cusp
 #print axioms single_radius
 #print axioms same_saved_sum
+#print axioms no_interval
+#print axioms zero_shear_power
+#print axioms constancy_from_readings
+#print axioms radius_blind
+#print axioms third_reading
+#print axioms temporal_factor
 end ApplicationCheck
