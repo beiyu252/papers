@@ -653,6 +653,22 @@ theorem finite_cusp :
   have h := Taub.crossing one_pos
   exact ⟨by rw [h.2.1]; norm_num,h.2.2.2.2⟩
 
+theorem single_radius (s : ℝ) :
+    Function.Injective (Outer.now (by norm_num : (0:ℝ)<2) one_pos s) :=
+  Outer.separates _ _ _
+
+theorem same_saved_sum (s t : ℝ) :
+    let ha : (0:ℝ)<2 := by norm_num
+    let M := Outer.view ha one_pos
+    let i := M.base Standing.left Standing.right s 0 0
+    let P := M.instrument Standing.left Standing.right t
+    0 < i ∧ (∀ K c, Axes.S P K c + Axes.O P K c = i) ∧
+    Outer.result P 1 i (Outer.scene ha one_pos t false) = ENNReal.ofReal (1/8) ∧
+    Outer.result P 1 i (Outer.scene ha one_pos t true) = ⊤ := by
+  have ha : (0:ℝ)<2 := by norm_num
+  have h := (Outer.compare ha one_pos Standing.left Standing.right s t Standing.distinct).2.2
+  exact ⟨h.1,h.2.1,by simpa only [show (2:ℝ)/(16*1)=1/8 by norm_num] using h.2.2.2.2.1,h.2.2.2.2.2.1⟩
+
 end GeometryTests
 
 #print axioms fixed_report
@@ -724,4 +740,6 @@ end GeometryTests
 #print axioms nonstationary_source
 #print axioms static_finite
 #print axioms finite_cusp
+#print axioms single_radius
+#print axioms same_saved_sum
 end ApplicationCheck

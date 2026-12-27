@@ -51,6 +51,7 @@ import SymmetryOrder.Directional.Calibration
 import SymmetryOrder.Directional.Coframe
 import SymmetryOrder.Directional.Crossing
 import SymmetryOrder.Directional.EinsteinModel
+import SymmetryOrder.Directional.EndsPair
 import SymmetryOrder.Directional.MinimumTaps
 import SymmetryOrder.Directional.Noise
 import SymmetryOrder.Directional.Objectivity
@@ -140,7 +141,8 @@ For explicit gravitational models see Berger.Ensemble.chain,
 Berger.Matter.Laboratory.full and Berger.Matter.Standing.realized.
 For limitations read Taub.no_factor, Taub.crossing and Hopf.two_totals.
 They cover exact vacuum pairs, a nonflat zero and the effect of
-changing the scan class on one geometry.
+changing the scan class on one geometry. Outer.compare separates the
+two noncompact Einstein systems by one radius before computing mass.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

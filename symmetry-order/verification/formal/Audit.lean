@@ -1879,6 +1879,34 @@ def checkDirectional3 (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Directional.Berger.cusp,
     `SymmetryOrder.Directional.Berger.rate,
     `SymmetryOrder.Directional.Berger.At.proper]
+  checkLinks c details `SymmetryOrder.Directional.Outer.separates #[
+    `SymmetryOrder.Directional.Outer.gap,
+    `SymmetryOrder.Directional.Outer.plummer,
+    `SymmetryOrder.Directional.Outer.logarithmic,
+    `SymmetryOrder.Radial.radius_of_cube]
+  checkLinks c details `SymmetryOrder.Directional.Outer.radial #[
+    `SymmetryOrder.Directional.Outer.local_meter,
+    `SymmetryOrder.Directional.Survey.earlier,
+    `SymmetryOrder.Directional.Axes.seven,
+    `SymmetryOrder.Rate.monotone_end,
+    `SymmetryOrder.Radial.Slice.energy_identity,
+    `SymmetryOrder.Radial.Data.massEnergy_eq,
+    `SymmetryOrder.Radial.EinsteinInput.energy_eq]
+
+def checkDirectional4 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Outer.compare #[
+    `SymmetryOrder.Directional.Outer.separates,
+    `SymmetryOrder.Directional.Outer.quiet,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.equal,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.event,
+    `SymmetryOrder.Directional.Outer.temporal,
+    `SymmetryOrder.Directional.Outer.radial,
+    `SymmetryOrder.Directional.Outer.finite,
+    `SymmetryOrder.Directional.Outer.infinite,
+    `SymmetryOrder.Radial.Plummer.finite_metric,
+    `SymmetryOrder.Radial.LogStar.infinite_metric]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -2875,7 +2903,27 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Directional.Survey.gravity]),
     (`SymmetryOrder.Directional.Survey.Readout, #[
       `SymmetryOrder.Directional.Survey.from_rods,
-      `SymmetryOrder.Directional.Response.Network.full])]
+      `SymmetryOrder.Directional.Response.Network.full]),
+    (`SymmetryOrder.Directional.Outer.separates, #[
+      `SymmetryOrder.Directional.Outer.finite,
+      `SymmetryOrder.Directional.Outer.infinite,
+      `SymmetryOrder.Directional.Outer.compare,
+      `SymmetryOrder.Directional.Outer.meter,
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Plummer.finite_metric,
+      `SymmetryOrder.Radial.LogStar.infinite_metric]),
+    (`SymmetryOrder.Directional.Outer.meter, #[
+      `SymmetryOrder.Radial.EinsteinInput.energy,
+      `SymmetryOrder.Radial.Data.energy,
+      `SymmetryOrder.Radial.Slice.cluster,
+      `SymmetryOrder.Rate.monotone_end,
+      `SymmetryOrder.Directional.Outer.compare]),
+    (`SymmetryOrder.Directional.Outer.radial, #[
+      `SymmetryOrder.Directional.Outer.finite,
+      `SymmetryOrder.Directional.Outer.infinite,
+      `SymmetryOrder.Directional.Outer.compare,
+      `SymmetryOrder.Radial.Plummer.finite_metric,
+      `SymmetryOrder.Radial.LogStar.infinite_metric])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do
@@ -2941,6 +2989,7 @@ def run (details : Bool) : IO Unit := do
   checkDirectional1 c details
   checkDirectional2 c details
   checkDirectional3 c details
+  checkDirectional4 c details
   checkSeparation c
   if copies > 0 then
     IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"
