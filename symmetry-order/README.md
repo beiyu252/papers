@@ -2,18 +2,38 @@
 
 *Symmetry–order conservation, gravitational mass and spatial scale*
 
-第 5.0 版预印本，2026 年 12 月 27 日。中英文各 259 页，页码对应，未经同行评议。
+第 5.1 版预印本，2026 年 12 月 27 日。中英文各 290 页，页码对应，未经同行评议。
 
-Preprint 5.0, 27 December 2026. Two page-aligned editions of 259 pages each. Not peer reviewed.
+Preprint 5.1, 27 December 2026. Two page-aligned editions of 290 pages each. Not peer reviewed.
 
 | 版本 · Edition | 正文 · Article | 排版源文件 · Source | 复查 · Review | 证明索引 · Proofs | 复验指南 · Guide |
 | --- | --- | --- | --- | --- | --- |
-| 中文 | [PDF](paper.pdf) · [在线阅读](paper.md) | [Typst](paper.typ) | [原始问题](REVIEW.md) | [1,019 项](verification/PROOFS.md) | [中文说明](verification/README.md) |
-| English | [PDF](paper.en.pdf) · [Read online](paper.en.md) | [Typst](paper.en.typ) | [Original questions](REVIEW.en.md) | [1,019 entries](verification/PROOFS.en.md) | [English guide](verification/README.en.md) |
+| 中文 | [PDF](paper.pdf) · [在线阅读](paper.md) | [Typst](paper.typ) | [原始问题](REVIEW.md) | [1,146 项](verification/PROOFS.md) | [中文说明](verification/README.md) |
+| English | [PDF](paper.en.pdf) · [Read online](paper.en.md) | [Typst](paper.en.typ) | [Original questions](REVIEW.en.md) | [1,146 entries](verification/PROOFS.en.md) | [English guide](verification/README.en.md) |
 
-[双语证明导读 · Bilingual proof guide](verification/proof-map.html)　下载后在浏览器中打开，按 30 个主题逐步检查前提与依赖。Follow 30 topics in a downloaded copy to inspect the assumptions behind each proof.
+[双语证明导读 · Bilingual proof guide](verification/proof-map.html)　下载后在浏览器中打开，按 40 个主题逐步检查前提与依赖。Follow 40 topics in a downloaded copy to inspect the assumptions behind each proof.
 
-[26 组离线实验 · 26 offline experiments](verification/explore.html)　第 17 组演示剪切如何改变两项增益，第 22 组展示电磁场变化而空间尺度固定的闭宇宙，第 24 至 26 组比较真空反例与三阶反演。Try shear in case 17, the static closed universe in 22 and the vacuum counterexample and inversion in 24–26. Keep the directory structure for links to the local PDFs.
+[30 组离线实验 · 30 offline experiments](verification/explore.html)　第 17 组演示剪切如何改变两项增益，第 22 组展示电磁场变化而空间尺度固定的闭宇宙，第 24 至 26 组比较真空反例与三阶反演。Try shear in case 17, the static closed universe in 22 and the vacuum counterexample and inversion in 24–26. Keep the directory structure for links to the local PDFs.
+
+## 第 5.1 版新增的检验 · New in 5.1
+
+**保留所有时刻的两个增益，能否推出含引力总量？** 在附录 E 的三轴真空中，一根带符号的收缩标尺就能辨认历史。把六方向汇成普通零偏置增益后，不同历史给出完全相同的两条时间曲线，包括所有探测长度。即使已知单位时刻的三条尺度、全部体积和平均伸缩，指定扫描在单位时刻的总量之比也无上界。第 265 页的 $u=2$ 与 $u=1000$ 两行数据给出约 222 倍的差别。
+
+**改进实验能恢复什么？** 以同一正参照测量 $K$、$K-I_3$ 和 $\sigma+\sigma^2$ 的对称增益，可恢复任意实对称三阶矩阵 $K$ 的主速率谱。方向标记仍须保留。在固定轴序的解族，取 $\lambda>0$，用 $K+\lambda K^2$ 做一次精确补测便可预报指定扫描。式（375）给出三条尺度及其速率的关系，式（381）给出严格衰减界。平行环面与起伏环面使用相同局部标定、同一起始质量，却分别给出零和严格正的总量。
+
+**Can two entire gain histories determine a gravitational total?** A signed ruler on the contracting axis identifies the history in the marked triaxial vacuum family of Appendix E. The ordinary unshifted gains coincide for every time and every probe length. Even adding the three unit-time scales, volume history and mean expansion leaves unbounded ratios of the totals for one specified sweep at unit time. The entries for $u=2$ and $u=1000$ on p. 265 differ by a factor of about 222 at that time.
+
+**Which measurement helps?** With one positive reference, the symmetry gains for $K$, $K-I_3$ and $\sigma+\sigma^2$ recover the principal rates of a real symmetric $3\times3$ matrix. Orientation still requires marking. Within the ordered family, one exact additional gain for $K+\lambda K^2$ with $\lambda>0$ suffices to forecast the prescribed sweep. Equation (375) uses all three scales and their rates. Equation (381) bounds strict decay. Parallel and corrugated tori in one spacetime have the same local calibration and starting mass, yet give zero and a positive total respectively.
+
+[三轴复算 · Calculations](verification/KASNER.txt) · [精度的上下界 · Precision bounds](verification/formal/SymmetryOrder/Kasner/) · [原始问题复查](REVIEW.md) · [Original questions](REVIEW.en.md)
+
+离线实验 27 至 30 依次检验补测、扫描、时间演化和有限精度。正参照精确且只收到有界误差的增益时，任何固定倍数保证都可能失败。单位时刻最坏绝对误差的最优阶为 $\sqrt{\varepsilon}$。
+
+Offline cases 27–30 cover the extra measurement, sweeps, time evolution and finite precision. With an exact positive reference and only the allowed gains subject to bounded errors, no fixed multiplicative guarantee survives a positive tolerance. The optimal worst-case absolute error at unit time has order $\sqrt{\varepsilon}$.
+
+**从原始读数检验。** [接收程序](verification/readout.py)只读入早期增益、后期观测、测量设置和独立标定。[两个可执行算例](verification/README.md#从实际输入到指定扫描)分别给出静态闭宇宙的霍普夫总量和三轴真空中两个扫描的预报。[另附的 20 项 Lean 证明](verification/Readout.lean)检验输入判据、二分法和误差界。
+
+**Testing the receiver.** [Two runnable examples](verification/README.en.md#from-supplied-readings-to-a-prescribed-sweep) use raw gains and instrument settings with independent calibration. They give the Hopf total in a static closed universe and a forecast for two sweeps in triaxial vacuum. The [separate report](verification/READOUT.txt) covers 20 Lean proofs and 10 numerical and algebraic tests.
 
 ## 第 5.0 版回答了什么
 
@@ -50,35 +70,54 @@ $$
 
 **Remaining limits.** Two sweeps on one round three-sphere give different totals. A curved vacuum permits a zero. Static noncompact clusters sharing a reference can have finite and divergent totals. Quantum fluctuations leave an interval even with every classical offset. The [review](REVIEW.en.md) distinguishes the conditional results from a universal absolute energy.
 
+## 附录 E 的阅读顺序 · Reading Appendix E
+
+| 页 · Pages | 问题 · Topic | 源码 · Source | 依赖 · Paths |
+| --- | --- | --- | --- |
+| 253 | 由三个增益恢复特征多项式 · Three gains determine the characteristic polynomial | [`Spectrum.characteristic`](verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57) | [9](verification/PATHS.txt#L2419) |
+| 254 | 相同主速率谱与不同的定向截面 · Same principal spectrum and different marked sections | [`Spectrum.orientation`](verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55) | [5](verification/PATHS.txt#L2436) |
+| 255 | 三轴时空的真空方程 · Triaxial vacuum field equations | [`Powers.vacuum`](verification/formal/SymmetryOrder/Kasner/Metric.lean#L45) | [4](verification/PATHS.txt#L2443) |
+| 256 | 收缩方向的标尺与跨时刻称序参照 · A contracting ruler and transfer of the reference | [`transfer`](verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L57) | [10](verification/PATHS.txt#L2454) |
+| 257 | 三轴族的一次非线性补测 · One nonlinear setting on the marked family | [`single`](verification/formal/SymmetryOrder/Kasner/Signals.lean#L57) | [8](verification/PATHS.txt#L2484) |
+| 259 | 从逐点测试到周期质量曲线 · The periodic mass curve from pointwise tests | [`entire`](verification/formal/SymmetryOrder/Kasner/Meter.lean#L42) | [7](verification/PATHS.txt#L2526) |
+| 260 | 三条标尺确定的正扫描总量 · Positive sweep total in terms of three scales | [`reading`](verification/formal/SymmetryOrder/Kasner/Meter.lean#L58) | [6](verification/PATHS.txt#L2548) |
+| 261 | 在同一三轴真空中比较两种正则扫描 · Two regular sweeps in a single triaxial vacuum | [`FlatSweep.distinct`](verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L57) | [8](verification/PATHS.txt#L2691) |
+| 263 | 总量在两个时刻之间的幂界 · Power bounds between two proper times | [`Powers.bound`](verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45) | [10](verification/PATHS.txt#L2564) |
+| 264 | 大斜率极限与晚期幂次 · Large slopes and the late power law | [`Powers.late_limit`](verification/formal/SymmetryOrder/Kasner/LastPower.lean#L56) | [7](verification/PATHS.txt#L2594) |
+| 266 | 同一完整标量记录下总量比无上界 · Unbounded ratios under identical complete scalar records | [`all_times`](verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55) | [10](verification/PATHS.txt#L2603) |
+| 267 | 非线性补测在有限精度下的相对误差障碍 · Relative error obstruction for noisy nonlinear data | [`Noise.indistinguishable`](verification/formal/SymmetryOrder/Kasner/Precision.lean#L54) | [8](verification/PATHS.txt#L2631) |
+| 270 | 任意全记录估计器的绝对误差下界 · Absolute error floor for every full-record estimator | [`Noise.unavoidable`](verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47) | [7](verification/PATHS.txt#L2660) |
+| 283 | 三轴真空的辨识、测量与演化 · Identification, measurement and evolution in triaxial vacuum | [`full`](verification/formal/SymmetryOrder/Kasner/Conclusion.lean#L26) | [20](verification/PATHS.txt#L2669) |
+
 ## 第四部分的阅读顺序 · Reading Part IV
 
 | 页 · Pages | 问题 · Topic | 源码 · Source | 依赖 · Paths |
 | --- | --- | --- | --- |
-| 152–153 | 无源标量引力分叉 · Isolated Einstein–scalar branching | [`Branch.isolated_pair`](verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) | [14](verification/PATHS.txt#L1644) |
-| 154–156 | 任意闭子代数的精确阈值 · Sharp threshold for closed subalgebras | [`Response.real_test`](verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32) | [13](verification/PATHS.txt#L1693) |
-| 157 | 由输入隔离生成全部历史 · Generating the full history in isolation | [`Response.Network.full`](verification/formal/SymmetryOrder/Directional/Histories.lean#L44) | [5](verification/PATHS.txt#L1708) |
-| 158 | 有局部耦合界的量子演化 · Quantum evolution with local coupling bounds | [`Response.Spin.tomography`](verification/formal/SymmetryOrder/Directional/Quantum.lean#L61) | [5](verification/PATHS.txt#L1722) |
-| 160–162 | 膨胀与剪切的两个增益 · Expansion and shear in the two gains | [`Axes.shear_gain`](verification/formal/SymmetryOrder/Directional/Gains.lean#L40) | [4](verification/PATHS.txt#L1765) |
-| 163 | 有参照的七组读数 · Seven settings with a reference | [`Axes.seven`](verification/formal/SymmetryOrder/Directional/Gains.lean#L66) | [3](verification/PATHS.txt#L1786) |
-| 164 | 标定误差的最优上界 · Sharp calibrated error bound | [`Axes.sharp`](verification/formal/SymmetryOrder/Directional/Noise.lean#L32) | [4](verification/PATHS.txt#L1810) |
-| 165–166 | 隔离、称序守恒与总量 · Isolation, conserved gains and the total | [`Survey.closed_system`](verification/formal/SymmetryOrder/Directional/Total.lean#L60) | [15](verification/PATHS.txt#L1846) |
-| 166–167 | 从实际长度读数到整体能量 · Measured lengths to whole-sweep energy | [`Survey.from_rods`](verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81) | [16](verification/PATHS.txt#L1960) |
-| 169–170 | 量子可达区间 · Attainable quantum interval | [`Filtered.Twin.exact_range`](verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49) | [5](verification/PATHS.txt#L1917) |
-| 171–172 | 量子滤波到含引力总量 · Filtered quantum measurements to the total | [`Filtered.chain`](verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38) | [10](verification/PATHS.txt#L1948) |
-| 173–174 | 同一圆三球的两种总量 · Two totals on a single round three-sphere | [`Hopf.two_totals`](verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39) | [5](verification/PATHS.txt#L1987) |
-| 175–177 | 封闭真空解的全过程 · Closed vacuum measurement chain | [`Berger.Ensemble.chain`](verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27) | [18](verification/PATHS.txt#L2017) |
-| 178–179 | 标量预测没有统一倍数界 · No bounded-factor scalar prediction | [`Taub.no_factor`](verification/formal/SymmetryOrder/Directional/Unbounded.lean#L31) | [8](verification/PATHS.txt#L2061) |
-| 180 | 非平直真空中的零点与尖点 · Zero and cusp in a nonflat vacuum | [`Taub.crossing`](verification/formal/SymmetryOrder/Directional/Crossing.lean#L52) | [10](verification/PATHS.txt#L2177) |
-| 181–182 | 从物理分量方程到常微分方程 · Physical equations to evolution equations | [`Berger.Matter.Path.reduce`](verification/formal/SymmetryOrder/Directional/Physical.lean#L41) | [9](verification/PATHS.txt#L2078) |
-| 183 | 剪切、电磁场与总量变化 · Shear, electromagnetic field and total change | [`Berger.Matter.Path.forecast`](verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [6](verification/PATHS.txt#L2106) |
-| 184 | 含物质和引力的完整推导 · Full chain for matter and gravity | [`Berger.Matter.Laboratory.full`](verification/formal/SymmetryOrder/Directional/Complete.lean#L30) | [21](verification/PATHS.txt#L2121) |
-| 185–186 | 电磁场变化的静态闭宇宙 · Static closed universe with evolving fields | [`Berger.Matter.Standing.realized`](verification/formal/SymmetryOrder/Directional/Realization.lean#L38) | [16](verification/PATHS.txt#L2159) |
-| 187 | 相同守恒参照与不同空间收敛性 · One reference with finite and divergent totals | [`Outer.compare`](verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41) | [12](verification/PATHS.txt#L2204) |
-| 189 | 直接检验仪器总量恒定 · Constancy of the complete instrument | [`Berger.Matter.Laboratory.power_test`](verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38) | [13](verification/PATHS.txt#L2234) |
-| 190–191 | 守恒参照与任意短时间内的总量变化 · Conserved contrast and arbitrarily nearby change | [`Berger.Ensemble.drift`](verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52) | [10](verification/PATHS.txt#L2274) |
-| 191 | 同一制备空间上的运动真空反例 · Moving vacuum pair on a common population | [`Taub.two_histories`](verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46) | [11](verification/PATHS.txt#L2294) |
-| 192–194 | 单个标量时间记录恢复含引力总量 · One scalar time series through to the total | [`Berger.Trace.timed`](verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) | [14](verification/PATHS.txt#L2334) |
-| 195–196 | 同一对真空解的精确时间阶数 · Sharp temporal order on the same physical pair | [`Taub.optimal`](verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) | [18](verification/PATHS.txt#L2368) |
+| 152–153 | 无源标量引力分叉 · Isolated Einstein–scalar branching | [`Branch.isolated_pair`](verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) | [14](verification/PATHS.txt#L1675) |
+| 154–156 | 任意闭子代数的精确阈值 · Sharp threshold for closed subalgebras | [`Response.real_test`](verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32) | [13](verification/PATHS.txt#L1724) |
+| 157 | 由输入隔离生成全部历史 · Generating the full history in isolation | [`Response.Network.full`](verification/formal/SymmetryOrder/Directional/Histories.lean#L44) | [5](verification/PATHS.txt#L1739) |
+| 158 | 有局部耦合界的量子演化 · Quantum evolution with local coupling bounds | [`Response.Spin.tomography`](verification/formal/SymmetryOrder/Directional/Quantum.lean#L61) | [5](verification/PATHS.txt#L1753) |
+| 160–162 | 膨胀与剪切的两个增益 · Expansion and shear in the two gains | [`Axes.shear_gain`](verification/formal/SymmetryOrder/Directional/Gains.lean#L40) | [4](verification/PATHS.txt#L1796) |
+| 163 | 有参照的七组读数 · Seven settings with a reference | [`Axes.seven`](verification/formal/SymmetryOrder/Directional/Gains.lean#L66) | [3](verification/PATHS.txt#L1817) |
+| 164 | 标定误差的最优上界 · Sharp calibrated error bound | [`Axes.sharp`](verification/formal/SymmetryOrder/Directional/Noise.lean#L32) | [4](verification/PATHS.txt#L1841) |
+| 165–166 | 隔离、称序守恒与总量 · Isolation, conserved gains and the total | [`Survey.closed_system`](verification/formal/SymmetryOrder/Directional/Total.lean#L60) | [15](verification/PATHS.txt#L1877) |
+| 166–167 | 从实际长度读数到整体能量 · Measured lengths to whole-sweep energy | [`Survey.from_rods`](verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81) | [16](verification/PATHS.txt#L1991) |
+| 169–170 | 量子可达区间 · Attainable quantum interval | [`Filtered.Twin.exact_range`](verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49) | [5](verification/PATHS.txt#L1948) |
+| 171–172 | 量子滤波到含引力总量 · Filtered quantum measurements to the total | [`Filtered.chain`](verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38) | [10](verification/PATHS.txt#L1979) |
+| 173–174 | 同一圆三球的两种总量 · Two totals on a single round three-sphere | [`Hopf.two_totals`](verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39) | [5](verification/PATHS.txt#L2018) |
+| 175–177 | 封闭真空解的全过程 · Closed vacuum measurement chain | [`Berger.Ensemble.chain`](verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27) | [18](verification/PATHS.txt#L2048) |
+| 178–179 | 标量预测没有统一倍数界 · No bounded-factor scalar prediction | [`Taub.no_factor`](verification/formal/SymmetryOrder/Directional/Unbounded.lean#L31) | [8](verification/PATHS.txt#L2092) |
+| 180 | 非平直真空中的零点与尖点 · Zero and cusp in a nonflat vacuum | [`Taub.crossing`](verification/formal/SymmetryOrder/Directional/Crossing.lean#L52) | [10](verification/PATHS.txt#L2208) |
+| 181–182 | 从物理分量方程到常微分方程 · Physical equations to evolution equations | [`Berger.Matter.Path.reduce`](verification/formal/SymmetryOrder/Directional/Physical.lean#L41) | [9](verification/PATHS.txt#L2109) |
+| 183 | 剪切、电磁场与总量变化 · Shear, electromagnetic field and total change | [`Berger.Matter.Path.forecast`](verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [6](verification/PATHS.txt#L2137) |
+| 184 | 含物质和引力的完整推导 · Full chain for matter and gravity | [`Berger.Matter.Laboratory.full`](verification/formal/SymmetryOrder/Directional/Complete.lean#L30) | [21](verification/PATHS.txt#L2152) |
+| 185–186 | 电磁场变化的静态闭宇宙 · Static closed universe with evolving fields | [`Berger.Matter.Standing.realized`](verification/formal/SymmetryOrder/Directional/Realization.lean#L38) | [16](verification/PATHS.txt#L2190) |
+| 187 | 相同守恒参照与不同空间收敛性 · One reference with finite and divergent totals | [`Outer.compare`](verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41) | [12](verification/PATHS.txt#L2235) |
+| 189 | 直接检验仪器总量恒定 · Constancy of the complete instrument | [`Berger.Matter.Laboratory.power_test`](verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38) | [13](verification/PATHS.txt#L2265) |
+| 190–191 | 守恒参照与任意短时间内的总量变化 · Conserved contrast and arbitrarily nearby change | [`Berger.Ensemble.drift`](verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52) | [10](verification/PATHS.txt#L2305) |
+| 191 | 同一制备空间上的运动真空反例 · Moving vacuum pair on a common population | [`Taub.two_histories`](verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46) | [11](verification/PATHS.txt#L2325) |
+| 192–194 | 单个标量时间记录恢复含引力总量 · One scalar time series through to the total | [`Berger.Trace.timed`](verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) | [14](verification/PATHS.txt#L2365) |
+| 195–196 | 同一对真空解的精确时间阶数 · Sharp temporal order on the same physical pair | [`Taub.optimal`](verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) | [18](verification/PATHS.txt#L2399) |
 
 <details>
 <summary>此前的双速率结果 · Earlier two-rate result</summary>
@@ -141,56 +180,56 @@ For each preset single rod Theorem 51 constructs a closed history. Even with the
 | 页 · Pages | 问题 · Topic | 源码 · Source | 依赖 · Paths |
 | --- | --- | --- | --- |
 | 6–11 | 原三态判据与稳定性 · Original three-state test and stability | [通道 · Channels](verification/formal/SymmetryOrder/Core.lean#L751) | [索引 · Index](verification/PROOFS.en.md) |
-| 23–25 | 称序守恒到引力能量 · Gravitational implication | [`gravitational_energy`](verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) | [20](verification/PATHS.txt#L503) |
-| 37–42 | 预测分解、量子和引力演化 · Prediction and dynamics | [`decompose`](verification/formal/SymmetryOrder/Prediction/Risk.lean#L113) · [`quantum`](verification/formal/SymmetryOrder/Prediction/States.lean#L121) · [`histories`](verification/formal/SymmetryOrder/Prediction/Histories.lean#L22) | [量子 · Quantum](verification/PATHS.txt#L232) · [引力 · Gravity](verification/PATHS.txt#L240) |
-| 43–45 | 固定参照量子判据 · Fixed-reference quantum test | [`criterion`](verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28) | [路径 · Paths](verification/PATHS.txt#L252) |
-| 48–49 | 静态引力能量、发散反例 · Static energy and divergence | [`fixed_prediction`](verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [`infinite_prediction`](verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) | [22](verification/PATHS.txt#L269) |
-| 50–53 | 非球形曲面与伸缩 · Surfaces and scale | [`family`](verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [`compare`](verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L108) · [`moving_readout`](verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94) | [曲面 · Surfaces](verification/PATHS.txt#L335) |
-| 54–56 | 粒子记录到引力质量 · Particle records to gravitational mass | [`particles_to_gravity`](verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) | [21](verification/PATHS.txt#L351) |
-| 57–60 | 同一历史的反例 · Single-history obstruction | [`counterexample`](verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [`error_bound`](verification/formal/SymmetryOrder/Gravity/Return.lean#L73) | [25](verification/PATHS.txt#L382) |
-| 61–62 | 静态压力标定 · Pressure-sensitive calibration | [`static_choice`](verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) | [路径 · Paths](verification/PATHS.txt#L299) |
-| 65–72 | 全制备判据 · All preparations | [`Test.iff_all`](verification/formal/SymmetryOrder/Rate/Scope.lean#L72) | [15](verification/PATHS.txt#L885) |
-| 73–80 | 独立曲率标定 · Curvature calibration | [`Directions.Tests.unique`](verification/formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](verification/PATHS.txt#L950) |
-| 81–84 | 静态守恒 · Static conservation | [`whole`](verification/formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](verification/PATHS.txt#L973) |
-| 83 | 变化界 · Moving totals | [`moving`](verification/formal/SymmetryOrder/Rate/Bridge.lean#L61) | [11](verification/PATHS.txt#L1003) |
-| 85–87 | 粒子预报 · Particle forecast | [`predict`](verification/formal/SymmetryOrder/Rate/Prediction.lean#L29) | [20](verification/PATHS.txt#L1045) |
-| 88–93 | 剪切解 · Sheared solution | [`Shape.counterexample`](verification/formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](verification/PATHS.txt#L1074) |
-| 94–96 | 扫描依赖 · Sweep dependence | [`Ripple.unbounded`](verification/formal/SymmetryOrder/Rate/Selection.lean#L56) | [5](verification/PATHS.txt#L1067) |
-| 97–102 | 量子几何 · Quantum geometry | [`QShape.conservation`](verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](verification/PATHS.txt#L1163) |
-| 103–107 | 历史可辨识性 · Identifiability | [`Tomography.cstar_iff`](verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](verification/PATHS.txt#L1210) |
-| 108 | 由可辨识性到总量 · From states to totals | [`Tomography.stationary`](verification/formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](verification/PATHS.txt#L1236) |
-| 109–113 | 经典伸缩 · Classical rescaling | [`Stretch.spatial`](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](verification/PATHS.txt#L1298) |
-| 110–111 | 量子伸缩 · Quantum rescaling | [`Stretch.quantum`](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](verification/PATHS.txt#L1314) |
-| 114–116 | 半体积曲面的面积 · Separator bound | [`Ripple.sampled_bound`](verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](verification/PATHS.txt#L1355) |
-| 117–121 | 优化后反例 · Optimized counterexample | [`Shape.Lens.Scans.counterexample`](verification/formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](verification/PATHS.txt#L1400) |
-| 122 | 读取优化差 · Measuring the gap | [`Shape.Lens.Scans.gap_from_gains`](verification/formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](verification/PATHS.txt#L1422) |
-| 123–125, 135 | 双速率定律 · Two rates | [`Sharp.Family.two_speed`](verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](verification/PATHS.txt#L1513) |
-| 126–127 | 高度矩 · Height moments | [`Sharp.Sampling.even`](verification/formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](verification/PATHS.txt#L1443) |
-| 128–130 | 切平面比较 · Tangent planes | [`Sharp.Rates.compare`](verification/formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](verification/PATHS.txt#L1472) |
-| 131–132 | 体积偏差 · Volume bias | [`Sharp.Sampling.bias_bound`](verification/formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](verification/PATHS.txt#L1455) |
-| 133 | 平分界 · Separators | [`Sharp.separator`](verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](verification/PATHS.txt#L1479) |
-| 134–135 | 取等扫描 · Attainment | [`Sharp.Family.Axes.costs`](verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](verification/PATHS.txt#L1501) |
-| 136 | 优化差 · Exact gap | [`Sharp.optimized_gap`](verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](verification/PATHS.txt#L1529) |
-| 137 | 体积历史的误差 · Volume-history error | [`Sharp.minimax`](verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](verification/PATHS.txt#L1540) |
-| 138–140 | 双标尺反演 · Two rods | [`Sharp.physical`](verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](verification/PATHS.txt#L1558) |
-| 141–142 | 最佳系数 · Sharp stability | [`Sharp.Stability.optimal`](verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](verification/PATHS.txt#L1625) |
-| 143 | 增益误差 · Gain error | [`Sharp.Stability.normalized`](verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](verification/PATHS.txt#L1635) |
-| 144–146 | 四次访问的解 · Four-visit solution | [`Sharp.Rod.fields`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](verification/PATHS.txt#L1576) |
-| 147 | 信号和总量 · Signals and totals | [`Sharp.Rod.table`](verification/formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](verification/PATHS.txt#L1589) |
-| 148 | 单标尺下界 · One-rod floor | [`Sharp.Rod.obstruction`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](verification/PATHS.txt#L1600) |
-| 149 | 最优方向 · Optimal orientation | [`Sharp.Rod.attains`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](verification/PATHS.txt#L1617) |
-| 199–240 | 证明摘录与结果 · Extracts and audit | [77 项外部应用 · Applications](verification/Applications.lean) | [完整记录 · Full trace](verification/PATHS.txt) |
+| 23–25 | 称序守恒到引力能量 · Gravitational implication | [`gravitational_energy`](verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) | [20](verification/PATHS.txt#L534) |
+| 37–42 | 预测分解、量子和引力演化 · Prediction and dynamics | [`decompose`](verification/formal/SymmetryOrder/Prediction/Risk.lean#L113) · [`quantum`](verification/formal/SymmetryOrder/Prediction/States.lean#L121) · [`histories`](verification/formal/SymmetryOrder/Prediction/Histories.lean#L22) | [量子 · Quantum](verification/PATHS.txt#L263) · [引力 · Gravity](verification/PATHS.txt#L271) |
+| 43–45 | 固定参照量子判据 · Fixed-reference quantum test | [`criterion`](verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28) | [路径 · Paths](verification/PATHS.txt#L283) |
+| 48–49 | 静态引力能量、发散反例 · Static energy and divergence | [`fixed_prediction`](verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [`infinite_prediction`](verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) | [22](verification/PATHS.txt#L300) |
+| 50–53 | 非球形曲面与伸缩 · Surfaces and scale | [`family`](verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [`compare`](verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L108) · [`moving_readout`](verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94) | [曲面 · Surfaces](verification/PATHS.txt#L366) |
+| 54–56 | 粒子记录到引力质量 · Particle records to gravitational mass | [`particles_to_gravity`](verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) | [21](verification/PATHS.txt#L382) |
+| 57–60 | 同一历史的反例 · Single-history obstruction | [`counterexample`](verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [`error_bound`](verification/formal/SymmetryOrder/Gravity/Return.lean#L73) | [25](verification/PATHS.txt#L413) |
+| 61–62 | 静态压力标定 · Pressure-sensitive calibration | [`static_choice`](verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) | [路径 · Paths](verification/PATHS.txt#L330) |
+| 65–72 | 全制备判据 · All preparations | [`Test.iff_all`](verification/formal/SymmetryOrder/Rate/Scope.lean#L72) | [15](verification/PATHS.txt#L916) |
+| 73–80 | 独立曲率标定 · Curvature calibration | [`Directions.Tests.unique`](verification/formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](verification/PATHS.txt#L981) |
+| 81–84 | 静态守恒 · Static conservation | [`whole`](verification/formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](verification/PATHS.txt#L1004) |
+| 83 | 变化界 · Moving totals | [`moving`](verification/formal/SymmetryOrder/Rate/Bridge.lean#L61) | [11](verification/PATHS.txt#L1034) |
+| 85–87 | 粒子预报 · Particle forecast | [`predict`](verification/formal/SymmetryOrder/Rate/Prediction.lean#L29) | [20](verification/PATHS.txt#L1076) |
+| 88–93 | 剪切解 · Sheared solution | [`Shape.counterexample`](verification/formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](verification/PATHS.txt#L1105) |
+| 94–96 | 扫描依赖 · Sweep dependence | [`Ripple.unbounded`](verification/formal/SymmetryOrder/Rate/Selection.lean#L56) | [5](verification/PATHS.txt#L1098) |
+| 97–102 | 量子几何 · Quantum geometry | [`QShape.conservation`](verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](verification/PATHS.txt#L1194) |
+| 103–107 | 历史可辨识性 · Identifiability | [`Tomography.cstar_iff`](verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](verification/PATHS.txt#L1241) |
+| 108 | 由可辨识性到总量 · From states to totals | [`Tomography.stationary`](verification/formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](verification/PATHS.txt#L1267) |
+| 109–113 | 经典伸缩 · Classical rescaling | [`Stretch.spatial`](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](verification/PATHS.txt#L1329) |
+| 110–111 | 量子伸缩 · Quantum rescaling | [`Stretch.quantum`](verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](verification/PATHS.txt#L1345) |
+| 114–116 | 半体积曲面的面积 · Separator bound | [`Ripple.sampled_bound`](verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](verification/PATHS.txt#L1386) |
+| 117–121 | 优化后反例 · Optimized counterexample | [`Shape.Lens.Scans.counterexample`](verification/formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](verification/PATHS.txt#L1431) |
+| 122 | 读取优化差 · Measuring the gap | [`Shape.Lens.Scans.gap_from_gains`](verification/formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](verification/PATHS.txt#L1453) |
+| 123–125, 135 | 双速率定律 · Two rates | [`Sharp.Family.two_speed`](verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](verification/PATHS.txt#L1544) |
+| 126–127 | 高度矩 · Height moments | [`Sharp.Sampling.even`](verification/formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](verification/PATHS.txt#L1474) |
+| 128–130 | 切平面比较 · Tangent planes | [`Sharp.Rates.compare`](verification/formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](verification/PATHS.txt#L1503) |
+| 131–132 | 体积偏差 · Volume bias | [`Sharp.Sampling.bias_bound`](verification/formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](verification/PATHS.txt#L1486) |
+| 133 | 平分界 · Separators | [`Sharp.separator`](verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](verification/PATHS.txt#L1510) |
+| 134–135 | 取等扫描 · Attainment | [`Sharp.Family.Axes.costs`](verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](verification/PATHS.txt#L1532) |
+| 136 | 优化差 · Exact gap | [`Sharp.optimized_gap`](verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](verification/PATHS.txt#L1560) |
+| 137 | 体积历史的误差 · Volume-history error | [`Sharp.minimax`](verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](verification/PATHS.txt#L1571) |
+| 138–140 | 双标尺反演 · Two rods | [`Sharp.physical`](verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](verification/PATHS.txt#L1589) |
+| 141–142 | 最佳系数 · Sharp stability | [`Sharp.Stability.optimal`](verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](verification/PATHS.txt#L1656) |
+| 143 | 增益误差 · Gain error | [`Sharp.Stability.normalized`](verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](verification/PATHS.txt#L1666) |
+| 144–146 | 四次访问的解 · Four-visit solution | [`Sharp.Rod.fields`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](verification/PATHS.txt#L1607) |
+| 147 | 信号和总量 · Signals and totals | [`Sharp.Rod.table`](verification/formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](verification/PATHS.txt#L1620) |
+| 148 | 单标尺下界 · One-rod floor | [`Sharp.Rod.obstruction`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](verification/PATHS.txt#L1631) |
+| 149 | 最优方向 · Optimal orientation | [`Sharp.Rod.attains`](verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](verification/PATHS.txt#L1648) |
+| 199–240, 271–283 | 证明摘录与结果 · Extracts and audit | [92 项外部应用 · Applications](verification/Applications.lean) | [完整记录 · Full trace](verification/PATHS.txt) |
 | 241–252 | 附录 D 的模型复查 · Models in Appendix D | [复查 · Review](REVIEW.md) · [English](REVIEW.en.md) | [复算 · Checks](verification/MOVING.txt) |
 
 ## Lean 与复验 · Reproduction
 
-[Lean 4.24.0](verification/formal/) · [证明版本 · Proof revision](https://github.com/beiyu252/papers/commit/a97184e52f0bb7c60bd2a2df2f80421de73680d2) · [运行记录 · Run log](verification/RESULTS.txt) · [预测复算 · Prediction](verification/PREDICTION.txt) · [回归测试 · Tests](verification/TESTS.txt) · [文件清单 · Checksums](verification/paper.sha256) · [速率与曲率复算 · Rate checks](verification/RATE.txt) · [双速率复算 · Two-rate checks](verification/SHARP.txt) · [方向与引力复算 · Directional checks](verification/DIRECTIONAL.txt)
+[Lean 4.24.0](verification/formal/) · [证明版本 · Proof revision](https://github.com/beiyu252/papers/commit/e4f0834bcc672aaeaa0c95ac908acb7b0e788251) · [运行记录 · Run log](verification/RESULTS.txt) · [预测复算 · Prediction](verification/PREDICTION.txt) · [回归测试 · Tests](verification/TESTS.txt) · [文件清单 · Checksums](verification/paper.sha256) · [速率与曲率复算 · Rate checks](verification/RATE.txt) · [双速率复算 · Two-rate checks](verification/SHARP.txt) · [方向与引力复算 · Directional checks](verification/DIRECTIONAL.txt) · [三轴真空 · Triaxial vacuum](verification/KASNER.txt)
 
-Lean 内核重验了 458 个项目模块、9,935 条声明。6,957 个定理常量含生成的辅助项。审计核对 214 个入口、1,734 条路径、176 组依赖排除条件和 77 个库外调用。另有 77 项回归测试。路径数表示被检查的依赖关系，物理前提须单独审查。
+Lean 内核重验了 493 个项目模块、10,481 条声明。7,380 个定理常量含生成的辅助项。审计核对 245 个入口、1,954 条路径、205 组共 1,066 条依赖排除条件和 92 个库外调用。另有 85 项回归测试。路径数表示被检查的依赖关系，物理前提须单独审查。
 
-Lean replays 9,935 declarations in 458 project modules. Its 6,957 theorem constants include generated lemmas. The audit checks 1,734 paths from 214 roots, 176 dependency exclusions and 77 external applications. The suite includes 77 regression tests. These checks certify the stated implications under their hypotheses. See the [version 3.0 snapshot](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier questions and definitions.
+Lean replays 10,481 declarations in 493 project modules. Its 7,380 theorem constants include generated lemmas. The audit checks 1,954 paths from 245 roots, 1,066 exclusions in 205 groups and 92 external applications. The suite includes 85 regression tests. These checks certify the stated implications under their hypotheses. See the [version 3.0 snapshot](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier questions and definitions.
 
-[上一版 · Previous edition 4.1](https://github.com/beiyu252/papers/tree/8c87353e070e00673acd89ac069f5db4dab44b67/symmetry-order) · [本次复验记录存档 · Archived run](https://github.com/beiyu252/papers/blob/32485ad2380e9f1d8de715f257891e615dc33306/symmetry-order/verification/RESULTS.txt)
+[上一版 · Previous edition 5.0](https://github.com/beiyu252/papers/tree/af4c750458d3de8745ced7d02d23d6bdcac7e9fb/symmetry-order) · [第 4.1 版 · Edition 4.1](https://github.com/beiyu252/papers/tree/8c87353e070e00673acd89ac069f5db4dab44b67/symmetry-order) · [本次复验记录存档 · Archived run](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/RESULTS.txt)
 
 安装 Git、elan 与 Python 3.10 或以上版本，在仓库根目录运行。首次运行需要下载工具链与锁定的依赖。
 
@@ -204,16 +243,20 @@ python verify.py --check-files --lean
 python check_lean.py --trace Directional.Survey.from_rods
 python check_lean.py --trace Directional.Berger.Matter.Laboratory.full
 python check_lean.py --trace Directional.Taub.optimal
+python check_lean.py --trace Kasner.full
+python check_lean.py --trace Kasner.FlatSweep.distinct
+python check_lean.py --trace Kasner.Noise.unavoidable
 python proof_map.py --check
+python check_readout.py --lean
 cd formal
 lake env python ../test_check_lean.py --kernel
 ```
 
 ### 重新排版 · Typesetting
 
-在 `symmetry-order` 目录使用 Typst 0.15.2 和[二十八幅共用矢量图](figures/)。保留原版 PDF 供校验。
+在 `symmetry-order` 目录使用 Typst 0.15.2 和[三十一幅共用矢量图](figures/)。保留原版 PDF 供校验。
 
-From `symmetry-order` use Typst 0.15.2 and the [twenty-eight local SVGs](figures/). Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
+From `symmetry-order` use Typst 0.15.2 and the [thirty-one local SVGs](figures/). Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
 
 ```sh
 typst compile paper.typ rebuilt.pdf

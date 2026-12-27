@@ -2,6 +2,25 @@
 
 27 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
+## Version 5.1 review
+
+**Where is information lost?** Appendix E fixes the axis order, clock, preparations and units. One signed rate on the contracting axis identifies the triaxial vacuum history. Its distribution therefore determines the probability law on histories. For two distinct preparations the prediction gains have the same loss unit and their sum is conserved between slices. Both the dynamics and slice access are explicit. The isolated solutions in Section 56 share a past and differ in the future, so isolation alone cannot imply this recovery.
+
+A receiver given only the two ordinary unshifted gains sees the same values for all histories at every time and every probe length. Even with all three scales at unit time, volume history and mean expansion, the receiver cannot estimate the specified sweep total at unit time within any uniform factor. Aggregation discards directional data. Feeding a matrix square into the same prediction experiment makes exact recovery possible, at the cost of having the tensor available before transmission.
+
+| Test | Positive result | Condition or limit |
+| --- | --- | --- |
+| Directional rates and shear | Three [scalar gains](verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57) and a positive reference determine the characteristic polynomial of a real symmetric three-by-three matrix. | Isospectral matrices can give [different sections](verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55). |
+| Isolation and conservation | A [marked family and a ruler](verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L57) recover the history law and transfer the reference. | This uses a solution family and a measurable observation. Arbitrary quantum gravity remains outside its scope. |
+| Static gravitational reading | With every directional length fixed throughout an interval, Theorems 66, 82 and 84 give the corresponding calibrated results. | Calibration and sweep selection add physical input. The closed and noncompact counterexamples of version 5.0 still apply. |
+| Moving geometry | [Equation (375)](verification/formal/SymmetryOrder/Kasner/Meter.lean#L58) predicts a sweep from three scales and rates. It yields [two-time bounds](verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45) and exact powers at the two ends of time. | [Two full sweeps](verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L57) of one spacetime give zero and a strictly positive value. |
+| Exact measurement | For the ordered triaxial family, [one nonlinear gain](verification/formal/SymmetryOrder/Kasner/Recovery.lean#L48) and the positive reference predict the sweep at any positive time. | [Ordinary histories](verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55) admit unbounded ratios. |
+| Bounded error | Fix the exact positive reference and gravitational constant. A [one-sample upper bound](verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L37) and an [all-data lower bound](verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47) give square-root order for worst-case absolute error at unit time. | [Any positive tolerance](verification/formal/SymmetryOrder/Kasner/Precision.lean#L54) defeats a uniform multiplicative guarantee. Errors may be correlated across settings. |
+
+Conservation of the sum supplies a reference for comparing slices. Independent surface tests and the gravitational constant supply the energy scale. This determines a reading for a specified procedure. Conservation alone cannot give a unique finite nonzero total for every isolated system. The counterexamples concern the listed observations and rules. They leave room for physical postulates with different content.
+
+[Appendix E](paper.en.md) · [New proofs](verification/formal/SymmetryOrder/Kasner/) · [Checks](verification/KASNER.txt) · [From recognition to evolution](verification/formal/SymmetryOrder/Kasner/Conclusion.lean#L26) · [Verification guide](verification/README.en.md)
+
 ## Version 5.0 review
 
 Sections 55–73 of the [English paper](paper.en.md) revisit the original questions using six directions, internal response bounds, biaxial gravitational models and tests of the converse. See the [formal proofs](verification/PROOFS.en.md), [coordinate checks](verification/DIRECTIONAL.txt) and [audit](verification/RESULTS.txt).
@@ -111,11 +130,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L269). The [collisionless calculation](verification/PATHS.txt#L351) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L300). The [collisionless calculation](verification/PATHS.txt#L382) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L382) and [error bound](verification/PATHS.txt#L415).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L413) and [error bound](verification/PATHS.txt#L446).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 

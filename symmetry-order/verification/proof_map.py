@@ -204,6 +204,96 @@ TOPICS = [
         "同一制备对和时钟下，二阶数据可完全相同，总量比值却任意大。三阶区分这对历史，并在同一次实验上恢复两个真值。",
         "On a common clock with shared preparations identical data through order two permit arbitrary ratios of totals. Order three distinguishes the histories and recovers both values.",
     ],
+    [
+        "Kasner.Spectrum.characteristic",
+        "Kasner.Spectrum.response",
+        "三个读数",
+        "Three gains",
+        "E.1 · 253",
+        "三个对称增益恢复特征多项式。仪器需先取得完整张量。传输量减少，原始测量要求仍在。",
+        "Three symmetry gains determine the characteristic polynomial. The device starts from the whole tensor. The saving is in transmission.",
+    ],
+    [
+        "Kasner.transfer",
+        "Kasner.detects",
+        "单根标尺",
+        "One ruler",
+        "E.4 · 256",
+        "一根收缩方向标尺的有符号速率确定当前解族中的历史。在标准博雷尔空间上，这个单射还辨认全部概率制备。",
+        "One signed contracting rate identifies the marked history. Measurable embedding then separates all probability laws.",
+    ],
+    [
+        "Kasner.single",
+        "Kasner.Powers.moment",
+        "非线性补测",
+        "Nonlinear probe",
+        "E.5 · 257",
+        "已知时钟和正参照时，一个正非线性设置解出行列式。负根及轴标记确定三条尺度和速率。",
+        "For a known clock and positive reference, one nonlinear gain gives the determinant. A cubic equation has one negative root, which fixes all rates and scales in the marked family.",
+    ],
+    [
+        "Kasner.full",
+        "Kasner.Surface.calibrated",
+        "全程推导",
+        "Full chain",
+        "E.31 · 283",
+        "同一条定理把真空、切片可辨识、正参照、精确恢复、标定变差和衰减合在一起。逐点标定仍是独立输入。",
+        "Vacuum, slice identification, the reference, exact recovery, calibrated variation and decay appear in one theorem. Local tests remain independent inputs.",
+    ],
+    [
+        "Kasner.FlatSweep.distinct",
+        "Kasner.variation",
+        "两种扫描",
+        "Two sweeps",
+        "E.9 · 261",
+        "两种正则扫描的起始质量相同。平行面的总变差为零，起伏扫描在每个正时刻都有正变差。",
+        "The two regular sweeps agree in starting mass. The parallel variation is zero. The corrugated sweep is positive at all positive times.",
+    ],
+    [
+        "Kasner.Powers.decreasing",
+        "Kasner.Leaf.tangent",
+        "严格衰减",
+        "Strict decay",
+        "E.11 · 263",
+        "沿起伏扫描，面积函数的支撑不等式限制斜率效应，实际总量严格下降。",
+        "For corrugated tori a supporting inequality bounds the effect of tilt, giving strict decay of the measured total.",
+    ],
+    [
+        "Kasner.all_times",
+        "Kasner.blind",
+        "全时记录",
+        "Full histories",
+        "E.14 · 266",
+        "固定制备和时钟，体积、平均速率与普通增益的完整记录相同，单位切片总量之比仍无上界。",
+        "With shared preparations and clock, identical histories of volume, mean rate and ordinary gains allow unbounded ratios at unit time.",
+    ],
+    [
+        "Kasner.Noise.indistinguishable",
+        "Kasner.Noise.uniform",
+        "精度极限",
+        "Precision limit",
+        "E.15 · 267",
+        "任意小的固定绝对误差都允许两条历史与同一份全时刻全设置记录相容。总量比可以任意大。",
+        "Arbitrarily small fixed absolute error permits a common record at all times and settings even for unbounded ratios.",
+    ],
+    [
+        "Kasner.Noise.upper",
+        "Kasner.Noise.controls",
+        "误差上界",
+        "Upper rate",
+        "E.17 · 269",
+        "相容候选选择器只看一个固定探测设置。单位切片总量的绝对误差有统一平方根界。",
+        "A selector using one fixed sample gives a uniform square-root bound for absolute error at unit time.",
+    ],
+    [
+        "Kasner.Noise.unavoidable",
+        "Kasner.Noise.separation",
+        "误差下界",
+        "Lower rate",
+        "E.18 · 270",
+        "允许使用所有读数的任意确定性估计器，最坏绝对误差仍不可能优于平方根阶。",
+        "Even with all settings, no deterministic estimator improves the worst-case square-root rate for absolute error.",
+    ],
 ]
 
 
@@ -310,7 +400,7 @@ def data() -> dict:
         descriptors.append(
             [int(absent), root, zh, en, section, cn_note, en_note, target]
         )
-    ensure(len(required) == 19 and len(descriptors) == 20, "topic coverage")
+    ensure(len(required) == 29 and len(descriptors) == 30, "topic coverage")
     return {
         "topics": descriptors,
         "proof": editions.PROOF_REVISION,
@@ -472,7 +562,7 @@ function link(t,u){const n=node('a',t);n.href=u;n.target='_blank';n.rel='noopene
 function press(n,yes){n.setAttribute('aria-pressed',String(yes))}
 function btn(title,act,yes){const n=node('button',title);n.type='button';n.onclick=act;press(n,yes);return n}
 function declaration(k){const code=node('code');code.append(D.source[k]?link(k,proof+'SymmetryOrder/'+D.source[k]):document.createTextNode(k));return code}
-const short=k=>k.replace(/^Directional\./,"").replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
+const short=k=>k.replace(/^(?:Directional|Kasner)\./,"").replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
 const explain={
  'Tomography.Propagation.conserve':['把演化条件接到全制备守恒判据。','Pass from propagation to conservation for all preparation pairs.'],
  'Tomography.Propagation.unique':['用共同的逼近序列和极限唯一性区分历史。','Use a common approximating sequence and uniqueness of limits.'],
@@ -543,7 +633,7 @@ const route=[...D.topics,
     '反演函数可使用增益、半径和单位。此组检查排除对目标总量和相关定理的依赖。即使检查通过，仍要判断模型是否有实验依据。',
     'The decoder may use gains, radius and units. This group excludes dependencies on the target total and selected theorems. Experimental support for the model is a separate question.']
 ];
-const glossary = new Map(D.paths.filter(([key])=>key.startsWith('Directional.')).map(([key,_,labels])=>[key,labels]));
+const glossary = new Map(D.paths.filter(([key])=>(key.startsWith('Directional.')||key.startsWith('Kasner.'))).map(([key,_,labels])=>[key,labels]));
 const table=()=>mode?D.exclusions:D.paths;
 const current=()=>table()[index];
 const items=()=>mode?current()[2]:current()[3];
@@ -558,7 +648,7 @@ function choose(j){
   const [m,name]=route[j];
   const idx=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
   if(idx<0)throw Error(name);
-  const h=m?0:D.paths[idx][3].findIndex(item=>j<20?item[1].at(-1)===route[j][7]:item[1].at(-1).endsWith('.'+featured[j-20]));
+  const h=m?0:D.paths[idx][3].findIndex(item=>j<D.topics.length?item[1].at(-1)===route[j][7]:item[1].at(-1).endsWith('.'+featured[j-D.topics.length]));
   if(h<0)throw Error('No guide target for '+name);
   group=Math.floor(j/10);
   go(m,idx,h);
@@ -606,7 +696,7 @@ function branch(n){
       i===steps.length-1?tr('指定依赖','Required dependency'):tr('中间声明','Intermediate declaration');
     const sub=node('span',label);sub.className='small';
     div.append(sub,node('br'),declaration(k));
-    const meaning=explain[k.replace(/^Rate\./,'')] || (k.startsWith('Directional.') && glossary.get(k));
+    const meaning=explain[k.replace(/^Rate\./,'')] || (glossary.get(k));
     if(meaning && (i>0||mode)){const words=node('p',meaning[lang]);words.className='small';div.append(words)}
     li.append(node('em',mode&&i?'×':String(i+1)),div);
     return li;
@@ -621,7 +711,7 @@ function render(){
   if(ref)group=Math.floor(route.indexOf(ref)/10);
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=tr('称序守恒 · Lean 证明导读','Symmetry and order · Lean proof guide');
-  write('series',tr('称序守恒　/　证明审查　5.0','SYMMETRY AND ORDER   /   PROOF AUDIT  5.0'));
+  write('series',tr('称序守恒　/　证明审查　5.1','SYMMETRY AND ORDER   /   PROOF AUDIT  5.1'));
   write('language',tr('English','中文'));
   write('title',tr('从称序守恒到引力总量，证明用了什么？','Which assumptions lead to the gravitational total?'));
   write('lead',tr('按主题阅读核查路径，或搜索声明名称。点击带下划线的名称可在 GitHub 查看源码。','Follow checked Lean paths by topic or search a root or path name. Underlined names open the pinned source on GitHub.'));
@@ -630,7 +720,8 @@ function render(){
   const tabs=[
     [tr('隔离、称序与标尺','Isolation, gains and rods'),5],
     [tr('含引力总量与时间反演','Gravity and time inversion'),13],
-    [tr('原有尺度与标定证明','Earlier scale and calibration proofs'),22]];
+    [tr('三轴真空与精度','Triaxial vacuum and precision'),23],
+    [tr('原有尺度与标定证明','Earlier scale and calibration proofs'),32]];
   get('groups').replaceChildren(...tabs.map(([label,n],j)=>btn(label,()=>choose(n),j===group)));
   get('guide').replaceChildren(...route.slice(10*group,10*group+10).map((r,offset)=>{
     const j=10*group+offset;
@@ -661,7 +752,7 @@ function render(){
   },path===j)));
   branch(path);
   write('limits',tr('怎样理解这些记录','How to interpret the records'));
-  write('limits1',tr('这份离线导读展示 5.0 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.0 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
+  write('limits1',tr('这份离线导读展示 5.1 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.1 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
   write('limits2',tr('排除某个名称不能证明两个物理命题逻辑独立，也不能排除把同一内容改写成别的假设。几何模型、标定和整体计数规则的物理依据请独立复核。重新运行须使用仓库中的 Lean 程序。','Excluding a name does not establish logical independence or rule out an equivalent premise under another name. Review the geometry, calibration and aggregation assumptions separately. Use the Lean programs in the repository for a new audit.'));
   write('totals',D.count+tr(' 条指定路径',' requested paths')+'  ·  '+D.pairs+tr(' 项排除目标（含重复）',' exclusion entries including repeats'));
   get('pins').replaceChildren(link('Audit.lean',proof+'Audit.lean'),link('PATHS.txt',archive+'PATHS.txt'),link('RESULTS.txt',archive+'RESULTS.txt'));

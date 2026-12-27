@@ -772,9 +772,16 @@ def check_files():
             raise ArithmeticError(
                 f"Directional figure {svg.name} differs from its formulas"
             )
-    print("  Rebuilt Figures 6–28, exact SVG matches.")
+    from kasner_plots import figures as kasner_figures
+
+    for svg, content in kasner_figures().items():
+        if svg.read_bytes() != content.encode("utf-8"):
+            raise ArithmeticError(
+                f"Triaxial figure {svg.name} differs from its formulas"
+            )
+    print("  Rebuilt Figures 6–31, exact SVG matches.")
     print(
-        "  All 86 printed Lean extracts match the original source in both languages and formats."
+        "  All 119 printed Lean extracts match the original source in both languages and formats."
     )
     print("  Checked preprint files:", len(paths))
     print(
@@ -792,6 +799,7 @@ def run_supplements(check_files: bool):
         ("rate_checks.py", "RATE.txt"),
         ("sharp_checks.py", "SHARP.txt"),
         ("directional_checks.py", "DIRECTIONAL.txt"),
+        ("kasner_checks.py", "KASNER.txt"),
     ]:
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / script)],
@@ -840,7 +848,9 @@ def main():
         match_counts(
             {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
         )
-    print("\n[8] Appendix D and Parts II–IV, independent symbolic checks", flush=True)
+    print(
+        "\n[8] Appendices D–E and Parts II–IV, independent symbolic checks", flush=True
+    )
     run_supplements(args.check_files)
     if args.lean:
         from check_lean import check_lean

@@ -11,8 +11,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "a97184e52f0bb7c60bd2a2df2f80421de73680d2"
-RUN_REVISION = "32485ad2380e9f1d8de715f257891e615dc33306"
+PROOF_REVISION = "e4f0834bcc672aaeaa0c95ac908acb7b0e788251"
+RUN_REVISION = "46808c668039458e903af461d2970aa4e9815ca9"
+RECEIVER_REVISION = "c58b3fad9e7a9bb27244a8212c080a55f4c04610"
 TRACE_ROOTS = (
     ("gravitational_energy", 20),
     ("gyroscope_energy", 18),
@@ -128,6 +129,37 @@ TRACE_ROOTS = (
     ("Directional.Berger.Trace.identifies", 7),
     ("Directional.Taub.third_gap", 7),
     ("Directional.Taub.optimal", 18),
+    ("Kasner.Spectrum.characteristic", 9),
+    ("Kasner.Spectrum.invariant", 4),
+    ("Kasner.Spectrum.orientation", 5),
+    ("Kasner.Powers.vacuum", 4),
+    ("Kasner.Powers.curved", 3),
+    ("Kasner.transfer", 10),
+    ("Kasner.Powers.moment", 7),
+    ("Kasner.coincide", 7),
+    ("Kasner.single", 8),
+    ("Kasner.Graph.covers", 3),
+    ("Kasner.Surface.metric", 3),
+    ("Kasner.Surface.spatial", 1),
+    ("Kasner.Surface.calibrated", 4),
+    ("Kasner.entire", 7),
+    ("Kasner.variation", 11),
+    ("Kasner.reading", 6),
+    ("Kasner.FlatSweep.distinct", 8),
+    ("Kasner.Leaf.tangent", 6),
+    ("Kasner.Powers.bound", 10),
+    ("Kasner.Powers.decreasing", 6),
+    ("Kasner.Powers.early_limit", 8),
+    ("Kasner.Powers.late_limit", 7),
+    ("Kasner.all_times", 10),
+    ("Kasner.no_factor", 7),
+    ("Kasner.Noise.uniform", 5),
+    ("Kasner.Noise.indistinguishable", 8),
+    ("Kasner.Noise.controls", 6),
+    ("Kasner.Noise.upper", 9),
+    ("Kasner.Noise.unavoidable", 7),
+    ("Kasner.calibrated_forecast", 11),
+    ("Kasner.full", 20),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -135,7 +167,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 355)]
+TAGS = [str(i) for i in range(1, 401)]
 FIGURES = (
     "split",
     "threshold",
@@ -165,6 +197,9 @@ FIGURES = (
     "directional-static",
     "directional-temporal",
     "size",
+    "kasner-graphs",
+    "kasner-time",
+    "kasner-precision",
 )
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
@@ -208,7 +243,7 @@ CLAIMS = [
     "Theorem 49",
     "Theorem 50",
     "Theorem 51",
-    *(f"Theorem {i}" for i in range(52, 92)),
+    *(f"Theorem {i}" for i in range(52, 107)),
 ]
 
 
@@ -256,7 +291,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 1019 or len(b) != len(a):
+    if len(a) != 1146 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -321,7 +356,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         raise ValueError(f"{source} unpinned or misdirected dependency paths")
     # Each new appendix pointer also prints a count next to the theorem.
     for (theorem, size), url in zip(TRACE_ROOTS, expected):
-        if theorem.startswith("Directional."):
+        if theorem.startswith(("Directional.", "Kasner.")):
             labels = (f"{size} 条路径", f"{size} paths")
             if source == "Markdown":
                 anchored = any(f"[{s}]({url})" in article for s in labels)
@@ -337,10 +372,17 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         "RATE.txt",
         "SHARP.txt",
         "DIRECTIONAL.txt",
+        "KASNER.txt",
         "TESTS.txt",
     ):
         if archive + name not in article:
             raise ValueError(f"{source} missing archived run record {name}")
+    receiver = f"{root}{RECEIVER_REVISION}/symmetry-order/verification/"
+    for name in ("Readout.lean", "readout.py", "READOUT.txt"):
+        if article.count(receiver + name) != 1:
+            raise ValueError(
+                f"{source} missing or duplicated receiver reference {name}"
+            )
     if BLOB + "Applications.lean" not in article:
         raise ValueError(f"{source} missing archived external examples")
 
@@ -444,6 +486,39 @@ EXTRACTS = (
     ("Directional/TemporalMeter", 50, 55),
     ("Directional/TemporalLimit", 20, 28),
     ("Directional/TemporalLimit", 30, 49),
+    ("Kasner/ThreeGains", 22, 28),
+    ("Kasner/ThreeGains", 57, 60),
+    ("Kasner/Rotations", 55, 57),
+    ("Kasner/Frame", 62, 66),
+    ("Kasner/Snapshots", 40, 45),
+    ("Kasner/Snapshots", 57, 64),
+    ("Kasner/Moments", 55, 61),
+    ("Kasner/Signals", 38, 42),
+    ("Kasner/Signals", 57, 62),
+    ("Kasner/Foliation", 44, 50),
+    ("Kasner/Plane", 32, 35),
+    ("Kasner/Plane", 59, 67),
+    ("Kasner/Meter", 21, 26),
+    ("Kasner/Shape", 77, 80),
+    ("Kasner/Meter", 58, 66),
+    ("Kasner/FlatSweep", 32, 35),
+    ("Kasner/FlatSweep", 57, 66),
+    ("Kasner/Area", 73, 79),
+    ("Kasner/Bounds", 45, 47),
+    ("Kasner/Bounds", 57, 62),
+    ("Kasner/FirstPower", 33, 39),
+    ("Kasner/LastPower", 56, 66),
+    ("Kasner/Indistinguishable", 32, 42),
+    ("Kasner/Indistinguishable", 44, 53),
+    ("Kasner/Uniform", 50, 53),
+    ("Kasner/Precision", 20, 24),
+    ("Kasner/Precision", 54, 57),
+    ("Kasner/Modulus", 79, 80),
+    ("Kasner/WorstCase", 28, 32),
+    ("Kasner/WorstCase", 37, 45),
+    ("Kasner/WorstCase", 22, 26),
+    ("Kasner/WorstCase", 47, 59),
+    ("Kasner/Conclusion", 26, 48),
 )
 
 
@@ -492,7 +567,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 12]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 14]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -577,7 +652,7 @@ def check_rates(article: str) -> None:
     """Check high-impact transcriptions even when both editions share a typo.
 
     The comparisons bind selected earlier formulas and every equation from
-    (169) through (354) to this edition. Lean handles
+    (169) through (400) to this edition. Lean handles
     the implications. Recompute the two visit gaps here using rational arithmetic.
     """
     from fractions import Fraction
@@ -856,6 +931,52 @@ def check_rates(article: str) -> None:
         352: r"Q_1^{(j)}(0)=Q_2^{(j)}(0)\quad(0\lej\le2),\qquadE_1(0)>CE_2(0)>0.",
         353: r"Q_1^{(3)}(0)-Q_2^{(3)}(0)=256z^3\ne0.",
         354: r"\begin{aligned}(q,f,g)&=(29/16,-357/32,11463/128),\\(Q_1^{(3)},Q_2^{(3)})&=(-94879/128,-158879/128).\end{aligned}",
+        355: r"\begin{aligned}Q(H)&=\frac{(\operatorname{tr}H)^2+2\operatorname{tr}(H^2)}{15},\\S(H)&=\frac{i}{1+Q(H)},\qquadO(H)=\frac{iQ(H)}{1+Q(H)}.\end{aligned}",
+        356: r"\begin{aligned}\theta&=(1+D_0-D_1)/2,\qquadV=\tfrac{15}{2}(D_0-\theta^2),\\\det\sigma&=(15D_s-2V-2V^2)/12.\end{aligned}",
+        357: r"\begin{aligned}\operatorname{tr}\sigma^3&=3\det\sigma,\quad\operatorname{tr}\sigma^4=V^2/2,\\15Q(\sigma+\lambda\sigma^2)&=2V+12\lambda\det\sigma+2\lambda^2V^2.\end{aligned}",
+        358: r"\det(zI_3-K)=w^3-\tfrac12Vw-\det\sigma.",
+        359: r"K_1=\operatorname{diag}(s,s,0),\qquadK_2=\operatorname{diag}(0,s,s).",
+        360: r"\begin{aligned}ds^2&=-dt^2+a^2d\xi^2+b^2d\eta^2+c^2d\zeta^2,\qquadt>0,\\(a,b,c)&=(t^p,t^q,t^r),\qquad(p,q,r)=\frac{(u+1,-u,u(u+1))}{N}.\end{aligned}",
+        361: r"\begin{aligned}p+q+r&=p^2+q^2+r^2=1,\\(H_1,H_2,H_3)&=(p,q,r)/t,\qquadabc=t.\end{aligned}",
+        362: r"\begin{aligned}\mathrm{Ric}_{00}&=-\sum_j(\dotH_j+H_j^2)=0,\quad\mathrm{Ric}_{jj}=\dotH_j+H_j\sum_kH_k=0,\\\langleR(X_1,X_2)X_2,X_1\rangle&=pq/t^2<0.\end{aligned}",
+        363: r"\begin{aligned}q&=tH_2,\qquadd_q=\sqrt{(1-q)(1+3q)},\\p&=(1-q-d_q)/2,\qquadr=(1-q+d_q)/2,\qquadu=r/p.\end{aligned}",
+        364: r"\begin{aligned}(j_t)_*\mu=(j_t)_*\nu&\\Longrightarrow\\mu=\nu,\\\mu\ne\nu&\\Longrightarrow\S_t(H)+O_t(H)=i>0.\end{aligned}",
+        365: r"\theta=x/3,\quadV=2x^2/3,\quadQ(K)=x^2/5,\quadS=\frac{i}{1+x^2/5}.",
+        366: r"\begin{aligned}Q(K+\lambdaK^2)&=b_\lambda+c_\lambda\Pi,\\b_\lambda&=\frac{x^2(1+\lambdax)^2}{5},\qquadc_\lambda=\frac{4\lambdax^3(3+2\lambdax)}{15}.\end{aligned}",
+        367: r"\begin{aligned}\Pi&=(i/S_\lambda-1-b_\lambda)/c_\lambda=q^3-q^2,\\f&=-q=\frac{u}{u^2+u+1}\in(0,\tfrac13),\qquad-\Pi=f^2(1+f),\\\frac{i}{1+b_\lambda}&<S_\lambda<\frac{i}{1+b_\lambda-\tfrac4{27}c_\lambda}.\end{aligned}",
+        368: r"\begin{aligned}h(v)&=(1-\cosv)/2,\qquad\zeta=v+h(v)\sin\xi,\\\partial_\xi\zeta&=h(v)\cos\xi,\quad\partial_v\zeta=1+\tfrac12\sinv\sin\xi\ge\tfrac12.\end{aligned}",
+        369: r"\begin{aligned}Y&=(c/a)^2,\qquady=Yh(v)^2,\quads=(c/a)h(v)\cos\xi,\\W(y,\xi)&=\sqrt{1+y\cos^2\xi}=\sqrt{1+s^2},\qquaddA=abW\,d\xi\,d\eta.\end{aligned}",
+        370: r"\begin{aligned}F(y)&=\langleW\rangle,\quadJ(y)=\langle\cos^2\xi/W\rangle,\\|\Sigma_v|&=4\pi^2abF(y),\qquadR=\sqrt{\piabF(y)}.\end{aligned}",
+        371: r"\mathcalK=\frac{H_2(H_1+s^2H_3)}{1+s^2}=\frac{q}{t^2}\frac{p+rs^2}{1+s^2}.",
+        372: r"\begin{aligned}U&=R\operatorname{diag}\left(\frac{H_1+s^2H_3}{1+s^2},H_2\right),\qquadZ=R\operatorname{diag}(d,0),\\\mathcalL(0,U+Z,U-Z)&=\fracR{2G}(\detU-\detZ)=\frac{R^3}{2G}\mathcalK.\end{aligned}",
+        373: r"\begin{aligned}C&=\frac{(\piab)^{3/2}}{2Gt^2},\qquady=Yh(v)^2,\\m(v,t)&=Cq\sqrt{F(y)}\left[pF(y)+(r-p)yJ(y)\right].\end{aligned}",
+        374: r"\begin{aligned}A(y)&=F(y)^{3/2}-1,\qquadB(y)=\sqrt{F(y)}\,yJ(y),\\\Delta(y)&=pA(y)+(r-p)B(y).\end{aligned}",
+        375: r"\begin{aligned}E_u(t)&=\operatorname{Var}_{[0,2\pi]}m(\cdot,t)=2C(-q)\Delta(Y)\\&=\frac{(\piab)^{3/2}}G(-H_2)\left[H_1A(Y)+(H_3-H_1)B(Y)\right].\end{aligned}",
+        376: r"\begin{aligned}m_{\parallel}(v,t)&=m(0,t)=Cqp<0,\\\operatorname{Var}_{[0,2\pi]}m_{\parallel}(\cdot,t)&=0<E_u(t).\end{aligned}",
+        377: r"\begin{aligned}2\ellW_y&\le(\ell^2+1)W_z+(y-z)\frac{\cos^2\xi}{W_z},\\F(y)^2&\leF(z)^2+(y-z)F(z)J(z).\end{aligned}",
+        378: r"\begin{aligned}(a_0-b_0)^2(3a_0^2+2a_0b_0+b_0^2)&=3a_0^4-4b_0a_0^3+b_0^4,\\4b_0[A(y)-A(z)]&\le3[F(y)^2-F(z)^2].\end{aligned}",
+        379: r"\begin{aligned}A(y)-A(z)&\le(y-z)l(z),\\\frac{A(z)}z&\le\frac{A(y)}y,\qquad\frac{B(z)}z\le\frac{B(y)}y,\qquad\frac{\Delta(z)}z\le\frac{\Delta(y)}y.\end{aligned}",
+        380: r"\begin{aligned}\delta&=2(r-p),\qquadd=(1+3r)/2,\qquad\beta=(1+3p)/2,\\\gamma&=d-\delta=(1-r+4p)/2,\qquadC_*=\pi^{3/2}(-q)/G.\end{aligned}",
+        381: r"\left(\frac{s}{t}\right)^d\le\frac{E_u(t)}{E_u(s)}\le\left(\frac{s}{t}\right)^\gamma.",
+        382: r"\begin{aligned}t^dE_u(t)&=C_*\Delta(t^\delta),\\t^\gammaE_u(t)&=C_*\frac{\Delta(t^\delta)}{t^\delta}.\end{aligned}",
+        383: r"\begin{aligned}\lim_{t\downarrow0}t^\gammaE_u(t)&=C_*(4r-p)/8,\\\lim_{t\to\infty}t^\betaE_u(t)&=2^{3/2}(-q)r/G.\end{aligned}",
+        384: r"\begin{aligned}1\leF(y)&\le1+y,\qquad\frac{1}{2(1+y)}\leJ(y)\le\tfrac12,\\l(y)\leA(y)/y&\lel(0)=\tfrac38,\qquadB(y)/y=\sqrt{F(y)}J(y).\end{aligned}",
+        385: r"\begin{aligned}\frac{F(z^2)}z,\\frac{z^2J(z^2)}z&\longrightarrow\langle|\cos\xi|\rangle=2/\pi,\\\frac{A(z^2)}{z^{3/2}},\\frac{B(z^2)}{z^{3/2}}&\longrightarrow(2/\pi)^{3/2}.\end{aligned}",
+        386: r"d=25/14,\qquad\gamma=13/14,\qquad\beta=8/7,\qquad\frac{4r-p}{8}=\frac38.",
+        387: r"\begin{aligned}E_u(1)&=H\frac{u(u+1)}{N^2}\left[A_1+(u-1)B_1\right],\\E_2(1)&=6C_0/49.\end{aligned}",
+        388: r"0<uE_u(1)<C_0,\qquad\frac{E_2(1)}{E_u(1)}>\frac{6u}{49}.",
+        389: r"E_2(1)\leMa,\qquada\leME_u(1),\qquadE_2(1)\leM^2E_u(1).",
+        390: r"0<D=\frac{u^2(u+1)^2}{N^3}<u^{-2},\qquad0\lec_\lambda\le\tfrac83(1+b_\lambda).",
+        391: r"0\leS_\lambda-S_*=O_*-O_\lambda=\frac{ic_\lambdaD}{(1+Q_\lambda)(1+b_\lambda)}\le\frac{8i}{3u^2}.",
+        392: r"\begin{aligned}f&=-q\in(0,1/3),\quadD=f^2(1+f),\\X&=f(1+f),\quadZ=f(r-p),\\X^2&=D(1+f),\qquadZ^2=D(1-3f),\\E_u(1)&=H[A_1(X-Z)/2+B_1Z].\end{aligned}",
+        393: r"\begin{aligned}\delta_D&=(f-g)[f^2+(f+g)(1+g)],\\0&\le3D'(f-g)\le\delta_D.\end{aligned}",
+        394: r"\begin{aligned}|X-X'|&\le2\sqrt{\delta_D},\qquad|Z-Z'|\le\sqrt{\delta_D},\\|E_u(1)-E_v(1)|&\le2C_0\sqrt{|D-D'|}.\end{aligned}",
+        395: r"|\widehatE-E_u(1)|\le2C_0\sqrt{5\varepsilon/i}\qquad(u>1).",
+        396: r"\begin{aligned}S_u&=i/b_u,\quadb_u=9/5-4D/3,\quad1\leb_u\le9/5,\\i|D-D'|&=\tfrac34b_ub_v|S_u-S_v|\le\tfrac{243}{100}|S_u-S_v|.\end{aligned}",
+        397: r"i|D-D'|\le\tfrac{243}{50}\varepsilon\le5\varepsilon.",
+        398: r"|\widehatE-E_u(1)|>\frac{HB_1}{72}\sqrt{\frac{\varepsilon}{3i}}.",
+        399: r"\frac{HB_1}{18}\leuE_u(1)<C_0.",
+        400: r"E_u(1)-E_v(1)>\frac{E_u(1)}2\ge\frac{HB_1}{36}\sqrt{\frac{\varepsilon}{3i}}.",
     }
     for n, target in expected.items():
         if (
@@ -864,6 +985,32 @@ def check_rates(article: str) -> None:
             else tagged.get(n, "").count(target) != 1
         ):
             raise ValueError(f"Incorrect rate transcription in ({n})")
+
+
+def kasner_table(text: str, log: str) -> None:
+    """Compare the printed unit convention and all nine rounded readings."""
+    from decimal import Decimal
+
+    section = re.search(r"^### E\.13　[^\n]*\n(.*?)^### E\.14　", text, re.M | re.S)
+    if not section:
+        raise ValueError("Missing triaxial comparison")
+    panel = section[1]
+    head = "| $u$ | $E_u(0.01)$ | $E_u(1)$ | $E_u(100)$ |"
+    if panel.count(head) != 1 or "$G=1$" not in panel:
+        raise ValueError("Changed column times or units in triaxial comparison")
+    rows = re.findall(r"^\| (\d+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|$", panel, re.M)
+    true = re.findall(
+        r"^  u=(\d+)  E at t=0\.01,1,100  ([\d.]+)  ([\d.]+)  ([\d.]+)$", log, re.M
+    )
+    if [i for i, *_ in rows] != ["2", "10", "1000"] or len(true) != 3:
+        raise ValueError("Missing triaxial comparison row")
+    for (u, *values), (v, *source) in zip(rows, true):
+        correct = [
+            f"{Decimal(x):.6f}" if Decimal(x) >= 10 else f"{Decimal(x):.8f}"
+            for x in source
+        ]
+        if u != v or values != correct:
+            raise ValueError(f"Incorrect triaxial readings for u={u}")
 
 
 def compare(
@@ -885,13 +1032,13 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 259 or len(pages[1]) != 259:
-        raise ValueError("Expected 259 aligned text sections in each edition")
+    if len(pages[0]) != 290 or len(pages[1]) != 290:
+        raise ValueError("Expected 290 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
         headings = [
-            re.findall(r"^#{2,3} ((?:[A-D]|\d+)(?:\.\d+)*)　", s, re.M)
+            re.findall(r"^#{2,3} ((?:[A-E]|\d+)(?:\.\d+)*)　", s, re.M)
             for s in (left, right)
         ]
         if headings[0] != headings[1]:
@@ -908,12 +1055,15 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (2680, 583, 668, 566):
-        raise ValueError("Unexpected v5.0 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (2852, 629, 737, 613):
+        raise ValueError("Unexpected v5.1 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)
     check_rates(en)
+    log = (ROOT / "KASNER.txt").read_text("utf-8")
+    for article in (zh, en):
+        kasner_table(article, log)
     check_end_signs(zh, False)
     check_end_signs(en, True)
     trace = (ROOT / "PATHS.txt").read_text("utf-8")

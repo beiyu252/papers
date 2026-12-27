@@ -67,7 +67,7 @@ def graphs():
         (3 * pi / 2, "3π/2"),
         (2 * pi, "2π"),
     ]
-    X, Y = axis(g, 0, "z = v + h(v) sin x", 0, 2 * pi, angles, angles[::2], "x")
+    X, Y = axis(g, 0, "ζ = v + h(v) sin ξ", 0, 2 * pi, angles, angles[::2], "ξ")
     for j in range(9):
         v = j * pi / 4
         color = TEAL if j == 4 else NAVY if j in (0, 8) else GRAY
@@ -104,7 +104,7 @@ def time():
     g = Graph(
         246,
         "Kasner scales and changing total on a compact slice",
-        "Base-ten axes. The contracting direction is y. The three totals "
+        "Base-ten axes. The contracting direction is η. The three totals "
         "strictly decrease. Their ordering across histories need not persist.",
     )
     xs = [(j, str(j).replace("-", "−")) for j in (-2, -1, 0, 1, 2)]
@@ -148,7 +148,7 @@ def precision():
     g = Graph(
         246,
         "Uniform indistinguishability at finite precision",
-        "At fixed unit calibration the mass ratio grows while the nonlinear gain "
+        "The mass ratio grows while the reference-normalized nonlinear gain "
         "approaches a common value. The dashed bounds hold analytically.",
     )
     xs = [(j, str(j)) for j in range(4)]
@@ -172,7 +172,7 @@ def precision():
     X, Y = axis(
         g,
         1,
-        "log₁₀ Δ     λ = R = t = 1",
+        "log₁₀ (ΔS/i)   λ = L = t = 1",
         -7,
         1,
         xs,
@@ -188,7 +188,7 @@ def precision():
     curve(g, X, Y, delta, 0, 3, RUST, width=3.5)
     curve(g, X, Y, lambda x: log10(8 / 3) - 2 * x, 0, 3, NAVY, "6 4", width=2.5)
     g.label(X(2.15), Y(-2.25), "8 / (3u²)", NAVY, 15, heavy=True)
-    g.label(X(0.55), Y(-3.65), "Δ", RUST, 17, heavy=True)
+    g.label(X(0.55), Y(-3.65), "ΔS/i", RUST, 17, heavy=True)
     return g.finish()
 
 

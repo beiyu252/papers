@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 176 dependency sets",
+                "Separation checks passed: 205 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("176 dependency sets", "8 dependency sets", "separation"),
+            ("205 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -136,7 +136,6 @@ class IndexTests(unittest.TestCase):
             "误差常数最优",
             "定理 4",
             "命题 6",
-            "式（24）",
             "§6.1 两类反例",
             "引力总定理",
             "三类限制",
@@ -161,11 +160,6 @@ class IndexTests(unittest.TestCase):
             "定理 10",
             "定理 13",
             "命题 14",
-            "式（34）",
-            "式（41）",
-            "式（48）",
-            "式（51）",
-            "式（52）",
             "定理 15",
             "定理 17",
             "定理 23",
@@ -188,50 +182,13 @@ class IndexTests(unittest.TestCase):
             "定理 49",
             "定理 50",
             "定理 51",
-            *(f"定理 {n}" for n in range(52, 92)),
-            "式（154）",
-            "式（155）",
-            "式（168）",
-            "式（169）",
-            "式（174）",
-            "式（183）",
-            "式（196）",
-            "式（203）",
-            "式（205）",
-            "式（217）",
-            "式（219）",
-            "式（220）",
-            "式（225）",
-            "式（232）",
-            "式（248）",
-            "式（259）",
-            "式（262）",
-            "式（275）",
-            "式（287）",
-            "式（295）",
-            "式（305）",
-            "式（319）",
-            "式（321）",
-            "式（331）",
-            "式（333）",
-            "式（337）",
-            "式（348）",
-            "式（351）",
-            "式（354）",
+            *(f"定理 {n}" for n in range(52, 107)),
+            *(f"式（{n}）" for n in range(1, 401)),
             "扫描下确界的两侧界",
             "由参照和方向增益读出优化差",
-            "式（127）",
-            "式（145）",
-            "式（153）",
             "从态可辨识到静态总量",
             "经典同比例伸缩",
             "量子同比例伸缩",
-            "式（56）",
-            "式（66）",
-            "式（87）",
-            "式（92）",
-            "式（102）",
-            "式（126）",
             "全制备判据",
             "方向静态总定理",
             "量子方向变化",
@@ -293,8 +250,8 @@ class EditionTests(unittest.TestCase):
 
     def test_full_editions(self) -> None:
         stats = self.compare()
-        self.assertEqual((stats.rows, stats.citations, stats.sources), (1019, 668, 566))
-        self.assertEqual((stats.displays, stats.inline), (583, 2680))
+        self.assertEqual((stats.rows, stats.citations, stats.sources), (1146, 737, 613))
+        self.assertEqual((stats.displays, stats.inline), (629, 2852))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -348,120 +305,151 @@ class EditionTests(unittest.TestCase):
 
         trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
         for line in (
-            503,
-            449,
-            420,
-            269,
-            351,
+            534,
+            480,
+            451,
+            300,
             382,
-            885,
-            973,
-            1003,
-            1045,
-            1074,
-            1163,
-            1188,
-            1210,
-            1236,
-            1298,
-            1314,
-            1340,
-            1355,
-            1374,
+            413,
+            916,
+            1004,
+            1034,
+            1076,
+            1105,
+            1194,
+            1219,
+            1241,
+            1267,
+            1329,
+            1345,
+            1371,
             1386,
-            1400,
-            1422,
-            1479,
-            1513,
-            1529,
-            1540,
-            1558,
-            1625,
-            1635,
-            1576,
-            1600,
-            1617,
-            1644,
-            1660,
-            1668,
-            1674,
-            1684,
-            1693,
-            1708,
+            1405,
+            1417,
+            1431,
+            1453,
+            1510,
+            1544,
+            1560,
+            1571,
+            1589,
+            1656,
+            1666,
+            1607,
+            1631,
+            1648,
+            1675,
+            1691,
+            1699,
+            1705,
             1715,
-            1722,
-            1729,
-            1741,
-            1748,
-            1759,
-            1765,
-            1771,
-            1777,
-            1782,
-            1786,
-            1791,
-            1797,
+            1724,
+            1739,
+            1746,
+            1753,
+            1760,
+            1772,
+            1779,
+            1790,
+            1796,
             1802,
-            1810,
-            1816,
-            1821,
+            1808,
+            1813,
+            1817,
+            1822,
             1828,
-            1835,
+            1833,
             1841,
-            1846,
-            1863,
-            1873,
-            1883,
-            1889,
+            1847,
+            1852,
+            1859,
+            1866,
+            1872,
+            1877,
             1894,
-            1902,
-            1910,
-            1917,
-            1924,
-            1931,
-            1942,
+            1904,
+            1914,
+            1920,
+            1925,
+            1933,
+            1941,
             1948,
-            1960,
-            1978,
-            1987,
-            1994,
-            1998,
-            2005,
-            2017,
-            2037,
+            1955,
+            1962,
+            1973,
+            1979,
+            1991,
+            2009,
+            2018,
+            2025,
+            2029,
+            2036,
             2048,
-            2056,
-            2061,
-            2071,
-            2078,
-            2089,
-            2098,
-            2106,
-            2114,
-            2121,
-            2144,
-            2151,
-            2159,
-            2177,
-            2189,
-            2195,
-            2204,
-            2218,
+            2068,
+            2079,
+            2087,
+            2092,
+            2102,
+            2109,
+            2120,
+            2129,
+            2137,
+            2145,
+            2152,
+            2175,
+            2182,
+            2190,
+            2208,
+            2220,
             2226,
-            2234,
+            2235,
             2249,
             2257,
-            2264,
-            2274,
-            2286,
-            2294,
-            2307,
+            2265,
+            2280,
+            2288,
+            2295,
+            2305,
             2317,
             2325,
-            2334,
-            2350,
-            2359,
-            2368,
+            2338,
+            2348,
+            2356,
+            2365,
+            2381,
+            2390,
+            2399,
+            2419,
+            2430,
+            2436,
+            2443,
+            2449,
+            2454,
+            2466,
+            2475,
+            2484,
+            2507,
+            2512,
+            2517,
+            2520,
+            2526,
+            2535,
+            2548,
+            2691,
+            2556,
+            2564,
+            2576,
+            2584,
+            2594,
+            2603,
+            2615,
+            2624,
+            2631,
+            2641,
+            2649,
+            2660,
+            2494,
+            2669,
         ):
             with self.subTest(path=line):
                 anchor = f"PATHS.txt#L{line}"
@@ -518,6 +506,15 @@ class EditionTests(unittest.TestCase):
             "theorem two_histories",
             "theorem timed {G",
             "theorem optimal {G",
+            "theorem characteristic (K",
+            "theorem transfer (s t : Time)",
+            "theorem single (s t : Time)",
+            "theorem distinct {G : ℝ}",
+            "theorem early_limit (G",
+            "theorem no_factor (h : p",
+            "theorem indistinguishable {ε",
+            "theorem unavoidable {G",
+            "theorem full (s t : Time)",
         ]:
             with self.subTest(token=token):
                 self.assertIn(token, self.en)
@@ -530,9 +527,9 @@ class EditionTests(unittest.TestCase):
 
     def test_published_counts(self) -> None:
         for number in [
-            "9,935",
-            "6,957",
-            "1,734 paths",
+            "10,481",
+            "7,380",
+            "1,954 paths",
             "181 exact",
             "/ 90",
             "/ 80",
@@ -540,6 +537,7 @@ class EditionTests(unittest.TestCase):
             "/ 194",
             "/ 130",
             "/ 341",
+            "/ 96",
         ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
@@ -549,7 +547,7 @@ class EditionTests(unittest.TestCase):
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
         self.assertIn("D.6　", pieces[245])
-        with self.assertRaisesRegex(ValueError, "259 aligned"):
+        with self.assertRaisesRegex(ValueError, "290 aligned"):
             self.compare(en="\n\n---\n\n".join(pieces[:245] + pieces[246:]))
 
     def test_motion_equation(self) -> None:
@@ -616,6 +614,7 @@ class EditionTests(unittest.TestCase):
             ("RATE.txt", (32, 194)),
             ("SHARP.txt", (27, 130)),
             ("DIRECTIONAL.txt", (36, 341)),
+            ("KASNER.txt", (15, 96)),
         ]:
             record = (check.ROOT / name).read_text("utf-8")
             self.assertEqual(supplement_counts(record), expected)
@@ -738,6 +737,7 @@ class EditionTests(unittest.TestCase):
             "RATE.txt",
             "SHARP.txt",
             "DIRECTIONAL.txt",
+            "KASNER.txt",
             "RESULTS.txt",
             "TESTS.txt",
         ]:
@@ -1323,7 +1323,7 @@ class EditionTests(unittest.TestCase):
         from editions import TRACE_ROOTS, check_run_links
 
         trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
-        added = dict(TRACE_ROOTS[33:])
+        added = dict(TRACE_ROOTS[33:114])
         self.assertEqual(len(added), 81)
         self.assertEqual(
             added,
@@ -1373,7 +1373,7 @@ class EditionTests(unittest.TestCase):
             "third_reading",
             "temporal_factor",
         )
-        self.assertEqual(check.APPLICATIONS[48:], additional)
+        self.assertEqual(check.APPLICATIONS[48:77], additional)
         for name in additional:
             with self.subTest(example=name):
                 self.assertEqual(apps.count(f"#print axioms {name}\n"), 1)
@@ -1645,10 +1645,199 @@ class EditionTests(unittest.TestCase):
             self.assertAlmostEqual(d3, third, delta=0.02)
             self.assertTrue(all(1.15 < q < 2.7 and -270 < e < -80 for _, q, e in rows))
 
+    def test_kasner_shared_formula_drift(self) -> None:
+        """A matched change in both translations must still fail."""
+        from editions import FORMULA, check_rates
+
+        defects = {
+            356: ("12", "6"),
+            362: ("pq", "pr"),
+            366: ("3+2", "3-2"),
+            367: (r"<S_\lambda", r"\le S_\lambda"),
+            371: ("+rs", "-rs"),
+            375: ("H_3-H_1", "H_3+H_1"),
+            376: ("0<E_u", "0=E_u"),
+            383: ("4r-p", "4r+p"),
+            391: ("u^2", "u^3"),
+            398: ("72", "36"),
+            400: ("36", "18"),
+        }
+        for doc in (self.zh, self.en):
+            tags = {
+                int(m[1]): token
+                for token in FORMULA.findall(doc)
+                if (m := re.search(r"\\tag\{(\d+)\}", token))
+            }
+            for n in range(355, 401):
+                with self.subTest(eq=n):
+                    text = tags[n]
+                    source, replacement = defects.get(n, ("$$\n", "$$\n-"))
+                    self.assertIn(source, text)
+                    with self.assertRaisesRegex(
+                        ValueError, rf"transcription in \({n}\)"
+                    ):
+                        check_rates(
+                            doc.replace(text, text.replace(source, replacement, 1))
+                        )
+
+    def test_kasner_dependencies(self) -> None:
+        from editions import TRACE_ROOTS, check_run_links
+
+        paths = dict(TRACE_ROOTS[114:])
+        self.assertEqual(len(paths), 31)
+        self.assertEqual(sum(paths.values()), 220)
+        self.assertEqual(
+            paths,
+            {
+                check.ENTRY[k]: n
+                for k, n in check.PROOF_LINKS.items()
+                if check.ENTRY[k].startswith("Kasner.")
+            },
+        )
+        trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
+        self.assertEqual(paths["Kasner.full"], 20)
+        for doc, label in ((self.zh, "20 条路径"), (self.en, "20 paths")):
+            start = doc.index("### E.31　")
+            damaged = doc[:start] + doc[start:].replace(label, "19", 1)
+            with self.assertRaisesRegex(ValueError, "printed path count"):
+                check_run_links(damaged, trace, "Markdown")
+
+            for name in ("Readout.lean", "readout.py", "READOUT.txt"):
+                damaged = doc.replace("/" + name, "/missing-" + name)
+                with self.assertRaisesRegex(ValueError, "receiver reference"):
+                    check_run_links(damaged, trace, "Markdown")
+
+    def test_kasner_consumers(self) -> None:
+        expected = (
+            "three_scalars",
+            "orientation_at_two",
+            "proper_scales",
+            "graph_coverage",
+            "endpoint_value",
+            "vacuum_decay",
+            "initial_power",
+            "hundredfold",
+            "parallel_at_one",
+            "every_time",
+            "one_more_signal",
+            "no_estimate",
+            "precision_limit",
+            "one_sample_bound",
+            "all_samples_lower",
+        )
+        self.assertEqual(check.APPLICATIONS[77:], expected)
+        source = (check.ROOT / "Applications.lean").read_text("utf-8")
+        for name in expected:
+            self.assertEqual(source.count(f"#print axioms {name}\n"), 1)
+            self.assertRegex(source, rf"theorem {name}\b")
+
+    def test_kasner_rounding(self) -> None:
+        from editions import kasner_table
+
+        log = (check.ROOT / "KASNER.txt").read_text("utf-8")
+        for doc in (self.zh, self.en):
+            kasner_table(doc, log)
+            for old, new in [
+                ("0.51920540", "0.51920539"),
+                ("42.775847", "42.775846"),
+                ("$E_u(100)$", "$E_u(200)$"),
+                ("| 1000 | 0.00280635", "| 2000 | 0.00280635"),
+            ]:
+                with self.subTest(old=old):
+                    self.assertIn(old, doc)
+                    with self.assertRaisesRegex(ValueError, "triaxial"):
+                        kasner_table(doc.replace(old, new), log)
+            with self.assertRaisesRegex(ValueError, "triaxial"):
+                kasner_table(doc, log.replace("0.002339", "0.003339", 1))
+
+    def test_kasner_figures_and_period(self) -> None:
+        from math import pi
+        import xml.etree.ElementTree as ET
+        from kasner_plots import energy, figures, mass
+
+        output = figures()
+        self.assertEqual(
+            [p.stem for p in output],
+            ["kasner-graphs", "kasner-time", "kasner-precision"],
+        )
+        for name, content in output.items():
+            self.assertEqual(name.read_bytes(), content.encode("utf-8"))
+            self.assertTrue(ET.fromstring(content).tag.endswith("svg"))
+        for u in (1.001, 2, 10, 1000):
+            values = [mass(u, k * pi / 32) for k in range(65)]
+            self.assertEqual(values[0], values[-1])
+            self.assertEqual(min(values), values[32])
+            self.assertLess(max(values), 0)
+            self.assertAlmostEqual(
+                sum(abs(b - a) for a, b in zip(values, values[1:])),
+                energy(u, 1),
+                places=12,
+            )
+
+    def test_kasner_moment_and_negative_root(self) -> None:
+        from fractions import Fraction as F
+        from kasner_plots import powers
+
+        for u in (F(101, 100), F(2), F(5, 2), F(1000)):
+            p, q, r = powers(u)
+            self.assertTrue(q < 0 < p < r < 1)
+            self.assertEqual(r / p, u)
+            self.assertEqual(p * q * r, q**3 - q**2)
+            for x in (F(1, 17), F(1), F(100)):
+                for coeff in (0, F(1, 3), 1, F(1000)):
+                    h = [x * k + coeff * (x * k) ** 2 for k in (p, q, r)]
+                    value = (sum(h) ** 2 + 2 * sum(k * k for k in h)) / 15
+                    b = x * x * (1 + coeff * x) ** 2 / 5
+                    c = 4 * coeff * x**3 * (3 + 2 * coeff * x) / 15
+                    self.assertEqual(value, b + c * p * q * r)
+                    self.assertTrue(
+                        0 <= 1 / (1 + value) - 1 / (1 + b) <= F(8, 3) / u**2
+                    )
+                    if coeff:
+                        self.assertEqual((value - b) / c, q**3 - q**2)
+                    else:
+                        self.assertEqual(value, x * x / 5)
+
+    def test_kasner_time_comparison(self) -> None:
+        from kasner_plots import powers, energy
+
+        for u in (1.001, 2, 5, 200):
+            p, q, r = powers(u)
+            gamma = (1 - r + 4 * p) / 2
+            d = (1 + 3 * r) / 2
+            self.assertLess(0, gamma)
+            self.assertAlmostEqual(d - gamma, 2 * (r - p), places=13)
+            for s, t in [(0.1, 0.4), (0.4, 1), (1, 13), (13, 50)]:
+                ratio = energy(u, t) / energy(u, s)
+                self.assertLess(ratio, 1)
+                self.assertGreaterEqual(ratio + 1e-12, (s / t) ** d)
+                self.assertLessEqual(ratio - 1e-12, (s / t) ** gamma)
+
+    def test_kasner_absolute_and_relative_precision(self) -> None:
+        from math import pi, sqrt
+        from kasner_plots import powers, energy, factors
+
+        a, b = factors(1)
+        common = pi**1.5 * (a + b)
+        floor = pi**1.5 * b / 18
+        for eps in (0.75, 1e-3, 1e-8, 1e-16):
+            u = sqrt(3 / eps)
+            eu = energy(u, 1)
+            v = max(u + 1, 100 * common / eu)
+            ev = energy(v, 1)
+            self.assertGreater(eu, 99 * ev)
+            self.assertGreater(eu - ev, floor / 2 * sqrt(eps / 3))
+            self.assertLessEqual(eu - ev, 2 * common * sqrt(5 * eps))
+            for k in (u, v):
+                p, q, r = powers(k)
+                loss = -4 * p * q * r / 3
+                # Evaluate the difference without subtracting near-equal numbers.
+                self.assertLess(loss / ((9 / 5) * (9 / 5 - loss)), eps)
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
-            ("PATHS.txt#L503", "PATHS.txt#L501"),
+            ("PATHS.txt#L534", "PATHS.txt#L532"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

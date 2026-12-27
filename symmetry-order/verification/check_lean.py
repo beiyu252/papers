@@ -274,6 +274,37 @@ ENTRY = {
     "圆切片的三阶数据确定真空历史": "Directional.Berger.Trace.identifies",
     "相反剪切的三阶差": "Directional.Taub.third_gap",
     "同一对真空解的精确时间阶数": "Directional.Taub.optimal",
+    "由三个增益恢复特征多项式": "Kasner.Spectrum.characteristic",
+    "三个读数在正交共轭下不变": "Kasner.Spectrum.invariant",
+    "相同主速率谱与不同的定向截面": "Kasner.Spectrum.orientation",
+    "三轴时空的真空方程": "Kasner.Powers.vacuum",
+    "三轴真空中的非零曲率": "Kasner.Powers.curved",
+    "收缩方向的标尺与跨时刻称序参照": "Kasner.transfer",
+    "非线性探测器的三阶不变量": "Kasner.Powers.moment",
+    "全部时刻的标量记录相同": "Kasner.coincide",
+    "三轴族的一次非线性补测": "Kasner.single",
+    "由一个读数预报任意正时刻的标定扫描": "Kasner.calibrated_forecast",
+    "周期图面的唯一覆盖": "Kasner.Graph.covers",
+    "倾斜图面的面积元": "Kasner.Surface.metric",
+    "倾斜切平面的时空曲率": "Kasner.Surface.spatial",
+    "图面上的局部标定": "Kasner.Surface.calibrated",
+    "从逐点测试到周期质量曲线": "Kasner.entire",
+    "无退化端点的整周变差": "Kasner.variation",
+    "三条标尺确定的正扫描总量": "Kasner.reading",
+    "面积函数的全局支撑不等式": "Kasner.Leaf.tangent",
+    "总量在两个时刻之间的幂界": "Kasner.Powers.bound",
+    "三轴真空扫描总量严格下降": "Kasner.Powers.decreasing",
+    "小斜率极限与早期幂次": "Kasner.Powers.early_limit",
+    "大斜率极限与晚期幂次": "Kasner.Powers.late_limit",
+    "同一完整标量记录下总量比无上界": "Kasner.all_times",
+    "标量时间记录的倍数估计障碍": "Kasner.no_factor",
+    "跨时刻和补测参数的一致误差界": "Kasner.Noise.uniform",
+    "非线性补测在有限精度下的相对误差障碍": "Kasner.Noise.indistinguishable",
+    "由行列式控制两个非负坐标": "Kasner.Noise.controls",
+    "单个带误差的补测给出全局绝对误差上界": "Kasner.Noise.upper",
+    "任意全记录估计器的绝对误差下界": "Kasner.Noise.unavoidable",
+    "三轴真空的辨识、测量与演化": "Kasner.full",
+    "在同一三轴真空中比较两种正则扫描": "Kasner.FlatSweep.distinct",
 }
 
 # Guard the coverage of the independent proof-term traversal in Audit.lean.
@@ -492,6 +523,37 @@ PROOF_LINKS = {
     "圆切片的三阶数据确定真空历史": 7,
     "相反剪切的三阶差": 7,
     "同一对真空解的精确时间阶数": 18,
+    "由三个增益恢复特征多项式": 9,
+    "三个读数在正交共轭下不变": 4,
+    "相同主速率谱与不同的定向截面": 5,
+    "三轴时空的真空方程": 4,
+    "三轴真空中的非零曲率": 3,
+    "收缩方向的标尺与跨时刻称序参照": 10,
+    "非线性探测器的三阶不变量": 7,
+    "全部时刻的标量记录相同": 7,
+    "三轴族的一次非线性补测": 8,
+    "由一个读数预报任意正时刻的标定扫描": 11,
+    "周期图面的唯一覆盖": 3,
+    "倾斜图面的面积元": 3,
+    "倾斜切平面的时空曲率": 1,
+    "图面上的局部标定": 4,
+    "从逐点测试到周期质量曲线": 7,
+    "无退化端点的整周变差": 11,
+    "三条标尺确定的正扫描总量": 6,
+    "面积函数的全局支撑不等式": 6,
+    "总量在两个时刻之间的幂界": 10,
+    "三轴真空扫描总量严格下降": 6,
+    "小斜率极限与早期幂次": 8,
+    "大斜率极限与晚期幂次": 7,
+    "同一完整标量记录下总量比无上界": 10,
+    "标量时间记录的倍数估计障碍": 7,
+    "跨时刻和补测参数的一致误差界": 5,
+    "非线性补测在有限精度下的相对误差障碍": 8,
+    "由行列式控制两个非负坐标": 6,
+    "单个带误差的补测给出全局绝对误差上界": 9,
+    "任意全记录估计器的绝对误差下界": 7,
+    "三轴真空的辨识、测量与演化": 20,
+    "在同一三轴真空中比较两种正则扫描": 8,
 }
 
 
@@ -585,7 +647,7 @@ def inventory(report: str, paths: dict[str, Path]) -> dict[str, str]:
         line = f"Proof links: {PROJECT}.{ENTRY[label]} ({count} required theorems)"
         if lines.count(line) != 1:
             raise ValueError(f"Missing or changed dependency check for {ENTRY[label]}")
-    if lines.count("Separation checks passed: 176 dependency sets") != 1:
+    if lines.count("Separation checks passed: 205 dependency sets") != 1:
         raise ValueError("Missing or changed dependency separation checks")
     return owners
 
@@ -630,11 +692,12 @@ def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
 def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
     """Check the cross-reference as an index. Semantic review still requires a reader."""
     equations = re.findall(r"\\tag\{(\d+)\}", paper)
-    if equations != [str(n) for n in range(1, 355)]:
+    if equations != [str(n) for n in range(1, 401)]:
         raise ValueError("Unexpected equation numbering in the paper")
     labels = set(re.findall(r"\*\*((?:定理|引理|命题) \d+)", paper))
     required = labels | set(ENTRY) | {f"式（{n}）" for n in equations}
     rows = set()
+    entries: list[tuple[str, str]] = []
     cited = set()
     sources = {}
     for line in index.splitlines():
@@ -647,8 +710,14 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
         if len(cells) != 3 or not all(cells) or label in rows:
             raise ValueError(f"Invalid or duplicate row: {line}")
         rows.add(label)
-        links = LINK.findall(cells[2])
-        if not links or len(links) != cells[2].count("]("):
+        entries.append((label, cells[2]))
+    # A missing claim is a structural error. Detect it before opening hundreds
+    # of files, especially when testing each mandatory row independently.
+    if missing := required - rows:
+        raise ValueError(f"Missing paper entries: {sorted(missing)}")
+    for label, cell in entries:
+        links = LINK.findall(cell)
+        if not links or len(links) != cell.count("]("):
             raise ValueError(f"Malformed or missing proof link: {label}")
         if label in ENTRY and ENTRY[label] not in {name for name, _, _ in links}:
             raise ValueError(f"Missing main proof of {label}")
@@ -666,8 +735,6 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
             if not token or not ("." + name).endswith("." + token[1]):
                 raise ValueError(f"Source line mismatch for {name} in {path}#{number}")
             cited.add(name)
-    if missing := required - rows:
-        raise ValueError(f"Missing paper entries: {sorted(missing)}")
     return len(rows), len(cited)
 
 
@@ -749,6 +816,21 @@ APPLICATIONS = (
     "radius_blind",
     "third_reading",
     "temporal_factor",
+    "three_scalars",
+    "orientation_at_two",
+    "proper_scales",
+    "graph_coverage",
+    "endpoint_value",
+    "vacuum_decay",
+    "initial_power",
+    "hundredfold",
+    "parallel_at_one",
+    "every_time",
+    "one_more_signal",
+    "no_estimate",
+    "precision_limit",
+    "one_sample_bound",
+    "all_samples_lower",
 )
 
 
@@ -801,7 +883,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         {
             0: [len(paths), int(replayed[1]), int(replayed[2])],
             1: [len(chains), sum(map(len, chains.values())), int(separated[1])],
-            2: [rows, 354, cited],
+            2: [rows, 400, cited],
         }
     )
     if edition.rows != rows:
@@ -819,7 +901,7 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
         ):
             print(line)
     print(
-        f"Checked {rows} proof-index entries, 354 numbered equations, {cited} distinct citations."
+        f"Checked {rows} proof-index entries, 400 numbered equations, {cited} distinct citations."
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."
