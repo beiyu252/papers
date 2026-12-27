@@ -17,6 +17,15 @@ test_forecast_and_shape_formulas (__main__.EditionTests.test_forecast_and_shape_
 test_formula_drift (__main__.EditionTests.test_formula_drift) ... ok
 test_full_editions (__main__.EditionTests.test_full_editions) ... ok
 test_inward_displacement (__main__.EditionTests.test_inward_displacement) ... ok
+test_kasner_absolute_and_relative_precision (__main__.EditionTests.test_kasner_absolute_and_relative_precision) ... ok
+test_kasner_consumers (__main__.EditionTests.test_kasner_consumers) ... ok
+test_kasner_dependencies (__main__.EditionTests.test_kasner_dependencies) ... ok
+test_kasner_figures_and_period (__main__.EditionTests.test_kasner_figures_and_period) ... ok
+test_kasner_moment_and_negative_root (__main__.EditionTests.test_kasner_moment_and_negative_root) ... ok
+test_kasner_rounding (__main__.EditionTests.test_kasner_rounding) ... ok
+test_kasner_shared_formula_drift (__main__.EditionTests.test_kasner_shared_formula_drift)
+A matched change in both translations must still fail. ... ok
+test_kasner_time_comparison (__main__.EditionTests.test_kasner_time_comparison) ... ok
 test_minimized_gap_uses_lower_bound (__main__.EditionTests.test_minimized_gap_uses_lower_bound) ... ok
 test_mislinked_proof_table (__main__.EditionTests.test_mislinked_proof_table) ... ok
 test_missing_size_section (__main__.EditionTests.test_missing_size_section) ... ok
@@ -80,6 +89,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 77 tests in 316.296s
+Ran 85 tests in 576.985s
 
 OK

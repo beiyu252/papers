@@ -1,6 +1,6 @@
-Building 458 Lean modules with warnings as errors.
+Building 493 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 458 project modules, 9935 declarations
+Read 493 project modules, 10481 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -215,13 +215,44 @@ Proof links: SymmetryOrder.Directional.Berger.Trace.timed (14 required theorems)
 Proof links: SymmetryOrder.Directional.Berger.Trace.identifies (7 required theorems)
 Proof links: SymmetryOrder.Directional.Taub.third_gap (7 required theorems)
 Proof links: SymmetryOrder.Directional.Taub.optimal (18 required theorems)
-Separation checks passed: 176 dependency sets
+Proof links: SymmetryOrder.Kasner.Spectrum.characteristic (9 required theorems)
+Proof links: SymmetryOrder.Kasner.Spectrum.invariant (4 required theorems)
+Proof links: SymmetryOrder.Kasner.Spectrum.orientation (5 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.vacuum (4 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.curved (3 required theorems)
+Proof links: SymmetryOrder.Kasner.transfer (10 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.moment (7 required theorems)
+Proof links: SymmetryOrder.Kasner.coincide (7 required theorems)
+Proof links: SymmetryOrder.Kasner.single (8 required theorems)
+Proof links: SymmetryOrder.Kasner.calibrated_forecast (11 required theorems)
+Proof links: SymmetryOrder.Kasner.Graph.covers (3 required theorems)
+Proof links: SymmetryOrder.Kasner.Surface.metric (3 required theorems)
+Proof links: SymmetryOrder.Kasner.Surface.spatial (1 required theorems)
+Proof links: SymmetryOrder.Kasner.Surface.calibrated (4 required theorems)
+Proof links: SymmetryOrder.Kasner.entire (7 required theorems)
+Proof links: SymmetryOrder.Kasner.variation (11 required theorems)
+Proof links: SymmetryOrder.Kasner.reading (6 required theorems)
+Proof links: SymmetryOrder.Kasner.Leaf.tangent (6 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.bound (10 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.decreasing (6 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.early_limit (8 required theorems)
+Proof links: SymmetryOrder.Kasner.Powers.late_limit (7 required theorems)
+Proof links: SymmetryOrder.Kasner.all_times (10 required theorems)
+Proof links: SymmetryOrder.Kasner.no_factor (7 required theorems)
+Proof links: SymmetryOrder.Kasner.Noise.uniform (5 required theorems)
+Proof links: SymmetryOrder.Kasner.Noise.indistinguishable (8 required theorems)
+Proof links: SymmetryOrder.Kasner.Noise.controls (6 required theorems)
+Proof links: SymmetryOrder.Kasner.Noise.upper (9 required theorems)
+Proof links: SymmetryOrder.Kasner.Noise.unavoidable (7 required theorems)
+Proof links: SymmetryOrder.Kasner.full (20 required theorems)
+Proof links: SymmetryOrder.Kasner.FlatSweep.distinct (8 required theorems)
+Separation checks passed: 205 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 9935 declarations (6957 theorem constants)
+Kernel replay passed: 10481 declarations (7380 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 1019 proof-index entries, 354 numbered equations, 1852 distinct citations.
-Validated 1734 proof paths across 214 roots.
-Bilingual check: 2680 inline and 583 display formulas, 668 paper citations to 566 Lean source locations.
+Checked 1146 proof-index entries, 400 numbered equations, 2062 distinct citations.
+Validated 1954 proof paths across 245 roots.
+Bilingual check: 2852 inline and 629 display formulas, 737 paper citations to 613 Lean source locations.
 
 Prediction.Trial.chain
   -> Prediction.Trial.split -> Prediction.Trial.best_residual
@@ -2384,6 +2415,288 @@ Directional.Taub.optimal
   -> Directional.Berger.Ensemble.view -> Directional.Berger.Ensemble.inject -> Directional.Berger.Orbit.predict
   -> Directional.Berger.Trace.timed -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.reconstruct_all
   -> Directional.Berger.Trace.timed -> Directional.Berger.Ensemble.decodes -> Directional.Berger.Ensemble.chain -> Directional.Hopf.two_methods -> Directional.Hopf.whole
+
+Kasner.Spectrum.characteristic
+  -> Kasner.Spectrum.read_three
+  -> Kasner.Spectrum.read_three -> Kasner.Spectrum.unpack
+  -> Kasner.Spectrum.read_three -> Kasner.Spectrum.shift
+  -> Kasner.Spectrum.read_three -> Kasner.Spectrum.response
+  -> Kasner.Spectrum.polynomial
+  -> Kasner.Spectrum.polynomial -> Kasner.Spectrum.centered_det
+  -> Kasner.Spectrum.read_three -> Directional.Axes.trace_free
+  -> Kasner.Spectrum.read_three -> Kasner.Spectrum.unpack -> Directional.Axes.calibrated
+  -> Kasner.Spectrum.read_three -> Directional.Axes.split -> Directional.Axes.six
+
+Kasner.Spectrum.invariant
+  -> Kasner.Spectrum.shear_rotate
+  -> Kasner.Spectrum.bend_rotate
+  -> Kasner.Spectrum.compressed
+  -> Directional.Axes.rotate
+
+Kasner.Spectrum.orientation
+  -> Kasner.Spectrum.invariant
+  -> Kasner.Spectrum.invariant -> Kasner.Spectrum.bend_rotate
+  -> Kasner.Spectrum.invariant -> Directional.Axes.rotate
+  -> Directional.Axes.shear_section
+  -> Directional.Axes.tangent
+
+Kasner.Powers.vacuum
+  -> Kasner.Frame.contract
+  -> Kasner.drate
+  -> Kasner.Powers.squares
+  -> Kasner.Powers.trace
+
+Kasner.Powers.curved
+  -> Kasner.Frame.sections
+  -> Kasner.Powers.neg
+  -> Kasner.Powers.pos
+
+Kasner.transfer
+  -> Kasner.apparatus -> Kasner.detects
+  -> Kasner.apparatus -> Kasner.apparatus._proof_1 -> Kasner.regular
+  -> Kasner.apparatus -> Kasner.detects -> Kasner.separate
+  -> Kasner.apparatus -> Kasner.detects -> Kasner.Powers.det_injective
+  -> Kasner.apparatus -> Kasner.detects -> Kasner.Powers.det_injective -> Kasner.Powers.cubic
+  -> Kasner.apparatus -> Kasner.detects -> Kasner.Powers.det_injective -> Kasner.Powers.roots
+  -> Directional.View.determines
+  -> Directional.View.positive
+  -> Directional.View.equal
+  -> Directional.Axes.formula
+
+Kasner.Powers.moment
+  -> Kasner.Powers.first
+  -> Kasner.Powers.second
+  -> Kasner.Powers.cost3
+  -> Kasner.Powers.second -> Kasner.Powers.cubes
+  -> Kasner.Powers.second -> Kasner.Powers.fourth
+  -> Kasner.Powers.second -> Kasner.Powers.cubes -> Kasner.Powers.pair
+  -> Kasner.Powers.cost3 -> Directional.Axes.split
+
+Kasner.coincide
+  -> Kasner.Powers.unit
+  -> Kasner.Powers.volume
+  -> Kasner.Powers.ordinary
+  -> Kasner.blind
+  -> Kasner.blind -> Kasner.record
+  -> Kasner.blind -> Kasner.record -> Kasner.transfer
+  -> Kasner.Powers.ordinary -> Kasner.Powers.moment
+
+Kasner.single
+  -> Kasner.decoded
+  -> Kasner.separate
+  -> Kasner.Powers.det_injective
+  -> Kasner.Powers.det_injective -> Kasner.Powers.value
+  -> Kasner.Powers.det_injective -> Kasner.Powers.roots -> Kasner.Powers.difference
+  -> Kasner.decoded -> Kasner.Powers.moment
+  -> Kasner.decoded -> Kasner.transfer
+  -> Kasner.decoded -> Directional.Axes.calibrated
+
+Kasner.calibrated_forecast
+  -> Kasner.forecast
+  -> Kasner.forecast -> Kasner.exact_reading
+  -> Kasner.forecast -> Kasner.exact_reading -> Kasner.decoded
+  -> Kasner.forecast -> Kasner.exact_reading -> Kasner.inverse
+  -> Kasner.forecast -> Kasner.exact_reading -> Kasner.decoded -> Kasner.transfer
+  -> Kasner.Powers.measurement
+  -> Kasner.Powers.measurement -> Kasner.reading
+  -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire
+  -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.variation
+  -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire -> Kasner.Surface.calibrated
+  -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire -> Kasner.Surface.calibrated -> Rate.Directions.Tests.resolve
+
+Kasner.Graph.covers
+  -> Kasner.Graph.dv
+  -> Kasner.Graph.start
+  -> Kasner.Graph.last
+
+Kasner.Surface.metric
+  -> Kasner.Surface.tilt_sq
+  -> Kasner.Leaf.square
+  -> Kasner.Surface.ynn
+
+Kasner.Surface.spatial
+  -> Kasner.Frame.sections
+
+Kasner.Surface.calibrated
+  -> Rate.Directions.Tests.resolve
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.polar
+  -> Rate.Directions.Tests.resolve -> Rate.Directions.Tests.intercept -> Rate.Directions.Tests.flat
+  -> Rate.Directions.determinant
+
+Kasner.entire
+  -> Kasner.Surface.calibrated
+  -> Kasner.Surface.local_weight
+  -> Kasner.Surface.local_weight -> Kasner.Surface.tilt_sq
+  -> Kasner.normalize
+  -> Kasner.Leaf.combine
+  -> Kasner.Leaf.mult
+  -> Kasner.Leaf.dc
+
+Kasner.variation
+  -> Kasner.endpoint
+  -> Kasner.descends
+  -> Kasner.returns
+  -> Kasner.returns -> Kasner.ordered
+  -> Kasner.returns -> Kasner.ordered -> Kasner.growth
+  -> Kasner.returns -> Kasner.ordered -> Kasner.growth -> Kasner.Leaf.bm -> Kasner.Leaf.ym
+  -> Kasner.descends -> Kasner.Graph.rise
+  -> Kasner.returns -> Kasner.Graph.fall
+  -> Rate.rising
+  -> Rate.falling
+  -> Rate.glue
+
+Kasner.reading
+  -> Kasner.entire
+  -> Kasner.entire -> Kasner.Surface.calibrated
+  -> Kasner.variation
+  -> Kasner.gain_pos
+  -> Kasner.gain_pos -> Kasner.Leaf.bp
+  -> Kasner.gain_pos -> Kasner.Leaf.bp -> Kasner.Leaf.jpos
+
+Kasner.Leaf.tangent
+  -> Kasner.Leaf.power
+  -> Kasner.Leaf.support
+  -> Kasner.Leaf.support -> Kasner.Leaf.estimate
+  -> Kasner.Leaf.support -> Kasner.Leaf.estimate -> Kasner.Leaf.lam
+  -> Kasner.Leaf.support -> Kasner.Leaf.estimate -> Kasner.Leaf.compare
+  -> Kasner.Leaf.support -> Kasner.Leaf.estimate -> Kasner.Leaf.lam -> Kasner.Leaf.square
+
+Kasner.Powers.bound
+  -> Kasner.Powers.lower
+  -> Kasner.Powers.upper
+  -> Kasner.Powers.lower -> Kasner.Powers.formula
+  -> Kasner.Powers.lower -> Kasner.Powers.formula -> Kasner.Powers.normalized
+  -> Kasner.Powers.lower -> Kasner.Powers.formula -> Kasner.Powers.scale_factor
+  -> Kasner.Powers.positive_energy
+  -> Kasner.Powers.upper -> Kasner.ratio_bound
+  -> Kasner.Powers.upper -> Kasner.ratio_bound -> Kasner.Leaf.aratio
+  -> Kasner.Powers.upper -> Kasner.ratio_bound -> Kasner.Leaf.bratio
+  -> Kasner.Powers.upper -> Kasner.ratio_bound -> Kasner.Leaf.aratio -> Kasner.Leaf.tangent
+
+Kasner.Powers.decreasing
+  -> Kasner.Powers.decay_pos
+  -> Kasner.Powers.positive_energy
+  -> Kasner.Powers.upper
+  -> Kasner.Powers.upper -> Kasner.ratio_bound
+  -> Kasner.Powers.upper -> Kasner.ratio_bound -> Kasner.Leaf.bratio -> Kasner.Leaf.slope_drop
+  -> Kasner.Powers.upper -> Kasner.ratio_bound -> Kasner.Leaf.aratio -> Kasner.Leaf.tangent
+
+Kasner.Powers.early_limit
+  -> Kasner.Powers.near
+  -> Kasner.Powers.small_angle
+  -> Kasner.Powers.times
+  -> Kasner.Powers.times -> Kasner.Powers.formula
+  -> Kasner.Powers.near -> Kasner.Leaf.small_a
+  -> Kasner.Powers.near -> Kasner.Leaf.small_b
+  -> Kasner.Powers.near -> Kasner.Leaf.small_a -> Kasner.Leaf.jzero
+  -> Kasner.Powers.near -> Kasner.Leaf.small_a -> Kasner.Leaf.tangent
+
+Kasner.Powers.late_limit
+  -> Kasner.Powers.far
+  -> Kasner.Powers.law_factor
+  -> Kasner.Powers.formula
+  -> Kasner.Powers.aspect_limit
+  -> Kasner.Powers.far -> Kasner.Leaf.large_a
+  -> Kasner.Powers.far -> Kasner.Leaf.large_b
+  -> Kasner.Powers.far -> Kasner.Leaf.large_b -> Kasner.Leaf.large_f -> Kasner.Leaf.mean_abs
+
+Kasner.all_times
+  -> Kasner.Powers.vacuum
+  -> Kasner.Powers.positive_energy
+  -> Kasner.transfer
+  -> Kasner.coincide
+  -> Kasner.coincide -> Kasner.blind
+  -> Kasner.coincide -> Kasner.blind -> Kasner.record
+  -> Kasner.unbounded
+  -> Kasner.unbounded -> Kasner.gap
+  -> Kasner.unbounded -> Kasner.gap -> Kasner.shrink
+  -> Kasner.unbounded -> Kasner.gap -> Kasner.reference
+
+Kasner.no_factor
+  -> Kasner.coincide
+  -> Kasner.coincide -> Kasner.blind
+  -> Kasner.unbounded
+  -> Kasner.unbounded -> Kasner.gap
+  -> Kasner.unbounded -> Kasner.gap -> Kasner.shrink
+  -> Kasner.unbounded -> Kasner.gap -> Kasner.reference
+  -> Kasner.unbounded -> Kasner.gap -> Kasner.reference -> Kasner.coefficient
+
+Kasner.Noise.uniform
+  -> Kasner.Noise.determinant_bound
+  -> Kasner.Noise.determinant_bound -> Kasner.Noise.loss
+  -> Kasner.Noise.bound
+  -> Kasner.Powers.moment
+  -> Directional.Axes.nn
+
+Kasner.Noise.indistinguishable
+  -> Kasner.Noise.close
+  -> Kasner.Noise.close -> Kasner.Noise.fit_test
+  -> Kasner.Noise.close -> Kasner.Noise.fit_test -> Kasner.Noise.uniform
+  -> Kasner.Noise.close -> Kasner.Noise.fit_test -> Kasner.Noise.uniform -> Kasner.Noise.determinant_bound
+  -> Kasner.Noise.close -> Kasner.Noise.fit_test -> Kasner.transfer
+  -> Kasner.Noise.close -> Kasner.Noise.fit_test -> Kasner.record
+  -> Kasner.shrink
+  -> Kasner.Powers.positive_energy
+
+Kasner.Noise.controls
+  -> Kasner.Noise.unsquare
+  -> Kasner.Noise.envelope
+  -> Kasner.Noise.envelope -> Kasner.Noise.increments
+  -> Kasner.Noise.envelope -> Kasner.Noise.coordinates
+  -> Kasner.Noise.envelope -> Kasner.Noise.below
+  -> Kasner.Noise.envelope -> Kasner.Noise.increments -> Kasner.Noise.base
+
+Kasner.Noise.upper
+  -> Kasner.Noise.diameter
+  -> Kasner.Noise.diameter -> Kasner.Noise.unit_gain
+  -> Kasner.Noise.diameter -> Kasner.Noise.from_gain
+  -> Kasner.Noise.diameter -> Kasner.Noise.modulus
+  -> Kasner.Noise.diameter -> Kasner.Noise.modulus -> Kasner.Noise.express
+  -> Kasner.Noise.diameter -> Kasner.Noise.modulus -> Kasner.Noise.controls
+  -> Kasner.Noise.diameter -> Kasner.Noise.from_gain -> Kasner.Noise.range
+  -> Kasner.Noise.diameter -> Kasner.transfer
+  -> Kasner.Noise.diameter -> Kasner.Noise.unit_gain -> Kasner.record
+
+Kasner.Noise.unavoidable
+  -> Kasner.Noise.separation
+  -> Kasner.Noise.separation -> Kasner.Noise.lower
+  -> Kasner.Noise.separation -> Kasner.Noise.fit_test
+  -> Kasner.Noise.separation -> Kasner.Noise.fit_test -> Kasner.Noise.uniform
+  -> Kasner.Noise.separation -> Kasner.transfer
+  -> Kasner.Noise.separation -> Kasner.shrink
+  -> Kasner.Noise.separation -> Kasner.Noise.lower -> Kasner.coefficient
+
+Kasner.full
+  -> Kasner.Powers.vacuum
+  -> Kasner.Powers.vacuum -> Kasner.Frame.contract
+  -> Kasner.transfer
+  -> Kasner.apparatus -> Kasner.detects
+  -> Kasner.apparatus -> Kasner.detects -> Kasner.Powers.det_injective
+  -> Kasner.transfer -> Directional.View.determines
+  -> Kasner.transfer -> Directional.View.equal
+  -> Kasner.exact_reading -> Kasner.decoded -> Kasner.Powers.moment
+  -> Kasner.exact_reading
+  -> Kasner.exact_reading -> Kasner.decoded
+  -> Kasner.calibrated_forecast
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement -> Kasner.reading
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire -> Kasner.Surface.calibrated
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.entire -> Kasner.Surface.calibrated -> Rate.Directions.Tests.resolve
+  -> Kasner.calibrated_forecast -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.variation
+  -> Kasner.Powers.decreasing
+  -> Kasner.Powers.early_limit
+  -> Kasner.Powers.late_limit
+
+Kasner.FlatSweep.distinct
+  -> Kasner.FlatSweep.profile
+  -> Kasner.FlatSweep.zero
+  -> Kasner.entire -> Kasner.Surface.calibrated
+  -> Kasner.Powers.measurement
+  -> Kasner.Powers.measurement -> Kasner.reading -> Kasner.variation
+  -> Kasner.endpoint
+  -> Kasner.entire
+  -> Kasner.FlatSweep.zero -> Rate.rising
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2461,5 +2774,20 @@ Directional.Taub.optimal
 'ApplicationCheck.radius_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.third_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.temporal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 77 outside the replayed library.
+'ApplicationCheck.three_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.orientation_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.proper_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.graph_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.endpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.vacuum_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.initial_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.hundredfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.parallel_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.every_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.one_more_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.precision_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.one_sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.all_samples_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 92 outside the replayed library.
 AUDIT OK

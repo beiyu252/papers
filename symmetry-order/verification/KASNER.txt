@@ -1,0 +1,22 @@
+SymPy 1.14.0, mpmath 1.3.0
+  01  All Ricci components from a diagonal coordinate metric  [32]
+  02  Vacuum without external stress on the ordered Kasner sector  [9]
+  03  Induced metric, spatial area and degree-one period  [7]
+  04  Curvature of the tilted plane in coordinates  [3]
+  05  Proper-time determinant agrees with the ambient contraction  [1]
+  06  Three spectral scores using six actual rays  [4]
+  07  Isospectral tensors on one prescribed tangent plane  [4]
+  08  All unshifted histories at one reference and the additional gain  [5]
+  09  Pointwise support for the square of the mean area weight  [3]
+  10  Weighted integrand and variation retaining both endpoint masses  [4]
+  11  Scaling of the two time limits  [5]
+  12  Angular mean at small slope and the sharp slope exponents at u=2  [5]
+  13  Uniform gain error without a compact set of test settings  [4]
+  14  Unit-slice energy and squares of the two scaled coordinates  [5]
+  15  Difference identities for the upper and lower precision bounds  [5]
+  u=2  E at t=0.01,1,100  42.775846665045  0.51920539624537  0.0034887196366928
+  u=10  E at t=0.01,1,100  0.61634419368484  0.20511380511973  0.012728025740759
+  u=1000  E at t=0.01,1,100  0.0028063466959277  0.0023390170541635  0.00028058229371802
+  Unit-slice ratio u=2 vs u=1000  221.97589167688
+Nine numerical comparisons, relative tolerance 1e-34. These checks are not proofs of quadrature error.
+PASS: 15 groups, 96 exact scalar residuals.
