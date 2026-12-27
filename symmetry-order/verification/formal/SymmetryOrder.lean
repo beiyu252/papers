@@ -67,6 +67,7 @@ import SymmetryOrder.Directional.ScalarRicci
 import SymmetryOrder.Directional.SharpInterval
 import SymmetryOrder.Directional.TemporalLimit
 import SymmetryOrder.Kasner.Conclusion
+import SymmetryOrder.Kasner.FlatSweep
 import SymmetryOrder.Kasner.Rotations
 import SymmetryOrder.Kasner.WorstCase
 
@@ -158,6 +159,7 @@ no_factor excludes every fixed-factor predictor, and full combines
 the ruler, preparation, nonlinear measurement and spatial variation.
 Noise.indistinguishable gives the uniform finite-precision obstruction.
 Noise.upper and Noise.unavoidable match absolute error rates at one.
+FlatSweep.distinct compares regular sweeps in the very same slice.
 For a general tensor see Spectrum.characteristic and
 Spectrum.orientation. The latter keeps the target plane fixed.
 

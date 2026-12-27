@@ -2309,6 +2309,15 @@ def checkKasner1 (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Kasner.Powers.decreasing,
     `SymmetryOrder.Kasner.Powers.early_limit,
     `SymmetryOrder.Kasner.Powers.late_limit]
+  checkLinks c details `SymmetryOrder.Kasner.FlatSweep.distinct #[
+    `SymmetryOrder.Kasner.FlatSweep.profile,
+    `SymmetryOrder.Kasner.FlatSweep.zero,
+    `SymmetryOrder.Kasner.Surface.calibrated,
+    `SymmetryOrder.Kasner.Powers.measurement,
+    `SymmetryOrder.Kasner.variation,
+    `SymmetryOrder.Kasner.endpoint,
+    `SymmetryOrder.Kasner.entire,
+    `SymmetryOrder.Rate.rising]
 
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
@@ -3563,7 +3572,19 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Kasner.Noise.estimate,
       `SymmetryOrder.Kasner.Noise.chooseAt,
       `SymmetryOrder.Kasner.Noise.upper,
-      `SymmetryOrder.Kasner.Noise.controls])]
+      `SymmetryOrder.Kasner.Noise.controls]),
+    (`SymmetryOrder.Kasner.FlatSweep.mass, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.law,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.signal]),
+    (`SymmetryOrder.Kasner.FlatSweep.zero, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.law,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.variation,
+      `SymmetryOrder.Kasner.FlatSweep.distinct])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do

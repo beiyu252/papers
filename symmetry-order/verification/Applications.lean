@@ -762,6 +762,12 @@ theorem hundredfold :
   apply lt_trans _ (gap u one_pos)
   exact mul_lt_mul_of_pos_right (by norm_num [u]) ((Kasner.powers u).positive_energy one_pos one_pos)
 
+theorem parallel_at_one (P : Powers) :
+    ∃ L, FlatSweep.tested P 1 1 L ∧
+      Rate.total (FlatSweep.mass P 1 L) (Set.Icc 0 (2*π)) = 0 := by
+  obtain ⟨L,h⟩ := FlatSweep.available P 1 1
+  exact ⟨L,h,FlatSweep.zero P 1 h⟩
+
 variable (p q : Measure Sector) [IsProbabilityMeasure p] [IsProbabilityMeasure q]
     (h : p ≠ q)
 include h
@@ -885,6 +891,7 @@ end TriaxialTests
 #print axioms vacuum_decay
 #print axioms initial_power
 #print axioms hundredfold
+#print axioms parallel_at_one
 #print axioms every_time
 #print axioms one_more_signal
 #print axioms no_estimate
