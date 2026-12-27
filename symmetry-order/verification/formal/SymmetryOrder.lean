@@ -47,6 +47,24 @@ import SymmetryOrder.Rate.ExactVisits
 import SymmetryOrder.Rate.TwoRods
 import SymmetryOrder.Rate.SingleSignal
 import SymmetryOrder.Rate.SharpConstant
+import SymmetryOrder.Directional.Calibration
+import SymmetryOrder.Directional.Coframe
+import SymmetryOrder.Directional.Crossing
+import SymmetryOrder.Directional.EinsteinModel
+import SymmetryOrder.Directional.MinimumTaps
+import SymmetryOrder.Directional.Noise
+import SymmetryOrder.Directional.Objectivity
+import SymmetryOrder.Directional.Optimal
+import SymmetryOrder.Directional.OptimalTime
+import SymmetryOrder.Directional.PathChoice
+import SymmetryOrder.Directional.QuantumChain
+import SymmetryOrder.Directional.ReadingChain
+import SymmetryOrder.Directional.Realization
+import SymmetryOrder.Directional.Revisit
+import SymmetryOrder.Directional.ScalarRicci
+import SymmetryOrder.Directional.SharpInterval
+import SymmetryOrder.Directional.Unbounded
+import SymmetryOrder.Directional.VacuumMeter
 
 /-!
 # Symmetry–order conservation
@@ -110,6 +128,19 @@ The one-rod error floor and its realization on four visits are in
 Rod.obstruction and Rod.attains. Stability.optimal gives the sharp
 constant in squared variables. The original pair is evaluated in
 optimized_gap and minimax.
+
+Part IV studies Directional. Begin with Branch.isolated_pair and
+Response.all_orders for the role of the dynamics. Network.full and
+Quadratic.full in Response establish generation by a slice.
+For the static and evolving measurement chains see Survey.from_rods
+and Filtered.chain. Axes.seven, Axes.eighth, Filtered.Twin.minimum and
+Filtered.Twin.minimax quantify the resources and uncertainties.
+
+For explicit gravitational models see Berger.Ensemble.chain,
+Berger.Matter.Laboratory.full and Berger.Matter.Standing.realized.
+For limitations read Taub.no_factor, Taub.crossing and Hopf.two_totals.
+They cover exact vacuum pairs, a nonflat zero and the effect of
+changing the scan class on one geometry.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

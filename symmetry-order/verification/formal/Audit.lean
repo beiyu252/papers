@@ -1389,6 +1389,497 @@ def checkSharp (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Rate.Shape.Sharp.Stability.piece,
     `SymmetryOrder.Rate.Shape.Sharp.Stability.box]
 
+def checkDirectional0 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Branch.isolated_pair #[
+    `SymmetryOrder.Directional.Branch.full,
+    `SymmetryOrder.Directional.Berger.tensor,
+    `SymmetryOrder.Directional.Branch.obstruction,
+    `SymmetryOrder.Directional.Branch.measured,
+    `SymmetryOrder.Directional.Branch.dominant,
+    `SymmetryOrder.Directional.Branch.solves,
+    `SymmetryOrder.Directional.Branch.balance,
+    `SymmetryOrder.Directional.Branch.dV,
+    `SymmetryOrder.Directional.Branch.d_rate,
+    `SymmetryOrder.Directional.Branch.d_scale,
+    `SymmetryOrder.Directional.Branch.d_gate,
+    `SymmetryOrder.Directional.Branch.floor_bound,
+    `SymmetryOrder.Directional.Branch.identical,
+    `SymmetryOrder.Directional.Axes.formula]
+  checkLinks c details `SymmetryOrder.Directional.Branch.faithful #[
+    `SymmetryOrder.Directional.Branch.identical,
+    `SymmetryOrder.Directional.Branch.later,
+    `SymmetryOrder.Directional.Branch.branching,
+    `SymmetryOrder.Directional.Branch.separate,
+    `SymmetryOrder.Directional.Branch.solves,
+    `SymmetryOrder.Directional.Branch.dV]
+  checkLinks c details `SymmetryOrder.Directional.Branch.steep #[
+    `SymmetryOrder.Directional.Branch.dV,
+    `SymmetryOrder.Directional.Branch.read_fourth,
+    `SymmetryOrder.Directional.Branch.d_shift,
+    `SymmetryOrder.Directional.Branch.inactive]
+  checkLinks c details `SymmetryOrder.Directional.Response.propagate #[
+    `SymmetryOrder.Directional.Response.finite_bound,
+    `SymmetryOrder.Directional.Response.split_window,
+    `SymmetryOrder.Directional.Response.add_stage,
+    `SymmetryOrder.Directional.Response.descend,
+    `SymmetryOrder.Directional.Response.shrink,
+    `SymmetryOrder.Directional.Response.improve,
+    `SymmetryOrder.Directional.Response.half,
+    `SymmetryOrder.Directional.Response.high]
+  checkLinks c details `SymmetryOrder.Directional.Response.finite #[
+    `SymmetryOrder.Directional.Response.observed,
+    `SymmetryOrder.Directional.Response.resolution,
+    `SymmetryOrder.Directional.Response.doubling,
+    `SymmetryOrder.Directional.Response.finite_data,
+    `SymmetryOrder.Directional.Response.descend,
+    `SymmetryOrder.Directional.Response.test,
+    `SymmetryOrder.Directional.Response.difference]
+  checkLinks c details `SymmetryOrder.Directional.Response.real_test #[
+    `SymmetryOrder.Directional.Response.all_orders,
+    `SymmetryOrder.Directional.Response.Binary.escaped,
+    `SymmetryOrder.Directional.Response.Binary.fits,
+    `SymmetryOrder.Directional.Response.law,
+    `SymmetryOrder.Directional.Response.drive_bound,
+    `SymmetryOrder.Directional.Response.ready,
+    `SymmetryOrder.Directional.Response.off,
+    `SymmetryOrder.Directional.Response.sharp,
+    `SymmetryOrder.Directional.Response.smooth_pulse,
+    `SymmetryOrder.Directional.Response.closed,
+    `SymmetryOrder.Directional.Response.observed,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Response.unique]
+  checkLinks c details `SymmetryOrder.Directional.Response.Network.full #[
+    `SymmetryOrder.Directional.Response.closed,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Response.observed,
+    `SymmetryOrder.Directional.Response.test,
+    `SymmetryOrder.Directional.Response.difference]
+  checkLinks c details `SymmetryOrder.Directional.Response.Network.identifies #[
+    `SymmetryOrder.Directional.Response.Network.full,
+    `SymmetryOrder.Directional.Response.determines_of_dense,
+    `SymmetryOrder.Directional.Response.continuous,
+    `SymmetryOrder.Directional.Response.contract_sa,
+    `SymmetryOrder.Directional.Response.closed]
+  checkLinks c details `SymmetryOrder.Directional.Response.Spin.tomography #[
+    `SymmetryOrder.Directional.Response.commutators,
+    `SymmetryOrder.Directional.Response.kick_bound,
+    `SymmetryOrder.Directional.Response.Network.identifies,
+    `SymmetryOrder.Directional.Response.divergent,
+    `SymmetryOrder.Directional.Response.linear_ok]
+  checkLinks c details `SymmetryOrder.Directional.Response.Quadratic.tomography #[
+    `SymmetryOrder.Directional.Response.Quadratic.full,
+    `SymmetryOrder.Directional.Response.lift_equation,
+    `SymmetryOrder.Directional.Response.product,
+    `SymmetryOrder.Directional.Response.weaken,
+    `SymmetryOrder.Directional.Response.short,
+    `SymmetryOrder.Directional.Response.evaluation,
+    `SymmetryOrder.Directional.Response.closed,
+    `SymmetryOrder.Directional.Response.divergent,
+    `SymmetryOrder.Directional.Response.Expansion.row,
+    `SymmetryOrder.Directional.Response.determines_of_dense]
+  checkLinks c details `SymmetryOrder.Directional.Response.cauchy #[
+    `SymmetryOrder.Directional.Response.tube,
+    `SymmetryOrder.Directional.Response.silent_curve,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Response.divergent,
+    `SymmetryOrder.Directional.Response.difference]
+  checkLinks c details `SymmetryOrder.Directional.Field.Model.isolate #[
+    `SymmetryOrder.Directional.Survey.nonlinear,
+    `SymmetryOrder.Directional.Field.window,
+    `SymmetryOrder.Directional.Field.bound,
+    `SymmetryOrder.Directional.Field.row,
+    `SymmetryOrder.Directional.Field.pair,
+    `SymmetryOrder.Directional.Field.constant,
+    `SymmetryOrder.Directional.Response.Quadratic.tomography,
+    `SymmetryOrder.Directional.Response.lift_equation,
+    `SymmetryOrder.Directional.Response.determines_of_dense]
+  checkLinks c details `SymmetryOrder.Directional.Axes.all_lengths #[
+    `SymmetryOrder.Directional.Axes.logarithm,
+    `SymmetryOrder.Directional.Axes.ray_rate,
+    `SymmetryOrder.Directional.Axes.combine,
+    `SymmetryOrder.Radial.Directions.positive_sq]
+  checkLinks c details `SymmetryOrder.Directional.Axes.shear_gain #[
+    `SymmetryOrder.Directional.Axes.formula,
+    `SymmetryOrder.Directional.Axes.split,
+    `SymmetryOrder.Directional.Axes.g_sq,
+    `SymmetryOrder.Rate.pair_mean]
+  checkLinks c details `SymmetryOrder.Directional.Axes.rest #[
+    `SymmetryOrder.Directional.Axes.zero,
+    `SymmetryOrder.Directional.Axes.null,
+    `SymmetryOrder.Directional.Axes.inverse,
+    `SymmetryOrder.Directional.Axes.formula]
+  checkLinks c details `SymmetryOrder.Directional.Axes.rotate #[
+    `SymmetryOrder.Directional.Axes.matrix_rule,
+    `SymmetryOrder.Directional.Axes.traces,
+    `SymmetryOrder.Directional.Axes.energy]
+
+def checkDirectional1 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Axes.optimal #[
+    `SymmetryOrder.Directional.Axes.traceless,
+    `SymmetryOrder.Directional.Axes.average5]
+  checkLinks c details `SymmetryOrder.Directional.Axes.seven #[
+    `SymmetryOrder.Directional.Axes.calibrated,
+    `SymmetryOrder.Directional.Axes.diff,
+    `SymmetryOrder.Directional.Axes.inverse]
+  checkLinks c details `SymmetryOrder.Directional.Axes.necessary #[
+    `SymmetryOrder.Directional.Axes.too_few,
+    `SymmetryOrder.Directional.Axes.orthogonal,
+    `SymmetryOrder.Directional.Axes.mirror,
+    `SymmetryOrder.Directional.Axes.onto]
+  checkLinks c details `SymmetryOrder.Directional.Axes.independent #[
+    `SymmetryOrder.Directional.Axes.eighth,
+    `SymmetryOrder.Directional.Axes.opposite,
+    `SymmetryOrder.Directional.Axes.seven]
+  checkLinks c details `SymmetryOrder.Directional.Axes.dark_seven #[
+    `SymmetryOrder.Directional.Axes.possible,
+    `SymmetryOrder.Directional.Axes.double,
+    `SymmetryOrder.Directional.Axes.reflected,
+    `SymmetryOrder.Directional.Axes.flat_square,
+    `SymmetryOrder.Directional.Axes.sphere,
+    `SymmetryOrder.Directional.Axes.onto]
+  checkLinks c details `SymmetryOrder.Directional.Axes.sharp #[
+    `SymmetryOrder.Directional.Axes.scalar_bound,
+    `SymmetryOrder.Directional.Axes.norm_decode,
+    `SymmetryOrder.Directional.Axes.norm,
+    `SymmetryOrder.Directional.Axes.linear]
+  checkLinks c details `SymmetryOrder.Directional.Axes.saturation #[
+    `SymmetryOrder.Directional.Axes.norm_decode,
+    `SymmetryOrder.Directional.Axes.diff,
+    `SymmetryOrder.Directional.Axes.recover]
+  checkLinks c details `SymmetryOrder.Directional.Axes.rods #[
+    `SymmetryOrder.Directional.Axes.all_lengths,
+    `SymmetryOrder.Directional.Axes.logarithm,
+    `SymmetryOrder.Directional.Axes.directions,
+    `SymmetryOrder.Directional.Axes.roots,
+    `SymmetryOrder.Directional.Axes.weights]
+  checkLinks c details `SymmetryOrder.Directional.Survey.criterion #[
+    `SymmetryOrder.Directional.Survey.iff_old,
+    `SymmetryOrder.Directional.Survey.value,
+    `SymmetryOrder.Rate.Tomography.equivalent,
+    `SymmetryOrder.Rate.Tomography.necessary,
+    `SymmetryOrder.Rate.Tomography.complete]
+  checkLinks c details `SymmetryOrder.Directional.Survey.gravity #[
+    `SymmetryOrder.Directional.Axes.restrict,
+    `SymmetryOrder.Directional.Axes.tangent,
+    `SymmetryOrder.Directional.Axes.shear_section,
+    `SymmetryOrder.Rate.Directions.Tests.resolve]
+  checkLinks c details `SymmetryOrder.Directional.Survey.stationary #[
+    `SymmetryOrder.Directional.Survey.readout,
+    `SymmetryOrder.Directional.Axes.fixed,
+    `SymmetryOrder.Directional.Survey.gravity]
+  checkLinks c details `SymmetryOrder.Directional.Survey.closed_system #[
+    `SymmetryOrder.Directional.Survey.energy,
+    `SymmetryOrder.Directional.Survey.isolate,
+    `SymmetryOrder.Directional.Survey.criterion,
+    `SymmetryOrder.Directional.Survey.lit,
+    `SymmetryOrder.Directional.Survey.transfer,
+    `SymmetryOrder.Directional.Survey.earlier,
+    `SymmetryOrder.Directional.Survey.moving,
+    `SymmetryOrder.Directional.Survey.stationary,
+    `SymmetryOrder.Directional.Response.Network.identifies,
+    `SymmetryOrder.Directional.Response.closed,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Axes.seven,
+    `SymmetryOrder.Directional.Axes.shear_section,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Tomography.signal]
+  checkLinks c details `SymmetryOrder.Directional.Survey.field_system #[
+    `SymmetryOrder.Directional.Survey.energy,
+    `SymmetryOrder.Directional.Survey.nonlinear,
+    `SymmetryOrder.Directional.Survey.moving,
+    `SymmetryOrder.Directional.Survey.stationary,
+    `SymmetryOrder.Directional.Response.Quadratic.tomography,
+    `SymmetryOrder.Directional.Response.lift_equation,
+    `SymmetryOrder.Directional.Response.product,
+    `SymmetryOrder.Directional.Response.propagate]
+  checkLinks c details `SymmetryOrder.Directional.Survey.quantum_system #[
+    `SymmetryOrder.Directional.Survey.energy,
+    `SymmetryOrder.Directional.Survey.spin,
+    `SymmetryOrder.Directional.Survey.isolate,
+    `SymmetryOrder.Directional.Response.commutators,
+    `SymmetryOrder.Directional.Response.Network.identifies,
+    `SymmetryOrder.Directional.Survey.transfer,
+    `SymmetryOrder.Directional.Survey.moving,
+    `SymmetryOrder.Directional.Survey.stationary]
+  checkLinks c details `SymmetryOrder.Directional.Revisit.blind #[
+    `SymmetryOrder.Directional.Revisit.codes,
+    `SymmetryOrder.Directional.Axes.formula,
+    `SymmetryOrder.Directional.Axes.split,
+    `SymmetryOrder.Rate.Shape.Sharp.Rod.visits]
+  checkLinks c details `SymmetryOrder.Directional.Revisit.resolves #[
+    `SymmetryOrder.Directional.Revisit.arrives,
+    `SymmetryOrder.Directional.Revisit.event,
+    `SymmetryOrder.Directional.Axes.seven]
+
+def checkDirectional2 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Filtered.shear_gain #[
+    `SymmetryOrder.Directional.Filtered.isotropic,
+    `SymmetryOrder.Directional.Filtered.decomposition,
+    `SymmetryOrder.Directional.Filtered.split6,
+    `SymmetryOrder.Directional.Filtered.threefold,
+    `SymmetryOrder.Directional.Filtered.avg,
+    `SymmetryOrder.Directional.Filtered.settings]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.Pauli.blind #[
+    `SymmetryOrder.Directional.Filtered.Pauli.distinguish,
+    `SymmetryOrder.Directional.Filtered.Pauli.indistinguishable,
+    `SymmetryOrder.Directional.Filtered.Pauli.algebra,
+    `SymmetryOrder.Directional.Filtered.offsets,
+    `SymmetryOrder.Directional.Filtered.decode,
+    `SymmetryOrder.Directional.Filtered.settings]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.radius #[
+    `SymmetryOrder.Directional.Filtered.interval,
+    `SymmetryOrder.Directional.Filtered.boxes,
+    `SymmetryOrder.Directional.Filtered.split6,
+    `SymmetryOrder.Directional.Filtered.opposite,
+    `SymmetryOrder.Directional.Filtered.avg]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.Twin.exact_range #[
+    `SymmetryOrder.Directional.Filtered.interval,
+    `SymmetryOrder.Directional.Filtered.Twin.reach,
+    `SymmetryOrder.Directional.Filtered.Twin.pair,
+    `SymmetryOrder.Directional.Filtered.Twin.every_shift,
+    `SymmetryOrder.Directional.Filtered.Twin.marked]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.Twin.minimax #[
+    `SymmetryOrder.Directional.Filtered.Twin.reach,
+    `SymmetryOrder.Directional.Filtered.Twin.pair,
+    `SymmetryOrder.Directional.Filtered.Twin.every_shift,
+    `SymmetryOrder.Directional.Filtered.Twin.unbiased,
+    `SymmetryOrder.Directional.Filtered.Twin.marked]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.Twin.minimum #[
+    `SymmetryOrder.Directional.Filtered.Twin.obstruction,
+    `SymmetryOrder.Directional.Axes.Two.fewer,
+    `SymmetryOrder.Directional.Axes.Two.constant,
+    `SymmetryOrder.Directional.Axes.Two.kernel,
+    `SymmetryOrder.Directional.Axes.Two.gap,
+    `SymmetryOrder.Directional.Axes.Two.even,
+    `SymmetryOrder.Directional.Filtered.Twin.evaluate,
+    `SymmetryOrder.Directional.Filtered.Twin.every_shift,
+    `SymmetryOrder.Directional.Filtered.decode]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.change #[
+    `SymmetryOrder.Rate.QShape.split,
+    `SymmetryOrder.Directional.Filtered.decode,
+    `SymmetryOrder.Directional.Filtered.measure,
+    `SymmetryOrder.Rate.Directions.tests]
+  checkLinks c details `SymmetryOrder.Directional.Filtered.chain #[
+    `SymmetryOrder.Directional.Survey.isolate,
+    `SymmetryOrder.Directional.Survey.lit,
+    `SymmetryOrder.Directional.Response.Network.identifies,
+    `SymmetryOrder.Directional.Filtered.control,
+    `SymmetryOrder.Directional.Filtered.both,
+    `SymmetryOrder.Directional.Filtered.exact_profile,
+    `SymmetryOrder.Directional.Filtered.Instrument.unchanged,
+    `SymmetryOrder.Directional.Filtered.directly,
+    `SymmetryOrder.Directional.Filtered.decode,
+    `SymmetryOrder.Directional.Filtered.measure]
+  checkLinks c details `SymmetryOrder.Directional.Survey.from_rods #[
+    `SymmetryOrder.Directional.Survey.equals,
+    `SymmetryOrder.Directional.Axes.rods,
+    `SymmetryOrder.Directional.Axes.all_lengths,
+    `SymmetryOrder.Directional.Axes.directions,
+    `SymmetryOrder.Directional.Survey.closed_system,
+    `SymmetryOrder.Directional.Survey.energy,
+    `SymmetryOrder.Directional.Survey.isolate,
+    `SymmetryOrder.Directional.Response.Network.identifies,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Survey.moving,
+    `SymmetryOrder.Directional.Survey.stationary,
+    `SymmetryOrder.Directional.Survey.gravity,
+    `SymmetryOrder.Directional.Survey.surface,
+    `SymmetryOrder.Directional.Survey.earlier,
+    `SymmetryOrder.Directional.Axes.seven,
+    `SymmetryOrder.Rate.Directions.Tests.resolve]
+  checkLinks c details `SymmetryOrder.Directional.Hopf.whole #[
+    `SymmetryOrder.Directional.Hopf.mass,
+    `SymmetryOrder.Directional.Hopf.tile,
+    `SymmetryOrder.Directional.Hopf.energy_eq,
+    `SymmetryOrder.Directional.Hopf.absolute,
+    `SymmetryOrder.Directional.Hopf.positive,
+    `SymmetryOrder.Directional.Hopf.ends,
+    `SymmetryOrder.Rate.two_sides]
+  checkLinks c details `SymmetryOrder.Directional.Hopf.two_totals #[
+    `SymmetryOrder.Directional.Hopf.energy_eq,
+    `SymmetryOrder.Directional.Hopf.factorization,
+    `SymmetryOrder.Directional.Hopf.factor_gt,
+    `SymmetryOrder.Rate.round_profile,
+    `SymmetryOrder.Radial.ProperRound.profile]
+  checkLinks c details `SymmetryOrder.Directional.Berger.At.full #[
+    `SymmetryOrder.Directional.Berger.tensor,
+    `SymmetryOrder.Directional.Berger.einstein]
+  checkLinks c details `SymmetryOrder.Directional.Berger.forecast #[
+    `SymmetryOrder.Directional.Berger.integrate,
+    `SymmetryOrder.Directional.Berger.flux,
+    `SymmetryOrder.Directional.Berger.rate,
+    `SymmetryOrder.Directional.Berger.At.dy,
+    `SymmetryOrder.Directional.Berger.off_shell]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Orbit.predict #[
+    `SymmetryOrder.Directional.Berger.Orbit.unique,
+    `SymmetryOrder.Directional.Berger.Orbit.system,
+    `SymmetryOrder.Directional.Berger.Orbit.equation,
+    `SymmetryOrder.Directional.Berger.At.dx,
+    `SymmetryOrder.Directional.Berger.At.dy,
+    `SymmetryOrder.Directional.Field.moves,
+    `SymmetryOrder.Directional.Field.row,
+    `SymmetryOrder.Directional.Field.bound,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.Response.product]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Ensemble.chain #[
+    `SymmetryOrder.Directional.Berger.Ensemble.inject,
+    `SymmetryOrder.Directional.Berger.Orbit.predict,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.history,
+    `SymmetryOrder.Directional.View.embeds,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.different,
+    `SymmetryOrder.Directional.event,
+    `SymmetryOrder.Directional.Hopf.two_methods,
+    `SymmetryOrder.Directional.Hopf.measured,
+    `SymmetryOrder.Directional.Hopf.horizontal_rod,
+    `SymmetryOrder.Directional.Hopf.whole,
+    `SymmetryOrder.Directional.Hopf.mass,
+    `SymmetryOrder.Directional.Hopf.reconstruct_all,
+    `SymmetryOrder.Directional.Survey.earlier,
+    `SymmetryOrder.Directional.Axes.seven,
+    `SymmetryOrder.Directional.Berger.forecast,
+    `SymmetryOrder.Directional.Berger.flux]
+  checkLinks c details `SymmetryOrder.Directional.Taub.vacuum #[
+    `SymmetryOrder.Directional.Taub.temporal,
+    `SymmetryOrder.Directional.Taub.du,
+    `SymmetryOrder.Directional.Taub.dv,
+    `SymmetryOrder.Directional.Taub.dq,
+    `SymmetryOrder.Directional.Taub.first,
+    `SymmetryOrder.Directional.Taub.next,
+    `SymmetryOrder.Directional.Taub.horizontal,
+    `SymmetryOrder.Directional.Taub.vertical,
+    `SymmetryOrder.Directional.Taub.constraint]
+
+def checkDirectional3 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Directional.Taub.anchor_pair #[
+    `SymmetryOrder.Directional.Taub.alpha,
+    `SymmetryOrder.Directional.Taub.beta,
+    `SymmetryOrder.Directional.Taub.initial,
+    `SymmetryOrder.Directional.Taub.vacuum,
+    `SymmetryOrder.Directional.Taub.readout,
+    `SymmetryOrder.Directional.Hopf.regular]
+  checkLinks c details `SymmetryOrder.Directional.Taub.equal #[
+    `SymmetryOrder.Directional.Taub.pair,
+    `SymmetryOrder.Directional.Taub.readout,
+    `SymmetryOrder.Directional.Axes.formula]
+  checkLinks c details `SymmetryOrder.Directional.Taub.no_factor #[
+    `SymmetryOrder.Directional.Taub.collapse,
+    `SymmetryOrder.Directional.Taub.unbounded,
+    `SymmetryOrder.Directional.Taub.event,
+    `SymmetryOrder.Directional.Taub.vacuum,
+    `SymmetryOrder.Directional.Taub.ratio,
+    `SymmetryOrder.Directional.Taub.energy_pos,
+    `SymmetryOrder.Directional.Taub.form,
+    `SymmetryOrder.Directional.Hopf.regular]
+  checkLinks c details `SymmetryOrder.Directional.Taub.axis #[
+    `SymmetryOrder.Directional.Taub.initial,
+    `SymmetryOrder.Directional.Taub.event,
+    `SymmetryOrder.Directional.Hopf.round,
+    `SymmetryOrder.Directional.Hopf.horizontal_rod,
+    `SymmetryOrder.Directional.Hopf.regular]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Path.reduce #[
+    `SymmetryOrder.Directional.Berger.Matter.field_equations,
+    `SymmetryOrder.Directional.Berger.tensor,
+    `SymmetryOrder.Directional.Berger.Matter.components,
+    `SymmetryOrder.Directional.Berger.Matter.contraction,
+    `SymmetryOrder.Directional.Berger.Matter.source_free,
+    `SymmetryOrder.Directional.Berger.Matter.exterior,
+    `SymmetryOrder.Directional.Berger.Matter.Path.einstein,
+    `SymmetryOrder.Directional.Berger.Matter.Path.maxwell,
+    `SymmetryOrder.Directional.Berger.Matter.Path.proper]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Path.comoving #[
+    `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+    `SymmetryOrder.Directional.Berger.Matter.Path.photon,
+    `SymmetryOrder.Directional.Berger.Matter.Path.constraint,
+    `SymmetryOrder.Directional.Berger.Matter.divergence,
+    `SymmetryOrder.Directional.Berger.Matter.work,
+    `SymmetryOrder.Directional.Berger.Matter.Path.dy,
+    `SymmetryOrder.Directional.Berger.Matter.Path.dx]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.same #[
+    `SymmetryOrder.Directional.Berger.Matter.Path.jet,
+    `SymmetryOrder.Directional.Berger.Matter.smooth,
+    `SymmetryOrder.Directional.Response.cauchy,
+    `SymmetryOrder.Directional.Response.tube,
+    `SymmetryOrder.Directional.Response.silent_curve,
+    `SymmetryOrder.Directional.Response.propagate]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Path.forecast #[
+    `SymmetryOrder.Directional.Berger.Matter.Path.integrate,
+    `SymmetryOrder.Directional.Berger.Matter.Path.transport,
+    `SymmetryOrder.Directional.Berger.Matter.Path.rate,
+    `SymmetryOrder.Directional.Berger.Matter.difference,
+    `SymmetryOrder.Directional.Berger.Matter.Path.photon,
+    `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Laboratory.forced #[
+    `SymmetryOrder.Directional.Berger.Matter.static_sources,
+    `SymmetryOrder.Directional.Berger.Matter.field_equations,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.rest,
+    `SymmetryOrder.Directional.Berger.tensor,
+    `SymmetryOrder.Directional.Berger.Matter.components]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Laboratory.full #[
+    `SymmetryOrder.Directional.Berger.Matter.Path.reduce,
+    `SymmetryOrder.Directional.Berger.Matter.exterior,
+    `SymmetryOrder.Directional.Berger.Matter.source_free,
+    `SymmetryOrder.Directional.Berger.Matter.field_equations,
+    `SymmetryOrder.Directional.Berger.tensor,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.balance,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.rest,
+    `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+    `SymmetryOrder.Directional.Berger.Matter.Sample.chain,
+    `SymmetryOrder.Directional.Berger.Matter.same,
+    `SymmetryOrder.Directional.Response.cauchy,
+    `SymmetryOrder.Directional.Response.propagate,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.history,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.event,
+    `SymmetryOrder.Directional.Hopf.reconstruct_all,
+    `SymmetryOrder.Directional.Axes.seven,
+    `SymmetryOrder.Directional.Hopf.whole,
+    `SymmetryOrder.Directional.Berger.Matter.Path.instantaneous,
+    `SymmetryOrder.Directional.Berger.Matter.Path.forecast]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Standing.stress_same #[
+    `SymmetryOrder.Directional.Berger.Matter.Standing.same_metric,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.apart,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.energy,
+    `SymmetryOrder.Directional.Berger.Matter.components,
+    `SymmetryOrder.Directional.Berger.Matter.same]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Standing.observe_all #[
+    `SymmetryOrder.Directional.Berger.Matter.Standing.control,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.distinct,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.positive,
+    `SymmetryOrder.Directional.Berger.Matter.Sample.chain,
+    `SymmetryOrder.Directional.View.history,
+    `SymmetryOrder.Directional.event]
+  checkLinks c details `SymmetryOrder.Directional.Berger.Matter.Standing.realized #[
+    `SymmetryOrder.Directional.Berger.Matter.Standing.moving,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.rotation,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.solves,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.density,
+    `SymmetryOrder.Directional.Berger.Matter.Standing.apart,
+    `SymmetryOrder.Directional.Berger.Matter.positive_energy,
+    `SymmetryOrder.Directional.Berger.Matter.Laboratory.full,
+    `SymmetryOrder.Directional.Berger.Matter.source_free,
+    `SymmetryOrder.Directional.Berger.Matter.field_equations,
+    `SymmetryOrder.Directional.Berger.Matter.same,
+    `SymmetryOrder.Directional.Response.tube,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.history,
+    `SymmetryOrder.Directional.event,
+    `SymmetryOrder.Directional.Hopf.whole,
+    `SymmetryOrder.Directional.Berger.Matter.Path.forecast]
+  checkLinks c details `SymmetryOrder.Directional.Taub.crossing #[
+    `SymmetryOrder.Directional.Taub.along,
+    `SymmetryOrder.Directional.Taub.magnetic,
+    `SymmetryOrder.Directional.Taub.values,
+    `SymmetryOrder.Directional.Taub.vacuum,
+    `SymmetryOrder.Directional.Taub.window,
+    `SymmetryOrder.Directional.Berger.transverse,
+    `SymmetryOrder.Directional.Berger.turning,
+    `SymmetryOrder.Directional.Berger.cusp,
+    `SymmetryOrder.Directional.Berger.rate,
+    `SymmetryOrder.Directional.Berger.At.proper]
+
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
 statistical independence or of any interpretation of an instrument. -/
@@ -2139,7 +2630,252 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Rate.Shape.Sharp.Family.two_speed,
       `SymmetryOrder.Rate.Shape.Sharp.Rod.table,
       `SymmetryOrder.Rate.Shape.Sharp.Rod.obstruction,
-      `SymmetryOrder.Rate.Test.law])]
+      `SymmetryOrder.Rate.Test.law]),
+    (`SymmetryOrder.Directional.Axes.S, #[
+      `SymmetryOrder.Directional.Axes.O,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.Result,
+      `SymmetryOrder.Directional.Survey.gravity,
+      `SymmetryOrder.Rate.Directions.Tests,
+      `SymmetryOrder.Rate.Directions.low]),
+    (`SymmetryOrder.Directional.Axes.O, #[
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.Result,
+      `SymmetryOrder.Directional.Survey.gravity,
+      `SymmetryOrder.Rate.Directions.Tests,
+      `SymmetryOrder.Rate.Directions.low]),
+    (`SymmetryOrder.Directional.Filtered.S, #[
+      `SymmetryOrder.Directional.Filtered.O,
+      `SymmetryOrder.Directional.Filtered.Result,
+      `SymmetryOrder.Directional.Filtered.plane,
+      `SymmetryOrder.Rate.QShape.diagonal,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Filtered.O, #[
+      `SymmetryOrder.Directional.Filtered.S,
+      `SymmetryOrder.Directional.Filtered.Result,
+      `SymmetryOrder.Directional.Filtered.plane,
+      `SymmetryOrder.Rate.QShape.diagonal,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Response.Equation, #[
+      `SymmetryOrder.Directional.Response.Network.full,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.Result,
+      `SymmetryOrder.Directional.Axes.S]),
+    (`SymmetryOrder.Directional.Response.Network, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.Result,
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Directional.Response.Network.full]),
+    (`SymmetryOrder.Directional.Response.Network.full, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.Result,
+      `SymmetryOrder.Rate.Directions.Tests]),
+    (`SymmetryOrder.Directional.Response.Quadratic, #[
+      `SymmetryOrder.Directional.Response.Quadratic.full,
+      `SymmetryOrder.Directional.Response.Network.identifies,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Rate.Directions.low]),
+    (`SymmetryOrder.Directional.Response.Spin, #[
+      `SymmetryOrder.Directional.Response.Network.full,
+      `SymmetryOrder.Directional.Response.Spin.tomography,
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Result]),
+    (`SymmetryOrder.Directional.Response.Recovers, #[
+      `SymmetryOrder.Directional.Response.Resolves,
+      `SymmetryOrder.Directional.Response.Binary.light,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Rate.Test.law]),
+    (`SymmetryOrder.Directional.Response.cauchy, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Rate.Test.law,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.energy,
+      `SymmetryOrder.Directional.Berger.At]),
+    (`SymmetryOrder.Directional.Survey.fromGains, #[
+      `SymmetryOrder.Rate.Directions.Tests,
+      `SymmetryOrder.Rate.Directions.Screen.calibrated,
+      `SymmetryOrder.Directional.Survey.gravity,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Survey.geometry, #[
+      `SymmetryOrder.Directional.Survey.meter,
+      `SymmetryOrder.Directional.Survey.direct,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Rate.Directions.Tests,
+      `SymmetryOrder.Directional.Axes.S]),
+    (`SymmetryOrder.Directional.Survey.direct, #[
+      `SymmetryOrder.Directional.Survey.meter,
+      `SymmetryOrder.Directional.Axes.atRod,
+      `SymmetryOrder.Rate.Directions.Tests,
+      `SymmetryOrder.Directional.Survey.gravity,
+      `SymmetryOrder.Directional.Survey.energy]),
+    (`SymmetryOrder.Directional.Survey.Universal, #[
+      `SymmetryOrder.Rate.Tomography.determines,
+      `SymmetryOrder.Directional.Response.Network,
+      `SymmetryOrder.Directional.Response.Quadratic,
+      `SymmetryOrder.Rate.Directions.low,
+      `SymmetryOrder.Directional.Survey.Result]),
+    (`SymmetryOrder.Directional.Axes.reconstruct, #[
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Directional.Axes.O,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.energy,
+      `SymmetryOrder.Rate.Directions.Tests]),
+    (`SymmetryOrder.Directional.Axes.Ready, #[
+      `SymmetryOrder.Directional.Axes.read,
+      `SymmetryOrder.Directional.Axes.reconstruct,
+      `SymmetryOrder.Directional.Survey.gravity,
+      `SymmetryOrder.Rate.Directions.Tests]),
+    (`SymmetryOrder.Directional.Filtered.Instrument, #[
+      `SymmetryOrder.Directional.Filtered.Result,
+      `SymmetryOrder.Directional.Filtered.chain,
+      `SymmetryOrder.Directional.Response.Network,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Branch.V, #[
+      `SymmetryOrder.Directional.Branch.φ,
+      `SymmetryOrder.Directional.Branch.rate,
+      `SymmetryOrder.Directional.Branch.speed,
+      `SymmetryOrder.Directional.Branch.waiting,
+      `SymmetryOrder.Directional.Branch.obstruction,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Branch.EinsteinScalar, #[
+      `SymmetryOrder.Directional.Branch.solves,
+      `SymmetryOrder.Directional.Branch.separate,
+      `SymmetryOrder.Directional.Branch.waiting,
+      `SymmetryOrder.Directional.Branch.obstruction,
+      `SymmetryOrder.Rate.Test.law]),
+    (`SymmetryOrder.Directional.Berger.At, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.psi,
+      `SymmetryOrder.Directional.Berger.forecast,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Response.Network.full]),
+    (`SymmetryOrder.Directional.Berger.forecast, #[
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Hopf.two_methods,
+      `SymmetryOrder.Directional.Survey.fromGains,
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Rate.Directions.low]),
+    (`SymmetryOrder.Directional.Berger.Ensemble, #[
+      `SymmetryOrder.Directional.Berger.Ensemble.inject,
+      `SymmetryOrder.Directional.View.current,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Field.Model, #[
+      `SymmetryOrder.Directional.Field.Model.isolate,
+      `SymmetryOrder.Directional.Response.Network.full,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.Survey.Universal]),
+    (`SymmetryOrder.Directional.Berger.Matter.Path.Physical, #[
+      `SymmetryOrder.Directional.Berger.Matter.Path.On,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.View.determines]),
+    (`SymmetryOrder.Directional.Berger.Matter.Laboratory, #[
+      `SymmetryOrder.Directional.Berger.Matter.Sample,
+      `SymmetryOrder.Directional.Berger.Matter.Path.On,
+      `SymmetryOrder.Directional.Berger.Matter.Laboratory.balance,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.Berger.Matter.Path.forecast,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.View.history,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Berger.Matter.Sample, #[
+      `SymmetryOrder.Directional.Berger.Matter.Sample.view,
+      `SymmetryOrder.Directional.Berger.Matter.Sample.Outcome,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.View.history,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Berger.Matter.Path.reduce, #[
+      `SymmetryOrder.Directional.View.history,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.Berger.Matter.Path.forecast,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Berger.Matter.Path.forecast, #[
+      `SymmetryOrder.Directional.View.history,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Survey.fromGains,
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Rate.Directions.low]),
+    (`SymmetryOrder.Directional.Berger.Matter.Laboratory.rest, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.Berger.Matter.Path.forecast,
+      `SymmetryOrder.Directional.View.determines,
+      `SymmetryOrder.Directional.View.history]),
+    (`SymmetryOrder.Directional.Berger.Matter.Sample.seen, #[
+      `SymmetryOrder.Directional.Berger.Matter.Path.forecast,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust_rate,
+      `SymmetryOrder.Directional.Berger.Matter.Sample.totalRead,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.gravity]),
+    (`SymmetryOrder.Directional.Berger.Matter.Standing.path, #[
+      `SymmetryOrder.Directional.Berger.Matter.Standing.solves,
+      `SymmetryOrder.Directional.Berger.Matter.Laboratory.full,
+      `SymmetryOrder.Directional.Berger.Matter.Path.dust,
+      `SymmetryOrder.Directional.Hopf.energy]),
+    (`SymmetryOrder.Directional.Hopf.energy, #[
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Hopf.gravity,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Rate.Directions.low,
+      `SymmetryOrder.Directional.View.history]),
+    (`SymmetryOrder.Directional.Hopf.survey, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.profile,
+      `SymmetryOrder.Directional.Hopf.gravity,
+      `SymmetryOrder.Directional.Hopf.whole,
+      `SymmetryOrder.Rate.Directions.Tests]),
+    (`SymmetryOrder.Directional.Taub.Event, #[
+      `SymmetryOrder.Directional.Taub.E,
+      `SymmetryOrder.Directional.Taub.no_factor,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.survey]),
+    (`SymmetryOrder.Directional.Taub.input, #[
+      `SymmetryOrder.Directional.Taub.E,
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Taub.no_factor]),
+    (`SymmetryOrder.Directional.Filtered.Twin.compatible, #[
+      `SymmetryOrder.Directional.Filtered.Twin.reach,
+      `SymmetryOrder.Directional.Filtered.Twin.minimax,
+      `SymmetryOrder.Rate.QShape.diagonal,
+      `SymmetryOrder.Directional.Filtered.plane]),
+    (`SymmetryOrder.Directional.Berger.transverse, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.psi,
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Taub.crossing]),
+    (`SymmetryOrder.Directional.Taub.magnetic, #[
+      `SymmetryOrder.Directional.Hopf.energy,
+      `SymmetryOrder.Directional.Hopf.survey,
+      `SymmetryOrder.Directional.Survey.Universal,
+      `SymmetryOrder.Directional.Taub.crossing]),
+    (`SymmetryOrder.Directional.Axes.sixRates, #[
+      `SymmetryOrder.Directional.Axes.atRod,
+      `SymmetryOrder.Directional.Axes.reconstruct,
+      `SymmetryOrder.Directional.Axes.S,
+      `SymmetryOrder.Directional.Axes.O,
+      `SymmetryOrder.Directional.Survey.gravity]),
+    (`SymmetryOrder.Directional.Survey.Readout, #[
+      `SymmetryOrder.Directional.Survey.from_rods,
+      `SymmetryOrder.Directional.Response.Network.full])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do
@@ -2147,9 +2883,21 @@ def checkSeparation (c : Corpus) : IO Unit := do
       if seen.contains n then throw <| IO.userError s!"Unwanted proof dependency: {root} -> {n}"
   IO.println s!"Separation checks passed: {blocks.size} dependency sets"
 
+/-- Lean's replay environment indexes private declarations by their
+public spelling too. Diagnose conflicting local auxiliaries explicitly
+before attempting replay. Never erase or merge the corresponding proofs. -/
+def checkNormalized (c : Corpus) : IO Unit := do
+  let mut seen : Std.HashMap Name Name := {}
+  for (n, _) in c.decls do
+    let k := privateToUserName n
+    if let some previous := seen[k]? then
+      throw <| IO.userError s!"Normalized name collision: {k} ({previous}, {n})"
+    seen := seen.insert k n
+
 def run (details : Bool) : IO Unit := do
   initSearchPath (← findSysroot)
   let c ← readCorpus
+  checkNormalized c
   let mut upstream := #[]
   let mut count := 0
   for mod in c.modules do
@@ -2189,6 +2937,10 @@ def run (details : Bool) : IO Unit := do
         IO.println s!"THEOREM {c.owners[n]!} {n}"
   checkProofs c details
   checkSharp c details
+  checkDirectional0 c details
+  checkDirectional1 c details
+  checkDirectional2 c details
+  checkDirectional3 c details
   checkSeparation c
   if copies > 0 then
     IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"

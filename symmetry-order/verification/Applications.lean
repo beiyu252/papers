@@ -482,6 +482,179 @@ theorem gain_stability {v p u q : ℝ} (h : Stability.band v p) (k : Stability.b
 
 end SharpTests
 
+section DirectionalTests
+
+open Directional Directional.Response
+open scoped Interval
+
+theorem bounded_contacts : Recovers (linear 3) :=
+  (all_orders (linear_ok (by norm_num : (0:ℝ) < 3))).mpr
+    (divergent (linear_ok (by norm_num)) (by norm_num) (C := 3) (fun _ => le_rfl))
+
+theorem geometric_cascade : ¬ Recovers (fun n => (2:ℝ)^n) := by
+  have r : Rates (fun n => (2:ℝ)^n) :=
+    ⟨fun n => by positivity,fun _ _ h => pow_le_pow_right₀ (by norm_num) h⟩
+  apply mt (all_orders r).mp
+  apply not_not.mpr
+  have he : Response.step (fun n => (2:ℝ)^n) = fun n => (1/4:ℝ)*(1/2:ℝ)^n := by
+    funext n
+    rw [Response.step,div_pow,one_pow]
+    ring
+  rw [he]
+  exact (summable_geometric_of_lt_one (by norm_num) (by norm_num : (1/2:ℝ) < 1)).mul_left _
+
+theorem one_bit {d : ℕ → Unit → ℝ → ℝ} (e : Estimate [[0,1/4]] (linear 1) d)
+    (h : Bound d (1/16) 0) : |d 0 () (1/4)| ≤ 1/2 := by
+  have b := resolution (linear_ok one_pos) one_pos (fun _ => le_rfl) e
+    (Set.Subset.refl _) 1 2 (by decide) (by norm_num [level]; exact h) (by norm_num)
+  simpa [level] using b 0 ()
+
+theorem delayed_branch : Branch.ricci 0 1 = Branch.stress 0 1 ∧
+    Branch.past 0 0 = Branch.past 0 1 ∧ Branch.past 1 0 ≠ Branch.past 1 1 := by
+  have h := Branch.isolated_pair (le_refl (0:ℝ)) one_pos 0 0 0 0
+  exact ⟨(h.1 1).1,Branch.identical le_rfl zero_le_one,Branch.later one_pos⟩
+
+variable {D : Type*} [AddCommGroup D] [Module ℝ D]
+
+theorem trace_free_record (P : Rate.Experiment D) :
+    let K := Axes.pack (1:ℝ) (-1) 0 0 0 0
+    Axes.theta K = 0 ∧ Axes.S P K 0 = 15*P.I/19 ∧ Axes.O P K 0 = 4*P.I/19 := by
+  dsimp only
+  rw [(Axes.shear_gain _ _).1,(Axes.shear_gain _ _).2]
+  norm_num [Axes.frobenius,Axes.theta,Axes.shear]
+  constructor <;> ring
+
+theorem six_settings (P : Rate.Experiment D) (a : Fin 5 → Axes.Six ℝ) :
+    ∃ K H, K ≠ H ∧ Axes.S P K 0 = Axes.S P H 0 ∧ ∀ j, Axes.O P K (a j) = Axes.O P H (a j) := by
+  obtain ⟨K,H,h,e,f⟩ := Axes.necessary P (by decide : 5 < 6) 0 a
+  exact ⟨K,H,h,congrArg Prod.fst e,fun j => congrArg Prod.snd (f j)⟩
+
+theorem without_reference (K : Axes.Six ℝ) :
+    let y := Axes.signal (1/4) (Axes.read K)
+    Axes.reconstruct (Axes.contrast 3 y) y = K :=
+  (Axes.independent (by norm_num : (0:ℝ) < 1/4) K 3).2
+
+theorem error_one_tenth :
+    ∃ x y, Axes.Close (Axes.dist x) (Axes.dist y) (1/10) ∧
+      Axes.frobenius (Axes.form (Axes.dist x) - Axes.form (Axes.dist y)) = 9/8 := by
+  have e := Axes.saturation (1/10) (by norm_num)
+  norm_num at e
+  exact e
+
+theorem oblique_projector (p q r : ℝ) :
+    Axes.ray (Axes.cof (Axes.pack (2:ℝ) (-3) 4 0 0 0)) p q r =
+      -12*p^2 + 8*q^2 - 6*r^2 := by
+  rw [Axes.principal]
+  ring
+
+end DirectionalTests
+
+section FilteredTests
+
+open Directional Directional.Filtered Rate Prediction
+
+theorem same_filter (w : Fin 2 → Axes.Six ℝ) :
+    ∃ K H : Axes.Six (selfAdjoint Spin.M),
+      (∀ c, second Pauli.state 1 (shift (Axes.read K) c) =
+        second Pauli.state 1 (shift (Axes.read H) c)) ∧
+      (∀ i, Twin.lin (w i) (Axes.read K) = Twin.lin (w i) (Axes.read H)) ∧
+      QShape.diagonal Pauli.state 1 (plane K) ≠ QShape.diagonal Pauli.state 1 (plane H) := by
+  obtain ⟨K,H,e,h,m⟩ := Twin.obstruction w
+  exact ⟨K,H,e,h,m.ne'⟩
+
+theorem band_example (u : ℝ) :
+    (∃ K, Twin.compatible 4 K ∧ QShape.diagonal Pauli.state 1 (plane K) = u) ↔
+    -15 ≤ u ∧ u ≤ 9 := by
+  rw [Twin.exact_range]
+  norm_num
+
+theorem no_precision (f : (Axes.Six ℝ → ℝ) → ℝ) :
+    ∃ K, Twin.compatible 4 K ∧ 12 ≤
+      |QShape.diagonal Pauli.state 1 (plane K) -
+        f (fun c => second Pauli.state 1 (shift (Axes.read K) c))| := by
+  have h := Twin.minimax (by norm_num : (0:ℝ) ≤ 4) f
+  norm_num at h
+  exact h
+
+theorem worst_filter {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [StarModule ℝ A]
+    (ω : State A) (b : A) (K : Axes.Six (selfAdjoint A))
+    (h : second ω b (Axes.read K) ≤ 4) :
+    |QShape.diagonal ω b (plane K) - (-3/4)*second ω b (Axes.read K)| ≤ 12 :=
+  (Filtered.radius ω b K).trans (by linarith)
+
+end FilteredTests
+
+section GeometryTests
+
+open Directional Directional.Berger
+open Directional.Berger.Matter
+open Set
+
+theorem vacuum_ratio_nine :
+    Taub.input 3 = Taub.input (-1/3) ∧ Taub.E 1 3 = 9*Taub.E 1 (-1/3) := by
+  have h : (3:ℝ) ≠ 0 := by norm_num
+  exact ⟨Taub.collapse h,by have e := Taub.ratio h 1; norm_num at e ⊢; exact e⟩
+
+theorem no_tenfold_bound (f : (ℝ × (ℝ → ℝ)) → ℝ) :
+    ∃ r, Taub.Realized r ∧ (Taub.E 1 r > 10*f (Taub.input r) ∨
+        f (Taub.input r) > 10*Taub.E 1 r) :=
+  Taub.no_factor one_pos (by norm_num) f
+
+theorem static_two_scans :
+    let a := fun _ : ℝ => (1:ℝ)
+    Rate.total ((ProperRound.metric a).mass 1 0) (Icc 0 π) <
+      Rate.total (Hopf.curve (Hopf.point 1 1 1 0 0)) (Icc 0 π) :=
+  (Hopf.two_totals (t := 0) (a := fun _ => 1) one_pos one_pos 0 (by simp)).2.1
+
+theorem shear_source_is_zero (w h l y : ℝ) :
+    drive h h y l w = -h*w := by
+  simp [drive]
+
+theorem no_vacuum_rest (v : Matter.Path) {Λ : ℝ}
+    (h : v.Physical 1 Λ 0 0) (a' : deriv v.U 0 = 0) (b' : deriv v.V 0 = 0)
+    (a : v.U 0 = 0) (b : v.V 0 = 0) : False := by
+  have e := h.geometry
+  have rel : H v.b 0 * v.y 0 = 2*(1/v.a 0)^2 := by
+    have ha := h.ah
+    have hb := h.bh
+    unfold H Matter.Path.y Y Hopf.twist
+    field_simp
+  simp only [a,b,D,a',b',zero_div] at e
+  have k := (static_sources rel e).1
+  have hp : 0 < v.y 0 := by
+    have ha := h.ah
+    have hb := h.bh
+    unfold Matter.Path.y Y Hopf.twist
+    positivity
+  exact (by positivity : 0 < 2 * v.y 0^2).ne k
+
+theorem nonstationary_source :
+    0 < deriv (Standing.path 2 1 0).E 0 ∧
+      Standing.lambda 2 1 = 7/16 ∧ (Standing.path 2 1 0).dust (7/16) 0 = 1/8 := by
+  have h : (0:ℝ) < 2 := by norm_num
+  have z : (1:ℝ) ≤ 2 := by norm_num
+  have e : Standing.lambda 2 1 = 7/16 := by norm_num [Standing.lambda,Hopf.twist]
+  have k := Standing.density h one_pos z 0 0
+  rw [e] at k
+  exact ⟨(Standing.moving h one_pos z 0 (by norm_num)).1,e,by norm_num [Hopf.twist] at k; exact k⟩
+
+theorem static_finite (s t : (univ : Set ℝ)) :
+    let M := Standing.lab (by norm_num : (0:ℝ) < 2) one_pos (by norm_num)
+    let T := M.sample.totalRead Standing.left Standing.right s 0 0 1 false
+    T t = T s ∧ 0 < T t ∧ T t < ⊤ := by
+  have h := (Standing.realized (by norm_num : (0:ℝ) < 2) one_pos
+    (by norm_num) one_pos s t).2.2.2.2
+  exact ⟨h.1,h.2.2⟩
+
+theorem finite_cusp :
+    Taub.cross 1 ≠ 0 ∧
+      ¬ DifferentiableAt ℝ (fun u => Hopf.energy 1 (Taub.a 1 u) (Taub.b 1 1 u)
+        (Taub.U 1 1 u) (Taub.V 1 1 u)) 1 := by
+  have h := Taub.crossing one_pos
+  exact ⟨by rw [h.2.1]; norm_num,h.2.2.2.2⟩
+
+end GeometryTests
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -530,4 +703,25 @@ end SharpTests
 #print axioms mixed_signals
 #print axioms no_smaller_constant
 #print axioms gain_stability
+#print axioms bounded_contacts
+#print axioms geometric_cascade
+#print axioms one_bit
+#print axioms delayed_branch
+#print axioms trace_free_record
+#print axioms six_settings
+#print axioms without_reference
+#print axioms error_one_tenth
+#print axioms oblique_projector
+#print axioms same_filter
+#print axioms band_example
+#print axioms no_precision
+#print axioms worst_filter
+#print axioms vacuum_ratio_nine
+#print axioms no_tenfold_bound
+#print axioms static_two_scans
+#print axioms shear_source_is_zero
+#print axioms no_vacuum_rest
+#print axioms nonstationary_source
+#print axioms static_finite
+#print axioms finite_cusp
 end ApplicationCheck
