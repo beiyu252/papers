@@ -708,6 +708,98 @@ theorem temporal_factor :
 
 end GeometryTests
 
+section TriaxialTests
+
+open Kasner Directional MeasureTheory
+
+theorem three_scalars {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (P : Rate.Experiment X) (hp : 0 < P.I) (K : Axes.Six ℝ) :
+    Spectrum.recover P.I (Spectrum.report P K) 0 = -(Axes.mat K).det := by
+  rw [Spectrum.characteristic P hp (fun k c => (Axes.formula P k c).2.2)]
+  norm_num [Matrix.det_neg]
+
+theorem orientation_at_two {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (P : Rate.Experiment X) :
+    ∃ K L, Spectrum.report P K = Spectrum.report P L ∧
+      Axes.sectional K = 4 ∧ Axes.sectional L = 0 := by
+  obtain ⟨e,h,k⟩ := Spectrum.orientation P 2
+  exact ⟨_,_,e,by norm_num at h; exact h,k⟩
+
+theorem proper_scales {x : ℝ} (hx : 0 < x) :
+    Kasner.scale (3/7) x * Kasner.scale (-(2/7)) x * Kasner.scale (6/7) x = x := by
+  have e := (Kasner.powers Kasner.ref).volume hx
+  norm_num [Kasner.powers,Kasner.ref,family,den] at e
+  exact e
+
+theorem graph_coverage (x : ℝ) (y : ℝ) (h : y ∈ Set.Icc 0 (2*π)) :
+    ∃! v, v ∈ Set.Icc 0 (2*π) ∧ Graph.lift x v = y :=
+  Graph.covers x y h
+
+theorem endpoint_value (v : ℝ) :
+    profile (Kasner.powers Kasner.ref) 1 v 0 = -6/49 := by
+  rw [(Kasner.endpoint _ _ _).1]
+  norm_num [Kasner.powers,Kasner.ref,family,den]
+
+theorem vacuum_decay (P : Powers) :
+    P.energy 1 7 < P.energy 1 2 :=
+  P.decreasing one_pos (show 0 < (2:ℝ) by norm_num)
+    (show 0 < (7:ℝ) by norm_num) (by norm_num)
+
+theorem initial_power :
+    Tendsto (fun x : ℝ => (Kasner.powers Kasner.ref).energy 1 x * x^((13:ℝ)/14)) (𝓝[>] 0)
+      (𝓝 ((Kasner.powers Kasner.ref).factor 1 * (3/8))) := by
+  have e := (Kasner.powers Kasner.ref).early_limit 1
+  have a : (Kasner.powers Kasner.ref).decay = 13/14 := by
+    norm_num [Powers.decay,Kasner.powers,Kasner.ref,family,den]
+  have b : (4*(Kasner.powers Kasner.ref).r - (Kasner.powers Kasner.ref).p)/8 = 3/8 := by
+    norm_num [Kasner.powers,Kasner.ref,family,den]
+  rwa [a,b] at e
+
+theorem hundredfold :
+    100*(Kasner.powers (⟨1000, by norm_num⟩ : Sector)).energy 1 1 <
+      (Kasner.powers Kasner.ref).energy 1 1 := by
+  let u : Sector := ⟨1000,by norm_num⟩
+  apply lt_trans _ (gap u one_pos)
+  exact mul_lt_mul_of_pos_right (by norm_num [u]) ((Kasner.powers u).positive_energy one_pos one_pos)
+
+variable (p q : Measure Sector) [IsProbabilityMeasure p] [IsProbabilityMeasure q]
+    (h : p ≠ q)
+include h
+
+theorem every_time (u : Sector) :
+    data p q u = data p q Kasner.ref := coincide p q h _ _
+
+theorem one_more_signal (s t : Kasner.Time) (u : Sector) :
+    predict t 1 1 (saved p q s) (signal p q 1 u t 1).1 1 3 = some ((Kasner.powers u).energy 1 3) :=
+  forecast p q s t h one_pos one_pos u 1 3
+
+theorem no_estimate (f : Observations → ℝ) :
+    ∃ u : Sector, (Kasner.powers u).energy 1 1 > 100*f (data p q u) ∨
+      f (data p q u) > 100*(Kasner.powers u).energy 1 1 :=
+  Kasner.no_factor p q h one_pos (by norm_num) f
+
+theorem precision_limit (s : Kasner.Time) {ε : ℝ} (he : 0 < ε) :
+    ∃ u w : Sector, Noise.fits p q s ε u ∧ Noise.fits p q s ε w ∧
+      100^2 * (Kasner.powers w).energy 1 1 < (Kasner.powers u).energy 1 1 := by
+  obtain ⟨u,w,hu,hw,e,_⟩ :=
+    Noise.indistinguishable p q s h he one_pos (show 0 < (100:ℝ) by norm_num)
+  exact ⟨u,w,hu,hw,e⟩
+
+theorem one_sample_bound (s : Kasner.Time) (u : Sector) (Y : Noise.Readings)
+    (hy : Noise.consistent p q (1/100) u Y) :
+    |(Kasner.powers u).energy 1 1 - Noise.estimate p q (1/100) 1 Y| ≤
+      2 * common 1 * √(5 * (1/100) / saved p q s) :=
+  Noise.upper p q s h one_pos u Y hy
+
+theorem all_samples_lower (s : Kasner.Time) (a : Noise.Readings → ℝ) :
+    ∃ u Y, Noise.consistent p q (saved p q s / 100) u Y ∧
+      Noise.floorFactor 1 / 4 * √((saved p q s / 100)/(3*saved p q s)) <
+      |(Kasner.powers u).energy 1 1-a Y| := by
+  have hi := (transfer p q s s h).2.1
+  exact Noise.unavoidable p q s h one_pos (by positivity) (by linarith) a
+
+end TriaxialTests
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -785,4 +877,18 @@ end GeometryTests
 #print axioms radius_blind
 #print axioms third_reading
 #print axioms temporal_factor
+#print axioms three_scalars
+#print axioms orientation_at_two
+#print axioms proper_scales
+#print axioms graph_coverage
+#print axioms endpoint_value
+#print axioms vacuum_decay
+#print axioms initial_power
+#print axioms hundredfold
+#print axioms every_time
+#print axioms one_more_signal
+#print axioms no_estimate
+#print axioms precision_limit
+#print axioms one_sample_bound
+#print axioms all_samples_lower
 end ApplicationCheck

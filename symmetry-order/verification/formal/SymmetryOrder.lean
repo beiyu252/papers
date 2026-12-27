@@ -66,6 +66,9 @@ import SymmetryOrder.Directional.Revisit
 import SymmetryOrder.Directional.ScalarRicci
 import SymmetryOrder.Directional.SharpInterval
 import SymmetryOrder.Directional.TemporalLimit
+import SymmetryOrder.Kasner.Conclusion
+import SymmetryOrder.Kasner.Rotations
+import SymmetryOrder.Kasner.WorstCase
 
 /-!
 # Symmetry–order conservation
@@ -148,6 +151,15 @@ in Berger.Matter. Berger.Output.maximum, Berger.Ensemble.drift and
 Taub.two_histories concern moving vacuum solutions. In proper time,
 Berger.Trace.timed and Taub.optimal recover the radius, both rates
 and the calibrated total at a round event from one scalar channel.
+
+Appendix E studies triaxial vacuum on a marked torus. In Kasner,
+all_times gives identical scalar histories and unbounded ratios,
+no_factor excludes every fixed-factor predictor, and full combines
+the ruler, preparation, nonlinear measurement and spatial variation.
+Noise.indistinguishable gives the uniform finite-precision obstruction.
+Noise.upper and Noise.unavoidable match absolute error rates at one.
+For a general tensor see Spectrum.characteristic and
+Spectrum.orientation. The latter keeps the target plane fixed.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

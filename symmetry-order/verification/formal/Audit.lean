@@ -2064,6 +2064,252 @@ def checkDirectional5 (c : Corpus) (details : Bool) : IO Unit := do
     `SymmetryOrder.Directional.Hopf.reconstruct_all,
     `SymmetryOrder.Directional.Hopf.whole]
 
+def checkKasner0 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Kasner.Spectrum.characteristic #[
+    `SymmetryOrder.Kasner.Spectrum.read_three,
+    `SymmetryOrder.Kasner.Spectrum.unpack,
+    `SymmetryOrder.Kasner.Spectrum.shift,
+    `SymmetryOrder.Kasner.Spectrum.response,
+    `SymmetryOrder.Kasner.Spectrum.polynomial,
+    `SymmetryOrder.Kasner.Spectrum.centered_det,
+    `SymmetryOrder.Directional.Axes.trace_free,
+    `SymmetryOrder.Directional.Axes.calibrated,
+    `SymmetryOrder.Directional.Axes.six]
+  checkLinks c details `SymmetryOrder.Kasner.Spectrum.invariant #[
+    `SymmetryOrder.Kasner.Spectrum.shear_rotate,
+    `SymmetryOrder.Kasner.Spectrum.bend_rotate,
+    `SymmetryOrder.Kasner.Spectrum.compressed,
+    `SymmetryOrder.Directional.Axes.rotate]
+  checkLinks c details `SymmetryOrder.Kasner.Spectrum.orientation #[
+    `SymmetryOrder.Kasner.Spectrum.invariant,
+    `SymmetryOrder.Kasner.Spectrum.bend_rotate,
+    `SymmetryOrder.Directional.Axes.rotate,
+    `SymmetryOrder.Directional.Axes.shear_section,
+    `SymmetryOrder.Directional.Axes.tangent]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.vacuum #[
+    `SymmetryOrder.Kasner.Frame.contract,
+    `SymmetryOrder.Kasner.drate,
+    `SymmetryOrder.Kasner.Powers.squares,
+    `SymmetryOrder.Kasner.Powers.trace]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.curved #[
+    `SymmetryOrder.Kasner.Frame.sections,
+    `SymmetryOrder.Kasner.Powers.neg,
+    `SymmetryOrder.Kasner.Powers.pos]
+  checkLinks c details `SymmetryOrder.Kasner.transfer #[
+    `SymmetryOrder.Kasner.detects,
+    `SymmetryOrder.Kasner.regular,
+    `SymmetryOrder.Kasner.separate,
+    `SymmetryOrder.Kasner.Powers.det_injective,
+    `SymmetryOrder.Kasner.Powers.cubic,
+    `SymmetryOrder.Kasner.Powers.roots,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.positive,
+    `SymmetryOrder.Directional.View.equal,
+    `SymmetryOrder.Directional.Axes.formula]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.moment #[
+    `SymmetryOrder.Kasner.Powers.first,
+    `SymmetryOrder.Kasner.Powers.second,
+    `SymmetryOrder.Kasner.Powers.cost3,
+    `SymmetryOrder.Kasner.Powers.cubes,
+    `SymmetryOrder.Kasner.Powers.fourth,
+    `SymmetryOrder.Kasner.Powers.pair,
+    `SymmetryOrder.Directional.Axes.split]
+  checkLinks c details `SymmetryOrder.Kasner.coincide #[
+    `SymmetryOrder.Kasner.Powers.unit,
+    `SymmetryOrder.Kasner.Powers.volume,
+    `SymmetryOrder.Kasner.Powers.ordinary,
+    `SymmetryOrder.Kasner.blind,
+    `SymmetryOrder.Kasner.record,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.Powers.moment]
+  checkLinks c details `SymmetryOrder.Kasner.single #[
+    `SymmetryOrder.Kasner.decoded,
+    `SymmetryOrder.Kasner.separate,
+    `SymmetryOrder.Kasner.Powers.det_injective,
+    `SymmetryOrder.Kasner.Powers.value,
+    `SymmetryOrder.Kasner.Powers.difference,
+    `SymmetryOrder.Kasner.Powers.moment,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Directional.Axes.calibrated]
+  checkLinks c details `SymmetryOrder.Kasner.calibrated_forecast #[
+    `SymmetryOrder.Kasner.forecast,
+    `SymmetryOrder.Kasner.exact_reading,
+    `SymmetryOrder.Kasner.decoded,
+    `SymmetryOrder.Kasner.inverse,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.Powers.measurement,
+    `SymmetryOrder.Kasner.reading,
+    `SymmetryOrder.Kasner.entire,
+    `SymmetryOrder.Kasner.variation,
+    `SymmetryOrder.Kasner.Surface.calibrated,
+    `SymmetryOrder.Rate.Directions.Tests.resolve]
+  checkLinks c details `SymmetryOrder.Kasner.Graph.covers #[
+    `SymmetryOrder.Kasner.Graph.dv,
+    `SymmetryOrder.Kasner.Graph.start,
+    `SymmetryOrder.Kasner.Graph.last]
+  checkLinks c details `SymmetryOrder.Kasner.Surface.metric #[
+    `SymmetryOrder.Kasner.Surface.tilt_sq,
+    `SymmetryOrder.Kasner.Leaf.square,
+    `SymmetryOrder.Kasner.Surface.ynn]
+  checkLinks c details `SymmetryOrder.Kasner.Surface.spatial #[
+    `SymmetryOrder.Kasner.Frame.sections]
+  checkLinks c details `SymmetryOrder.Kasner.Surface.calibrated #[
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Rate.Directions.Tests.polar,
+    `SymmetryOrder.Rate.Directions.Tests.flat,
+    `SymmetryOrder.Rate.Directions.determinant]
+  checkLinks c details `SymmetryOrder.Kasner.entire #[
+    `SymmetryOrder.Kasner.Surface.calibrated,
+    `SymmetryOrder.Kasner.Surface.local_weight,
+    `SymmetryOrder.Kasner.Surface.tilt_sq,
+    `SymmetryOrder.Kasner.normalize,
+    `SymmetryOrder.Kasner.Leaf.combine,
+    `SymmetryOrder.Kasner.Leaf.mult,
+    `SymmetryOrder.Kasner.Leaf.dc]
+  checkLinks c details `SymmetryOrder.Kasner.variation #[
+    `SymmetryOrder.Kasner.endpoint,
+    `SymmetryOrder.Kasner.descends,
+    `SymmetryOrder.Kasner.returns,
+    `SymmetryOrder.Kasner.ordered,
+    `SymmetryOrder.Kasner.growth,
+    `SymmetryOrder.Kasner.Leaf.ym,
+    `SymmetryOrder.Kasner.Graph.rise,
+    `SymmetryOrder.Kasner.Graph.fall,
+    `SymmetryOrder.Rate.rising,
+    `SymmetryOrder.Rate.falling,
+    `SymmetryOrder.Rate.glue]
+
+def checkKasner1 (c : Corpus) (details : Bool) : IO Unit := do
+  checkLinks c details `SymmetryOrder.Kasner.reading #[
+    `SymmetryOrder.Kasner.entire,
+    `SymmetryOrder.Kasner.Surface.calibrated,
+    `SymmetryOrder.Kasner.variation,
+    `SymmetryOrder.Kasner.gain_pos,
+    `SymmetryOrder.Kasner.Leaf.bp,
+    `SymmetryOrder.Kasner.Leaf.jpos]
+  checkLinks c details `SymmetryOrder.Kasner.Leaf.tangent #[
+    `SymmetryOrder.Kasner.Leaf.power,
+    `SymmetryOrder.Kasner.Leaf.support,
+    `SymmetryOrder.Kasner.Leaf.estimate,
+    `SymmetryOrder.Kasner.Leaf.lam,
+    `SymmetryOrder.Kasner.Leaf.compare,
+    `SymmetryOrder.Kasner.Leaf.square]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.bound #[
+    `SymmetryOrder.Kasner.Powers.lower,
+    `SymmetryOrder.Kasner.Powers.upper,
+    `SymmetryOrder.Kasner.Powers.formula,
+    `SymmetryOrder.Kasner.Powers.normalized,
+    `SymmetryOrder.Kasner.Powers.scale_factor,
+    `SymmetryOrder.Kasner.Powers.positive_energy,
+    `SymmetryOrder.Kasner.ratio_bound,
+    `SymmetryOrder.Kasner.Leaf.aratio,
+    `SymmetryOrder.Kasner.Leaf.bratio,
+    `SymmetryOrder.Kasner.Leaf.tangent]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.decreasing #[
+    `SymmetryOrder.Kasner.Powers.decay_pos,
+    `SymmetryOrder.Kasner.Powers.positive_energy,
+    `SymmetryOrder.Kasner.Powers.upper,
+    `SymmetryOrder.Kasner.ratio_bound,
+    `SymmetryOrder.Kasner.Leaf.slope_drop,
+    `SymmetryOrder.Kasner.Leaf.tangent]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.early_limit #[
+    `SymmetryOrder.Kasner.Powers.near,
+    `SymmetryOrder.Kasner.Powers.small_angle,
+    `SymmetryOrder.Kasner.Powers.times,
+    `SymmetryOrder.Kasner.Powers.formula,
+    `SymmetryOrder.Kasner.Leaf.small_a,
+    `SymmetryOrder.Kasner.Leaf.small_b,
+    `SymmetryOrder.Kasner.Leaf.jzero,
+    `SymmetryOrder.Kasner.Leaf.tangent]
+  checkLinks c details `SymmetryOrder.Kasner.Powers.late_limit #[
+    `SymmetryOrder.Kasner.Powers.far,
+    `SymmetryOrder.Kasner.Powers.law_factor,
+    `SymmetryOrder.Kasner.Powers.formula,
+    `SymmetryOrder.Kasner.Powers.aspect_limit,
+    `SymmetryOrder.Kasner.Leaf.large_a,
+    `SymmetryOrder.Kasner.Leaf.large_b,
+    `SymmetryOrder.Kasner.Leaf.mean_abs]
+  checkLinks c details `SymmetryOrder.Kasner.all_times #[
+    `SymmetryOrder.Kasner.Powers.vacuum,
+    `SymmetryOrder.Kasner.Powers.positive_energy,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.coincide,
+    `SymmetryOrder.Kasner.blind,
+    `SymmetryOrder.Kasner.record,
+    `SymmetryOrder.Kasner.unbounded,
+    `SymmetryOrder.Kasner.gap,
+    `SymmetryOrder.Kasner.shrink,
+    `SymmetryOrder.Kasner.reference]
+  checkLinks c details `SymmetryOrder.Kasner.no_factor #[
+    `SymmetryOrder.Kasner.coincide,
+    `SymmetryOrder.Kasner.blind,
+    `SymmetryOrder.Kasner.unbounded,
+    `SymmetryOrder.Kasner.gap,
+    `SymmetryOrder.Kasner.shrink,
+    `SymmetryOrder.Kasner.reference,
+    `SymmetryOrder.Kasner.coefficient]
+  checkLinks c details `SymmetryOrder.Kasner.Noise.uniform #[
+    `SymmetryOrder.Kasner.Noise.determinant_bound,
+    `SymmetryOrder.Kasner.Noise.loss,
+    `SymmetryOrder.Kasner.Noise.bound,
+    `SymmetryOrder.Kasner.Powers.moment,
+    `SymmetryOrder.Directional.Axes.nn]
+  checkLinks c details `SymmetryOrder.Kasner.Noise.indistinguishable #[
+    `SymmetryOrder.Kasner.Noise.close,
+    `SymmetryOrder.Kasner.Noise.fit_test,
+    `SymmetryOrder.Kasner.Noise.uniform,
+    `SymmetryOrder.Kasner.Noise.determinant_bound,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.record,
+    `SymmetryOrder.Kasner.shrink,
+    `SymmetryOrder.Kasner.Powers.positive_energy]
+  checkLinks c details `SymmetryOrder.Kasner.Noise.controls #[
+    `SymmetryOrder.Kasner.Noise.unsquare,
+    `SymmetryOrder.Kasner.Noise.envelope,
+    `SymmetryOrder.Kasner.Noise.increments,
+    `SymmetryOrder.Kasner.Noise.coordinates,
+    `SymmetryOrder.Kasner.Noise.below,
+    `SymmetryOrder.Kasner.Noise.base]
+  checkLinks c details `SymmetryOrder.Kasner.Noise.upper #[
+    `SymmetryOrder.Kasner.Noise.diameter,
+    `SymmetryOrder.Kasner.Noise.unit_gain,
+    `SymmetryOrder.Kasner.Noise.from_gain,
+    `SymmetryOrder.Kasner.Noise.modulus,
+    `SymmetryOrder.Kasner.Noise.express,
+    `SymmetryOrder.Kasner.Noise.controls,
+    `SymmetryOrder.Kasner.Noise.range,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.record]
+  checkLinks c details `SymmetryOrder.Kasner.Noise.unavoidable #[
+    `SymmetryOrder.Kasner.Noise.separation,
+    `SymmetryOrder.Kasner.Noise.lower,
+    `SymmetryOrder.Kasner.Noise.fit_test,
+    `SymmetryOrder.Kasner.Noise.uniform,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.shrink,
+    `SymmetryOrder.Kasner.coefficient]
+  checkLinks c details `SymmetryOrder.Kasner.full #[
+    `SymmetryOrder.Kasner.Powers.vacuum,
+    `SymmetryOrder.Kasner.Frame.contract,
+    `SymmetryOrder.Kasner.transfer,
+    `SymmetryOrder.Kasner.detects,
+    `SymmetryOrder.Kasner.Powers.det_injective,
+    `SymmetryOrder.Directional.View.determines,
+    `SymmetryOrder.Directional.View.equal,
+    `SymmetryOrder.Kasner.Powers.moment,
+    `SymmetryOrder.Kasner.exact_reading,
+    `SymmetryOrder.Kasner.decoded,
+    `SymmetryOrder.Kasner.calibrated_forecast,
+    `SymmetryOrder.Kasner.Powers.measurement,
+    `SymmetryOrder.Kasner.reading,
+    `SymmetryOrder.Kasner.entire,
+    `SymmetryOrder.Kasner.Surface.calibrated,
+    `SymmetryOrder.Rate.Directions.Tests.resolve,
+    `SymmetryOrder.Kasner.variation,
+    `SymmetryOrder.Kasner.Powers.decreasing,
+    `SymmetryOrder.Kasner.Powers.early_limit,
+    `SymmetryOrder.Kasner.Powers.late_limit]
+
 /-- Keep observations, calibration and energy as separate definitions.
 These are syntactic regression checks on reachability, not a proof of
 statistical independence or of any interpretation of an instrument. -/
@@ -3152,7 +3398,172 @@ def checkSeparation (c : Corpus) : IO Unit := do
       `SymmetryOrder.Directional.Berger.Trace.total,
       `SymmetryOrder.Directional.Berger.Trace.invert,
       `SymmetryOrder.Directional.Hopf.energy,
-      `SymmetryOrder.Directional.Taub.at_origin])]
+      `SymmetryOrder.Directional.Taub.at_origin]),
+    (`SymmetryOrder.Kasner.Spectrum.report, #[
+      `SymmetryOrder.Kasner.Spectrum.recover,
+      `SymmetryOrder.Kasner.Spectrum.mean,
+      `SymmetryOrder.Kasner.Spectrum.cubic,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.Surface.curv]),
+    (`SymmetryOrder.Kasner.Spectrum.recover, #[
+      `SymmetryOrder.Kasner.Spectrum.report,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.Surface.curv,
+      `SymmetryOrder.Kasner.measured]),
+    (`SymmetryOrder.Kasner.Spectrum.characteristic, #[
+      `SymmetryOrder.Kasner.Spectrum.orientation,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.reading,
+      `SymmetryOrder.Rate.Directions.Tests.resolve]),
+    (`SymmetryOrder.Kasner.ruler, #[
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.decode,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Rate.Directions.Tests.resolve]),
+    (`SymmetryOrder.Kasner.Powers.ric, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.reading,
+      `SymmetryOrder.Directional.View.history]),
+    (`SymmetryOrder.Kasner.apparatus, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.saved,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.decode,
+      `SymmetryOrder.Kasner.forecast]),
+    (`SymmetryOrder.Kasner.saved, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.Noise.estimate,
+      `SymmetryOrder.Kasner.decode]),
+    (`SymmetryOrder.Kasner.transfer, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.Noise.estimate,
+      `SymmetryOrder.Kasner.inverse,
+      `SymmetryOrder.Kasner.forecast]),
+    (`SymmetryOrder.Kasner.Powers.probe, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.decode,
+      `SymmetryOrder.Kasner.Surface.curv,
+      `SymmetryOrder.Kasner.Powers.det,
+      `SymmetryOrder.Kasner.Powers.moment]),
+    (`SymmetryOrder.Kasner.signal, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.saved,
+      `SymmetryOrder.Kasner.decode,
+      `SymmetryOrder.Kasner.forecast,
+      `SymmetryOrder.Kasner.Surface.curv]),
+    (`SymmetryOrder.Kasner.data, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.calibrated_forecast,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.Noise.estimate]),
+    (`SymmetryOrder.Kasner.decode, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.saved]),
+    (`SymmetryOrder.Kasner.recover, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.saved,
+      `SymmetryOrder.Kasner.Powers.measurement]),
+    (`SymmetryOrder.Kasner.single, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.predict,
+      `SymmetryOrder.Kasner.inverse,
+      `SymmetryOrder.Rate.Directions.Tests.resolve]),
+    (`SymmetryOrder.Kasner.Graph.lift, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.profile,
+      `SymmetryOrder.Kasner.change,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.recover]),
+    (`SymmetryOrder.Kasner.Surface.radius, #[
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.Surface.curv,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.variation]),
+    (`SymmetryOrder.Kasner.Surface.evaluate, #[
+      `SymmetryOrder.Kasner.Surface.curv,
+      `SymmetryOrder.Kasner.profile,
+      `SymmetryOrder.Kasner.law,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.recover]),
+    (`SymmetryOrder.Kasner.measured, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.profile,
+      `SymmetryOrder.Kasner.law,
+      `SymmetryOrder.Kasner.change,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.recover]),
+    (`SymmetryOrder.Kasner.variation, #[
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.inverse]),
+    (`SymmetryOrder.Kasner.Leaf.tangent, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.profile,
+      `SymmetryOrder.Kasner.variation,
+      `SymmetryOrder.Kasner.Powers.bound]),
+    (`SymmetryOrder.Kasner.Powers.energy, #[
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.saved,
+      `SymmetryOrder.Kasner.transfer,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.predict,
+      `SymmetryOrder.Kasner.Noise.estimate]),
+    (`SymmetryOrder.Kasner.coincide, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.no_factor,
+      `SymmetryOrder.Kasner.shrink]),
+    (`SymmetryOrder.Kasner.Noise.baseline, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.powers,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.Noise.estimate]),
+    (`SymmetryOrder.Kasner.Noise.uniform, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.recover,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.Noise.estimate]),
+    (`SymmetryOrder.Kasner.Noise.controls, #[
+      `SymmetryOrder.Kasner.Powers.energy,
+      `SymmetryOrder.Kasner.measured,
+      `SymmetryOrder.Kasner.signal,
+      `SymmetryOrder.Kasner.Noise.estimate]),
+    (`SymmetryOrder.Kasner.Noise.estimate, #[
+      `SymmetryOrder.Kasner.Noise.separation,
+      `SymmetryOrder.Kasner.Noise.upper,
+      `SymmetryOrder.Kasner.Noise.unavoidable,
+      `SymmetryOrder.Kasner.Noise.fit_test,
+      `SymmetryOrder.Kasner.Noise.lower]),
+    (`SymmetryOrder.Kasner.Noise.unavoidable, #[
+      `SymmetryOrder.Kasner.Noise.estimate,
+      `SymmetryOrder.Kasner.Noise.chooseAt,
+      `SymmetryOrder.Kasner.Noise.upper,
+      `SymmetryOrder.Kasner.Noise.controls])]
   for (root, blocked) in blocks do
     let seen ← closure c root
     for n in blocked do
@@ -3220,6 +3631,8 @@ def run (details : Bool) : IO Unit := do
   checkDirectional3 c details
   checkDirectional4 c details
   checkDirectional5 c details
+  checkKasner0 c details
+  checkKasner1 c details
   checkSeparation c
   if copies > 0 then
     IO.println s!"Identical upstream theorems replayed with fresh names: {copies}"
