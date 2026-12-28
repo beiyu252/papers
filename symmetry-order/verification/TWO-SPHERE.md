@@ -1,6 +1,6 @@
 # 用两个外部球面分别检验称序和与引力质量
 
-[English](TWO-SPHERE.en.md) · [Lean 证明](TwoSphere.lean) · [接收程序](two_sphere.py) · [检验程序](check_two_sphere.py) · [运行记录](TWO-SPHERE.txt)
+[English](TWO-SPHERE.en.md) · [离线交互图](two-sphere.html) · [Lean 证明](TwoSphere.lean) · [接收程序](two_sphere.py) · [检验程序](check_two_sphere.py) · [运行记录](TWO-SPHERE.txt)
 
 **问题。** 附录 F.86 的接收者只收一个对称收益，要用到以前存下的称序和。如果解码后总量改变，究竟是质量变了，还是参照失效了？在同一时刻再测一个球面，就能独立恢复这两个量。旧参照仅用于事后比较。
 
@@ -63,6 +63,8 @@ python check_two_sphere.py --lean
 | 两个区间 | $[2588061/5191000,1/2]$ | $[6400/46719,1255/8964]$ | $49/100$ 不相容 |
 
 第一行可由表面半径 $4\sqrt5/9$、紧致度 $2GM/R_*=3/4$ 的均匀密度恒星的外部给出。将第三个收益改为 $1/4$ 就无法通过检验。在膨胀尘埃球上，[`available`](TwoSphere.lean#L455) 和 [`expanding`](TwoSphere.lean#L444) 证明每一正时刻都能再选外部球面，读出 $1024/(30375G)$。独立测试直接用式（577）的速率生成数据，另以直线交点枚举法核对 512 组三球区间。
+
+下载并用浏览器打开 [two-sphere.html](two-sphere.html)。横坐标为几何信号，纵坐标为称序和。输入上下界后，深色交集给出共同解。页面以大整数分数判定相容性，质量区间的无理端点向外舍入至二进制小数点后 64 位。图形和概览使用近似值。另可在本目录运行 `node check_spheres.mjs`，让 [Node.js 检查程序](check_spheres.mjs)逐项比对本页与 Python 接收程序的 1,296 组结果，含 504 组不相容输入。
 
 ## 验证范围
 

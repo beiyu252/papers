@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两球测量 · Two exterior spheres</title>
+<style>
+:root{--ink:#132e40;--muted:#41586a;--line:#c8d5d9;--teal:#006459;--blue:#2d589f;--rust:#a34419;--wash:#e1f1ec;--red:#972f20;--paper:#fff;--panel:#f3f6f6;font:16px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--panel)}
+*{box-sizing:border-box}
+body,h1,h2,p,fieldset,legend{margin:0}
+body{border-top:5px solid var(--teal)}
+main{width:min(1210px,100%);margin:auto;padding:22px 30px 32px}
+header,.row,.end,.legend{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+.kicker{font-size:.81rem;font-weight:750;letter-spacing:.08em;color:var(--teal)}
+h1{font-size:clamp(25px,3vw,38px);font-weight:700;line-height:1.3;letter-spacing:-.025em;margin:20px 0 8px}
+h2{font-size:1.05rem;line-height:1.44}
+p{max-width:83ch;color:var(--muted)}
+.lead{font-size:.96rem;max-width:100ch}
+button,input,summary{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button,input{border:1px solid #aabad1;border-radius:6px;background:#fff}
+button{padding:.45rem .79rem;font-weight:640;font-size:.9rem;line-height:1.45}
+button:hover{background:#eef7f6;border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #1678b2;outline-offset:3px}
+input{font-variant-numeric:tabular-nums;width:100%;min-width:0;padding:.55rem .5rem;text-align:right}
+input:focus{border-color:var(--teal)}
+#examples{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.layout{display:grid;grid-template-columns:minmax(325px,.85fr) minmax(380px,1.42fr);gap:18px;align-items:start}
+.left{display:grid;gap:18px}
+article,section,details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.hint{font-size:.86rem;color:var(--muted);margin:6px 0 12px}
+.cols,.fields{display:grid;grid-template-columns:1.2em minmax(0,1fr) repeat(2,minmax(0,1.1fr));gap:9px;align-items:center;margin:9px 0}
+.cols{font-size:.78rem;color:var(--muted);text-align:right}
+.a,.b,.c{font-weight:740}
+.a{color:var(--teal)}.b{color:var(--blue)}.c{color:var(--rust)}
+.tertiary{font-size:.84rem;color:var(--teal);background:none;border:none;padding:6px 2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 2px;padding-top:14px;border-top:1px solid var(--line)}
+label{font-size:.85rem;font-weight:580}
+label input{margin-top:5px;font-size:1rem;font-weight:400}
+#retest{padding:9px 12px;border-radius:6px;color:var(--teal);background:var(--wash);font-size:.89rem;font-weight:650;margin-top:14px}
+#retest.no{color:var(--red);background:#fff1e9}
+#retest.idle{color:var(--muted);background:var(--panel)}
+#reference p{margin-top:8px;font-size:.87rem}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:1.18rem;text-align:center;color:var(--ink)}
+#status{font-size:.83rem;color:var(--teal);font-weight:720;text-align:right}
+#status.error{color:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+.metric{padding:12px 14px;background:var(--panel);border-radius:7px;min-width:0}
+.metric span{display:block;color:var(--muted);font-size:.78rem;font-weight:610}
+.metric strong{display:block;font-weight:680;line-height:1.35;font-variant-numeric:tabular-nums;font-size:clamp(16px,1.55vw,22px);margin-top:4px;overflow-wrap:anywhere}
+.metric:first-child{background:var(--wash)}
+#message{font-weight:550;font-size:.93rem;white-space:normal;margin:12px 0 6px;overflow-wrap:anywhere}
+#message.error{color:var(--red);padding:15px;background:#fff1e9;border-radius:6px}
+.legend{font-size:.79rem;flex-wrap:wrap;justify-content:flex-start;gap:8px 18px;margin-left:6px}
+.legend>span:before{content:"";display:inline-block;vertical-align:middle;width:17px;height:3px;background:currentColor;margin-right:5px}
+.legend>span.saved:before{height:0;border-top:2px dashed #a34419;background:none}.legend>span:last-child:before{height:9px;width:9px;border-radius:50%}
+.tiny{font-size:.82rem;font-weight:580;margin:0 0 4px;padding:4px 10px}
+#chartBar{display:flex;justify-content:flex-end}
+#rows input{ text-overflow:ellipsis }
+#rows input:focus{text-overflow:clip}
+#values{overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:13px system-ui,"Segoe UI",sans-serif;fill:var(--muted)}
+details{margin-top:16px;font-size:.94rem}
+summary{font-weight:680}
+details p{margin-top:10px;max-width:95ch}
+details table{margin:14px 0 8px;width:100%;table-layout:fixed;border-collapse:collapse;font-size:.92rem}
+td,th{padding:7px 10px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+th{width:27%;padding-left:0}td{font-family:Consolas,monospace}
+.end{font-size:.8rem;flex-wrap:wrap;color:var(--muted);margin-top:19px;letter-spacing:.01em}
+[hidden]{display:none!important}
+@media(max-width:860px){main{padding:16px}.layout{grid-template-columns:minmax(0,1fr)}.left{display:contents}#reference{order:3}#chart{max-width:680px;margin:auto}}
+@media(max-width:520px){main{padding:14px 10px}article,section,details{padding:14px}#examples{gap:6px;margin:16px 0}button{padding:6px 9px;font-size:.84rem}.cols,.fields{gap:6px}.metric{padding:10px}.metric strong{font-size:1rem}.legend{font-size:.75rem;gap:6px 11px}.row{align-items:baseline}.kicker{letter-spacing:.025em}svg text{font-size:16px}}
+@media(max-width:390px){.metric strong{font-size:.94rem}.kicker{font-size:.71rem}.pair{gap:7px}.metric span{font-size:.74rem}h2{font-size:1rem}#language{flex-shrink:0}}
+@media print{#examples,button{display:none}body{background:white}main{padding:0}.layout{grid-template-columns:2fr 3fr}article,section,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="kicker" data-t="label"></span><button id="language" type="button">English</button></header>
+<h1 data-t="title"></h1><p class="lead" data-t="lead"></p>
+<nav id="examples"></nav>
+<div class="layout">
+<div class="left">
+<section id="inputs">
+<h2 data-t="data"></h2><p class="hint" data-t="hint"></p>
+<div class="cols"><i></i><span data-t="radius"></span><span data-t="lo"></span><span data-t="hi"></span></div>
+<div id="rows"></div>
+<button id="extra" type="button" class="tertiary"></button>
+<div class="pair">
+<label><span data-t="G"></span><input type="text" id="G" maxlength="120" value="1" spellcheck="false" autocomplete="off"></label>
+<label><span data-t="old"></span><input type="text" id="old" maxlength="120" value="1/3" spellcheck="false" autocomplete="off"></label>
+</div>
+<div id="retest" aria-live="polite"></div>
+</section>
+<section id="reference">
+<h2 data-t="read"></h2>
+<p data-t="why"></p>
+<p class="formula">I = S (1 + k/R⁶)</p>
+<p class="formula">k = 36 G² E² / 5</p>
+<p data-t="assume"></p>
+</section>
+</div>
+<article aria-labelledby="heading">
+<div class="row"><h2 id="heading" data-t="results"></h2><span id="status" role="status"></span></div>
+<div class="metrics" id="results"></div>
+<p id="message" aria-live="polite"></p>
+<div id="chart">
+<div id="chartBar"><button id="zoom" class="tiny" type="button"></button></div>
+<svg id="plot" role="img"></svg>
+<div class="legend" id="legend"></div>
+<p class="hint" id="note"></p>
+</div>
+</article>
+</div>
+<details id="exact"><summary data-t="more"></summary><table id="table"></table><p id="values"></p><p data-t="scope"></p></details>
+<div class="end"><span data-t="footer"></span><span>F.86–87 · (572)–(575) · Lean 4.24.0</span></div>
+<noscript>请启用 JavaScript。 Please enable JavaScript.</noscript>
+</main>
+<script id="math">
+
+// Only the plot uses binary floating-point coordinates.
+// Exact arithmetic for interval cuts and square-root enclosures.
+const abs = x => x < 0n ? -x : x;
+function gcd(x, y) {
+  x = abs(x); y = abs(y);
+  while (y) [x,y] = [y,x%y];
+  return x;
+}
+function isqrt(a) {
+  if (a < 0n) throw Error('invalid');
+  if (a < 2n) return a;
+  let x = 1n << BigInt((a.toString(2).length+1) >> 1);
+  for (;;) {
+    const y = (x+a/x)>>1n;
+    if (y >= x) return x;
+    x = y;
+  }
+}
+class Rat {
+  constructor(n,d=1n) {
+    if (!d) throw Error('invalid');
+    if (d<0n) {n=-n;d=-d}
+    const g=gcd(n,d);
+    this.n=n/g;this.d=d/g;
+  }
+  static parse(value) {
+    const s=String(value).trim();
+    if (!s || s.length>120) throw Error('invalid');
+    if (/^[-+]?\d+\/\d+$/.test(s)) {
+      const [n,d]=s.split('/'); return new Rat(BigInt(n),BigInt(d));
+    }
+    const m=/^([+-]?)(\d*)(?:\.(\d*))?(?:[Ee]([+-]?\d{1,3}))?$/.exec(s);
+    if (!m || !(m[2]||m[3])) throw Error('invalid');
+    const places=(m[3]||'').length-Number(m[4]||0);
+    if (Math.abs(places)>128) throw Error('invalid');
+    const v=BigInt(m[2]+(m[3]||''))*(m[1]==='-'?-1n:1n);
+    return places>=0?new Rat(v,10n**BigInt(places)):new Rat(v*10n**BigInt(-places));
+  }
+  add(b){return new Rat(this.n*b.d+this.d*b.n,this.d*b.d)}
+  sub(b){return new Rat(this.n*b.d-this.d*b.n,this.d*b.d)}
+  mul(b){return new Rat(this.n*b.n,this.d*b.d)}
+  div(b){return new Rat(this.n*b.d,this.d*b.n)}
+  pow(p){return new Rat(this.n**p,this.d**p)}
+  lt(b){return this.n*b.d<b.n*this.d}
+  eq(b){return this.n===b.n&&this.d===b.d}
+  toString(){return this.d===1n?String(this.n):this.n+'/'+this.d}
+  near(){
+    const p=abs(this.n).toString(),q=this.d.toString();
+    const a=p.slice(0,16),b=q.slice(0,16);
+    return (this.n<0n?-1:1)*(Number(a)/Number(b))*10**(p.length-a.length-q.length+b.length);
+  }
+}
+const R=Rat.parse,Z=R('0'),ONE=R('1'),CAP=R('1/2');
+const mn=(a,b)=>a.lt(b)?a:b, mx=(a,b)=>b.lt(a)?a:b;
+function root(q,upper,bits) {
+  const n=isqrt(q.n),d=isqrt(q.d);
+  if (n*n===q.n && d*d===q.d) return new Rat(n,d);
+  const scale=1n<<BigInt(bits),x=isqrt(q.n*scale*scale/q.d);
+  const e=new Rat(upper?x+1n:x,scale);
+  if (upper?q.lt(e.pow(2n)):e.pow(2n).lt(q)) return e;
+  throw Error('invalid');
+}
+function interval(e,k) {
+  const m=ONE.add(k.div(e.x));
+  return [e.a.mul(m),e.b.mul(m)];
+}
+function model(rows,g,stored,bits=64) {
+  const G=R(g),old=String(stored??'').trim()?R(stored):null;
+  if (!Z.lt(G)) throw Error('badG');
+  if (old&&(old.lt(Z)||CAP.lt(old))) throw Error('badOld');
+  const B=rows.map(([r,s,t])=>{
+    const a=R(s),b=R(String(t??'').trim()||s),radius=R(r);
+    if(!Z.lt(radius)) throw Error('badR');
+    if(a.lt(Z)||b.lt(a)||CAP.lt(b)) throw Error('badBand');
+    if(a.eq(Z)&&Z.lt(b)) throw Error('openDark');
+    return {radius,a,b,x:radius.pow(6n)};
+  });
+  if(B.length<2||new Set(B.map(p=>String(p.radius))).size!==B.length) throw Error('repeat');
+  const blank=B.filter(e=>e.a.eq(Z)).length;
+  if(blank&&blank!==B.length) throw Error('mixed');
+  if(blank) return {B,G,old,state:'dark',I:[Z,Z],K:null,Q:null,M:null,test:old?old.eq(Z):null};
+  let low=Z,high=B.map(e=>e.x.mul(CAP.div(e.a).sub(ONE))).reduce(mn);
+  for(const e of B) for(const f of B) {
+    const c=e.a.div(e.x).sub(f.b.div(f.x)),d=f.b.sub(e.a);
+    if(Z.lt(c)) high=mn(high,d.div(c));
+    else if(c.lt(Z)) low=mx(low,d.div(c));
+    else if(d.lt(Z)) throw Error('empty');
+  }
+  if(high.lt(low)) throw Error('empty');
+  function section(k) {
+    const A=B.map(e=>interval(e,k));
+    return [A.map(p=>p[0]).reduce(mx),A.map(p=>p[1]).reduce(mn,CAP)];
+  }
+  const K=[low,high],I=[section(low)[0],section(high)[1]];
+  for(const j of [0,1]) for(const e of B) {
+    const y=I[j].div(ONE.add(K[j].div(e.x)));
+    if (y.lt(e.a)||e.b.lt(y)||CAP.lt(I[j])) throw Error('invalid');
+  }
+  const Q=K.map(k=>R('5/36').mul(k).div(G.pow(2n)));
+  const M=Q.map((q,j)=>root(q,j,bits));
+  const test=old?!old.lt(I[0])&&!I[1].lt(old):null;
+  const state=low.eq(high)&&I[0].eq(I[1])?'unique':'bounded';
+  return {B,G,old,state,I,K,Q,M,test,section};
+}
+
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const words={
+ label:['称序守恒  /  引力质量','SYMMETRY & ORDER  /  GRAVITY'],
+ title:['用两个球面检验旧参照','Testing a stored reference on two spheres'],
+ lead:['在同一时刻测两个外部球面的对称收益。用它们求出当前称序和与球对称质量，再检验过去存下的参照是否仍然可用。','Measure symmetry gains on two exterior spheres at one instant. Recover the current sum and spherical mass, then test whether a stored reference still fits.'],
+ data:['测量数据','Observations'],
+ radius:['面积半径 R','Radius R'],
+ lo:['收益 S 或下界','S or lower'],
+ hi:['上界（可空）','Upper, if any'],
+ hint:['可输入分数及小数。精确读数留空上界。','Use integers, decimals or fractions. Leave the upper field empty for an exact gain.'],
+ G:['引力常数 G','Gravitational constant G'],
+ old:['旧参照（可空）','Old sum, optional'],
+ read:['怎样读图','Reading the plot'],
+ why:['每个球面给出一条直线，表示观测允许的信号 k 与当前称序和 I。若收益有误差，直线变成带。寻找所有球面在归一化上限以内的共同部分。','Each line shows the signals k and current sums I allowed by one reading. Uncertain gains produce bands. Find their common part at or below the normalization cap.'],
+ assume:['面积半径已知，采用论文的固定单位。要求同一切片、同一制备对、同一球对称真空外部，以及定理 177 的正规中心和物质条件。计算无法替代对这些条件的检验。','Use exact areal radii in the fixed units of the paper. Both readings require the same slice, preparations and spherical vacuum exterior, with the centre and source conditions of Theorem 177. Check these hypotheses separately.'],
+ results:['反推结果','Reconstruction'],
+ unique:['唯一解','Unique solution'],
+ bounded:['有界区间','Bounded range'],
+ dark:['无判别信号','Dark experiment'],
+ unknown:['未确定','Undetermined'],
+ empty:['这些读数在同一个归一化实验中没有共同解。请检查球面、制备、单位和误差范围。','There is no common solution in one normalized experiment. Check the spheres, preparations, units and error bounds.'],
+ badG:['引力常数须严格为正。','G must be strictly positive.'],
+ badOld:['旧参照应在 0 与 1/2 之间，或留空。','Use an old sum between 0 and 1/2, or leave it blank.'],
+ badR:['面积半径必须严格为正。','Every areal radius must be positive.'],
+ badBand:['收益须在 0 与 1/2 之间，上界不能低于下界。','Use gains in [0, 1/2] with upper bound at least as large as the lower bound.'],
+ openDark:['此工具要求严格正的区间下界。含零且宽度非零的区间可能留下无穷上界。','This receiver requires positive lower bounds for nontrivial intervals. A band reaching zero can leave mass unbounded.'],
+ repeat:['至少需要两个不同的正半径，每个只输入一次。','Use at least two distinct positive radii, each once.'],
+ mixed:['同一制备对不能同时给出零和正的外部收益。','One preparation pair cannot give both zero and positive exterior gains.'],
+ invalid:['请补全读数。可用 1/4 或 0.25 等写法，每项至多 120 个字符，小数位移至多 128 位。','Complete the readings with values such as 1/4 or 0.25. Use at most 120 characters per input and decimal shifts up to 128 places.'],
+ rejected:['数据不相容','Incompatible'],
+ badData:['请检查输入','Check input'],
+ add:['＋ 增加第三个球面','＋ Add a third sphere'],
+ remove:['− 移除第三个球面','− Remove third sphere'],
+ current:['当前称序和 I','Current sum I'],
+ mass:['球对称质量 E','Spherical mass E'],
+ mass2:['质量平方 E²','Squared mass E²'],
+ signal:['几何信号 k','Geometric signal k'],
+ only0:['所有允许的解都给出零质量。正且相同的精确收益可以分辨零质量。','Every allowed solution gives zero mass. Equal positive exact gains can resolve zero mass.'],
+ can0:['零与正质量都符合这些读数。提高收益精度或加测一个球面有助于缩小范围。','Both zero and positive mass fit. Better precision or another sphere can narrow the range.'],
+ positive:['这些数据排除了零质量。取正号的依据是正规中心与源符号条件。','The data exclude zero mass. The centre and source sign tests justify taking the positive root.'],
+ noMass:['所有收益都为零。可知当前称序和为零，任意非负质量都相容。','All gains vanish. The present sum is zero and every nonnegative mass is compatible.'],
+ fine:['旧参照与当前读数相容。','The stored sum is compatible.'],
+ stale:['旧参照与当前读数不相容。','The stored sum is incompatible.'],
+ none:['未检验旧参照。','Stored sum untested.'],
+ compare:['旧参照不参与质量计算。','The old sum is excluded from reconstruction.'],
+ saved:['旧参照','Stored sum'],
+ zoom:['放大共同解','Zoom to the solution'],
+ reset:['查看全图','Show full plot'],
+ match:['共同解','Common solution'],
+ one:['球面','Sphere'],
+ horiz:['信号 k','Signal k'],
+ vert:['称序和 I','Sum I'],
+ cap:['上限 1/2','Cap 1/2'],
+ note:['横轴为信号 k，纵轴为当下称序和 I。灰区超过上限。图与概览为近似值，判定使用精确分数。','Horizontal axis k, vertical axis I. Grey marks values above the cap. Plot and summary use approximations. Decisions use exact fractions.'],
+ strict:['差异小于绘图精度，请展开下方精确数值。','The difference is below plot resolution. See the exact values below.'],
+ more:['精确结果与误差界','Exact results and error bounds'],
+ scope:['分别列出每个量的可能范围。区间不能任意交叉配对。若质量端点不是有理数，每端向外取整的误差小于 2⁻⁶⁴。测量区间是确定性误差界，未计半径误差。','The ranges are separate projections. Arbitrarily combined endpoints may fail. Irrational mass endpoints are rounded outwards by less than 2⁻⁶⁴ per end. These are deterministic bounds with no radius uncertainty.'],
+ footer:['第 5.2 版 · 离线计算 · 不发送读数','Version 5.2 · Offline · No data sent'],
+ options:['选取测量示例','Choose a measurement example']
+};
+let lang=location.hash==='#en'?1:0;
+const tr=k=>words[k][lang];
+const names=['A','B','C'];
+const samples=[
+  [['恒星精确值','Stellar example'],[['1','1/4'],['2','32/65']],'1/3'],
+  [['含误差','With errors'],[['1','.249','.251'],['2','.491','.494']],'.49'],
+  [['可能为零','Zero possible'],[['1','.20','.25'],['2','.25']],'1/4'],
+  [['膨胀尘埃球','Expanding dust'],[3,4,5].map(w=>{
+    const r=new Rat(8n*BigInt(w)**2n,15n),u=new Rat(2n,3n*BigInt(w)**3n);
+    return [String(r),String(CAP.div(ONE.add(R('9/5').mul(u.pow(4n)))))]}),'1/2'],
+  [['第三球冲突','Third sphere fails'],[['1','1/4'],['2','32/65'],['3','1/4']],'1/2'],
+  [['全暗','All dark'],[['1','0'],['2','0']],'0']
+];
+const palette=['#006459','#2d589f','#a34419'];
+const keys=['current','mass','signal','mass2'];
+function show(v,d=7) {
+  const n=v.near();
+  if(!n&&v.n!==0n||!Number.isFinite(n)) return String(v);
+  return String(Number(n.toPrecision(d)));
+}
+function label(a,pretty=false) {
+  if (!a) return tr('unknown');
+  const [x,y]=a.map(e=>pretty?show(e):String(e));
+  if(a[0].eq(a[1])) return x;
+  if(pretty&&x===y) return '≈ '+x;
+  return '['+x+', '+y+']';
+}
+function node(tag,value,cls) {
+  const n=document.createElement(tag);
+  if(value!==undefined) n.textContent=value;
+  if(cls)n.className=cls;
+  return n;
+}
+
+let zoomed=false;
+function plot(answer) {
+  el('zoom').textContent=tr(zoomed?'reset':'zoom');
+  el('zoom').setAttribute('aria-pressed',String(zoomed));
+  const {B,I,K,section}=answer;
+  const svg=el('plot'),compact=el('chart').clientWidth<475;
+  const width=compact?460:680,height=compact?340:330;
+  const pad=compact?95:99,end=width-26,top=36,base=height-54;
+  const nx=compact?3:4;
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  svg.setAttribute('aria-label',tr('note'));
+  const [l,h]=K.map(v=>v.near());
+  const [a,b]=I.map(v=>v.near());
+  const extent=h>0?h*1.24:Math.min(...B.map(e=>e.x.near()))*.33;
+  const slack=Math.max(.32*(h-l),extent*.035);
+  const start=zoomed?Math.max(0,l-slack):0;
+  const r=zoomed?h+slack:extent;
+  const slope=B.map(e=>[e.a.near(),e.b.near(),e.x.near()]);
+  const delta=Math.max(b-a,...slope.map(([v,z,x])=>Math.min(v*(r-start)/x,a*.75)));
+  const span=zoomed?Math.max(b-a,delta*.24,b*1e-7):Math.max(delta,b*.000001);
+  const vmin=Math.max(0,a-.92*span),vmax=b+.42*span;
+  const w=end-pad,t=base-top;
+  const X=k=>pad+(k-start)/(r-start)*w,Y=i=>base-(i-vmin)/(vmax-vmin)*t;
+  const narrow=(l!==h&&(h-l)/r<.001)||(!K[0].eq(K[1])&&l===h)||
+    (!I[0].eq(I[1])&&b-a<(vmax-vmin)/1000);
+  const points=slope.flatMap(([v,z,x])=>[v*(1+start/x),z*(1+start/x),v*(1+r/x),z*(1+r/x)]);
+  if (!(r>0 && vmax>vmin && a>0) || points.some(q=>!Number.isFinite(Y(q))) ||
+        !Number.isFinite(r) || (!K[1].eq(Z)&&h===0) || Math.max(...points)-Math.min(...points)<1e-13*(vmax-vmin)){
+    svg.replaceChildren(); svg.style.display='none';
+    el('legend').replaceChildren();el('note').textContent=tr('strict');return;
+  }
+  svg.style.display='block';
+  const n=v=>Number(v.toFixed(3));
+  const tick=(v,d=5)=>String(Number(v.toPrecision(d)));
+  const line=(x,y,u,v,c,stroke=1,extra='')=>'<line x1="'+n(x)+'" y1="'+n(y)+'" x2="'+n(u)+'" y2="'+n(v)+'" stroke="'+c+'" stroke-width="'+stroke+'" '+extra+'/>';
+  const text=(x,y,s,align='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+  let p='<defs><clipPath id="box"><rect x="'+pad+'" y="'+top+'" width="'+w+'" height="'+t+'"/></clipPath></defs>';
+  p+=text(pad,21,tr('vert'))+text(end,height-6,tr('horiz'),'end');
+  for(let i=0;i<=4;i++){
+    const y=top+i*t/4;
+    p+=line(pad,y,end,y,'#d5dfe0')+text(pad-10,y+5,tick(vmax-i*(vmax-vmin)/4,(vmax-vmin)/b<.001?8:5),'end');
+  }
+  for(let i=0;i<=nx;i++){
+    const x=pad+i*w/nx;
+    p+=line(x,top,x,base,'#dee6e6')+text(x,base+23,tick(start+i*(r-start)/nx,zoomed?4:3),i===nx?'end':'middle');
+  }
+  if(vmax>.5){
+    p+='<rect x="'+pad+'" y="'+top+'" width="'+w+'" height="'+n(Y(.5)-top)+'" fill="#e9eeef" opacity=".8"/>';
+    p+=line(pad,Y(.5),end,Y(.5),'#5b6a70',1.2,'stroke-dasharray="5 5"');
+    p+=text(end,21,tr('cap'),'end');
+  }
+  p+='<g clip-path="url(#box)">';
+  slope.forEach(([v,z,x],j)=>{
+    const color=palette[j];
+    const v0=Y(v*(1+start/x)),v1=Y(v*(1+r/x)),z0=Y(z*(1+start/x)),z1=Y(z*(1+r/x));
+    const trace=(y0,y1)=>line(pad,y0,end,y1,color,v===z?2.7:1.5,j===2?'stroke-dasharray="7 3"':'');
+    if (v!==z){
+      p+='<polygon points="'+[[pad,v0],[pad,z0],[end,z1],[end,v1]].map(([u,v])=>n(u)+','+n(v)).join(' ')+'" fill="'+color+'" fill-opacity=".17"/>';
+      p+=trace(z0,z1);
+    }
+    p+=trace(v0,v1);
+  });
+  const old=answer.old?.near(),showOld=old>=vmin&&old<=vmax;
+  if(showOld) p+=line(pad,Y(old),end,Y(old),'#a34419',1.7,'stroke-dasharray="7 6"');
+  // Include all breakpoints of the upper and lower envelopes.
+  const lines=[[CAP,Z],...B.flatMap(e=>[e.a,e.b].map(y=>[y,y.div(e.x)]))];
+  const ks=[...K];
+  lines.forEach(([c,s],i)=>{
+    for(const [d,u] of lines.slice(i+1)){
+      if(s.eq(u)) continue;
+      const k=d.sub(c).div(s.sub(u));
+      if(K[0].lt(k)&&k.lt(K[1])) ks.push(k);
+    }
+  });
+  ks.sort((a,b)=>a.lt(b)?-1:b.lt(a)?1:0);
+  const region=ks.map(k=>[X(k.near()),...section(k).map(v=>Y(v.near()))]);
+  const boundary=[...region.map(([x,y])=>[x,y]),...region.map(([x,,y])=>[x,y]).reverse()];
+  p+='<polygon points="'+boundary.map(([x,y])=>n(x)+','+n(y)).join(' ')+'" fill="#112e40" fill-opacity=".55" stroke="#112e40" stroke-width="2.3"/></g>';
+  for(const [k,i] of [[l,a],[h,b]]) {
+    p+=line(X(k),Y(i),X(k),base,'#132e40',1,'stroke-dasharray="3 4"');
+    p+='<circle cx="'+n(X(k))+'" cy="'+n(Y(i))+'" r="5.6" fill="#112e40" stroke="white" stroke-width="2"/>';
+  }
+  svg.innerHTML=p;
+  el('legend').replaceChildren(...B.map((_,j)=>node('span',tr('one')+' '+names[j],names[j].toLowerCase())),...(showOld?[node('span',tr('saved'),'c saved')]:[]),node('span',tr('match')));
+  el('note').textContent=tr(narrow?'strict':'note');
+}
+
+let selected=0,active=null;
+function inputs(){
+  return [...el('rows').children].map(row=>[...row.querySelectorAll('input')].map(e=>e.value));
+}
+function entry(values){
+  const row=node('div',undefined,'fields'),name=names[el('rows').childElementCount];
+  row.append(node('span',name,name.toLowerCase()));
+  for(let j=0;j<3;j++){
+    const i=node('input');
+    i.type='text';i.value=values[j]??'';i.spellcheck=false;
+    i.autocomplete='off';i.maxLength=120;i.id=name+j;
+    row.append(i);
+  }
+  el('rows').append(row);
+}
+function labels(){
+  [...el('rows').children].forEach((row,j)=>{
+    row.querySelectorAll('input').forEach((e,t)=>e.setAttribute('aria-label',names[j]+' · '+tr(['radius','lo','hi'][t])));
+  });
+  el('extra').textContent=tr(el('rows').childElementCount===2?'add':'remove');
+}
+function update(){
+  el('status').className='';el('message').className='';
+  el('results').replaceChildren();el('table').replaceChildren();
+  el('chart').hidden=true;el('exact').hidden=true;el('results').hidden=true;
+  el('retest').className='idle';el('retest').textContent=tr('none');
+  active=null;
+  let old=el('old').value,bad=false;
+  try {
+    if(old.trim()) {
+      try { const ref=R(old);bad=ref.lt(Z)||CAP.lt(ref) } catch (_) {bad=true}
+    }
+    active=model(inputs(),el('G').value,bad?'':old);
+  } catch(error) {
+    if(!Object.hasOwn(words,error.message)) throw error;
+    el('status').textContent=tr(['empty','mixed'].includes(error.message)?'rejected':'badData');
+    el('message').textContent=tr(error.message);
+    el('status').className='error';el('message').className='error';
+    return;
+  }
+  const {state,I,K,Q,M,test}=active;
+  el('status').textContent=tr(state);
+  el('results').hidden=false;el('exact').hidden=false;
+  el('retest').className=test===null?'idle':test?'':'no';
+  el('retest').textContent=tr(test===null?'none':test?'fine':'stale')+' '+tr('compare');
+  if(bad) {
+    el('retest').textContent=tr('badOld');el('retest').className='no';
+  }
+  [I,M,K,Q].forEach((vals,j)=>{
+    const item=node('div',undefined,'metric');
+    item.append(node('span',tr(keys[j])),node('strong',label(vals,true)));
+    el('results').append(item);
+    const row=node('tr');
+    row.append(node('th',tr(keys[j])),node('td',label(vals)));
+    el('table').append(row);
+  });
+  el('values').textContent=active.B.map((e,j)=>names[j]+' · R = '+e.radius+', S = '+label([e.a,e.b])).join('  /  ');
+  el('message').textContent=tr(!K?'noMass':K[1].eq(Z)?'only0':K[0].eq(Z)?'can0':'positive');
+  if(K) {el('chart').hidden=false;plot(active)}
+}
+function setPressed(){
+  [...el('examples').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+}
+function preset(j) {
+  selected=j;zoomed=false;
+  const [,rows,old]=samples[j];
+  el('rows').replaceChildren();
+  rows.forEach(entry);el('G').value='1';el('old').value=old;
+  labels();setPressed();update();
+}
+function language(){
+  document.documentElement.lang=lang?'en':'zh-Hans';
+  document.title=tr('title');
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=tr(n.dataset.t));
+  el('language').textContent=lang?'中文':'English';
+  el('examples').setAttribute('aria-label',tr('options'));
+  [...el('examples').children].forEach((b,j)=>b.textContent=samples[j][0][lang]);
+  labels();update();
+}
+for(const [j] of samples.entries()){
+  const b=node('button');b.type='button';b.onclick=()=>preset(j);
+  el('examples').append(b);
+}
+el('extra').onclick=()=>{
+  if (el('rows').childElementCount===3) el('rows').lastElementChild.remove();
+  else {
+    const example=selected===0;
+    entry(example?['3','729/1460']:[]);
+    if(!example)el('C0').focus();
+  }
+  selected=-1;setPressed();labels();update();
+};
+el('inputs').addEventListener('input',e=>{
+  if(e.target.id!=='old'){selected=-1;setPressed()}
+  update();
+});
+el('zoom').onclick=()=>{zoomed=!zoomed;if(active?.K)plot(active)};
+el('language').onclick=()=>{
+  lang=1-lang;
+  location.hash=lang?'en':'zh';
+  language();
+};
+window.addEventListener('hashchange',()=>{
+  lang=location.hash==='#en'?1:0;language();
+});
+let resizeRequest=0;
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resizeRequest);
+  resizeRequest=requestAnimationFrame(()=>{if(active?.K)plot(active)});
+});
+preset(0);language();
+</script>
+</body>
+</html>

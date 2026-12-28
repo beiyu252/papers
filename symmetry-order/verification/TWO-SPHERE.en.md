@@ -1,6 +1,6 @@
 # Testing the current gain and gravitational mass on two exterior spheres
 
-[中文](TWO-SPHERE.md) · [Lean proofs](TwoSphere.lean) · [Receiver](two_sphere.py) · [Checks](check_two_sphere.py) · [Run log](TWO-SPHERE.txt)
+[中文](TWO-SPHERE.md) · [Offline plot](two-sphere.html) · [Lean proofs](TwoSphere.lean) · [Receiver](two_sphere.py) · [Checks](check_two_sphere.py) · [Run log](TWO-SPHERE.txt)
 
 **Question.** In Appendix F.86 the receiver uses one symmetry reading and an old sum. If the answer changes, did the mass change or did the reference fail? A second sphere at the same time lets the receiver estimate the two quantities separately. The old reference is used only for comparison afterwards.
 
@@ -63,6 +63,8 @@ python check_two_sphere.py --lean
 | Two bands | $[2588061/5191000,1/2]$ | $[6400/46719,1255/8964]$ | $49/100$ incompatible |
 
 The first row is consistent with the exterior of a uniform-density star of radius $4\sqrt5/9$ and compactness $2GM/R_*=3/4$. Changing the third gain to $1/4$ fails the test. In the expanding dust ball [`available`](TwoSphere.lean#L455) and [`expanding`](TwoSphere.lean#L444) prove that another exterior sphere is available at every positive time and the result is $1024/(30375G)$. The independent tests generate gains directly from the rate in (577) and compare 512 three-sphere interval configurations with a separate enumeration of line intersections.
+
+Download and open [two-sphere.html](two-sphere.html) in a browser. The horizontal axis is signal and the vertical axis is the gain sum. With interval inputs the dark overlap is the feasible set. The page uses arbitrary-precision integers for rational decisions and rounds irrational endpoints outwards to 64 binary places. Plots and summaries are approximate. Run `node check_spheres.mjs` here to [compare the page with Python](check_spheres.mjs) on 1,296 inputs, including 504 rejections.
 
 ## Scope of verification
 
