@@ -1,0 +1,44 @@
+test_best_absolute_error (__main__.Scale.test_best_absolute_error) ... ok
+test_gain_recovery (__main__.Scale.test_gain_recovery) ... ok
+test_restricted (__main__.Scale.test_restricted) ... ok
+test_reversible (__main__.Scale.test_reversible) ... ok
+test_stars (__main__.Scale.test_stars) ... ok
+test_unbounded_masses (__main__.Scale.test_unbounded_masses) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.421s
+
+OK
+'SymmetryOrder.ScaleTest.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.reachability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.two_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.one_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.mass_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.same_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.radius_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.absolute_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.every_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.no_calibration_from_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.only_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.no_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.unbounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.single_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ScaleTest.one_supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 32 external scale theorems and their axiom reports.
