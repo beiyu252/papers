@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 205 dependency sets",
+                "Separation checks passed: 430 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("205 dependency sets", "8 dependency sets", "separation"),
+            ("430 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -182,8 +182,8 @@ class IndexTests(unittest.TestCase):
             "定理 49",
             "定理 50",
             "定理 51",
-            *(f"定理 {n}" for n in range(52, 107)),
-            *(f"式（{n}）" for n in range(1, 401)),
+            *(f"定理 {n}" for n in range(52, 188)),
+            *(f"式（{n}）" for n in range(1, 587)),
             "扫描下确界的两侧界",
             "由参照和方向增益读出优化差",
             "从态可辨识到静态总量",
@@ -250,8 +250,10 @@ class EditionTests(unittest.TestCase):
 
     def test_full_editions(self) -> None:
         stats = self.compare()
-        self.assertEqual((stats.rows, stats.citations, stats.sources), (1146, 737, 613))
-        self.assertEqual((stats.displays, stats.inline), (629, 2852))
+        self.assertEqual(
+            (stats.rows, stats.citations, stats.sources), (1744, 1026, 830)
+        )
+        self.assertEqual((stats.displays, stats.inline), (815, 3590))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -290,7 +292,7 @@ class EditionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Different proof references"):
             self.compare(eng=changed)
         with self.assertRaisesRegex(ValueError, "English label"):
-            self.compare(eng=self.eng.replace("| Eq. (24) |", "| Eq. (424) |", 1))
+            self.compare(eng=self.eng.replace("| Eq. (24) |", "| Eq. (9024) |", 1))
 
     def test_proof_revision_and_line(self) -> None:
         for old, new in [
@@ -305,151 +307,328 @@ class EditionTests(unittest.TestCase):
 
         trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
         for line in (
-            534,
-            480,
-            451,
-            300,
-            382,
-            413,
-            916,
-            1004,
-            1034,
-            1076,
-            1105,
-            1194,
-            1219,
-            1241,
-            1267,
-            1329,
-            1345,
+            711,
+            657,
+            628,
+            477,
+            559,
+            590,
+            1093,
+            1181,
+            1211,
+            1253,
+            1282,
             1371,
-            1386,
-            1405,
-            1417,
-            1431,
-            1453,
-            1510,
-            1544,
-            1560,
-            1571,
-            1589,
-            1656,
-            1666,
-            1607,
-            1631,
-            1648,
-            1675,
-            1691,
-            1699,
-            1705,
-            1715,
-            1724,
-            1739,
-            1746,
-            1753,
-            1760,
-            1772,
-            1779,
-            1790,
-            1796,
-            1802,
-            1808,
-            1813,
-            1817,
-            1822,
-            1828,
+            1396,
+            1418,
+            1444,
+            1506,
+            1522,
+            1548,
+            1563,
+            1582,
+            1594,
+            1608,
+            1630,
+            1687,
+            1721,
+            1737,
+            1748,
+            1766,
             1833,
-            1841,
-            1847,
+            1843,
+            1784,
+            1808,
+            1825,
             1852,
-            1859,
-            1866,
-            1872,
-            1877,
-            1894,
-            1904,
-            1914,
-            1920,
-            1925,
-            1933,
-            1941,
-            1948,
-            1955,
-            1962,
+            1868,
+            1876,
+            1882,
+            1892,
+            1901,
+            1916,
+            1923,
+            1930,
+            1937,
+            1949,
+            1956,
+            1967,
             1973,
             1979,
-            1991,
-            2009,
+            1985,
+            1990,
+            1994,
+            1999,
+            2005,
+            2010,
             2018,
-            2025,
+            2024,
             2029,
             2036,
-            2048,
-            2068,
-            2079,
-            2087,
-            2092,
+            2043,
+            2049,
+            2054,
+            2071,
+            2081,
+            2091,
+            2097,
             2102,
-            2109,
-            2120,
-            2129,
-            2137,
-            2145,
-            2152,
-            2175,
-            2182,
-            2190,
-            2208,
-            2220,
-            2226,
-            2235,
-            2249,
-            2257,
-            2265,
-            2280,
-            2288,
-            2295,
-            2305,
-            2317,
-            2325,
-            2338,
-            2348,
-            2356,
-            2365,
-            2381,
-            2390,
-            2399,
-            2419,
-            2430,
-            2436,
-            2443,
-            2449,
-            2454,
-            2466,
-            2475,
-            2484,
-            2507,
-            2512,
-            2517,
-            2520,
-            2526,
-            2535,
-            2548,
-            2691,
-            2556,
-            2564,
-            2576,
-            2584,
-            2594,
-            2603,
-            2615,
-            2624,
-            2631,
-            2641,
-            2649,
-            2660,
+            2110,
+            2118,
+            2125,
+            2132,
+            2139,
+            2150,
+            2156,
+            2168,
+            2186,
+            2195,
+            2202,
+            2206,
+            2213,
+            2225,
+            2245,
+            2256,
+            2264,
+            2269,
+            2279,
+            2286,
+            2297,
+            2306,
+            2314,
+            2322,
+            2329,
+            2352,
+            2359,
+            2367,
+            2385,
+            2397,
+            2403,
+            2412,
+            2426,
+            2434,
+            2442,
+            2457,
+            2465,
+            2472,
+            2482,
             2494,
-            2669,
+            2502,
+            2515,
+            2525,
+            2533,
+            2542,
+            2558,
+            2567,
+            2576,
+            2596,
+            2607,
+            2613,
+            2620,
+            2626,
+            2631,
+            2643,
+            2652,
+            2661,
+            2684,
+            2689,
+            2694,
+            2697,
+            2703,
+            2712,
+            2725,
+            2868,
+            2733,
+            2741,
+            2753,
+            2761,
+            2771,
+            2780,
+            2792,
+            2801,
+            2808,
+            2818,
+            2826,
+            2837,
+            2671,
+            2846,
+            3080,
+            3097,
+            6343,
+            3122,
+            3129,
+            2878,
+            2883,
+            2891,
+            2944,
+            2897,
+            2910,
+            2971,
+            2986,
+            3003,
+            3037,
+            3044,
+            3563,
+            3576,
+            3587,
+            3603,
+            3638,
+            3669,
+            3707,
+            4664,
+            4698,
+            3754,
+            3779,
+            3798,
+            3803,
+            3837,
+            3155,
+            3161,
+            3195,
+            3214,
+            3227,
+            3233,
+            3236,
+            4957,
+            4960,
+            3262,
+            3267,
+            3272,
+            3318,
+            3306,
+            4433,
+            4442,
+            4466,
+            4969,
+            4974,
+            5004,
+            5038,
+            5072,
+            5106,
+            5140,
+            3337,
+            3341,
+            3345,
+            3351,
+            4736,
+            3359,
+            4732,
+            3371,
+            3375,
+            3409,
+            3443,
+            3456,
+            4923,
+            3490,
+            3496,
+            6337,
+            4905,
+            4913,
+            4919,
+            6334,
+            3501,
+            3534,
+            3550,
+            3556,
+            3880,
+            3914,
+            3933,
+            3968,
+            3996,
+            4029,
+            4038,
+            4744,
+            4795,
+            4820,
+            4055,
+            4089,
+            4826,
+            6308,
+            4106,
+            4140,
+            4174,
+            4761,
+            4810,
+            5174,
+            5188,
+            5196,
+            5209,
+            6305,
+            5238,
+            5272,
+            5306,
+            5340,
+            4219,
+            4225,
+            4259,
+            4262,
+            4296,
+            4334,
+            4861,
+            4373,
+            4377,
+            4519,
+            4657,
+            4382,
+            4385,
+            4395,
+            4884,
+            4887,
+            6331,
+            4403,
+            4407,
+            4410,
+            4891,
+            4417,
+            4873,
+            5501,
+            5505,
+            5526,
+            4486,
+            4490,
+            4869,
+            4526,
+            4554,
+            4589,
+            4623,
+            5540,
+            5547,
+            5569,
+            5595,
+            5388,
+            5391,
+            5402,
+            5414,
+            5448,
+            5462,
+            5624,
+            5632,
+            5640,
+            5644,
+            5682,
+            5697,
+            5713,
+            5747,
+            5767,
+            5786,
+            5807,
+            5829,
+            5884,
+            5930,
+            5964,
+            5998,
+            6003,
+            6014,
+            6026,
+            6321,
+            6039,
+            6068,
+            6111,
+            6327,
+            6125,
+            6214,
+            6248,
+            6311,
         ):
             with self.subTest(path=line):
                 anchor = f"PATHS.txt#L{line}"
@@ -527,9 +706,9 @@ class EditionTests(unittest.TestCase):
 
     def test_published_counts(self) -> None:
         for number in [
-            "10,481",
-            "7,380",
-            "1,954 paths",
+            "13,093",
+            "9,212",
+            "5,068 paths",
             "181 exact",
             "/ 90",
             "/ 80",
@@ -538,6 +717,7 @@ class EditionTests(unittest.TestCase):
             "/ 130",
             "/ 341",
             "/ 96",
+            "/ 520",
         ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
@@ -547,7 +727,7 @@ class EditionTests(unittest.TestCase):
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
         self.assertIn("D.6　", pieces[245])
-        with self.assertRaisesRegex(ValueError, "290 aligned"):
+        with self.assertRaisesRegex(ValueError, "361 aligned"):
             self.compare(en="\n\n---\n\n".join(pieces[:245] + pieces[246:]))
 
     def test_motion_equation(self) -> None:
@@ -615,6 +795,7 @@ class EditionTests(unittest.TestCase):
             ("SHARP.txt", (27, 130)),
             ("DIRECTIONAL.txt", (36, 341)),
             ("KASNER.txt", (15, 96)),
+            ("INTRINSIC.txt", (39, 520)),
         ]:
             record = (check.ROOT / name).read_text("utf-8")
             self.assertEqual(supplement_counts(record), expected)
@@ -738,6 +919,7 @@ class EditionTests(unittest.TestCase):
             "SHARP.txt",
             "DIRECTIONAL.txt",
             "KASNER.txt",
+            "INTRINSIC.txt",
             "RESULTS.txt",
             "TESTS.txt",
         ]:
@@ -1683,7 +1865,7 @@ class EditionTests(unittest.TestCase):
     def test_kasner_dependencies(self) -> None:
         from editions import TRACE_ROOTS, check_run_links
 
-        paths = dict(TRACE_ROOTS[114:])
+        paths = dict(TRACE_ROOTS[114:145])
         self.assertEqual(len(paths), 31)
         self.assertEqual(sum(paths.values()), 220)
         self.assertEqual(
@@ -1725,7 +1907,7 @@ class EditionTests(unittest.TestCase):
             "one_sample_bound",
             "all_samples_lower",
         )
-        self.assertEqual(check.APPLICATIONS[77:], expected)
+        self.assertEqual(check.APPLICATIONS[77:92], expected)
         source = (check.ROOT / "Applications.lean").read_text("utf-8")
         for name in expected:
             self.assertEqual(source.count(f"#print axioms {name}\n"), 1)
@@ -1834,10 +2016,353 @@ class EditionTests(unittest.TestCase):
                 # Evaluate the difference without subtracting near-equal numbers.
                 self.assertLess(loss / ((9 / 5) * (9 / 5 - loss)), eps)
 
+    def test_intrinsic_all_displays(self) -> None:
+        """A common transcription error should fail even in parallel editions."""
+        from editions import FORMULA, check_rates
+
+        changes = {
+            403: ("-H", "+H"),
+            405: ("1+D_c", "2+D_c"),
+            407: ("-D", "+D"),
+            438: ("6", "7"),
+            561: ("-u", "+u"),
+            572: ("59", "95"),
+            574: ("R^6", "R^5"),
+            575: ("i-I_t", "i+I_t"),
+            582: ("30375", "30376"),
+            585: ("R(t,", "A(t,"),
+        }
+        for article in (self.zh, self.en):
+            formulas = {
+                int(m[1]): t
+                for t in FORMULA.findall(article)
+                if (m := re.search(r"\\tag\{(\d+)\}", t))
+            }
+            for n in range(401, 587):
+                with self.subTest(equation=n):
+                    token = formulas[n]
+                    old, new = changes.get(n, ("$$\n", "$$\n-"))
+                    self.assertIn(old, token)
+                    with self.assertRaisesRegex(
+                        ValueError, rf"transcription in \({n}\)"
+                    ):
+                        check_rates(article.replace(token, token.replace(old, new, 1)))
+
+        from editions import check_displays
+
+        for typ in self.typ:
+            check_displays(typ)
+            for i in (1, 245, 400, 401, 414, 438, 458, 506, 543, 572, 575, 586):
+                before = f'#numberedeq("{i}")[$ '
+                self.assertIn(before, typ)
+                with self.assertRaisesRegex(
+                    ValueError, rf"Typst transcription changed in \({i}\)"
+                ):
+                    check_displays(typ.replace(before, before + "-", 1))
+
+    def test_intrinsic_dependency_roots(self) -> None:
+        from editions import TRACE_ROOTS, check_run_links
+
+        expected = {
+            check.ENTRY[k]: n
+            for k, n in check.PROOF_LINKS.items()
+            if check.ENTRY[k].startswith("Intrinsic.")
+        }
+        self.assertEqual(len(expected), 177)
+        self.assertEqual(sum(expected.values()), 3114)
+        self.assertEqual(expected, dict(TRACE_ROOTS[145:]))
+        self.assertEqual(expected["Intrinsic.Spherical.Body.Model.whole"], 53)
+        self.assertEqual(expected["Intrinsic.Spherical.Dust.observed"], 87)
+        trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
+        for doc, lang in [(self.zh, "条路径"), (self.en, "paths")]:
+            pos = doc.index("### F.137　")
+            mutation = doc[:pos] + doc[pos:].replace("87 " + lang, "86 " + lang)
+            with self.assertRaisesRegex(ValueError, "printed path count"):
+                check_run_links(mutation, trace, "Markdown")
+            for filename in (
+                "TwoSphere.lean",
+                "two_sphere.py",
+                "two-sphere.html",
+                "TWO-SPHERE.txt",
+                "TWO-SPHERE.md" if doc == self.zh else "TWO-SPHERE.en.md",
+            ):
+                self.assertEqual(doc.count("/" + filename), 1)
+                mutation = doc.replace("/" + filename, "/moved_" + filename)
+                with self.assertRaisesRegex(ValueError, "two-sphere"):
+                    check_run_links(mutation, trace, "Markdown")
+            for filename in (
+                "ScaleTest.lean",
+                "SCALE.txt",
+                "SCALE.md" if doc == self.zh else "SCALE.en.md",
+            ):
+                self.assertEqual(doc.count("/" + filename), 1)
+                mutation = doc.replace("/" + filename, "/moved_" + filename)
+                with self.assertRaisesRegex(ValueError, "scale supplement"):
+                    check_run_links(mutation, trace, "Markdown")
+            for filename in (
+                "Laboratory.lean",
+                "LABORATORY.txt",
+                "LABORATORY.md" if doc == self.zh else "LABORATORY.en.md",
+            ):
+                self.assertEqual(doc.count("/verification/" + filename), 1)
+                mutation = doc.replace(
+                    "/verification/" + filename, "/verification/moved_" + filename
+                )
+                with self.assertRaisesRegex(ValueError, "laboratory supplement"):
+                    check_run_links(mutation, trace, "Markdown")
+            zh_name, en_name = "TWO-SPHERE.md", "TWO-SPHERE.en.md"
+            bad = (
+                doc.replace(zh_name, en_name)
+                if doc == self.zh
+                else doc.replace(en_name, zh_name)
+            )
+            with self.assertRaisesRegex(ValueError, "two-sphere guide"):
+                check_run_links(bad, trace, "Markdown")
+
+    def test_intrinsic_outside_library(self) -> None:
+        expected = (
+            "all_orders",
+            "no_jet_forecast",
+            "late_geometry",
+            "broken_reference",
+            "arbitrary_bias",
+            "minus_reflection",
+            "rank_one_recovered",
+            "chosen_bias",
+            "meter_scale",
+            "strict_bias",
+            "total_on_zero",
+            "two_cylinders",
+            "graph_shorter",
+            "star_outer",
+            "core_lower",
+            "no_added_energy",
+            "same_infinity",
+            "radial_reversal",
+            "nonnegative_shell",
+            "cap_optimum",
+            "reject_quarter",
+            "new_vacuum",
+            "sharp_limit",
+            "unbiased_radius",
+            "actual_flat",
+            "spin_signal",
+            "qubit_eighth",
+            "ports_only",
+            "operator_check",
+            "lost_quarter",
+            "two_arms",
+            "sharp_floor",
+            "floor_everywhere",
+            "remote_flat_iff",
+            "no_finite_report",
+            "flat_universal",
+            "static_diagnosis",
+            "steps64",
+            "unbiased_steps",
+            "admissible_control",
+            "closed_loop",
+            "boost_handshake",
+            "point_only_fails",
+            "eightfold",
+            "remote_unbounded",
+            "adaptive_tail",
+            "moving_bias",
+            "sharp_corner",
+            "two_intervals",
+            "center_unique",
+            "same_mean",
+            "no_tail_bound",
+            "measured_outer",
+            "some_source",
+            "varies_inside",
+            "dust_positive",
+            "net_normalized",
+            "rate_signs",
+            "two_dust_times",
+        )
+        self.assertEqual(check.APPLICATIONS[92:], expected)
+        self.assertEqual(len(expected), 59)
+        self.assertEqual(len(check.APPLICATIONS), len(set(check.APPLICATIONS)))
+
+    def test_intrinsic_rounding(self) -> None:
+        from editions import intrinsic_values
+
+        log = (check.ROOT / "INTRINSIC.txt").read_text("utf-8")
+        for article in (self.zh, self.en):
+            intrinsic_values(article, log)
+            for old in (
+                "0.495966",
+                "0.961103",
+                "0.991406",
+                "0.3788",
+                "0.0337119341563786",
+            ):
+                with self.subTest(value=old):
+                    with self.assertRaisesRegex(ValueError, "Numerical mismatch"):
+                        intrinsic_values(article.replace(old, "0"), log)
+            for t in ("0.1", "1.0", "10.0"):
+                for method in ("Whole dust", "Cubic label scan", "Exterior sphere"):
+                    label = f"{method} at time {t}  "
+                    damaged = log.replace(label + "0.", label + "1.")
+                    with self.assertRaisesRegex(ValueError, "dust archive"):
+                        intrinsic_values(article, damaged)
+
+    def test_intrinsic_figures(self) -> None:
+        from xml.etree import ElementTree as XML
+        from intrinsic_plots import figures
+
+        images = figures()
+        self.assertEqual(len(images), 6)
+        for filename, data in images.items():
+            tree = XML.fromstring(data)
+            self.assertEqual(tree.attrib["viewBox"], "0 0 720 246")
+            self.assertTrue(tree.findtext("{*}desc"))
+            self.assertEqual(filename.read_bytes(), data.encode("utf-8"))
+            self.assertNotIn("nan", data.lower())
+            for node in tree.findall(".//{*}polyline"):
+                for pair in node.attrib["points"].split():
+                    x, y = map(float, pair.split(","))
+                    self.assertTrue(0 <= x <= 720 and 0 <= y <= 246, (filename, pair))
+
+    def test_intrinsic_caps_endpoint_cost(self) -> None:
+        from math import pi
+
+        optimum = 12 * pi / (3 * pi + 4)
+        delta = (3 * pi - 4) / (3 * pi + 4)
+
+        def penalty(w):
+            return max(abs(w * 2 / (3 * pi) - 1), abs(w / 2 - 1))
+
+        self.assertAlmostEqual(1 - optimum * 2 / (3 * pi), delta)
+        self.assertAlmostEqual(optimum / 2 - 1, delta)
+        for i in range(-500, 501):
+            if i:
+                self.assertGreater(penalty(optimum + i / 10000), delta)
+
+    def test_intrinsic_shell_differentiation(self) -> None:
+        """An independent exact radial calculation on rational samples."""
+        from fractions import Fraction as Q
+
+        for i in range(1, 10):
+            x = Q(i, 10)
+            f = x - 2 * x**3 / 3 + x**5 / 5
+            fp = (1 - x * x) ** 2
+            for w in (Q(1), Q(4, 3), Q(10)):
+                r = f * w * w
+                u = Q(2, 3) / w**3
+                a = fp * w * w + 2 * x * r * u
+                h = u - 3 * x * r * u * u / a
+                cost = a * r * r * (u * u + 2 * h * u) / 2
+                self.assertEqual(cost, 2 * f * f * fp / 3)
+                self.assertGreater(cost, 0)
+                self.assertEqual(r**3 * u * u / 2, 2 * f**3 / 9)
+
+    def test_intrinsic_reference_residual(self) -> None:
+        """Perturb a stored reference without changing the present experiment."""
+        from fractions import Fraction as Q
+
+        for r in (Q(1, 8), Q(2), Q(64)):
+            for e in (Q(0), Q(2, 15), Q(3)):
+                for g in (Q(1), Q(2, 5)):
+                    p = 2 * g * e / r**3
+                    current = Q(3, 8)
+                    s = current / (1 + Q(9, 5) * p * p)
+                    o = current - s
+                    self.assertEqual(r**6 * o / s, Q(36, 5) * (g * e) ** 2)
+                    for i in (current / 2, current, current * 2):
+                        lhs = r**6 * (i / s - 1) - Q(36, 5) * (g * e) ** 2
+                        self.assertEqual(lhs, r**6 * (i - current) / s)
+                        self.assertEqual(lhs == 0, i == current)
+
+    def test_intrinsic_counterexample_projector(self) -> None:
+        """Rank-one signals coincide at zero shift. A second shift separates."""
+        from fractions import Fraction as Q
+
+        def cofactor(h):
+            a, b, c = h
+            return (b * c, a * c, a * b)
+
+        for s in (Q(-2), Q(1), Q(9, 5)):
+            h = (s, Q(0), Q(0))
+            self.assertEqual(cofactor(h), cofactor((0, 0, 0)))
+            adjusted = [x - 1 for x in cofactor([x + 1 for x in h])]
+            self.assertEqual(tuple(sum(adjusted) / 2 - x for x in adjusted), h)
+
+    def test_intrinsic_comparator_standards(self) -> None:
+        from math import sqrt
+
+        for m in (-4, -1, 0, 1, 4):
+            for v in (0, 1, 5):
+
+                def reading(k):
+                    return sqrt((abs(m) + k) ** 2 + v) - k
+
+                for k in (1, 2, 3):
+                    self.assertGreaterEqual(reading(k), 0)
+                    if v:
+                        self.assertLess(reading(k), reading(0))
+                    else:
+                        self.assertEqual(reading(k), abs(m))
+
+    def test_intrinsic_vacuum_length_obstruction(self) -> None:
+        """At fixed tidal section the masses need not agree."""
+        from fractions import Fraction as Q
+
+        p = Q(1, 20)
+        masses = []
+        for r in (Q(1), Q(2)):
+            m = r**3 * p / 2
+            q2 = 1 - 2 * m / r
+            dx2 = 9 * p**2 * q2 / r**2
+            recovered = p + dx2 / (9 * p**2)
+            self.assertEqual(recovered, 1 / r**2)
+            masses.append(m)
+        self.assertEqual(masses[1], 8 * masses[0])
+
+    def test_intrinsic_rectangular_reports(self) -> None:
+        from fractions import Fraction as Q
+
+        lo, hi = Q(4, 100), Q(48, 100)
+        c = (lo + hi) / 2
+        for ip in range(8, 13):
+            for iden in range(5, 11):
+                p = Q(ip, 100)
+                d = Q(iden, 10)
+                mass = p / (2 * d**3)
+                self.assertLessEqual(2 * p, d * d)
+                self.assertLessEqual(abs(mass - c), Q(22, 100))
+        self.assertEqual(c, Q(26, 100))
+
+    def test_intrinsic_bias_tail(self) -> None:
+        """The rationalized expression keeps the small vacuum tail visible."""
+        from math import sqrt
+
+        def cost(r, k):
+            v = 36 / 5 * (0.25 / r**3) ** 2
+            return r * r * v / (2 * sqrt(1 - 0.5 / r) * (sqrt(k * k + v) + k))
+
+        r = 2**20
+        for k, power in [(0, 1), (1, 4)]:
+            self.assertAlmostEqual(cost(r, k) / cost(2 * r, k), 2**power, places=5)
+        self.assertAlmostEqual(
+            cost(r, 1 / r**2) / cost(2 * r, 1 / (2 * r) ** 2), 4, places=5
+        )
+
+    def test_intrinsic_changed_register(self) -> None:
+        """Dropping a Jacobian can change a scan even at full coverage."""
+        from fractions import Fraction as Q
+
+        plain = sum(Q(2 * i - 1, 2 * 128**2) for i in range(1, 129))
+        relabeled = sum(Q(i**6 - (i - 1) ** 6, 2 * 128**6) for i in range(1, 129))
+        wrong = Q(1, 4)
+        self.assertEqual(plain, relabeled)
+        self.assertNotEqual(plain, wrong)
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
-            ("PATHS.txt#L534", "PATHS.txt#L532"),
+            ("PATHS.txt#L711", "PATHS.txt#L709"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

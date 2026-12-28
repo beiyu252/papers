@@ -1,6 +1,55 @@
 # 对照最初目标复查称序守恒
 
-2026 年 12 月 27 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+2026 年 12 月 28 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+
+## 第 5.2 版复查结论
+
+**一句话回答。** 能以同一种损失单位测两项信息，能在明确条件下严格证明称序守恒，也能在指定几何与独立标定下得到静态守恒和非静态尺度关系。要求单由物理隔离推出前述全部结论，已经与一组闭合时空的解冲突。下面逐步指出可用的推论和缺失条件。
+
+### 一次测量、跨时保持与历史可辨识性
+
+取一对等先验制备，在共同模板及其剩余预测任务中分别优化平方损失。对带标记伸缩率张量 $H$ 取余子式，令 $C$ 为以平面法向标记的空间曲率算子。以固定单位测量，取式（437）的零偏置。可得
+
+$$
+B=C+\operatorname{cof}H,\qquad
+D=(\operatorname{tr}B)^2+\tfrac65\|\operatorname{dev}B\|_F^2,\qquad
+S=\frac{I}{1+D},\quad O=\frac{DI}{1+D}.
+$$
+
+两个优化问题给出[同一时刻的分解](verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32)。这里的对称性指预测模板的交换约束，有序性指放宽模板后的剩余可预测性。数值依赖制备、可用观测与仪器。这种定义让不同任务可以比较，却不指定一个脱离观测程序的宇宙常数。仅用余子式会丢失正负号和秩一信息，加入两组[预偏置](verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L73)与方向标记才能按 F.4 对任意张量复原。
+
+**最直接的反驳试验。** 在无边界三环面的同一个爱因斯坦标量理论中，取连续可微势（416），其导数在零点附近不满足局部利普希茨条件。主能量条件成立。两条光滑解的标量分别在 $b<c$ 后启动。到 $b$ 为止的全体记录和任意阶导数都相同，到 $c$ 已有不同的伸缩率。任何只读这些因果记录、对相同记录给零而对不同记录给正值的总信息，都不能对此制备对守恒。具体实验的和从 $0$ 变为 $1/2$。见[定理 114](verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46)。加测当前张量的任意非线性函数也读不出尚未发生的分支。这个例子没有否定适定的爱因斯坦物质系统的唯一性定理。
+
+**能证明什么。** 零端口去掉了外力。内力在每个分辨率的响应界和发散穿越时间排除分支。还需要切片可读、内部运算保持子代数、所有时刻的场生成历史代数，才能从[轨道唯一](verification/formal/SymmetryOrder/Intrinsic/LocalChange.lean#L37)走到[所有制备可辨](verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L138)。在等距联合输出模型，检验 $K_i^*K_j=c_{ij}1$ 给出另一条[充要判据](verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L79)。它检验未读出的自由度有没有携带输入记录。对总系统的隔离不能保证任一局部读出都通过。F.52 在明列的有界算符与可测性条件下给出量子读数，未把量子引力的普遍动力学作为已证事实。
+
+### 静态守恒到底用到了什么
+
+1. 历史判据使同一对可区分制备提供一个跨时刻的正参照。于是接收者能把一个对称读数译回几何响应。这个步骤没有能量变量。
+2. 用分离通道、等幅参考场与调零条件给出式（442）的局部标准。访问映射将权重推成固有体积，当且仅当它对所有非负信号给出同一积分，见[扫描判据](verification/formal/SymmetryOrder/Intrinsic/Cells.lean#L56)。这允许改变次序与重访次数。换切片、换局部标准或不补偿重数都超出结论。
+3. 同一法向标记下，若某开区间内每一点的每个方向都保持长度，则极化确定的整个空间度规保持，$H=0$，由全长度场导出的 $C$ 和体积元也保持。固定标准的积分因此恒定。[定理 125](verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L53)不假定时间平移对称性。即使不做增益通信，若直接知道这些几何场，同一积分也恒定。称序守恒承担的是参照复用。
+
+非静态时，均匀单元的三个尺度为 $a_i$，法向主速率为 $h_i=\dot a_i/(Na_i)$。在主架下 $B_{ii}=C_{ii}+h_jh_k$，其中 $(i,j,k)$ 取循环排列，$B_{ij}=C_{ij}$ 对非对角元成立。以 $m=\operatorname{tr}B$、$v=\tfrac65\|\operatorname{dev}B\|_F^2$ 表示，得到[式（458）](verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L37)
+
+$$
+E_\kappa=\frac{V_0a_1a_2a_3}{8\pi G}
+\left(\sqrt{(\kappa+|m|)^2+v}-\kappa\right).
+$$
+
+在一般场上逐点积分。均匀各向同性时再用空间场方程与符号条件，得到[压强功](verification/formal/SymmetryOrder/Intrinsic/Work.lean#L33) $\dot E_\kappa=-P\dot V$。若只知道总体积或三个全局尺度，尚缺内禀曲率、方向资料与演化律。
+
+### 与独立引力质量的交叉检验
+
+**失效范围。** 体积标准在常密度恒星上会[多算束缚贡献](verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L95)。它在静态平直三环面给零，在无净能流的静态无限圆柱上[发散](verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55)。在圆三球上，以所有中心且至多半球大的球为测试，有限非负可加测度拟合球对称质量的[最小最坏相对误差](verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L60)是 $(3\pi-4)/(3\pi+4)$，约 40.41%。两颗恒星还可在真空点给出相同的 $C,H$ 而总质量[相差八倍](verification/formal/SymmetryOrder/Intrinsic/Twins.lean#L42)。这排除了一些普遍标定的设想，保留了另测半径、邻域及非局域方案的可能性。
+
+**尺度的必要性。** [守恒推论与绝对尺度](verification/SCALE.md)把恒星反例扩展到按相对半径标记的完整剖面。给定同一密度参数，所有张量读数和相应两项收益逐点相同，质量却随表面半径的三次方变化。即使允许任意附加观测，与剖面一起能恢复质量的充要条件仍是它们合在一起能恢复半径。该判据对固定相对半径的一个外部对称收益也成立。不同静态解之间的不可辨识不能说明单个解违反能量守恒。
+
+**可完成的推导。** 在球对称、正规中心、局部源符号和局部时间一致的有限物质范围内，径向方程给出[非紧空间可积性](verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L136)与外部质量相等，时间方程给出[跨时刻守恒](verification/formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66)。[定理 180](verification/formal/SymmetryOrder/Intrinsic/Whole.lean#L57)把这个含引力的物理量与称序接收程序相连。正性还要有非零源见证。外部质量公式允许变换测量球面。该路线不需要渐近平直，不适用于没有外部的闭合宇宙。
+
+**怎样排查循环。** [定理 182](verification/formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63)表明，同时测两项时比值 $O/S$ 消去当下的和。沿用旧参照则会留下可检验的误差。新增的[两球实验](verification/TWO-SPHERE.md)只收同一时刻两个外部对称收益与半径，先分开恢复称序和与质量，再比较时刻。若增益漂移而物理质量保持，它仍能识别两者的差别。[膨胀尘埃球](verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51)给出恒定总质量 $1024/(30375G)$，外部同一标记处的 $O/S$ 随面积半径的负六次方变化。这个实例同时检验了守恒的总量、相互转移的两个分量及变化的方向尺度。
+
+**能否实际代入全部实验参数？** [联合算例](verification/LABORATORY.md)用两个正交量子态和显含时间的内部响应产生二分之一的参照。标记二处从时刻四到六十，面积半径变为四倍，收益比降为原来的 1/4096。用两次读数分别复原的质量与源积分相同。此处把量子装置作为测试探针，未把它的反作用写入爱因斯坦方程。见 [24 个证明](verification/Laboratory.lean) 和[运行记录](verification/LABORATORY.txt)。
+
+[第 5.2 版程序说明](verification/README.md) · [附录 F 复算](verification/INTRINSIC.txt) · [两球验证](verification/TWO-SPHERE.txt) · [论文](paper.pdf)
 
 ## 第 5.1 版复查结论
 
@@ -130,11 +179,11 @@
 
 先指定两个物理制备、对称作用和可用读数。对一次实验，预测增益是标签均方误差相对恒报零的降低量。对不同时刻，需从态的搬运或记录映射验证模拟条件。把整个时空解保存在任一时刻可用的外部档案中，会把该条件变成记账约定。第 24 节要求说明实际的完整记录。
 
-能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L300)。无碰撞模型的[运动推导](verification/PATHS.txt#L382)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
+能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L477)。无碰撞模型的[运动推导](verification/PATHS.txt#L559)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
 
 ### 一个可复算的否定检验
 
-第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L413)和[误差下界](verification/PATHS.txt#L446)。
+第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L590)和[误差下界](verification/PATHS.txt#L623)。
 
 在[离线实验](verification/explore.html)中选择“同一宇宙”，把两时刻对调，差值变号。选择“静态压力”，固定测站并改变时刻，可以单独查看压力响应。示例采用数值计算，精确证明见[索引](verification/PROOFS.md)。
 

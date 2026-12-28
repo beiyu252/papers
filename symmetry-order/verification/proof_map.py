@@ -25,6 +25,277 @@ def ensure(ok: bool, message: str) -> None:
 
 TOPICS = [
     [
+        "Intrinsic.Spherical.Body.Model.whole",
+        "Intrinsic.Spherical.Body.Model.conserved",
+        "整体定理",
+        "Full theorem",
+        "F.85 · 326",
+        "定理 180 将制备、标尺、壳层与外部读数放进同一命题。沿本路径检查不同时刻的物理质量为何相等。",
+        "Theorem 180 brings preparations, rulers, shells and exterior readings into one statement. Follow this path to check equality of physical masses at different times.",
+    ],
+    [
+        "Intrinsic.sum",
+        "Prediction.Trial.decompose",
+        "非线性称序",
+        "Nonlinear gains",
+        "F.3 · 285",
+        "固定制备对，用同一平方损失优化两项。速率的余子式决定其分配。参照能否跨时使用另需检验。",
+        "Optimize both gains for one preparation pair and the same quadratic loss. Rate cofactors determine their split. Reuse of a reference is a separate test.",
+    ],
+    [
+        "Intrinsic.Shift.two",
+        "Intrinsic.Shift.invert",
+        "速率符号",
+        "Rate signs",
+        "F.4 · 286",
+        "余子式保留了二次信息，也产生符号简并。两组预偏置消除歧义并恢复矩阵。",
+        "Cofactors retain quadratic information and admit sign ambiguity. Two pre-shifts remove the ambiguity and recover the matrix.",
+    ],
+    [
+        "Intrinsic.Precision.isolated",
+        "Intrinsic.Precision.digits",
+        "逐尺度传播",
+        "Propagation",
+        "F.6 · 287",
+        "同一状态的两个解若能分开就要跨越无穷多个阈值。检查下界和发散的作用。",
+        "Two solutions separating from a common state must cross infinitely many thresholds. Check where divergence of the summed lower bounds enters.",
+    ],
+    [
+        "Intrinsic.Precision.Device.reference",
+        "Intrinsic.Precision.Device.identifies",
+        "历史制备",
+        "History states",
+        "F.7 · 287",
+        "由封闭端口和内部响应控制导出切片的辨认能力，再转移制备参照。",
+        "Control internal response with the external port closed. Infer slice identification and then transport the reference.",
+    ],
+    [
+        "Intrinsic.Delay.faithful",
+        "Intrinsic.Delay.all_jets",
+        "光滑分支",
+        "Smooth branches",
+        "F.11 · 289",
+        "两条解的全部过去连同任意阶导数都相同。若以后可辨，忠实的因果收益不可能恒定。",
+        "The complete past including all derivatives agrees. If later observations distinguish the histories, a faithful causal gain cannot remain constant.",
+    ],
+    [
+        "Intrinsic.Exchange.Dilation.criterion",
+        "Intrinsic.Exchange.Dilation.defect",
+        "环境记录",
+        "Port records",
+        "F.15 · 291",
+        "在等距扩张中，输出通道的平方代价有一个正缺项。它使相干泄漏可检验。",
+        "For an isometric dilation a positive defect enters the squared output cost. It makes coherent leakage testable.",
+    ],
+    [
+        "Intrinsic.Exchange.Flip.reduced",
+        "Intrinsic.Exchange.partial_score",
+        "可逆推的损失",
+        "Identifiable loss",
+        "F.17 · 292",
+        "一个可由统计反推的量子通道仍可严格损失制备判别收益。",
+        "A channel whose input is identifiable from output statistics can strictly reduce the discrimination gain.",
+    ],
+    [
+        "Intrinsic.Exchange.Dilation.protocol",
+        "Intrinsic.Exchange.Dilation.finite_total",
+        "量子仪器",
+        "Quantum protocol",
+        "F.52 · 310",
+        "只用各个端口的强度检验与有限次运算逼近非对易的体积总量，极限单独证明。",
+        "Port intensities and finite operations approximate a noncommutative volume total. Convergence is proved separately.",
+    ],
+    [
+        "Intrinsic.Precision.Device",
+        "",
+        "检验隔离前提",
+        "Isolation premises",
+        "F.7 · 287",
+        "内部响应的定义不得借用待证的可辨识性或总收益。检查排除清单中的具体声明。",
+        "Inspect the exclusions to ensure the response model does not invoke the target identification or total gain.",
+    ],
+    [
+        "Intrinsic.full",
+        "Intrinsic.Rulers.unchanged",
+        "静态结论",
+        "Static theorem",
+        "F.24 · 296",
+        "逐方向长度持续不变使局部几何固定。称序守恒另行转移正参照。",
+        "Persistent directional rigidity fixes the local geometry. Gain conservation independently transfers the positive reference.",
+    ],
+    [
+        "Intrinsic.scan_iff",
+        "Intrinsic.valid",
+        "扫描判据",
+        "Scan criterion",
+        "F.22 · 295",
+        "对全部正信号都要一致时，可用区域指示函数反推仪器对体积的处理。",
+        "To require agreement on all positive signals, test indicators and infer how the instrument treats volume.",
+    ],
+    [
+        "Intrinsic.pair_signal",
+        "Intrinsic.principal",
+        "方向公式",
+        "Directional law",
+        "F.28 · 298",
+        "计算各对主伸缩率的乘积，再与内禀曲率合并。总量取决于体积和截面。",
+        "Take pairwise products of the principal rates and combine them with intrinsic curvature. Both volume and sectional data enter the total.",
+    ],
+    [
+        "Intrinsic.Homogeneous.work",
+        "Intrinsic.Homogeneous.identity",
+        "压力功",
+        "Pressure work",
+        "F.30 · 299",
+        "逐项微分尺度公式。用空间场方程确定剩余的压力功。",
+        "Differentiate the scale formula term by term. The spatial field equation identifies the remaining pressure work.",
+    ],
+    [
+        "Intrinsic.Torus.record",
+        "Intrinsic.Torus.recover",
+        "换时预报",
+        "Forecasting",
+        "F.34 · 301",
+        "在给定的真空族上，一次非线性设置和已知参照足以恢复标记参数。",
+        "In this vacuum family a nonlinear setting and a known reference suffice for the marked parameter.",
+    ],
+    [
+        "Intrinsic.Star.Body.overcounts",
+        "Intrinsic.Star.Body.comparison",
+        "恒星束缚",
+        "Stellar binding",
+        "F.59 · 313",
+        "固有体积读数在星内已经超过外部球面质量。正的外部贡献无法消去超额。",
+        "The proper-volume reading exceeds spherical mass inside the star. Positive exterior contributions cannot cancel the excess.",
+    ],
+    [
+        "Intrinsic.Spherical.divergent",
+        "Intrinsic.Spherical.cost",
+        "无穷总量",
+        "Divergence",
+        "F.63 · 315",
+        "无净流的静态圆柱有处处相同的正值，沿直线积分发散。",
+        "A static cylinder without net flux repeats one positive value along a line. Its integral diverges.",
+    ],
+    [
+        "Intrinsic.Balls.Cone.minimax",
+        "Intrinsic.Balls.Cone.fraction_fan",
+        "球帽误差",
+        "Cap errors",
+        "F.68 · 318",
+        "要求一个正可加分布符合全部球帽质量。即使在全部有限正测度中取最优，误差仍有严格正下界。",
+        "Fit all cap masses with one positive additive distribution. A strictly positive error remains even after optimizing over finite positive measures.",
+    ],
+    [
+        "Intrinsic.Balls.Cone.optimum_iff",
+        "Intrinsic.Balls.Cone.stability",
+        "最优分布",
+        "Optimal measure",
+        "F.69 · 318",
+        "把小球的要求推广到任意可测集，从而限制奇异部分并证明最优标定唯一。",
+        "Pass from small balls to arbitrary measurable sets to control the singular part and prove uniqueness at the optimum.",
+    ],
+    [
+        "Intrinsic.physical",
+        "",
+        "检查标定",
+        "Test calibration",
+        "F.20 · 294",
+        "检查平衡仪所读数值能否在不调用称序反演公式的情况下确定。",
+        "Check which dependencies are excluded when the balance instrument is calibrated independently of gain inversion.",
+    ],
+    [
+        "Intrinsic.Star.Twins.impossible",
+        "Intrinsic.Star.Twins.identical",
+        "单点障碍",
+        "Point data",
+        "F.71 · 319",
+        "两个完整恒星模型的单点张量相同，质量相差八倍。任何只用这些数据的估计器都会失败。",
+        "Two complete stellar models agree on local tensors but have masses in ratio eight. No estimator of these data alone can recover both.",
+    ],
+    [
+        "Intrinsic.Spherical.Tidal.exact_mass",
+        "Intrinsic.Spherical.Tidal.ruler",
+        "曲率标尺",
+        "Tidal ruler",
+        "F.72 · 320",
+        "用截面及其两个导数恢复面积半径。平直分支单独处理。",
+        "Recover areal radius from a section and two derivatives. The flat branch is treated separately.",
+    ],
+    [
+        "Intrinsic.Spherical.Tidal.recovered",
+        "Intrinsic.Spherical.Tidal.across",
+        "真空测线",
+        "Vacuum paths",
+        "F.75 · 321",
+        "在同一个连通的球对称真空区内，不同测线上的实测质量相同，任意概率重加权也给同一值。",
+        "Readings agree along admissible paths in a connected spherical vacuum region. Any probability weighting gives the same value.",
+    ],
+    [
+        "Intrinsic.Spherical.Body.Line.integrable",
+        "Intrinsic.Spherical.Body.Line.origin",
+        "空间收敛",
+        "Integrability",
+        "F.82 · 325",
+        "由中心极限、局部源的符号和外部真空，推出整个正半轴上层信号可积。",
+        "Central limits, source signs and exterior vacuum imply integrability of the shell signal over the positive half-line.",
+    ],
+    [
+        "Intrinsic.Spherical.Body.Model.conserved",
+        "Intrinsic.Spherical.Body.Line.temporal",
+        "时变物质",
+        "Moving matter",
+        "F.84 · 326",
+        "各时刻可用不同的外部比较球面。场方程先给出局部恒定，再利用时间区间连通性。",
+        "Comparison spheres can vary with time. Field equations yield local constancy and connectedness gives equality on the interval.",
+    ],
+    [
+        "Intrinsic.Spherical.Radio.one_gain",
+        "Intrinsic.Spherical.Radio.source_mass",
+        "一个读数",
+        "One gain",
+        "F.86 · 327",
+        "旧参照、当前对称收益和面积半径足以恢复这个物质系统的含引力质量。",
+        "A stored reference, a current symmetry gain and an areal radius recover the gravitational mass of the body.",
+    ],
+    [
+        "Intrinsic.Spherical.Radio.reference_test",
+        "Intrinsic.Spherical.Radio.discrepancy",
+        "反向检验",
+        "Residual test",
+        "F.87 · 327",
+        "同时有两项读数时可以消掉参照。只送一项时，余项为零当且仅当旧参照仍准确。",
+        "Simultaneous gains eliminate the reference. With one gain the residual vanishes exactly when the stored reference still agrees.",
+    ],
+    [
+        "Intrinsic.Spherical.Dust.observed",
+        "Intrinsic.Spherical.Body.Model.whole",
+        "动态尘埃",
+        "Moving dust",
+        "F.91 · 329",
+        "由显式解检验正规中心、外层、仪器和空间积分。所有正时刻的质量相同。",
+        "The exact solution tests the centre, exterior, instrument and spatial integral. All positive times give one mass.",
+    ],
+    [
+        "Intrinsic.Spherical.Dust.trade",
+        "Intrinsic.predictions",
+        "严格交换",
+        "Strict exchange",
+        "F.92 · 330",
+        "固定外部标记。对称收益严格增加，有序收益严格减少，两者的比由标尺决定。",
+        "At a fixed exterior label symmetry increases and order decreases strictly. The ruler determines their ratio.",
+    ],
+    [
+        "Intrinsic.Spherical.Radio.meter",
+        "",
+        "检查读出器",
+        "Audit the meter",
+        "F.86 · 327",
+        "读出器不能调用目标总质量、壳层积分或另一种推断方案。此处可逐项查看被排除的调用。",
+        "Check the exclusions for total mass, the layer integral and a second reconstruction scheme in the single-gain receiver.",
+    ],
+] + [
+    [
         "Directional.Branch.isolated_pair",
         "Directional.Branch.identical",
         "隔离的反例",
@@ -400,7 +671,7 @@ def data() -> dict:
         descriptors.append(
             [int(absent), root, zh, en, section, cn_note, en_note, target]
         )
-    ensure(len(required) == 29 and len(descriptors) == 30, "topic coverage")
+    ensure(len(required) == 56 and len(descriptors) == 60, "topic coverage")
     return {
         "topics": descriptors,
         "proof": editions.PROOF_REVISION,
@@ -562,7 +833,7 @@ function link(t,u){const n=node('a',t);n.href=u;n.target='_blank';n.rel='noopene
 function press(n,yes){n.setAttribute('aria-pressed',String(yes))}
 function btn(title,act,yes){const n=node('button',title);n.type='button';n.onclick=act;press(n,yes);return n}
 function declaration(k){const code=node('code');code.append(D.source[k]?link(k,proof+'SymmetryOrder/'+D.source[k]):document.createTextNode(k));return code}
-const short=k=>k.replace(/^(?:Directional|Kasner)\./,"").replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
+const short=k=>k.replace(/^(?:Directional|Kasner|Intrinsic)\./,"").replace(/^Rate\.Shape\.Sharp\./,'').replace(/^Rate\.Tomography\./,'').replace(/^Radial\.EinsteinInput\./,'');
 const explain={
  'Tomography.Propagation.conserve':['把演化条件接到全制备守恒判据。','Pass from propagation to conservation for all preparation pairs.'],
  'Tomography.Propagation.unique':['用共同的逼近序列和极限唯一性区分历史。','Use a common approximating sequence and uniqueness of limits.'],
@@ -633,7 +904,7 @@ const route=[...D.topics,
     '反演函数可使用增益、半径和单位。此组检查排除对目标总量和相关定理的依赖。即使检查通过，仍要判断模型是否有实验依据。',
     'The decoder may use gains, radius and units. This group excludes dependencies on the target total and selected theorems. Experimental support for the model is a separate question.']
 ];
-const glossary = new Map(D.paths.filter(([key])=>(key.startsWith('Directional.')||key.startsWith('Kasner.'))).map(([key,_,labels])=>[key,labels]));
+const glossary = new Map(D.paths.filter(([key])=>(key.startsWith('Directional.')||key.startsWith('Kasner.')||key.startsWith('Intrinsic.'))).map(([key,_,labels])=>[key,labels]));
 const table=()=>mode?D.exclusions:D.paths;
 const current=()=>table()[index];
 const items=()=>mode?current()[2]:current()[3];
@@ -711,17 +982,20 @@ function render(){
   if(ref)group=Math.floor(route.indexOf(ref)/10);
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=tr('称序守恒 · Lean 证明导读','Symmetry and order · Lean proof guide');
-  write('series',tr('称序守恒　/　证明审查　5.1','SYMMETRY AND ORDER   /   PROOF AUDIT  5.1'));
+  write('series',tr('称序守恒　/　证明审查　5.2','SYMMETRY AND ORDER   /   PROOF AUDIT  5.2'));
   write('language',tr('English','中文'));
   write('title',tr('从称序守恒到引力总量，证明用了什么？','Which assumptions lead to the gravitational total?'));
   write('lead',tr('按主题阅读核查路径，或搜索声明名称。点击带下划线的名称可在 GitHub 查看源码。','Follow checked Lean paths by topic or search a root or path name. Underlined names open the pinned source on GitHub.'));
   get('guide').setAttribute('aria-label',tr('按主题阅读','Reading topics'));
   get('groups').setAttribute('aria-label',tr('证明主题组','Groups of topics'));
   const tabs=[
-    [tr('隔离、称序与标尺','Isolation, gains and rods'),5],
-    [tr('含引力总量与时间反演','Gravity and time inversion'),13],
-    [tr('三轴真空与精度','Triaxial vacuum and precision'),23],
-    [tr('原有尺度与标定证明','Earlier scale and calibration proofs'),32]];
+    [tr('非线性读数与隔离','Gains and isolation'),0],
+    [tr('扫描与标定','Scans and calibration'),10],
+    [tr('物质球的整体质量','Mass of a body'),25],
+    [tr('方向测量','Directional tests'),35],
+    [tr('演化与时间反演','Evolution and inversion'),43],
+    [tr('三轴真空','Triaxial vacuum'),53],
+    [tr('早期证明','Prior results'),62]];
   get('groups').replaceChildren(...tabs.map(([label,n],j)=>btn(label,()=>choose(n),j===group)));
   get('guide').replaceChildren(...route.slice(10*group,10*group+10).map((r,offset)=>{
     const j=10*group+offset;
@@ -752,14 +1026,14 @@ function render(){
   },path===j)));
   branch(path);
   write('limits',tr('怎样理解这些记录','How to interpret the records'));
-  write('limits1',tr('这份离线导读展示 5.1 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.1 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
+  write('limits1',tr('这份离线导读展示 5.2 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.2 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
   write('limits2',tr('排除某个名称不能证明两个物理命题逻辑独立，也不能排除把同一内容改写成别的假设。几何模型、标定和整体计数规则的物理依据请独立复核。重新运行须使用仓库中的 Lean 程序。','Excluding a name does not establish logical independence or rule out an equivalent premise under another name. Review the geometry, calibration and aggregation assumptions separately. Use the Lean programs in the repository for a new audit.'));
   write('totals',D.count+tr(' 条指定路径',' requested paths')+'  ·  '+D.pairs+tr(' 项排除目标（含重复）',' exclusion entries including repeats'));
   get('pins').replaceChildren(link('Audit.lean',proof+'Audit.lean'),link('PATHS.txt',archive+'PATHS.txt'),link('RESULTS.txt',archive+'RESULTS.txt'));
 }
 get('language').onclick=()=>{lang=1-lang;render()};
-get('yes').onclick=()=>choose(5);
-get('no').onclick=()=>choose(9);
+get('yes').onclick=()=>choose(0);
+get('no').onclick=()=>choose(29);
 get('search').oninput=()=>{get('list').scrollTop=0;list()};
 get('search').onkeydown=e=>{if(e.key==='Enter')get('list').querySelector('button')?.click()};
 get('pick').onchange=()=>branch(get('pick').selectedIndex);
@@ -770,7 +1044,7 @@ function fromHash(){
   const m=kind==='exclude'?1:0;
   const found=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
   if(code==='en'||code==='zh')lang=Number(code==='en');
-  if(found<0){choose(5);return}
+  if(found<0){choose(0);return}
   const size=m?D.exclusions[found][2].length:D.paths[found][3].length;
   const j=Number(n)-1;
   go(m,found,Number.isInteger(j)&&j>=0&&j<size?j:0);

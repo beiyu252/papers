@@ -1,22 +1,23 @@
 # 称序守恒、引力质量与空间尺度
 
-**物理隔离、方向伸缩率与剪切**
+**方向伸缩率的非线性测量与隔离条件**
 
-预印本 · 第 5.1 版 · 2026 年 12 月 27 日 · 未经同行评议
+预印本 · 第 5.2 版 · 2026 年 12 月 28 日 · 未经同行评议
 
 ### 摘要
 
-两次预测实验能否用同一单位量出对称与有序，再由和的守恒推出含引力的总能量守恒？取六条正二十面体轴线上的无量纲伸缩率，以 $\theta$ 表示平均伸缩率，$\sigma$ 表示剪切张量。在零偏置下，对称模板的增益 $S$ 和残差的增益 $O$ 满足
+对称与有序可以用同一单位衡量。对同一制备对，用平方预测损失的降低量定义对称模板收益 $S$ 与残差收益 $O$。把方向伸缩率张量 $H$ 的余子式与空间曲率矩阵 $C$ 相加。在统一单位、零附加偏置的六轴实验中，令 $B=C+\operatorname{cof}H$，有
 
 $$
-S=\frac I{1+D},\qquad O=\frac{ID}{1+D},\qquad D=\theta^2+\tfrac{2}{15}\|\sigma\|_F^2 .
+S=\frac I{1+D},\quad O=\frac{ID}{1+D},\quad
+D=(\operatorname{tr}B)^2+\tfrac65\|\operatorname{dev}B\|_F^2 .
 $$
 
-总增益 $I$ 能否跨时保持取决于切片能否辨认历史态。封闭标量场宇宙有两条解共享全部过去，说明物理隔离本身不足。我们提出逐层约束内部响应的原理，证明耦合上界的倒数和发散是这一类上界保证历史可恢复的精确阈值，并应用于局域量子系统和引力场方程。
+和 $I$ 在能恢复历史制备的切片间守恒。本文用逐尺度扰动检验和量子输出检验分别给出条件。一个无边界宇宙中的两条光滑历史共享全部过去，说明单靠封闭边界不足。
 
-保存一次正参照后，七组对称增益恢复经典伸缩张量。独立实验标定曲面质量，再对指定扫描取总变差。各方向空间长度始终固定时该总量严格守恒。推导未预设时间平移对称性或能量守恒。对含尘埃和电磁场的闭宇宙，求得两尺度输运公式和守恒判据。
+用独立比较实验标定体积读数，同一切片上保持体积的扫描给出相同总量。所有方向长度持续固定时，有限总量严格守恒。动态时，曲率与主伸缩率两两乘积共同进入读数。推导未预设时间平移对称性或能量守恒。
 
-在一族三轴真空中，全部普通标量记录相同，总量之比却无上界。一次非线性补测可恢复标记历史。单位切片上的最坏绝对误差为测量容差的平方根阶。Lean 证明与独立复算同时显示，扫描选择会影响总量，非紧端还可能发散。
+对有正规中心与真空外部的一类球对称物体，场方程和局部符号条件给出有限引力质量。称序守恒使一个旧参照和一个当前对称读数配合面积半径即可恢复质量。在闭合三球上，正可加标定拟合全部球帽质量的最小最坏误差约为 40.41%。称序守恒本身没有选出普适的物理总能量。
 
 **关键词**　称序守恒　历史态　剪切　量子测量　准局域质量　形式化证明
 
@@ -40,7 +41,7 @@ $$
 
 本文把所有相关物质与引力计入整体。所谓孤立，指不存在外界输入或跨系统边界的相互作用。该定义包括无边界的整个空间。若把“总质量有限”纳入孤立的定义，有限性问题就已在定义中得到回答。
 
-第 22 至 32 节用预测实验定义称与序。第 33 至 54 节研究尺度变化率。第 55 至 73 节从内部耦合推导历史可辨识性，用方向和剪切测量引力总量。附录 D 区分探测长度、物体尺寸与空间膨胀。附录 E 检验三轴真空的完整时间记录和测量精度。
+第 22 至 32 节用预测实验定义称与序。第 33 至 54 节研究尺度变化率。第 55 至 73 节从内部耦合推导历史可辨识性，用方向和剪切测量引力总量。附录 D 区分探测长度、物体尺寸与空间膨胀。附录 E 检验三轴真空的完整时间记录和测量精度。附录 F 引入速率张量余子式，复核隔离条件、扫描与质量标定。
 
 ---
 
@@ -149,7 +150,7 @@ $$
 
 保留有限多列的算子是有限秩的。丢弃部分的算子范数被剩余各列平方范数之和的平方根控制，故 $A$ 紧。把极大正交本征族的正交补作为限制空间，若限制非零，紧性给出另一本征向量，矛盾。于是可选取完整的本征基。对角展开与非负换序给出 $\sum_j p_j=1$，只有非零本征值需要按自然数枚举。零空间可以不可分。
 
-**算符的确定。** 对 $c\ge0$，在每个本征空间上取标量 $(1+cp^2)^{-1/2}$。所得正算子 $B$ 满足 $B^2(I+cA^2)=I$。任一正解都与自身平方对易，并在各谱子空间上取同一正平方根，故 $B$ 唯一。这样得到的 $Y_c=AB$ 及 $A^{3/2}$ 都与坐标无关。证明入口见 [紧性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85)、[正根唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116)及[算子总定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30)。
+**算符的确定。** 对 $c\ge0$，在每个本征空间上取标量 $(1+cp^2)^{-1/2}$。所得正算子 $B$ 满足 $B^2(I+cA^2)=I$。任一正解都与自身平方对易，并在各谱子空间上取同一正平方根，故 $B$ 唯一。这样得到的 $Y_c=AB$ 及 $A^{3/2}$ 都与坐标无关。证明入口见 [紧性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/CompactOperator.lean#L85)、[正根唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/InverseRoot.lean#L116)及[算子总定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/DensityTheorem.lean#L30)。
 
 **强连续性。** 把希尔伯特–施密特算子 $T$ 写成平方可和列族 $(Tb_j)_j$。利用帕塞瓦尔恒等式和两次非负求和换序，取伴随、换正交基及幺正共轭均保持列平方和。原空间中 $U_g$ 强连续，因而每个 $U_gTU_g^\dagger b_j$ 连续。有限列逼近给出列空间中的弱连续性。由下式再得强连续性。
 
@@ -157,7 +158,7 @@ $$
 \|V_gT-V_hT\|_2^2=2\|T\|_2^2-2\operatorname{Re}\langle V_gT,V_hT\rangle_2 .
 $$
 
-由此可以在列空间内积分，再把结果作用到任意向量。[连续性证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78)和[群平均定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69)把这一构造接回式（1）和（2）。极限过程中没有将无穷维态截断成固定大小的矩阵。
+由此可以在列空间内积分，再把结果作用到任意向量。[连续性证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/StrongContinuity.lean#L78)和[群平均定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69)把这一构造接回式（1）和（2）。极限过程中没有将无穷维态截断成固定大小的矩阵。
 
 ---
 
@@ -179,7 +180,7 @@ $$
 2. 存在一个幺正矩阵 $U$，对所有 $X$ 有 $\mathcal E(X)=UXU^\dagger$。
 3. 对所有密度矩阵及所有 $c'\ge0$，$F_{c'}$ 都守恒。
 
-对于每个 $c>4/3$，都有二能级通道和符合式（5）的输入使第一条成立而第二条失败。因此统一适用于所有此类输入设计的参数区间恰为 $[0,4/3]$。[Lean 判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107)也可由[任意正交归一基下的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72)核验。
+对于每个 $c>4/3$，都有二能级通道和符合式（5）的输入使第一条成立而第二条失败。因此统一适用于所有此类输入设计的参数区间恰为 $[0,4/3]$。[Lean 判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107)也可由[任意正交归一基下的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72)核验。
 
 ### 4.1　主序所需的标量不等式
 
@@ -311,7 +312,7 @@ $$
 \tag{12}
 $$
 
-钻石范数取不带 $1/2$ 的约定，即允许任意有限辅助系统的诱导迹范数上确界 [10]。该界适用于已知三个误差上界的实验，不包含从有限份样品估计谱函数的统计开销。常数依赖维数与谱隙，谱隙很小时上界可能退化到 2。见 [Lean 误差定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114)与[式（12）的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91)。
+钻石范数取不带 $1/2$ 的约定，即允许任意有限辅助系统的诱导迹范数上确界 [10]。该界适用于已知三个误差上界的实验，不包含从有限份样品估计谱函数的统计开销。常数依赖维数与谱隙，谱隙很小时上界可能退化到 2。见 [Lean 误差定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114)与[式（12）的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Diamond.lean#L91)。
 
 ### 7.1　从最大混合态控制保单位性
 
@@ -446,7 +447,7 @@ $$
 \langle n\rangle_N=\frac{N}{1-2^{-N}}\longrightarrow\infty.
 $$
 
-无限叠加仍可归一，平均激发数却无穷。这里只比较测得的能量差。装置的基态没有提供宇宙的绝对零点。见[两能级反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116)及[无界激发数反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114)。
+无限叠加仍可归一，平均激发数却无穷。这里只比较测得的能量差。装置的基态没有提供宇宙的绝对零点。见[两能级反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/FunctionalCalculus.lean#L116)及[无界激发数反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Pure.lean#L114)。
 
 ### 10.3　一般可逆演化的限制
 
@@ -491,7 +492,7 @@ $$
 
 ### 11.2　空间固定与总量守恒
 
-记 $D=D_S+D_O$。[局部正交恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98)及[积分等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27)说明，可直接累计响应的平方范数，无须分开保存两条曲线。若随体标记下空间度规逐时固定，$A,B$ 和固有体积元也固定。每个有限尺度积分及有限的 $J_S+J_O$ 因而逐时守恒。对无穷积分只能说两时刻的扩充实数相同。可用 $H(v)=v/(1+v)$、$H(\infty)=1$ 给出有界总读数。精确编码可逆，但接近饱和时有限精度难以分辨尾部大小。
+记 $D=D_S+D_O$。[局部正交恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Intensity.lean#L98)及[积分等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L27)说明，可直接累计响应的平方范数，无须分开保存两条曲线。若随体标记下空间度规逐时固定，$A,B$ 和固有体积元也固定。每个有限尺度积分及有限的 $J_S+J_O$ 因而逐时守恒。对无穷积分只能说两时刻的扩充实数相同。可用 $H(v)=v/(1+v)$、$H(\infty)=1$ 给出有界总读数。精确编码可逆，但接近饱和时有限精度难以分辨尾部大小。
 
 ---
 
@@ -505,7 +506,7 @@ $$
 
 **输入条件。** 径向坐标遍及 $[0,\infty)$。中心有 $r(0)=0$、$q(0)=1$，其中 $q=dr/d\xi$。两者连续，正半轴上 $r>0$，$q>0$ 且 $q^2>2/3$。取足以作下列局部微分的正则性。物质密度 $\epsilon\ge0$，法向和径向场方程为 $G_{nn}=8\pi G\epsilon$、$G_{11}=0$。不要求总积分有限、渐近平直或存在类时 Killing 场。
 
-Lean 中的 $q$ 是 $x=r^3$ 的函数，要求它在 $x>0$ 上连续可微。正交标架计算还用到 $N$ 及其对数径向导数的局部可微性。由斜率下界和中值定理，$r$ 严增且趋于无穷。由连续性，每个正半径都在图中出现。故可作全局径向换元。见[覆盖性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64)与[坐标对应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62)。
+Lean 中的 $q$ 是 $x=r^3$ 的函数，要求它在 $x>0$ 上连续可微。正交标架计算还用到 $N$ 及其对数径向导数的局部可微性。由斜率下界和中值定理，$r$ 严增且趋于无穷。由连续性，每个正半径都在图中出现。故可作全局径向换元。见[覆盖性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/EinsteinInput.lean#L64)与[坐标对应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/MeasuredMetric.lean#L62)。
 
 ### 12.1　由局部曲率得到质量剖面
 
@@ -526,7 +527,7 @@ rk_T'=3(A-k_T).
 \tag{21}
 $$
 
-[曲率计算](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92)和[爱因斯坦张量计算](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103)均从度规系数求导。[质量导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74)由分量方程推出。这里的 $m$ 先是球上的几何量。它与独立标定的物理读数如何联系，留待第 13 节证明。
+[曲率计算](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L92)和[爱因斯坦张量计算](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103)均从度规系数求导。[质量导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L74)由分量方程推出。这里的 $m$ 先是球上的几何量。它与独立标定的物理读数如何联系，留待第 13 节证明。
 
 ---
 
@@ -543,9 +544,9 @@ p_T=\frac12\epsilon v^2 .
 \tag{22}
 $$
 
-因 $v^2<1/4$，故主导能量条件成立。非负密度是物质假设。信息强度为非负数一事不会给出物质的符号。相关证明见[径向方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114)、[横向压力](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51)和[能量条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102)。
+因 $v^2<1/4$，故主导能量条件成立。非负密度是物质假设。信息强度为非负数一事不会给出物质的符号。相关证明见[径向方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L114)、[横向压力](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L51)和[能量条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Realization.lean#L102)。
 
-若各时刻的空间度规相同，式（22）右端也相同。对连续且归一为 $N(t,0)=1$ 的中心钟，对比两个时刻的 $\log N$，其差的空间导数和中心值都为零。由中值定理，二者相同。[中心钟证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156)给出此模型内的结果。后文的能量恢复不需要预先作此归一。
+若各时刻的空间度规相同，式（22）右端也相同。对连续且归一为 $N(t,0)=1$ 的中心钟，对比两个时刻的 $\log N$，其差的空间导数和中心值都为零。由中值定理，二者相同。[中心钟证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Orbit.lean#L156)给出此模型内的结果。后文的能量恢复不需要预先作此归一。
 
 ### 12.3　引力结合效应进入哪一项
 
@@ -564,7 +565,7 @@ E+B_{\mathrm{bind}}=E_{\mathrm{prop}},\qquad
 E\le E_{\mathrm{prop}}\le q_*^{-1}E,\qquad E=\lim_{R\to\infty}m(R).
 $$
 
-先用非负加法，待 $E$ 有限才能相减。此时引力对物质固有总和的修正为 $-B_{\mathrm{bind}}$。这给出该类切片上的整体关系，无须为一般时空指定局部引力能量密度。见[有限球](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60)与[全空间恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71)。
+先用非负加法，待 $E$ 有限才能相减。此时引力对物质固有总和的修正为 $-B_{\mathrm{bind}}$。这给出该类切片上的整体关系，无须为一般时空指定局部引力能量密度。见[有限球](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteBall.lean#L60)与[全空间恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperVolume.lean#L71)。
 
 ---
 
@@ -597,7 +598,7 @@ $$
 
 式（23）给出反解。为什么仪器的刻度必须取这一函数，还要看下一节的独立实验。若 $m=0$，圆轨道的 $v$ 为零，不能用一圈的比值。此时可用式（30）的潮汐读数。
 
-[相位导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69)、[完整一圈](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94)和[轨道存在性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113)的 Lean 证明分别检验微分方程、累积角和可实现性。仅观测模 $2\pi$ 的末态角度不属于此处的输入。
+[相位导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L69)、[完整一圈](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L94)和[轨道存在性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Gyroscope.lean#L113)的 Lean 证明分别检验微分方程、累积角和可实现性。仅观测模 $2\pi$ 的末态角度不属于此处的输入。
 
 ---
 
@@ -624,7 +625,7 @@ $$
 
 固定 $M$，令 $L\to\infty$，在 $r=3L$ 读数。夹逼与第二项给出 $g(M)=M$。再固定 $r$ 令 $M\downarrow0$，第三项给出 $F(r,1)=0$。从而在物理数据域 $1/2<w\le1$ 上唯一确定 $F(r,w)=r(1-w)/(3G)$。此函数也确实满足三项要求。
 
-这里比较一族分别制备的解。$L$ 是制备参数，没有沿某一时间演化保持质量的假设。证明用到[标准体构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30)、[惯性能量夹逼](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97)、[正质量刻度](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56)、[零点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63)与[仪器存在性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159)。这一标定固定有限位置的读数。怎样从这些读数定义整体量，仍须说明。
+这里比较一族分别制备的解。$L$ 是制备参数，没有沿某一时间演化保持质量的假设。证明用到[标准体构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L30)、[惯性能量夹逼](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Standards.lean#L97)、[正质量刻度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L56)、[零点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Calibration.lean#L63)与[仪器存在性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L159)。这一标定固定有限位置的读数。怎样从这些读数定义整体量，仍须说明。
 
 ---
 
@@ -636,14 +637,14 @@ $$
 
 **仪器极限。** 对每一台合格仪器及每一种合格布置，都有 $\ell(\xi)\to M$。这里 $M$ 为实数。对非紧球对称空间，取这个沿半径的共同极限作为总读数的延拓规则。
 
-定义中没有使用 $D$、物质体积积分或时间守恒。存在性必须另证，否则全称量词可能空真。[站点存在性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45)证明每个正距离都有可用布置。由[站点等价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73)及式（20）、（23）、（30），每个合格值都等于同一 $m(r(\xi))$。因此
+定义中没有使用 $D$、物质体积积分或时间守恒。存在性必须另证，否则全称量词可能空真。[站点存在性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L45)证明每个正距离都有可用布置。由[站点等价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DirectReadings.lean#L73)及式（20）、（23）、（30），每个合格值都等于同一 $m(r(\xi))$。因此
 
 $$
 \mathcal R_t(M)\quad\Longleftrightarrow\quad
 M\ge0\quad\land\quad E_t=M<\infty .
 $$
 
-式中 $E_t$ 是第 12.3 节的扩充非负积分。[实数读数定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74)由极限唯一性得到上式。若 $E_t=+\infty$，所有布置都发散至正无穷，无一给出实数。
+式中 $E_t$ 是第 12.3 节的扩充非负积分。[实数读数定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74)由极限唯一性得到上式。若 $E_t=+\infty$，所有布置都发散至正无穷，无一给出实数。
 
 ### 13.3　端点项与测量条件
 
@@ -655,7 +656,7 @@ $$
 =\left.\frac{d}{d\lambda}\right|_0\mathcal A(z_\lambda).
 $$
 
-[端点变分引理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24)还证明两侧具有同一给定导数的充要关系。在物理解和物理边界条件不变时，局部几何、质量标准体和仪器读数均不变。这里没有处理改变物理边界条件的变分，也没有用端点自由度来指定能量零点。
+[端点变分引理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Conservation.lean#L24)还证明两侧具有同一给定导数的充要关系。在物理解和物理边界条件不变时，局部几何、质量标准体和仪器读数均不变。这里没有处理改变物理边界条件的变分，也没有用端点自由度来指定能量零点。
 
 ---
 
@@ -696,7 +697,7 @@ $$
 
 去掉 $q$，同一系数所乘的量为 $E_{\mathrm{prop}}$。因此对有限系统，两种尺度积分的差给出结合能大小乘相同系数。这条路径使用了几何权重。下面证明的总强度极限无需在探测器中另设这个权重。
 
-**证明的次序。** [四条读数的一致性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55)由[站点极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113)、[加权积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155)和[尺度极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208)组成。有限质量与无界质量分别在第 14.2 节和第 15.1 节证明。至此只需逐个研究单个时刻，尚未比较不同时刻的能量。
+**证明的次序。** [四条读数的一致性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55)由[站点极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalStation.lean#L113)、[加权积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L155)和[尺度极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tonelli.lean#L208)组成。有限质量与无界质量分别在第 14.2 节和第 15.1 节证明。至此只需逐个研究单个时刻，尚未比较不同时刻的能量。
 
 ---
 
@@ -725,11 +726,11 @@ $$
 =\int_0^\infty\frac{M^2}{t^2+M^2}\,dt=\frac{\pi M}{2}.
 $$
 
-当 $M=0$，整个剖面恒为零。乘回常数，得到 $\lim sD_O=2\sqrt2\pi^2 GM/3$。见[误差消失](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191)、[核积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39)与[参考极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119)。
+当 $M=0$，整个剖面恒为零。乘回常数，得到 $\lim sD_O=2\sqrt2\pi^2 GM/3$。见[误差消失](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L191)、[核积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L39)与[参考极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L119)。
 
 ### 14.3　为何可以只测总量
 
-在有限质量分支，由 $A\ge0$、$q\ge q_*$ 和第 14.1 节可知 $A$ 对固有体积可积。逐点 $s^{-2}\Phi(s^2 A)\to0$，且由 $A/2$ 支配，故 $sD_S(s)\to0$。[称分量消失](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164)使总量与序分量的大尺度系数相同。若 $M$ 无界，只要证明 $sD_O(s)\to\infty$，加上非负称分量就保留这个极限。
+在有限质量分支，由 $A\ge0$、$q\ge q_*$ 和第 14.1 节可知 $A$ 对固有体积可积。逐点 $s^{-2}\Phi(s^2 A)\to0$，且由 $A/2$ 支配，故 $sD_S(s)\to0$。[称分量消失](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Finite.lean#L164)使总量与序分量的大尺度系数相同。若 $M$ 无界，只要证明 $sD_O(s)\to\infty$，加上非负称分量就保留这个极限。
 
 ---
 
@@ -765,7 +766,7 @@ $$
 
 最后一步仅用 $R\ge T$。给定任意 $n$，这个下界对所有充分大的 $k$ 都有效。因此 $sD_O(s)\to+\infty$，定理 4 证毕。
 
-**形式化细节。** Lean 让 $T$ 随 $k$ 一起增大，无须估计最后一次过阈值的精确位置。[最后一个交点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78)与[积分下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127)在有限区间上证明，[发散定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152)用扩充非负积分取极限。这避免把不可积实函数的默认积分值误读为物理读数。
+**形式化细节。** Lean 让 $T$ 随 $k$ 一起增大，无须估计最后一次过阈值的精确位置。[最后一个交点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L78)与[积分下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L127)在有限区间上证明，[发散定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Unbounded.lean#L152)用扩充非负积分取极限。这避免把不可积实函数的默认积分值误读为物理读数。
 
 ---
 
@@ -780,7 +781,7 @@ M<\infty\quad\Longleftrightarrow\quad
 \tag{25}
 $$
 
-由总量版本的式（24），上式也等价于 $D(s)=O(s^{-1})$。记这一尾部条件为 $\mathcal B(D)$，即存在 $s_0>0$ 和有限的 $b$，对所有 $s\ge s_0$ 有 $sD(s)\le b$。极限有限则最终有界，反之，若质量无界，第 15.1 节已证明放大后的读数趋于正无穷。见[有限性判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70)。
+由总量版本的式（24），上式也等价于 $D(s)=O(s^{-1})$。记这一尾部条件为 $\mathcal B(D)$，即存在 $s_0>0$ 和有限的 $b$，对所有 $s\ge s_0$ 有 $sD(s)\le b$。极限有限则最终有界，反之，若质量无界，第 15.1 节已证明放大后的读数趋于正无穷。见[有限性判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L70)。
 
 **不同尺度之间的约束。** 对 $0<s\le t$，由式（3）的单点关系先逐点比较，再对两个通道积分，得
 
@@ -795,7 +796,7 @@ D(s_*)\ne0\ \Longleftrightarrow\ E>0\
 \Longleftrightarrow\ \exists\,\xi>0,\ \epsilon(\xi)>0 .
 $$
 
-右侧只判正号，容许无穷。[跨尺度约束](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50)与[可见性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29)均针对总量。
+右侧只判正号，容许无穷。[跨尺度约束](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/AcrossScales.lean#L50)与[可见性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservationTheorem.lean#L29)均针对总量。
 
 **体积分布检验。** 令 $V(b)=\operatorname{Vol}\{x:B(x)>b\}$，$z=s^{-2}$。分层积分得
 
@@ -804,7 +805,7 @@ $$
 \int_0^\infty\frac{2zt\,V(zt)}{(1+t^2)^2}\,dt .
 $$
 
-若 $J_O<\infty$，则 $b^{3/2}V(b)\le J_O/\kappa$ 控制大阈值端。若小阈值端的 $bV(b)$ 有界，就有全轴上界 $bV(b)\le C$。代入右端，所得上界为 $C\pi/2$。反向用左端。故此时能量有限等价于 $\limsup_{b\downarrow0}bV(b)<\infty$。见[超水平集判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50)。
+若 $J_O<\infty$，则 $b^{3/2}V(b)\le J_O/\kappa$ 控制大阈值端。若小阈值端的 $bV(b)$ 有界，就有全轴上界 $bV(b)\le C$。代入右端，所得上界为 $C\pi/2$。反向用左端。故此时能量有限等价于 $\limsup_{b\downarrow0}bV(b)<\infty$。见[超水平集判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Superlevel.lean#L50)。
 
 ---
 
@@ -821,7 +822,7 @@ E_t=\lim_{s\to\infty}C_GsD_t(s)
 =\lim_{s\to\infty}C_GsD_{t_0}(s)=E_{t_0}.
 $$
 
-首末两个等号各自在一个时刻成立。中间等号只比较同一单位下两条曲率响应之和。无需每个分量分别守恒，也没有交换时间导数与无穷极限。实际上每个 $t$ 只需在充分大的尺度上与基准相同。见[原始平方范数证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68)。
+首末两个等号各自在一个时刻成立。中间等号只比较同一单位下两条曲率响应之和。无需每个分量分别守恒，也没有交换时间导数与无穷极限。实际上每个 $t$ 只需在充分大的尺度上与基准相同。见[原始平方范数证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ConservedSignal.lean#L68)。
 
 由第 15.2 节，基准有界条件等价于 $E_{t_0}<\infty$。由第 13.2 节，仪器报告的实数必等于该值，且至少有一套仪器存在。非零判据给出正性。第 12.3 节保证此时两个积分皆有限，从而在每个时刻有
 
@@ -831,9 +832,9 @@ M=E_{\mathrm{prop},t}-B_{\mathrm{bind},t}
 -\int_{\Sigma_t}(1-q_t)\epsilon_t\,dV_t .
 $$
 
-受守恒律约束的是扣除结合能后的总读数。上述推理并未要求物质固有能量与结合能分别守恒。[度规总定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58)同时给出扩充与实数结论。[有限能量恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66)确保减法有意义。
+受守恒律约束的是扣除结合能后的总读数。上述推理并未要求物质固有能量与结合能分别守恒。[度规总定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58)同时给出扩充与实数结论。[有限能量恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteEnergy.lean#L66)确保减法有意义。
 
-**空间固定如何提供前提。** 在共同固有距离坐标中，固定 $r_t^2=r_{t_0}^2$。正半径给出 $r_t=r_{t_0}$，导数唯一性给出 $q_t=q_{t_0}$。式（17）、（18）的空间曲率和体积均固定，故 $D_t=D_{t_0}$。[静态推论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35)到此为止，未使用能量相等或钟速平稳。在固定空间的特殊情形下，式（20）也会直接固定球内质量。尺度推导的额外内容，是用可观测的总曲线辨认同一个量，并把守恒条件放宽到第 15.5 节的稀疏尺度。
+**空间固定如何提供前提。** 在共同固有距离坐标中，固定 $r_t^2=r_{t_0}^2$。正半径给出 $r_t=r_{t_0}$，导数唯一性给出 $q_t=q_{t_0}$。式（17）、（18）的空间曲率和体积均固定，故 $D_t=D_{t_0}$。[静态推论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35)到此为止，未使用能量相等或钟速平稳。在固定空间的特殊情形下，式（20）也会直接固定球内质量。尺度推导的额外内容，是用可观测的总曲线辨认同一个量，并把守恒条件放宽到第 15.5 节的稀疏尺度。
 
 ---
 
@@ -854,7 +855,7 @@ $$
 \beta(\tau)=vq\tau/r,\qquad \tau_*=2\pi r/(\Gamma v).
 $$
 
-直接代回自由运动和平行移动方程，得到整圈记录。只要 $E>0$，质量单调性就保证所有充分大半径处都有这样的记录。见[联络不变](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34)、[轨道构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68)与[无穷远记录存在性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45)。
+直接代回自由运动和平行移动方程，得到整圈记录。只要 $E>0$，质量单调性就保证所有充分大半径处都有这样的记录。见[联络不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L34)、[轨道构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/OrbitReadings.lean#L68)与[无穷远记录存在性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L45)。
 
 对每个 $M>0$，于是有 $\mathcal G(M)\Longleftrightarrow\forall t,\ \mathcal R_t(M)$。右推左用到刚证明的非空性。左推右由同一组实际记录的极限唯一性和第 15.3 节得到。故
 
@@ -863,9 +864,9 @@ $$
 \ \Longleftrightarrow\ \mathcal B(D_{t_0})\ \land\ D_{t_0}(s_*)\ne0 .
 $$
 
-若尾部界失败，记录存在且全部发散。平直真空没有正向完整自由圆轨道。以上两种情形都不能报告正实数。见[整圈陀螺定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90)。
+若尾部界失败，记录存在且全部发散。平直真空没有正向完整自由圆轨道。以上两种情形都不能报告正实数。见[整圈陀螺定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90)。
 
-**坐标时实现。** 对实时间与连续归一的中心钟，第 12.2 节给出相同的 $N(\xi)$。从任一起点 $t_i$ 可取 $t(\tau)=t_i+\Gamma\tau/N(\xi)$，严格递增。[坐标时定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93)单独验证了该实现。
+**坐标时实现。** 对实时间与连续归一的中心钟，第 12.2 节给出相同的 $N(\xi)$。从任一起点 $t_i$ 可取 $t(\tau)=t_i+\Gamma\tau/N(\xi)$，严格递增。[坐标时定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93)单独验证了该实现。
 
 ---
 
@@ -902,7 +903,7 @@ $$
 
 故能量相等当且仅当放大后的差沿一列这样的尺度趋零，此时沿每一列都趋零。取附录 A.1 的两份 Plummer 度规，令 $a=16G$ 与 $a=32G$。它们报告 1 和 2。取 $e_n=|X_t(n)-X_{t_0}(n)|$ 即有 $e_n\to1/C_G$，故 $C_G$ 不能减小。仅测有限前缀尚未检验所需的极限条件。
 
-Lean 分别核验了[采样守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98)、[有限性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36)、[稳定性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78)、[误差极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155)和[等号例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185)。
+Lean 分别核验了[采样守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98)、[有限性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L36)、[稳定性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L78)、[误差极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L155)和[等号例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185)。
 
 ---
 
@@ -937,7 +938,7 @@ T(R)\ge\frac{8\pi^2}{3\sqrt{1+2\sqrt2}}
 \tag{27}
 $$
 
-因此 $m(R)=o(R)$。引力紧致度、轨道速度和每圈进动均趋于零。一般不能进一步推出 $m(R)=O(1)$。时间守恒确保已知的有限信息保持有限，初始读数是否有限仍须检验。见[一致尾界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178)、[紧致度衰减](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73)与[逐时推论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75)。
+因此 $m(R)=o(R)$。引力紧致度、轨道速度和每圈进动均趋于零。一般不能进一步推出 $m(R)=O(1)$。时间守恒确保已知的有限信息保持有限，初始读数是否有限仍须检验。见[一致尾界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Tail.lean#L178)、[紧致度衰减](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Compactness.lean#L73)与[逐时推论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SignalTails.lean#L75)。
 
 ### 16.2　换用另一种响应函数
 
@@ -949,7 +950,7 @@ $$
 \int_\Sigma a_j^{\nu/2}\,dV_h .
 $$
 
-这里 $D_{j,L}$ 表示式（18）使用 $L$ 后的结果。换元 $v=s^2a_j$ 即证。对数尺度积分固定 $\nu=3$，普通尺度积分固定 $\nu=2$。二者在无限体积上对应不同的可积性要求。见[尺度积分证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103)。
+这里 $D_{j,L}$ 表示式（18）使用 $L$ 后的结果。换元 $v=s^2a_j$ 即证。对数尺度积分固定 $\nu=3$，普通尺度积分固定 $\nu=2$。二者在无限体积上对应不同的可积性要求。见[尺度积分证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Detectors.lean#L103)。
 
 ---
 
@@ -975,7 +976,7 @@ $$
 
 但 $m(r)\sim r/[32G\log(r/a)]\to\infty$。此外 $d\log N/dx=(\lambda/2)\,d\log L/dx+2u_r^2/[x(1-2u_r)]$，后一项可积。因此 $N\sim C L^{\lambda/2}$，常数缩放不能在无穷远归一化钟速。$\square$
 
-**用同一仪器检验。** 由式（26）的被积函数界，$\sup_{s>0}D(s)\le (J_S+J_O)/\kappa<\infty$。然而 $sD(s)\to+\infty$。将此度规与附录 A.1 的有限度规并列，对任意同一台合格陀螺，两者都能在充分大距离完成整圈，前者所有读数趋于无穷，后者趋于 $a/(16G)$。见[无界度规](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99)、[空间完备性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39)和[同一陀螺的两次实验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25)。
+**用同一仪器检验。** 由式（26）的被积函数界，$\sup_{s>0}D(s)\le (J_S+J_O)/\kappa<\infty$。然而 $sD(s)\to+\infty$。将此度规与附录 A.1 的有限度规并列，对任意同一台合格陀螺，两者都能在充分大距离完成整圈，前者所有读数趋于无穷，后者趋于 $a/(16G)$。见[无界度规](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricExamples.lean#L99)、[空间完备性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/CompleteSpace.lean#L39)和[同一陀螺的两次实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25)。
 
 ![图 4　式（28）的质量和紧致度。横轴 h 为半径与尺度 a 之比的常用对数。质量增长的同时，紧致度趋于零。](figures/tail.svg)
 
@@ -1000,11 +1001,11 @@ $$
 \lim_j a^2B(x_j)=\frac{2\sqrt2\lambda}3=\frac{\sqrt2}{24}.
 $$
 
-这里 $A(x_j)$ 表示无量纲半径为 $x_j$ 时的强度。在每个间隙取 $y_j=9R_j$，则 $A(y_j)=0$，$a^2 B(y_j)=O(y_j^{-3})$。因此两个局部强度均没有无穷远极限。见[两个子序列](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67)及[逐点极限反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83)。
+这里 $A(x_j)$ 表示无量纲半径为 $x_j$ 时的强度。在每个间隙取 $y_j=9R_j$，则 $A(y_j)=0$，$a^2 B(y_j)=O(y_j^{-3})$。因此两个局部强度均没有无穷远极限。见[两个子序列](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L67)及[逐点极限反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpikesLimit.lean#L83)。
 
 ### 17.2　为什么积分尾部仍然变小
 
-每层上 $f'$ 至多为常数乘 $R_j^2$，故两项 $a^2A$ 和 $a^2B$ 一致有界。该层固有体积为 $O(a^3R_j^2 h_j)=O(a^3d_j)$。由于 $\sum_j d_j=1$，各层对于两个对数积分的总贡献有限。间隙上的远区积分由 $\int_1^\infty x^{-5/2}\,dx$ 控制。故[全尺度信息有限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106)。
+每层上 $f'$ 至多为常数乘 $R_j^2$，故两项 $a^2A$ 和 $a^2B$ 一致有界。该层固有体积为 $O(a^3R_j^2 h_j)=O(a^3d_j)$。由于 $\sum_j d_j=1$，各层对于两个对数积分的总贡献有限。间隙上的远区积分由 $\int_1^\infty x^{-5/2}\,dx$ 控制。故[全尺度信息有限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Spikes.lean#L106)。
 
 这与式（26）相容。该式中先在远区积分，再对探测尺度取上确界。尖峰所在的总体积可以随外移而消失，而峰高保持正的下界。第 14.2 节所用的可积量是质量导数，正因如此，该节的恢复公式仍适用于这个剖面。
 
@@ -1045,7 +1046,7 @@ $$
 
 在 $t=0$，$F_\chi$ 与 $\chi$ 无关。第二式对 $t$ 求导，利用第三式给出的 $F_t=-(\delta/a)\cos\chi\,F$ 及混合偏导交换，得 $\cos\chi\,F_\chi+\sin\chi\,F$ 在初始切片也与 $\chi$ 无关。再求一次空间导数得 $\cos\chi\,F=0$。于是时间分量在初始切片的一个开子集上为零，场不可能处处类时。
 
-[必要分量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68)由完整的四维 Killing 方程得到，未假定候选场具有球对称性。[直接排除证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98)、[全局空间](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30)与[度规分量方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74)分别核验几何与场方程。
+[必要分量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L68)由完整的四维 Killing 方程得到，未假定候选场具有球对称性。[直接排除证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L98)、[全局空间](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Universe.lean#L30)与[度规分量方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedMetric.lean#L74)分别核验几何与场方程。
 
 ---
 
@@ -1065,13 +1066,13 @@ $$
 T_{\mu\nu}=a^2\Lambda\,\partial_\mu Y\cdot\partial_\nu Y-3C_0 g_{\mu\nu}.
 $$
 
-因 $Y$ 不含时间，$T(n,n)=3C_0$，法向与空间之间的交叉分量为零。沿任一单位空间方向，主压力为 $\Lambda-3C_0=C_0(-3+2/N)$。这恰好是第 18 节所需的所有应力分量。[内部物质方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71)和[应力变分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77)对这一构造分别核验。
+因 $Y$ 不含时间，$T(n,n)=3C_0$，法向与空间之间的交叉分量为零。沿任一单位空间方向，主压力为 $\Lambda-3C_0=C_0(-3+2/N)$。这恰好是第 18 节所需的所有应力分量。[内部物质方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L71)和[应力变分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Stress.lean#L77)对这一构造分别核验。
 
 ### 18.2　与整体标定问题的关系
 
 本例给出一组自洽的约束场和度规。它的作用是检验逻辑相容性。这里没有证明扰动稳定性，也不主张该场就是现实的宇宙物质。
 
-若只关心下一节的总能量唯一性，可以令 $\delta=0$，此时 $N=1$。改取无约束的拉氏量 $\mathcal L=-a^2 C_0 X$，同一映射给出 $\epsilon=3C_0$、$p=-C_0$。[常钟速变体](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67)依然有相同的空间曲率和信息曲线。由此可将两个问题分开检验。一个是空间固定是否强迫时间平移对称性，另一个是已有的仪器标准能否选出唯一的宇宙总计。
+若只关心下一节的总能量唯一性，可以令 $\delta=0$，此时 $N=1$。改取无约束的拉氏量 $\mathcal L=-a^2 C_0 X$，同一映射给出 $\epsilon=3C_0$、$p=-C_0$。[常钟速变体](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedCounterexample.lean#L67)依然有相同的空间曲率和信息曲线。由此可将两个问题分开检验。一个是空间固定是否强迫时间平移对称性，另一个是已有的仪器标准能否选出唯一的宇宙总计。
 
 ---
 
@@ -1104,7 +1105,7 @@ $$
 
 设 $V_*=\lim_{s\to\infty}s^3(D_S+D_O)$。由单调收敛，该极限等于两个通道各自非零集的体积之和。对第 12 节任一非空星团，充分大半径上 $m>0$，故 $k_T>0$，两通道至少一条非零。于是 $V_*=\infty$。平直真空给出零。式（29）却有 $V_*=2\pi^2a^3$。
 
-在式（24）的有序通道表达式上，仅当 $V_*<\infty$ 时加上 $\alpha V_*^{1/3}/G$。任取 $\alpha>0$ 都与所有星团仪器及真空零点一致，却给出不同的正有限值 $\alpha(2\pi^2)^{1/3}a/G$。[全曲线相容性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26)与[非唯一性证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78)说明所列条件不能挑出唯一的 $\alpha$。
+在式（24）的有序通道表达式上，仅当 $V_*<\infty$ 时加上 $\alpha V_*^{1/3}/G$。任取 $\alpha>0$ 都与所有星团仪器及真空零点一致，却给出不同的正有限值 $\alpha(2\pi^2)^{1/3}a/G$。[全曲线相容性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L26)与[非唯一性证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/CalibrationFreedom.lean#L78)说明所列条件不能挑出唯一的 $\alpha$。
 
 ![图 5　从北极到南极，逐球质量、迄今的最大值与累计总变差在赤道后分离。为便于比较，纵轴统一乘以 G/a。](figures/closed.svg)
 
@@ -1123,15 +1124,15 @@ $$
 p_T=\frac{\epsilon\,Gm}{2(r-2Gm)} .
 $$
 
-这是无径向能流的光滑各向异性应力解。两种 $J$ 都有限且恒定，式（30）的外部潮汐标定却给出 $-\mu$。它违反弱能量条件，不能由圆轨道上的普通粒子实现。排除此例需要对物质作出限制。见[平直真空](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45)和[负质量应力解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135)。
+这是无径向能流的光滑各向异性应力解。两种 $J$ 都有限且恒定，式（30）的外部潮汐标定却给出 $-\mu$。它违反弱能量条件，不能由圆轨道上的普通粒子实现。排除此例需要对物质作出限制。见[平直真空](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Boundaries.lean#L45)和[负质量应力解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Sign.lean#L135)。
 
 ### 20.2　平移不变的非紧系统
 
 取时空度规 $-dt^2+dz^2+a^2d\Omega^2$，$z\in\mathbb R$。三个主截面曲率为 $a^{-2},0,0$，故 $A=1/(3a^2)$、$B=\sqrt2/(3a^2)$。爱因斯坦方程给 $\epsilon=C_0$、$p_z=-C_0$、$p_{\perp}=0$，其中 $C_0=1/(8\pi Ga^2)$。以角向恒等映射到单位二球面并取 $\mathcal L=-a^2C_0 X/2$ 可实现此应力。系统空间完备，满足主导能量条件。
 
-因为两个强度都为正常数，式（18）的两条曲线在每个正尺度均为正无穷。[完备圆柱](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69)因此也不允许从几何静止推出信息的空间可积性。
+因为两个强度都为正常数，式（18）的两条曲线在每个正尺度均为正无穷。[完备圆柱](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/RoundExamples.lean#L69)因此也不允许从几何静止推出信息的空间可积性。
 
-任何由解内在构造并保持平移对称的局部标量都沿 $z$ 为常数。更一般地，设整个空间上的非负测度平移不变。将空间分成 $[n,n+1)\times S^2$，$n\in\mathbb Z$。每块等值，可数可加性使总测度只能为零或无穷。故[这种计量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119)无法对所有静态系统给出非零有限总值。一般的非局部引力能量无需具有这种可加性。
+任何由解内在构造并保持平移对称的局部标量都沿 $z$ 为常数。更一般地，设整个空间上的非负测度平移不变。将空间分成 $[n,n+1)\times S^2$，$n\in\mathbb Z$。每块等值，可数可加性使总测度只能为零或无穷。故[这种计量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Matter.lean#L119)无法对所有静态系统给出非零有限总值。一般的非局部引力能量无需具有这种可加性。
 
 **反例的适用范围。** 第 17 节的非紧例即使要求非负物质、完备空间、两项 $J$ 有限且每个尺度的读数一致有界，也仍然没有实数仪器极限。负号例放宽了物质条件。圆柱例检验可数可加的总计规则。第 19 节的非唯一性例则在紧空间上成立。每个例子只排除与其前提对应的推论。
 
@@ -1159,7 +1160,7 @@ $$
 U_k=\{e:\exists\,i>k,\ A_i(e)>k\}.
 $$
 
-局部性使 $U_k$ 开。任意有限前缀都可续接为质量超过 $k$ 的有限支集标准体。由正确性，该延拓属于 $U_k$，所以 $U_k$ 稠密。由贝尔纲定理，所有 $U_k$ 有共同元素。选取越来越晚的达标步骤，便得到趋于正无穷的子序列。见[标准体续接](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125)、[对角选择](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73)及[命题 6 的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87)。
+局部性使 $U_k$ 开。任意有限前缀都可续接为质量超过 $k$ 的有限支集标准体。由正确性，该延拓属于 $U_k$，所以 $U_k$ 稠密。由贝尔纲定理，所有 $U_k$ 有共同元素。选取越来越晚的达标步骤，便得到趋于正无穷的子序列。见[标准体续接](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalData.lean#L125)、[对角选择](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L73)及[命题 6 的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87)。
 
 两种证明均让光滑性、有限信息和无界输出落在同一个解上。这一结论允许程序在物质有界的标准体上表现良好。它排除了给所有更广的输入都报告有限极限的保证。第 15.5 节的采样定理需要整个无穷序列，并不提供这种保证。
 
@@ -1200,11 +1201,11 @@ $$
 
 对 $X=D,P_+$，式（8）已给出输入与输出等谱，特别是纯度相等。保迹性使右端的迹为零。左端的迹是非负平方和，故逐项 $Z_a=0$。对这两个自伴输入取伴随并联立可知，每个 $K_a^\dagger K_b$ 都与 $D$ 和 $P_+$ 对易。
 
-与简单谱的 $D$ 对易迫使矩阵为对角形。再要求与 $P_+$ 对易，由于其所有条目都等于 $1/d$，各对角元必须相等。故每个 $K_a^\dagger K_b$ 都是标量矩阵。选一个非零 $K_a$，则 $K_a^\dagger K_a=\lambda I$ 且 $\lambda>0$，除以 $\sqrt\lambda$ 得幺正矩阵。其余 $K_b$ 都是它的标量倍数，保迹性给出同一幺正共轭。见[式（32）](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101)、[交织关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124)和[对易子代数证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158)。
+与简单谱的 $D$ 对易迫使矩阵为对角形。再要求与 $P_+$ 对易，由于其所有条目都等于 $1/d$，各对角元必须相等。故每个 $K_a^\dagger K_b$ 都是标量矩阵。选一个非零 $K_a$，则 $K_a^\dagger K_a=\lambda I$ 且 $\lambda>0$，除以 $\sqrt\lambda$ 得幺正矩阵。其余 $K_b$ 都是它的标量倍数，保迹性给出同一幺正共轭。见[式（32）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L101)、[交织关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L124)和[对易子代数证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L158)。
 
 ### 21.5　形式证明与物理解读的边界
 
-量子证明从算子和希尔伯特基条件或有限复矩阵开始。对有限通道，Lean 从线性、完全正性及保迹性出发，将通道作用于未归一化最大纠缠态的一侧，分解得到的正矩阵并[构造 Kraus 表示](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63)。[等距扩张证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72)与[矩阵证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751)给出两条可追查的推导。稳定性部分包含有限辅助系统上的迹范数估计和对辅助维数取上确界的步骤。
+量子证明从算子和希尔伯特基条件或有限复矩阵开始。对有限通道，Lean 从线性、完全正性及保迹性出发，将通道作用于未归一化最大纠缠态的一侧，分解得到的正矩阵并[构造 Kraus 表示](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L63)。[等距扩张证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/ExtensionProof.lean#L72)与[矩阵证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L751)给出两条可追查的推导。稳定性部分包含有限辅助系统上的迹范数估计和对辅助维数取上确界的步骤。
 
 引力证明的输入为第 12 节的度规函数、局部正则性、物质限制和场方程分量。程序核验标架微分、坐标换元、非负积分、极限、局部测量方程以及反例。物理模型的选择、仪器规则的经验合理性和是否把径向共同极限称为总能量，仍要由物理解释和实验决定。
 
@@ -1222,7 +1223,7 @@ $$
 
 **守恒。** 孤立描述系统与外界的关系。守恒证明还需知道不同时刻的观测能否互相模拟。可逆的封闭量子演化以及具有唯一可逆柯西发展的完整引力数据满足相应条件。只记录部分自由度时，需要另行检验。
 
-**重建。** 设 $I$ 收集任意多个守恒标签，$L$ 为当前系统尺度。存在单值关系 $E=F(I,L)$ 的充要条件，是任意两个具有相同输入的事件都有相同的目标读数。这个[因子分解判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)不指定哪一个能量实验才正确。第 30 节在同一条宇宙历史中检验这个条件。
+**重建。** 设 $I$ 收集任意多个守恒标签，$L$ 为当前系统尺度。存在单值关系 $E=F(I,L)$ 的充要条件，是任意两个具有相同输入的事件都有相同的目标读数。这个[因子分解判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)不指定哪一个能量实验才正确。第 30 节在同一条宇宙历史中检验这个条件。
 
 ### 22.2　物理问题的范围
 
@@ -1242,7 +1243,7 @@ Q(A)=\mu(A^2),\quad J(A)=2L(A)-Q(A).
 \tag{33}
 $$
 
-总是猜零时损失为一。测量后的[平均平方损失](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L39)为
+总是猜零时损失为一。测量后的[平均平方损失](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L39)为
 
 $$
 1-J(A)=\tfrac12\omega_+((1-A)^2)+\tfrac12\omega_-((1+A)^2)\ge0 .
@@ -1263,7 +1264,7 @@ O_V=\inf_{C\in V}\sup_{A\in\mathcal A}
 \tag{34}
 $$
 
-外层拟合先选一个对称模板，内层检验剩余信号。这个[残差实验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L70)不需要事先知道总量。“序”在这里指对称模板无法预测的结构，可能来自有方向的排列或相位相干。它与热力学熵的大小没有一般的单调关系。
+外层拟合先选一个对称模板，内层检验剩余信号。这个[残差实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L70)不需要事先知道总量。“序”在这里指对称模板无法预测的结构，可能来自有方向的排列或相位相干。它与热力学熵的大小没有一般的单调关系。
 
 ---
 
@@ -1277,7 +1278,7 @@ $$
 2[L(A)-B(C,A)]-Q(A)+J(C)=J(C+A).
 $$
 
-固定 $C$ 后，平移使全体读数一一对应。故内层最优值加上 $J(C)$ 等于 $I$。再对模板取下确界即得[分解等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L113)。允许剩余预测者选零保证第二项非负。这里没有先定义某一项为总量减去另一项，也没有用到最优值的存在。[取值范围](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L115)因而适用于有零方向的二次型。
+固定 $C$ 后，平移使全体读数一一对应。故内层最优值加上 $J(C)$ 等于 $I$。再对模板取下确界即得[分解等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L113)。允许剩余预测者选零保证第二项非负。这里没有先定义某一项为总量减去另一项，也没有用到最优值的存在。[取值范围](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L115)因而适用于有零方向的二次型。
 
 ### 23.3　提高分辨率有何代价
 
@@ -1289,7 +1290,7 @@ O_V=O_W+\Delta(V,W),\quad \Delta(V,W)\ge0 .
 \tag{35}
 $$
 
-因此对 $U\subseteq V\subseteq W$ 有 $\Delta(U,W)=\Delta(U,V)+\Delta(V,W)$。这是可用实验逐级细化时的[跨尺度约束](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L127)。任何有限条嵌套链上的增量和都不超过一。链上的上界不约束远处空间究竟有多少体积，也不能把两个任意波长的仪器视为嵌套。第 27 节另行处理空间积分。
+因此对 $U\subseteq V\subseteq W$ 有 $\Delta(U,W)=\Delta(U,V)+\Delta(V,W)$。这是可用实验逐级细化时的[跨尺度约束](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L127)。任何有限条嵌套链上的增量和都不超过一。链上的上界不约束远处空间究竟有多少体积，也不能把两个任意波长的仪器视为嵌套。第 27 节另行处理空间积分。
 
 把非负增量沿 $V_0\subseteq\cdots\subseteq V_n$ 累加可得
 
@@ -1314,7 +1315,7 @@ J(A)=\|d\|^2-\|d-jA\|^2,\quad
 \tag{36}
 $$
 
-全空间稠密性给出 $I=\|d\|^2$。在对称类上，正交分解把第一项的最优值化为逼近投影的距离问题。再用定理 7 得到第二项。Lean 的[表示定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Projection.lean#L82)从给定的稠密实现和连续线性泛函出发。构造商空间所用的有界性论证见上段。一般优化定理不需要这些额外数据。
+全空间稠密性给出 $I=\|d\|^2$。在对称类上，正交分解把第一项的最优值化为逼近投影的距离问题。再用定理 7 得到第二项。Lean 的[表示定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Projection.lean#L82)从给定的稠密实现和连续线性泛函出发。构造商空间所用的有界性论证见上段。一般优化定理不需要这些额外数据。
 
 具体地，当 $jC\in K$ 时有
 
@@ -1346,17 +1347,17 @@ $$
 S_V(P)+O_V(P)=S_W(Q)+O_W(Q).
 $$
 
-**证明。** 直接代入式（33）可知模拟所得的增益至少等于原增益。取上确界，得到[处理不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L136)。对反向模拟重复计算，再用定理 7 即得[守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L145)。两次模拟不必互为逆函数。证明也没有预设结构向量的范数不变。
+**证明。** 直接代入式（33）可知模拟所得的增益至少等于原增益。取上确界，得到[处理不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L136)。对反向模拟重复计算，再用定理 7 即得[守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L145)。两次模拟不必互为逆函数。证明也没有预设结构向量的范数不变。
 
 ### 24.1　只有一个方向可模拟时
 
-对每个候选读数有[精确损失分解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L152)
+对每个候选读数有[精确损失分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Risk.lean#L152)
 
 $$
 I_P-J_Q(b)=[I_P-J_P(f(b))]+[q_Q(b)-q_P(f(b))].
 $$
 
-右端两项分别是模拟读数偏离早期最优值的损失和模拟可消去的额外二阶矩，均非负。守恒当且仅当对每个 $\epsilon>0$ 都能找到同一个读数，使两项同时小于 $\epsilon$。必要性由逼近晚期上确界得到。反过来，两项之和可任意小，故晚期上确界至少等于早期上确界。这个[等号判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L45)也适用于最优测量只在极限中出现的情形。
+右端两项分别是模拟读数偏离早期最优值的损失和模拟可消去的额外二阶矩，均非负。守恒当且仅当对每个 $\epsilon>0$ 都能找到同一个读数，使两项同时小于 $\epsilon$。必要性由逼近晚期上确界得到。反过来，两项之和可任意小，故晚期上确界至少等于早期上确界。这个[等号判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L45)也适用于最优测量只在极限中出现的情形。
 
 把结果交给仪器后只留下一个不随制备改变的常数，标签信号就全部消失。孤立系统内部的一次粗粒化也可以有这样的效果。
 
@@ -1372,7 +1373,7 @@ $$
 
 ### 24.2　量子观测与引力柯西数据
 
-**量子系统。** 设晚期观测向早期的拉回 $\alpha$ 是保持单位元的星代数同构，两种态按 $\omega_{\pm,t}=\omega_{\pm,0}\circ\alpha$ 演化。自伴读数的平方满足 $\alpha(A^2)=\alpha(A)^2$，故标签均值和二阶矩都由拉回得到。用逆同构反向模拟即得[守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L86)。特别地 $\alpha(A)=U^\dagger A U$ 对任一幺正算符成立。这里每两个时刻可用不同的算符，无须一个只依赖时间差的群。证明不限制希尔伯特空间维数，作用对象为有界观测构成的代数。
+**量子系统。** 设晚期观测向早期的拉回 $\alpha$ 是保持单位元的星代数同构，两种态按 $\omega_{\pm,t}=\omega_{\pm,0}\circ\alpha$ 演化。自伴读数的平方满足 $\alpha(A^2)=\alpha(A)^2$，故标签均值和二阶矩都由拉回得到。用逆同构反向模拟即得[守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/States.lean#L86)。特别地 $\alpha(A)=U^\dagger A U$ 对任一幺正算符成立。这里每两个时刻可用不同的算符，无须一个只依赖时间差的群。证明不限制希尔伯特空间维数，作用对象为有界观测构成的代数。
 
 **经典引力。** 取经规范等价识别的物理解空间 $\mathcal H$，制备是其上的两种概率测度。完整数据包含空间度规、外曲率、物质数据和描述中实际保留的引力自由度。对两个时刻，若到数据空间的求值映射 $e_t:\mathcal H\to X_t$ 都是可测等价，则任一有界可测读数沿 $e_t$ 拉回。推前积分公式同时适用于该读数及其平方。因此两时刻的称序和都等于解空间上的同一个最优值。
 
@@ -1385,9 +1386,9 @@ $$
 
 用逆映射合成又可把任一解空间上的读数写成当前读数。两个方向各自给出定理 8 中的一条不等式。
 
-这一[历史空间定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L22)对紧致和非紧致切片采用相同证明。概率归一化发生在制备空间，无须把空间体积归一化。物理解释需要相应的良定初值问题及可测结构。广义相对论的最大整体双曲发展理论为这种比较提供了背景 [27]。本文没有在 Lean 中证明爱因斯坦方程的整体适定性。
+这一[历史空间定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L22)对紧致和非紧致切片采用相同证明。概率归一化发生在制备空间，无须把空间体积归一化。物理解释需要相应的良定初值问题及可测结构。广义相对论的最大整体双曲发展理论为这种比较提供了背景 [27]。本文没有在 Lean 中证明爱因斯坦方程的整体适定性。
 
-**联合实验。** 若经典记录按双射搬运，各记录对应的量子读数再按不同幺正算符变换，可在算符值函数代数上直接应用[同一证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Joint.lean#L33)。两种制备都可含关联。这一例子没有规定一般量子引力的动力学。
+**联合实验。** 若经典记录按双射搬运，各记录对应的量子读数再按不同幺正算符变换，可在算符值函数代数上直接应用[同一证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Joint.lean#L33)。两种制备都可含关联。这一例子没有规定一般量子引力的动力学。
 
 ---
 
@@ -1404,13 +1405,13 @@ I(\delta_x,\delta_y)=\begin{cases}
 \end{cases}
 $$
 
-对于任意记录映射 $r$，上述总量对所有点对都保持，当且仅当 $r$ 是单射。若两点合并，取这两点就能观察到单位损失。若映射为单射，点对是否相同不会改变。[Lean 证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L79)对任意集合上的实函数成立。在一般概率空间中，仅有集合意义的单射不保证逆映射可测。
+对于任意记录映射 $r$，上述总量对所有点对都保持，当且仅当 $r$ 是单射。若两点合并，取这两点就能观察到单位损失。若映射为单射，点对是否相同不会改变。[Lean 证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L79)对任意集合上的实函数成立。在一般概率空间中，仅有集合意义的单射不保证逆映射可测。
 
 量化“所有制备”至关重要。一台记录器可以合并第三、第四个事件，同时完整保留前两个事件。检测前一对事件的实验暴露损失，检测后一对的实验则完全看不到损失。某一个实验通过守恒检验，无从保证记录器没有遗漏其他自由度。
 
 ### 24.4　为何要给出参照
 
-若一个仅依赖单点的量在所有双射下不变，交换任意两点便知它为[常数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L94)。这个命题量化的是全部双射。给定引力理论的可实现演化可能小得多，因而仍可有非平凡的其他守恒量。
+若一个仅依赖单点的量在所有双射下不变，交换任意两点便知它为[常数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Histories.lean#L94)。这个命题量化的是全部双射。给定引力理论的可实现演化可能小得多，因而仍可有非平凡的其他守恒量。
 
 两个制备可以是同一实验中受控的不同初态，也可以是实际态和一个由理论选定的参照。不同选择往往给出不同的数值。对无限空间假定存在均匀概率分布，或对无限维系统假定存在归一化的单位密度算符，都可能使实验失去定义。
 
@@ -1434,7 +1435,7 @@ $$
 J(B_*)-J(A)=Q(A-B_*)\ge0 .
 $$
 
-这里的优化覆盖全部自伴矩阵。故允许非对角读数不会给出更大增益。把最优读数代回再旋转回原基，即得[谱公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Spectrum.lean#L105)。任意加法子群给出的两项[相加](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L49)都等于式（37）。
+这里的优化覆盖全部自伴矩阵。故允许非对角读数不会给出更大增益。把最优读数代回再旋转回原基，即得[谱公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Spectrum.lean#L105)。任意加法子群给出的两项[相加](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L49)都等于式（37）。
 
 把交叉矩写成矩阵元，可直接看出非对角元为什么不起作用，
 
@@ -1466,7 +1467,7 @@ f_\tau(x)-f_\tau(y)-f_\tau'(y)(x-y)
 \tag{38}
 $$
 
-由于 $f_\tau'(y)=1/2-2\tau^2/(y+\tau)^2$ 随 $y$ 递增，分部求和给出 $\sum_i f_\tau'(z_i)(p_i-z_i)\ge0$。若两端的增益相同，式（38）右边逐项为零，因而[两谱相等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Rigidity.lean#L36)。
+由于 $f_\tau'(y)=1/2-2\tau^2/(y+\tau)^2$ 随 $y$ 递增，分部求和给出 $\sum_i f_\tau'(z_i)(p_i-z_i)\ge0$。若两端的增益相同，式（38）右边逐项为零，因而[两谱相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Rigidity.lean#L36)。
 
 为写明非负性的来源，置 $h_j=\sum_{i=1}^j(p_i-z_i)$。主序给出 $h_d=0$ 且其余部分和非负。于是
 
@@ -1477,7 +1478,7 @@ $$
 
 右边每一项均非负。即使输出有重根，式（38）的正系数仍迫使各本征值逐项相等。
 
-三个输入遂都保持纯度。第 5 节的[纯度判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L262)给出同一个幺正共轭。反过来，幺正共轭保持所有谱，结论由式（37）得到。[完整证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28)使用严格等式。第 7 至 9 节的误差界针对另一统计量，不能直接移用。
+三个输入遂都保持纯度。第 5 节的[纯度判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Core.lean#L262)给出同一个幺正共轭。反过来，幺正共轭保持所有谱，结论由式（37）得到。[完整证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28)使用严格等式。第 7 至 9 节的误差界针对另一统计量，不能直接移用。
 
 ---
 
@@ -1491,7 +1492,7 @@ $$
 
 取独立给定的能量观测 $H=\operatorname{diag}(e_0,e_1)$，其中 $e_0\ne e_1$。两个平均能量分别为 $e_0,e_1$。假设存在一个只读总增益和系统大小的单值函数，就必须对同一输入给出两个值，矛盾。
 
-这个[障碍](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Levels.lean#L53)适用于在所有幺正共轭下不变的任意态标签，包括任意多个这类标签构成的数组。该交换矩阵在此仅用来证明两个输入属于同一轨道。实验没有主张它由 $H$ 产生，也没有证明某个既定孤立系统的能量随时间改变。能量算符与态的相对取向，是单独的态谱无法记录的物理资料。
+这个[障碍](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Levels.lean#L53)适用于在所有幺正共轭下不变的任意态标签，包括任意多个这类标签构成的数组。该交换矩阵在此仅用来证明两个输入属于同一轨道。实验没有主张它由 $H$ 产生，也没有证明某个既定孤立系统的能量随时间改变。能量算符与态的相对取向，是单独的态谱无法记录的物理资料。
 
 ### 25.4　一个不可交换的复矩阵算例
 
@@ -1508,7 +1509,7 @@ $$
 A=\tfrac1{350}\begin{pmatrix}97&95-64i\\95+64i&-157\end{pmatrix}.
 $$
 
-用同一[平方差恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L11)得到最优增益 $81/350$。附录 C 的符号程序另行核对了这个具体矩阵、最优值和一次同时旋转。
+用同一[平方差恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Optimum.lean#L11)得到最优增益 $81/350$。附录 C 的符号程序另行核对了这个具体矩阵、最优值和一次同时旋转。
 
 检验最优性只需再取迹。用正规方程和迹的循环性得
 
@@ -1548,7 +1549,7 @@ S=\frac{u^2}{2},\qquad O=\frac{v^2}{2},\qquad I=\frac{u^2+v^2}{2}.
 \tag{39}
 $$
 
-这组[读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L72)给出可检验的转换。保持判读规则，同时将两种制备的通路[交换](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L104)，称与序恰好互换，总量不变。
+这组[读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L72)给出可检验的转换。保持判读规则，同时将两种制备的通路[交换](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Analyzer.lean#L104)，称与序恰好互换，总量不变。
 
 例如 $u=4/5,\ v=3/5$ 时，第一组读数为 $(S,O)=(8/25,9/50)$。两路交换后读数为 $(9/50,8/25)$，两次总量均为 $1/2$。若把两条通路上的符号都抹去，两种制备的结果分布就都成为均匀的通路分布，此时总量降至零。
 
@@ -1571,7 +1572,7 @@ i(x,y)=\frac{x+y}{2(1+x+y)}<\tfrac12,\qquad
 \tag{40}
 $$
 
-因而[只读总量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L66)能恢复和。若分开读取两项，式（39）还给出 $x=2S/(1-2i)$ 和 $y=2O/(1-2i)$。若只关心第一个输入，可以关闭第二路的对比度。在此情况下，任一与原实验能双向模拟的记录均可[恢复](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L77)原输入。
+因而[只读总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L66)能恢复和。若分开读取两项，式（39）还给出 $x=2S/(1-2i)$ 和 $y=2O/(1-2i)$。若只关心第一个输入，可以关闭第二路的对比度。在此情况下，任一与原实验能双向模拟的记录均可[恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Prediction/Calibration.lean#L77)原输入。
 
 ### 26.2　重测与保存是两种实验
 
@@ -1603,7 +1604,7 @@ E_t=\frac{3}{2\sqrt2\,\pi^2G}\lim_{s\to\infty}sD_t(s).
 \tag{41}
 $$
 
-第一式是[非负积分恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L55)，因为 $4\pi r_t^2d\xi$ 正是壳层体积。第二式是定理 4。标定先由局部轨道、自旋和法向场方程得到，读数含有结合修正。逐点称序守恒给出所有 $D_t(s)$ 相同，故极限相同。这个[推理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110)在扩充非负实数上成立。
+第一式是[非负积分恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L55)，因为 $4\pi r_t^2d\xi$ 正是壳层体积。第二式是定理 4。标定先由局部轨道、自旋和法向场方程得到，读数含有结合修正。逐点称序守恒给出所有 $D_t(s)$ 相同，故极限相同。这个[推理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110)在扩充非负实数上成立。
 
 为看清引力项的符号，将 $q=dr/d\xi$ 和壳层能量密度 $\epsilon$ 代回式（20）。在有限情形，逐壳积分给出
 
@@ -1616,7 +1617,7 @@ $$
 
 ### 27.1　静态何时足够
 
-在共同的径向标记下，若所有方向的长度固定，则 $r_t^2=r_0^2$。离开中心半径为正，相邻球上的半径函数及其一、二阶导数均相同。因此两个空间截面曲率相同，实验可用恒等映射双向模拟。先由定理 8 得称序守恒，再用式（41）。这条[完整证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124)没有规定钟速必须相同。第 12 节的正则中心、零径压和物质条件仍不可省略。
+在共同的径向标记下，若所有方向的长度固定，则 $r_t^2=r_0^2$。离开中心半径为正，相邻球上的半径函数及其一、二阶导数均相同。因此两个空间截面曲率相同，实验可用恒等映射双向模拟。先由定理 8 得称序守恒，再用式（41）。这条[完整证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124)没有规定钟速必须相同。第 12 节的正则中心、零径压和物质条件仍不可省略。
 
 ---
 
@@ -1624,13 +1625,13 @@ $$
 
 对第 27 节的实验，定理 10 先给出一个共同极限。要有唯一的有限实数报告，充要条件是 $sD_0(s)$ 在充分大的尺度上有共同有限上界。给定这一条件后，报告严格为正当且仅当任选一个固定尺度 $s_*>0$ 有 $D_0(s_*)\ne0$。这些都是对原始数据可独立检验的判据，见第 15 节。
 
-**有限且有结合修正。** 对尺度为 $a>0$ 的普卢默型剖面，仪器在所有时刻给出唯一报告 $a/(16G)$，且结合项严格为正。第 13 节的标定与预测实验在同一份[度规数据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L29)上满足
+**有限且有结合修正。** 对尺度为 $a>0$ 的普卢默型剖面，仪器在所有时刻给出唯一报告 $a/(16G)$，且结合项严格为正。第 13 节的标定与预测实验在同一份[度规数据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L29)上满足
 
 $$
 E_{\mathrm{prop}}-B_{\mathrm{bind}}=a/(16G).
 $$
 
-**有界读数仍可发散。** 第 17 节的正密度非紧星团满足 $0\le I_{t,\xi,s}<1/2$。甚至存在一个有限常数，约束全部时刻和尺度上的 $D_t(s)$。但质量随半径无界增长，故 $sD_t(s)$ 的极限无穷大。这是对新定义的[直接反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40)。把局部量压到有限区间并没有改变体积权重。
+**有界读数仍可发散。** 第 17 节的正密度非紧星团满足 $0\le I_{t,\xi,s}<1/2$。甚至存在一个有限常数，约束全部时刻和尺度上的 $D_t(s)$。但质量随半径无界增长，故 $sD_t(s)$ 的极限无穷大。这是对新定义的[直接反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40)。把局部量压到有限区间并没有改变体积权重。
 
 具体地，在式（28）的记号下，
 
@@ -1641,7 +1642,7 @@ $$
 
 相对半径的质量下降和累计质量增加能够同时发生。第一项小，并不提供对第二项的一致上界。
 
-**零点与闭合延拓。** 当两个输入为零时，预测增益为[零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L53)，与平直空区的标定相容。对第 18 节的闭合几何，即使通过式（40）恢复了全部原始局部响应，第 19 节的两个不同正值延拓仍[同时可行](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L59)。没有外端的空间需要说明采用哪一种全切片规则。
+**零点与闭合延拓。** 当两个输入为零时，预测增益为[零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L53)，与平直空区的标定相容。对第 18 节的闭合几何，即使通过式（40）恢复了全部原始局部响应，第 19 节的两个不同正值延拓仍[同时可行](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionExamples.lean#L59)。没有外端的空间需要说明采用哪一种全切片规则。
 
 因此，定义实验、证明它的读数守恒、证明其能量标定存在唯一有限正值，各自具有不同的检验条件。
 
@@ -1663,7 +1664,7 @@ h(v,w)=\frac{q(v+w)-q(v)-q(w)}2 .
 \tag{42}
 $$
 
-第一式由式（40）直接得到。第二式只用度规的对称双线性。于是对任意两个正定度规 $h,k$ 有[充要条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L61)
+第一式由式（40）直接得到。第二式只用度规的对称双线性。于是对任意两个正定度规 $h,k$ 有[充要条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L61)
 
 $$
 (\forall v,w,\ I_h(v,w)=I_k(v,w))\quad\Longleftrightarrow\quad h=k.
@@ -1675,9 +1676,9 @@ $$
 
 ### 28.1　全体读数的物理含义
 
-在上述约定下，每个只依赖完整空间度规和固定标记的单值[泛函](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L77)都随这族总增益保持不变。此处使用了一整族读数，每个点都允许改变方向。把它们加成一个空间积分，可能失去极化所需的资料。
+在上述约定下，每个只依赖完整空间度规和固定标记的单值[泛函](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L77)都随这族总增益保持不变。此处使用了一整族读数，每个点都允许改变方向。把它们加成一个空间积分，可能失去极化所需的资料。
 
-对重测实验，这族守恒和空间静止等价。它可以传递有关静态的已知事实，不能再充当独立证明空间静止的动力学原理。对存储实验，则先恢复参考度规，再借助独立测得的线性形变 $B$ 得到[变形后的读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L85) $h(Bv,Bw)$。
+对重测实验，这族守恒和空间静止等价。它可以传递有关静态的已知事实，不能再充当独立证明空间静止的动力学原理。对存储实验，则先恢复参考度规，再借助独立测得的线性形变 $B$ 得到[变形后的读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Directions.lean#L85) $h(Bv,Bw)$。
 
 ---
 
@@ -1704,9 +1705,9 @@ m_H=\frac{R}{2G}\left(1+\frac{C}{16\pi}\right).
 \tag{43}
 $$
 
-若邻域各点的方向实验总量都保持不变，则 $J,B$ 不变，故 $T=0$，$H$ 不变。即使钟速依赖时间和位置，仍有[逐面守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L114)。于是对整族质量采用同一固定汇总函数，所得读数也[保持不变](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35)。
+若邻域各点的方向实验总量都保持不变，则 $J,B$ 不变，故 $T=0$，$H$ 不变。即使钟速依赖时间和位置，仍有[逐面守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L114)。于是对整族质量采用同一固定汇总函数，所得读数也[保持不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35)。
 
-不要求静止时，写 $R_t,C_t$ 为两个几何量，在 $R_u>0$ 时直接[相减](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L85)，
+不要求静止时，写 $R_t,C_t$ 为两个几何量，在 $R_u>0$ 时直接[相减](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Surface.lean#L85)，
 
 $$
 m_H(t)-\frac{R_t}{R_u}m_H(u)=
@@ -1736,7 +1737,7 @@ M_t=\frac{a_tR_0}{2G}\left(
 1-\frac{1}{16\pi}\int H_0^2\,dA_0+R_0^2v_t^2\right).
 $$
 
-比较两时刻，形状积分抵消，得到[式（44）](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceMotion.lean#L60)。此处没有对形状积分作小量展开。
+比较两时刻，形状积分抵消，得到[式（44）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceMotion.lean#L60)。此处没有对形状积分作小量展开。
 
 例如，由 $A_0=4\pi R_0^2$ 可把两部分分别写成
 
@@ -1749,7 +1750,7 @@ $$
 
 ### 28.4　外端极限
 
-若沿同一曲面族 $R_0\to\infty$ 且 $M_u$ 有有限极限，则 $M_t$ 有有限极限的[充要条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L118)为 $v_t^2=v_u^2$。此时两个极限按尺度之比变化。否则右边随半径的三次方无界增长。这个条件检验第二个极限能否存在，不能保证第一个极限存在。对有限曲面，速度项无须消失。
+若沿同一曲面族 $R_0\to\infty$ 且 $M_u$ 有有限极限，则 $M_t$ 有有限极限的[充要条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SurfaceScale.lean#L118)为 $v_t^2=v_u^2$。此时两个极限按尺度之比变化。否则右边随半径的三次方无界增长。这个条件检验第二个极限能否存在，不能保证第一个极限存在。对有限曲面，速度项无须消失。
 
 ---
 
@@ -1761,7 +1762,7 @@ $$
 R_0=\ell(2d_1-d_2),\qquad X_0=\ell(d_2-d_1).
 $$
 
-在邻域中恢复函数即可恢复其导数。只用第一种设置，长度对 $(1,2)$ 和 $(2,1)$ 无法[区分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Rods.lean#L70)。
+在邻域中恢复函数即可恢复其导数。只用第一种设置，长度对 $(1,2)$ 和 $(2,1)$ 无法[区分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Rods.lean#L70)。
 
 给定测得的切向和径向伸缩 $\lambda,\beta>0$ 及钟速 $N>0$。令 $R=\lambda R_0,\ X=\beta X_0$，并取 $U=R_0\partial_t\lambda/N,\ Q=\partial_x(\lambda R_0)/X$。由球面对称下的式（43），$m=R(1+U^2-Q^2)/(2G)$。在同一标记处相减，
 
@@ -1771,7 +1772,7 @@ m_t-\frac{\lambda_t}{\lambda_u}m_u
 \tag{45}
 $$
 
-这条[重建式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94)区分了速度和径向梯度。若外端 $m_u\to M$、$\lambda_t/\lambda_u\to b$ 均有限，则 $m_t\to E$ 当且仅当右边趋于 $E-bM$。这个[判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L115)也允许两项修正相互抵消。
+这条[重建式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L94)区分了速度和径向梯度。若外端 $m_u\to M$、$\lambda_t/\lambda_u\to b$ 均有限，则 $m_t\to E$ 当且仅当右边趋于 $E-bM$。这个[判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L115)也允许两项修正相互抵消。
 
 为明确形变测量的负担，代入两个读数后有
 
@@ -1782,7 +1783,7 @@ $$
 
 这要求标记和刻度在邻域内一致，且参考径向宽度非零。仅有单个球上的两个数，无从得到这里的空间导数。
 
-当两种伸缩恒等于一时，速度项为零，梯度固定。逐球读数及其任意固定的[整体函数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L140)遂保持不变。
+当两种伸缩恒等于一时，速度项为零，梯度固定。逐球读数及其任意固定的[整体函数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Deformation.lean#L140)遂保持不变。
 
 ---
 
@@ -1802,7 +1803,7 @@ M(t)=\frac{a(1+v^2)}{2G}.
 \tag{46}
 $$
 
-这里 $M$ 是赤道质量，也是这族球的[最大质量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L59)。它含有空间曲率和运动两项。球的有效体积 $4\pi R^3/3$ 与弯曲空间内半球的固有体积不同，必须说明全空间如何计量。
+这里 $M$ 是赤道质量，也是这族球的[最大质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L59)。它含有空间曲率和运动两项。球的有效体积 $4\pi R^3/3$ 与弯曲空间内半球的固有体积不同，必须说明全空间如何计量。
 
 ### 29.1　给两个半球同样的权重
 
@@ -1812,9 +1813,9 @@ $$
 E_{\mathrm{var}}=\int_0^\pi|\partial_\chi m|\,d\chi=2M .
 $$
 
-因 $\partial_\chi m=3M\sin^2\chi\cos\chi$，前半段上升，后半段下降。分段积分得到[上式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L64)。有向变化从零又回到零，故其积分为[零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L81)。
+因 $\partial_\chi m=3M\sin^2\chi\cos\chi$，前半段上升，后半段下降。分段积分得到[上式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L64)。有向变化从零又回到零，故其积分为[零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L81)。
 
-若要求各单调半球按峰值减极点值计量，且两半球可加，则整个读数[唯一](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L73)为两倍峰值。这个唯一性取决于给定的两个计量规则。闭合几何本身没有规定必须采用它们。
+若要求各单调半球按峰值减极点值计量，且两半球可加，则整个读数[唯一](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L73)为两倍峰值。这个唯一性取决于给定的两个计量规则。闭合几何本身没有规定必须采用它们。
 
 在这个均匀模型中还可直接比较物质固有能量 $E_{\mathrm{mat}}=2\pi^2a^3\rho$。式（46）给出
 
@@ -1836,7 +1837,7 @@ $$
 \varepsilon\dot\varepsilon+\frac{v}{a}|\boldsymbol p|^2=0 .
 $$
 
-第二式的系数由度规的[联络](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L29)给出。用乘积求导，两项正好抵消，得到
+第二式的系数由度规的[联络](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L29)给出。用乘积求导，两项正好抵消，得到
 
 $$
 \frac{d}{dt}\left[a^2(\varepsilon^2-m_*^2)\right]=0,\qquad
@@ -1844,7 +1845,7 @@ $$
 \tag{47}
 $$
 
-参考时刻记为 $r$。这里的[红移](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L59)允许每个粒子的能量发生变化。只使用了自由运动的局部方程和能量为正的质量壳分支。
+参考时刻记为 $r$。这里的[红移](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Redshift.lean#L59)允许每个粒子的能量发生变化。只使用了自由运动的局部方程和能量为正的质量壳分支。
 
 具体的零导数为
 
@@ -1857,7 +1858,7 @@ $$
 
 ### 29.3　记录物质的占据数
 
-将粒子按静质量和参考动量分组。令 $N_i(t)$ 为第 $i$ 组的非负总权重。用 $\mathcal P(N_i(t),0)$ 测其总增益 $I_{i,t}$。若两时刻的粒子能逐个配对，且每个粒子的统计权重不变，有限和换序给出相同的输入，故实验[等价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/KineticGas.lean#L54)，定理 8 适用。
+将粒子按静质量和参考动量分组。令 $N_i(t)$ 为第 $i$ 组的非负总权重。用 $\mathcal P(N_i(t),0)$ 测其总增益 $I_{i,t}$。若两时刻的粒子能逐个配对，且每个粒子的统计权重不变，有限和换序给出相同的输入，故实验[等价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/KineticGas.lean#L54)，定理 8 适用。
 
 这项实验记录粒子数或统计权重。粒子的可追踪性是物质模型提供的条件。它既没有规定群体的能量，也不适用于任意有产生、湮灭或组间散射的源。
 
@@ -1874,7 +1875,7 @@ M_t=\frac{2}{3\pi}\sum_i\mathcal D(I_{i,r})
 \tag{48}
 $$
 
-**证明。** 由称序守恒和式（40），晚期权重由早期总增益反解。式（47）给出各组能量。代入式（46），球的有效体积除以全空间体积给出系数。逐项平方比较得到伸缩界。[完整推导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43)只用两时刻的场约束和其间的自由运动。
+**证明。** 由称序守恒和式（40），晚期权重由早期总增益反解。式（47）给出各组能量。代入式（46），球的有效体积除以全空间体积给出系数。逐项平方比较得到伸缩界。[完整推导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43)只用两时刻的场约束和其间的自由运动。
 
 令 $b=a_r/a_t$。单粒子的上下界分别来自
 
@@ -1889,7 +1890,7 @@ $$
 
 *图 7　横轴为尺度比，纵轴为质量比。零动量尘埃和无质量粒子分别达到上下界。中间一条曲线取参考动量等于静质量。*
 
-两个界均可[取到](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L63)。全切片的 $E_{\mathrm{var}}$ 同样满足[这对界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L86)。固定尺度给出相同质量。这是对满足假设的两个事件的结论，并未断言单靠上述粒子就能维持一个永恒静止的闭合宇宙。
+两个界均可[取到](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L63)。全切片的 $E_{\mathrm{var}}$ 同样满足[这对界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L86)。固定尺度给出相同质量。这是对满足假设的两个事件的结论，并未断言单靠上述粒子就能维持一个永恒静止的闭合宇宙。
 
 ---
 
@@ -1920,7 +1921,7 @@ $$
 |w(t)|\le\frac{13}{64}.
 $$
 
-这些[一致估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L42)在所有实时间上成立。每个空间切片都是三球面，内禀距离是单位球面大圆距离的 $a(t)$ 倍。它[紧致、完备且无边界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L24)。极坐标中的两极是规则点。这里的完备性指切片的内禀距离。没有把它替换成四维测地线完备性的断言。
+这些[一致估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L42)在所有实时间上成立。每个空间切片都是三球面，内禀距离是单位球面大圆距离的 $a(t)$ 倍。它[紧致、完备且无边界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L24)。极坐标中的两极是规则点。这里的完备性指切片的内禀距离。没有把它替换成四维测地线完备性的断言。
 
 式（49）使用三个频率有一个直接理由。在 $t=0,\pi$，所有正弦项同时消失。对导数，偶频项保持原符号，两个奇频项同时变号。偶频项的振幅大于两个奇频项振幅之和，所以两个斜率既不相等又都为正。
 
@@ -1938,7 +1939,7 @@ p=-\frac{1+v^2+2aw}{8\pi G a^2}.
 \tag{50}
 $$
 
-由 $a|w|\le(67/64)(13/64)<1$，可知 $|1+v^2+2aw|<3(1+v^2)$，故 $\rho>|p|$。因此严格主能量条件[处处成立](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L58)。
+由 $a|w|\le(67/64)(13/64)<1$，可知 $|1+v^2+2aw|<3(1+v^2)$，故 $\rho>|p|$。因此严格主能量条件[处处成立](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L58)。
 
 参照标量场重建方法 [30]，用场变量 $z$ 定义两个固定函数
 
@@ -1958,7 +1959,7 @@ $$
 3vK/a+K'/2+V'=0 .
 $$
 
-代入式（50）求导，含加速度的两项和其余项分别抵消。这一[直接检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L80)没有调用全局能量守恒。两个系数只取决于场值。度规与物质的[联立方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L113)在规则坐标域内成立，在两极按光滑性延拓。
+代入式（50）求导，含加速度的两项和其余项分别抵消。这一[直接检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L80)没有调用全局能量守恒。两个系数只取决于场值。度规与物质的[联立方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScalarCycle.lean#L113)在规则坐标域内成立，在两极按光滑性延拓。
 
 事实上 $K'/2+V'=\rho'$，而
 
@@ -1969,7 +1970,7 @@ $$
 
 两式直接给出抵消，包括 $v=0$ 的转折时刻。
 
-球上的压力功 $\dot m=-4\pi pR^2\dot R$ 可由度规和局部场方程[导出](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L75)。它允许球质量在没有外界交换时变化。
+球上的压力功 $\dot m=-4\pi pR^2\dot R$ 可由度规和局部场方程[导出](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ProperRound.lean#L75)。它允许球质量在没有外界交换时变化。
 
 ---
 
@@ -2002,7 +2003,7 @@ $$
 
 两个标记处的纵坐标为 $1$ 和 $9$。二者相减再除以 $2048G$，就是式（51）的质量差。
 
-这项[差值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L43)可以用附录 D.4 的局部观测[恢复](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L32)，不依赖远处散射或外端通量。对覆盖两个半球的规则，$E_{\mathrm{var}}(\pi)-E_{\mathrm{var}}(0)=1/(128G)$，差值也[严格为正](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L104)。
+这项[差值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L43)可以用附录 D.4 的局部观测[恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L32)，不依赖远处散射或外端通量。对覆盖两个半球的规则，$E_{\mathrm{var}}(\pi)-E_{\mathrm{var}}(0)=1/(128G)$，差值也[严格为正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ClosedVariation.lean#L104)。
 
 图中两条曲线取自解析式。等尺度和质量差的证明使用精确三角函数值，与绘图采样及数值容差无关。
 
@@ -2012,7 +2013,7 @@ $$
 
 **定理 13（同一历史的不可重建性）**　令 $I$ 在同一历史上为常量，值域为任意集合。令 $L$ 是当前内禀几何和膨胀符号的任意单值函数。不存在一个对式（49）的所有时刻都给出 $M=F(I,L)$ 的函数。这个结论也适用于 $E_{\mathrm{var}}$。
 
-**证明。** 整条历史上守恒的任何量在这两个时刻必有相同的值。由式（51），几何和符号相同，质量却不同，直接违反第 22 节的因子分解判据。这个[反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50)对任意多个守恒量组成的记录也成立。不论估计函数怎样选，两次误差绝对值中至少一个达到
+**证明。** 整条历史上守恒的任何量在这两个时刻必有相同的值。由式（51），几何和符号相同，质量却不同，直接违反第 22 节的因子分解判据。这个[反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50)对任意多个守恒量组成的记录也成立。不论估计函数怎样选，两次误差绝对值中至少一个达到
 
 $$
 \tfrac12|M(\pi)-M(0)|=1/(512G).
@@ -2025,13 +2026,13 @@ $$
 \le2\max_{t\in\{0,\pi\}}|M(t)-c| .
 $$
 
-取两质量的中点即达到这个[最优下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L73)。这也是第 24.3 节的实际应用。以完整事件为输入，点对总增益为一。只保留上述资料，两个事件被合并，总增益[降为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L35)。
+取两质量的中点即达到这个[最优下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L73)。这也是第 24.3 节的实际应用。以完整事件为输入，点对总增益为一。只保留上述资料，两个事件被合并，总增益[降为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L35)。
 
 ### 30.5　结论覆盖哪些全切片规则
 
-令 $f(\chi)=\sin^3\chi$。只要在单位尺度下有 $H(1,cf)=cH(1,f)$ 对一切 $c>0$ 成立，且 $H(1,f)\ne0$，则规则 $H(a,m)$ 对式（51）的两个事件给出不同答案。这个[结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L100)只需沿一条射线齐次。
+令 $f(\chi)=\sin^3\chi$。只要在单位尺度下有 $H(1,cf)=cH(1,f)$ 对一切 $c>0$ 成立，且 $H(1,f)\ne0$，则规则 $H(a,m)$ 对式（51）的两个事件给出不同答案。这个[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L100)只需沿一条射线齐次。
 
-加入独立测得的 $v^2$，式（46）立即[恢复](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L114)质量。反例没有排除含变化率、物态方程、历史信息或其他计量定义的关系。它排除了仅靠重新命名或增加守恒标签来补回当前运动状态的做法。
+加入独立测得的 $v^2$，式（46）立即[恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Return.lean#L114)质量。反例没有排除含变化率、物态方程、历史信息或其他计量定义的关系。它排除了仅靠重新命名或增加守恒标签来补回当前运动状态的做法。
 
 ---
 
@@ -2055,9 +2056,9 @@ m_{\mathrm{act}}-m=4\pi r^3p_r .
 \tag{52}
 $$
 
-**推导。** 在该标架下，径向爱因斯坦张量分量为 $2\mathcal R_{\theta00\theta}-\mathcal R_{\theta\phi\phi\theta}$。乘以 $r^3/(2G)$ 并用 $G_{\hat r\hat r}=8\pi Gp_r$ 即得[压力项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L26)。
+**推导。** 在该标架下，径向爱因斯坦张量分量为 $2\mathcal R_{\theta00\theta}-\mathcal R_{\theta\phi\phi\theta}$。乘以 $r^3/(2G)$ 并用 $G_{\hat r\hat r}=8\pi Gp_r$ 即得[压力项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L26)。
 
-所以两者通过第 12 节所有[零径压标定](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L34)。这两个读数直接使用度规、正交标架及曲率。给作用量增添不改变本体方程和相同物理解的端点项，不影响任一局部数值。它们也无须正则哈密顿量、净引力通量或远处光线。
+所以两者通过第 12 节所有[零径压标定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L34)。这两个读数直接使用度规、正交标架及曲率。给作用量增添不改变本体方程和相同物理解的端点项，不影响任一局部数值。它们也无须正则哈密顿量、净引力通量或远处光线。
 
 具体地，零径压时两台仪器在每个半径上都满足
 
@@ -2089,7 +2090,7 @@ E_{\mathrm{ang}}=\|m\|_\infty,\qquad
 E_{\mathrm{mix}}=\tfrac12(\|m\|_\infty+\|m_{\mathrm{act}}\|_\infty).
 $$
 
-在第一种规则下 $E_{\mathrm{ang}}=a/(2G)$。在 $t=0$ 时潮汐读数处处为零，故 $E_{\mathrm{mix}}=a/(4G)$。到 $t=a$ 时，取 $\chi=\pi/3$ 已有非零潮汐读数，故混合值[严格增大](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140)。空间度规和角向实验并无变化。
+在第一种规则下 $E_{\mathrm{ang}}=a/(2G)$。在 $t=0$ 时潮汐读数处处为零，故 $E_{\mathrm{mix}}=a/(4G)$。到 $t=a$ 时，取 $\chi=\pi/3$ 已有非零潮汐读数，故混合值[严格增大](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/TidalChoice.lean#L140)。空间度规和角向实验并无变化。
 
 在这个例子中 $p_r=(2/N-3)/(8\pi Ga^2)$。把它代入式（52）便可同时核对两种读数的相对符号和系数。压力项的大小会随钟速变化，而每个球的面积都不变。
 
@@ -2139,7 +2140,7 @@ $$
 
 ## 34　带变化率的对称与有序信息
 
-沿用式（33）的等概率标签和平方损失。在每次试验中再等概率选择一个臂。信号臂保留标签和制备的配对，对照臂从汇总制备独立抽样并随机赋予标签。两臂的二阶矩相同，对照臂的标签均值为零。因此有[双臂增益](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L44)
+沿用式（33）的等概率标签和平方损失。在每次试验中再等概率选择一个臂。信号臂保留标签和制备的配对，对照臂从汇总制备独立抽样并随机赋予标签。两臂的二阶矩相同，对照臂的标签均值为零。因此有[双臂增益](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L44)
 
 $$
 J_2(A,B)=\frac{2L(A)-Q(A)-Q(B)}{2},\quad I=\sup J_2=\frac12\sup J .
@@ -2157,7 +2158,7 @@ V_x=\{(A,xA)\},\qquad \mathcal R_x=\frac{1}{1+x^2}\begin{pmatrix}1-x^2&2x\\2x&x^
 \tag{54}
 $$
 
-变换作用于读数对，保持汇总二次代价。由[不动点计算](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Reflection.lean#L40)，$V_x$ 恰是其不变读数。这里测量的是两个实验通道之间的反射对称，不能把它直接解释成时空中某个等距群的维数。
+变换作用于读数对，保持汇总二次代价。由[不动点计算](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Reflection.lean#L40)，$V_x$ 恰是其不变读数。这里测量的是两个实验通道之间的反射对称，不能把它直接解释成时空中某个等距群的维数。
 
 令 $C,D$ 表示读数对，$L_2,Q_2,B_2$ 由式（53）及极化确定。定义
 
@@ -2193,11 +2194,11 @@ $$
 S(u,w)=\frac{u^2 I}{u^2+w^2},\qquad O(u,w)=S(-w,u).
 $$
 
-取 $(u,w)=(1,x)$ 得证。这个[正交读法](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L127)还给出了第二种测序方法，直接在正交臂上优化即可。
+取 $(u,w)=(1,x)$ 得证。这个[正交读法](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Balanced.lean#L127)还给出了第二种测序方法，直接在正交臂上优化即可。
 
 ### 34.3　与被测系统的关系
 
-若两种制备完全相同，$I=0$，所有[读数都为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L96)。若制备可无误区分，$I=1/2$。改变参照制备会改变数值。即使系统不变，只旋转模板也能在两臂间转移增益。
+若两种制备完全相同，$I=0$，所有[读数都为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L96)。若制备可无误区分，$I=1/2$。改变参照制备会改变数值。即使系统不变，只旋转模板也能在两臂间转移增益。
 
 因此应随数据报告标签、参照、允许读数和标尺。式（56）先解决同一时刻的优化问题。它本身尚未说明两个时刻的 $I$ 为何相等。
 
@@ -2223,7 +2224,7 @@ $$
 
 *图 9　读数随有符号变化率移动。右图的空点对应无穷变化率的极限。*
 
-**证明。** 将第一个反演式代入圆方程，约去 $4s$，得到 $s(1+x^2)=I$。于是两个读数都吻合。必要性由式（57）给出。[正读数条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L76)排除了图中空点。
+**证明。** 将第一个反演式代入圆方程，约去 $4s$，得到 $s(1+x^2)=I$。于是两个读数都吻合。必要性由式（57）给出。[正读数条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Readings.lean#L76)排除了图中空点。
 
 ---
 
@@ -2238,7 +2239,7 @@ $$
 
 只要测得一次非零参照，便可比较任意两档探测器。若半增益附近的数据不服从这条曲线，应先检查噪声、参照漂移和标签重排。这里调节的是仪器倍率。把天体本身放大时，曲率和变化率还会发生变化。
 
-若第 35 节的守恒条件成立，且 $x$ 随固有时间可微，[两项的转移率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L64)为
+若第 35 节的守恒条件成立，且 $x$ 随固有时间可微，[两项的转移率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L64)为
 
 $$
 \dot O_x=-\dot S_x=\frac{2Ix\dot x}{(1+x^2)^2}.
@@ -2249,13 +2250,13 @@ $$
 
 ### 34.6　误差区间
 
-设 $I\in[l,j]$、$s\in[a,b]$ 且 $l\ge0$、$a>0$。不作小误差展开即可得到[区间](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L81)
+设 $I\in[l,j]$、$s\in[a,b]$ 且 $l\ge0$、$a>0$。不作小误差展开即可得到[区间](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L81)
 
 $$
 \max(0,l/b-1)\le x^2\le j/a-1 .
 $$
 
-如另有 $d\in[u,v]$，则对 $(2u-j)/(2a)$ 和 $(2u-j)/(2b)$ 取较小者为下界。上界用 $2v-l$ 代替分子并取较大者。[符号界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L88)在分子跨过零时仍然有效。若对称读数的区间触及零，不能据此给出有限的速度上界。
+如另有 $d\in[u,v]$，则对 $(2u-j)/(2a)$ 和 $(2u-j)/(2b)$ 取较小者为下界。上界用 $2v-l$ 代替分子并取较大者。[符号界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L88)在分子跨过零时仍然有效。若对称读数的区间触及零，不能据此给出有限的速度上界。
 
 ---
 
@@ -2278,7 +2279,7 @@ $$
 
 ### 35.1　无需最优预测器的证明
 
-记历史和切片上单臂增益的上确界为 $J_*,J_t^*$。限制观测只能使后者减小。二次型的[平行四边形恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L54)给出
+记历史和切片上单臂增益的上确界为 $J_*,J_t^*$。限制观测只能使后者减小。二次型的[平行四边形恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L54)给出
 
 $$
 J(B')+J(2A-B')=2J(A)-2Q(A-B'),\qquad B'=j_t B .
@@ -2291,7 +2292,7 @@ $$
 \tag{62}
 $$
 
-先使第一项任意小，再应用式（61）。得到 $I_t=J_*/2$。任意两个时刻可使用[不同的变化率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L80)，两项之和仍相等。
+先使第一项任意小，再应用式（61）。得到 $I_t=J_*/2$。任意两个时刻可使用[不同的变化率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Slice.lean#L80)，两项之和仍相等。
 
 为什么只要求逼近单个读数？给定误差，先找一项接近最优的历史读数，再只为它选择一个切片读数。两次选择都允许依赖误差。反过来，若两个时刻的仪器同时漏掉同一项，互相比对可能一直相等。因此必须说明是否也和完整历史比对。
 
@@ -2306,7 +2307,7 @@ $$
 \tag{63}
 $$
 
-这里 $H$ 是制备方向。对 $Y=B^*B$，分子是平方的期望。两种制备的分母因中心化而相同。自伴元上的实齐次性可由[正性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Observables.lean#L64)推出。
+这里 $H$ 是制备方向。对 $Y=B^*B$，分子是平方的期望。两种制备的分母因中心化而相同。自伴元上的实齐次性可由[正性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Observables.lean#L64)推出。
 
 用这对态计算式（33），把读数写成 $2\eta X$。直接展开，不交换因子的次序，得
 
@@ -2322,7 +2323,7 @@ $$
 \tag{65}
 $$
 
-**证明。** 缩放读数是双射。式（64）使左端等于 $q(jB-H)+\eta^2\omega(H(jB)^2H)$ 对 $B$ 的下确界。第二项非负。先固定一个让第一项逼近下确界的读数，再令振幅趋零，便得[极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L27)。无需交换极限与无穷维优化。
+**证明。** 缩放读数是双射。式（64）使左端等于 $q(jB-H)+\eta^2\omega(H(jB)^2H)$ 对 $B$ 的下确界。第二项非负。先固定一个让第一项逼近下确界的读数，再令振幅趋零，便得[极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L27)。无需交换极限与无穷维优化。
 
 ---
 
@@ -2341,11 +2342,11 @@ $$
 
 **丙。** 每个态和每个中心化方向都使式（65）的弱制备损失趋于零。
 
-**证明。** 乙推出甲。给定一对制备，对[汇总态](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L33)应用乙，得到式（61）。再用式（62）及定理 15。
+**证明。** 乙推出甲。给定一对制备，对[汇总态](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L33)应用乙，得到式（61）。再用式（62）及定理 15。
 
-甲推出丙。历史实验可以选取 $X=H$。由式（64），其损失介于零与 $\eta^2\omega(H^4)$ 之间。甲把同一[上界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48)传给切片。
+甲推出丙。历史实验可以选取 $X=H$。由式（64），其损失介于零与 $\eta^2\omega(H^4)$ 之间。甲把同一[上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48)传给切片。
 
-丙推出乙。给定 $A$，取 $H=A-\omega(A)1$。由式（65）可逼近 $H$，加回常数就能逼近原读数，因为 $j1=1$。这一步同时说明为何必须允许常数读数。[证毕。](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L82)
+丙推出乙。给定 $A$，取 $H=A-\omega(A)1$。由式（65）可逼近 $H$，加回常数就能逼近原读数，因为 $j1=1$。这一步同时说明为何必须允许常数读数。[证毕。](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L82)
 
 这里的全称量词覆盖所选代数的全部态，而非某个宇宙中实验者实际能制备的一小部分态。若物理上只能接触一对制备，式（61）依然充分，必要性则随可制备集合而变。
 
@@ -2353,15 +2354,15 @@ $$
 
 ### 35.4　孤立、可逆与可读性
 
-**量子系统。** 若每个时刻的观测代数以保星同构实现于同一历史代数，式（61）可取零误差。任意两次[幺正共轭](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L59)都是例子。证明不要求它们生成单参数群。可把相互作用、实验装置及引力量子自由度一并列入代数，前提是该理论给出这样的物理观测量和态。
+**量子系统。** 若每个时刻的观测代数以保星同构实现于同一历史代数，式（61）可取零误差。任意两次[幺正共轭](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L59)都是例子。证明不要求它们生成单参数群。可把相互作用、实验装置及引力量子自由度一并列入代数，前提是该理论给出这样的物理观测量和态。
 
 **经典引力。** 在有良定柯西问题的扇区，采用满足约束的空间度规、外曲率和完整物质数据。物理等价的规范描述只计一次。在共同存在的时段内，若历史与每张完整柯西切片的数据之间有双向可测对应，则对有界可测读数，式（61）仍可取零误差。
 
-这里用到的物理背景是柯西发展唯一性 [27]。取商后的可测结构和关系标记另须检查。Lean 验证的是[给定这种对应的推论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L70)。空间可以紧致无边界。
+这里用到的物理背景是柯西发展唯一性 [27]。取商后的可测结构和关系标记另须检查。Lean 验证的是[给定这种对应的推论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L70)。空间可以紧致无边界。
 
 ### 35.5　擦除实验
 
-取两条不同历史为点制备。完整读数可逐点给出正确标签，故 $I=1/2$。若记录把两条历史合并，标签条件分布完全相同，故 $I'=0$。此[反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L90)对任意两种变化率成立。
+取两条不同历史为点制备。完整读数可逐点给出正确标签，故 $I=1/2$。若记录把两条历史合并，标签条件分布完全相同，故 $I'=0$。此[反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TimeSlice.lean#L90)对任意两种变化率成立。
 
 此例说明粗粒化的局限。它没有证明封闭宇宙必然擦除信息。反过来，只知道宇宙没有外界，也无法据此验证式（66）。命题 37 给出可从传播规律入手的充分条件。
 
@@ -2401,7 +2402,7 @@ $$
 
 用一个独立标定族固定式（68）的系数。在静止球对称标定装置中，以固有距离 $l$ 为径向坐标，令 $y=dR/dl>0$。设局部测得的圆轨道速率平方为 $z$，静止钟的径向对数梯度为 $\alpha$。
 
-测地线径向方程和径向压力为零的爱因斯坦方程分别给出 $\alpha=zy/R$ 与 $2\alpha y/R=(1-y^2)/R^2$。消去 $\alpha$ 即得[空间读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L22)
+测地线径向方程和径向压力为零的爱因斯坦方程分别给出 $\alpha=zy/R$ 与 $2\alpha y/R=(1-y^2)/R^2$。消去 $\alpha$ 即得[空间读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L22)
 
 $$
 y(z)=\frac1{\sqrt{1+2z}} .
@@ -2421,11 +2422,11 @@ F_R(p,q)=\frac R{2G}(1+pq).
 \tag{70}
 $$
 
-**证明。** 左端的比值由式（68）化为 $2a(R)/(1+2z)$。由[极限唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L57)确定系数。将式（70）代回各项实验，验证[存在性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L66)。
+**证明。** 左端的比值由式（68）化为 $2a(R)/(1+2z)$。由[极限唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L57)确定系数。将式（70）代回各项实验，验证[存在性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L66)。
 
 ### 36.3　为何需要混合实验
 
-给式（70）加上 $(R/G)\max(pq,0)^2$。它通过所有标架检验，在 $pq\le0$ 与原式完全相同，在 $p=q=1$ 给出两倍读数。故仅靠非受困区观测[不能决定](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L75)向受困区的延拓。
+给式（70）加上 $(R/G)\max(pq,0)^2$。它通过所有标架检验，在 $pq\le0$ 与原式完全相同，在 $p=q=1$ 给出两倍读数。故仅靠非受困区观测[不能决定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/WeakField.lean#L75)向受困区的延拓。
 
 ---
 
@@ -2442,7 +2443,7 @@ $$
 
 ### 37.1　只接收后期的两项对称读数
 
-记早期两项之和为 $i>0$，后期两路只传回 $s=S_x,c=S_y$。由式（61）和定理 15，后期的总量仍是 $i$。将式（58）代入式（70），得到[逐点反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L32)
+记早期两项之和为 $i>0$，后期两路只传回 $s=S_x,c=S_y$。由式（61）和定理 15，后期的总量仍是 $i$。将式（58）代入式（70），得到[逐点反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L32)
 
 $$
 \widehat F_R=\frac R{2G}\left[1+i\left(\frac1s-\frac1c\right)\right]=\frac R{2G}(1+x^2-y^2).
@@ -2456,7 +2457,7 @@ m_{\mathrm{H}}=\langle\widehat F_R\rangle_A=\frac R{2G}\left(1+\frac C{16\pi}\ri
 \tag{73}
 $$
 
-系数来自 $R^2=A/(4\pi)$。这是[霍金质量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L45) [28]。在球对称下得到米斯纳–夏普质量 [12]。校准依赖早期参照和独立的几何输入。信息守恒并没有给出 $G$ 的值。
+系数来自 $R^2=A/(4\pi)$。这是[霍金质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Reconstruct.lean#L45) [28]。在球对称下得到米斯纳–夏普质量 [12]。校准依赖早期参照和独立的几何输入。信息守恒并没有给出 $G$ 的值。
 
 例如平直时空的标准静止球面有 $x=0$、$y=1$。第一路保留全部参照，第二路保留一半。代入式（72），常数项和空间梯度项正好抵消。外向速率这一项不可省略。
 
@@ -2475,17 +2476,17 @@ $$
 
 若同一空间标记邻域内所有方向长度固定，先用极化恢复整个空间度规。于是面积密度 $J$ 和法向宽度 $B$ 在曲面两侧都不变。故 $T=0$，而 $H$ 固定。允许钟速 $N$ 同时依赖位置和时间。
 
-这时可直接比较原始读数。[几何条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L63)保证两次设置相同。[称序参照](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L94)保证相同设置下的对称增益相等。因此式（72）的[原始平均值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L101)相等。最后再应用标定定理识别质量。
+这时可直接比较原始读数。[几何条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L63)保证两次设置相同。[称序参照](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L94)保证相同设置下的对称增益相等。因此式（72）的[原始平均值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Collar.lean#L101)相等。最后再应用标定定理识别质量。
 
 ### 37.3　平直真空的检验
 
-在欧氏空间切片上，非圆形面的两个主曲率为 $\kappa_1,\kappa_2$。对球面拓扑，用高斯方程及高斯–博内公式得到[质量修正](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L43)
+在欧氏空间切片上，非圆形面的两个主曲率为 $\kappa_1,\kappa_2$。对球面拓扑，用高斯方程及高斯–博内公式得到[质量修正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L43)
 
 $$
 m_{\mathrm{H}}=-\frac{R}{32\pi G}\int(\kappa_1-\kappa_2)^2\,dA .
 $$
 
-给定总曲率积分，若差平方的积分为正，质量就[严格为负](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L53)。只读平均伸缩会把形状误差带入质量。下一节改测两个主方向及它们之间的交叉项。
+给定总曲率积分，若差平方的积分为正，质量就[严格为负](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FlatCut.lean#L53)。只读平均伸缩会把形状误差带入质量。下一节改测两个主方向及它们之间的交叉项。
 
 ---
 
@@ -2539,20 +2540,20 @@ $$
 a(t^2\det Z)=t^2a(\det Z).
 $$
 
-圆球与弱场轨道由定理 18 确定 $a(1)=R/(2G)$。令 $D=\mathrm{diag}(1,-1)$，$E$ 为单位阵。因 $E\pm D$ 均奇异，[平行四边形恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L105)给出
+圆球与弱场轨道由定理 18 确定 $a(1)=R/(2G)$。令 $D=\mathrm{diag}(1,-1)$，$E$ 为单位阵。因 $E\pm D$ 均奇异，[平行四边形恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L105)给出
 
 $$
 0=B(E+D,E+D)+B(E-D,E-D)=2a(1)+2a(-1).
 $$
 
-故对正、负及零曲率均有 $a(k)=kR/(2G)$。把 $B(Y+Z,Y-Z)$ 按双线性展开即得式（78）。极化后，任意输入的[完整公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L142)为
+故对正、负及零曲率均有 $a(k)=kR/(2G)$。把 $B(Y+Z,Y-Z)$ 按双线性展开即得式（78）。极化后，任意输入的[完整公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L142)为
 
 $$
 \Phi(k,P,Q)=\frac R{2G}(k+p_0 q_0-p_1 q_1-p_2 q_2).
 \tag{79}
 $$
 
-直接代回可验证存在性，以及对切向旋转、反射和任意正法向伸缩的[不变性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L44)。
+直接代回可验证存在性，以及对切向旋转、反射和任意正法向伸缩的[不变性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L44)。
 
 ---
 
@@ -2560,7 +2561,7 @@ $$
 
 取时空截面曲率约定 $\mathcal K=g(\mathrm{Riem}(e_1,e_2)e_2,e_1)$。空间圆球上取正号。定义 $T_{ab}=g(\nabla_{e_a}n,e_b)$ 和 $H_{ab}=g(\nabla_{e_a}s,e_b)$，故 $Y=RT,\ Z=RH$。
 
-由度规相容性，$\nabla_{e_a}e_b$ 的法向部分等于 $T_{ab}n-H_{ab}s$。将它分别代入定义曲率的两次协变导数，切向部分合成面内曲率。剩下的两项给出[高斯方程的分量式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L84)
+由度规相容性，$\nabla_{e_a}e_b$ 的法向部分等于 $T_{ab}n-H_{ab}s$。将它分别代入定义曲率的两次协变导数，切向部分合成面内曲率。剩下的两项给出[高斯方程的分量式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Planar.lean#L84)
 
 $$
 \mathcal K=K_{\mathrm{int}}+(T_{22}T_{11}-H_{22}H_{11})-(T_{12}^2-H_{12}^2).
@@ -2603,7 +2604,7 @@ $$
 
 ### 38.6　守恒参照增加了什么
 
-**命题 21（稀疏读数歧义）。** 固定同一半径并取 $k=1$，六个增益本身不能唯一确定局部质量。取[两组实验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L34)，用三元组表示矩阵。
+**命题 21（稀疏读数歧义）。** 固定同一半径并取 $k=1$，六个增益本身不能唯一确定局部质量。取[两组实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L34)，用三元组表示矩阵。
 
 $$
 (i,Y,Z)=\big(1/4,(1,0,0),(0,0,0)\big),
@@ -2613,7 +2614,7 @@ $$
 (i',Y',Z')=\big(1/2,(\sqrt3,1,1),(1,1,1)\big).
 $$
 
-式（56）均给出 $s=(1/8,1/4,1/4)$ 和 $c=(1/4,1/4,1/4)$。式（78）的局部响应相差 $R/(2G)$。两个参照可由第 26 节的四结果模型实现。若能多测一次[零倍率读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L50)，也能在当地测出参照。
+式（56）均给出 $s=(1/8,1/4,1/4)$ 和 $c=(1/4,1/4,1/4)$。式（78）的局部响应相差 $R/(2G)$。两个参照可由第 26 节的四结果模型实现。若能多测一次[零倍率读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Sparse.lean#L50)，也能在当地测出参照。
 
 ---
 
@@ -2630,7 +2631,7 @@ $$
 
 ### 39.1　先证相同仪器给出相同读数
 
-完整的切片实现满足式（61）。固定同一早期参照。由[增益传递](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L36)和定理 15，对每个实数设置 $b$ 都有
+完整的切片实现满足式（61）。固定同一早期参照。由[增益传递](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Inversion.lean#L36)和定理 15，对每个实数设置 $b$ 都有
 
 $$
 S_t(b)=i/(1+b^2)=S_r(b).
@@ -2642,7 +2643,7 @@ $$
 Y_{ab}=\frac R{2N}\,\partial_t h_t(e_a,e_b)=0 .
 $$
 
-因此每一个面片的六个输入设置相同。由式（82）得到[原始复算值相等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L78)。再用定理 20，允许两次独立标定，得到[逐面质量守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L84)。全程没有要求钟速是时间常数。
+因此每一个面片的六个输入设置相同。由式（82）得到[原始复算值相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L78)。再用定理 20，允许两次独立标定，得到[逐面质量守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Rigid.lean#L84)。全程没有要求钟速是时间常数。
 
 例如，若钟速的空间分布随时刻改变，取样者未必能把整个时空的演化写成时间平移。这里比较的是拉回后的空间标尺和相邻面片，推理不需要跨时刻把四维度规等距地对应起来。
 
@@ -2663,7 +2664,7 @@ $$
 
 **证明。** 任意可行分段量都支配每个有限和，故支配上确界。反之，在任意给定的拼接点细分不会减小原来的和。将两边的剖分合并又得反向不等式，故式（84）可加。两点剖分给出端点条件。
 
-该量对[反向与单调重标](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L89)不变。它的值域为 $[0,\infty]$，此处不把无穷大解释成有限物理能量。选定一个非空的、由几何实验预先说明的路径类 $\mathcal A$，还可定义
+该量对[反向与单调重标](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L89)不变。它的值域为 $[0,\infty]$，此处不把无穷大解释成有限物理能量。选定一个非空的、由几何实验预先说明的路径类 $\mathcal A$，还可定义
 
 $$
 E_*(t)=\inf_{\sigma\in\mathcal A} E_\sigma(t).
@@ -2685,7 +2686,7 @@ E_\sigma(t)=E_\sigma(r)\quad(\sigma\in\mathcal A),\qquad E_*(t)=E_*(r).
 \tag{86}
 $$
 
-**证明。** 第 39.1 节先给出逐面相等，故每一个有限分段和相等，依次取上确界和下确界即可。这一[总定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53)不要求任何无穷远条件。若一次标定给出有限值，所有时刻都是同一个有限值。
+**证明。** 第 39.1 节先给出逐面相等，故每一个有限分段和相等，依次取上确界和下确界即可。这一[总定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53)不要求任何无穷远条件。若一次标定给出有限值，所有时刻都是同一个有限值。
 
 ### 39.4　何时必须加入形状和速度
 
@@ -2703,7 +2704,7 @@ E_*(t)\le E_*(r)+D,\qquad E_*(r)\le E_*(t)+D .
 \tag{88}
 $$
 
-每条路径也有[相应的不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L111)。这些关系不含无穷大相减。读数处处有限也不保证上确界有限。
+每条路径也有[相应的不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L111)。这些关系不含无穷大相减。读数处处有限也不保证上确界有限。
 
 ---
 
@@ -2715,7 +2716,7 @@ $$
 m(R)=\frac R{2G}(1-y^2),\qquad dV_h=4\pi R^2\,dl .
 $$
 
-沿从正则中心向外的单调路径，质量约束 $dm/dR=4\pi R^2\epsilon$ 给出的有限分段和望远镜相消。取上确界得到[单端恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L48)和[结合修正](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L57)
+沿从正则中心向外的单调路径，质量约束 $dm/dR=4\pi R^2\epsilon$ 给出的有限分段和望远镜相消。取上确界得到[单端恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L48)和[结合修正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L57)
 
 $$
 E_\sigma=\int y\epsilon\,dV_h,\qquad E_\sigma+\int(1-y)\epsilon\,dV_h=E_{\mathrm{prop}}.
@@ -2724,7 +2725,7 @@ $$
 
 这里星团分支满足 $0<y\le1$。加法写法即使在扩展非负实数中也有意义。第 27.2 节的普卢默型例给出 $a/(16G)$ 和正的结合修正。
 
-**空间收敛。** 式（28）的非紧星团也满足新标定。局部对称增益始终有界，且 $Gm(R)/R\to0$。然而 $m(R)\to\infty$。由于各向同性，方向标定给出同一剖面，式（84）[仍发散](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L74)。一个参照值沿时间固定不能控制任意多空间壳层的总和。
+**空间收敛。** 式（28）的非紧星团也满足新标定。局部对称增益始终有界，且 $Gm(R)/R\to0$。然而 $m(R)\to\infty$。由于各向同性，方向标定给出同一剖面，式（84）[仍发散](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Ends.lean#L74)。一个参照值沿时间固定不能控制任意多空间壳层的总和。
 
 **正性。** 平直真空的所有局部方向读数经标定后均为零，即使附带一个有正对比度的测试记录。总变差非负来自所选拼接规则。严格正性还要求某个质量差非零。
 
@@ -2747,7 +2748,7 @@ m(\chi)=M\sin^3\chi,\qquad M=\frac a{2G}(1+v^2),\qquad E_{\mathrm{round}}=2M .
 \tag{90}
 $$
 
-从北极至赤道单调增加，再减至南极的零。式（84）因此[计入两个半球](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ClosedTotal.lean#L53)。两个端点的有符号差则为零。
+从北极至赤道单调增加，再减至南极的零。式（84）因此[计入两个半球](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ClosedTotal.lean#L53)。两个端点的有符号差则为零。
 
 赤道的空间法向变化率为零，只需传回 $s=S_v$。由式（58）得到
 
@@ -2763,7 +2764,7 @@ $$
 \tag{92}
 $$
 
-两项之和不变，单独的对称增益严格下降。式（91）复原原反例的[质量差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Returned.lean#L65)。若所有时刻尺度不变，速度为零，则 $E_{\mathrm{round}}=a/G$ 恒定。
+两项之和不变，单独的对称增益严格下降。式（91）复原原反例的[质量差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Returned.lean#L65)。若所有时刻尺度不变，速度为零，则 $E_{\mathrm{round}}=a/G$ 恒定。
 
 式（92）中的小差值可以直接用有理数复核。两次速度的平方之差是 $(9-1)/1024$。其中一半进入赤道质量差，两半球相加恢复全部差值。
 
@@ -2794,7 +2795,7 @@ $$
 \tag{95}
 $$
 
-[完整证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)只从早期谱和给定后期尺度计算右端。速率的正负仍需额外观测。
+[完整证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)只从早期谱和给定后期尺度计算右端。速率的正负仍需额外观测。
 
 ---
 
@@ -2809,7 +2810,7 @@ a_r\sqrt c\le b_*\le a_r c,\quad \exists v\in\mathbb R:\ b(1+v^2)=2GF_r(b)\quad\
 \tag{96}
 $$
 
-**证明。** 式（93）的每项非增，故余量连续严格递减。将式（48）的两界应用在区间两端，前端余量非负，后端非正。由介值定理与单调性得唯一零点。余量非负时取 $v=\sqrt{\Delta(b)/b}$ 即可。[证毕。](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Gate.lean#L70)
+**证明。** 式（93）的每项非增，故余量连续严格递减。将式（48）的两界应用在区间两端，前端余量非负，后端非正。由介值定理与单调性得唯一零点。余量非负时取 $v=\sqrt{\Delta(b)/b}$ 即可。[证毕。](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Gate.lean#L70)
 
 ![图 10　初值 c = 4。曲线为对称读数占比。无质量粒子、中间动量及静尘埃在不同尺度触及一。](figures/gate.svg)
 
@@ -2881,7 +2882,7 @@ $$
 
 *图 11　两条重合的体积记录与分离的质量。右侧扣除静止项并除以振幅平方，以显示精确差异。*
 
-该结论对任意允许振幅成立。若要把体积记录补充为可用的观测，式（100）的两项就足以[恢复每个球面](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L79)。
+该结论对任意允许振幅成立。若要把体积记录补充为可用的观测，式（100）的两项就足以[恢复每个球面](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L79)。
 
 ---
 
@@ -2899,7 +2900,7 @@ $$
 K=\frac{1-Q^2}{R^2},\quad L=-\frac{\mathcal D Q}{R},\quad u=\frac{\ddot X}X,\quad v=\frac{\ddot R}R.
 $$
 
-例如 $[e_0,e_1]=-\alpha e_1$，$[e_1,e_2]=-he_2$。从标架对易子、无挠与度规相容性唯一确定[联络](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Chart.lean#L87)。对联络求方向导数时保留 $\mathcal D\alpha,\mathcal D\beta$。
+例如 $[e_0,e_1]=-\alpha e_1$，$[e_1,e_2]=-he_2$。从标架对易子、无挠与度规相容性唯一确定[联络](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Chart.lean#L87)。对联络求方向导数时保留 $\mathcal D\alpha,\mathcal D\beta$。
 
 以 $\widehat T=8\pi G T$ 记归一化应力张量。令 $\rho,j,p,q$ 分别为其 $00,01,11,22$ 分量。指标顺序为正交标架的两个下标。曲率缩并给出
 
@@ -2915,7 +2916,7 @@ $$
 
 方位压力等于 $q$，其余独立分量为零。特别地，切向截面曲率是 $K+\beta^2$。式（80）从而给出式（101）所用的质量。
 
-这里 $j$ 一般非零。它是[系统内部的动量密度分量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Components.lean#L93)。把它预先设为零会错误地排除本例。
+这里 $j$ 一般非零。它是[系统内部的动量密度分量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Components.lean#L93)。把它预先设为零会错误地排除本例。
 
 ---
 
@@ -2928,7 +2929,7 @@ K=\frac{P^2-fP_1(P+1)}{a^2w^2},\qquad L=\frac{w[P-2f(1-z)P']}{a^2}.
 \tag{105}
 $$
 
-同样 $j=-2\dot f\sin\chi\cos\chi(5+9b)/a$。写 $Z=\cos\chi$，则 $dZ=-\sin\chi\,d\chi$。[极点因式分解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Poles.lean#L43)显示，$X^2-a^2w^2$ 及 $p-q$ 都含因子 $z$，而 $j$ 含因子 $\sin\chi$。
+同样 $j=-2\dot f\sin\chi\cos\chi(5+9b)/a$。写 $Z=\cos\chi$，则 $dZ=-\sin\chi\,d\chi$。[极点因式分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Poles.lean#L43)显示，$X^2-a^2w^2$ 及 $p-q$ 都含因子 $z$，而 $j$ 含因子 $\sin\chi$。
 
 于是空间度规可写成光滑倍数的单位圆度规加上光滑倍数的 $dZ^2$。相同分解处理应力的各向异性部分和通量。剩余系数是光滑全局函数，分母只有非零的 $a,w$ 的幂。
 
@@ -2939,7 +2940,7 @@ $$
 \tag{106}
 $$
 
-把两个非零未来因果向量分别归一化为 $(1,\mathbf x)$ 和 $(1,\mathbf y)$。空间内积项的绝对值至多 $5/4$，两个通量项合计至多 $1/5$。故应力在这两个向量上的配对严格为正，满足[严格主能量检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Material.lean#L51)。
+把两个非零未来因果向量分别归一化为 $(1,\mathbf x)$ 和 $(1,\mathbf y)$。空间内积项的绝对值至多 $5/4$，两个通量项合计至多 $1/5$。故应力在这两个向量上的配对严格为正，满足[严格主能量检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Material.lean#L51)。
 
 ---
 
@@ -2961,7 +2962,7 @@ $$
 \tag{108}
 $$
 
-在恒等映射解上令 $g=g_0$。由于 $\tfrac12\mathrm{tr}_g M+V=2$，变分应力恰为 $M-2g=\widehat T_0$。这个[代数等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Divergence.lean#L58)在任意标架下均成立。
+在恒等映射解上令 $g=g_0$。由于 $\tfrac12\mathrm{tr}_g M+V=2$，变分应力恰为 $M-2g=\widehat T_0$。这个[代数等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Divergence.lean#L58)在任意标架下均成立。
 
 物质耦合依赖场值。变分时固定靶函数，允许时空度规和场独立变化。因而模型没有外部调速器。反求构造并不说明自然界一定存在这种物质，也未建立解的稳定性。
 
@@ -2987,7 +2988,7 @@ $$
 \tag{110}
 $$
 
-将式（98）至（105）求导，利用 $[\partial_t,\mathcal D]=-\alpha\mathcal D$，两个右端恒为零。Lean 对实际函数求导，检查[两个抵消式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Equations.lean#L27)和[降指标后的场方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60)。另由独立程序在坐标基内重算同一组方程。这里没有把应力散度为零作为输入。
+将式（98）至（105）求导，利用 $[\partial_t,\mathcal D]=-\alpha\mathcal D$，两个右端恒为零。Lean 对实际函数求导，检查[两个抵消式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Equations.lean#L27)和[降指标后的场方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60)。另由独立程序在坐标基内重算同一组方程。这里没有把应力散度为零作为输入。
 
 ### 41.6　不可辨识结论
 
@@ -2998,7 +2999,7 @@ $$
 \tag{111}
 $$
 
-**证明。** 两次输入相同，故输出相同。将式（102）与[三角不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L65)结合即可。由式（99），加入按相对时间标记的完整体积历史也不改变两次输入相等的事实。
+**证明。** 两次输入相同，故输出相同。将式（102）与[三角不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Shear.lean#L65)结合即可。由式（99），加入按相对时间标记的完整体积历史也不改变两次输入相等的事实。
 
 ---
 
@@ -3022,7 +3023,7 @@ $$
 
 ### 42.1　直接计算面积
 
-对固定的 $r$，记 $s=\sin\chi$。诱导度规除以 $a^2$ 后的两个对角元为 $\chi_u^2+s^2/(1-u^2)$ 和 $s^2(1-u^2)$，非对角元为零。故[面积比](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Corrugation.lean#L48)为
+对固定的 $r$，记 $s=\sin\chi$。诱导度规除以 $a^2$ 后的两个对角元为 $\chi_u^2+s^2/(1-u^2)$ 和 $s^2(1-u^2)$，非对角元为零。故[面积比](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Corrugation.lean#L48)为
 
 $$
 B_\omega(r)=\frac A{4\pi a^2}=\frac12\int_{-1}^1 s\sqrt{s^2+(1-u^2)\chi_u^2}\,du .
@@ -3048,7 +3049,7 @@ $$
 \frac13+\frac{\sin(2\omega)}{2\omega}\ge\frac14 .
 $$
 
-计入式（114）的系数。再取起点、中间、终点的三点剖分，式（112）给出[总量下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Width.lean#L66)。
+计入式（114）的系数。再取起点、中间、终点的三点剖分，式（112）给出[总量下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Width.lean#L66)。
 
 ![图 12　同一圆空间内的两组扫描。左图为极角随高度的变化，右图给出扫描途中的归一化面积。](figures/sweep.svg)
 
@@ -3069,9 +3070,9 @@ E_*=\frac{a(1+v^2)}G=\frac{a i}{G S_v}.
 \tag{116}
 $$
 
-**证明。** 经过该叶面时质量至少为 $M$。用三点剖分得每条路径的总变差至少为 $2M$。圆球路径由式（90）取到此值。最后应用式（91）。这是一个[关于面积的充分判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L25)。
+**证明。** 经过该叶面时质量至少为 $M$。用三点剖分得每条路径的总变差至少为 $2M$。圆球路径由式（90）取到此值。最后应用式（91）。这是一个[关于面积的充分判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L25)。
 
-取式（113）中 $\omega=0$ 及全部 $\omega\ge64$ 的路径。由式（115）直接验证[每条路径都通过检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L46)。因此该类的下确界有限且取到，上确界却无穷大。此类上的[粒子预报](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)仍是式（94）。
+取式（113）中 $\omega=0$ 及全部 $\omega\ge64$ 的路径。由式（115）直接验证[每条路径都通过检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Selection.lean#L46)。因此该类的下确界有限且取到，上确界却无穷大。此类上的[粒子预报](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)仍是式（94）。
 
 ### 42.4　不能从这个例子推出什么
 
@@ -3087,7 +3088,7 @@ $$
 
 ### 43.1　作用在同一个读数上的速率
 
-设 $X$ 是读数空间上的实线性算子。以倍率 $\lambda$ 将对照臂限制在图子空间。自伴速率 $V$ 的一种实现是[约旦乘积](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L34)
+设 $X$ 是读数空间上的实线性算子。以倍率 $\lambda$ 将对照臂限制在图子空间。自伴速率 $V$ 的一种实现是[约旦乘积](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L34)
 
 $$
 W_\lambda=\{(A,\lambda XA)\},\qquad X A=(VA+AV)/2.
@@ -3096,7 +3097,7 @@ $$
 
 用式（55）的两种优化，把模板集合改为 $W_\lambda$。若图闭，在希尔伯特实现中它是相应正交反射的不动空间。一般情形用原图上的上确界和下确界，分解仍然成立。
 
-**定理 30（图空间守恒）。** 满足切片条件时，任意两组速率算子及倍率的两项之和相同。特别地，两次[幺正变换](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L41)可以使用不对易的速率算子。
+**定理 30（图空间守恒）。** 满足切片条件时，任意两组速率算子及倍率的两项之和相同。特别地，两次[幺正变换](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumRate.lean#L41)可以使用不对易的速率算子。
 
 **证明。** 定理 15 中对剩余增益的平移论证适用于任意加法子群。式（62）给出总量的切片独立性。取稠密线性实现 $j$，使 $Q(A)=\|jA\|^2$、$L(A)=\langle d,jA\rangle$，于是 $I=\|d\|^2/2$。配方得
 
@@ -3128,7 +3129,7 @@ $$
 
 ### 43.3　没有统一算子范数时
 
-若 $d=jb$，且存在向量 $h$ 使 $\langle jXb,jXA\rangle=\langle h,jA\rangle$ 对定义域上全部读数成立，令 $M=\|jXb\|^2/2$。则有另一对[有限倍率界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L35)
+若 $d=jb$，且存在向量 $h$ 使 $\langle jXb,jXA\rangle=\langle h,jA\rangle$ 对定义域上全部读数成立，令 $M=\|jXb\|^2/2$。则有另一对[有限倍率界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L35)
 
 $$
 M-\lambda^2\|h\|^2/2\le q_X(\lambda)\le M .
@@ -3145,7 +3146,7 @@ $$
 =\|d-jA-\lambda^2h\|^2+\lambda^2\|jXb-jXA\|^2 .
 $$
 
-并非所有无界速率都满足该[定义域条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L25)。
+并非所有无界速率都满足该[定义域条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Domain.lean#L25)。
 
 ---
 
@@ -3157,7 +3158,7 @@ $$
 F(0,0)+B(w,w)=F(\|w\|/\|d\|,\|w\|/\|d\|).
 $$
 
-当 $i=I>0$ 时，取和与差作[极化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Polarization.lean#L49)，唯一得到
+当 $i=I>0$ 时，取和与差作[极化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Polarization.lean#L49)，唯一得到
 
 $$
 B(u,v)=\frac R{2G}\frac{\langle u,v\rangle}{\|d\|^2}.
@@ -3170,7 +3171,7 @@ m_d=\frac R{2G}\left(1+\frac{M_T-M_W}{i}\right)=\lim_{\lambda\to0}\widehat m_\la
 \tag{121}
 $$
 
-这里 $\widehat m_\lambda$ 用式（119）中的可测统计量 $q_T,q_W$ 分别替换两个极限。令 $b=R\lambda^2/(2Gi)$，由两组界相减，得到[确定性区间](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumSurface.lean#L43)
+这里 $\widehat m_\lambda$ 用式（119）中的可测统计量 $q_T,q_W$ 分别替换两个极限。令 $b=R\lambda^2/(2Gi)$，由两组界相减，得到[确定性区间](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumSurface.lean#L43)
 
 $$
 \widehat m_\lambda-b\|W\|^2 q_W\le m_d\le\widehat m_\lambda+b\|T\|^2 q_T .
@@ -3183,7 +3184,7 @@ $$
 
 ### 43.5　独立副本与两能级盲点
 
-另取独立的速率样本 $V$，只把对照臂的读数乘以它。记 $m=\mathbb E(V^2)$。二次代价满足[因子分解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Independent.lean#L24)
+另取独立的速率样本 $V$，只把对照臂的读数乘以它。记 $m=\mathbb E(V^2)$。二次代价满足[因子分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Independent.lean#L24)
 
 $$
 \mathbb E\, Q(VB)=mQ(B).
@@ -3204,7 +3205,7 @@ $$
 
 *图 13　两种实验的称序总量均为二分之一。倍率为一时，对称读数分别是二分之一和四分之一。*
 
-两实验的差异已由[显式复矩阵](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Contrast.lean#L89)验证。
+两实验的差异已由[显式复矩阵](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Contrast.lean#L89)验证。
 
 ---
 
@@ -3226,11 +3227,11 @@ $$
 \tag{125}
 $$
 
-**证明。** 即使 $UV\ne VU$，$(U+V)(U-V)$ 与倒序乘积的平均仍为 $U^2-V^2$。通过定理 18 固定常数项和系数。两个二阶矩均可从独立副本上的对称增益[精确反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumProbe.lean#L67)。
+**证明。** 即使 $UV\ne VU$，$(U+V)(U-V)$ 与倒序乘积的平均仍为 $U^2-V^2$。通过定理 18 固定常数项和系数。两个二阶矩均可从独立副本上的对称增益[精确反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumProbe.lean#L67)。
 
 ### 43.7　改变次序会改变结果
 
-取 $\rho=(1+Z/2)/2$，$B=2+Z$，$V=X$。式（124）的分子为 $7$。若交换顺序，$\mathrm{tr}(\rho X B^2 X)=3$。[这两个数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Ordering.lean#L32)相差四。物理次序的选择有可观测后果，因此本文没有从称序守恒中宣称得到唯一的量子排序。
+取 $\rho=(1+Z/2)/2$，$B=2+Z$，$V=X$。式（124）的分子为 $7$。若交换顺序，$\mathrm{tr}(\rho X B^2 X)=3$。[这两个数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Ordering.lean#L32)相差四。物理次序的选择有可观测后果，因此本文没有从称序守恒中宣称得到唯一的量子排序。
 
 ---
 
@@ -3242,14 +3243,14 @@ $$
 \mathcal Q(Y)=Y_0^2-Y_1^2-Y_2^2,\qquad \bar k=\omega(B^*\hat kB)/b .
 $$
 
-记同一非零实验倍率下两组三个对称读数为 $s,c$。用式（81）及式（123）按分量解码，得到[有序矩公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102)
+记同一非零实验倍率下两组三个对称读数为 $s,c$。用式（81）及式（123）按分量解码，得到[有序矩公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102)
 
 $$
 m=\frac b{2G}\left[\bar k+\frac{d_i(s)-d_i(c)}{\lambda^2}\right]=\frac{\omega\big(B^*(\hat k+\mathcal Q(Y)-\mathcal Q(Z))B\big)}{2G}.
 \tag{126}
 $$
 
-记方括号为 $\Xi$。于是有[尺度关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93)
+记方括号为 $\Xi$。于是有[尺度关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93)
 
 $$
 m_t-\frac{b_t}{b_r}m_r=\frac{b_t}{2G}(\Xi_t-\Xi_r).
@@ -3257,7 +3258,7 @@ $$
 
 **定理 34（量子静态推论）。** 在共同历史代数中，用全体方向的长度观测量分辨空间记录。滤波、内禀与空间支路为该记录的固定函数。时间支路由记录和导数确定，导数为零时输出零。若每个长度观测量本身固定且满足切片条件，式（126）在各处恒定，沿有序读数的总变差及固定类的下确界也恒定。
 
-**证明。** 分辨性给出记录相同。求导后时间支路为零。传递参照使六路[原始统计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56)相同。代入式（126），再逐面[合并](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75)。
+**证明。** 分辨性给出记录相同。求导后时间支路为零。传递参照使六路[原始统计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56)相同。代入式（126），再逐面[合并](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75)。
 
 若只知道每个长度的均值恒定，长度分布的高阶矩仍可变化。非对易滤波还需要规定次序。因而本定理的静态条件施加于物理观测量本身。它比若干宏观均值不变更强。
 
@@ -3287,7 +3288,7 @@ p((X-jB)^2)<\delta\qquad\text{for every state }p.
 \tag{128}
 $$
 
-式（66）中，逼近读数可以依赖态。式（128）把量词交换了。以下证明这一[更强的结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31)。
+式（66）中，逼近读数可以依赖态。式（128）把量词交换了。以下证明这一[更强的结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31)。
 
 这里必须先给出独立的历史代数。若先把历史定义成“切片可以读出的全部东西”，式（127）就不会失败，也失去检验意义。可预先指定的实验包括相隔两个时刻的相关测量。
 
@@ -3302,7 +3303,7 @@ W(X,s)\quad\Longleftrightarrow\quad se+X\in C,\quad se-X\in C .
 \tag{129}
 $$
 
-只需每个自伴读数都有一个有限界。在带单位的 $C^*$ 代数中取 $s=\|X\|$ 即可。由连续函数演算，$se\pm X$ 都能写成正平方 $Y^*Y$，滤波后仍为正。Lean [直接调用该演算](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L18)。
+只需每个自伴读数都有一个有限界。在带单位的 $C^*$ 代数中取 $s=\|X\|$ 即可。由连续函数演算，$se\pm X$ 都能写成正平方 $Y^*Y$，滤波后仍为正。Lean [直接调用该演算](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L18)。
 
 可以用有界函数探测无界场。对无界算符的完整恢复还要规定谱与定义域。式（129）不要求宇宙体积、壳层数或总能量有限。
 
@@ -3316,7 +3317,7 @@ $$
 =2s\,[s^2-p(X^2)] .
 $$
 
-再由 $p((X-p(X)e)^2)\ge0$，得到[统一界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L17)和[方差界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L57)
+再由 $p((X-p(X)e)^2)\ge0$，得到[统一界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L17)和[方差界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Dispersion.lean#L57)
 
 $$
 p(X)^2\le p(X^2)\le s^2 .
@@ -3331,7 +3332,7 @@ $$
 
 ### 44.3　一次不能逼近，能找到哪一对态
 
-**定理 36（极小极大见证）。** 设每个自伴读数都满足某个式（129）的有限界。固定 $X$ 和 $r>0$，以下三种情况[等价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62)。
+**定理 36（极小极大见证）。** 设每个自伴读数都满足某个式（129）的有限界。固定 $X$ 和 $r>0$，以下三种情况[等价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62)。
 
 $$
 \forall B,\ \exists p:\quad p((X-jB)^2)\ge r^2 .
@@ -3374,7 +3375,7 @@ p(y)=2f(0,y),\quad q(y)=2f(y,0),\qquad p(X)-q(X)=2r .
 \tag{135}
 $$
 
-因为 $e\in U$，两态归一化。由正性及取自伴部分可将它们[延拓到代数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/PairStates.lean#L20)。二者在 $U$ 上相等，式（132）得证。
+因为 $e\in U$，两态归一化。由正性及取自伴部分可将它们[延拓到代数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/PairStates.lean#L20)。二者在 $U$ 上相等，式（132）得证。
 
 令 $m=(p+q)/2$、$Y=X-jB$。由式（130）和两数平方和界，
 
@@ -3393,7 +3394,7 @@ I_{\mathrm{history}}\ge\frac{r^2}{2L^2},\qquad I_{\mathrm{slice}}=0 .
 \tag{136}
 $$
 
-这一[损失下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Visible.lean#L58)对任意两种速率都成立。
+这一[损失下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Visible.lean#L58)对任意两种速率都成立。
 
 **可达的界。** 取只有两个结果的历史，观测值为 $L,-L$。两种制备各集中在一个结果上，切片只能读常数。此时 $r=L$，完整增益为 $1/2$，式（136）恰好取等号。
 
@@ -3419,7 +3420,7 @@ $$
 
 则式（127）成立。在定理 35 的范围内，全制备的称序守恒随之成立。
 
-**证明。** 两态在初层相同。式（137）[逐层传递](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L38)此相等关系。式（138）的极限唯一性给出[历史态可辨识性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L52)，再用定理 35。
+**证明。** 两态在初层相同。式（137）[逐层传递](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L38)此相等关系。式（138）的极限唯一性给出[历史态可辨识性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Propagation.lean#L52)，再用定理 35。
 
 每一层的更新函数可以不同。输入可以包含任意高阶相关函数。该条件适合有局部演化或收敛截断方案的模型。只给有限个矩的闭合近似，不能自动满足式（138）。
 
@@ -3440,11 +3441,11 @@ $$
 
 在第 38、39 节的局部标定和扫描规则下，经典几何满足式（86）至（88）中相应的静态结论和运动关系。采用第 43.6 至 43.8 节的独立几何副本、正滤波权重和非零倍率时，量子读数满足式（126）及其后两项结论。
 
-**证明。** 定理 35 和定理 15 给出式（139）的等号。取能区分两态的 $X$，选取正界 $L$。用式（136）第一项的同一模板，把 $r$ 换为期望差的一半，得严格正的[预测增益](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Anchor.lean#L23)。若两态相同则全为零。
+**证明。** 定理 35 和定理 15 给出式（139）的等号。取能区分两态的 $X$，选取正界 $L$。用式（136）第一项的同一模板，把 $r$ 换为期望差的一半，得严格正的[预测增益](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Anchor.lean#L23)。若两态相同则全为零。
 
-对经典几何，两次标定只需满足同一组独立试验。式（128）允许在汇总态下逼近读数，式（139）提供反演分母。应用定理 23，得到[静态定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46)和[非静态变化界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56)。
+对经典几何，两次标定只需满足同一组独立试验。式（128）允许在汇总态下逼近读数，式（139）提供反演分母。应用定理 23，得到[静态定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46)和[非静态变化界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56)。
 
-量子分支保留原来的滤波次序。用同一参照逐项反演独立副本的二阶矩，再应用定理 34，得到[静态整体结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75)和[运动余项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L87)。
+量子分支保留原来的滤波次序。用同一参照逐项反演独立副本的二阶矩，再应用定理 34，得到[静态整体结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75)和[运动余项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L87)。
 
 这个正数来自标签制备，保证仪器有参照。它不推出质量严格为正，亦不保证整体汇总有限。
 
@@ -3465,7 +3466,7 @@ h_\tau=a(\tau)^2h_0,\quad a>0,\quad v=\frac{da}{d\tau},\quad R=aR_0,\quad R\,\pa
 \tag{140}
 $$
 
-沿同一曲面，归一化面积测度不变。高斯曲率除以 $a^2$，向外形算符除以 $a$，故无量纲的 $k,Z$ 不变。由式（140）每个切向标尺给出同一个[时间速率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L22)，于是 $Y=R_0 v\,\mathbf 1$。
+沿同一曲面，归一化面积测度不变。高斯曲率除以 $a^2$，向外形算符除以 $a$，故无量纲的 $k,Z$ 不变。由式（140）每个切向标尺给出同一个[时间速率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L22)，于是 $Y=R_0 v\,\mathbf 1$。
 
 设 $\langle\cdot\rangle_0$ 为参考面平均。式（82）给出两个独立于时刻的系数
 
@@ -3474,7 +3475,7 @@ A=\frac{R_0}{2G}\langle k-\det Z\rangle_0,\qquad B=\frac{R_0^3}{2G},\qquad m=a(A
 \tag{141}
 $$
 
-这里 $A,B$ 是随曲面变化的剖面。第一项含参考空间的几何，第二项由变化率引入。式（141）可用先前的参照和当前六个对称增益[独立测得](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L73)。
+这里 $A,B$ 是随曲面变化的剖面。第一项含参考空间的几何，第二项由变化率引入。式（141）可用先前的参照和当前六个对称增益[独立测得](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledSurface.lean#L73)。
 
 这个运动学条件比任意空间形变严格。并非任意给定的 $a(\tau)$ 与物质源都满足引力场方程。
 
@@ -3506,7 +3507,7 @@ $$
 =a\left[\omega(F^*(\hat k-\mathcal Q(Z))F)+v^2\omega(F^*L^2F)\right].
 $$
 
-所以仍有 $m=a(A+v^2B)$。无需将 $F$ 移过 $L$ 或任何方向观测。按式（123）用六个独立副本的对称增益，可以[恢复同一结果](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledQuantum.lean#L88)。
+所以仍有 $m=a(A+v^2B)$。无需将 $F$ 移过 $L$ 或任何方向观测。按式（123）用六个独立副本的对称增益，可以[恢复同一结果](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ScaledQuantum.lean#L88)。
 
 取标量滤波 $F=\sqrt{R_0}\,\mathbf 1$，并以面积平均作态，就得到式（141）。一般情况下，$B$ 可与 $\omega(L)^3/(2G)$ 不同。
 
@@ -3530,11 +3531,11 @@ E_\sigma(\tau)=a(\tau)H_\sigma(v^2),\qquad E_*(\tau)=a(\tau)H(v^2).
 \tag{145}
 $$
 
-**证明。** 对每个有限剖分，先将标定转成六路增益给出的质量。式（141）或（143）使常数 $a>0$ 从每个绝对值中提出。再取上确界及下确界。[经典](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33)和[量子](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47)两条证明均从可辨识性推出参照。
+**证明。** 对每个有限剖分，先将标定转成六路增益给出的质量。式（141）或（143）使常数 $a>0$ 从每个绝对值中提出。再取上确界及下确界。[经典](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33)和[量子](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47)两条证明均从可辨识性推出参照。
 
 在两次速率绝对值相等的事件上有 $a_rE_*(t)=a_tE_*(r)$，包括膨胀后等速收缩。若所有方向固定，则 $v=0$ 且 $a$ 恒定，式（145）给出静态守恒。
 
-逐路径对两个输入取凸组合，由三角不等式知 $H_\sigma$ [为凸函数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L46)。下确界未必保留凸性。但设 $D=\sup_\sigma\mathrm{Var}_\sigma B_\sigma$，仍有[双边控制](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L59)
+逐路径对两个输入取凸组合，由三角不等式知 $H_\sigma$ [为凸函数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L46)。下确界未必保留凸性。但设 $D=\sup_\sigma\mathrm{Var}_\sigma B_\sigma$，仍有[双边控制](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L59)
 
 $$
 H(p)\le H(q)+|p-q|D,\qquad H(q)\le H(p)+|p-q|D .
@@ -3560,7 +3561,7 @@ m_3=\frac{a_3}{q_2-q_1}\left[(q_2-q_3)\frac{m_1}{a_1}+(q_3-q_1)\frac{m_2}{a_2}\r
 \tag{147}
 $$
 
-**证明。** 在每张曲面上，$m_j/a_j=A+q_jB$。把前两次代入式（147）。系数和为一，速度平方的加权和为 $q_3$。式（147）由此成立。对预报剖面施行同一总变差和路径选择，即得第三次的[整体结果](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ReadScale.lean#L55)。
+**证明。** 在每张曲面上，$m_j/a_j=A+q_jB$。把前两次代入式（147）。系数和为一，速度平方的加权和为 $q_3$。式（147）由此成立。对预报剖面施行同一总变差和路径选择，即得第三次的[整体结果](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ReadScale.lean#L55)。
 
 这个预报不需要第三次的对称增益，也不需要把三次引力质量都当作输入。用新测的六路读数和同一参照可以独立复核。若不吻合，至少有一项前提失效，例如标记的面改变，或自由度出现额外的剪切。
 
@@ -3581,7 +3582,7 @@ H_\sigma(p),H_\sigma(q)<\infty\quad\Longleftrightarrow\quad\mathrm{Var}\,A,\math
 \tag{148}
 $$
 
-**证明。** 对任意实系数 $c$，由分段定义直接得到[齐次性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L21)及[三角界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L98)
+**证明。** 对任意实系数 $c$，由分段定义直接得到[齐次性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Stretch.lean#L21)及[三角界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Variation.lean#L98)
 
 $$
 \mathrm{Var}(cf)=|c|\,\mathrm{Var}(f),\qquad \mathrm{Var}(f+g)\le\mathrm{Var}(f)+\mathrm{Var}(g).
@@ -3589,7 +3590,7 @@ $$
 
 若两次有限，取两条质量剖面的归一化差，得到 $(p-q)B$ 有限变差。因 $p\ne q$，所以 $B$ 有限变差，减回去又得 $A$ 有限变差。反向立刻成立，并给出所有有限实数输入的有限性。
 
-若参考面积半径沿扫描无上界，则式（141）的 $B$ 无上界。固定起点比较两点，便知[其总变差无穷](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L32)。因此
+若参考面积半径沿扫描无上界，则式（141）的 $B$ 无上界。固定起点比较两点，便知[其总变差无穷](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L32)。因此
 
 $$
 E_\sigma(t),E_\sigma(u)<\infty\quad\Longrightarrow\quad v_t^2=v_u^2 .
@@ -3658,7 +3659,7 @@ $$
 
 **证明。** 介值定理保证某一叶面分割一半体积。此处式（152）令归一化面积至少为一。应用命题 29。
 
-Lean 验证[角度常数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L23)、[方向均值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L36)和[面积推论及极小化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79)。下一节给出路径估计与极限的证明接口。
+Lean 验证[角度常数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L23)、[方向均值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L36)和[面积推论及极小化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79)。下一节给出路径估计与极限的证明接口。
 
 ---
 
@@ -3670,7 +3671,7 @@ $$
 |Q_0-P_0|=P_0+Q_0-2P_0Q_0 .
 $$
 
-两者均值均为 $z$，独立取样使乘积均值为 $z^2$，故可[直接积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/EndpointLaw.lean#L35)。沿每条弧线的参数 $t\in[0,1]$ 记光滑近似读数为 $F_n(t)$。
+两者均值均为 $z$，独立取样使乘积均值为 $z^2$，故可[直接积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/EndpointLaw.lean#L35)。沿每条弧线的参数 $t\in[0,1]$ 记光滑近似读数为 $F_n(t)$。
 
 设 $A_0(s)$ 为归一化平行面面积。令 $\nu$ 为密度 $\eta'$ 给出的概率测度，$r_n$ 为趋零的管宽参数。对每个固定的弧线参数，旋转不变性和换元给出的输入为
 
@@ -3679,7 +3680,7 @@ g_n=\int A_0(r_n u)\,d\nu(u),\qquad \mathbb E|\partial_t F_n(t)|=\frac{\pi}{2}\,
 \tag{154}
 $$
 
-式中三项系数依次来自夹角均值、投影均值、单位面积与体积的归一化之比。给定式（154）的矩分解，对几乎每条弧用微积分基本定理，再[交换两次积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L50)，得到
+式中三项系数依次来自夹角均值、投影均值、单位面积与体积的归一化之比。给定式（154）的矩分解，对几乎每条弧用微积分基本定理，再[交换两次积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L50)，得到
 
 $$
 \mathbb E|F_n(1)-F_n(0)|\le g_n/2.
@@ -3687,7 +3688,7 @@ $$
 
 左端由有界收敛趋于 $2z(1-z)$。在固定的小管中面积有界且在零处连续，所以 $g_n\to b$。这给出式（152）。
 
-Lean 从端点联合矩、沿弧导数、可积性、式（154）及上述局部收敛资料推出[面积下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80)。球面旋转测度、真实管状坐标和相应换元由正文论证。
+Lean 从端点联合矩、沿弧导数、可积性、式（154）及上述局部收敛资料推出[面积下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80)。球面旋转测度、真实管状坐标和相应换元由正文论证。
 
 为使极限论证可复核，弧线数据要求在几乎每条弧上处处可微、沿弧可积和导数绝对值联合可积。端点差的绝对值至多为一。光滑近似在每个固定管宽下满足这些条件，换序时无需对全部管宽给出同一个导数上界。
 
@@ -3743,7 +3744,7 @@ D_+=(3-x^2)(2x^2+3n^2),\qquad D_-=(1+x^2)(1+x^2+3u^2+3v^2).
 \tag{158}
 $$
 
-所以有[两个方向界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L49)
+所以有[两个方向界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L49)
 
 $$
 D_+\ge4x^2+6n^2,\qquad D_-\ge1 .
@@ -3781,7 +3782,7 @@ J=\frac{\sqrt{1-d+dn^2}}{H^{3/2}},\qquad W=\frac{\sqrt{1-d}}{H^2}\ge1-d.
 \tag{162}
 $$
 
-因 $0<H\le1$ 且 $\sqrt{1-d}\ge1-d$，体积界立即成立。Lean 验证二阶、三阶行列式的展开，以及[体积下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L62)。
+因 $0<H\le1$ 且 $\sqrt{1-d}\ge1-d$，体积界立即成立。Lean 验证二阶、三阶行列式的展开，以及[体积下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Compression.lean#L62)。
 
 可逐项核对。例如在切向二阶情形，原矩阵为单位阵的倍数减一个秩一项。其行列式为 $H^{-3}[H-d(u^2+v^2)]$。三阶时再减去法向投影，行列式是 $H^{-4}[H-d(u^2+v^2+n^2)]$。两者和式（162）的平方相同。
 
@@ -3833,7 +3834,7 @@ $$
 z'\ge(1-d)/2,\qquad 1-z'\ge(1-d)/2.
 $$
 
-对原曲面和像曲面分别使用式（152），得到[两个下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L81)
+对原曲面和像曲面分别使用式（152），得到[两个下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L81)
 
 $$
 b\ge1,\qquad b'\ge4z'(1-z')=1-(2z'-1)^2\ge1-d^2 .
@@ -3849,7 +3850,7 @@ $$
 
 由式（80），$2Gm_\pm=\sqrt b\int\mathcal K_\pm\,d\mu$。起点、该面和终点的三点剖分使整条扫描的总量至少为此处质量的两倍。这对每条扫描都成立，故对下确界也成立。
 
-标准球面扫描给出式（102）的两个上界。第二个与下界相等。于是式（155）成立。所列预测输入由式（98）和（99）相同，应用三角不等式得式（156），[定理 43 得证](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72)。
+标准球面扫描给出式（102）的两个上界。第二个与下界相等。于是式（155）成立。所列预测输入由式（98）和（99）相同，应用三角不等式得式（156），[定理 43 得证](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72)。
 
 ![图 15　优化后首个总量的上下界与第二个总量的确值。右图放大界间距离，线段表示证明范围。](figures/minimized.svg)
 
@@ -3875,7 +3876,7 @@ E_*^{\mathrm{obs}}(\pi)=\frac{1+\epsilon^2}{G},\qquad E_*^{\mathrm{obs}}(0)-E_*^
 \tag{168}
 $$
 
-[这条证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65)从式（127）推出可用的参照，并保留定理 43 的几何条件。式（156）禁止仅凭体积预报，式（168）使用了额外的方向读数，二者相容。
+[这条证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65)从式（127）推出可用的参照，并保留定理 43 的几何条件。式（156）禁止仅凭体积预报，式（168）使用了额外的方向读数，二者相容。
 
 空间截面曲率未知时，仍需式（82）的内禀项和向外读数。
 
@@ -3904,7 +3905,7 @@ $$
 \tag{170}
 $$
 
-这两个[方向响应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L49)在极点重合。三条主方向上的平均给出 $V$。第二项在体积中精确抵消，不要求扰动只有一阶。
+这两个[方向响应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L49)在极点重合。三条主方向上的平均给出 $V$。第二项在体积中精确抵消，不要求扰动只有一阶。
 
 取 $V=\tau v$，$\Sigma=\tau k s$，其中 $\tau,k\in\{-1,1\}$。以下计算适用于
 
@@ -3920,7 +3921,7 @@ $$
 
 在参考单位球面上取极向高度 $x=\cos\chi$ 和 $z=x^2$。令 $n$ 为极轴在曲面单位法向上的分量，$u_1,u_2$ 为在两条正交单位切向上的分量。于是 $z+n^2+u_1^2+u_2^2=1$。以下面积都以单位球面为准。
 
-记 $P_k=v+ks(1-z)$。由式（170），切平面的伸缩矩阵乘以 $\rho$ 后为 $\tau(P_k\mathbf 1-3ks\,uu^\top)$，其中 $u=(u_1,u_2)^\top$。取[行列式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L63)并用高斯方程，得到时空截面曲率乘以半径平方的结果
+记 $P_k=v+ks(1-z)$。由式（170），切平面的伸缩矩阵乘以 $\rho$ 后为 $\tau(P_k\mathbf 1-3ks\,uu^\top)$，其中 $u=(u_1,u_2)^\top$。取[行列式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L63)并用高斯方程，得到时空截面曲率乘以半径平方的结果
 
 $$
 F_k=1+P_k\big[P_k-3ks(1-z-n^2)\big].
@@ -3959,13 +3960,13 @@ E_{*,+}=\frac{\rho}{G}L_+,\qquad E_{*,-}=\frac{\rho}{G}L_- .
 \tag{174}
 $$
 
-这个[结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65)给出达到下确界的扫描，不断言极小扫描唯一。若 $s=0$，两式都回到式（153）。若 $s>0$，有
+这个[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65)给出达到下确界的扫描，不断言极小扫描唯一。若 $s=0$，两式都回到式（153）。若 $s>0$，有
 
 $$
 L_+-L_-=\tfrac43vs-\tfrac{31}{15}s^2\ge\tfrac35s^2 .
 $$
 
-这是[相对符号的效应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRates.lean#L67)。只给两个速率的绝对值还缺一个二元选择。
+这是[相对符号的效应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRates.lean#L67)。只给两个速率的绝对值还缺一个二元选择。
 
 **证明安排。** 先对每张平分体积的曲面证明式（172）的下界。这要求同时控制面积、曲率和辅助映射带来的体积偏差。然后让两组相互垂直的扫描分别达到下界。第 51 节给出不必遍历所有曲面的读数方法。
 
@@ -3988,7 +3989,7 @@ $$
 \mathbb E[W_j\theta]=\tfrac\pi2\,\mathbb E W_j .
 $$
 
-对内侧示性函数的光滑逼近沿弧积分，积分速度的上界乘以这个长度矩。管状邻域的归一化梯度积分仍趋于 $2b/\pi$。由此得[加权端点不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/WeightedArc.lean#L68)
+对内侧示性函数的光滑逼近沿弧积分，积分速度的上界乘以这个长度矩。管状邻域的归一化梯度积分仍趋于 $2b/\pi$。由此得[加权端点不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/WeightedArc.lean#L68)
 
 $$
 \mathbb E\!\left[W_j\left|\frac{\phi(P)-\phi(Q)}2\right|\right]
@@ -4026,7 +4027,7 @@ $$
 
 所有项非负。只保留全取第一坐标的项，就得到式（177）。在 $j=0$ 时左端为零。证明没有关于分割面形状的先验假设。
 
-[独立乘积展开](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarMoment.lean#L52)在 Lean 中按幂次归纳。[高度矩界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Deficit.lean#L81)还使用式（176），而每个权重下的旋转平均是几何输入。若面积恰与赤道相同，则关于任意极轴，所有这些偶次矩在两侧都相等。
+[独立乘积展开](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarMoment.lean#L52)在 Lean 中按幂次归纳。[高度矩界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Deficit.lean#L81)还使用式（176），而每个权重下的旋转平均是几何输入。若面积恰与赤道相同，则关于任意极轴，所有这些偶次矩在两侧都相等。
 
 ---
 
@@ -4056,7 +4057,7 @@ a_1(z)=1-p+3(p+q)z-5qz^2 .
 \tag{180}
 $$
 
-此处 $a_1$ 是辅助映射的导数。[直接求导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L29)得 $dy/dx=a_1(z)$，且 $La_1=A+Cz-Dz^2$。反过来，从这个导数和端点条件积分，也得到式（180）。因此映射不是根据候选扫描的总能量拟合出来的。
+此处 $a_1$ 是辅助映射的导数。[直接求导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L29)得 $dy/dx=a_1(z)$，且 $La_1=A+Cz-Dz^2$。反过来，从这个导数和端点条件积分，也得到式（180）。因此映射不是根据候选扫描的总能量拟合出来的。
 
 由 $2s\le v$ 可知 $A\ge1$，$2D\le C\le3vs$。再用第 48.1 节的速率界得
 
@@ -4064,7 +4065,7 @@ $$
 1\le L\le2,\qquad 0\le q\le p\le1/1000,\qquad Lp\le vs .
 $$
 
-映射是奇函数，固定两个极点，且[导数始终为正](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L60)。这保证每个纬度恰有一个像和一个原像。
+映射是奇函数，固定两个极点，且[导数始终为正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/PolarProfile.lean#L60)。这保证每个纬度恰有一个像和一个原像。
 
 ---
 
@@ -4086,7 +4087,7 @@ $$
 H=h-2zq-zh^2,\qquad T=H(B+a_1).
 $$
 
-恒等式 $B-a_1=(1-z)H$ 将拉回度规写成 $B g-(T/B)\,dx\otimes dx$，不再有极点分母。对两条单位切向标尺取[格拉姆行列式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L32)，得到面积和体积因子
+恒等式 $B-a_1=(1-z)H$ 将拉回度规写成 $B g-(T/B)\,dx\otimes dx$，不再有极点分母。对两条单位切向标尺取[格拉姆行列式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L32)，得到面积和体积因子
 
 $$
 J_2^2=a_1^2+Tn^2,\qquad J_3=a_1\sqrt B .
@@ -4116,7 +4117,7 @@ $$
 LT\le Lp(B+a_1)\le6a_1vs\le2a_1g_1 .
 $$
 
-这条[系数界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L58)保证法向转动造成的面积增量能够由额外的曲率项补偿。将式（179）与式（182）代入得
+这条[系数界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L58)保证法向转动造成的面积增量能够由额外的曲率项补偿。将式（179）与式（182）代入得
 
 $$
 F_+^2-L^2J_2^2
@@ -4124,7 +4125,7 @@ F_+^2-L^2J_2^2
 \tag{184}
 $$
 
-因为两边被比较的量均非负，可以开方，得到[第二式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L76)。
+因为两边被比较的量均非负，可以开方，得到[第二式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/FaceBound.lean#L76)。
 
 当 $n=0$ 时，式（184）取等。原极轴落在一张大二球面所在的三维线性空间内时，该面处处满足这一条件。它正是转轴后扫描的中间面。
 
@@ -4158,14 +4159,14 @@ M_{jl}=\int\phi z^jU^l\,d\nu,\qquad
 M=\sup_{j,l\ge0}|M_{jl}|\le1 .
 $$
 
-由式（177），$|M_{j0}|\le d$。将式（185）乘以 $\phi z^jU^l$ 并积分，得[递推式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L38)
+由式（177），$|M_{j0}|\le d$。将式（185）乘以 $\phi z^jU^l$ 并积分，得[递推式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L38)
 
 $$
 M_{j,l+1}=\sum_{i=1}^4 c_i M_{j+i,l}-M_{j,l+2}/8 .
 \tag{186}
 $$
 
-右侧绝对值不超过 $3M/8$。故 $M\le\max(d,3M/8)$，从而 $M\le d$。这项[统一估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L58)没有交换级数与积分，也不用假定有限阶矩闭合。
+右侧绝对值不超过 $3M/8$。故 $M\le\max(d,3M/8)$，从而 $M\le d$。这项[统一估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/MixedMeans.lean#L58)没有交换级数与积分，也不用假定有限阶矩闭合。
 
 ---
 
@@ -4188,7 +4189,7 @@ $$
 \qquad+\tfrac34(p+q)M_{11}-\tfrac54 qM_{21} .
 $$
 
-五项系数的绝对值之和小于 $1/2$。由第 49.6 节的[混合矩界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeTilt.lean#L73)和式（152）在像区域的应用，
+五项系数的绝对值之和小于 $1/2$。由第 49.6 节的[混合矩界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeTilt.lean#L73)和式（152）在像区域的应用，
 
 $$
 |\delta|\le\tfrac12\sqrt{b-1},\qquad
@@ -4196,7 +4197,7 @@ b'\ge1-\delta^2\ge1-(b-1)/4 .
 \tag{188}
 $$
 
-这个[偏差界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeBias.lean#L52)在 $b=1$ 时给出零，正是式（165）的粗界未能利用的性质。
+这个[偏差界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/VolumeBias.lean#L52)在 $b=1$ 时给出零，正是式（165）的粗界未能利用的性质。
 
 **几何输入。** 对固定夹角的均匀旋转取平均，给出式（176）所需的方向矩。面积和体积换元应用于光滑双射 $\Psi$。Lean 以加权方向平均、光滑截断、管状区域和像区域的相应数据为输入，证明积分不等式和递推。连续流形上这些坐标与测度的构造仍由正文给出。
 
@@ -4224,7 +4225,7 @@ r b'-1\ge (r-1)\big[1-r(r+1)/4\big]\ge0 .
 \tag{190}
 $$
 
-于是 $\sqrt b I\ge L$，完成[分割面证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74)。这里式（172）的面积半径因子不可省略。它补偿了映射后可能出现的体积偏差。
+于是 $\sqrt b I\ge L$，完成[分割面证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74)。这里式（172）的面积半径因子不可省略。它补偿了映射后可能出现的体积偏差。
 
 在每条扫描上，内侧体积分数由零连续变到一。由介值定理至少有一张半体积曲面。取起点、此面和终点，式（84）至少给出此处正质量的两倍，故
 
@@ -4233,7 +4234,7 @@ E_{\sigma,k}\ge\frac{\rho}{G}L_k .
 \tag{191}
 $$
 
-进而可对全部扫描取下确界，得到定理 45 的[下界部分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CrossSections.lean#L63)。这里没有调用任何指定扫描的计算，也没有假设下确界可达。
+进而可对全部扫描取下确界，得到定理 45 的[下界部分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CrossSections.lean#L63)。这里没有调用任何指定扫描的计算，也没有假设下确界可达。
 
 ---
 
@@ -4262,7 +4263,7 @@ $$
 F_+=A+s[3v+3s-(2v-s)r^2]y^2-s^2r^2(3-r^2)y^4 .
 $$
 
-再使用两个矩，得到[转轴后的平均](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Rotated.lean#L59)
+再使用两个矩，得到[转轴后的平均](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Rotated.lean#L59)
 
 $$
 \overline F_+(r)=1+v^2-s^2-\left(\tfrac23vs+\tfrac4{15}s^2\right)r^2+\tfrac15s^2r^4 .
@@ -4294,7 +4295,7 @@ $$
 
 在 $0\le r\le1$ 上成立。参数 $\theta$ 从零变到 $\pi$，半径先增后减。质量在两端为零，总变差恰好是中间面质量的两倍。
 
-由[两条扫描的代价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L47)和式（191），两组扫描分别达到式（174）。**定理 45 得证。**
+由[两条扫描的代价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L47)和式（191），两组扫描分别达到式（174）。**定理 45 得证。**
 
 若扫描类只有原极轴的纬面，正支确值改为 $\rho[1+(v+s)^2]/G$，可直接对相应的纬面质量求导。选择扫描族本身是独立的物理规定。只有在事先允许转轴时，优化才有权使用式（193）。
 
@@ -4311,7 +4312,7 @@ E_*(0)-E_*(\pi)=\frac{3\epsilon^2}{5G}.
 \tag{196}
 $$
 
-**证明。** 两次访问都有 $\rho=1$、$v=2\epsilon$、$s=\epsilon$，相对符号相反。式（171）退化为式（158），因而所比较的曲面质量与第 47 节相同。代入式（173）与（174）即得[精确差值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68)。若只知道类中包含原极轴扫描，第一项仍只能使用[加强的下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L50)和式（102）的上界。
+**证明。** 两次访问都有 $\rho=1$、$v=2\epsilon$、$s=\epsilon$，相对符号相反。式（171）退化为式（158），因而所比较的曲面质量与第 47 节相同。代入式（173）与（174）即得[精确差值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68)。若只知道类中包含原极轴扫描，第一项仍只能使用[加强的下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L50)和式（102）的上界。
 
 同一对事件的固定扫描差、普遍下界和可达的优化差现在可以分清。图中的纵坐标扣除了两次共有的静止部分。
 
@@ -4333,7 +4334,7 @@ $$
 \tag{197}
 $$
 
-三角不等式给出下界。取两个真值的中点就能达到，见[两点最优误差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74)。这里允许针对已知的这对候选事件设计预测器，未承诺其对其他宇宙也有效。
+三角不等式给出下界。取两个真值的中点就能达到，见[两点最优误差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74)。这里允许针对已知的这对候选事件设计预测器，未承诺其对其他宇宙也有效。
 
 取 $\epsilon=1/200$、$G=1$。四个量为
 
@@ -4360,7 +4361,7 @@ x_r=\rho[r\alpha+(1-r)\beta]=V+\lambda\Sigma,\qquad
 \tag{198}
 $$
 
-由[方向范围](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L28)得到 $-2\le\lambda\le1$。反过来，对任意这样的值，在赤道取 $r=(1-\lambda)/3$ 即可实现。因此“固定方向”也包括任意预先指定的斜向。
+由[方向范围](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/RodSignal.lean#L28)得到 $-2\le\lambda\le1$。反过来，对任意这样的值，在赤道取 $r=(1-\lambda)/3$ 即可实现。因此“固定方向”也包括任意预先指定的斜向。
 
 选赤道上的同一地点。第一根标尺取 $r=1/3$，第二根取 $r=0$，则
 
@@ -4369,7 +4370,7 @@ x_{1/3}=V,\qquad x_0=V+\Sigma .
 \tag{199}
 $$
 
-第一根的[响应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L33)恰好等于三条主方向的平均。它不需要在宇宙的其他地方同时读取体积。第二根沿角向放置。由 $2s\le v$，这两个速率的绝对值为
+第一根的[响应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L33)恰好等于三条主方向的平均。它不需要在宇宙的其他地方同时读取体积。第二根沿角向放置。由 $2s\le v$，这两个速率的绝对值为
 
 $$
 v=|V|,\qquad p=|V+\Sigma|=v+ks .
@@ -4405,7 +4406,7 @@ E_*=\frac{\rho}{G}D(v,p)>0 .
 \tag{203}
 $$
 
-**证明。** 定理 38 推出所有设置共享同一正参照。由式（56），式（201）恢复式（200）的两个量。若 $s>0$，比较大小即可确定相对符号。将 $s=|p-v|$ 代入式（174）得到两个分支。[完整推导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50)同时包括膨胀、收缩和零速率。
+**证明。** 定理 38 推出所有设置共享同一正参照。由式（56），式（201）恢复式（200）的两个量。若 $s>0$，比较大小即可确定相对符号。将 $s=|p-v|$ 代入式（174）得到两个分支。[完整推导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50)同时包括膨胀、收缩和零速率。
 
 没有给读数仪器传递后期总能量、剪切符号或最优扫描方向。能从一个地点推断整体，是因为式（169）和圆访问已经限定空间中的速率场。离开这一族，局部数据不再具有这种代表性。
 
@@ -4445,7 +4446,7 @@ $$
 
 对整个区域成立的系数中，$41/18$ 最小。读数可以越过图 17 的折点。这里比较的量是 $GE_*/\rho$，故标定和半径相同时只需乘以 $\rho/G$ 即可换回能量误差。
 
-**证明。** 先设 $p\ge v$、$q\ge u$。若 $v+u=0$，两点均为原点。否则令 $y=(p+q)/(v+u)$，有 $1\le y\le3/2$。展开式（202）得[割线恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Secant.lean#L20)
+**证明。** 先设 $p\ge v$、$q\ge u$。若 $v+u=0$，两点均为原点。否则令 $y=(p+q)/(v+u)$，有 $1\le y\le3/2$。展开式（202）得[割线恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Secant.lean#L20)
 
 $$
 D(v,p)-D(u,q)=
@@ -4469,7 +4470,7 @@ m^2=(1-t)v^2+tu^2=(1-t)p^2+tq^2 .
 \tag{207}
 $$
 
-由第一式知 $m\le1/100$。到[交点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L21) $(m,m)$ 的两段平方坐标误差恰好是 $te$ 和 $(1-t)e$。在各段使用已经证得的估计，再用三角不等式。交换两点处理另一种顺序，便得到[全域上界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L64)。若直接在速率坐标中分段，两个最大误差未必相加为原误差。
+由第一式知 $m\le1/100$。到[交点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L21) $(m,m)$ 的两段平方坐标误差恰好是 $te$ 和 $(1-t)e$。在各段使用已经证得的估计，再用三角不等式。交换两点处理另一种顺序，便得到[全域上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L64)。若直接在速率坐标中分段，两个最大误差未必相加为原误差。
 
 例如由式（207）直接相减得 $m^2-v^2=t(u^2-v^2)$，另一坐标也具有相同系数。两个差的绝对值取较大者时，非负公共因子可以同时提出。
 
@@ -4481,7 +4482,7 @@ D(u,q)-D(v,p)=\tfrac{41}{18}e-\tfrac{169}{6}d^2 .
 \tag{208}
 $$
 
-当 $d$ 从正侧趋向零时，$d^2/e$ 趋向零。这证明了[最优性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35)。此处的最优范围是指定区域内的全部输入对。某条特定历史可能只实现其中一条曲线。
+当 $d$ 从正侧趋向零时，$d^2/e$ 趋向零。这证明了[最优性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35)。此处的最优范围是指定区域内的全部输入对。某条特定历史可能只实现其中一条曲线。
 
 ---
 
@@ -4503,7 +4504,7 @@ $$
 |x^2-y^2|=(1+x^2)(1+y^2)|g(x)-g(y)| .
 $$
 
-因 $(1+9/40000)^2<1001/1000$，结合式（205）得到[增益误差界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77)。这个略放宽的系数便于计算，未宣称最优。
+因 $(1+9/40000)^2<1001/1000$，结合式（205）得到[增益误差界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77)。这个略放宽的系数便于计算，未宣称最优。
 
 **如何使用。** 假设两套物理解均与观测相符，每个归一化增益同观测值之差至多为 $\eta$。则两套解之间 $\delta\le2\eta$。式（209）给出它们可能的总量间距上界。即使仪器给出的中心值在允许区域外，这个比较仍有效，前提是存在满足误差带的物理解。
 
@@ -4570,7 +4571,7 @@ $$
 | $2\pi$ | $1$ | $0$ | $2+\lambda$ | $0$ |
 | $3\pi$ | $-1$ | $0$ | $2-\lambda$ | $0$ |
 
-所有行都满足 $2|\Sigma|\le V\le1/100$。当 $\lambda=-2$ 时第三行的两个速率均为零。[四次求值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Visits.lean#L34)包括这一端点。共同周期只是特定解的性质，推导未使用连续时间平移对称性。
+所有行都满足 $2|\Sigma|\le V\le1/100$。当 $\lambda=-2$ 时第三行的两个速率均为零。[四次求值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Visits.lean#L34)包括这一端点。共同周期只是特定解的性质，推导未使用连续时间平移对称性。
 
 ---
 
@@ -4586,7 +4587,7 @@ $$
 \tag{214}
 $$
 
-例如 $|\ddot a|\le\epsilon(4\cdot5/2+4+3/4)$，$|\ddot f|\le\epsilon(3/2+1+1/4)$。用振幅限制得到[统一界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/UniformBands.lean#L38)
+例如 $|\ddot a|\le\epsilon(4\cdot5/2+4+3/4)$，$|\ddot f|\le\epsilon(3/2+1+1/4)$。用振幅限制得到[统一界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/UniformBands.lean#L38)
 
 $$
 \begin{aligned}
@@ -4598,7 +4599,7 @@ $$
 
 第 41.2 至 41.5 节的分量运算、极点消因子和应力估计只需要相应的导数关系与这些界。对每个固定的方向和振幅，按式（107）和（108）一次确定物质靶函数，再独立变分。恒等场和式（213）的度规满足爱因斯坦方程、物质欧拉方程和严格主能量条件。
 
-[分量检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71)覆盖整段历史。四次访问使用同一物质模型。不同方向的反例可使用不同的耦合函数。此构造没有证明某一指定的标准物质模型也有这些解。
+[分量检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71)覆盖整段历史。四次访问使用同一物质模型。不同方向的反例可使用不同的耦合函数。此构造没有证明某一指定的标准物质模型也有这些解。
 
 共同周期也不使所选总量恒定。它只保证隔一个完整周期的对应事件读数相同。下一节比较的是一个周期内部的四个时刻。
 
@@ -4613,7 +4614,7 @@ h=\frac{GE_*-1}{\epsilon^2}.
 \tag{216}
 $$
 
-把第 53.1 节的四行代入式（198）和定理 45。两组极轴扫描均可用时，[优化结果](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L40)如下。
+把第 53.1 节的四行代入式（198）和定理 45。两组极轴扫描均可用时，[优化结果](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L40)如下。
 
 | $t$ | $y$ | $h$ |
 | --- | --- | --- |
@@ -4622,7 +4623,7 @@ $$
 | $2\pi$ | $2+\lambda$ | $(2+\lambda)^2$ |
 | $3\pi$ | $2-\lambda$ | $(2-\lambda)^2$ |
 
-第 1 行与第 3 行、第 2 行与第 4 行分别给出[相同信号](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L60)。四行都有 $X=1$ 和 $R=\sin\chi$。即使读出完整空间形状和一个方向的速率，至少有一对访问无法区分而总量不同。
+第 1 行与第 3 行、第 2 行与第 4 行分别给出[相同信号](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/VisitTable.lean#L60)。四行都有 $X=1$ 和 $R=\sin\chi$。即使读出完整空间形状和一个方向的速率，至少有一对访问无法区分而总量不同。
 
 ![图 18　取最优方向时的四次访问。每个竖段的中点给出该读数的最优预测。](figures/visits.svg)
 
@@ -4651,13 +4652,13 @@ $$
 
 若 $\lambda\ge3/40$，第一项至少为 $(83/40)^2-8/5=4329/1600$。若 $\lambda\le3/40$，第二项至少为 $(77/40)^2-1=4329/1600$。其中一项可能为负，论证只使用达到下界的那一项。将其乘以 $\epsilon^2/(2G)$ 即得式（217）。
 
-[联合证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80)把同一解的场方程、能量条件、相同输入和严格正的误差下界连在一起。因此给标尺另附一个守恒信息总和仍无法补足遗漏的方向。
+[联合证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80)把同一解的场方程、能量条件、相同输入和严格正的误差下界连在一起。因此给标尺另附一个守恒信息总和仍无法补足遗漏的方向。
 
 ---
 
 ### 53.5　达到下界的方向
 
-取 $\lambda=3/40$。这可以在赤道选择 $r=37/120$ 实现。两个信号 $83\epsilon/40$ 和 $77\epsilon/40$ 不同。定义一个只使用原始速率的函数，在每个信号处返回对应两个真值的算术平均，在其余输入处任取值。由式（218），此时两个间距相同，故四个误差都等于式（217）的右端。结合[取等构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55)，
+取 $\lambda=3/40$。这可以在赤道选择 $r=37/120$ 实现。两个信号 $83\epsilon/40$ 和 $77\epsilon/40$ 不同。定义一个只使用原始速率的函数，在每个信号处返回对应两个真值的算术平均，在其余输入处任取值。由式（218），此时两个间距相同，故四个误差都等于式（217）的右端。结合[取等构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55)，
 
 $$
 \min_{-2\le\lambda\le1}\ \min_F\mathcal R_\lambda(F)
@@ -4720,7 +4721,7 @@ q=(\max\{x,0\})^{1/4},\quad f=-1-\tfrac87 xq^3,\quad V(x)=3f^2-8xq^2.
 \tag{220}
 $$
 
-场方程含有[连续的导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Potential.lean#L86) $V'(x)=-12fq^3-12q^2$。在零点，两项的差商极限可直接由幂次算出。$V'$ 在这里[不满足局部利普希茨条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Failure.lean#L19)，因为在 $x=u^4,\ u\downarrow0$ 时其主项是 $-12u^2$。
+场方程含有[连续的导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Potential.lean#L86) $V'(x)=-12fq^3-12q^2$。在零点，两项的差商极限可直接由幂次算出。$V'$ 在这里[不满足局部利普希茨条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Failure.lean#L19)，因为在 $x=u^4,\ u\downarrow0$ 时其主项是 $-12u^2$。
 
 密度与压强分别为 $\rho=y^2/2+V$ 和 $p=y^2/2-V$。对 $x\ge0$，乘开得
 
@@ -4730,7 +4731,7 @@ V-\tfrac{13}7=\tfrac{192}{49}q^{14}+
 \tag{221}
 $$
 
-另一侧 $V=3$。故所有均匀初值都满足[主导能量条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Torus.lean#L28) $\rho\ge |p|$。分叉并不依赖负密度、开边界或随时间切换的外源。这个能量条件只是检验反例的性质，后面的称序证明不用它。
+另一侧 $V=3$。故所有均匀初值都满足[主导能量条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Torus.lean#L28) $\rho\ge |p|$。分叉并不依赖负密度、开边界或随时间切换的外源。这个能量条件只是检验反例的性质，后面的称序证明不用它。
 
 ### 56.1　等待时间是解的参数
 
@@ -4748,7 +4749,7 @@ $$
 \tag{223}
 $$
 
-**核对。** 在解上 $q=u,\ f=H$，所以 $y^2/2$ 恰与势的最后一项抵消。再用 $\dot H=-8u^6$ 和 $\dot y=12u^2$ 得后两式。拼接处只对 $u$ 的二次以上幂求导，左右导数重合。[标量方程与约束](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Torus.lean#L46)以及[迹反演的全部十六个里奇分量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L28)均通过验证。
+**核对。** 在解上 $q=u,\ f=H$，所以 $y^2/2$ 恰与势的最后一项抵消。再用 $\dot H=-8u^6$ 和 $\dot y=12u^2$ 得后两式。拼接处只对 $u$ 的二次以上幂求导，左右导数重合。[标量方程与约束](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Torus.lean#L46)以及[迹反演的全部十六个里奇分量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L28)均通过验证。
 
 取 $b<c$。对 $t\le b$，两解的完整均匀初值 $(a,H,\phi,y)$ 都是 $(e^{-t},-1,0,0)$。到 $t=c$ 时，空间体积、伸缩率和场值都不同。固定早期的同一钟面后，这些差异可用固有时间间隔和物理读数指认。参数 $b$ 从未进入作用的势或方程。
 
@@ -4758,7 +4759,7 @@ $$
 
 **定理 52（相同过去的障碍）。** 允许仪器任取设置，读入直至当前的全部记录。若两记录相同则两项之和为零，不同则严格为正。对式（223）的两支，这样的和不可能在所有时刻相等。
 
-**证明。** 两记录先相同后不同，直接代入[这两个要求](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/NoGo.lean#L26)即可。对式（53）的点制备可得[更强的数值结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38)。若 $s\le b<c$，任意方向与偏置均给出
+**证明。** 两记录先相同后不同，直接代入[这两个要求](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/NoGo.lean#L26)即可。对式（53）的点制备可得[更强的数值结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38)。若 $s\le b<c$，任意方向与偏置均给出
 
 $$
 S_s+O_s=0,\qquad S_c+O_c=1/2.
@@ -4811,7 +4812,7 @@ $$
 \tag{227}
 $$
 
-该式要求对窗内一切子区间成立。零输入与相应的逐点导数界由[双向中值估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Locality.lean#L41)给出此式。稍后还会从式（225）直接导出它。
+该式要求对窗内一切子区间成立。零输入与相应的逐点导数界由[双向中值估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Locality.lean#L41)给出此式。稍后还会从式（225）直接导出它。
 
 定义 $B_n(s)$ 为对所有 $k,i$ 都有 $|d_{ki}(s)|\le 2^{k-n}$。由于归一化，只需对 $k<n$ 控制误差。置 $\delta_n=1/(4w_n)$。
 
@@ -4839,11 +4840,11 @@ $$
 \tag{230}
 $$
 
-在 $k\ge n$ 时单位界已足够。故可在同一区间反复[减半余项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Threshold.lean#L77)。令余项趋零，得到 $B_n(t)$。把区间按所需时长[分段](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L33)，从大层号往下使用这个结论就证明了式（228）。没有交换无限次求导与求和。
+在 $k\ge n$ 时单位界已足够。故可在同一区间反复[减半余项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Threshold.lean#L77)。令余项趋零，得到 $B_n(t)$。把区间按所需时长[分段](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L33)，从大层号往下使用这个结论就证明了式（228）。没有交换无限次求导与求和。
 
 线性上界下，从 $n$ 到 $2n-1$ 的每项至少是 $1/(8Cn)$。每个倍增区段贡献至少 $1/(8C)$，反复使用便得式（229）。
 
-**严格结论。** 若初始差异全为零，对任意 $n$ 都能用式（226）找到覆盖给定时距的有限 $m$。故 $B_n(t)$ 对每个 $n$ 都成立。固定 $k$ 再令 $n$ 趋于无穷，得[全部差异为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L73)。同一证明对过去和未来都适用。
+**严格结论。** 若初始差异全为零，对任意 $n$ 都能用式（226）找到覆盖给定时距的有限 $m$。故 $B_n(t)$ 对每个 $n$ 都成立。固定 $k$ 再令 $n$ 趋于无穷，得[全部差异为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L73)。同一证明对过去和未来都适用。
 
 ---
 
@@ -4865,7 +4866,7 @@ $$
 \tag{231}
 $$
 
-先对有限和用三角不等式，再取范数极限。对向量曲线使用中值界即得式（227），无须在零点对范数求导。初始商为零，故[始终为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Subspace.lean#L47)。
+先对有限和用三角不等式，再取范数极限。对向量曲线使用中值界即得式（227），无须在零点对范数求导。初始商为零，故[始终为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Subspace.lean#L47)。
 
 ### 57.5　无限层次的反例
 
@@ -4876,13 +4877,13 @@ x_n=\tfrac12 w_n(t-T_{n+1}),\quad d_n=r(x_n),\quad a_n=\tfrac12w_n r'(x_n).
 \tag{232}
 $$
 
-在 $a_n\ne0$ 的时段，$d_{n+1}=1$。因此 $\dot d_n=a_n(t)d_{n+1}$，且 $0\le a_n\le w_n$。全零解和这个非零解服从[同一组齐次方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cascade.lean#L76)。在零时刻所有分量为零，到 $T_0$ 时第零层为一。
+在 $a_n\ne0$ 的时段，$d_{n+1}=1$。因此 $\dot d_n=a_n(t)d_{n+1}$，且 $0\le a_n\le w_n$。全零解和这个非零解服从[同一组齐次方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cascade.lean#L76)。在零时刻所有分量为零，到 $T_0$ 时第零层为一。
 
 ![图 20　左图为几何级数例子的上升段。右图比较两组耦合界所需的累计时间。](figures/directional-cascade.svg)
 
 *图 20　左图为几何级数例子的上升段。右图比较两组耦合界所需的累计时间。*
 
-将 $d_n$ 乘以 $\mathbb C^2$ 中的投影 $(0,1)$。初值都在两坐标相等的子代数内，后来[离开它](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Binary.lean#L55)。乙、丙均失败。阈值针对该类的统一保证。某个具体系统可以有更好的界，或受其他约束而唯一。
+将 $d_n$ 乘以 $\mathbb C^2$ 中的投影 $(0,1)$。初值都在两坐标相等的子代数内，后来[离开它](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Binary.lean#L55)。乙、丙均失败。阈值针对该类的统一保证。某个具体系统可以有更好的界，或受其他约束而唯一。
 
 ---
 
@@ -4900,11 +4901,11 @@ p\circ j_s=q\circ j_s\ \Longrightarrow\ p=q.
 \tag{233}
 $$
 
-**证明。** 对固定 $s$，用定理 54 的丙，取闭子代数为左边的闭包。每个时刻的每个场都落在其中，故[生成条件给出第一式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L44)。对全体态，正性与归一性推出自伴读数满足 $|p(X)|\le\|X\|$。用 $X+X^*$ 对称化逼近列，得到[第二式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ClosedRange.lean#L53)。这里态的相等按全部自伴检验判定。
+**证明。** 对固定 $s$，用定理 54 的丙，取闭子代数为左边的闭包。每个时刻的每个场都落在其中，故[生成条件给出第一式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L44)。对全体态，正性与归一性推出自伴读数满足 $|p(X)|\le\|X\|$。用 $X+X^*$ 对称化逼近列，得到[第二式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ClosedRange.lean#L53)。这里态的相等按全部自伴检验判定。
 
 ### 58.2　哪些信息真的由隔离传递
 
-历史包含多时刻乘积。若只知每个时刻的单点均值相同，两个联合分布仍可能不同。式（233）把每个有序乘积都放入同一个切片闭包。它没有假定这些乘积的期望已在切片上测出。这与代数量子场论的时间切片条件 [39] 有关。这里切片生成性是一个有条件的结论。
+历史包含多时刻乘积。若只知每个时刻的单点均值相同，两个联合分布仍可能不同。式（233）把每个有序乘积都放入同一个切片闭包。它没有假定这些乘积的期望已在切片上测出。这与代数量子场论的时间切片条件 [31,39] 有关。这里切片生成性是一个有条件的结论。
 
 由定理 35 的全态判据，任取两制备 $p,q$ 与钟面 $s,t$，
 
@@ -4913,7 +4914,7 @@ I_s(p,q)=I_{\mathrm{h}}(p,q)=I_t(p,q).
 \tag{234}
 $$
 
-这一步传递的是式（53）的[最优增益](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L62)。它没有规定某个具体实验的两项如何分配，也没有把信息单位换算为焦耳。区别两制备的历史检验存在时，[所保存的参照严格为正](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L60)。若两制备相同，零和同样守恒，却不能用作除数。
+这一步传递的是式（53）的[最优增益](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L62)。它没有规定某个具体实验的两项如何分配，也没有把信息单位换算为焦耳。区别两制备的历史检验存在时，[所保存的参照严格为正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L60)。若两制备相同，零和同样守恒，却不能用作除数。
 
 **独立性检查。** 无外界输入、内耦合界和场表的完整性承担不同任务。若把一个未列出的独立二值系统附在历史上，式（225）可原样保持，生成条件却会失效。若容许分叉，式（224）直接否定式（234）。两种失败均可在引入引力质量之前发现。
 
@@ -4931,7 +4932,7 @@ $$
 
 **定理 56（局部量子系统）。** 若式（235）对每层的所有读数在每个窗内有公共 $C>0$，满足第 58.1 节的运动学且外部输入为零，则式（233）与（234）成立。
 
-**证明。** $\|X\|\le1$ 时，$\|i[H_\alpha,X]\|\le2\|H_\alpha\|$。非零项除以此上界便是下一层中的一个元素。零项可以略去。这给出[式（225）](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Commutator.lean#L50)，再用[线性界的发散性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Stability.lean#L56)和定理 55。
+**证明。** $\|X\|\le1$ 时，$\|i[H_\alpha,X]\|\le2\|H_\alpha\|$。非零项除以此上界便是下一层中的一个元素。零项可以略去。这给出[式（225）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Commutator.lean#L50)，再用[线性界的发散性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Stability.lean#L56)和定理 55。
 
 例如有界度图上，每步至多多接触一个格点的双体作用，可按支撑点数分层。每点接触数和局部范数有共同界即可。与局域传播速度估计 [40] 不同，这里估计的是从高阶数据传入低阶读数的误差。无须全空间哈密顿量求和收敛。
 
@@ -4949,9 +4950,9 @@ $$
 \tag{236}
 $$
 
-每项长度至多 $m+1$，合计系数不超过 $mC$。由此[建立逐层响应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Quadratic.lean#L33)，用定理 54 即可。起点乘积属于同一闭子代数，终点取一次项并撤销缩放。每个时间窗可重新归一。
+每项长度至多 $m+1$，合计系数不超过 $mC$。由此[建立逐层响应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Quadratic.lean#L33)，用定理 54 即可。起点乘积属于同一闭子代数，终点取一次项并撤销缩放。每个时间窗可重新归一。
 
-下文四个引力变量的实方程具有这个形式。[按指定次序相乘的算符模型](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/EinsteinModel.lean#L48)也满足结论。这个推广只研究代数动力学。它没有给出量子引力的约束代数或物理态空间。
+下文四个引力变量的实方程具有这个形式。[按指定次序相乘的算符模型](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/EinsteinModel.lean#L48)也满足结论。这个推广只研究代数动力学。它没有给出量子引力的约束代数或物理态空间。
 
 ---
 
@@ -4965,13 +4966,13 @@ $$
 \tag{237}
 $$
 
-**推导。** 有限窗内每一时刻连接 $x,y$ 的线段的并是紧集，因为它是两个紧区间乘积的连续像。$DF$ 与时钟因子在所需集合上有界。逐段用中值估计即得最后一式。把差向量缩到单位球，每层重复同一个范数，取常数耦合界。由式（227）的证明，[一点相同便处处相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cauchy.lean#L20)。此处甚至允许相同的已知外源。孤立时取零。
+**推导。** 有限窗内每一时刻连接 $x,y$ 的线段的并是紧集，因为它是两个紧区间乘积的连续像。$DF$ 与时钟因子在所需集合上有界。逐段用中值估计即得最后一式。把差向量缩到单位球，每层重复同一个范数，取常数耦合界。由式（227）的证明，[一点相同便处处相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cauchy.lean#L20)。此处甚至允许相同的已知外源。孤立时取零。
 
 **定理 58（从轨道到制备）。** 令 $\Omega$ 为不同物理历史组成的标准博雷尔空间。若切片映射 $f_s$ 可测、单射，取值空间有可数分离族，则对任意概率律 $p,q$ 成立式（234），且两概率律不同时共同增益为正。
 
 ### 58.6　概率反演与正参照
 
-**证明。** 由可测嵌入定理 [38]，$f_s$ 到其像有[可测逆](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L31)。将概率律推到像上，再推回，恰得
+**证明。** 由可测嵌入定理 [38]，$f_s$ 到其像有[可测逆](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L31)。将概率律推到像上，再推回，恰得
 
 $$
 (f_s^{-1})_*(f_s)_*p=p,\qquad
@@ -4979,9 +4980,9 @@ $$
 \tag{238}
 $$
 
-通过两次复合，全部有界可测预测函数在两端一一对应。两制备下的一次矩、二次矩和增益上确界均相同。Lean 在实际像空间构造了[这种实验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L66)。
+通过两次复合，全部有界可测预测函数在两端一一对应。两制备下的一次矩、二次矩和增益上确界均相同。Lean 在实际像空间构造了[这种实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L66)。
 
-若两测度不同，取概率不同的可测事件 $B$。信号读数取 $2\mathbf{1}_B-1$，其平方恒为一。把它乘以两概率之差并在对照臂用零，代入式（53）得[直接下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/EventTest.lean#L50)
+若两测度不同，取概率不同的可测事件 $B$。信号读数取 $2\mathbf{1}_B-1$，其平方恒为一。把它乘以两概率之差并在对照臂用零，代入式（53）得[直接下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/EventTest.lean#L50)
 
 $$
 I_{\mathrm{h}}(p,q)\ge \tfrac12[p(B)-q(B)]^2>0.
@@ -5005,7 +5006,7 @@ d^\top Kd=\frac R N\,\partial_t\log\ell_d .
 \tag{240}
 $$
 
-末式对当下单位方向 $d$ 成立。由 $2\ell_d\dot\ell_d=\dot h(d,d)$ [直接得到](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L92)。这样规定的 $K$ 无量纲，膨胀取正。采用其他坐标时应先扣除标记漂移造成的度规变化。
+末式对当下单位方向 $d$ 成立。由 $2\ell_d\dot\ell_d=\dot h(d,d)$ [直接得到](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L92)。这样规定的 $K$ 无量纲，膨胀取正。采用其他坐标时应先扣除标记漂移造成的度规变化。
 
 $$
 \theta=\tfrac13\operatorname{tr}K,\qquad
@@ -5029,7 +5030,7 @@ $$
 
 *图 21　六条直线给出六个带标记的伸缩率。反转标尺两端不改变二次型。*
 
-因为 $p+q=1,\ pq=g^2=1/5$，每个向量均为单位向量，任意两条不同直线的夹角余弦的绝对值均为 $g$。式（242）由[二次型展开](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L77)和[实际标尺的读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)得到。这一构形与球面设计 [41] 有关。下面的系数和反演均可直接核算。
+因为 $p+q=1,\ pq=g^2=1/5$，每个向量均为单位向量，任意两条不同直线的夹角余弦的绝对值均为 $g$。式（242）由[二次型展开](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L77)和[实际标尺的读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)得到。这一构形与球面设计 [41] 有关。下面的系数和反演均可直接核算。
 
 ---
 
@@ -5052,9 +5053,9 @@ K_{12}=\tfrac{5g}4(x_{12}^+-x_{12}^-).
 \tag{244}
 $$
 
-其余分量循环替换。代回即得[左逆](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L97)与[右逆](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L103)。这个线性步骤甚至适用于任意实向量空间中的分量。对实数分量，先对每对平方求和，交叉项消去，再用 $p^2+q^2=3/5$，即得式（243）。
+其余分量循环替换。代回即得[左逆](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L97)与[右逆](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Icosahedron.lean#L103)。这个线性步骤甚至适用于任意实向量空间中的分量。对实数分量，先对每对平方求和，交叉项消去，再用 $p^2+q^2=3/5$，即得式（243）。
 
-对正交变换，迹与平方的迹不变，故[均方不变](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Objectivity.lean#L32)。各个带标记的分量仍能分辨方向。均方的客观性与方向的可恢复性可以同时成立。
+对正交变换，迹与平方的迹不变，故[均方不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Objectivity.lean#L32)。各个带标记的分量仍能分辨方向。均方的客观性与方向的可恢复性可以同时成立。
 
 ### 59.4　为什么选这六条线
 
@@ -5074,7 +5075,7 @@ $$
 \tag{246}
 $$
 
-五个平方范数按上式加权的和为 $30$，故 $30a\le4$。式（243）及 $\|K\|_F^2=3\theta^2+\|\sigma\|_F^2$ 给出[取等设计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TightFrame.lean#L32)。这项最优性比较线性方向测量。下一节还要计算增益读数引入的误差。
+五个平方范数按上式加权的和为 $30$，故 $30a\le4$。式（243）及 $\|K\|_F^2=3\theta^2+\|\sigma\|_F^2$ 给出[取等设计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TightFrame.lean#L32)。这项最优性比较线性方向测量。下一节还要计算增益读数引入的误差。
 
 ---
 
@@ -5084,7 +5085,7 @@ $$
 
 沿用式（53）的信号臂与对照臂。对照臂等概率抽取六个方向之一，把该臂的读数 $B$ 乘以 $x_j-c_j$。偏置 $c$ 由装置预设。两臂使用同一对制备。预测函数须在抽取方向之前选好，方向抽样与被评分的标签和制备独立。
 
-令 $Q_{\mathrm{p}}$ 为汇总制备下的预测二次代价。由二次齐次性，[实际的平均代价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L27)为
+令 $Q_{\mathrm{p}}$ 为汇总制备下的预测二次代价。由二次齐次性，[实际的平均代价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L27)为
 
 $$
 \tfrac16\sum_j Q_{\mathrm{p}}((x_j-c_j)B)=D_c Q_{\mathrm{p}}(B),
@@ -5115,9 +5116,9 @@ $$
 
 在定理 55 的条件下，不同时间与不同设置的和都等于同一历史增益。对全体态要求相对历史的这个等式，恰等价于切片可辨识性。
 
-**证明。** 令对照坐标变为 $\sqrt{D_c}B$，用式（55）的残差实验求[两次优化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L34)。即使 $D_c=0$，在信号臂自由选取、在对照臂置零仍可达到同一上确界。跨时结论用式（234），逆向结论用[定理 35 的判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L49)。
+**证明。** 令对照坐标变为 $\sqrt{D_c}B$，用式（55）的残差实验求[两次优化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L34)。即使 $D_c=0$，在信号臂自由选取、在对照臂置零仍可达到同一上确界。跨时结论用式（234），逆向结论用[定理 35 的判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L49)。
 
-当参照为正时，[零偏置的有序增益为零恰当且仅当张量为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L47)。这是瞬时静止判据。结论与宇宙的热力学熵无关。历史实验也未宣称存在脱离制备选择的唯一信息数值。
+当参照为正时，[零偏置的有序增益为零恰当且仅当张量为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L47)。这是瞬时静止判据。结论与宇宙的热力学熵无关。历史实验也未宣称存在脱离制备选择的唯一信息数值。
 
 ---
 
@@ -5132,9 +5133,9 @@ D_c=i/S_{t,c}-1,\qquad x_j=\frac{1+6(D_0-D_{e_j})}{2}.
 \tag{250}
 $$
 
-**证明。** 由[跨时传递](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L56)，$I_t=i$。减去两个平方距离，交叉项保留所求的带符号分量。式（244）给出[全部张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L66)。
+**证明。** 由[跨时传递](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L56)，$I_t=i$。减去两个平方距离，交叉项保留所求的带符号分量。式（244）给出[全部张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L66)。
 
-若至多六个偏置，取其中一个为基点 $b$，其余与它的差至多张成五维。选一个非零正交向量 $v$。两点 $b+v,b-v$ 到所有偏置的距离相同。由式（244）的满射性，两者都是[不同的可行张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L70)，连同时传送两项也分不开。
+若至多六个偏置，取其中一个为基点 $b$，其余与它的差至多张成五维。选一个非零正交向量 $v$。两点 $b+v,b-v$ 到所有偏置的距离相同。由式（244）的满射性，两者都是[不同的可行张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L70)，连同时传送两项也分不开。
 
 这里计数的是同一装置的偏置组数。题目若只求一个特定平面上的行列式，或事先知道两个特征值相同，最小组数可以改变。
 
@@ -5142,21 +5143,21 @@ $$
 
 **定理 63（无参照时的第八组）。** 若 $I_t>0$ 未知且只收到对称增益，普遍恢复实张量所需的预设偏置恰为八组。七组任取也不行。
 
-**充分性。** 对式（250）增加 $-e_1$。三个倒数的二阶差消去所有张量分量，得到[现场参照](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L93)
+**充分性。** 对式（250）增加 $-e_1$。三个倒数的二阶差消去所有张量分量，得到[现场参照](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L93)
 
 $$
 I_t^{-1}=3\left(\frac1{S_{t,e_1}}+\frac1{S_{t,-e_1}}-\frac2{S_{t,0}}\right).
 \tag{251}
 $$
 
-**必要性。** 若七个偏置在一个仿射超平面内，沿用反射。否则相减所得的六个线性方程有唯一解，给出[外接球心](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Reflection.lean#L19) $o$。设 $Q(o-c)=r$ 对所有这些偏置成立。选 $Q(z)=(1+r)/2$。在 $x=o+z,\ y=o+2z$ 上逐项展开得
+**必要性。** 若七个偏置在一个仿射超平面内，沿用反射。否则相减所得的六个线性方程有唯一解，给出[外接球心](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Reflection.lean#L19) $o$。设 $Q(o-c)=r$ 对所有这些偏置成立。选 $Q(z)=(1+r)/2$。在 $x=o+z,\ y=o+2z$ 上逐项展开得
 
 $$
 1+Q(y-c)=2[1+Q(x-c)].
 \tag{252}
 $$
 
-分别取 $I_t=1/4,1/2$，七个对称增益全相同。两种参照都能在[四点制备](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L25)中实现。于是一个过去的守恒和恰好替代一个当前设置。若能同时取得当前的两项，相加也能获得参照。
+分别取 $I_t=1/4,1/2$，七个对称增益全相同。两种参照都能在[四点制备](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L25)中实现。于是一个过去的守恒和恰好替代一个当前设置。若能同时取得当前的两项，相加也能获得参照。
 
 ---
 
@@ -5169,7 +5170,7 @@ $$
 \tag{253}
 $$
 
-**证明。** 记零偏置处之差为 $a$，两次恢复的方向读数之差为 $v_j$，和为 $s$。由 $|v_j-3a|\le3\varepsilon$ 及[逆映射的范数公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TightFrame.lean#L44)，
+**证明。** 记零偏置处之差为 $a$，两次恢复的方向读数之差为 $v_j$，和为 $s$。由 $|v_j-3a|\le3\varepsilon$ 及[逆映射的范数公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TightFrame.lean#L44)，
 
 $$
 \|K-K'\|_F^2=\tfrac54\sum_j v_j^2-\tfrac18s^2
@@ -5177,7 +5178,7 @@ $$
 \tag{254}
 $$
 
-由 $a^2\le\varepsilon^2$ 得结论。取两组真实方向数据，前五个分量分别为 $1/10\pm3\varepsilon$，第六个都为零。零偏置之差为 $\varepsilon$，各单位偏置之差均为其正负值，且 $s=30a$。这给出[精确取等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L53)。
+由 $a^2\le\varepsilon^2$ 得结论。取两组真实方向数据，前五个分量分别为 $1/10\pm3\varepsilon$，第六个都为零。零偏置之差为 $\varepsilon$，各单位偏置之差均为其正负值，且 $s=30a$。这给出[精确取等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L53)。
 
 该常数针对换算后的数据。原始增益接近零时取倒数会放大误差。若没有增益下限，不能把同一常数套在原始测量上。
 
@@ -5193,9 +5194,9 @@ $$
 
 **定理 65（平均读数的歧义与消除）。** 在前两次访问中，若参照相同，零偏置的称与序逐项相同，而优化总量不同。在定理 45 的扫描及几何条件下，赤道处七个偏置的对称增益与正参照可恢复同一历史中四次访问的优化总量。
 
-**证明。** 在一般纬度将 $s$ 换成 $s\sin^2\chi$，即可核对[每一方向的真实标尺](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L24)。前两次的平均速率相同，剪切反号，所以每个纬度上[零偏置的两项都相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L54)。式（249）只保留剪切的平方。
+**证明。** 在一般纬度将 $s$ 换成 $s\sin^2\chi$，即可核对[每一方向的真实标尺](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L24)。前两次的平均速率相同，剪切反号，所以每个纬度上[零偏置的两项都相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L54)。式（249）只保留剪切的平方。
 
-用式（250）取回带符号的 $K$。在赤道读取 $\theta,K_{11}$，代入式（203）的双标尺规则。[四次均吻合](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L72)，且第一次严格大于第二次。此例说明有剪切灵敏度的标量仍会遗漏方向。针对这个受限族，双标尺规则本身更省读数。
+用式（250）取回带符号的 $K$。在赤道读取 $\theta,K_{11}$，代入式（203）的双标尺规则。[四次均吻合](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L72)，且第一次严格大于第二次。此例说明有剪切灵敏度的标量仍会遗漏方向。针对这个受限族，双标尺规则本身更省读数。
 
 ---
 
@@ -5217,9 +5218,9 @@ d_\nu(K)=\theta^2-\theta\,\nu^\top\sigma\nu
 \tag{257}
 $$
 
-**证明。** 展开两个向量的二次型之积再减混合项的平方，得到对 $u\times v$ 的[余因子二次型](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L44)。由于 $u\times v=\pm\nu$，方向符号消去。把 $K=\theta\mathbf{1}+\sigma$ 代入并用无迹性，得到[第二式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L56)。两步都是多项式恒等式，不要求可逆。
+**证明。** 展开两个向量的二次型之积再减混合项的平方，得到对 $u\times v$ 的[余因子二次型](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L44)。由于 $u\times v=\pm\nu$，方向符号消去。把 $K=\theta\mathbf{1}+\sigma$ 代入并用无迹性，得到[第二式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L56)。两步都是多项式恒等式，不要求可逆。
 
-在主轴标架中设 $K$ 的特征值为 $r_1,r_2,r_3$，则[方向权重](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L50)为
+在主轴标架中设 $K$ 的特征值为 $r_1,r_2,r_3$，则[方向权重](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cofactor.lean#L50)为
 
 $$
 d_\nu(K)=\nu_1^2r_2r_3+\nu_2^2r_3r_1+\nu_3^2r_1r_2.
@@ -5238,7 +5239,7 @@ m(S,t)=\frac R{2G}\left\langle k-\det Z+d_\nu(K)\right\rangle_A
 \tag{259}
 $$
 
-第一式由[标尺和标定试验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Screen.lean#L52)合成，第二式用第 38.3 节的高斯方程。即使物质张量为零，时空截面曲率 $\mathcal K$ 也可能非零。该质量包含引力贡献。它没有把一个坐标依赖的引力密度逐点加到物质密度上。
+第一式由[标尺和标定试验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Screen.lean#L52)合成，第二式用第 38.3 节的高斯方程。即使物质张量为零，时空截面曲率 $\mathcal K$ 也可能非零。该质量包含引力贡献。它没有把一个坐标依赖的引力密度逐点加到物质密度上。
 
 这里既不用正则生成元，也不对作用量求时间边界变分。任何保持度规、标记、实验和方程不变的端点项都不改变式（259）。这解决的是该读数规则的端点不变性。整体规则的选择将在闭宇宙中留下可算的差异。
 
@@ -5262,16 +5263,16 @@ $$
 
 **第一步，历史。** 定理 55 从内耦合和零输入推出可辨识性。定理 61 使早期参照可用于以后每个方向实验。可分辨的制备保证它为正。这些证明没有使用曲率响应。
 
-**第二步，局部。** 对每条标记向量，按式（240）求长度对数导数。由[六个物理方向](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)得到式（242），对这些读数产生的对称增益使用式（250）。复原的 $K$ 的切向限制就是 $Y$。因而三条路径逐面相等，
+**第二步，局部。** 对每条标记向量，按式（240）求长度对数导数。由[六个物理方向](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)得到式（242），对这些读数产生的对称增益使用式（250）。复原的 $K$ 的切向限制就是 $Y$。因而三条路径逐面相等，
 
 $$
 m_w^{\mathrm{gains}}(l,t)=m_w^{\mathrm{rods}}(l,t)=m_w^{\mathrm{cal}}(l,t).
 \tag{261}
 $$
 
-**第三步，空间静止。** 所有标记向量的长度在整个考察时域固定，包括每个曲面的邻域。由极化恢复双线性度规，故面积测度、$R,k,Z$ 固定。时间导数为零给出[整个张量为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L36)。即使钟速随时空改变也一样。若仅一瞬导数为零，不能推出这些跨时等式。
+**第三步，空间静止。** 所有标记向量的长度在整个考察时域固定，包括每个曲面的邻域。由极化恢复双线性度规，故面积测度、$R,k,Z$ 固定。时间导数为零给出[整个张量为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L36)。即使钟速随时空改变也一样。若仅一瞬导数为零，不能推出这些跨时等式。
 
-**第四步，整体。** 每面质量相同，故同一扫描的所有有限分割和相同。先取上确界再在同一类上取下确界即得[严格守恒](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L74)。若已有全套度规，第三步也能直接证明几何总量固定。称序守恒的额外作用在第二步的远端反演中。
+**第四步，整体。** 每面质量相同，故同一扫描的所有有限分割和相同。先取上确界再在同一类上取下确界即得[严格守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L74)。若已有全套度规，第三步也能直接证明几何总量固定。称序守恒的额外作用在第二步的远端反演中。
 
 ---
 
@@ -5288,7 +5289,7 @@ $$
 
 若主轴转动，应直接微分材料度规，用式（257）。只微分三个瞬时特征值会遗漏主轴的运动。曲率与面积还依赖尺度的空间分布，因而式（262）通常无法化为体积的一元函数。
 
-令 $\Delta=\sup_w\operatorname{Var}_J[m_w(\cdot,t)-m_w(\cdot,u)]$。对各条扫描用变差三角不等式，再取下确界，得到[双向界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L63)
+令 $\Delta=\sup_w\operatorname{Var}_J[m_w(\cdot,t)-m_w(\cdot,u)]$。对各条扫描用变差三角不等式，再取下确界，得到[双向界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L63)
 
 $$
 E_{\mathcal W}(t)\le E_{\mathcal W}(u)+\Delta,\qquad
@@ -5316,14 +5317,14 @@ q(Y)=\tfrac16\sum_{i=1}^6 m(Y_i).
 \tag{264}
 $$
 
-令 $K$ 的六个独立分量为自伴算符，按式（242）取实线性组合 $Y$。每个副本只测一个指定组合。把式（247）的系数换成 $q(Y)$，用完全相同的两个优化定义信息。由[优化公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L25)仍有
+令 $K$ 的六个独立分量为自伴算符，按式（242）取实线性组合 $Y$。每个副本只测一个指定组合。把式（247）的系数换成 $q(Y)$，用完全相同的两个优化定义信息。由[优化公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L25)仍有
 
 $$
 S=\frac I{1+q(Y)},\quad O=\frac{Iq(Y)}{1+q(Y)},\quad S+O=I.
 \tag{265}
 $$
 
-仍定义算符均值 $\theta$ 和无迹部分 $\sigma$。由[算符平方的极化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumFrame.lean#L69)得到
+仍定义算符均值 $\theta$ 和无迹部分 $\sigma$。由[算符平方的极化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumFrame.lean#L69)得到
 
 $$
 q(Y)=m(\theta)+\tfrac2{15}\left(\sum_i m(\sigma_{ii})
@@ -5354,7 +5355,7 @@ K_2=\operatorname{diag}(A,C,A),\qquad (d_1,d_2)=(1,0).
 \tag{268}
 $$
 
-各方向均值为零，故偏置仅[增加均方偏置](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Offsets.lean#L40) $Q(c)$。两个未偏置的均方都为 $11/15$。因而[全部偏置曲线相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Pauli.lean#L75)，指定平面上的结果却不同。
+各方向均值为零，故偏置仅[增加均方偏置](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Offsets.lean#L40) $Q(c)$。两个未偏置的均方都为 $11/15$。因而[全部偏置曲线相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Pauli.lean#L75)，指定平面上的结果却不同。
 
 ---
 
@@ -5374,7 +5375,7 @@ $$
 
 *图 22　相同的偏置曲线对应一整段曲率读数。中点到端点的距离给出最坏误差。*
 
-**上界。** 将式（266）按指定平面[重排成非负项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Interval.lean#L25)，得到
+**上界。** 将式（266）按指定平面[重排成非负项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Interval.lean#L25)，得到
 
 $$
 15q=\tfrac53 m(X+Y)+3m(Z+(X+Y)/3)
@@ -5418,7 +5419,7 @@ $$
 \tag{273}
 $$
 
-各方向都是 $A$ 的实数倍，因此均值为零。所有 $d$ 都给出[同一条曲线](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Twin.lean#L45)。任意预测规则只能在这条曲线上输出一个值。两个端点相距 $6q$，所以至少在一端误差不小于 $3q$，[中点规则最优](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L60)。
+各方向都是 $A$ 的实数倍，因此均值为零。所有 $d$ 都给出[同一条曲线](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Twin.lean#L45)。任意预测规则只能在这条曲线上输出一个值。两个端点相距 $6q$，所以至少在一端误差不小于 $3q$，[中点规则最优](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L60)。
 
 这个更强的歧义甚至发生在彼此对易的分量上。根源在于把六个方向的二阶矩先平均，再只作标量偏置。第 62.2 节另行表明，当分量不对易时该问题也存在。
 
@@ -5445,7 +5446,7 @@ A_0=(X+Y)/2,\qquad A_1=(X-Y)/2,\qquad A_2=P.
 \tag{274}
 $$
 
-对每一个 $A_j$，令六个输入位置都使用它。由式（265）恢复其[滤波二阶矩](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L35)。若收到 $s_0,s_1,s_2$，则
+对每一个 $A_j$，令六个输入位置都使用它。由式（265）恢复其[滤波二阶矩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L35)。若收到 $s_0,s_1,s_2$，则
 
 $$
 d=(i/s_0-1)-(i/s_1-1)-(i/s_2-1).
@@ -5471,7 +5472,7 @@ d=a_0^2-a_1^2-a_2^2.
 \tag{277}
 $$
 
-任意两个固定测量与 $L$ 复合后，在这两个三维子空间上分别有[非零的公共核向量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TwoMaps.lean#L35) $a,b$。记 $w=(a_0,-a_1,-a_2)$，取
+任意两个固定测量与 $L$ 复合后，在这两个三维子空间上分别有[非零的公共核向量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TwoMaps.lean#L35) $a,b$。记 $w=(a_0,-a_1,-a_2)$，取
 
 $$
 \gamma=-\frac{20a_0^2/3-4(a_1^2+a_2^2)}{W(b)},\quad
@@ -5479,7 +5480,7 @@ K_\pm=J(w\pm a,(\gamma\pm1)b).
 \tag{278}
 $$
 
-核条件使两组读数分别相等。系数 $\gamma$ 消去 $q$ 中的奇项，但 $d_+-d_-=4\|a\|^2>0$。将每一分量乘以同一个泡利矩阵。两组组合甚至[作为算符相等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MinimumTaps.lean#L24)。中心化使全部偏置增益也相同，完成证明。这里没有比较自适应测量或一般联合测量。
+核条件使两组读数分别相等。系数 $\gamma$ 消去 $q$ 中的奇项，但 $d_+-d_-=4\|a\|^2>0$。将每一分量乘以同一个泡利矩阵。两组组合甚至[作为算符相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MinimumTaps.lean#L24)。中心化使全部偏置增益也相同，完成证明。这里没有比较自适应测量或一般联合测量。
 
 ---
 
@@ -5493,7 +5494,7 @@ m_{\mathrm{f}}=\frac b{2G}F.
 \tag{279}
 $$
 
-由[有序标定](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L40)，这与第 43 节将整个曲率算符夹在 $B^*,B$ 之间的读数相同。两次探测采用同一正参照时，得到[含涨落的局部尺度关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L55)
+由[有序标定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L40)，这与第 43 节将整个曲率算符夹在 $B^*,B$ 之间的读数相同。两次探测采用同一正参照时，得到[含涨落的局部尺度关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L55)
 
 $$
 m_{\mathrm{f}}(t)-\frac{b_t}{b_u}m_{\mathrm{f}}(u)=\frac{b_t}{2G}(F_t-F_u).
@@ -5508,7 +5509,7 @@ $$
 
 则各项称序和相同，式（279）的扫描总量由上述读数恢复，运动时满足式（263）的对应界。若各方向的长度算符在时间上固定，则总量严格守恒。
 
-**证明。** 由[保存的正参照](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L28)及式（265）化简每个测量，式（275）给出[整个剖面](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumTotal.lean#L63)。应用变差三角不等式。静态时长度的分离性使构形固定，导数为零，故[整个面数据固定](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumTotal.lean#L36)。这给出[从隔离开始的推导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38)。
+**证明。** 由[保存的正参照](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L28)及式（265）化简每个测量，式（275）给出[整个剖面](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumTotal.lean#L63)。应用变差三角不等式。静态时长度的分离性使构形固定，导数为零，故[整个面数据固定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumTotal.lean#L36)。这给出[从隔离开始的推导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38)。
 
 只固定长度的期望值通常不够。这里假定了可比较的长度算符和滤波实验。缺少这类时钟或几何仪器的量子引力理论仍需单独构造对应关系。
 
@@ -5545,7 +5546,7 @@ $$
 
 ### 64.2　用环面覆盖全空间
 
-固定 $\chi$ 的内部水平集是平坦环面，面内度规系数不依赖两个角。区域 $0\le\chi'\le\chi$ 从一条圆的管状邻域增长到整个三球。取这条扫描及其等距像为允许类，称为霍普夫环面扫描。面积密度由[二阶行列式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L28)给出，
+固定 $\chi$ 的内部水平集是平坦环面，面内度规系数不依赖两个角。区域 $0\le\chi'\le\chi$ 从一条圆的管状邻域增长到整个三球。取这条扫描及其等距像为允许类，称为霍普夫环面扫描。面积密度由[二阶行列式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L28)给出，
 
 $$
 A=4\pi^2 ab\sin\chi\cos\chi,\quad
@@ -5561,7 +5562,7 @@ Z=R\begin{pmatrix}2x\cot(2\chi)&-y\\-y&0\end{pmatrix}.
 \tag{285}
 $$
 
-例如在固定材料向量上记两个共标架读数为 $m,n$，外法向的形变二次型除去 $R$ 后为 $2x\cot(2\chi)m^2-2ymn$。[交叉项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L49)来自纤维方向的空间扭转。若只读两个对角元，会把 $\det Z$ 误作零。
+例如在固定材料向量上记两个共标架读数为 $m,n$，外法向的形变二次型除去 $R$ 后为 $2x\cot(2\chi)m^2-2ymn$。[交叉项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L49)来自纤维方向的空间扭转。若只读两个对角元，会把 $\det Z$ 误作零。
 
 ---
 
@@ -5575,9 +5576,9 @@ E_{\mathrm{H}}=\frac{R_0^3}{G}|\Psi| .
 \tag{286}
 $$
 
-**证明。** 曲面平坦，$k=0$。式（285）给出 $\det Y=R^2UV,\ \det Z=-R^2 y^2$。后者与含余切的分量无关。将其代入式（259）即得[带符号质量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L85)。
+**证明。** 曲面平坦，$k=0$。式（285）给出 $\det Y=R^2UV,\ \det Z=-R^2 y^2$。后者与含余切的分量无关。将其代入式（259）即得[带符号质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfMetric.lean#L85)。
 
-两个端点的质量均由[连续极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L33)给出零，即使形变的个别分量会发散。半段上的正弦分别单调上升和下降。剖面非负时将两段变差相加，负时用整体反号不改变变差，得到[峰值绝对值的两倍](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L56)。每个等距像都给出同一剖面，故下确界也相同。
+两个端点的质量均由[连续极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L33)给出零，即使形变的个别分量会发散。半段上的正弦分别单调上升和下降。剖面非负时将两段变差相加，负时用整体反号不改变变差，得到[峰值绝对值的两倍](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L56)。每个等距像都给出同一剖面，故下确界也相同。
 
 式（286）独立于时钟参数的单调重标记。它同时依赖尺度、纤维的空间扭转以及两个不同的时间变化率。此处尚未使用爱因斯坦方程。
 
@@ -5595,7 +5596,7 @@ $$
 
 *图 23　环面族的立体投影截面及两类质量剖面。各自的面积半径极大值不同。*
 
-**证明。** 球面用式（153）。环面代入式（286），用 $R_0=a\sqrt{\pi/2}$ 即得[严格不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39)。若把两类合并，取下确界只会选较小者。这里比较两种事先规定的类，不涉及所有曲面的全局极小值。
+**证明。** 球面用式（153）。环面代入式（286），用 $R_0=a\sqrt{\pi/2}$ 即得[严格不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39)。若把两类合并，取下确界只会选较小者。这里比较两种事先规定的类，不涉及所有曲面的全局极小值。
 
 即使 $U=0$，差异仍在。因此局部工具的端点不变性和称序守恒都没有自动选择唯一的整体规则。
 
@@ -5613,7 +5614,7 @@ $$
 \tag{288}
 $$
 
-由 $d\eta=2\beta-2\cot(2\chi)\alpha$ 及式（285）前的导数，对循环指标有[结构方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Coframe.lean#L39) $d\lambda_i=-2\lambda_j\wedge\lambda_k$。故 $(Nds,a\lambda_1,a\lambda_2,b\lambda_3)$ 是正交单位共标架。其对偶标架记为 $T,X,Y,Z$。本节的字母表示向量场。
+由 $d\eta=2\beta-2\cot(2\chi)\alpha$ 及式（285）前的导数，对循环指标有[结构方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Coframe.lean#L39) $d\lambda_i=-2\lambda_j\wedge\lambda_k$。故 $(Nds,a\lambda_1,a\lambda_2,b\lambda_3)$ 是正交单位共标架。其对偶标架记为 $T,X,Y,Z$。本节的字母表示向量场。
 
 写 $h=2/b$。非零括号由下式及反对称性给出，
 
@@ -5626,11 +5627,11 @@ $$
 \tag{289}
 $$
 
-例如 $\nabla_XY=yZ$，$\nabla_ZX=(h-y)Y$，$\nabla_XX=UT$。由[无挠](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Connection.lean#L58)和[度规相容](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Connection.lean#L63)可逐项核对联络。每个系数只沿 $T$ 有非平凡导数。
+例如 $\nabla_XY=yZ$，$\nabla_ZX=(h-y)Y$，$\nabla_XX=UT$。由[无挠](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Connection.lean#L58)和[度规相容](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Connection.lean#L63)可逐项核对联络。每个系数只沿 $T$ 有非平凡导数。
 
 ### 65.2　四维曲率与真空约束
 
-置 $H=2U+V$。用 $\mathcal R(A,B)=[\nabla_A,\nabla_B]-\nabla_{[A,B]}$ 计算曲率。缩并时取映射 $A\mapsto\mathcal R(A,B)C$ 的迹，非对角元全为零。因 $hy=2x^2$，[其余分量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L19)是
+置 $H=2U+V$。用 $\mathcal R(A,B)=[\nabla_A,\nabla_B]-\nabla_{[A,B]}$ 计算曲率。缩并时取映射 $A\mapsto\mathcal R(A,B)C$ 的迹，非对角元全为零。因 $hy=2x^2$，[其余分量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L19)是
 
 $$
 \mathrm{Ric}_{TT}=-2(DU+U^2)-(DV+V^2),
@@ -5643,9 +5644,9 @@ $$
 \tag{291}
 $$
 
-混合空间平面 $XZ$ 的[截面曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L27)恰为 $\Psi$，水平面则为 $4x^2-3y^2+U^2$。这也独立复核了式（286）的曲率因子。
+混合空间平面 $XZ$ 的[截面曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L27)恰为 $\Psi$，水平面则为 $4x^2-3y^2+U^2$。这也独立复核了式（286）的曲率因子。
 
-**定理 73（真空分量方程）。** 在式（282）内，$\mathrm{Ric}=\Lambda g$ 与下列方程[等价](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L37)，仍取式（283）的速率定义，
+**定理 73（真空分量方程）。** 在式（282）内，$\mathrm{Ric}=\Lambda g$ 与下列方程[等价](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ricci.lean#L37)，仍取式（283）的速率定义，
 
 $$
 C=4x^2-y^2+U^2+2UV-\Lambda=0,
@@ -5672,9 +5673,9 @@ w_n=(|\Lambda|+9M^2)(n+1).
 \tag{294}
 $$
 
-**证明切片单射。** 取两条同钟解，每个变量组成 $\mathbb C^2$ 中的一对数。若起始 $(a,b,U,V)$ 相同，四对数都在两个坐标相等的闭星子代数内。式（236）与（294）使定理 54 适用。故末时仍相等。由 $a=1/x,\ b=y/x^2$ 得到[物理四元组相等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumUnique.lean#L54)。
+**证明切片单射。** 取两条同钟解，每个变量组成 $\mathbb C^2$ 中的一对数。若起始 $(a,b,U,V)$ 相同，四对数都在两个坐标相等的闭星子代数内。式（236）与（294）使定理 54 适用。故末时仍相等。由 $a=1/x,\ b=y/x^2$ 得到[物理四元组相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumUnique.lean#L54)。
 
-去除重复记录后，任意切片都[分离历史标签](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ensemble.lean#L38)。在定理 58 的可测性条件下，整个历史的任意两个不同概率律因此都给出正的守恒参照。
+去除重复记录后，任意切片都[分离历史标签](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ensemble.lean#L38)。在定理 58 的可测性条件下，整个历史的任意两个不同概率律因此都给出正的守恒参照。
 
 ### 65.4　真空剪切输运律
 
@@ -5688,7 +5689,7 @@ $$
 
 **证明。** 对 $\Psi=y^2+UV$ 求导，用式（293）代入。尚未使用约束时，导数比所列右边多一项 $-VC$。式（292）消去它。再用 $D(a^3)=3Ua^3$，乘积求导消去与 $\Psi$ 成比例的项。这里没有把能量预设为积分常数。
 
-两时刻之间由[积分基本定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Transport.lean#L55)得到
+两时刻之间由[积分基本定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Transport.lean#L55)得到
 
 $$
 J(t)=J(s)+\int_s^t 3Na^3y^2(V-U)\,dz .
@@ -5711,7 +5712,7 @@ $$
 
 **定理 75（封闭真空系统的完整推导）。** 在上述真空历史族上取两个不同的制备概率律。实际测量指向其中一条给定历史。七偏置仪器、一个水平标尺加真空约束、初始带符号曲率加式（296）的输运，给出的总量都等于式（286）。
 
-**证明。** 前两节已给出切片单射和正参照。对每个环面按切向、纤维向、空间法向排列速率，得 $R\,\operatorname{diag}(U,V,U)$。由定理 62 恢复此张量，配上已知空间数据得到[全部曲面读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfDetector.lean#L35)。
+**证明。** 前两节已给出切片单射和正参照。对每个环面按切向、纤维向、空间法向排列速率，得 $R\,\operatorname{diag}(U,V,U)$。由定理 62 恢复此张量，配上已知空间数据得到[全部曲面读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfDetector.lean#L35)。
 
 第二种仪器取 $a$ 为标尺单位。六个方向中有一个完全在水平面内，速率为 $aU$。记它按式（56）得到的单方向对称增益为 $s_h$。用式（292）消去 $UV$ 得
 
@@ -5720,7 +5721,7 @@ $$
 \tag{298}
 $$
 
-不必除以 $U$。第三种计算用式（297）。[合并证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27)中的概率律标定仪器，几何来自实际历史。若先对不同几何取期望会改变问题。一根标尺之所以够用，靠的是双轴形状及真空约束。
+不必除以 $U$。第三种计算用式（297）。[合并证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27)中的概率律标定仪器，几何来自实际历史。若先对不同几何取期望会改变问题。一根标尺之所以够用，靠的是双轴形状及真空约束。
 
 **三个检验的输入。** 第一种逐面使用七个偏置和空间读数，容许任意切向的对称张量。第二种只在已知双轴形状和真空约束时用一个水平通道。第三种还要读出区间上的剪切和钟速，其优点是可以核对直接曲率测量在两端是否一致。
 
@@ -5740,7 +5741,7 @@ N=\frac L{2\sqrt f},\quad a=L\sqrt g,\quad b=2L\sqrt f .
 \tag{299}
 $$
 
-式（283）给出[水平导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Taub.lean#L85)与[纤维导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Taub.lean#L95)所确定的速率，
+式（283）给出[水平导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Taub.lean#L85)与[纤维导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Taub.lean#L95)所确定的速率，
 
 $$
 U=\frac{2s\sqrt f}{Lg},\quad V=\frac{f'}{L\sqrt f},\quad
@@ -5755,7 +5756,7 @@ sgf'=(1-s^2)f-g,\qquad gf''=-2-2f-4sf'.
 \tag{301}
 $$
 
-代入约束，其左边乘以 $L^2g^2/4$ 后化为 $g-(1-s^2)f+sgf'$。将式（300）再求导，用上面两式消去 $sgf'$ 和 $gf''$，得到[水平](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L50)与[竖直](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L64)两个演化方程。由定理 73 得[真空解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L79)。以下只在正则区域内取值，不涉及其延拓。
+代入约束，其左边乘以 $L^2g^2/4$ 后化为 $g-(1-s^2)f+sgf'$。将式（300）再求导，用上面两式消去 $sgf'$ 和 $gf''$，得到[水平](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L50)与[竖直](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L64)两个演化方程。由定理 73 得[真空解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L79)。以下只在正则区域内取值，不涉及其延拓。
 
 ### 66.2　圆切片上的剪切反号
 
@@ -5783,7 +5784,7 @@ Q_R=R^2(\vartheta^2+\tfrac45 z^2).
 \tag{304}
 $$
 
-因此，对同一参照，所有尺度上的[零偏置称序两项都相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L24)。然而 $\Psi=-(1+r^2)/2$，故
+因此，对同一参照，所有尺度上的[零偏置称序两项都相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L24)。然而 $\Psi=-(1+r^2)/2$，故
 
 $$
 E(r)=\frac{(\pi/2)^{3/2}}{2G}(1+r^2),\qquad E(r)=r^2E(-1/r).
@@ -5803,13 +5804,13 @@ E>B F\qquad\lor\qquad F>B E .
 \tag{306}
 $$
 
-**证明。** 选 $r^2>B^2$。若两个事件都满足界，由[输入相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L22)即得 $E(r)\le B^2 E(-1/r)$，与式（305）及严格正性矛盾。
+**证明。** 选 $r^2>B^2$。若两个事件都满足界，由[输入相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L22)即得 $E(r)\le B^2 E(-1/r)$，与式（305）及严格正性矛盾。
 
 ![图 24　左图两条归一化对称增益重合，右图两条总量曲线分离。横坐标为第一支的水平速率。](figures/directional-pair.svg)
 
 *图 24　左图两条归一化对称增益重合，右图两条总量曲线分离。横坐标为第一支的水平速率。*
 
-例如 $r=2,-1/2$ 对应 $(U,V)=(2,-7/4),(-1/2,13/4)$，$\vartheta=3/4,\ Q_1=29/16$。两个总量[相差四倍](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L40)。加入水平读数后，式（298）准确分开两支。
+例如 $r=2,-1/2$ 对应 $(U,V)=(2,-7/4),(-1/2,13/4)$，$\vartheta=3/4,\ Q_1=29/16$。两个总量[相差四倍](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L40)。加入水平读数后，式（298）准确分开两支。
 
 这里的限制针对无偏置并取六方向均方后的读数。若允许任意方向的加性偏置，式（250）仍能恢复两个不同的张量。若允许在事件前后记录同一个零偏置增益，则可用第 72 节的更高时间导数。三种输入含有不同的资料。
 
@@ -5827,7 +5828,7 @@ g(\mathcal R(T,X)Y,Z)=(V-U)y.
 \tag{307}
 $$
 
-在 $s=1$ 有 $U=1,V=-1,y=1$。混合分量为 $-2$，同时 $\Psi=0,\ \Psi'=-3$。式（286）有严格正的光滑前因子。绝对值在单零点造成[不可微的尖点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Crossing.lean#L52)。
+在 $s=1$ 有 $U=1,V=-1,y=1$。混合分量为 $-2$，同时 $\Psi=0,\ \Psi'=-3$。式（286）有严格正的光滑前因子。绝对值在单零点造成[不可微的尖点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Crossing.lean#L52)。
 
 ![图 25　蓝绿色曲线为带符号的截面曲率。虚线是另一曲率分量。右图为非负总量。](figures/directional-zero.svg)
 
@@ -5851,14 +5852,14 @@ $$
 
 此处 $E$ 是电场，带下标的 $E_{\mathrm{H}}$ 表示总量。由结构方程有 $d\theta^3=V\theta^{03}-2y\theta^{12}$ 及 $d\theta^{12}=2U\theta^{012}$。计算 $d\mathcal F$ 的唯一独立系数得 $DB+2UB+2yE$。对偶同理。
 
-故 $d\mathcal F=d{*}\mathcal F=0$ [等价于](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L60)
+故 $d\mathcal F=d{*}\mathcal F=0$ [等价于](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L60)
 
 $$
 DE=2yB-2UE,\qquad DB=-2yE-2UB.
 \tag{309}
 $$
 
-空间扭转使两个分量相互转化。令 $W=(E^2+B^2)/2$。利用反对称性[缩并电磁应力张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L75)，得到正交标架中的协变分量 $\operatorname{diag}(W,W,W,-W)$。沿纤维的压强与水平方向异号。
+空间扭转使两个分量相互转化。令 $W=(E^2+B^2)/2$。利用反对称性[缩并电磁应力张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L75)，得到正交标架中的协变分量 $\operatorname{diag}(W,W,W,-W)$。沿纤维的压强与水平方向异号。
 
 ### 67.2　引力约束决定尘埃密度
 
@@ -5885,7 +5886,7 @@ DV&=\Lambda-2y^2-HV+L/2-W .
 \tag{312}
 $$
 
-**证明。** 将式（291）与（310）相等即可读出两个加速度。在式（290）中消去它们便得到式（311）。反向代入恢复[全部分量方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)。这一步没有对 $L$ 预设连续性方程。对物理尘埃取 $L\ge0$，则两类主压强的绝对值均不大于总密度。
+**证明。** 将式（291）与（310）相等即可读出两个加速度。在式（290）中消去它们便得到式（311）。反向代入恢复[全部分量方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)。这一步没有对 $L$ 预设连续性方程。对物理尘埃取 $L\ge0$，则两类主压强的绝对值均不大于总密度。
 
 ---
 
@@ -5903,14 +5904,14 @@ D(a^4W)=0,\qquad D(a^2 bL)=0 .
 \tag{314}
 $$
 
-**证明。** 计算 $EDE+BDB$。式（309）右侧的两个交叉项抵消，得到[第一条微分方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L79)。对式（311）右边求导，依次代入 $Dx=-Ux,\ Dy=(V-2U)y$ 和两个加速度。记 $C$ 为式（292）左边，代数化简给出
+**证明。** 计算 $EDE+BDB$。式（309）右侧的两个交叉项抵消，得到[第一条微分方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Maxwell.lean#L79)。对式（311）右边求导，依次代入 $Dx=-Ux,\ Dy=(V-2U)y$ 和两个加速度。记 $C$ 为式（292）左边，代数化简给出
 
 $$
 D(C-W)=-HL-2H(C-L-W).
 \tag{315}
 $$
 
-这里求导的左边不含待求导的尘埃密度。约束使最后一项消失。因 $L=C-W$ 在整个开区间成立，得到[原始密度的导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Laboratory.lean#L64)。最后对乘积求导得到式（314）。
+这里求导的左边不含待求导的尘埃密度。约束使最后一项消失。因 $L=C-W$ 在整个开区间成立，得到[原始密度的导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Laboratory.lean#L64)。最后对乘积求导得到式（314）。
 
 尘埃乘以体积的量保持固定。电磁部分的权重却只涉及水平方向。这两条关系是从分量方程推出的局部平衡结论，均未作为整体能量推导的前提。
 
@@ -5925,7 +5926,7 @@ $$
 
 **定理 80（耦合历史的唯一辨认）。** 在式（282）和（308）的模型内，若两解的六个通道在一个时刻完全相同，则两解的全部物理记录在公共区间内相同，包括尘埃。对定理 58 的可测历史族，任一切片因此区分任意两个不同的概率律。
 
-**证明。** 用式（311）消去 $L$，则 $F_\Lambda$ 由式（309）、（312）以及两个长度变量的导数给出。右边是六元多项式，故[一阶连续可微](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterODE.lean#L34)。由式（237）所证的响应界，零差异在两个方向都[保持为零](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19)。由 $x,y$ 恢复尺度，再由约束恢复尘埃。
+**证明。** 用式（311）消去 $L$，则 $F_\Lambda$ 由式（309）、（312）以及两个长度变量的导数给出。右边是六元多项式，故[一阶连续可微](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterODE.lean#L34)。由式（237）所证的响应界，零差异在两个方向都[保持为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19)。由 $x,y$ 恢复尺度，再由约束恢复尘埃。
 
 这里要求完整时间记录能区分历史标签。单个时刻能否做到这一点是推论。若将带标记的电磁场删去而只保留应力张量，下一节将给出切片不能辨认全部历史的明确情形。
 
@@ -5948,7 +5949,7 @@ J(t)=J(s)+\int_s^t Na^3\mathcal S\,dz .
 \tag{318}
 $$
 
-**证明。** 展开 $D(y^2+UV)$。将两个加速度换成式（312）。在式（317）右边之外，恰余 $-V(C-L-W)$。由式（311）该项为零。对 $J$ 用乘积法则得 $DJ=a^3\mathcal S$。由场的可微性及钟速的连续性，积分核连续，故可[沿整个区间积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L64)。
+**证明。** 展开 $D(y^2+UV)$。将两个加速度换成式（312）。在式（317）右边之外，恰余 $-V(C-L-W)$。由式（311）该项为零。对 $J$ 用乘积法则得 $DJ=a^3\mathcal S$。由场的可微性及钟速的连续性，积分核连续，故可[沿整个区间积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L64)。
 
 取 $L=W=0$ 得到式（296）。即使某瞬间剪切为零，有电磁场时仍可能留下 $-UW$。平衡式（314）也不能直接替代这个输运式，因为它们不含同一个时空截面曲率。
 
@@ -5993,9 +5994,9 @@ S_{t,c}+O_{t,c}=i>0\qquad(\forall t,c).
 \tag{322}
 $$
 
-**从参照到整体。** 由式（250）恢复各面速率。式（285）决定外法向的行列式。由式（261）和定理 71 得[完整曲线及其总变差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterMeter.lean#L55)。用式（311）消去 $UV$ 即得式（319）。另将式（318）代入式（297）的代数表达式，得式（320）。
+**从参照到整体。** 由式（250）恢复各面速率。式（285）决定外法向的行列式。由式（261）和定理 71 得[完整曲线及其总变差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterMeter.lean#L55)。用式（311）消去 $UV$ 即得式（319）。另将式（318）代入式（297）的代数表达式，得式（320）。
 
-**静态。** 水平与竖直尺度处处恒定，得 $U=V=0$。式（286）中的 $\Psi=y^2>0$，直接给出式（321）。有限性来自具体曲线在两个半区间上的单调性，正性来自非零的空间扭转。[整个证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Complete.lean#L30)没有对电磁场规定时间平移不变性。
+**静态。** 水平与竖直尺度处处恒定，得 $U=V=0$。式（286）中的 $\Psi=y^2>0$，直接给出式（321）。有限性来自具体曲线在两个半区间上的单调性，正性来自非零的空间扭转。[整个证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Complete.lean#L30)没有对电磁场规定时间平移不变性。
 
 ---
 
@@ -6020,7 +6021,7 @@ $$
 \tag{324}
 $$
 
-解这个线性系统即得[三个源参数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Forced.lean#L19)。由 $W\ge0$ 与正尺度得到 $b\le a$。由于 $y>0$，这个封闭形状族不允许纯真空的静态分支。式（321）是否真的在有物质的解上出现，仍须构造。
+解这个线性系统即得[三个源参数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Forced.lean#L19)。由 $W\ge0$ 与正尺度得到 $b\le a$。由于 $y>0$，这个封闭形状族不允许纯真空的静态分支。式（321）是否真的在有物质的解上出现，仍须构造。
 
 只在一个时刻速度为零不能据此令加速度为零。这里用到开区间正是为了排除只在极大或极小尺度瞬时静止的解。
 
@@ -6036,7 +6037,7 @@ $$
 
 这是满足主导能量条件的解。相位取零时，电场的初始时间导数严格为正。对整个系统做第 68 节的读数，得到正的有限常量。
 
-**证明。** 水平与纤维速率都为零。直接求导得到式（309）。由 $E^2+B^2=A^2$，有 $W=2(x^2-y^2)$。把这些量代入式（324）及（311），由[反向约化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)得到[物理场方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Standing.lean#L66)。又因 $L>0$，物质部分满足[主压强的界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Coupled.lean#L47)。
+**证明。** 水平与纤维速率都为零。直接求导得到式（309）。由 $E^2+B^2=A^2$，有 $W=2(x^2-y^2)$。把这些量代入式（324）及（311），由[反向约化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)得到[物理场方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Standing.lean#L66)。又因 $L>0$，物质部分满足[主压强的界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Coupled.lean#L47)。
 
 最后 $\dot E(0)=2yA>0$ 对应 $c=0$。因而空间静止确实允许一个可测场变化。这里度规具有静态对称性，推导没有调用它。电磁场不继承度规对称性的其他例子见 [43]。
 
@@ -6044,9 +6045,9 @@ $$
 
 ### 69.3　两种物理制备与相同的应力
 
-固定带标记的电磁方向和时钟原点，把相位 $0,\pi$ 作为两条历史。它们的场处处相反，振幅为正。每个时刻都能由电磁场分量区分。它们的[度规、速率与密度](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L59)及[完整电磁应力张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L68)却相同。
+固定带标记的电磁方向和时钟原点，把相位 $0,\pi$ 作为两条历史。它们的场处处相反，振幅为正。每个时刻都能由电磁场分量区分。它们的[度规、速率与密度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L59)及[完整电磁应力张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L68)却相同。
 
-分别取集中在两条历史上的点制备。在式（239）中选第一条历史构成的事件，概率差为一。再用增益上界得到[参照的精确值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L36)。因 $K=0$，有
+分别取集中在两条历史上的点制备。在式（239）中选第一条历史构成的事件，概率差为一。再用增益上界得到[参照的精确值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L36)。因 $K=0$，有
 
 $$
 i=1/2,\qquad S_{t,0}=1/2,\qquad O_{t,0}=0 .
@@ -6071,7 +6072,7 @@ $$
 
 *图 26　两场分量按相位旋转。相隔半周期时两者同时变号。应力、保存的参照和总量保持固定。*
 
-采用上节制备，得到[完整仪器读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L52)
+采用上节制备，得到[完整仪器读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L52)
 
 $$
 R_0=\sqrt\pi,\quad
@@ -6100,7 +6101,7 @@ $$
 
 **证明。** 对原度规令 $x=R/a$，两式分别来自 $x^2/[8(1+x^2)h(x)]$，其中 $h=\sqrt{1+x^2}$ 或 $h=1+\log(1+x^2)$。取 $x=1$ 即可。由 $\log 2\ge1/2$ 及 $\sqrt2<3/2$ 可知两者不同。
 
-因此每个时刻只用这一处的空间梯度就能[分离两个标签](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Profiles.lean#L56)。由定理 58，任意两种不同制备分布都给出正的守恒参照。选择这组制备及证明单射时均不需要知道两个总量是否收敛。
+因此每个时刻只用这一处的空间梯度就能[分离两个标签](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Profiles.lean#L56)。由定理 58，任意两种不同制备分布都给出正的守恒参照。选择这组制备及证明单射时均不需要知道两个总量是否收敛。
 
 ### 70.2　同一参照，一个有限，一个发散
 
@@ -6118,9 +6119,9 @@ E_P=\frac a{16G},\qquad E_L=+\infty .
 \tag{331}
 $$
 
-**证明。** 式（250）还原零张量，式（58）给出 $q^2=i/s_q-1$。代入式（259），得到[球面读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L33) $R(1-q^2)/(2G)$。它等于从规则中心出发的单调质量。由[变差与体积分相等](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L42)，两条曲线分别给出上述结果。
+**证明。** 式（250）还原零张量，式（58）给出 $q^2=i/s_q-1$。代入式（259），得到[球面读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L33) $R(1-q^2)/(2G)$。它等于从规则中心出发的单调质量。由[变差与体积分相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L42)，两条曲线分别给出上述结果。
 
-第二例还保持严格正的物质密度，第一部分的结构信号在全部正尺度上一致有界。[合并结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41)表明，时间上的正参照与局部方向数据的可解码性都没有提供空间尾部的求和条件。
+第二例还保持严格正的物质密度，第一部分的结构信号在全部正尺度上一致有界。[合并结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41)表明，时间上的正参照与局部方向数据的可解码性都没有提供空间尾部的求和条件。
 
 ---
 
@@ -6154,7 +6155,7 @@ DC_0=\tfrac32(U+V)C_0.
 \tag{332}
 $$
 
-最后一式直接对 $R_0^2=\pi ab/2$ 求导得到。把式（317）代入乘积法则，可得[完整变化率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Power.lean#L76)
+最后一式直接对 $R_0^2=\pi ab/2$ 求导得到。把式（317）代入乘积法则，可得[完整变化率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Power.lean#L76)
 
 $$
 DF=C_0\mathcal P,\qquad
@@ -6175,7 +6176,7 @@ $$
 \tag{334}
 $$
 
-**证明。** 先用[定理 82 的仪器等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L27)把扫描换为式（332）。若总量恒为零，$F$ 恒为零。若为正常数，连续性保证 $F$ 在每一点附近不变号。因此两种情形都给出 $DF=0$。反过来，由 $C_0>0$ 和式（333），右侧使 $F$ 的普通时间导数处处为零。用中值定理即可。[合并证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38)中的密度是实际输入的尘埃读数。
+**证明。** 先用[定理 82 的仪器等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L27)把扫描换为式（332）。若总量恒为零，$F$ 恒为零。若为正常数，连续性保证 $F$ 在每一点附近不变号。因此两种情形都给出 $DF=0$。反过来，由 $C_0>0$ 和式（333），右侧使 $F$ 的普通时间导数处处为零。用中值定理即可。[合并证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38)中的密度是实际输入的尘埃读数。
 
 空间静止时代入 $U=V=0$ 即得守恒。剪切消失时还可能有 $U(\Lambda-W)$。该判据给出了一个可以单独核查的源项等式。孤立本身没有强制它为零。
 
@@ -6193,7 +6194,7 @@ $$
 
 **定理 87（真空零点与极值）。** 凡 $\Psi=0$ 的时刻，扫描总量在该点为零，有不可微的严格局部极小值。总量可微且导数为零当且仅当 $\delta=0$ 或 $Z_*=0$。每一个这样的点都是正的严格局部极大值。
 
-**证明。** 若 $\Psi=0$，则 $UV=-y^2<0$，两个速率不同，且 $Z_*=2y^2>0$。因此 $F$ 有非零导数。其绝对值在该点[有尖点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L24)。余下各点可直接使用式（333），得到[驻点判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L38)。
+**证明。** 若 $\Psi=0$，则 $UV=-y^2<0$，两个速率不同，且 $Z_*=2y^2>0$。因此 $F$ 有非零导数。其绝对值在该点[有尖点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L24)。余下各点可直接使用式（333），得到[驻点判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L38)。
 
 为判别类型，微分平滑的平方，得
 
@@ -6217,9 +6218,9 @@ $$
 
 **第一支。** 在 $\delta=0$ 时，约束给出 $y^2=4x^2+3U^2$。故 $D\delta<0$，而 $\Psi,Z_*$ 都为正。因此 $Dg_*<0$。
 
-**第二支。** 在 $Z_*=0$ 时，$\Psi=-2y^2$，且 $UV=-3y^2$。两速率异号，故 $(V-U)(7V-5U)>0$。于是[这一支也有负导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Critical.lean#L69)。
+**第二支。** 在 $Z_*=0$ 时，$\Psi=-2y^2$，且 $UV=-3y^2$。两速率异号，故 $(V-U)(7V-5U)>0$。于是[这一支也有负导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Critical.lean#L69)。
 
-在两支上，$g_*$ 都从正变负。式（336）的乘子为正。在左、右小区间分别使用[中值定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PeakTest.lean#L23)，得平方和总量的严格局部极大值。这一证明也排除了恒定的开区间。若只检查某时刻的数值导数是否接近零，会把极大点附近的演化误判为守恒。
+在两支上，$g_*$ 都从正变负。式（336）的乘子为正。在左、右小区间分别使用[中值定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PeakTest.lean#L23)，得平方和总量的严格局部极大值。这一证明也排除了恒定的开区间。若只检查某时刻的数值导数是否接近零，会把极大点附近的演化误判为守恒。
 
 ---
 
@@ -6232,7 +6233,7 @@ $$
 \tag{338}
 $$
 
-**证明。** 由定理 75，仪器总量等于式（286）。否则某开区间上总量恒定，每一点就都是可微驻点，违背定理 87 的严格极大性。这个[结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52)允许某两个不同时刻碰巧读得相同数值。
+**证明。** 由定理 75，仪器总量等于式（286）。否则某开区间上总量恒定，每一点就都是可微驻点，违背定理 87 的严格极大性。这个[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52)允许某两个不同时刻碰巧读得相同数值。
 
 **实际制备。** 要在同一族中比较第 66 节的两支，把每条轨道的圆事件设为固有时间的零点。对原坐标 $s$ 和事件 $s_*$ 取
 
@@ -6243,9 +6244,9 @@ $$
 
 ### 71.6　两条运动历史和同一个参照
 
-在事件邻域内，钟速连续且严格为正。取[局部逆函数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ProperTime.lean#L42)，对四个分量用链式法则，得到单位钟速的方程。两条解在零点附近的时间区间有开交集。Lean 为了使用实轴积分先把根号分母截在一个小正常数以上。物理比较只在截断不起作用的邻域进行。
+在事件邻域内，钟速连续且严格为正。取[局部逆函数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ProperTime.lean#L42)，对四个分量用链式法则，得到单位钟速的方程。两条解在零点附近的时间区间有开交集。Lean 为了使用实轴积分先把根号分母截在一个小正常数以上。物理比较只在截断不起作用的邻域进行。
 
-任选 $r\ne0$，两条历史在零点的水平速率为 $r,-1/r$，二者不可能相等。因而它们构成[可区分的二点历史族](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Synchronized.lean#L22)。两种制备分别是两点的单位质量。依定理 58 和式（239），任意时刻任意偏置皆有
+任选 $r\ne0$，两条历史在零点的水平速率为 $r,-1/r$，二者不可能相等。因而它们构成[可区分的二点历史族](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Synchronized.lean#L22)。两种制备分别是两点的单位质量。依定理 58 和式（239），任意时刻任意偏置皆有
 
 $$
 S_{\tau,c}+O_{\tau,c}=\tfrac12,\qquad
@@ -6253,7 +6254,7 @@ E_r(0)=r^2 E_{-1/r}(0)>0.
 \tag{340}
 $$
 
-按相同程序分别测量两条实际历史。总量之比用式（305），各自的变化用式（338）。这给出了[同一个实验内的全部结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46)。零时刻的读数简并是否会被连续时间记录打破，取决于随时间求导到哪一阶。
+按相同程序分别测量两条实际历史。总量之比用式（305），各自的变化用式（338）。这给出了[同一个实验内的全部结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46)。零时刻的读数简并是否会被连续时间记录打破，取决于随时间求导到哪一阶。
 
 ---
 
@@ -6263,7 +6264,7 @@ $$
 
 把实验限制到第 71.3 节的真空模型，使用有共同原点和单位的固有时钟。已知某个时刻 $t_*$ 的切片是圆的，即 $a=b$。不预先给出共同半径。也不要求其他时刻为圆。标尺的固定参考长度取一，导数都按相同单位计算。
 
-保留六方向的随机抽样装置，但只记录零偏置对称增益。一次早期实验提供 $i>0$。由定理 61、75 得[可随时间读取的标量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRecord.lean#L33)
+保留六方向的随机抽样装置，但只记录零偏置对称增益。一次早期实验提供 $i>0$。由定理 61、75 得[可随时间读取的标量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRecord.lean#L33)
 
 $$
 Q(t)=i/S_{t,0}-1=T^2+\tfrac45 w,\quad
@@ -6295,7 +6296,7 @@ $$
 \tag{343}
 $$
 
-只在圆事件代入 $X=Y$。此时[约束和几何](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRates.lean#L69)给出 $w=T^2+X>0$。继续求导，得到
+只在圆事件代入 $X=Y$。此时[约束和几何](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRates.lean#L69)给出 $w=T^2+X>0$。继续求导，得到
 
 $$
 m=0,\quad \dot m=-6wX,\qquad \ddot m=78TwX+60wzX.
@@ -6344,7 +6345,7 @@ u+v=\frac{62}{63}q,\qquad 81uv=[11q-9(u+v)]^2=(15q/7)^2 .
 \tag{347}
 $$
 
-由于 $u,v<5q/9$，两者都大于 $3q/7$。但第二个等式给出 $uv=(5q/21)^2$，严格小于 $(3q/7)^2$。这就[排除了双解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/RadiusRoot.lean#L47)。重根只算一个数值。于是
+由于 $u,v<5q/9$，两者都大于 $3q/7$。但第二个等式给出 $uv=(5q/21)^2$，严格小于 $(3q/7)^2$。这就[排除了双解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/RadiusRoot.lean#L47)。重根只算一个数值。于是
 
 $$
 X=\frac{5q-9u}{4},\quad a=b=\frac1{\sqrt X},\quad
@@ -6352,7 +6353,7 @@ T=-\frac{f}{11q-9u},\quad w=u+X .
 \tag{348}
 $$
 
-由于 $X>0$ 且 $11q-9u>6q>0$，各步均无零除。即使平均速率为零仍能恢复尺度。[构造式证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScaleFromTime.lean#L39)先试小根，检验失败时取大根。
+由于 $X>0$ 且 $11q-9u>6q>0$，各步均无零除。即使平均速率为零仍能恢复尺度。[构造式证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScaleFromTime.lean#L39)先试小根，检验失败时取大根。
 
 目前还剩 $z$ 的符号。在空间数据只表明“这一刻为圆”时，单靠前两阶导数不能把两个符号区分开来。
 
@@ -6383,7 +6384,7 @@ Q^{(3)}&=B_3+128Xwz .
 \tag{350}
 $$
 
-式（348）已经确定 $B_3$。[导数证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarJet.lean#L46)只在事件邻域使用信号和动力学。在时间窗外怎样延拓仪器曲线不影响结果。
+式（348）已经确定 $B_3$。[导数证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarJet.lean#L46)只在事件邻域使用信号和动力学。在时间窗外怎样延拓仪器曲线不影响结果。
 
 ### 72.6　从一条时间记录到整个引力总量
 
@@ -6397,7 +6398,7 @@ E_{\mathrm{H}}&=\frac{(\pi a^2/2)^{3/2}}{G}|X+UV|.
 \tag{351}
 $$
 
-**证明。** 正参照从一次早期求和得到，式（341）恢复 $Q$。定理 89 得到 $X,T,w$。由 $Xw>0$ 可解式（350）。于是四个瞬时量确定，定理 75 中的轨道唯一性推出[历史唯一](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L50)。最后用式（286）。[仪器定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28)的另一端是七偏置测得的质量曲线的变差。它不以任何时刻的能量为输入。
+**证明。** 正参照从一次早期求和得到，式（341）恢复 $Q$。定理 89 得到 $X,T,w$。由 $Xw>0$ 可解式（350）。于是四个瞬时量确定，定理 75 中的轨道唯一性推出[历史唯一](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L50)。最后用式（286）。[仪器定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28)的另一端是七偏置测得的质量曲线的变差。它不以任何时刻的能量为输入。
 
 这里的唯一性限于已登记的真空轨道、已选标记和扫描。时间单位、参考长度、$G$ 以及事件处圆性的判断仍是独立输入。
 
@@ -6419,7 +6420,7 @@ Q_1^{(3)}(0)-Q_2^{(3)}(0)=256z^3\ne0 .
 \tag{353}
 $$
 
-**证明。** 取 $r=C+1$。由式（340），总量比为 $r^2>C$。两支都有 $X=1$，平均速率相同，剪切参数互为相反数。式（345）保证两阶内的读数相同。用式（350）相减得到[三阶差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarTwins.lean#L55)，其中 $z=(r+1/r)/2$。[同一对历史](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30)还分别满足定理 90 的反演式。
+**证明。** 取 $r=C+1$。由式（340），总量比为 $r^2>C$。两支都有 $X=1$，平均速率相同，剪切参数互为相反数。式（345）保证两阶内的读数相同。用式（350）相减得到[三阶差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarTwins.lean#L55)，其中 $z=(r+1/r)/2$。[同一对历史](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30)还分别满足定理 90 的反演式。
 
 这一最小性针对单个标量在一点的各阶导数。若能改用方向偏置或读取其他时刻的独立数据，信息条件已经改变。
 
@@ -6474,6 +6475,8 @@ $$
 **空间变化时能预报什么？** 式（262）保留方向、空间曲率和扫描资料。同向同比例伸缩可用式（145）。对指定闭宇宙，式（318）至（320）给出两时刻之间的积分关系。定理 86 给出总量恒定判据。圆真空事件可用三阶记录反演。附录 E 中的三轴真空即使普通标量全时记录相同，总量比仍无上界。一次非线性补测和正参照可恢复标记历史。量子涨落使完整偏置曲线仍有歧义，定理 68、69 给出精确区间及补测方法。
 
 **普适性还缺什么？** 推导没有预设时间平移对称性或能量守恒。定理 72、77、85 分别显示整体规则的差异、非平直真空中的零点和非紧端的发散。仅凭称序守恒，无法得到对任意孤立系统唯一、有限、非零的绝对物理总能量。
+
+**补充结论。** 附录 F 的体积实验消除了同一切片上合格扫描间的差异。定理 180–187 给出球对称物体的实测质量与非静态算例。式（575）检验哪一步用到称序守恒。
 
 ---
 
@@ -6531,29 +6534,29 @@ $$
 
 | 位置 | 待核对的结论 | Lean 声明 |
 | --- | --- | --- |
-| 2–3 | 投影与量子信号 | [Density.HS.haar_signal](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) |
-| 4–6 | 三态判据 | [Kraus.theorem2](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) |
-| 7–9 | 钻石范数界 | [Kraus.theorem3](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) |
-| 11–12 | 度规到爱因斯坦张量 | [MetricChart.einstein_eq](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) |
-| 13.1 | 标准体定标 | [Apparatus.measured](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151) |
-| 13.2 | 仪器极限的实数判据 | [EinsteinInput.station_value](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) |
-| 14–15.1 | 四条读数一致 | [Data.theorem4](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) |
-| 15.3 | 空间固定推出称序守恒 | [EinsteinInput.static_law](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) |
-| 15.3 | 含引力总能量守恒 | [EinsteinInput.gravitational_energy](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) |
-| 15.4 | 只用完整陀螺轨道 | [EinsteinInput.gyroscope_energy](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90) |
-| 15.4 | 中心钟与坐标时间 | [EinsteinInput.timed_limit](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) |
-| 15.5 | 稀疏尺度守恒 | [EinsteinInput.sampled_energy](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98) |
-| 15.5 | 最优误差常数 | [EinsteinInput.sampled_sharp](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) |
-| 17, A.1 | 有限与发散的轨道读数 | [Radial.spin_examples](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25) |
-| 18–19 | 闭合无边界反例 | [World.full_counterexample](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110) |
-| 20 | 有限性、正性与唯一性 | [Radial.energy_obstructions](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85) |
-| 20.3 | 有限区域程序 | [Stream.finite_observer](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87) |
+| 2–3 | 投影与量子信号 | [Density.HS.haar_signal](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/HaarSignal.lean#L69) |
+| 4–6 | 三态判据 | [Kraus.theorem2](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L107) |
+| 7–9 | 钻石范数界 | [Kraus.theorem3](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Choi.lean#L114) |
+| 11–12 | 度规到爱因斯坦张量 | [MetricChart.einstein_eq](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/MetricCurvature.lean#L103) |
+| 13.1 | 标准体定标 | [Apparatus.measured](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Experiment.lean#L151) |
+| 13.2 | 仪器极限的实数判据 | [EinsteinInput.station_value](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L74) |
+| 14–15.1 | 四条读数一致 | [Data.theorem4](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Operational.lean#L55) |
+| 15.3 | 空间固定推出称序守恒 | [EinsteinInput.static_law](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L35) |
+| 15.3 | 含引力总能量守恒 | [EinsteinInput.gravitational_energy](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GravitationalEnergy.lean#L58) |
+| 15.4 | 只用完整陀螺轨道 | [EinsteinInput.gyroscope_energy](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinLimit.lean#L90) |
+| 15.4 | 中心钟与坐标时间 | [EinsteinInput.timed_limit](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/TimedOrbit.lean#L93) |
+| 15.5 | 稀疏尺度守恒 | [EinsteinInput.sampled_energy](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L98) |
+| 15.5 | 最优误差常数 | [EinsteinInput.sampled_sharp](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SampledScales.lean#L185) |
+| 17, A.1 | 有限与发散的轨道读数 | [Radial.spin_examples](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SpinExamples.lean#L25) |
+| 18–19 | 闭合无边界反例 | [World.full_counterexample](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/KillingEquation.lean#L110) |
+| 20 | 有限性、正性与唯一性 | [Radial.energy_obstructions](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/EnergyObstructions.lean#L85) |
+| 20.3 | 有限区域程序 | [Stream.finite_observer](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/FiniteObserver.lean#L87) |
 
 ### B.1　引力证明的依赖顺序
 
-先读静态推论，再读度规总定理。前者只把空间几何固定传递给信号。后者以信号守恒为输入，经逐时刻的尺度极限证明能量相等。其 [20 条受检路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L534)包括从度规求导、场方程、仪器、无界积分下界到有限结合修正的依赖。
+先读静态推论，再读度规总定理。前者只把空间几何固定传递给信号。后者以信号守恒为输入，经逐时刻的尺度极限证明能量相等。其 [20 条受检路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L711)包括从度规求导、场方程、仪器、无界积分下界到有限结合修正的依赖。
 
-整圈陀螺定理另查 [18 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L480)，允许的记录从自旋分量的微分方程开始。采样定理查 [13 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L451)，直接依赖逐时刻的极限。它没有调用逐尺度严格守恒的度规总定理。复验命令见附录 C。
+整圈陀螺定理另查 [18 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L657)，允许的记录从自旋分量的微分方程开始。采样定理查 [13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L628)，直接依赖逐时刻的极限。它没有调用逐尺度严格守恒的度规总定理。复验命令见附录 C。
 
 另设依赖排除检查。若 `conserved` 直接或间接引用 `energy`、`reports` 或 `tailBound`，审计即失败。这有助于发现把结论写进前提的改动。定义的物理解释仍须单独审查。
 
@@ -6698,7 +6701,7 @@ theorem fixed_prediction (h : ∀ t x, 0 < x → (S t).g.r x^2 = (S t₀).g.r x^
   exact ⟨hp,information_energy S t₀ hp⟩
 ```
 
-[信息到能量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110)使用第 B.3 节的结论并更换估计量。它同时给出有限性和正值判据。该入口的 [22 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L300) 包含式（34）的两次优化、解码、逐点积分以及含结合修正的引力结论。
+[信息到能量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L110)使用第 B.3 节的结论并更换估计量。它同时给出有限性和正值判据。该入口的 [22 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L477) 包含式（34）的两次优化、解码、逐点积分以及含结合修正的引力结论。
 
 ---
 
@@ -6726,11 +6729,11 @@ theorem particles_to_gravity (hg : 0 < G)
     (b.tracking e u v h hu hv) ha
 ```
 
-前两次调用 [source_from_tracks](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L30) 在两个时刻分别用式（47）替换粒子能量。最后一行用权重保持的双射证明两次实验可互相模拟。入口共有 [21 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L382)。
+前两次调用 [source_from_tracks](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GasFromTracks.lean#L30) 在两个时刻分别用式（47）替换粒子能量。最后一行用权重保持的双射证明两次实验可互相模拟。入口共有 [21 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L559)。
 
 ### B.6　守恒标签的检验范围
 
-[反例入口](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50)的 [25 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L413) 涵盖标量场方程、主能量条件、空间距离、实测球质量、总变差和一般重建障碍。标签的类型不受限，前提只有同一历史上的取值恒定。两次质量的差异由几何和场方程决定。
+[反例入口](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50)的 [25 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L590) 涵盖标量场方程、主能量条件、空间距离、实测球质量、总变差和一般重建障碍。标签的类型不受限，前提只有同一历史上的取值恒定。两次质量的差异由几何和场方程决定。
 
 核验区分两种任务。Lean 检查给定定义和前提下的命题。物理上为何能在一次实验中取得这些输入，仍需按第 24、26、29 节逐项说明。
 
@@ -6738,7 +6741,7 @@ theorem particles_to_gravity (hg : 0 < G)
 
 ### B.7　全制备判据的两个方向
 
-[Scope.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L72) 用 `law` 表示所有制备的切片实验与历史实验给出同一总量。`complete` 是式（66）的稠密性。下面两条等价式分别对应定理 17 的甲与乙、甲与丙。
+[Scope.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L72) 用 `law` 表示所有制备的切片实验与历史实验给出同一总量。`complete` 是式（66）的稠密性。下面两条等价式分别对应定理 17 的甲与乙、甲与丙。
 
 ```lean
 theorem iff_all : law j ↔ ∀ p : State A, complete p j := by
@@ -6757,11 +6760,11 @@ theorem iff_weak : law j ↔ ∀ p : State A, ∀ H : selfAdjoint A, ∀ h : mea
   exact forall_congr' fun p => criterion p j
 ```
 
-第一条的[15 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L916)包括中心化、微弱态的正性、损失界和汇总态。要核对反向推理，先看 [criterion](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L59)，再看 [vanishing](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48)。证明没有把总量相等写入 `complete` 的定义。
+第一条的[15 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1093)包括中心化、微弱态的正性、损失界和汇总态。要核对反向推理，先看 [criterion](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Sensitivity.lean#L59)，再看 [vanishing](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Scope.lean#L48)。证明没有把总量相等写入 `complete` 的定义。
 
 ### B.8　质量标定的输入
 
-[Directions.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L136) 在第 38 节的独立试验 `h` 下推出式（78）。`A` 与 `B` 分别是两个法向的无量纲方向变化率。
+[Directions.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L136) 在第 38 节的独立试验 `h` 下推出式（78）。`A` 与 `B` 分别是两个法向的无量纲方向变化率。
 
 ```lean
 theorem resolve (k : ℝ) (A B : Form) :
@@ -6771,13 +6774,13 @@ theorem resolve (k : ℝ) (A B : Form) :
   linarith
 ```
 
-关键是把两项[混合增量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L94)与[零速截距](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L122)分别确定。此步没有切片态或两个时刻之间的等式。
+关键是把两项[混合增量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L94)与[零速截距](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Directions.lean#L122)分别确定。此步没有切片态或两个时刻之间的等式。
 
 ---
 
 ### B.9　从切片完备性到整体守恒
 
-[Bridge.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53) 中 `full` 是式（61），`hp` 要求正参照，`cal` 要求独立标定。`C` 标记曲面邻域，空位表示正则零端。`total` 和 `low` 分别实现式（84）与（85）。
+[Bridge.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Bridge.lean#L53) 中 `full` 是式（61），`hp` 要求正参照，`cal` 要求独立标定。`C` 标记曲面邻域，空位表示正则零端。`total` 和 `low` 分别实现式（84）与（85）。
 
 ```lean
 variable {X V : Type*} [MeasurableSpace X] [AddCommGroup V] [Module ℝ V]
@@ -6808,13 +6811,13 @@ theorem moving (t u : ℝ) :
   relation C S F (transport p q j full r) hp cal t u
 ```
 
-`whole` 的[28 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1004)从不同时刻的总增益经过局部读数到达静态结论。`moving` 的[11 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1034)在去掉静态条件后保留变化界。原始类型中的邻域相容性和固定条件均可单独检查。
+`whole` 的[28 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1181)从不同时刻的总增益经过局部读数到达静态结论。`moving` 的[11 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1211)在去掉静态条件后保留变化界。原始类型中的邻域相容性和固定条件均可单独检查。
 
 ---
 
 ### B.10　预报和反例的输入不同
 
-[轨迹预报](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)的[20 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1076)使用无碰撞假设。下面是[剪切解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Solution.lean#L52)的[24 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1105)所对应的入口。其标签类型 `Z` 任意，`hc` 仅要求沿同一历史恒定。
+[轨迹预报](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Prediction.lean#L29)的[20 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1253)使用无碰撞假设。下面是[剪切解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Solution.lean#L52)的[24 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1282)所对应的入口。其标签类型 `Z` 任意，`hc` 仅要求沿同一历史恒定。
 
 ```lean
 theorem sky :
@@ -6848,13 +6851,13 @@ theorem counterexample {Z : Type*} {tag : ℝ → Z} (hc : ∀ t u, tag t = tag 
   exact ⟨w.1,w.2.2 G⟩
 ```
 
-`sky` 验证底空间的性质。场方程的分量等式在正则坐标图内成立。极点因子和[物质方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60)另验。光滑拼接的几何论证见第 41 节。
+`sky` 验证底空间的性质。场方程的分量等式在正则坐标图内成立。极点因子和[物质方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Euler.lean#L60)另验。光滑拼接的几何论证见第 41 节。
 
 ---
 
 ### B.11　量子几何读数的静态结论
 
-[QuantumHistory.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) 连接两个实验。`L` 使标签实验传递参照。`pos` 要求独立几何副本的滤波权重为正。`fix` 是第 43.8 节的算符条件。核对这三项时应分别检查制备、滤波和方向速率。
+[QuantumHistory.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) 连接两个实验。`L` 使标签实验传递参照。`pos` 要求独立几何副本的滤波权重为正。`fix` 是第 43.8 节的算符条件。核对这三项时应分别检查制备、滤波和方向速率。
 
 ```lean
 variable (L : ∀ t, Link P Q (U t)) (hp : 0 < reference Q z) (hl : l ≠ 0)
@@ -6879,17 +6882,17 @@ theorem conservation (fix : ∀ w i g, C₀ w i = some g → g.fixed)
   exact ⟨rfl,rfl⟩
 ```
 
-在[14 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1194)中，[reconstruction](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102) 把算符次序固定后的期望值转成六个读数的函数。[same_data](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56) 用固定条件比较两个时刻。最后两行把逐面等式传递到扫描总量。
+在[14 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1371)中，[reconstruction](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumShape.lean#L102) 把算符次序固定后的期望值转成六个读数的函数。[same_data](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L56) 用固定条件比较两个时刻。最后两行把逐面等式传递到扫描总量。
 
 ### B.12　验证的边界
 
-[变化公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93)不使用 `fix`。以上证明未构造任意引力系统的量子态，也未证明从经典度规静态可推出量子算符静态。对所有物理系统作这两步推广，需要独立的理论。
+[变化公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/QuantumHistory.lean#L93)不使用 `fix`。以上证明未构造任意引力系统的量子态，也未证明从经典度规静态可推出量子算符静态。对所有物理系统作这两步推广，需要独立的理论。
 
 ---
 
 ### B.13　从历史可辨识性到任意制备的称序守恒
 
-[Identify.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Identify.lean#L30) 的 `determines` 要求同一切片上不可区分的两态在全历史上也不可区分。`bounded` 给出式（129）的序界。下面先以反证法建立统一逼近，再取一个态得到逐态逼近。
+[Identify.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Identify.lean#L30) 的 `determines` 要求同一切片上不可区分的两态在全历史上也不可区分。`bounded` 给出式（129）的序界。下面先以反证法建立统一逼近，再取一个态得到逐态逼近。
 
 ```lean
 theorem uniform (h : bounded A) (unique : determines j) (x : selfAdjoint A)
@@ -6912,13 +6915,13 @@ theorem equivalent (h : bounded A) : Test.law j ↔ determines j :=
   ⟨necessary j,fun u => (Test.iff_all j).mpr (complete j h u)⟩
 ```
 
-[极小极大定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62)的[12 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1219)给出见证态对。[全体态等价定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31)的[10 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1241)还核对了序界和反向推理。仅有少数物理态时，不能直接调用这里的全体态结论。
+[极小极大定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimax.lean#L62)的[12 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1396)给出见证态对。[全体态等价定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CStarScope.lean#L31)的[10 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1418)还核对了序界和反向推理。仅有少数物理态时，不能直接调用这里的全体态结论。
 
 ---
 
 ### B.14　正参照与静态能量如何一起得到
 
-[Physical.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46) 的 `unique` 表示切片能区分历史态。`sep` 表示所选的两次标签制备可以区分。`anchor` 从这两项推出正参照。`cal` 只包含局部标定试验。
+[Physical.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L46) 的 `unique` 表示切片能区分历史态。`sep` 表示所选的两次标签制备可以区分。`anchor` 从这两项推出正参照。`cal` 只包含局部标定试验。
 
 ```lean
 variable {X V : Type*} [MeasurableSpace X] [AddCommGroup V] [Module ℝ V]
@@ -6938,15 +6941,15 @@ theorem stationary (loc : ∀ w i a, C w i = some a → a.Local)
     whole p q j (fun s => complete (j s) cstar (unique s) _) C S F hp cal loc fixed t u⟩
 ```
 
-这[23 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1267)依次核对状态判据、反演分母、所有时刻的同一参照、逐路径守恒和总量守恒。几何相容性 `loc` 与各向长度固定 `fixed` 仍是前提。此处没有把能量相等作为输入。
+这[23 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1444)依次核对状态判据、反演分母、所有时刻的同一参照、逐路径守恒和总量守恒。几何相容性 `loc` 与各向长度固定 `fixed` 仍是前提。此处没有把能量相等作为输入。
 
-在同一文件中，去掉 `fixed` 得到[运动关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56)。另有[量子分支](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75)，需要说明几何副本的滤波与算符如何随时刻比较。
+在同一文件中，去掉 `fixed` 得到[运动关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L56)。另有[量子分支](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Physical.lean#L75)，需要说明几何副本的滤波与算符如何随时刻比较。
 
 ---
 
 ### B.15　从较早的参照到尺度与速度平方的关系
 
-[TwoScales.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33) 用 `r` 时刻的参照和 `t` 时刻的对称读数。`a` 是比例，`v` 是相对于固有时间的变化率。结论 `law` 同时给出单条路径及路径类的式（145）。
+[TwoScales.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L33) 用 `r` 时刻的参照和 `t` 时刻的对称读数。`a` 是比例，`v` 是相对于固有时间的变化率。结论 `law` 同时给出单条路径及路径类的式（145）。
 
 ```lean
 variable {A B : Type*} [CStarAlgebra A] [po : PartialOrder A] [so : StarOrderedRing A]
@@ -6973,13 +6976,13 @@ theorem spatial {X : Type*} [MeasurableSpace X] (C : W → ι → Option (Templa
   exact h.trans k
 ```
 
-经典分支有[14 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1329)，[量子分支](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47)有[15 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1345)。圆空间中从指定路径到极小值的[选择结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79)另有[7 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1371)。第 46 节列出了它需要的面积估计输入。
+经典分支有[14 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1506)，[量子分支](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoScales.lean#L47)有[15 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1522)。圆空间中从指定路径到极小值的[选择结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/CapArea.lean#L79)另有[7 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1548)。第 46 节列出了它需要的面积估计输入。
 
 ---
 
 ### B.16　扫描优化后的反例
 
-[面积界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80)的[10 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1386)核对独立端点、弧线导数、积分次序和管状邻域极限。由此得到 [HalfLeaf.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L95) 的[10 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1405)。下式的 `f` 给出几何资料，`e` 为振幅界。
+[面积界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ArcTest.lean#L80)的[10 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1563)核对独立端点、弧线导数、积分次序和管状邻域极限。由此得到 [HalfLeaf.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/HalfLeaf.lean#L95) 的[10 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1582)。下式的 `f` 给出几何资料，`e` 为振幅界。
 
 ```lean
 theorem integrated (half : s.volume = 1/2) :
@@ -6991,11 +6994,11 @@ theorem integrated (half : s.volume = 1/2) :
   · nlinarith [mul_le_mul_of_nonneg_left t (sq_nonneg ε)]
 ```
 
-[扫描总量界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/AllSweeps.lean#L92)的[12 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1417)还使用标准球面扫描。[同一宇宙反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72)的[20 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1431)连到引力解、体积历史和预测误差。
+[扫描总量界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/AllSweeps.lean#L92)的[12 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1594)还使用标准球面扫描。[同一宇宙反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Separated.lean#L72)的[20 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1608)连到引力解、体积历史和预测误差。
 
 ### B.17　从可辨识性到观测到的差值
 
-[Minimized.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65) 的[19 条已核对路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1453)由正参照和三个方向增益读回上述差值。
+[Minimized.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Minimized.lean#L65) 的[19 条已核对路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1630)由正参照和三个方向增益读回上述差值。
 
 ```lean
 theorem gap_from_gains (hg : 0 < G) (e : small ε) :
@@ -7018,7 +7021,7 @@ theorem gap_from_gains (hg : 0 < G) (e : small ε) :
 
 ### B.18　双速率与同一历史中的精确差
 
-[分割面估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74)的[12 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1510)包括高度矩、体积偏差和面积补偿。[两种极轴的计算](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65)有[14 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1544)。这里 `d` 提供两种扫描。`c` 提供类内任意扫描在半体积处所需的几何资料。
+[分割面估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpLeaf.lean#L74)的[12 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1687)包括高度矩、体积偏差和面积补偿。[两种极轴的计算](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/OptimalPair.lean#L65)有[14 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1721)。这里 `d` 提供两种扫描。`c` 提供类内任意扫描在半体积处所需的几何资料。
 
 ```lean
 theorem two_speed {ρ G : ℝ} (hr : 0 < ρ) (hg : 0 < G) (c : S.smooth w) :
@@ -7029,7 +7032,7 @@ theorem two_speed {ρ G : ℝ} (hr : 0 < ρ) (hg : 0 < G) (c : S.smooth w) :
   constructor <;> congr 1 <;> ring
 ```
 
-在原来的周期解上，[具体差值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68)的[9 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1560)还核对了新旧曲面质量定义的一致性。
+在原来的周期解上，[具体差值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L68)的[9 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1737)还核对了新旧曲面质量定义的一致性。
 
 ```lean
 theorem optimized_gap :
@@ -7039,7 +7042,7 @@ theorem optimized_gap :
   ring
 ```
 
-[完整体积历史的两点误差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74)有[5 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1571)。先由几何算出差值，随后才用观察者的输入相同得到预测限制。
+[完整体积历史的两点误差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/ExactVisits.lean#L74)有[5 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1748)。先由几何算出差值，随后才用观察者的输入相同得到预测限制。
 
 **检查顺序。** 第一段中的两个值分别对应剪切与体积速率同号和异号。第二段把半径置一，并代入第 41 节的速率。代码中的扩展非负实数允许任意扫描有无限变差。只有在两个有限值已经求出后才转回实数做减法。
 
@@ -7047,7 +7050,7 @@ theorem optimized_gap :
 
 ### B.19　两根标尺的完整推导
 
-[TwoRods.lean](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50) 的[16 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1589)连到切片可辨识性、参照、两个标尺和优化。`report` 只读取半径、引力单位、早期参照和两项对称增益。
+[TwoRods.lean](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/TwoRods.lean#L50) 的[16 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1766)连到切片可辨识性、参照、两个标尺和优化。`report` 只读取半径、引力单位、早期参照和两项对称增益。
 
 ```lean
 theorem physical (ha : 0 < scale p t) (hf : f p t = 0)
@@ -7091,9 +7094,9 @@ theorem physical (ha : 0 < scale p t) (hf : f p t = 0)
 
 ### B.20　双标尺反演的稳定性
 
-[平方坐标中的最优性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35)有[8 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1656)。它给出充要条件。系数对全部允许输入对有效，当且仅当它至少为 $41/18$。[边界扰动](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L17)给出必要性，[跨分支的估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L50)使充分性也包括穿过折点的情形。
+[平方坐标中的最优性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L35)有[8 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1833)。它给出充要条件。系数对全部允许输入对有效，当且仅当它至少为 $41/18$。[边界扰动](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L17)给出必要性，[跨分支的估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/AxisSwitch.lean#L50)使充分性也包括穿过折点的情形。
 
-以下[归一化读数估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77)有[7 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1666)。这里 `band` 规定速率范围，`ratio` 是式（209）前定义的归一化增益。每一项都先换算到平方速率，再用最优的平方坐标估计。
+以下[归一化读数估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SharpConstant.lean#L77)有[7 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1843)。这里 `band` 规定速率范围，`ratio` 是式（209）前定义的归一化增益。每一项都先换算到平方速率，再用最优的平方坐标估计。
 
 ```lean
 theorem normalized {v p u q : ℝ} (h : band v p) (k : band u q) :
@@ -7118,9 +7121,9 @@ theorem normalized {v p u q : ℝ} (h : band v p) (k : band u q) :
 
 ### B.21　一个联合反例
 
-[四次访问的场方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71)有[11 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1607)。计算使用原解和新解共同满足的导数与范围条件。先证明这些条件，再在各自的历史上确定读数和质量。
+[四次访问的场方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L71)有[11 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1784)。计算使用原解和新解共同满足的导数与范围条件。先证明这些条件，再在各自的历史上确定读数和质量。
 
-[单标尺的误差下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80)有[15 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1631)。这里 `w` 固定方向系数和振幅，`hl` 将实际标尺的地点和方向与此系数相连，`hc` 保证附加标签在同一条历史上不变。`F` 可任取。
+[单标尺的误差下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L80)有[15 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1808)。这里 `w` 固定方向系数和振幅，`hl` 将实际标尺的地点和方向与此系数相连，`hc` 保证附加标签在同一条历史上不变。`F` 可任取。
 
 ```lean
 theorem obstruction :
@@ -7133,7 +7136,7 @@ theorem obstruction :
   exact ⟨f,g,h,by unfold threshold; positivity,w.one_probe S tag F d c hg hl hc⟩
 ```
 
-[取等构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55)有[6 条证明路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1648)，没有调用误差下界。该构造在两个不同读数处分别输出一对能量的中点。下界与取等在数学上分开，审查时也检查两者之间的依赖关系。
+[取等构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/SingleSignal.lean#L55)有[6 条证明路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1825)，没有调用误差下界。该构造在两个不同读数处分别输出一对能量的中点。下界与取等在数学上分开，审查时也检查两者之间的依赖关系。
 
 这些代码块逐行取自所链接的源码。省略的节变量、空间和函数定义在各模块中给出。
 
@@ -7143,7 +7146,7 @@ theorem obstruction :
 
 ### B.22　隔离条件失效在哪里
 
-[两条标量引力解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38)（[14 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1675)）在同一时刻以前完全相同。这里 `P` 与 `Q` 是同两条历史在两个时间截面上的过去记录实验。`ricci` 与 `stress` 对照里奇分量和迹反演后的源项。`K,H` 及偏置任取。
+[两条标量引力解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarRicci.lean#L38)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1852)）在同一时刻以前完全相同。这里 `P` 与 `Q` 是同两条历史在两个时间截面上的过去记录实验。`ricci` 与 `stress` 对照里奇分量和迹反演后的源项。`K,H` 及偏置任取。
 
 ```lean
 theorem isolated_pair {s b c : ℝ} (hs : s ≤ b) (hb : b < c) (K H a d : Six ℝ) :
@@ -7157,7 +7160,7 @@ theorem isolated_pair {s b c : ℝ} (hs : s ≤ b) (hb : b < c) (K H a d : Six �
   ⟨fun t => ⟨full _ t,full _ t⟩,obstruction hs hb K H a d⟩
 ```
 
-若改用别的称序分解，[忠实性检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/NoGo.lean#L26)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1691)）只要求相同输入的和为零，不同输入的和为正。这已排除了对所有过去记录都守恒的可能。
+若改用别的称序分解，[忠实性检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/NoGo.lean#L26)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1868)）只要求相同输入的和为零，不同输入的和为正。这已排除了对所有过去记录都守恒的可能。
 
 ```lean
 theorem faithful {s b c : ℝ} (hs : s ≤ b) (hb : b < c)
@@ -7170,13 +7173,13 @@ theorem faithful {s b c : ℝ} (hs : s ≤ b) (hb : b < c)
   exact positive _ _ _ (later hb)
 ```
 
-[势的导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Failure.lean#L19)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1699)）在任意小邻域都能突破任给的线性响应界。分叉的场满足无外源条件，却不满足后文用来推导可辨识性的正则性。证明只讨论当前和过去可测的记录。若提前提供完整未来，实验已经改变。
+[势的导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Failure.lean#L19)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1876)）在任意小邻域都能突破任给的线性响应界。分叉的场满足无外源条件，却不满足后文用来推导可辨识性的正则性。证明只讨论当前和过去可测的记录。若提前提供完整未来，实验已经改变。
 
 ---
 
 ### B.23　一个双向阈值
 
-[逐层估计](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L73)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1705)）先控制每个有限深度，再用任意远的尾部仍有发散的时间和，消去余量。`h` 是发散性，`hz` 是初始差异为零。`n` 控制精度，`k` 是待测阶数。
+[逐层估计](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Arrival.lean#L73)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1882)）先控制每个有限深度，再用任意远的尾部仍有发散的时间和，消去余量。`h` 是发散性，`hz` 是初始差异为零。`n` 控制精度，`k` 是待测阶数。
 
 ```lean
 theorem propagate (h : ¬ Summable (step w)) : Silent d t := by
@@ -7194,7 +7197,7 @@ theorem propagate (h : ¬ Summable (step w)) : Silent d t := by
   exact abs_nonpos_iff.mp (ge_of_tendsto lim' (Eventually.of_forall fun n => h₁ n k i))
 ```
 
-[有限精度版本](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Subspace.lean#L60)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1715)）只取有限层，在有限时段内把初始容差换成末端误差。精确结论的逆向则需要一个能在有限时间穿过所有层的实例。
+[有限精度版本](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Subspace.lean#L60)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1892)）只取有限层，在有限时段内把初始容差换成末端误差。精确结论的逆向则需要一个能在有限时间穿过所有层的实例。
 
 ```lean
 theorem all_orders {w : ℕ → ℝ} (r : Rates w) : Recovers w ↔ ¬ Summable (step w) := by
@@ -7209,13 +7212,13 @@ theorem real_test {w : ℕ → ℝ} (r : Rates w) : Recovers w ↔ Resolves w :=
   (all_orders r).trans (sharp r).symm
 ```
 
-[闭子代数检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32)（[13 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1724)）的逆向调用二点代数。正向把闭子代数视为闭子空间，将商空间中的差异压到零。阈值针对同一组上界容许的全部内部方程。某个固定模型即使给了很松的上界也可能可辨识。
+[闭子代数检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/OptimalTime.lean#L32)（[13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1901)）的逆向调用二点代数。正向把闭子代数视为闭子空间，将商空间中的差异压到零。阈值针对同一组上界容许的全部内部方程。某个固定模型即使给了很松的上界也可能可辨识。
 
 ---
 
 ### B.24　从没有外部输入到历史态
 
-[历史生成](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L44)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1739)）在任意切片取当下可测量代数的闭包。`here` 登记切片上的场，`history` 登记全部时刻合起来所生成的对象。两条登记条件均未说明一个时刻能否生成全部时刻。
+[历史生成](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L44)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1916)）在任意切片取当下可测量代数的闭包。`here` 登记切片上的场，`history` 登记全部时刻合起来所生成的对象。两条登记条件均未说明一个时刻能否生成全部时刻。
 
 ```lean
 structure Network (j : ℝ → B →⋆ₐ[ℝ] A) (I : Type*) where
@@ -7249,15 +7252,15 @@ theorem identifies (s : ℝ) : determines (j s) :=
   determines_of_dense (j s) (D.full iso s)
 ```
 
-`iso` 消去输入项，`closed` 沿两时刻间的无向区间传播子空间约束。稠密性得到后才调用[态的可辨识性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L54)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1746)），再由预测实验刻画守恒。
+`iso` 消去输入项，`closed` 沿两时刻间的无向区间传播子空间约束。稠密性得到后才调用[态的可辨识性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Histories.lean#L54)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1923)），再由预测实验刻画守恒。
 
-[局域量子系统](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Quantum.lean#L61)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1753)）与[非交换二次场](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Quadratic.lean#L97)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1760)）分别从作用范围和乘积的求导法则获得响应上界。检查二者时要保留场的归一化与生成条件。
+[局域量子系统](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Quantum.lean#L61)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1930)）与[非交换二次场](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Quadratic.lean#L97)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1937)）分别从作用范围和乘积的求导法则获得响应上界。检查二者时要保留场的归一化与生成条件。
 
 ---
 
 ### B.25　动力学输入与标尺输入
 
-[光滑方程的比较](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Cauchy.lean#L20)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1772)）允许两条轨道有同一个外部输入。取差后该项消去。证明在两个轨道的紧区间上构造响应界，未要求任意初态都有全局解。`N` 可以随时间变化。
+[光滑方程的比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Cauchy.lean#L20)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1949)）允许两条轨道有同一个外部输入。取差后该项消去。证明在两个轨道的紧区间上构造响应界，未要求任意初态都有全局解。`N` 可以随时间变化。
 
 ```lean
 theorem cauchy {x y : ℝ → X} {F : X → X} {N : ℝ → ℝ} {input : ℝ → X}
@@ -7276,7 +7279,7 @@ theorem cauchy {x y : ℝ → X} {F : X → X} {N : ℝ → ℝ} {input : ℝ �
   exact h u hu
 ```
 
-[四变量的算符模型](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/EinsteinModel.lean#L48)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1779)）由另一条路径处理有序乘积。两类模型都要另行提供方向观测与几何的对应。下式是[所有方向的长度公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L92)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1790)）的陈述部分。
+[四变量的算符模型](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/EinsteinModel.lean#L48)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1956)）由另一条路径处理有序乘积。两类模型都要另行提供方向观测与几何的对应。下式是[所有方向的长度公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Lengths.lean#L92)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1967)）的陈述部分。
 
 ```lean
 theorem all_lengths (r : Rods X V) (t : ℝ) (x : X)
@@ -7294,7 +7297,7 @@ theorem all_lengths (r : Rods X V) (t : ℝ) (x : X)
 
 ### B.26　两个增益怎样测量剪切
 
-在同一损失单位下，`evenMean` 和 `oddMean` 各自求最优预测增益。`read` 的六个分量取同一个模板。`dist` 计算六个差的平方均值。下列定义和[剪切分解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L40)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1796)）给出式（248）与（249）。
+在同一损失单位下，`evenMean` 和 `oddMean` 各自求最优预测增益。`read` 的六个分量取同一个模板。`dist` 计算六个差的平方均值。下列定义和[剪切分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L40)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1973)）给出式（248）与（249）。
 
 ```lean
 def S (K c : Six ℝ) := evenMean P (nn (read K-c)) 1
@@ -7322,15 +7325,15 @@ theorem rest (hi : 0 < P.I) (K : Six ℝ) : O P K 0 = 0 ↔ K = 0 := by
     mul_eq_zero,or_iff_left hi.ne',zero]
 ```
 
-[静止判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L47)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1802)）要求正参照，否则两项都是零。`frobenius` 返回范数平方。对称矩阵换正交标架后，[客观性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Objectivity.lean#L32)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1808)）保证均方与剪切的范数平方不变。任给非零偏置，比较时还须指定它所对应的方向。
+[静止判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L47)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1979)）要求正参照，否则两项都是零。`frobenius` 返回范数平方。对称矩阵换正交标架后，[客观性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Objectivity.lean#L32)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1985)）保证均方与剪切的范数平方不变。任给非零偏置，比较时还须指定它所对应的方向。
 
-[最优性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Optimal.lean#L45)（[2 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1813)）比较六条单位轴线等权采样的上下界，分别在纯剪切和纯伸缩上检验。这个结论约束测量的条件数，没有断言最优轴线的标记唯一。
+[最优性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Optimal.lean#L45)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1990)）比较六条单位轴线等权采样的上下界，分别在纯剪切和纯伸缩上检验。这个结论约束测量的条件数，没有断言最优轴线的标记唯一。
 
 ---
 
 ### B.27　标定、次数和误差
 
-[有参照的反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L66)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1817)）用零偏置和六个坐标偏置。[少一组的反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L70)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1822)）允许固定任意基点和至多五个其他中心。即使同时报告两项也会碰撞。
+[有参照的反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L66)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1994)）用零偏置和六个坐标偏置。[少一组的反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Gains.lean#L70)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L1999)）允许固定任意基点和至多五个其他中心。即使同时报告两项也会碰撞。
 
 ```lean
 theorem seven {i : ℝ} (hi : 0 < i) (K : Six ℝ) :
@@ -7343,7 +7346,7 @@ theorem necessary {m : ℕ} (hm : m < 6) (base : Six ℝ) (c : Fin m → Six ℝ
     ∀ i, (S P K (c i),O P K (c i)) = (S P H (c i),O P H (c i)) := by
 ```
 
-[去掉保存的参照](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L93)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1828)）时，再测一次相反偏置即可。[七组简并](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L42)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1833)）允许两个真实的正参照，用对称项作为唯一输出。两个下界都以事先固定中心为前提。
+[去掉保存的参照](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L93)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2005)）时，再测一次相反偏置即可。[七组简并](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Calibration.lean#L42)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2010)）允许两个真实的正参照，用对称项作为唯一输出。两个下界都以事先固定中心为前提。
 
 ```lean
 theorem independent {i : ℝ} (hi : 0 < i) (K : Six ℝ) (k : Fin 6) :
@@ -7361,7 +7364,7 @@ theorem dark_seven (b : Six ℝ) (c : Fin 6 → Six ℝ) :
         ∀ k, signal i (read K) (c k) = signal j (read H) (c k) := by
 ```
 
-[误差上界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L32)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1841)）针对从增益换算出的距离平方。零偏置误差在六个坐标中共用。[达到等号的张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L53)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1847)）排除了仅因把误差当成独立数而放大常数的可能。
+[误差上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L32)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2018)）针对从增益换算出的距离平方。零偏置误差在六个坐标中共用。[达到等号的张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Noise.lean#L53)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2024)）排除了仅因把误差当成独立数而放大常数的可能。
 
 ```lean
 theorem saturation (ε : ℝ) (he : 0 ≤ ε) :
@@ -7373,7 +7376,7 @@ theorem saturation (ε : ℝ) (he : 0 ≤ ε) :
 
 ### B.28　从局部长度到静态总量
 
-[六个标记方向](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1852)）把实验标尺与张量读数相连。[历史判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L49)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1859)）讨论所有制备对在限制到一个切片后能否保持总增益。某一对恰好给出恒定读数不足以替代此量词。
+[六个标记方向](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/RodExperiment.lean#L38)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2029)）把实验标尺与张量读数相连。[历史判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Conservation.lean#L49)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2036)）讨论所有制备对在限制到一个切片后能否保持总增益。某一对恰好给出恒定读数不足以替代此量词。
 
 ```lean
 theorem rods (h : Ready r t x n) :
@@ -7386,7 +7389,7 @@ theorem rods (h : Ready r t x n) :
   congr 1 <;> apply e <;> simp only [neg_sq,a,b] <;> linarith [weights.2.2.1]
 ```
 
-[曲面质量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Screen.lean#L52)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1866)）先按长度和剪切计算，再证明与独立测试决定的曲面规则相符。`Local` 登记几何关系，`Tests` 登记规则所通过的测试。
+[曲面质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Screen.lean#L52)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2043)）先按长度和剪切计算，再证明与独立测试决定的曲面规则相符。`Local` 登记几何关系，`Tests` 登记规则所通过的测试。
 
 ```lean
 theorem gravity (r : Rods X V) (t : ℝ) (n : X → V) (G : ℝ) (h : r.Local)
@@ -7396,7 +7399,7 @@ theorem gravity (r : Rods X V) (t : ℝ) (n : X → V) (G : ℝ) (h : r.Local)
   simp_rw [f.resolve,← Axes.shear_section,Axes.restrict r h t]
 ```
 
-下段取自[固定各方向长度的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L74)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1872)）后半部。`fixed` 先消去伸缩张量，再固定空间项。`hm` 是仪器读数相同，`ha` 是独立曲面规则的读数相同。最后的改写传播到总变差和扫描族下确界。
+下段取自[固定各方向长度的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ledger.lean#L74)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2049)）后半部。`fixed` 先消去伸缩张量，再固定空间项。`hm` 是仪器读数相同，`ha` 是独立曲面规则的读数相同。最后的改写传播到总变差和扫描族下确界。
 
 ```lean
     | some r =>
@@ -7417,7 +7420,7 @@ theorem gravity (r : Rods X V) (t : ℝ) (n : X → V) (G : ℝ) (h : r.Local)
 
 ### B.29　检查是否把能量守恒写进前提
 
-[无输入网络的总量定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L60)（[15 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1877)）把所有待证性质打包为 `Result`。`i` 从一次预测实验保存。`D` 衡量两个几何剖面之差。最后一个蕴含才使用各方向长度固定。比较式容许扩展非负实数。
+[无输入网络的总量定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L60)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2054)）把所有待证性质打包为 `Result`。`i` 从一次预测实验保存。`D` 衡量两个几何剖面之差。最后一个蕴含才使用各方向长度固定。比较式容许扩展非负实数。
 
 ```lean
 def Result (j : ℝ → B →⋆ₐ[ℝ] A) : Prop :=
@@ -7461,7 +7464,7 @@ theorem closed_system (M : Response.Network j I) (iso : M.isolated) :
 
 ### B.30　同一几何问题的两种动力学
 
-[二次方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L64)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1894)）与[局域量子演化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L68)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1904)）分别给出 `energy` 所需的称序守恒。两条推导共用同一经典长度实验。若实验中的方向分量也是算符，须另行处理涨落。
+[二次方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L64)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2071)）与[局域量子演化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Total.lean#L68)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2081)）分别给出 `energy` 所需的称序守恒。两条推导共用同一经典长度实验。若实验中的方向分量也是算符，须另行处理涨落。
 
 ```lean
 theorem field_system (M : Response.Quadratic j I) (iso : ∀ a v, M.port a v = 0) :
@@ -7473,7 +7476,7 @@ theorem quantum_system (M : Response.Spin j I) (iso : ∀ v k l, M.port k l v = 
   energy p q C F N J G r H c t u sep loc cal (spin M iso)
 ```
 
-[四次回访的平均读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L54)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1914)）考察前两次事件。`c` 是共同的尺度参数。零偏置两项都相等，平均信号已包含剪切平方。
+[四次回访的平均读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L54)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2091)）考察前两次事件。`c` 是共同的尺度参数。零偏置两项都相等，平均信号已包含剪切平方。
 
 ```lean
 theorem blind (c : ℝ) :
@@ -7482,7 +7485,7 @@ theorem blind (c : ℝ) :
     Axes.S (P 0) A 0 = Axes.S (P π) B 0 ∧ Axes.O (P 0) A 0 = Axes.O (P π) B 0 := by
 ```
 
-[逐方向反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L72)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1920)）对四个事件都给出正确总量，且前两个总量严格不同。下段中 `visits` 提供实际事件的数据，`table` 提供独立算出的总量，`thresholds` 提供比较所需的不等式。
+[逐方向反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Revisit.lean#L72)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2097)）对四个事件都给出正确总量，且前两个总量严格不同。下段中 `visits` 提供实际事件的数据，`table` 提供独立算出的总量，`thresholds` 提供比较所需的不等式。
 
 ```lean
 theorem resolves {Y L : Type*} [MeasurableSpace L] (S : Family Y L)
@@ -7500,7 +7503,7 @@ theorem resolves {Y L : Type*} [MeasurableSpace L] (S : Family Y L)
 
 ### B.31　全部偏置仍丢失量子信息
 
-在[算符剪切公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L48)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1925)）中，`moment` 对滤波后的二次量取期望。算符之和先于平方。用期望值的平方替代它会漏掉方差。
+在[算符剪切公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumGain.lean#L48)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2102)）中，`moment` 对滤波后的二次量取期望。算符之和先于平方。用期望值的平方替代它会漏掉方差。
 
 ```lean
 theorem shear_gain (K : Six (selfAdjoint A)) :
@@ -7511,7 +7514,7 @@ theorem shear_gain (K : Six (selfAdjoint A)) :
   exact ⟨(settings _ _ _ _).1,(settings _ _ _ _).2.1⟩
 ```
 
-[泡利矩阵反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Pauli.lean#L75)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1933)）给出两个张量，对任意经典偏置的两项增益完全相同。改用先组合方向再测量的实验，重建值分别为一和零。
+[泡利矩阵反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Pauli.lean#L75)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2110)）给出两个张量，对任意经典偏置的两项增益完全相同。改用先组合方向再测量的实验，重建值分别为一和零。
 
 ```lean
 theorem blind {E : Type*} [AddCommGroup E] [Module ℝ E] (P : Experiment E)
@@ -7528,7 +7531,7 @@ theorem blind {E : Type*} [AddCommGroup E] [Module ℝ E] (P : Experiment E)
   exact ⟨rfl,rfl,distinguish⟩
 ```
 
-[半径界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Interval.lean#L45)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1941)）适用于一般输入。在中心化的特定曲线族上，[区间可达性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1948)）证明每个值都能实现。[极小极大下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L60)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1955)）允许估计器读取整条曲线，选择区间中点达到该下界。
+[半径界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Interval.lean#L45)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2118)）适用于一般输入。在中心化的特定曲线族上，[区间可达性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L49)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2125)）证明每个值都能实现。[极小极大下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/SharpInterval.lean#L60)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2132)）允许估计器读取整条曲线，选择区间中点达到该下界。
 
 ```lean
 theorem exact_range (q d : ℝ) :
@@ -7540,7 +7543,7 @@ theorem exact_range (q d : ℝ) :
 
 ### B.32　量子补测与经典标尺的区别
 
-[两组补测的反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MinimumTaps.lean#L36)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1962)）对任意两组固定权重构造碰撞。相同的是两组线性组合算符本身，故读取它们的任意函数也无助于区分。
+[两组补测的反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MinimumTaps.lean#L36)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2139)）对任意两组固定权重构造碰撞。相同的是两组线性组合算符本身，故读取它们的任意函数也无助于区分。
 
 ```lean
 theorem minimum {E : Type*} [AddCommGroup E] [Module ℝ E] (P : Experiment E)
@@ -7553,7 +7556,7 @@ theorem minimum {E : Type*} [AddCommGroup E] [Module ℝ E] (P : Experiment E)
         Directions.reduce i (taps state 1 P (Axes.read K)) := by
 ```
 
-[滤波后的局部变化式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L55)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1973)）保留两个面的权重和曲率项。[量子实验的整体结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1979)）用同一个从历史推出的正参照。`pos` 还要求相应滤波权重为正。
+[滤波后的局部变化式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Ordered.lean#L55)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2150)）保留两个面的权重和曲率项。[量子实验的整体结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/QuantumChain.lean#L38)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2156)）用同一个从历史推出的正参照。`pos` 还要求相应滤波权重为正。
 
 ```lean
 theorem chain (M : Response.Network j I) (iso : M.isolated) (t u : ℝ) :
@@ -7569,7 +7572,7 @@ theorem chain (M : Response.Network j I) (iso : M.isolated) (t u : ℝ) :
     both ω (detector p q j) C G _ S₀ hp hc pos t u⟩
 ```
 
-与之对照，[标尺版本](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81)（[16 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L1991)）从实际长度的导数得到经典方向输入。`frames` 检查每个位置的正交标架与可微性。
+与之对照，[标尺版本](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ReadingChain.lean#L81)（[16 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2168)）从实际长度的导数得到经典方向输入。`frames` 检查每个位置的正交标架与可微性。
 
 ```lean
 theorem from_rods (frames : regular C N) (M : Response.Network j I) (iso : M.isolated) :
@@ -7583,7 +7586,7 @@ theorem from_rods (frames : regular C N) (M : Response.Network j I) (iso : M.iso
 
 ### B.33　局部质量如何成为扫描总量
 
-[霍普夫扫描](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L78)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2009)）中，剖面从零出发，走到带符号的峰值，再回到零。`absolute` 给出总变差为其绝对值的两倍。这里的绝对值来自对剖面的分割。
+[霍普夫扫描](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/HopfSweep.lean#L78)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2186)）中，剖面从零出发，走到带符号的峰值，再回到零。`absolute` 给出总变差为其绝对值的两倍。这里的绝对值来自对剖面的分割。
 
 ```lean
 theorem absolute (m : ℝ) : total (curve m) (Icc 0 π) = ENNReal.ofReal (2*|m|) := by
@@ -7603,7 +7606,7 @@ theorem energy_eq {G : ℝ} (hg : 0 < G) (a b U V : ℝ) :
   ring
 ```
 
-规则通过测试后，不同标记得到相同剖面。对这个族取下确界不会改变结果。若换用测地球面，即使是同一个圆三球也会得到[不同的有限总量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2018)）。
+规则通过测试后，不同标记得到相同剖面。对这个族取下确界不会改变结果。若换用测地球面，即使是同一个圆三球也会得到[不同的有限总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PathChoice.lean#L39)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2195)）。
 
 ```lean
 theorem two_totals {G t : ℝ} (hg : 0 < G)
@@ -7619,7 +7622,7 @@ theorem two_totals {G t : ℝ} (hg : 0 < G)
 
 ### B.34　由真空场到总量
 
-[里奇张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Einstein.lean#L59)（[2 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2025)）在正交标架中逐分量计算。`At` 的约束与两条演化式给出爱因斯坦方程，`lapse` 保证可以消去时间换算因子。
+[里奇张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Einstein.lean#L59)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2202)）在正交标架中逐分量计算。`At` 的约束与两条演化式给出爱因斯坦方程，`lapse` 保证可以消去时间换算因子。
 
 ```lean
 theorem full :
@@ -7636,7 +7639,7 @@ theorem full :
   exact ⟨h.constraint,rfl,rfl⟩
 ```
 
-[积分预报](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Transport.lean#L70)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2029)）把初始有符号量与剪切源相加。[轨道唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumUnique.lean#L54)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2036)）另用同一时钟和相同初值比较两条轨道，允许两个时间任意排序。
+[积分预报](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Transport.lean#L70)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2206)）把初始有符号量与剪切源相加。[轨道唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumUnique.lean#L54)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2213)）另用同一时钟和相同初值比较两条轨道，允许两个时间任意排序。
 
 ```lean
 theorem predict (hp : p.Solves N Λ [[s,t]]) (hq : q.Solves N Λ [[s,t]])
@@ -7646,7 +7649,7 @@ theorem predict (hp : p.Solves N Λ [[s,t]]) (hq : q.Solves N Λ [[s,t]])
   rw [snapshot,snapshot,ha,hb,hU,hV]
 ```
 
-[真空测量定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27)（[18 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2048)）将上述步骤与历史态确定、仪器解码合并。三种表达分别来自双尺度剖面、单方向补测及积分预报。
+[真空测量定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumMeter.lean#L27)（[18 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2225)）将上述步骤与历史态确定、仪器解码合并。三种表达分别来自双尺度剖面、单方向补测及积分预报。
 
 ```lean
     0 < i ∧ m = Hopf.profile F d (v.a t) (v.b t) (v.U t) (v.V t) ∧
@@ -7662,7 +7665,7 @@ theorem predict (hp : p.Solves N Λ [[s,t]]) (hq : q.Solves N Λ [[s,t]])
 
 ### B.35　同一半径、同一均值与不同质量
 
-[Taub 方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L79)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2068)）要求参数和所取时段满足正性条件。[四倍差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L40)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2079)）的两组数据落在真空解上。取共同的长度单位后，平均伸缩和剪切平方都相同。
+[Taub 方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TaubJet.lean#L79)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2245)）要求参数和所取时段满足正性条件。[四倍差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L40)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2256)）的两组数据落在真空解上。取共同的长度单位后，平均伸缩和剪切平方都相同。
 
 ```lean
 theorem vacuum : At (a L) (b L μ) (U L μ) (V L μ) (N L μ s) 0 s := by
@@ -7679,7 +7682,7 @@ theorem anchor_pair (G : ℝ) :
     energy G 1 1 2 (-7/4) = 4*energy G 1 1 (-1/2) (13/4) := by
 ```
 
-[零偏置碰撞](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L24)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2087)）对所有参考长度成立。[无法控制倍数误差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L31)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2092)）的证明把待反驳的倍数平方后用作构造参数的下界。两个真值若都能被同一预测双向控制，真值之比就不能超过这个平方。
+[零偏置碰撞](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L24)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2264)）对所有参考长度成立。[无法控制倍数误差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Unbounded.lean#L31)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2269)）的证明把待反驳的倍数平方后用作构造参数的下界。两个真值若都能被同一预测双向控制，真值之比就不能超过这个平方。
 
 ```lean
 theorem no_factor {G B : ℝ} (hg : 0 < G) (hb : 0 < B) (f : (ℝ × (ℝ → ℝ)) → ℝ) :
@@ -7692,7 +7695,7 @@ theorem no_factor {G B : ℝ} (hg : 0 < G) (hb : 0 < B) (f : (ℝ × (ℝ → �
   linarith only [he,hu,mul_le_mul_of_nonneg_left hl hb.le]
 ```
 
-[水平轴补测](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L51)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2102)）保留特定方向，利用圆切片处的真空约束即可恢复总量。
+[水平轴补测](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumPair.lean#L51)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2279)）保留特定方向，利用圆切片处的真空约束即可恢复总量。
 
 ```lean
 theorem axis {A : Type*} [AddCommGroup A] [Module ℝ A] (P : Rate.Experiment A)
@@ -7705,14 +7708,14 @@ theorem axis {A : Type*} [AddCommGroup A] [Module ℝ A] (P : Rate.Experiment A)
 
 ### B.36　耦合体系中的演化方程
 
-[物理方程的化简](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2109)）是双向的。正向从几何与无源电磁方程读出演化，反向将解代回分量方程。`L` 是尘埃密度，须满足由其余变量算出的约束。
+[物理方程的化简](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Physical.lean#L41)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2286)）是双向的。正向从几何与无源电磁方程读出演化，反向将解代回分量方程。`L` 是尘埃密度，须满足由其余变量算出的约束。
 
 ```lean
 theorem reduce {p : Path} {N Λ L s : ℝ} :
     p.Physical N Λ L s ↔ p.On N Λ s ∧ L = p.dust Λ s := by
 ```
 
-[共动密度关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterBalance.lean#L38)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2120)）由场方程求导得到。二者对方向尺度的幂次不同，不能把物质的两条平衡式合成整体质量守恒。
+[共动密度关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterBalance.lean#L38)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2297)）由场方程求导得到。二者对方向尺度的幂次不同，不能把物质的两条平衡式合成整体质量守恒。
 
 ```lean
 theorem comoving :
@@ -7727,7 +7730,7 @@ theorem comoving :
     ring
 ```
 
-[六个数的唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2129)）把上文的光滑比较用于两个相同初值的解。这里令外部输入为零。
+[六个数的唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterHistory.lean#L19)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2306)）把上文的光滑比较用于两个相同初值的解。这里令外部输入为零。
 
 ```lean
 theorem same {p q : Path} {N : ℝ → ℝ} {Λ s t : ℝ}
@@ -7739,7 +7742,7 @@ theorem same {p q : Path} {N : ℝ → ℝ} {Λ s t : ℝ}
     (fun u hu => Path.jet (hp u hu)) (fun u hu => Path.jet (hq u hu)) e
 ```
 
-[有物质的积分公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2137)）仍以有符号量为中间变量。`flow` 含尘埃、剪切和电磁源。积分结束才取绝对值。
+[有物质的积分公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MatterTransport.lean#L81)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2314)）仍以有符号量为中间变量。`flow` 含尘埃、剪切和电磁源。积分结束才取绝对值。
 
 ```lean
 theorem forecast (G : ℝ) (h : ∀ r ∈ [[s,t]], p.On (N r) Λ r)
@@ -7769,7 +7772,7 @@ structure Laboratory (Ω : Type*) [MeasurableSpace Ω] (J : Set ℝ) where
   observe : ∀ t ∈ J, Measurable (fun x => (path x).read t)
 ```
 
-[静态条件](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Forced.lean#L32)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2145)）迫使两个主速率均为零，并限制允许的物质。下段是[完整定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Complete.lean#L30)（[21 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2152)）的证明。`hs` 已经从场方程得到历史辨识、标定和总量表达。`fixed` 在此后才使用。
+[静态条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Forced.lean#L32)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2322)）迫使两个主速率均为零，并限制允许的物质。下段是[完整定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Complete.lean#L30)（[21 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2329)）的证明。`hs` 已经从场方程得到历史辨识、标定和总量表达。`fixed` 在此后才使用。
 
 ```lean
   have hs (u : J) := M.sample.chain p q s u H c G x sep hg
@@ -7797,7 +7800,7 @@ structure Laboratory (Ω : Type*) [MeasurableSpace Ω] (J : Set ℝ) where
 
 ### B.38　场在演化，空间长度不变
 
-[两条电磁场历史](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L68)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2175)）的应力相同。因此只读应力不能分辨它们，实际制备保留电场和磁场方向。[显式的仪器实验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L52)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2182)）由两个点制备算出正参照二分之一。`H,c` 仅用于保存时的设置。
+[两条电磁场历史](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ClockStates.lean#L68)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2352)）的应力相同。因此只读应力不能分辨它们，实际制备保留电场和磁场方向。[显式的仪器实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/StaticUniverse.lean#L52)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2359)）由两个点制备算出正参照二分之一。`H,c` 仅用于保存时的设置。
 
 ```lean
 theorem observe_all (s t : (univ : Set ℝ)) (x : Bool) (H c : Axes.Six ℝ) :
@@ -7810,7 +7813,7 @@ theorem observe_all (s t : (univ : Set ℝ)) (x : Bool) (H c : Axes.Six ℝ) :
     0 < T t ∧ T t < ⊤ ∧ T t = T s := by
 ```
 
-[实现定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Realization.lean#L38)（[16 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2190)）同时要求电场在原点的导数为正，逐时验证几何和电磁方程、源项不等式，并在任意两时刻比较总量。`E` 在 `M.path` 内表示电场，`T` 表示总量。
+[实现定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Realization.lean#L38)（[16 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2367)）同时要求电场在原点的导数为正，逐时验证几何和电磁方程、源项不等式，并在任意两时刻比较总量。`E` 在 `M.path` 内表示电场，`T` 表示总量。
 
 ```lean
 theorem realized (hg : 0 < G) (s t : (univ : Set ℝ)) :
@@ -7841,7 +7844,7 @@ theorem realized (hg : 0 < G) (s t : (univ : Set ℝ)) :
 
 ### B.39　零点与无穷远
 
-[真空零点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Crossing.lean#L52)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2208)）有非零曲率分量，且混合曲率以非零斜率穿过零。取绝对值后读数出现尖点。以下是该例的联合结论。
+[真空零点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Crossing.lean#L52)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2385)）有非零曲率分量，且混合曲率以非零斜率穿过零。取绝对值后读数出现尖点。以下是该例的联合结论。
 
 ```lean
 theorem crossing {G : ℝ} (hg : 0 < G) :
@@ -7852,7 +7855,7 @@ theorem crossing {G : ℝ} (hg : 0 < G) :
       (fun u => energy G (a 1 u) (b 1 1 u) (U 1 1 u) (V 1 1 u)) 1 := by
 ```
 
-另一个问题出现在非紧空间。[有限半径上的区分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Profiles.lean#L56)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2220)）先于极限运算。[径向仪器](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L42)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2226)）还读取空间数据。`P.even` 的输入 `data.q` 不能由零偏置伸缩读数代替。
+另一个问题出现在非紧空间。[有限半径上的区分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Profiles.lean#L56)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2397)）先于极限运算。[径向仪器](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/OuterMeter.lean#L42)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2403)）还读取空间数据。`P.even` 的输入 `data.q` 不能由零偏置伸缩读数代替。
 
 ```lean
 theorem radial (hi : 0 < i) (same : ∀ K c, Axes.S P K c + Axes.O P K c = i)
@@ -7866,7 +7869,7 @@ theorem radial (hi : 0 < i) (same : ∀ K c, Axes.S P K c + Axes.O P K c = i)
   rw [e]
 ```
 
-[两个星团的比较](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41)（[12 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2235)）使用同一对制备、相同的时间方向曲线。末端质量一有限一发散。最后一行还给出了第一部分结构信号的统一上界。
+[两个星团的比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/EndsPair.lean#L41)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2412)）使用同一对制备、相同的时间方向曲线。末端质量一有限一发散。最后一行还给出了第一部分结构信号的统一上界。
 
 ```lean
     (∀ v, ∀ μ ν : Measure Bool, μ.map (now ha hg v) = ν.map (now ha hg v) → μ = ν) ∧
@@ -7883,7 +7886,7 @@ theorem radial (hi : 0 < i) (same : ∀ K c, Axes.S P K c + Axes.O P K c = i)
 
 ### B.40　何时可把守恒传到总量
 
-[有符号变化率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Power.lean#L76)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2249)）含正因子和一个可以变号的代数式。读数取绝对值，不能直接在零点对绝对值求导。
+[有符号变化率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Power.lean#L76)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2426)）含正因子和一个可以变号的代数式。读数取绝对值，不能直接在零点对绝对值求导。
 
 ```lean
 def factor (G : ℝ) (a b : ℝ → ℝ) (s : ℝ) := peak (a s) (b s)^3/G
@@ -7898,7 +7901,7 @@ def power (y U V Λ L W : ℝ) :=
   U*(Λ-W)+(V-U)*(3/2*psi y U V+3*y^2-L/2)
 ```
 
-[开区间判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/BalanceTest.lean#L61)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2257)）先处理零点，再应用中值定理。`field` 只登记耦合方程，`source` 使用由约束反演的尘埃密度。
+[开区间判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/BalanceTest.lean#L61)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2434)）先处理零点，再应用中值定理。`field` 只登记耦合方程，`source` 使用由约束反演的尘埃密度。
 
 ```lean
 theorem test {G : ℝ} (hg : 0 < G) (p : Matter.Path) {N : ℝ → ℝ} {Λ : ℝ}
@@ -7908,7 +7911,7 @@ theorem test {G : ℝ} (hg : 0 < G) (p : Matter.Path) {N : ℝ → ℝ} {Λ : �
       ∀ t ∈ J, source p Λ t = 0 := by
 ```
 
-[仪器判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38)（[13 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2265)）用实际的尘埃密度。取实数值前先证总量有限。无论功率是否为零，称序和都恒定。总量恒定当且仅当功率在整个区间为零。
+[仪器判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/PowerMeter.lean#L38)（[13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2442)）用实际的尘埃密度。取实数值前先证总量有限。无论功率是否为零，称序和都恒定。总量恒定当且仅当功率在整个区间为零。
 
 ```lean
 theorem power_test :
@@ -7930,7 +7933,7 @@ theorem power_test :
 
 ### B.41　总量在任意短的时段内变化
 
-以下各式限于零宇宙学常数的双轴真空。在[两类临界点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Critical.lean#L69)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2280)）上，`testField` 从正变负。若混合曲率为零则不可能是这样的点，所得[尖点](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L24)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2288)）有严格局部极小值。
+以下各式限于零宇宙学常数的双轴真空。在[两类临界点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Critical.lean#L69)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2457)）上，`testField` 从正变负。若混合曲率为零则不可能是这样的点，所得[尖点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L24)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2465)）有严格局部极小值。
 
 ```lean
 theorem descends (h : At a b U V n 0 s)
@@ -7947,7 +7950,7 @@ theorem zero_crossing (hg : 0 < G) (h : At a b U V n 0 s)
     ∀ᶠ t in 𝓝[≠] s, 0 < reading G a b U V t := by
 ```
 
-[严格极大值](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L62)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2295)）的证明改看有符号量的平方。它的导数是正系数乘 `testField`。`peak_test` 分别对临界点两侧应用中值定理。
+[严格极大值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Extrema.lean#L62)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2472)）的证明改看有符号量的平方。它的导数是正系数乘 `testField`。`peak_test` 分别对临界点两侧应用中值定理。
 
 ```lean
   have law : ∀ᶠ t in 𝓝 s, ∃ c : ℝ, 0 < c ∧
@@ -7960,7 +7963,7 @@ theorem zero_crossing (hg : 0 < G) (h : At a b U V n 0 s)
   exact sq_lt_sq.mp ht
 ```
 
-[邻近变化定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2305)）排除了任意小邻域内的常值总量。选定的制备、保存时刻和引力常数全程不变。
+[邻近变化定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/VacuumDrift.lean#L52)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2482)）排除了任意小邻域内的常值总量。选定的制备、保存时刻和引力常数全程不变。
 
 ```lean
 theorem drift (vac : M.Λ = 0) (op : IsOpen J) (t : J) {ε : ℝ} (he : 0 < ε) :
@@ -7976,7 +7979,7 @@ theorem drift (vac : M.Λ = 0) (op : IsOpen J) (t : J) {ε : ℝ} (he : 0 < ε) 
 
 ### B.42　两支真空解共用一个时钟
 
-[固有时同步](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/Synchronized.lean#L22)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2317)）先对两条轨道各自取正时钟的积分和局部反函数。取两个有效邻域的交，再选一个包含零的开区间。这样可以比较真正的时间导数。
+[固有时同步](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/Synchronized.lean#L22)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2494)）先对两条轨道各自取正时钟的积分和局部反函数。取两个有效邻域的交，再选一个包含零的开区间。这样可以比较真正的时间导数。
 
 ```lean
 theorem synchronized {r : ℝ} (hr : r ≠ 0) :
@@ -7988,7 +7991,7 @@ theorem synchronized {r : ℝ} (hr : r ≠ 0) :
   let J := Ioo l u
 ```
 
-[同一对运动历史](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46)（[11 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2325)）同时满足以下条件。参照总是二分之一。在圆事件 `z`，所有参考长度的零偏置两项都相等。任取保存时刻 `s`，两个总量之比固定，且每一支都在任一时刻附近发生变化。
+[同一对运动历史](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/MovingPair.lean#L46)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2502)）同时满足以下条件。参照总是二分之一。在圆事件 `z`，所有参考长度的零偏置两项都相等。任取保存时刻 `s`，两个总量之比固定，且每一支都在任一时刻附近发生变化。
 
 ```lean
 def trial (M : Ensemble Bool J) (z : J) (G r : ℝ) : Prop :=
@@ -8023,7 +8026,7 @@ theorem two_histories (hr : r ≠ 0) (hg : 0 < G) :
 
 ### B.43　从时间记录消去未知半径
 
-[导数定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarJet.lean#L46)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2338)）从测得的 `q` 在一个邻域上与几何信号一致出发。通过两次传递邻域等式，可在中心点使用三阶导数。没有要求观测区间外的延拓也满足方程。
+[导数定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarJet.lean#L46)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2515)）从测得的 `q` 在一个邻域上与几何信号一致出发。通过两次传递邻域等式，可在中心点使用三阶导数。没有要求观测区间外的延拓也满足方程。
 
 ```lean
 theorem reads {q : ℝ → ℝ} (law : ∀ᶠ t in 𝓝 s, Solution v t)
@@ -8040,7 +8043,7 @@ theorem reads {q : ℝ → ℝ} (law : ∀ᶠ t in 𝓝 s, Solution v t)
     (dq₁ e).congr_of_eventuallyEq d₁,(dq₂ e).congr_of_eventuallyEq d₂⟩
 ```
 
-[给定半径的反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarInverse.lean#L49)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2348)）用三阶式中的奇项区分相反剪切。下段取自[半径恢复](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScaleFromTime.lean#L39)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2356)），`selects` 选择满足正性限制的代数根。`j` 用记录值及前两阶导数取代几何表达式。几何半径为正，最后的平方根没有符号歧义。
+[给定半径的反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarInverse.lean#L49)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2525)）用三阶式中的奇项区分相反剪切。下段取自[半径恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScaleFromTime.lean#L39)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2533)），`selects` 选择满足正性限制的代数根。`j` 用记录值及前两阶导数取代几何表达式。几何半径为正，最后的平方根没有符号歧义。
 
 ```lean
 theorem found {v : Orbit} {q : ℝ → ℝ} {s : ℝ} (law : ∀ᶠ t in 𝓝 s, Solution v t)
@@ -8066,7 +8069,7 @@ theorem found {v : Orbit} {q : ℝ → ℝ} {s : ℝ} (law : ∀ᶠ t in 𝓝 s,
 
 ### B.44　标量时间实验的输出
 
-[同一次实验的完整反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28)（[14 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2365)）要求正引力常数、圆切片、不同制备、开区间、零宇宙学常数和单位固有时钟。`S` 表示从对称增益换算出的时间记录。`s` 是保存参照的时刻，`t` 是识别到圆切片的时刻。
+[同一次实验的完整反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L28)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2542)）要求正引力常数、圆切片、不同制备、开区间、零宇宙学常数和单位固有时钟。`S` 表示从对称增益换算出的时间记录。`s` 是保存参照的时刻，`t` 是识别到圆切片的时刻。
 
 ```lean
     (s t : J) (sep : p ≠ q) (op : IsOpen J) (vac : M.Λ = 0) (clock : ∀ r, M.N r = 1)
@@ -8087,7 +8090,7 @@ theorem timed {G : ℝ} (hg : 0 < G) (x : Ω) (r : (M.orbit x).a t = (M.orbit x)
     a.2.trans (M.decodes p q s 0 0 G x sep hg t).2.symm⟩
 ```
 
-[历史识别](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L50)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2381)）先用两次反演证明瞬时数据相同，再使用由场方程证明的单射性。`one_pos` 仅为调用含引力常数参数的定理取一作单位，识别步骤使用快照部分。
+[历史识别](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalMeter.lean#L50)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2558)）先用两次反演证明瞬时数据相同，再使用由场方程证明的单射性。`one_pos` 仅为调用含引力常数参数的定理取一作单位，识别步骤使用快照部分。
 
 ```lean
 theorem identifies (x y : Ω) (rx : (M.orbit x).a t = (M.orbit x).b t)
@@ -8104,7 +8107,7 @@ theorem identifies (x y : Ω) (rx : (M.orbit x).a t = (M.orbit x).b t)
 
 ### B.45　最小阶数在同一对解上检验
 
-[三阶差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarTwins.lean#L55)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2390)）在同一固有时间原点比较两条记录。`twice` 保存零至二阶数据。下面 `comparison` 同时列入低阶碰撞、三阶差异、任意大的倍数差以及两支的反演等式。
+[三阶差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/ScalarTwins.lean#L55)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2567)）在同一固有时间原点比较两条记录。`twice` 保存零至二阶数据。下面 `comparison` 同时列入低阶碰撞、三阶差异、任意大的倍数差以及两支的反演等式。
 
 ```lean
 def comparison {J : Set ℝ} (M : Ensemble Bool J) (z : J) (G C : ℝ) :=
@@ -8118,7 +8121,7 @@ def comparison {J : Set ℝ} (M : Ensemble Bool J) (z : J) (G C : ℝ) :=
       Trace.total G (Trace.radius (q x) z) (q x) z = T x z
 ```
 
-[阶数最优性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30)（[18 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2399)）取决于量词次序。先给出所需的倍数，再构造一对历史。之后可任取保存时刻。最后两行以同一实验调用反演定理。
+[阶数最优性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/TemporalLimit.lean#L30)（[18 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2576)）取决于量词次序。先给出所需的倍数，再构造一对历史。之后可任取保存时刻。最后两行以同一实验调用反演定理。
 
 ```lean
 theorem optimal {G : ℝ} (hg : 0 < G) (C : ℝ) :
@@ -8149,20 +8152,20 @@ theorem optimal {G : ℝ} (hg : 0 < G) (C : ℝ) :
 
 ### C.1　重验记录
 
-[证明版本 e4f0834bcc67](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder.lean) 使用 Lean 4.24.0 与锁定的 Mathlib。独立复算使用 Python 3.12.16、SymPy 1.14.0 和 mpmath 1.3.0 [19–21]。下表据[本次运行](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/RESULTS.txt)汇总。
+[证明版本 12e26e8b98e5](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder.lean) 使用 Lean 4.24.0 与锁定的 Mathlib。独立复算使用 Python 3.12.16、SymPy 1.14.0 和 mpmath 1.3.0 [19–21]。下表据[本次运行](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/RESULTS.txt)汇总。
 
 | 检验 | 运行结果 |
 | --- | --- |
-| 编译与内核重验 | 493 个模块，10,481 条声明，含 7,380 个定理常量 |
+| 编译与内核重验 | 647 个模块，13,093 条声明，含 9,212 个定理常量 |
 | 传递公理 | 仅 `propext`、`Classical.choice`、`Quot.sound` |
-| 证明依赖 | 245 个入口，1,954 条路径，205 组依赖排除检查 |
-| 论文对照 | 1,146 项，400 个编号公式，2,062 个不同的证明引用 |
+| 证明依赖 | 422 个入口，5,068 条路径，430 组依赖排除检查 |
+| 论文对照 | 1,744 项，586 个编号公式，2,846 个不同的证明引用 |
 | 代数与数值 | 30 组，181 个精确标量残差，56 项断言，21 次数值比较 |
-| 七项补充复算 | 11 组 90 项、9 组 80 项、13 组 86 项、32 组 194 项、27 组 130 项、36 组 341 项、15 组 96 项精确残差 |
+| 八项补充复算 | 11 组 90 项、9 组 80 项、13 组 86 项、32 组 194 项、27 组 130 项、36 组 341 项、15 组 96 项、39 组 520 项精确残差 |
 
 重验仅导入外部依赖，计数含生成的辅助定理。一条与上游相同的定理换名重验。自加公理、未完成证明及不安全或部分定义均使检查失败。依赖排除检查针对列明的名字，不能替代对物理前提的审查。
 
-[第一组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/REVIEW.txt)和[第二组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/MOVING.txt)复算附录 D。[第三组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PREDICTION.txt)复算预测、曲面质量和标量场反例。[第四组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/RATE.txt)核对速率、曲率与物质方程。[第五组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/SHARP.txt)复算双速率与四次访问。[第六组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/DIRECTIONAL.txt)复算隔离、剪切及耦合时空。[第七组](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/KASNER.txt)检验三轴真空，另比较九组积分。[92 项外部应用](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/Applications.lean)独立调用已构建的证明库。[85 项回归测试](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/TESTS.txt)含故意损坏的公式、证明摘录、链接及应被拒绝的声明。
+[第一组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/REVIEW.txt)和[第二组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/MOVING.txt)复算附录 D。[第三组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PREDICTION.txt)复算预测、曲面质量和标量场反例。[第四组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/RATE.txt)核对速率、曲率与物质方程。[第五组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/SHARP.txt)复算双速率与四次访问。[第六组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/DIRECTIONAL.txt)复算隔离、剪切及耦合时空。[第七组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/KASNER.txt)检验三轴真空，另比较九组积分。[第八组](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/INTRINSIC.txt)复算非线性测量、恒星与尘埃，含 34 次高精度比较。[151 项外部应用](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/Applications.lean)独立调用已构建的证明库。[99 项回归测试](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/TESTS.txt)含故意损坏的公式、证明摘录、链接及应被拒绝的声明。
 
 ### C.2　如何复验
 
@@ -8175,7 +8178,7 @@ python verify.py --check-files --lean
 python check_lean.py --trace all
 ```
 
-最后一行打印全部路径。把 `all` 换成 `Kasner.full` 可查第 E.31 节的推导。完整复验以 `AUDIT OK` 与 `Lean: passed.` 为结束标志。
+最后一行打印全部路径。单查定理 180 可把 `all` 换成 `Intrinsic.Spherical.Body.Model.whole`。完整复验以 `AUDIT OK` 与 `Lean: passed.` 为结束标志。
 
 ---
 
@@ -8197,13 +8200,13 @@ w_G=\frac{1}{|G|}\sum_{g\in G}
 \operatorname{Tr}[W(\rho\otimes U_g\rho U_g^\dagger)] .
 $$
 
-这里 $G$ 只在本段表示群。因 $P$ 是希尔伯特–施密特正交投影，$w_G=\operatorname{Tr}[\rho\,P(\rho)]=\operatorname{Tr}[(P\rho)^2]$，故 $S=w_G$，$O=w_0-w_G$。后者由统计量做差得到，无需制备带负本征值的余项。见[交换算符](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L30)、[迹公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L38)与[两种制备](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L67)。
+这里 $G$ 只在本段表示群。因 $P$ 是希尔伯特–施密特正交投影，$w_G=\operatorname{Tr}[\rho\,P(\rho)]=\operatorname{Tr}[(P\rho)^2]$，故 $S=w_G$，$O=w_0-w_G$。后者由统计量做差得到，无需制备带负本征值的余项。见[交换算符](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L30)、[迹公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L38)与[两种制备](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L67)。
 
 在闭合幺正演化下，纯度保持，分量可以互相转化。这里的序表示偏离指定对称性的强度。要度量结晶或热力学有序，须另证与相应序参量的关系。将两项除以总量使和恒为一会失去动力学检验能力。
 
 例如对一个量子比特只平均恒等与相位翻转。对角纯态的读数是 $(S,O)=(1,0)$。等幅纯叠加态的平均为最大混合态，读数是 $(1/2,1/2)$。总量相同，两项都变了。这个例子也说明固定所选群是实验的一部分。
 
-**从守恒到可重建性。** 对状态集上的读数 $I$ 与目标量 $E$，若要求任意两状态同读数就同能量，充要条件是实际取值域上存在 $F$ 使 $E=F\circ I$。逐个读数选取代表状态。等读数必等能量使函数值不依赖代表，反向代入即得。第 10.2 节的不同能级说明纯度不满足此要求。该[判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)检验信息是否足够。它不排除真实轨道受到额外动力学约束。
+**从守恒到可重建性。** 对状态集上的读数 $I$ 与目标量 $E$，若要求任意两状态同读数就同能量，充要条件是实际取值域上存在 $F$ 使 $E=F\circ I$。逐个读数选取代表状态。等读数必等能量使函数值不依赖代表，反向代入即得。第 10.2 节的不同能级说明纯度不满足此要求。该[判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Quantum/Swap.lean#L93)检验信息是否足够。它不排除真实轨道受到额外动力学约束。
 
 ---
 
@@ -8222,7 +8225,7 @@ $$
 =\frac{1}{C_G}\left(\frac{E_1}{L_1}-\frac{E_0}{L_0}\right).
 $$
 
-因此左侧趋零是两者能量按尺寸成比例的充要条件。剖面在小尺度可以完全不同。见[扩展极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L31)与[比例判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92)。
+因此左侧趋零是两者能量按尺寸成比例的充要条件。剖面在小尺度可以完全不同。见[扩展极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L31)与[比例判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L92)。
 
 同样，若从某项起左侧序列的绝对值不超过 $\delta$，则每单位长度能量之差的绝对值不超过 $C_G\delta$。读数差本身趋零还不够，因为两条不同有限能量的尾部本来就都趋于零。比较前必须乘相对探测长度。
 
@@ -8232,9 +8235,9 @@ $$
 E_1=\lambda E_0 .
 $$
 
-这是把同一极限沿伸缩后的自变量求值。若同一物理长度上的曲线尾部也相等，且 $0<E_0<\infty$，就有 $\lambda=1$。见[伸缩公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L48)、[仪器读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L58)与[刚性结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L64)。
+这是把同一极限沿伸缩后的自变量求值。若同一物理长度上的曲线尾部也相等，且 $0<E_0<\infty$，就有 $\lambda=1$。见[伸缩公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L48)、[仪器读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L58)与[刚性结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L64)。
 
-例如，同一无量纲星团剖面取两种长度，空间度规乘 $\lambda^2$，体积元乘 $\lambda^3$，曲率强度乘 $\lambda^{-2}$。代入式（18）、（19），两条曲线各自横向伸缩，两个对数积分分别不变。附录 A.1 的 $E=a/(16G)$ 随 $a$ 加倍。[这项比较](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L114)不能解释成同一物体的膨胀过程。下面对运动度规重新计算。
+例如，同一无量纲星团剖面取两种长度，空间度规乘 $\lambda^2$，体积元乘 $\lambda^3$，曲率强度乘 $\lambda^{-2}$。代入式（18）、（19），两条曲线各自横向伸缩，两个对数积分分别不变。附录 A.1 的 $E=a/(16G)$ 随 $a$ 加倍。[这项比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ScaleLaw.lean#L114)不能解释成同一物体的膨胀过程。下面对运动度规重新计算。
 
 ---
 
@@ -8268,7 +8271,7 @@ $$
 
 例如时间分量中，里奇张量给出 $-\alpha-2\beta$，标量曲率的一半补回 $\alpha+2\beta$。剩余的内禀项和膨胀项共同决定密度。可用这一消去关系检查收缩时的号差。
 
-从[归一化](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L93)、[联络唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L129)和[逐项微分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L214)可追至[截面曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Evolving.lean#L102)与[场张量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L238)。这一步不假设时间平移对称性，也没有把第 12 节只适用于固定空间的公式移到运动切片上。
+从[归一化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L93)、[联络唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L129)和[逐项微分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L214)可追至[截面曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Evolving.lean#L102)与[场张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Separated.lean#L238)。这一步不假设时间平移对称性，也没有把第 12 节只适用于固定空间的公式移到运动切片上。
 
 ---
 
@@ -8281,7 +8284,7 @@ m=\frac{R}{2G}(1+U^2-Q^2)
 =\frac{R^3}{2G}(K_t+H^2).
 $$
 
-这是给定球面的几何量。其定义独立于作用量端点项。固定空间时膨胀项为零。运动时即使已知道内禀曲率，仍要获得角向膨胀率的大小。见[两个方向导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L33)和[球质量分解](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L50)。
+这是给定球面的几何量。其定义独立于作用量端点项。固定空间时膨胀项为零。运动时即使已知道内禀曲率，仍要获得角向膨胀率的大小。见[两个方向导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L33)和[球质量分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L50)。
 
 在空间积分以前，取式（18）的两个局部响应 $w_S,w_O$。令 $\bar K=(K_t+2K_r)/3$。固定正探测长度 $s$，将 $\phi(z)=z^2/(1+z^2)$ 反演为
 
@@ -8296,11 +8299,11 @@ $$
 K_t=\sigma b_s(w_S)+\sqrt2\,\tau b_s(w_O).
 $$
 
-代入球质量式即可在这个球面上恢复 $m$。见[反演](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L31)、[切向曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L49)与[局部恢复定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L80)。此处需要两项、符号与运动数据，所用信息多于空间积分后的称序总和。
+代入球质量式即可在这个球面上恢复 $m$。见[反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L31)、[切向曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L49)与[局部恢复定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L80)。此处需要两项、符号与运动数据，所用信息多于空间积分后的称序总和。
 
 在强度有限时，响应严格小于一，分母有定义。接近饱和时该反演可能放大测量误差。第 15.5 节的误差定理针对积分曲线的大尺度尾部，在这里不能充当局部反演的噪声界。
 
-**符号缺失的检验。** 以同一曲率单位计，取 $(K_t,K_r)=(5,2)$ 或 $(1,4)$。两者均值都为 $3$，偏差强度都为 $\sqrt2$，每个探测长度上两项读数都相同，但切向曲率不同。这是[点上的代数反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L64)，没有声称两组值都满足第 12 节的全部整体条件。
+**符号缺失的检验。** 以同一曲率单位计，取 $(K_t,K_r)=(5,2)$ 或 $(1,4)$。两者均值都为 $3$，偏差强度都为 $\sqrt2$，每个探测长度上两项读数都相同，但切向曲率不同。这是[点上的代数反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L64)，没有声称两组值都满足第 12 节的全部整体条件。
 
 ---
 
@@ -8313,7 +8316,7 @@ $$
 =4\pi R^2(-pU+jQ).
 $$
 
-当 $j=0$ 时，$dm=-p\,4\pi R^2dR$。右端涉及面积半径变化。$4\pi R^2dR$ 通常不同于弯曲切片的固有体积变化。见[几何求导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L86)、[通量项](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L99)与[压力功](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L109)。
+当 $j=0$ 时，$dm=-p\,4\pi R^2dR$。右端涉及面积半径变化。$4\pi R^2dR$ 通常不同于弯曲切片的固有体积变化。见[几何求导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L86)、[通量项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L99)与[压力功](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L109)。
 
 **径向端判据。** 选定用 $x\to\infty$ 的球质量极限定义总量的径向端。设对足够大的每个 $x$，两时刻间度规规则、上述场方程成立、下列被积函数在时间区间上可积。直接在有限球上积分得
 
@@ -8328,11 +8331,11 @@ $$
 m(t_1,x)\to E_1\quad\Longleftrightarrow\quad W_x\to E_1-E_0 .
 $$
 
-特别地，严格守恒等价于 $W_x\to0$。证明只作极限加减。无需交换时间微分与无穷远极限。D.4 的恢复值也满足这一[双向判据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88)。
+特别地，严格守恒等价于 $W_x\to0$。证明只作极限加减。无需交换时间微分与无穷远极限。D.4 的恢复值也满足这一[双向判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/LocalRecovery.lean#L88)。
 
 检验时应同时保留两项的符号。若压力功与穿面能流抵消，极限也可以为零。若只知道没有能流穿越随体球面，仍须检验压力功。第 12 节的固定球面在这一点上有更强的几何限制。
 
-若 $R\to\infty$ 且 $m\to E$ 有限，D.4 还要求 $K_t=-H^2+2GE/R^3+o(R^{-3})$。这是有限性的后果。[必要极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L121)不能反过来单凭称序守恒推出。闭合三球面没有这样的无穷远端。
+若 $R\to\infty$ 且 $m\to E$ 有限，D.4 还要求 $K_t=-H^2+2GE/R^3+o(R^{-3})$。这是有限性的后果。[必要极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/SphericalWork.lean#L121)不能反过来单凭称序守恒推出。闭合三球面没有这样的无穷远端。
 
 ---
 
@@ -8344,7 +8347,7 @@ $$
 m(t,x)=\frac{a f}{2G}\left[1+\dot a^2 f^2-f_x^2\right].
 $$
 
-**尺度判据。** 取两个时刻，下标表示在相应时刻取值。假设初始球质量极限 $E_0$ 是实数。对任意实数 $E_1$，下列[等价关系](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58)成立。
+**尺度判据。** 取两个时刻，下标表示在相应时刻取值。假设初始球质量极限 $E_0$ 是实数。对任意实数 $E_1$，下列[等价关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L58)成立。
 
 $$
 \lim_{x\to\infty}m(t_1,x)=E_1
@@ -8359,7 +8362,7 @@ m(t_1,x)-\frac{a_1}{a_0}m(t_0,x)
 =\frac{a_1 f^3}{2G}(\dot a_1^2-\dot a_0^2).
 $$
 
-两时刻的球质量若都有有限极限，右侧括号必须为零。反过来，括号为零时，任意半径的球质量都已按比例变化，取极限即可。见[有限球恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L47)和[剖面极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L34)。
+两时刻的球质量若都有有限极限，右侧括号必须为零。反过来，括号为零时，任意半径的球质量都已按比例变化，取极限即可。见[有限球恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L47)和[剖面极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L34)。
 
 也可从初始有限性读出剖面的约束。将初始时刻的球质量表达式移项，得到
 
@@ -8396,7 +8399,7 @@ $$
 
 若两者同时成立，则 $E_*=0$，且同一剖面上所有有限端质量均为零。此时尺度仍可随时间变化。
 
-**第一步　加速度。** D.6 给出邻域内 $\dot a^2$ 恒定。若 $\dot a_*\ne0$，求导得 $\ddot a_*=0$。若 $\dot a_*=0$，则邻域内速度处处为零，仍有 $\ddot a_*=0$。这一步同时覆盖静止情形。见[两种速度的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L179)。
+**第一步　加速度。** D.6 给出邻域内 $\dot a^2$ 恒定。若 $\dot a_*\ne0$，求导得 $\ddot a_*=0$。若 $\dot a_*=0$，则邻域内速度处处为零，仍有 $\ddot a_*=0$。这一步同时覆盖静止情形。见[两种速度的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L179)。
 
 **第二步　径向导数。** 以下量均取在 $t_*$。有限性给出
 
@@ -8405,7 +8408,7 @@ f_x^2=1+\dot a^2 f^2-\frac{2Gm}{af},
 \qquad \frac{2Gm}{af}\longrightarrow0 .
 $$
 
-所以在外层 $f_x^2>1/2$。又因 $f\to\infty$，从任意外层点出发，都能在更远处找到较大的函数值。由中值定理，两点间某处 $f_x>0$。导数连续且在外层无零点，故整个外层 $f_x>0$。见[向外递增的推导](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142)。
+所以在外层 $f_x^2>1/2$。又因 $f\to\infty$，从任意外层点出发，都能在更远处找到较大的函数值。由中值定理，两点间某处 $f_x>0$。导数连续且在外层无零点，故整个外层 $f_x>0$。见[向外递增的推导](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L142)。
 
 以上两步分开使用时间和空间条件。第一步要比较相邻时刻，第二步只用一个时刻的质量极限和空间正则性。均未假定质量符号或半径向外单调。
 
@@ -8420,7 +8423,7 @@ R=af,\qquad A=\dot a^2 f-f_{xx},\qquad
 B=1+\dot a^2 f^2-f_x^2 .
 $$
 
-此处 $A,B$ 只用于简写。将 $\ddot a=0$ 代入 D.3 的场张量，分别取[径向收缩](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L78)和[切向收缩](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L214)，得到
+此处 $A,B$ 只用于简写。将 $\ddot a=0$ 代入 D.3 的场张量，分别取[径向收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L78)和[切向收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L214)，得到
 
 $$
 \mathcal N_r=\frac{2A}{a^2 f},\qquad
@@ -8434,9 +8437,9 @@ $$
 \partial_x(mR)=\frac{a^4 f^3 f_x}{G}\mathcal N_\theta .
 $$
 
-两个系数在外层都严格为正。见[比值的导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L95)和[乘积的导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L231)。
+两个系数在外层都严格为正。见[比值的导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L95)和[乘积的导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L231)。
 
-**第四步　极限。** 若 $\mathcal N_r\ge0$，则 $m/R$ 在外层不减。又因 $m$ 有有限极限而 $R\to\infty$，比值趋于零，故在外层只能非正。于是 $E_*\le0$。这就证明了[径向界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200)。
+**第四步　极限。** 若 $\mathcal N_r\ge0$，则 $m/R$ 在外层不减。又因 $m$ 有有限极限而 $R\to\infty$，比值趋于零，故在外层只能非正。于是 $E_*\le0$。这就证明了[径向界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L200)。
 
 若 $\mathcal N_\theta\ge0$，则 $mR$ 在外层不减。固定其中一点 $x_0$，有
 
@@ -8445,7 +8448,7 @@ m(x)\ge\frac{m(x_0)R(x_0)}{R(x)}\longrightarrow0
 \qquad (x\to\infty).
 $$
 
-故 $E_*\ge0$。见[切向界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251)。合并两界后，将 D.6 用于任一尺度为正且有有限质量极限的时刻，得到[跨时刻结论](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287)
+故 $E_*\ge0$。见[切向界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L251)。合并两界后，将 D.6 用于任一尺度为正且有有限质量极限的时刻，得到[跨时刻结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationEnd.lean#L287)
 
 $$
 E(t)=\frac{a(t)}{a(t_*)}E_*=0 .
@@ -8464,7 +8467,7 @@ f(x)=e^x-y/4+b y^2,\qquad
 f_x=e^x+y/4-2b y^2,\qquad f_{xx}=f+3b y^2 .
 $$
 
-由[一阶导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L27)和[二阶导数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L34)可见，远处 $f,f_x>0$，且 $f\to\infty$。见[无界性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L42)和[外层正则性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L46)。
+由[一阶导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L27)和[二阶导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L34)可见，远处 $f,f_x>0$，且 $f\to\infty$。见[无界性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L42)和[外层正则性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L46)。
 
 **先求质量。** 代入 D.6，整理为关于 $y$ 的多项式，得到
 
@@ -8473,7 +8476,7 @@ m=\frac{t}{2G}(1-y^2/4+b y^3)(6b+b y^2/2-3b^2 y^3),
 \qquad E(t)=\frac{3bt}{G}.
 $$
 
-因此任意 $b$ 都给出有限极限。见[有限球公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L51)和[极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L63)。
+因此任意 $b$ 都给出有限极限。见[有限球公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L51)和[极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L63)。
 
 **再检验两个条件。** 分别代入 D.7.1 的收缩公式，得到
 
@@ -8482,7 +8485,7 @@ $$
 \mathcal N_\theta=\frac{b y(3+5y^2/4-6b y^3)}{t^2 f^2}.
 $$
 
-圆括号趋向 $3$。足够远处，径向条件等价于 $b\le0$，切向条件等价于 $b\ge0$。见[两项收缩](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L72)、[符号检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L92)和[参数族定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113)。
+圆括号趋向 $3$。足够远处，径向条件等价于 $b\le0$，切向条件等价于 $b\ge0$。见[两项收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L72)、[符号检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L92)和[参数族定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L113)。
 
 | 参数 | 径向收缩 | 切向收缩 | 端质量 |
 | --- | --- | --- | --- |
@@ -8490,7 +8493,7 @@ $$
 | $b=0$ | 零 | 零 | 始终为零 |
 | $b<0$ | 正 | 负 | 负，随时间减小 |
 
-中间一行还可逐点检验。当 $b=0$ 时，任一正则球面的质量与爱因斯坦张量均为零，且 $\dot a=1$。见[真空实现](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125)。
+中间一行还可逐点检验。当 $b=0$ 时，任一正则球面的质量与爱因斯坦张量均为零，且 $\dot a=1$。见[真空实现](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DilationExamples.lean#L125)。
 
 所以，有限性和两种零能量条件相容，零端质量并不迫使尺度恒定。这族例子只规定了外层几何，未要求存在正则中心，也未给出整个闭合宇宙的能量定义。
 
@@ -8504,9 +8507,9 @@ $$
 d\ell_4^2=-dt^2+t^2dz^2+b^2d\Omega^2 .
 $$
 
-空间紧致无边界。变换 $T=t\cosh z$，$Z=t\sinh z$ 表明前两维局部平直。识别 $z$ 相差一个周期的点相当于作等距变换。纵向膨胀，球面半径不变。见[紧致性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L40)和[局部度规恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L50)。
+空间紧致无边界。变换 $T=t\cosh z$，$Z=t\sinh z$ 表明前两维局部平直。识别 $z$ 相差一个周期的点相当于作等距变换。纵向膨胀，球面半径不变。见[紧致性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L40)和[局部度规恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L50)。
 
-把 $N=1,X=t,Y=b,f=1$ 代入 D.3。混合爱因斯坦张量为 $b^{-2}\operatorname{diag}(-1,-1,0,0)$。源与第 20.2 节相同，$\epsilon=1/(8\pi Gb^2)$，纵向压力为 $-\epsilon$，横向压力与能流为零。主导能量条件成立。每个对称球的质量都是 $b/(2G)$。该球质量没有包含沿圆周相隔的所有位置。见[从度规到场与读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L49)。
+把 $N=1,X=t,Y=b,f=1$ 代入 D.3。混合爱因斯坦张量为 $b^{-2}\operatorname{diag}(-1,-1,0,0)$。源与第 20.2 节相同，$\epsilon=1/(8\pi Gb^2)$，纵向压力为 $-\epsilon$，横向压力与能流为零。主导能量条件成立。每个对称球的质量都是 $b/(2G)$。该球质量没有包含沿圆周相隔的所有位置。见[从度规到场与读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L49)。
 
 令 $A=1/(3b^2)$，$B=\sqrt2/(3b^2)$。三维体积为 $V=8\pi^2tb^2$。沿一个周期积分给出
 
@@ -8523,7 +8526,7 @@ $$
 
 固定 $b$ 时，两个响应核都与时刻无关，且在正尺度上严格为正。每段固有长度贡献相同，圆周的固有长度则正比于 $t$。增长来自体积。用体积去除这一因子会改变量的定义和第 15 节的质量标定。
 
-任意固定正尺度上两项都严格增长，两个对数积分也分别严格增长，且在每个有限正时刻都有限。见[周期积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L97)、[精确系数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L81)和[严格不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L146)。这否定的是本曲率定义在任意孤立系统中的守恒性。
+任意固定正尺度上两项都严格增长，两个对数积分也分别严格增长，且在每个有限正时刻都有限。见[周期积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L97)、[精确系数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L81)和[严格不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/GrowingCircle.lean#L146)。这否定的是本曲率定义在任意孤立系统中的守恒性。
 
 ---
 
@@ -8535,7 +8538,7 @@ $$
 D_S(s;a)=\frac{2\pi^2a^3s}{a^4+s^4},\qquad D_O=0,\qquad J_S+J_O=\frac{\pi^3}{\sqrt2}.
 $$
 
-同一 $s$ 上，$a=s$ 和 $a=2s$ 时的总读数分别是 $\pi^2$ 和 $16\pi^2/17$。见[局部投影](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L89)、[对数积分](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L25)和[定长检验](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L40)。
+同一 $s$ 上，$a=s$ 和 $a=2s$ 时的总读数分别是 $\pi^2$ 和 $16\pi^2/17$。见[局部投影](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L89)、[对数积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L25)和[定长检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L40)。
 
 D.3 的全部场方程等价于以下两式 [23]。
 
@@ -8559,7 +8562,7 @@ $$
 
 *图 28　左图改变切片半径，横轴是探测长度。右图改变物理半径，比较尘埃与辐射的物质能量。标记处的横坐标均为二分之一。*
 
-两种解都满足 $dE_{\mathrm{mat}}=-p\,d(2\pi^2a^3)$。压力做功解释了差别。见[度规方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L122)、[尘埃](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L70)、[辐射](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L90)与[功率恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L116)。
+两种解都满足 $dE_{\mathrm{mat}}=-p\,d(2\pi^2a^3)$。压力做功解释了差别。见[度规方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/DynamicExamples.lean#L122)、[尘埃](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L70)、[辐射](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L90)与[功率恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L116)。
 
 ---
 
@@ -8573,7 +8576,7 @@ m=\frac{R}{2G}\left(1+\frac{v^2\sin^2\chi-a^2\cos^2\chi}{a^2}\right)
 =\frac{4\pi}{3}\epsilon R^3 .
 $$
 
-尘埃取 $\eta=\pi/2$，辐射取 $\eta=\pi/6$。二者都在膨胀，半径都是 $a=L/2$。两条完整空间响应逐点相同。辐射的物质能量却等于尘埃的两倍，在 $\chi=\pi/2$ 的球质量也是两倍。按 D.1，加入物理半径仍不能从这两条曲线统一重建物质能量或该球质量。见[球质量公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L136)、[两套度规的比较](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24)与[不可重建性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L177)。
+尘埃取 $\eta=\pi/2$，辐射取 $\eta=\pi/6$。二者都在膨胀，半径都是 $a=L/2$。两条完整空间响应逐点相同。辐射的物质能量却等于尘埃的两倍，在 $\chi=\pi/2$ 的球质量也是两倍。按 D.1，加入物理半径仍不能从这两条曲线统一重建物质能量或该球质量。见[球质量公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L136)、[两套度规的比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L24)与[不可重建性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/Friedmann.lean#L177)。
 
 **单条轨道上的检验。** 另取非紧、空间平直的辐射解，以固定的长度单位写成 $N=X=Y=\eta>0$、$f(x)=x$。D.3 给出
 
@@ -8582,7 +8585,7 @@ $$
 K_t=K_r=0,\qquad m(\eta,x)=\frac{x^3}{2G\eta}.
 $$
 
-所有时刻、所有正探测长度上，两个分量及其对数积分均为零。任一 $x>0$ 的球质量却严格下降，随 $x\to\infty$ 发散。见[场方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L70)与[轨道反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110)。守恒的空间信号既不能保证球质量不变，也不能保证径向端具有有限总量。
+所有时刻、所有正探测长度上，两个分量及其对数积分均为零。任一 $x>0$ 的球质量却严格下降，随 $x\to\infty$ 发散。见[场方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L70)与[轨道反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Gravity/ExpandingExamples.lean#L110)。守恒的空间信号既不能保证球质量不变，也不能保证径向端具有有限总量。
 
 三项检验回答的是不同问题。D.8 中空间紧致，读数本身不守恒。D.9 比较两种状态，否定由读数唯一反演能量。这里的非紧解沿一条真实轨道保持读数，却有压力功。最后一个例子没有构造随时间改变的有限整体质量。
 
@@ -8618,7 +8621,7 @@ $$
 \tag{356}
 $$
 
-这里只计传出的增益数。形成第三个输入要用整个张量，故未减少仪器所需的原始标尺数。[三个反演式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L37)不含能量。
+这里只计传出的增益数。形成第三个输入要用整个张量，故未减少仪器所需的原始标尺数。[三个反演式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L37)不含能量。
 
 ---
 
@@ -8641,7 +8644,7 @@ $$
 \tag{358}
 $$
 
-实对称矩阵的谱定理给出结论。Lean 直接在六个独立分量上验证[非线性响应](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Spectrum.lean#L43)和[行列式恒等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57)，包括重根。这里的平方是矩阵乘法。只把每根标尺上的投影各自平方，一般得不到同一实验。
+实对称矩阵的谱定理给出结论。Lean 直接在六个独立分量上验证[非线性响应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Spectrum.lean#L43)和[行列式恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57)，包括重根。这里的平方是矩阵乘法。只把每根标尺上的投影各自平方，一般得不到同一实验。
 
 **定理 93（方向仍有代价）。** 正交共轭保持三个增益，却可能改变固定平面上的行列式。
 
@@ -8650,7 +8653,7 @@ K_1=\operatorname{diag}(s,s,0),\qquad K_2=\operatorname{diag}(0,s,s).
 \tag{359}
 $$
 
-**证明。** 三种张量变换都与正交共轭交换，迹与平方迹不变。交换第一、三轴使两矩阵对应。把平面固定为前两轴张成的平面，限制矩阵的行列式分别为 $s^2$ 与 $0$。[该差别](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55)可直接进入引力标定。下文固定各轴标记。
+**证明。** 三种张量变换都与正交共轭交换，迹与平方迹不变。交换第一、三轴使两矩阵对应。把平面固定为前两轴张成的平面，限制矩阵的行列式分别为 $s^2$ 与 $0$。[该差别](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55)可直接进入引力标定。下文固定各轴标记。
 
 ---
 
@@ -8678,7 +8681,7 @@ p+q+r&=p^2+q^2+r^2=1,\\
 \tag{361}
 $$
 
-令 $T=\partial_t$，$X_j$ 为相应单位空间基。非零联络项是 $\nabla_{X_j}T=H_jX_j$ 和 $\nabla_{X_j}X_j=H_jT$。由[无挠性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L33)与[度规相容](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L37)确定联络。[收缩曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L62)得到对角里奇张量
+令 $T=\partial_t$，$X_j$ 为相应单位空间基。非零联络项是 $\nabla_{X_j}T=H_jX_j$ 和 $\nabla_{X_j}X_j=H_jT$。由[无挠性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L33)与[度规相容](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L37)确定联络。[收缩曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Frame.lean#L62)得到对角里奇张量
 
 $$
 \begin{aligned}
@@ -8709,7 +8712,7 @@ p&=(1-q-d_q)/2,\qquad r=(1-q+d_q)/2,\qquad u=r/p .
 \tag{363}
 $$
 
-$u\mapsto q/t$ 是标准博雷尔空间上的[连续](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L35)[单射](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L40)，在像上有可测逆。每个历史事件可拉回为当前标尺事件。以 $\mu,\nu$ 表示概率制备，用 $j_t$ 表示这张映射，则
+$u\mapsto q/t$ 是标准博雷尔空间上的[连续](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L35)[单射](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L40)，在像上有可测逆。每个历史事件可拉回为当前标尺事件。以 $\mu,\nu$ 表示概率制备，用 $j_t$ 表示这张映射，则
 
 $$
 \begin{aligned}
@@ -8719,7 +8722,7 @@ $$
 \tag{364}
 $$
 
-第 58 节的[预测输运](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L83)给出第二行。这里用到了真空解的约束、历史空间的限定和可读标尺。仅仅删去所有外源，无法排除第 56 节的分叉。
+第 58 节的[预测输运](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Directional/View.lean#L83)给出第二行。这里用到了真空解的约束、历史空间的限定和可读标尺。仅仅删去所有外源，无法排除第 56 节的分叉。
 
 ---
 
@@ -8755,7 +8758,7 @@ f&=-q=\frac{u}{u^2+u+1}\in(0,\tfrac13),\qquad -\Pi=f^2(1+f),\\
 \tag{367}
 $$
 
-$c_\lambda>0$，第一行右端在负半轴严格递增。[唯一的负根](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L57)代回式（363）。这次补测只传一个实数，要求正参照已知。[普通读数相同](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L38)也包括任何时间导数存在时的相同导数。定理 90 的有限阶恢复依赖双轴动力学。
+$c_\lambda>0$，第一行右端在负半轴严格递增。[唯一的负根](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L57)代回式（363）。这次补测只传一个实数，要求正参照已知。[普通读数相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L38)也包括任何时间导数存在时的相同导数。定理 90 的有限阶恢复依赖双轴动力学。
 
 **相容性。** 末行恰是允许的读数范围。收缩指数的绝对值随参数连续地从三分之一下降到零，两端都不取到。第二行的三次式严格递增。用式（366）展开最右端分母，各项均正，故取倒数得到所列开区间。反过来，区间内每个值恰好对应一条标记历史。[接收端证明](https://github.com/beiyu252/papers/blob/c58b3fad9e7a9bb27244a8212c080a55f4c04610/symmetry-order/verification/Readout.lean)还构造了反向所需的参数。
 
@@ -8776,7 +8779,7 @@ $$
 
 **定理 97（覆盖与面积）。** 一个周期恰好覆盖空间一次。开头和末尾是同一个正面积环面。下式给出面积与面积半径。
 
-**证明。** 固定 $\xi$ 时，式（368）在实直线上给出严格递增的提升，两个端点分别映到 $0$ 和 $2\pi$。介值定理给出[唯一覆盖](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L49)，[周期性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L44)保证粘合。令
+**证明。** 固定 $\xi$ 时，式（368）在实直线上给出严格递增的提升，两个端点分别映到 $0$ 和 $2\pi$。介值定理给出[唯一覆盖](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L49)，[周期性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L44)保证粘合。令
 
 $$
 \begin{aligned}
@@ -8804,7 +8807,7 @@ $$
 
 **定理 98（图面质量）。** 设 $G>0$，每一点通过第 38 节相同尺度的标定试验。则式（368）上的读数由式（373）给出，与横向弯曲的符号无关。
 
-**证明。** 正交单位切向量取 $(X_1+sX_3)/W$ 和 $X_2$。以它们张成的平面来算[时空截面曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L51)。两个交叉曲率分量为零，故
+**证明。** 正交单位切向量取 $(X_1+sX_3)/W$ 和 $X_2$。以它们张成的平面来算[时空截面曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L51)。两个交叉曲率分量为零，故
 
 $$
 \mathcal K=\frac{H_2(H_1+s^2H_3)}{1+s^2}
@@ -8823,7 +8826,7 @@ U&=R\operatorname{diag}\left(\frac{H_1+s^2H_3}{1+s^2},H_2\right),
 \tag{372}
 $$
 
-[标定定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L64)允许 $d$ 随位置改变。以面积权重 $W/F$ 对局部响应取坐标平均，利用 $s^2=y\cos^2\xi$ 得
+[标定定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L64)允许 $d$ 随位置改变。以面积权重 $W/F$ 对局部响应取坐标平均，利用 $s^2=y\cos^2\xi$ 得
 
 $$
 \begin{aligned}
@@ -8833,7 +8836,7 @@ m(v,t)&=Cq\sqrt{F(y)}\left[pF(y)+(r-p)yJ(y)\right].
 \tag{373}
 $$
 
-[整条曲线的等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L42)对逐点通过测试的规则同时成立。参照 $i$ 用于解码方向速率。质量的单位由引力标定给出，式（373）没有把无量纲信息直接当成能量。
+[整条曲线的等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L42)对逐点通过测试的规则同时成立。参照 $i$ 用于解码方向速率。质量的单位由引力标定给出，式（373）没有把无量纲信息直接当成能量。
 
 ---
 
@@ -8859,7 +8862,7 @@ E_u(t)&=\operatorname{Var}_{[0,2\pi]}m(\cdot,t)=2C(-q)\Delta(Y)\\
 \tag{375}
 $$
 
-**证明。** 由 $yJ=F-\langle1/W\rangle$ 知 $A,B$ 非减且在零处消失。正参数时 $B>0$。质量从 $Cqp<0$ 降到 $v=\pi$ 处的最小值，再回到原值。两段各贡献 $C(-q)\Delta(Y)$。[拼接证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Shape.lean#L77)没有添加零端点。
+**证明。** 由 $yJ=F-\langle1/W\rangle$ 知 $A,B$ 非减且在零处消失。正参数时 $B>0$。质量从 $Cqp<0$ 降到 $v=\pi$ 处的最小值，再回到原值。两段各贡献 $C(-q)\Delta(Y)$。[拼接证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Shape.lean#L77)没有添加零端点。
 
 ![图 29　左图为环面截线，横纵坐标对应第一和第三个角坐标。右图为两个真空解在单位切片上的标定质量，首尾相接。](figures/kasner-graphs.svg)
 
@@ -8869,7 +8872,7 @@ $$
 
 ### E.9　同一时空，两种完整扫描
 
-改用平行环面 $\zeta=v$。提升对 $v$ 的导数恒为一，对 $\xi$ 的导数恒为零。这一族也[完整覆盖](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L22)每一切片，所有叶均非退化。比较时保持坐标周期、制备、标尺、引力常数和逐点的标定试验相同。
+改用平行环面 $\zeta=v$。提升对 $v$ 的导数恒为一，对 $\xi$ 的导数恒为零。这一族也[完整覆盖](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L22)每一切片，所有叶均非退化。比较时保持坐标周期、制备、标尺、引力常数和逐点的标定试验相同。
 
 **定理 100（扫描选择）。** 平行扫描的总量在所有正时刻为零。式（368）的扫描在所有正时刻严格大于零。即使另行规定两条扫描的起始质量必须相同，结论仍成立。
 
@@ -8881,11 +8884,11 @@ m_{\parallel}(v,t)&=m(0,t)=Cqp<0,\\
 \tag{376}
 $$
 
-**证明。** 平行环面的切平面恒由前两轴张成，面积半径为 $\sqrt{\pi ab}$。式（372）中 $s=d=0$。积分得到[与叶编号无关的质量](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L40)。常函数的变差为零。式（375）给出严格不等式。两条扫描都存在通过试验的规则，见[平行面](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L37)和[起伏面](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L28)。
+**证明。** 平行环面的切平面恒由前两轴张成，面积半径为 $\sqrt{\pi ab}$。式（372）中 $s=d=0$。积分得到[与叶编号无关的质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L40)。常函数的变差为零。式（375）给出严格不等式。两条扫描都存在通过试验的规则，见[平行面](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L37)和[起伏面](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L28)。
 
 若式（85）的路径类包括平行面，下确界就是零。这个结论只用非负性与一个零值成员。它说明仅从覆盖、连续性和同一套局部实验不能挑出严格正的普适能量。
 
-另一方面，给定扫描，方向信息确实能作预报。任取正时刻 $z$，由式（367）恢复 $u$，再把三个尺度和速率推进到该时刻，就得到[与逐点实验相同的变差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Recovery.lean#L48)。整个解码过程不读入初始能量。
+另一方面，给定扫描，方向信息确实能作预报。任取正时刻 $z$，由式（367）恢复 $u$，再把三个尺度和速率推进到该时刻，就得到[与逐点实验相同的变差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Recovery.lean#L48)。整个解码过程不读入初始能量。
 
 ---
 
@@ -8913,7 +8916,7 @@ $$
 \tag{378}
 $$
 
-记 $l(z)=3\sqrt{F(z)}J(z)/4$。将式（377）代入式（378）得到[支撑直线](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L73)，继而对 $0<y\le z$ 有
+记 $l(z)=3\sqrt{F(z)}J(z)/4$。将式（377）代入式（378）得到[支撑直线](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L73)，继而对 $0<y\le z$ 有
 
 $$
 \begin{aligned}
@@ -8925,7 +8928,7 @@ A(y)-A(z)&\le(y-z)l(z),\\
 \tag{379}
 $$
 
-第一行对所有非负参数有效。互换两点得[斜率非增](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L84)。以 $y$ 为支点分别代入零和 $z$，得到关于 $A$ 的结论。再用 $B(z)/z=4l(z)/3$ 与式（374）。全过程在有限区间上比较连续函数。
+第一行对所有非负参数有效。互换两点得[斜率非增](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L84)。以 $y$ 为支点分别代入零和 $z$，得到关于 $A$ 的结论。再用 $B(z)/z=4l(z)/3$ 与式（374）。全过程在有限区间上比较连续函数。
 
 ---
 
@@ -8959,7 +8962,7 @@ t^\gamma E_u(t)&=C_*\frac{\Delta(t^\delta)}{t^\delta}.
 \tag{382}
 $$
 
-由式（374）及 $0<p<r$，第一行右边非减。由式（379），第二行右边非增。[合并两行](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45)并用式（375）的正性，得式（381）。若 $s<t$，上界严格小于一，故得到[严格衰减](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)。
+由式（374）及 $0<p<r$，第一行右边非减。由式（379），第二行右边非增。[合并两行](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45)并用式（375）的正性，得式（381）。若 $s<t$，上界严格小于一，故得到[严格衰减](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)。
 
 这个推导不要求能量的时间导数存在，也不假设时间平移对称性。体积始终与 $t$ 成正比，但幂界中的两个指数来自不同主轴。式（381）没有给出单一的体积红移律。
 
@@ -8987,7 +8990,7 @@ l(y)\le A(y)/y&\le l(0)=\tfrac38,\qquad B(y)/y=\sqrt{F(y)}J(y).
 \tag{384}
 $$
 
-故两个比值的极限为 $3/8,1/2$。在式（382）第二行代入，得[早期系数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FirstPower.lean#L33)，其值严格为正。
+故两个比值的极限为 $3/8,1/2$。在式（382）第二行代入，得[早期系数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FirstPower.lean#L33)，其值严格为正。
 
 再令 $z=t^{r-p}\to\infty$。把 $W(z^2,\xi)$ 夹在 $z|\cos\xi|$ 与该式加一之间，用 $F(y)-1\le yJ(y)\le F(y)$，得到
 
@@ -9000,7 +9003,7 @@ $$
 \tag{385}
 $$
 
-由于 $t^d=t^\beta z^{3/2}$，用式（382）第一行即得[晚期系数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/LastPower.lean#L56)。两个极限均取自正时间内部。零时刻的奇点不属于观察空间。
+由于 $t^d=t^\beta z^{3/2}$，用式（382）第一行即得[晚期系数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/LastPower.lean#L56)。两个极限均取自正时间内部。零时刻的奇点不属于观察空间。
 
 ---
 
@@ -9026,7 +9029,7 @@ $$
 
 *图 30　左图是三条轴的尺度，右图是同一预定扫描在三条历史上的总量。两轴均取常用对数，点标出共同单位切片。*
 
-对每组数据直接积分式（371）乘面积元，另由第一、第二类完全椭圆积分计算 $F$ 和 $yJ$，再用式（375）。两种算法在九组数值上的相对差小于 $10^{-34}$。这只检验两种实现的一致性。严格的单调性由[定理 101 的证明](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)保证。
+对每组数据直接积分式（371）乘面积元，另由第一、第二类完全椭圆积分计算 $F$ 和 $yJ$，再用式（375）。两种算法在九组数值上的相对差小于 $10^{-34}$。这只检验两种实现的一致性。严格的单调性由[定理 101 的证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)保证。
 
 ---
 
@@ -9036,7 +9039,7 @@ $$
 
 **定理 103（任意大的比值）。** 所有 $\mathcal D_u$ 相同，且在起伏扫描下单位时刻的正总量之比无上界。
 
-**证明。** 前半由[式（360）、（361）和（365）](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35)得到。写 $A_1=A(1)$，$B_1=B(1)$，$H=\pi^{3/2}/G$ 及 $C_0=H(A_1+B_1)>0$。单位切片上有
+**证明。** 前半由[式（360）、（361）和（365）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35)得到。写 $A_1=A(1)$，$B_1=B(1)$，$H=\pi^{3/2}/G$ 及 $C_0=H(A_1+B_1)>0$。单位切片上有
 
 $$
 \begin{aligned}
@@ -9060,7 +9063,7 @@ E_2(1)\le Ma,\qquad a\le M E_u(1),\qquad E_2(1)\le M^2E_u(1).
 \tag{389}
 $$
 
-取 $u>49M^2/6$ 即得[矛盾](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44)。各条历史仍由切片标尺辨认。损失发生在向外报告汇总读数这一步。
+取 $u>49M^2/6$ 即得[矛盾](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44)。各条历史仍由切片标尺辨认。损失发生在向外报告汇总读数这一步。
 
 ---
 
@@ -9085,7 +9088,7 @@ $$
 \tag{391}
 $$
 
-先取足够大的 $u$ 使右端小于容差，再由式（388）取更大的参数使总量之比超过要求。比较记录只需是允许的仪器输出，无需本身对应扇区内的精确解。故[固定倍数保证失效](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Precision.lean#L54)。
+先取足够大的 $u$ 使右端小于容差，再由式（388）取更大的参数使总量之比超过要求。比较记录只需是允许的仪器输出，无需本身对应扇区内的精确解。故[固定倍数保证失效](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Precision.lean#L54)。
 
 ![图 31　左图总量比无上界。右图把式（391）的对称增益差除以正参照。虚线是所有非负设置的统一上界。横轴左端取扇区边界极限。](figures/kasner-precision.svg)
 
@@ -9127,7 +9130,7 @@ $$
 \tag{394}
 $$
 
-末行把前两项代回总量，使用了 $A_1\ge0$ 和 $B_1>0$。[所得常数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Absolute.lean#L24)与两条历史的参数无关。并不需要给参数规定紧区间。
+末行把前两项代回总量，使用了 $A_1\ge0$ 和 $B_1>0$。[所得常数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Absolute.lean#L24)与两条历史的参数无关。并不需要给参数规定紧区间。
 
 ---
 
@@ -9157,7 +9160,7 @@ i|D-D'|\le\tfrac{243}{50}\varepsilon\le5\varepsilon.
 \tag{397}
 $$
 
-用式（394）得到[统一上界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L37)。选择器只用同一解族的预测公式计算相容候选的总量，无需观测真实能量。Lean 使用经典选择证明存在性。若需实际求值，可先将读数区间与允许的精确值域相交，在交集中取一点后用式（367）解唯一负根。
+用式（394）得到[统一上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L37)。选择器只用同一解族的预测公式计算相容候选的总量，无需观测真实能量。Lean 使用经典选择证明存在性。若需实际求值，可先将读数区间与允许的精确值域相交，在交集中取一点后用式（367）解唯一负根。
 
 **具体选择器。** 取闭误差区间与式（367）的开区间相交。若有公共点，取交集下确界和上确界的中点。因为开区间两端都不能是唯一公共点，中点必相容，零容差也适用。对第二行的三次式做二分，每一步都保留真根并把区间宽度减半。另见[接收程序](https://github.com/beiyu252/papers/blob/c58b3fad9e7a9bb27244a8212c080a55f4c04610/symmetry-order/verification/readout.py)和第 E.29 节。
 
@@ -9186,7 +9189,7 @@ E_u(1)-E_v(1)>\frac{E_u(1)}2\ge\frac{HB_1}{36}\sqrt{\frac{\varepsilon}{3i}} .
 \tag{400}
 $$
 
-对同一输入只能给出一个数。至少一次误差不小于这段距离的一半，得到[下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47)。结合定理 105 得到最坏绝对误差的精确阶 $\sqrt{\varepsilon}$。常数未作最优化。误差可随设置任意相关，没有独立随机噪声或可反复平均的假设。
+对同一输入只能给出一个数。至少一次误差不小于这段距离的一半，得到[下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47)。结合定理 105 得到最坏绝对误差的精确阶 $\sqrt{\varepsilon}$。常数未作最优化。误差可随设置任意相关，没有独立随机噪声或可反复平均的假设。
 
 以上最坏情形只允许第 E.5 节的非负设置及共同的已知资料。直接传送标尺、传送曲面面积或增加新的物理观测，会改变估计问题。
 
@@ -9194,7 +9197,7 @@ $$
 
 ### E.19　从六个分量到三个数
 
-以下各页节录 Lean 源文件。每组链接给出完整声明和指定依赖路径。先复核[特征多项式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2419)），这里的 `i` 是守恒参照，`Input` 只含三个对称增益。
+以下各页节录 Lean 源文件。每组链接给出完整声明和指定依赖路径。先复核[特征多项式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/ThreeGains.lean#L57)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2596)），这里的 `i` 是守恒参照，`Input` 只含三个对称增益。
 
 ```lean
 def report (K : Six ℝ) : Input :=
@@ -9213,7 +9216,7 @@ theorem characteristic (K : Six ℝ) (z : ℝ) :
   rw [recover,a,b,c,polynomial]
 ```
 
-[正交不变性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L47)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2430)）来自矩阵乘法与转置。下面是[固定平面反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2436)）的陈述。
+[正交不变性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L47)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2607)）来自矩阵乘法与转置。下面是[固定平面反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Rotations.lean#L55)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2613)）的陈述。
 
 ```lean
 theorem orientation (s : ℝ) :
@@ -9229,7 +9232,7 @@ theorem orientation (s : ℝ) :
 
 ### E.20　场方程和历史观测
 
-[真空方程](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Metric.lean#L45)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2443)）与[非零曲率](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Metric.lean#L63)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2449)）分别检查。第一段对三条独立的速率及其导数做收缩。
+[真空方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Metric.lean#L45)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2620)）与[非零曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Metric.lean#L63)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2626)）分别检查。第一段对三条独立的速率及其导数做收缩。
 
 ```lean
 theorem contract (A B C u v w : ℝ) :
@@ -9239,7 +9242,7 @@ theorem contract (A B C u v w : ℝ) :
   cases i <;> cases j <;> simp [tensor,diag,R,diff,sum,gamma,bracket] <;> ring
 ```
 
-收缩方向的速率先确定标签。随后[跨时刻输运](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L57)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2454)）处理任意不同的概率制备。
+收缩方向的速率先确定标签。随后[跨时刻输运](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Snapshots.lean#L57)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2631)）处理任意不同的概率制备。
 
 ```lean
 theorem detects (t : Time) : Function.Injective (ruler t) := by
@@ -9267,7 +9270,7 @@ theorem transfer (s t : Time) (h : p ≠ q) :
 
 ### E.21　改变一次输入
 
-[矩公式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Moments.lean#L58)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2466)）让行列式只乘一个显式系数。零设置使该系数消失。
+[矩公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Moments.lean#L58)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2643)）让行列式只乘一个显式系数。零设置使该系数消失。
 
 ```lean
 def baseTerm (l x : ℝ) := x^2*(1+l*x)^2/5
@@ -9279,7 +9282,7 @@ theorem moment (l x : ℝ) :
   ring
 ```
 
-[相同数据](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2475)）中的函数相等同时覆盖所有正时刻。
+[相同数据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2652)）中的函数相等同时覆盖所有正时刻。
 
 ```lean
 theorem blind (h : p ≠ q) (u v : Sector) :
@@ -9289,7 +9292,7 @@ theorem blind (h : p ≠ q) (u v : Sector) :
   simp [response]
 ```
 
-给定正设置和已保存的参照，[唯一性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L57)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2484)）量化整个有标记解族。
+给定正设置和已保存的参照，[唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Signals.lean#L57)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2661)）量化整个有标记解族。
 
 ```lean
 theorem single (s t : Time) (h : p ≠ q) {l R : ℝ} (hl : 0 < l) (hr : 0 < R)
@@ -9308,7 +9311,7 @@ theorem single (s t : Time) (h : p ≠ q) {l R : ℝ} (hl : 0 < l) (hr : 0 < R)
 
 ### E.22　曲面几何与局部实验
 
-[唯一覆盖](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L49)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2507)）在一个闭区间的提升上检验。第一段给出周期性和覆盖命题的开头。
+[唯一覆盖](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Foliation.lean#L49)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2684)）在一个闭区间的提升上检验。第一段给出周期性和覆盖命题的开头。
 
 ```lean
 theorem periodic (x v : ℝ) :
@@ -9320,7 +9323,7 @@ theorem covers (x : ℝ) :
     ∀ z ∈ Icc 0 (2*π), ∃! v, v ∈ Icc 0 (2*π) ∧ lift x v = z := by
 ```
 
-[面积元](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L32)（[3 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2512)）由图面的度规分量直接得到。
+[面积元](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L32)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2689)）由图面的度规分量直接得到。
 
 ```lean
 theorem metric {a : ℝ} (ha : 0 < a) (c v x : ℝ) :
@@ -9329,7 +9332,7 @@ theorem metric {a : ℝ} (ha : 0 < a) (c v x : ℝ) :
   field_simp
 ```
 
-[时空截面](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L51)（[1 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2517)）用标架曲率计算。[独立标定](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L64)（[4 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2520)）由局部测试恢复同一个量。
+[时空截面](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L51)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2694)）用标架曲率计算。[独立标定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Plane.lean#L64)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2697)）由局部测试恢复同一个量。
 
 ```lean
 def evaluate (P : Powers) (t R s d : ℝ) (L : Rule) :=
@@ -9349,7 +9352,7 @@ theorem calibrated {G R : ℝ} {L : Rule} (h : Tests G R L) (P : Powers) (t s d 
 
 ### E.23　面积平均与变差
 
-[整条质量曲线](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L42)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2526)）保留面积权重。规则允许随点改变，但每一项均须通过独立测试。
+[整条质量曲线](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L42)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2703)）保留面积权重。规则允许随点改变，但每一项均须通过独立测试。
 
 ```lean
 def measured (P : Powers) (t a b c : ℝ) (d : ℝ → ℝ → ℝ) (L : ℝ → ℝ → Rule) (v : ℝ) :=
@@ -9360,7 +9363,7 @@ def Tested (G a b c : ℝ) (L : ℝ → ℝ → Rule) : Prop :=
   ∀ v x, Tests G (radius a b (levelAt a c v)) (L v x)
 ```
 
-[整周变差](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Shape.lean#L77)（[11 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2535)）从三个实际端点值开始，先分段再相加。
+[整周变差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Shape.lean#L77)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2712)）从三个实际端点值开始，先分段再相加。
 
 ```lean
 theorem variation (hc : 0 < C) (hy : 0 ≤ y) :
@@ -9369,7 +9372,7 @@ theorem variation (hc : 0 < C) (hy : 0 ≤ y) :
   obtain ⟨h₁,h₂,h₃⟩ := endpoint P C y
 ```
 
-[总量读数](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L58)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2548)）包含实数表达式的严格正性。`ENNReal` 允许一般扫描取无穷。
+[总量读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L58)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2725)）包含实数表达式的严格正性。`ENNReal` 允许一般扫描取无穷。
 
 ```lean
 theorem reading (ht : 0 < t) (hg : 0 < G) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
@@ -9396,7 +9399,7 @@ def mass (L : ℝ → ℝ → Rule) (v : ℝ) :=
 def tested (G : ℝ) (L : ℝ → ℝ → Rule) := ∀ v x, Tests G (rad P t) (L v x)
 ```
 
-[对照定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L57)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2691)）同时比较首张曲面和总量。第一项等式把每张平行面的质量与起伏扫描的起点相比较。第二项给出严格不等式。
+[对照定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L57)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2868)）同时比较首张曲面和总量。第一项等式把每张平行面的质量与起伏扫描的起点相比较。第二项给出严格不等式。
 
 ```lean
 theorem distinct {G : ℝ} (hg : 0 < G) (ht : 0 < t) (d : ℝ → ℝ → ℝ)
@@ -9411,13 +9414,13 @@ theorem distinct {G : ℝ} (hg : 0 < G) (ht : 0 < t) (d : ℝ → ℝ → ℝ)
     exact ENNReal.ofReal_pos.mpr h
 ```
 
-两组标定规则用相同的引力常数。实际面积不同的面自然需要不同的半径输入。两种规则的存在分别由 [平行面的构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L37)和[一般曲面的构造](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L28)给出。
+两组标定规则用相同的引力常数。实际面积不同的面自然需要不同的半径输入。两种规则的存在分别由 [平行面的构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FlatSweep.lean#L37)和[一般曲面的构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Meter.lean#L28)给出。
 
 ---
 
 ### E.25　归一化量的单调性
 
-[支撑不等式](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L73)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2556)）的证明先乘一个严格正的因子，再用式（377）。
+[支撑不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Area.lean#L73)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2733)）的证明先乘一个严格正的因子，再用式（377）。
 
 ```lean
 theorem tangent (hy : 0 ≤ y) (hz : 0 ≤ z) :
@@ -9429,7 +9432,7 @@ theorem tangent (hy : 0 ≤ y) (hz : 0 ≤ z) :
   have e := support hy hz
 ```
 
-[两时刻比较](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2564)）使用相同的正引力常数，前一个时刻为正。
+[两时刻比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L45)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2741)）使用相同的正引力常数，前一个时刻为正。
 
 ```lean
 theorem bound :
@@ -9437,7 +9440,7 @@ theorem bound :
     P.energy G t/P.energy G s ≤ (s/t)^P.decay := by
 ```
 
-[严格下降](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2576)）只需比较式的上界、正性和严格正的指数。
+[严格下降](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Bounds.lean#L57)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2753)）只需比较式的上界、正性和严格正的指数。
 
 ```lean
 theorem decreasing : StrictAntiOn (P.energy G) (Ioi 0) := by
@@ -9454,7 +9457,7 @@ theorem decreasing : StrictAntiOn (P.energy G) (Ioi 0) := by
 
 ### E.26　两个不同的归一化极限
 
-[早期极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/FirstPower.lean#L33)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2584)）从右侧趋近零。先证面积比值的极限，再把变量换为倾斜幅度的平方。
+[早期极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/FirstPower.lean#L33)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2761)）从右侧趋近零。先证面积比值的极限，再把变量换为倾斜幅度的平方。
 
 ```lean
 theorem early_limit (G : ℝ) :
@@ -9466,7 +9469,7 @@ theorem early_limit (G : ℝ) :
   rw [← mul_div_assoc,← P.times G hx,mul_div_cancel_right₀ _ (P.tilt_pos hx).ne']
 ```
 
-[晚期极限](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/LastPower.lean#L56)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2594)）沿全部充分大的固有时成立，并非只沿某一列采样点。
+[晚期极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/LastPower.lean#L56)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2771)）沿全部充分大的固有时成立，并非只沿某一列采样点。
 
 ```lean
 theorem late_limit (G : ℝ) :
@@ -9488,7 +9491,7 @@ theorem late_limit (G : ℝ) :
 
 ### E.27　相同数据对每个估计器的影响
 
-[全时刻反例](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55)（[10 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2603)）中的 `data` 把单位切片的方向尺度和全时刻的三个函数合在一起。
+[全时刻反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2780)）中的 `data` 把单位切片的方向尺度和全时刻的三个函数合在一起。
 
 ```lean
 def data (u : Sector) : Observations :=
@@ -9504,7 +9507,7 @@ theorem coincide (h : p ≠ q) (u v : Sector) : data p q u = data p q v := by
   rw [data,data,Powers.unit,Powers.unit,a,a,b,b,blind p q h u v]
 ```
 
-[倍数障碍](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2615)）允许任意实值函数，包括不连续的估计器。
+[倍数障碍](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2792)）允许任意实值函数，包括不连续的估计器。
 
 ```lean
 theorem no_factor (h : p ≠ q) {G M : ℝ} (hg : 0 < G) (hm : 0 < M)
@@ -9525,7 +9528,7 @@ theorem no_factor (h : p ≠ q) {G M : ℝ} (hg : 0 < G) (hm : 0 < M)
 
 ### E.28　全部设置共用的误差记录
 
-[一致误差界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Uniform.lean#L50)（[5 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2624)）的陈述保留任意非负设置，允许任意大的探测长度。
+[一致误差界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Uniform.lean#L50)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2801)）的陈述保留任意非负设置，允许任意大的探测长度。
 
 ```lean
 theorem uniform {l x i : ℝ} (hl : 0 ≤ l) (hx : 0 ≤ x) (hi : 0 < i) :
@@ -9544,7 +9547,7 @@ def fits (ε : ℝ) (u : Sector) : Prop :=
     |a.1-b.1| < ε ∧ |a.2-b.2| < ε
 ```
 
-[不可区分性](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Precision.lean#L54)（[8 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2631)）的结论包含一个对任意估计值都成立的析取。
+[不可区分性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Precision.lean#L54)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2808)）的结论包含一个对任意估计值都成立的析取。
 
 ```lean
 theorem indistinguishable {ε G M : ℝ} (he : 0 < ε) (hg : 0 < G) (hm : 0 < M) :
@@ -9559,7 +9562,7 @@ theorem indistinguishable {ε G M : ℝ} (he : 0 < ε) (hg : 0 < G) (hm : 0 < M)
 
 ### E.29　从控制坐标到估计器
 
-[两个坐标的界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Modulus.lean#L79)（[6 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2641)）先处理平方，再利用坐标的非负性。下面给出定理陈述。
+[两个坐标的界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Modulus.lean#L79)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2818)）先处理平方，再利用坐标的非负性。下面给出定理陈述。
 
 ```lean
 theorem controls :
@@ -9576,7 +9579,7 @@ def chooseAt (ε G z : ℝ) : ℝ :=
 def estimate (ε G : ℝ) (Y : Readings) := chooseAt p q ε G (Y ⟨1,by norm_num⟩ 1 1).1
 ```
 
-[绝对误差上界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L37)（[9 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2649)）使用真实参数证明相容集非空。选择器本身没有真实参数的输入。
+[绝对误差上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L37)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2826)）使用真实参数证明相容集非空。选择器本身没有真实参数的输入。
 
 ```lean
 theorem upper {G ε : ℝ} (hg : 0 < G) (u : Sector) (Y : Readings)
@@ -9606,7 +9609,7 @@ def consistent (ε : ℝ) (u : Sector) (Y : Readings) : Prop :=
     |a.1-b.1| ≤ ε ∧ |a.2-b.2| ≤ ε
 ```
 
-[最坏情形下界](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47)（[7 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2660)）中，估计器 `a` 直接接收整条记录。把同一记录送入两次即可导出矛盾。
+[最坏情形下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/WorstCase.lean#L47)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2837)）中，估计器 `a` 直接接收整条记录。把同一记录送入两次即可导出矛盾。
 
 ```lean
 theorem unavoidable {G ε : ℝ} (hg : 0 < G) (he : 0 < ε)
@@ -9630,7 +9633,7 @@ theorem unavoidable {G ε : ℝ} (hg : 0 < G) (he : 0 < ε)
 
 ### E.31　由切片到扫描总量的总定理
 
-[标定预报](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Recovery.lean#L48)（[11 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2494)）证明候选历史的总量等于实测变差。下面列出[三轴总定理](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Kasner/Conclusion.lean#L26)（[20 条路径](https://github.com/beiyu252/papers/blob/46808c668039458e903af461d2970aa4e9815ca9/symmetry-order/verification/PATHS.txt#L2669)）。概率制备是任意不同的一对，时钟为正。
+[标定预报](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Recovery.lean#L48)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2671)）证明候选历史的总量等于实测变差。下面列出[三轴总定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Kasner/Conclusion.lean#L26)（[20 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2846)）。概率制备是任意不同的一对，时钟为正。
 
 ```lean
 theorem full (s t : Time) (h : p ≠ q) {l R G : ℝ} (hl : 0 < l) (hr : 0 < R) (hg : 0 < G)
@@ -9665,6 +9668,3168 @@ theorem full (s t : Time) (h : p ≠ q) {l R G : ℝ} (hl : 0 < l) (hr : 0 < R) 
 ```sh
 python check_readout.py --lean
 ```
+
+---
+
+## 附录 F　非线性称序测量与引力总量
+
+### F.1　同一空间能有几个总量？
+
+附录 E 中，两族曲面各扫过同一真空环面恰好一次。它们的质量总变差之比却没有上界。问题出在每次取样都改变了受测曲面。下面固定要在每个空间点测量的对象，再让扫描者选择路径。我们还要检验所得总量能否符合已知的引力质量标准。
+
+**结论。** 在指定切片上可以消除扫描依赖。即使限定到正的局部标定，符合各向同性标准的仪器也有多种。在闭合圆球宇宙中，任何非负可加总量都无法同时符合所有小球和半球的球对称质量。我们将求出最佳近似的精确误差。
+
+**两条独立的检验。** 先问能否仅凭一次切片的观测辨认不同历史态。再问同一台标定仪给不同几何赋多少能量。这两个问题在接收端相遇。
+
+$$
+i=S_r+O_r>0,\qquad d_t=\frac{i}{S_t}-1 .
+\tag{401}
+$$
+
+若称序和随时间改变，式（401）就会把参照漂移算进几何信号。若几何固定而能量标定每天改动，即使称序和不变也无法保证读数恒定。[总定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L53)分别列出这两段推理的条件。这里的静态始终指同一批空间标记在所有方向上保持长度。
+
+**阅读路线。** 想复查历史可辨识性，可先读 F.5–17。体积扫描和能量标定见 F.18–27，方向尺度关系见 F.28–38，算符仪器见 F.39–52。F.53–79 通过恒星和闭合宇宙比较多种标定。F.80–93 给出有物质、含引力的推导和一个精确解。F.94–95 总结可证伪条件。F.96 起逐项列出 Lean 证明入口。
+
+**两球补测。** 在 F.87 的真空外部同时测两个球面，可以独立检验旧参照。横坐标取半径的六次方，纵坐标取横坐标除以对称收益。直线斜率的倒数给出当下称序和，截距与斜率之比正比于质量平方。
+
+[推导与误差界](https://github.com/beiyu252/papers/blob/7bf1b9c0110cd7db63874beb9c35cfc4a0834020/symmetry-order/verification/TWO-SPHERE.md) · [离线交互图](https://github.com/beiyu252/papers/blob/7bf1b9c0110cd7db63874beb9c35cfc4a0834020/symmetry-order/verification/two-sphere.html) · [接收程序](https://github.com/beiyu252/papers/blob/7bf1b9c0110cd7db63874beb9c35cfc4a0834020/symmetry-order/verification/two_sphere.py) · [Lean 证明](https://github.com/beiyu252/papers/blob/7bf1b9c0110cd7db63874beb9c35cfc4a0834020/symmetry-order/verification/TwoSphere.lean) · [运行记录](https://github.com/beiyu252/papers/blob/7bf1b9c0110cd7db63874beb9c35cfc4a0834020/symmetry-order/verification/TWO-SPHERE.txt)
+
+---
+
+### F.2　从方向长度到平面曲率
+
+取光速为一，以同一固定长度为单位。各读数先化为该单位下的数值。速率、曲率和能量密度分别以长度的负一次方、负二次方和 $1/(G L_0^2)$ 为单位，其中 $L_0$ 是该长度。用法向携带的空间标记消除坐标漂移。给定正的钟速 $N$，在测量时刻以空间度规 $h$ 选定式（242）的六条单位轴。对标记向量求导时固定它在该时刻的值。
+
+$$
+H=\frac{1}{2N}\partial_t h,\qquad
+d_j^\top H d_j=\frac{1}{N}\partial_t\log\ell_{d_j},\quad
+\ell_d^2=h(d,d).
+\tag{402}
+$$
+
+令 $C$ 表示三维内禀曲率算子，利用空间对偶以平面法向为指标。单位法向 $n$ 所对平面的截面曲率为 $n^\top Cn$。因而需要空间邻域内的长度资料。单点六根标尺给出 [整个速率张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Rulers.lean#L52)，不能单独给出 $C$。
+
+$$
+\begin{aligned}
+B&=C+\operatorname{cof}H,\qquad n=x\times y,\\
+n^\top Bn&=n^\top Cn+H(x,x)H(y,y)-H(x,y)^2 .
+\end{aligned}
+\tag{403}
+$$
+
+展开右边的行列式即得[第二式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sectional.lean#L22)。对正交单位向量 $x,y$，高斯方程把它识别为时空中的空间截面曲率，约定圆球为正。换架时两项[一同共轭](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sectional.lean#L82)。这一步保留了剪切与空间曲率之间的相对方向。
+
+### F.3　把非线性送入两项独立实验
+
+对一对等先验制备 $p,q$，用自伴预测量 $A$ 区分标签。以 $L(A)=(p(A)-q(A))/2$ 和 $Q(A)=(p(A^2)+q(A^2))/2$ 记信号和代价。全信息基准是 $I=\tfrac12\sup_A(2L(A)-Q(A))$。它量化这对制备的可区分度，以无预测的平方损失为单位。
+
+$$
+x_j=3d_j^\top(\operatorname{cof}H)d_j,\qquad
+D_c=\tfrac16\sum_j(x_j-c_j)^2 .
+\tag{404}
+$$
+
+沿用（55）的共同模板和残差实验，选择预测量后再均匀抽取方向。控制臂乘以 $x_j-c_j$。定义对称结构信息 $S$ 为相同模板的最优收益，有序结构信息 $O$ 为模板拟合后最小的剩余最优收益。二者共用同一损失单位。
+
+**定理 107（非线性称序分解）。** 任意实对称 $H$ 和六路偏置 $c$ 均给出下式，允许零代价。
+
+$$
+S=\frac{I}{1+D_c},\qquad O=\frac{D_c I}{1+D_c},\qquad S+O=I .
+\tag{405}
+$$
+
+**证明。** 平均控制代价为 $D_c Q(A)$。在（248）中代入 $3\operatorname{cof}H$ 即得[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32)。交换信号与缩放后的控制定义实验的对称性。这里的有序度依赖对照设置。单次分解没有比较两个时刻的 $I$。
+
+---
+
+### F.4　两次预偏置消除符号和秩的简并
+
+**定理 108（方向速率的恢复）。** 将 $H$ 换成 $H+aI_3$ 后再取余子式。固定任一 $a$，即使读完所有后置偏置，仍有不同张量给出完全相同的两项信息。取 $a=0,1$，已知正参照时，每组七个对称读数就足以恢复全部带标记分量。
+
+$$
+\operatorname{cof}(H+aI_3)=\operatorname{cof}H+
+a\big((\operatorname{tr}H)I_3-H\big)+a^2 I_3 .
+\tag{406}
+$$
+
+**证明。** 对各二阶子式[展开](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L22)。单组测量对 $H\mapsto-H-2aI_3$ 不敏感。取非零非对角元即得[不同输入](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L48)。此外，未加偏置时任意秩一速率的余子式全部为零。
+
+对每组，令 $c$ 依次为零和六个单位坐标向量。按（401）读出平方距离，用 $6(D_0-D_{e_j})=2x_j-1$ 恢复六路响应。用（244）反演并除以三，得到相应的[余子式矩阵](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L66)。作差后得到
+
+$$
+\begin{aligned}
+D&=\operatorname{cof}(H+I_3)-\operatorname{cof}H-I_3,\\
+H&=\tfrac12(\operatorname{tr}D)I_3-D .
+\end{aligned}
+\tag{407}
+$$
+
+该[恢复过程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L73)不需要能量标准，也不需要速率可逆。预偏置由仪器对原始数据执行。
+
+### F.5　隔离与一时刻的扰动实验
+
+空间无边界能排除经边界注入的信号，却没有规定内部相邻状态怎样分离。先把两个问题拆开。对已列全的相变量 $x$，以实赋范空间表示，选择物理上固定的归一化。允许约束集 $D_t$ 和运动律都显含时间。
+
+$$
+\begin{aligned}
+\dot x&=F(t,x)+p(t),\quad x(t)\in D_t,\qquad \ell_n=2^{-n},\\
+\|a-b\|&<\ell_n\ \Longrightarrow\
+\|F(t,a)-F(t,b)\|\le w_n\ell_n,\quad a,b\in D_t .
+\end{aligned}
+\tag{408}
+$$
+
+隔离条件为 $p=0$。另提出可以独立检验的响应条件。在每个紧时间段，取共同的正且非递减的 $w_n$，满足（408）及下式。这里 $n$ 表示同一相变量的分辨率。越细的实验允许越大的斜率。条件只比较同一时刻的输入和输出。
+
+$$
+\Delta_n=\frac{1}{4w_n},\qquad \sum_{n\ge0}\Delta_n=\infty .
+\tag{409}
+$$
+
+**定理 109（双向辨识）。** 在这些条件下，隔离系统的两条解只要在一个时刻相同，在共同区间上就相同。两解受相同外加项时也成立。只需在允许的相点上[检验响应](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Tubular.lean#L28)。
+
+常数 $w_n$ 包括一致利普希茨情形。取 $w_n=n+1$ 也可。这是奥斯古德唯一性思想 [47] 的离散形式。每个有限分辨率的检验都可能失败，有限次通过无法确证整个无穷条件。
+
+---
+
+### F.6　从误差带到整条历史
+
+**证明定理 109。** 对两条解之差 $z$，外加项抵消。在 $s$ 时误差至多 $\ell_{n+2}$。若它第一次达到 $\ell_{n+1}$，之前一直可以使用第 $n$ 级导数界。由向量值中值不等式
+
+$$
+\ell_{n+1}-\ell_{n+2}\le |t-s|\,w_n\ell_n
+\quad\Longrightarrow\quad |t-s|\ge\Delta_n .
+\tag{410}
+$$
+
+对等号端点也可用首次接触论证。由细到粗逐级应用，任意 $m\ge0$ 有[有限精度结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Transit.lean#L80)
+
+$$
+\|z(s)\|\le\ell_{n+m+1},\quad |t-s|\le\sum_{k=n}^{n+m-1}\Delta_k
+\quad\Longrightarrow\quad \|z(t)\|\le\ell_{n+1} .
+\tag{411}
+$$
+
+若初值误差为零，对每个 $n$ 先取足够大的 $m$，再令 $n$ 趋于无穷，故[任何有限时刻都不会分离](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Transit.lean#L93)。全程只用时间差的绝对值。
+
+**从轨迹到制备。** 以全时段场值相等作为同一物理历史的判据，先商去纯规范标记。于是切片映射为单射。在标准博雷尔历史空间中，若切片映射可测，值域有可数可测分离族，则可测单射在像上有可测逆。故相同的切片分布给出[相同的历史分布](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L70)。仅比较一条曲线的两个时刻无法得到这一统计结论。
+
+### F.7　判据能否再放宽？
+
+**定理 110（连续标量律的精确界线）。** 再设 $w_n\ell_n$ 非递增。满足（408）的所有连续实标量律，在零外加项下一点定整条解，当且仅当（409）成立。这里在整个实轴测试所有实输入，允许显含时间。
+
+**证明。** 充分性已证。若级数收敛，用互不重叠的脉冲构造一条离开零的解。取
+
+$$
+v_n=\min\{w_n/2,(3/2)^n\},\qquad
+T_n=2\sum_{j\ge n}1/v_j .
+\tag{412}
+$$
+
+在 $[T_{n+1},T_n]$ 上用归一化时间 $u$ 定义 $P_n=3u^2-2u^3$，在两侧延拓为零和一。令 $[z]_0^1$ 表示截到单位区间。
+
+$$
+x(t)=\sum_n\ell_n P_n(t),\qquad
+F(t,y)=\sum_n\ell_n P'_n(t)[y/\ell_{n+1}]_0^1 .
+\tag{413}
+$$
+
+导数项由 $(3/4)^n$ 控制，故可逐项求导。第 $j$ 个脉冲活动时，较细脉冲已使 $x\ge\ell_{j+1}$，所以 $x$ 与零都解方程。检验分辨率 $n$ 时，若 $j\ge n$ 用振幅界 $w_j\ell_j/2$，否则用斜率界 $w_j$。两者都给出（408）。两条解在过去一致，在 $T_0$ 已相差至少一，[必要性得证](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sharp.lean#L76)。
+
+---
+
+### F.8　非对易场如何从一次切片生成
+
+设历史可观测量构成含幺 $C^*$ 代数 $\mathcal A$。允许观测的切片代数经保幺星同态 $j_s$ 进入其中。设一组有界实线性读出 $u_i$ 把相空间场送到历史代数。切片能逼近当时每个场值，全部时刻的场值共同生成历史代数。即
+
+$$
+u_i(x_s)\in U_s=\overline{\operatorname{ran}j_s},\qquad
+\overline{\operatorname{alg}^*_{\mathbb R}}\{u_i(x_t):i,t\}=\mathcal A .
+\tag{414}
+$$
+
+要求对任意闭的含幺实星子代数 $U$ 和任意替代输入 $y$，输入场都在 $U$ 时，相应内力的场也在其中。实系数的和、乘积、取伴随及其范数极限满足这个检验。还要求（408）对全部替代输入成立。
+
+**定理 111（量子历史的可辨识性）。** 加入（409）及零外加项，便有 $U_s=\mathcal A$。每个切片都辨识所有历史态，保持每对制备的称序和。
+
+**证明。** 令 $W=\bigcap_i u_i^{-1}(U_s)$，这是闭实子空间。若 $x$ 到它的距离小于 $\ell_n$，取其中一点满足同一严格界。内力检验与（408）给出
+
+$$
+\left\|\frac{d}{dt}(x_t+W)\right\|\le w_n\ell_n .
+\tag{415}
+$$
+
+由（411）商轨迹始终为零。故所有时刻的场均在 $U_s$，由（414）得[稠密性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L119)。接用连续性和定理 35，得[称序守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L138)。
+
+### F.9　无边界时空中的同一个物质理论
+
+定理 110 没有使用引力。现在直接在平直空间截面的三环面上检验爱因斯坦方程。取 $8\pi G=1$，固有时 $t$，度规 $-dt^2+a(t)^2\sum_i dx_i^2$，三个空间坐标均为周期坐标。以均匀正则标量为唯一物质。用以下辅助函数定义一个固定的势 [30]，取对数的自变量已无量纲化。
+
+$$
+\begin{aligned}
+L_n(x)&=x(-\log|x|)^n\quad(x\ne0),\qquad L_n(0)=0,\\
+f(x)&=-6-\tfrac18 x(2L_2(x)+2L_1(x)+x),\\
+V(x)&=3f(x)^2-\tfrac12 L_2(x)^2 .
+\end{aligned}
+\tag{416}
+$$
+
+**定理 112（势的正则性与主能量条件）。** 在整条实轴上 $V$ 连续可微，且 $V\ge f^2$。对任意场值和速度都有
+
+$$
+|P|=\left| y^2/2-V(x)\right|\le y^2/2+V(x)=\rho .
+\tag{417}
+$$
+
+**证明。** $L_n$ 在零点连续，且 $(xL_n)'=2L_n-nL_{n-1}$ 对正整数成立，包括零点。故 $f'=-L_2/2$，而 $V'=-3fL_2-L_4+2L_3$ 连续。对 $r=|x|\le1$ 有 $r\log^2 r\le2$（取连续延拓）。对 $r\ge1$ 用 $\log r\le r-1$ 和 $2\log^2r-2\log r+1\ge\log^2r$，在四处分段即得 $|L_2|\le-2f$。代入得[势的下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Potential.lean#L84)和（417）。
+
+---
+
+### F.10　具有相同过去的光滑解
+
+**定理 113（闭合爱因斯坦标量系统中的非唯一延拓）。** 对任意 $b\ge0$，下式给出同一组场方程在所有有限固有时的光滑解。不同的 $b$ 可以对应完全相同的过去。参数只标记解，运动方程不读取它。
+
+$$
+\begin{aligned}
+\phi_b(t)&=\begin{cases}0&t\le b,\\ \exp[-1/(t-b)]&t>b,\end{cases}\\
+h_b&=f(\phi_b),\qquad
+a_b(t)=\exp\!\left(\int_0^t h_b(s)\,ds\right).
+\end{aligned}
+\tag{418}
+$$
+
+**证明。** 在启动后 $L_n(\phi_b)=\phi_b/(t-b)^n$，所有这些函数在启动点均可[光滑延拓为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FlatGate.lean#L24)。于是速率和尺度也光滑。略去下标，直接求导得 $y=\dot\phi=L_2(\phi)$，$\dot y=L_4(\phi)-2L_3(\phi)$，从而
+
+$$
+\begin{aligned}
+3h^2&=y^2/2+V(\phi),\quad \dot h=-y^2/2,\\
+\dot a&=ha,\qquad \dot y=-3hy-V'(\phi).
+\end{aligned}
+\tag{419}
+$$
+
+这正是[平直均匀约化方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Release.lean#L79)，动量约束由均匀性满足。$V'$ 在原点附近不具利普希茨性，因为 $V'(x)/x$ 的主项为 $-\log^4|x|$。解的光滑性没有消除力的这一性质。这里没有主张测地完备性，也没有违反正则物质的柯西唯一性结果 [27]。
+
+### F.11　加入历次记录和任意阶导数仍不够
+
+令 $\mathcal R_b(s)$ 收录截至 $s$ 的所有时刻、所有非负阶数下 $a_b,h_b,\phi_b,\dot\phi_b$ 的导数，包括原值。比较 $0\le b<c$。在 $t\le b$，两条解都有 $a=e^{-6t}$，场与速度为零。开区间内导数都相同，由连续性延至端点。
+
+$$
+\mathcal R_b(b)=\mathcal R_c(b),\quad
+h_b(c)<h_c(c)=-6,\quad 3h_b(c)^2>108 .
+\tag{420}
+$$
+
+**定理 114（忠实辨识与普遍守恒的冲突）。** 对任意两项只用这类记录的信息，若和在相同记录上为零、不同记录上严格为正，就不能对上面这对隔离历史保持恒定。对（405）的点制备，任何非线性设置都给出
+
+$$
+(S+O)_b=0,\qquad (S+O)_c=\tfrac12 .
+\tag{421}
+$$
+
+**证明。** 较早的解在 $c$ 时场值为正，由（416）即得（420）。所以[忠实的和必变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46)。两个不同点可用正负一完美区分，得（421）。两解都满足（417）及约束，故由定理 109 的逆否命题，即使仅在物理允许的相点上测试，（408）也[不能与（409）同时成立](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Phase.lean#L39)。
+
+这排除了仅用可得记录的普遍推导。把未来分支标签写进当下状态会改变物理输入。
+
+---
+
+### F.12　从出射端检验量子隔离
+
+对任意一般的量子通道，辨识概率分布和保持最优收益是不同要求。现在给出另一条不使用微分方程的充分必要判据。它只在出射端做强度与相干测量。其物理前提是有一份完整的联合输出模型 [9,45,46,48]。
+
+设 $E,Z$ 为复希尔伯特空间，等距线性映射 $V:E\to Z$ 给出联合演化，$\sigma$ 将系统有界算子作为保幺星表示作用在 $Z$ 上。取一族收缩映射 $\pi_j:Z\to E$，能共同分离向量，并满足
+
+$$
+\pi_j\sigma(Y)=Y\pi_j,\quad K_j=\pi_j V,\qquad
+\Phi(Y)=V^*\sigma(Y)V .
+\tag{422}
+$$
+
+典型情形是系统与环境的张量积，取环境正交基的各个分量映射。指标集可以不可数。对每个单位输入 $u$，检验所有以下数值是否与输入无关，其中双路读数只用不同的端口。
+
+$$
+\|K_i u\|^2,\qquad \tfrac12\|K_i u+\xi K_j u\|^2,
+\quad \xi\in\{1,\mathrm i\} .
+\tag{423}
+$$
+
+这里要求出射端没有携带输入的记录。它比没有平均物质流过边界强。输入是完整历史制备时，这个测试才涉及历史态。只对某个子系统实施它，结论也只涉及那个子系统。
+
+### F.13　出射端判据的充分必要性
+
+**定理 115（无输入记录与称序守恒）。** 在（422）的模型下，（423）与以下条件等价。任取输入制备对及方向设置，输出制备 $p\circ\Phi,q\circ\Phi$ 的称序和等于输入全信息基准。只检验正交纯态对就足够。通过测试时，输出的全部期望还确定输入的全部自伴期望。
+
+**证明的第一步。** 取内积的第二个变量线性。扣除两条单路强度的半和后，两个干涉量分别给出交叉内积的实部和虚部的负值。故（423）等价于左式，复极化给出右式。
+
+$$
+\langle K_i u,K_j u\rangle=c_{ij}\quad(\|u\|=1)
+\quad\Longleftrightarrow\quad K_i^*K_j=c_{ij}1 .
+\tag{424}
+$$
+
+这与以全空间为码空间的纠错条件 [45] 一致。下面针对实际的平方损失给出两个方向的证明。先对任意指标集证明[存在共同预测量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/CompleteSpan.lean#L32)。对于有限路，还能直接在抽象代数内构造。
+
+令 $w=(w_i)$ 只有有限个非零分量，定义 $M_Xw=\sum_i K_iXw_i$。由（424）逐项移过算子，得到
+
+$$
+\langle M_Xw,M_Yv\rangle=\langle M_1w,M_{X^*Y}v\rangle .
+\tag{425}
+$$
+
+---
+
+### F.14　一个输出预测量恢复两个矩
+
+取 $D^*D=\|X\|^2 1-X^*X$。将（425）用于两项，得到与表示方式无关的[范数界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SpanBound.lean#L83)
+
+$$
+\|M_Xw\|^2+\|M_Dw\|^2=\|X\|^2\|M_1w\|^2 .
+\tag{426}
+$$
+
+对自伴 $X$，映射 $M_1w\mapsto M_Xw$ 良定义、有界且由（425）对称。它的值仍在原线性张成空间。连续延拓到闭包，在正交补上取零，得到自伴 $Y$。对单项和取值并用所有分量共同分离向量，有
+
+$$
+Y K_i=K_i X,\quad \sigma(Y)V=VX,\quad
+\Phi(Y)=X,\quad \Phi(Y^2)=X^2 .
+\tag{427}
+$$
+
+故输出端能实现输入的每个平方风险，且[历史态可辨识](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L37)。反向比较任一输出量 $T$ 与输入量 $\Phi(T)$，信号相同，代价差非负。因为令 $R=\sigma(T)V-V\Phi(T)$ 就有
+
+$$
+\Phi(T^*T)-\Phi(T)^*\Phi(T)=R^*R .
+\tag{428}
+$$
+
+两边取上确界即得[完全保真](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L44)，无需假定最优预测量存在，也无需用密度矩阵表示所有态。
+
+### F.15　泄漏怎样降低最优收益
+
+**逆向证明（定理 115）。** 正交单位向量 $u,v$ 可由反射 $2uu^*-1$ 完美区分，故输入 $I=1/2$。对任意自伴输出量 $T$，令 $x=K_i u$、$y=K_jv$。利用自伴性，两项相加给出
+
+$$
+2\langle x,y\rangle=\langle (1-T)x,y\rangle+
+\langle x,(1+T)y\rangle .
+\tag{429}
+$$
+
+两向量的范数至多为一。柯西不等式给出两残差平方和至少为 $2|\langle x,y\rangle|^2$。每项再由联合输出相应的平方损失控制，因为各分量是收缩。由（405）的归一化，取上确界得到
+
+$$
+I_{\mathrm{out}}(u,v)\le
+\tfrac12\left(1-|\langle K_i u,K_jv\rangle|^2\right) .
+\tag{430}
+$$
+
+若所有正交对都保持满分，交叉项必为零。固定单位向量 $u$，对 $w\perp u$ 再使用正交对 $u+w,w-\|w\|^2u$。展开并消去交叉项，得
+
+$$
+\langle K_i w,K_j w\rangle=\|w\|^2\langle K_i u,K_j u\rangle .
+\tag{431}
+$$
+
+把任一输入分解到 $u$ 和其正交补就得（424），完成[等价证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L79)。例如，观测到交叉重叠模长至少为 $1/2$，则输出至多为 $3/8$。
+
+---
+
+### F.16　有限环境与抽象算子代数
+
+**定理 116（有限路的代数构造）。** 在任一含幺复 $C^*$ 代数中，设有限个 $K_i$ 满足（424）右式及 $\sum K_i^*K_i=1$。则 $\Phi(Y)=\sum K_i^*YK_i$ 保持历史态的可辨识性和所有制备对的称序和。这里不需要先找到希尔伯特空间表示。
+
+**证明。** 略去零项。选一个 $v=K_i$，写 $v^*v=c1$，其中 $c>0$。设
+
+$$
+P=vv^*/c,\quad Q=1-P,\quad
+(QK_j)^*QK_k=(c_{jk}-c_{ji}c_{ik}/c)1 .
+\tag{432}
+$$
+
+剩余路数减少。按归纳，存在自伴 $Z$ 对所有余下的 $QK_j$ 满足交织关系。直接相乘即得
+
+$$
+Y=vXv^*/c+QZQ,\qquad YK_j=K_j X .
+\tag{433}
+$$
+
+由归一化得（427）。任意 $T$ 的二阶矩差等于 $\sum_j (TK_j-K_j\Phi(T))^*(TK_j-K_j\Phi(T))$，故同理得到[上下两界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/RecoverCP.lean#L45)。这也说明出现多个输出路并不必然降低可辨识度，关键在于所有交叉项。
+
+对具体算子代数上的有限路，[正交测试](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Environment.lean#L55)与（423）等价。假如测试失败，存在一对正交输入使（430）给出严格损失。
+
+### F.17　能恢复统计分布，为什么收益仍会下降？
+
+**定理 117（可逆辨识与损失的分离）。** 令 $X$ 为量子比特的翻转矩阵。以四分之一的概率翻转，其余时候保持不变。已知输出态能唯一恢复输入态，两个基态的称序和却从 $1/2$ 降至 $1/8$。
+
+$$
+p'(Y)=\frac{3p(Y)+p(XYX)}4,\qquad
+p(Y)=\frac{3p'(Y)-p'(XYX)}2 .
+\tag{434}
+$$
+
+**证明。** 用 $X^2=1$ 验证[逆式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Flip.lean#L33)。它含负系数，只在通道的像上需要复原状态。两个基态互换，所以混合后的 $Q$ 保持原值，$L$ 减半。于是
+
+$$
+2L'(Y)-Q'(Y)=\tfrac14\big(2L(2Y)-Q(2Y)\big).
+\tag{435}
+$$
+
+缩放预测量是双射，故最优收益变为四分之一。直接看出射端，取 $K_0=\sqrt3\,1/2$、$K_1=X/2$。两路概率恒为 $3/4,1/4$，而同相干涉给出
+
+$$
+\tfrac12\|K_0u+K_1u\|^2=
+\tfrac12+\tfrac{\sqrt3}{4}\langle u,Xu\rangle .
+\tag{436}
+$$
+
+两个翻转本征态有不同干涉强度。此例违反（423）。它说明仅看单路计数会误判隔离，也说明不能把定理 111 的同态假设无条件删去。
+
+---
+
+### F.18　固定空间点的引力比较实验
+
+回到经典几何。选取同一个固定切片及其法向。按（403）在每个空间点使用全部平面信息。用两组有相反偏置的六路仪器，令 $a=\pm\kappa$，$\kappa\ge0$。
+
+$$
+c_j(a)=-3d_j^\top C d_j-a,\qquad
+x_j-c_j(a)=3d_j^\top B d_j+a .
+\tag{437}
+$$
+
+**定理 118（非线性读数的几何含义）。** 记 $m=\operatorname{tr}B$，$\operatorname{dev}B=B-mI_3/3$。在同一正参照可用时，实测的对称增益 $S_a$ 满足
+
+$$
+d_a=\frac{i}{S_a}-1=(m+a)^2+v,\qquad
+v=\tfrac65\|\operatorname{dev}B\|_F^2 .
+\tag{438}
+$$
+
+**证明。** 六路均值为 $m+a$。按（243）计算二阶矩得（438）。两项在正交变换下[保持不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sectional.lean#L96)。若 $\kappa>0$，作差得 $m=(d_\kappa-d_{-\kappa})/(4\kappa)$，再得 $v$。单个无偏读数一般不能分离二者。
+
+对真实几何，$m$ 是爱因斯坦张量的法向分量。若把宇宙项写在等式左边，就有 $m=8\pi G\rho+\Lambda$。无迹项还可响应真空中的潮汐曲率。二者均不涉及远处光线或引力通量，也无需给时空选择一个时间平移群。
+
+### F.19　用已知参考场作局部标定
+
+提出一项可单独否决的标定原则。对六路实输入，直接测量装置响应 $L(z)$。台架测试可以输入任意已知数值，无需实际产生对应的时空。要求四项响应关系
+
+$$
+\begin{aligned}
+L(x+y)+L(x-y)&=2L(x)+2L(y),\\
+L(x+y)&=L(x-y)\quad(x_jy_j=0\ \forall j),\\
+L(u e_i)&=L(u e_j),\qquad L(u\mathbf1)=u^2 .
+\end{aligned}
+\tag{439}
+$$
+
+**定理 119（六路响应的唯一性）。** 通过（439）的装置存在，其响应必为均方。无须添加连续性或完整旋转群的假设。
+
+**证明。** 前两式推出分离支撑上的可加性。分解成单路，再对等幅输入用后两式得 $6L(u e_i)=u^2$。于是
+
+$$
+L(z)=\sum_j L(z_j e_j)=\tfrac16\sum_j z_j^2 .
+\tag{440}
+$$
+
+展开即验[该响应确实通过测试](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Balance.lean#L30)。这样的装置在空间中没有选定的积分曲面。它在每个点比较两个相反偏置的信号，取较大的响应。选择较大值使输入整体反号无关，并保留两种偏置中较强的离零响应。这一选择本身是新增的物理规定。
+
+单位的锚点来自正的各向同性参考源。取 $G>0$，参考源的密度 $e$ 产生的等幅增量为 $8\pi Ge$，对应零宇宙项时的爱因斯坦约束。
+
+---
+
+### F.20　从调零条件到能量密度
+
+让参考幅度从 $\kappa$ 向上调节，直到与较大响应平衡。增量除以 $8\pi G$ 定义标定密度。方向约定选择非负读数，不能据此推断任意引力系统的物理能量必为正。
+
+$$
+L((\kappa+8\pi Ge)\mathbf1)=
+\max_{a=\pm\kappa}L(x-c(a)),\quad e\ge0 .
+\tag{441}
+$$
+
+**定理 120（标定存在、唯一与零值）。** 给定 $G,\kappa$ 以及上述实验，解唯一。它在且仅在 $B=0$ 时为零。
+
+$$
+\begin{aligned}
+8\pi G e_\kappa(B)&=\sqrt{(\kappa+|m|)^2+v}-\kappa\\
+&=\sqrt{\max\{i/S_\kappa-1,i/S_{-\kappa}-1\}}-\kappa .
+\end{aligned}
+\tag{442}
+$$
+
+**证明。** 由（440）和（438）的均方恒等式，较大的响应等于 $(\kappa+|m|)^2+v$，至少为 $\kappa^2$。向上的平方根唯一，减去起始幅度即得首行。两项同时为零等价于[整个截面矩阵为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/NullTest.lean#L58)。独立地，传递正参照并代入（438）即得[第二行](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L64)。
+
+第一行不依赖称序守恒。第二行说明守恒怎样使另一时刻存下的参照仍然有效。改变作用量端点项而保持物理场与参考装置不变，两行都不变。
+
+### F.21　各向同性标尺未确定的自由度
+
+令 $R_\kappa=8\pi G e_\kappa$。所有偏置在 $v=0$ 时都返回 $|m|$，故任意多次各向同性对照都无法选择偏置。
+
+**定理 121（偏置的可检验后果）。** 若 $v>0$，响应严格大于 $|m|$，随 $\kappa$ 严格下降。给定一个各向异性样品及其读数即可反推偏置。
+
+$$
+(R_\kappa-|m|)(R_\kappa+|m|+2\kappa)=v .
+\tag{443}
+$$
+
+**证明。** 平方（442）得（443）。两个因子都为正。偏置增大时，若响应不减，乘积必严格增大，矛盾。除以第一因子可[解出偏置](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Pedestal.lean#L67)。
+
+**定理 122（相似缩放的选择作用）。** 把曲率乘以 $b>0$，同时改变偏置，得到
+
+$$
+R_{b\kappa}(bm,b^2v)=bR_\kappa(m,v),\qquad
+E_{\kappa/L^2}[L^3 V,B/L^2]=L E_\kappa[V,B] .
+\tag{444}
+$$
+
+第二式用于体积 $V$、总量 $E=Ve$ 的均匀单元和 $L>0$。由（442）直接代入。若要求同一固定偏置在一个 $v>0$ 样品上对某个 $b>1$ 也满足一次齐性，由定理 121，[当且仅当偏置为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Similarity.lean#L25)。后面将看到零偏置要付出的远场代价。
+
+---
+
+### F.22　怎样保证扫描只改变取样方式
+
+用 $\mu$ 表示给定切片 $X$ 的固有体积。扫描参数空间为 $Y$，权重为 $\nu$，可测访问映射为 $u:Y\to X$。允许重访并补偿重数，允许忽略零体积集。用任意可测斑块做体积校验。
+
+$$
+\nu(u^{-1}A)=\mu(A)\quad (A\in\mathcal B_X) .
+\tag{445}
+$$
+
+为汇总器 $D$ 规定三个独立测试。常量斑块按体积计数，分离支撑可加，从下逼近时连续。测试信号均非负可测，允许取扩展实数值。
+
+$$
+\begin{aligned}
+D(c1_A)&=c\nu(A),\quad D(f+g)=D(f)+D(g)\quad(fg=0),\\
+D(\sup_n f_n)&=\sup_nD(f_n)\qquad (f_n\uparrow).
+\end{aligned}
+\tag{446}
+$$
+
+**定理 123（扫描无关性的充要条件）。** 对通过（446）的每个汇总器，以下对全部测试场的等式与（445）等价。
+
+$$
+D(g\circ u)=\int_X g\,d\mu .
+\tag{447}
+$$
+
+**证明。** 由指示函数推至非负简单函数，再用递增简单函数取极限。取 $g=1_A$ 得逆向。故[任意两种合格扫描读数一致](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cells.lean#L70)。若不给定物理体积，单说每点经过一次没有规定取样权重。只对一个特殊场积分相等也不足以推出（445）。
+
+### F.23　重算附录 E 的两次扫描
+
+在同一真空三环面上，比较平行访问 $z=v$ 和原来的起伏访问。三个坐标周期为 $2\pi$。将固有体积因子和当地读数都吸收进非负函数 $g$。
+
+$$
+z=F_x(v)=v+\tfrac12(1-\cos v)\sin x,\qquad
+J=1+\tfrac12\sin v\sin x .
+\tag{448}
+$$
+
+**定理 124（起伏访问的逐线校正）。** 两种扫描对任意非负可测信号给出相同总量，允许信号非均匀或总量发散。
+
+$$
+\int_0^{2\pi}g(x,y,F_x(v))J\,dv
+=\int_0^{2\pi}g(x,y,z)\,dz .
+\tag{449}
+$$
+
+**证明。** $F_x$ 保持两个端点，且 $J\ge1/2$，故严格递增并满射。单变量换元给出（449），再对其余坐标积分即可。使用（442）时，图面斜率不再进入被测的平面选择，[同一场给出同一读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Corrugated.lean#L77)。
+
+附录 E 衡量一族曲面质量的总变差，受测曲面随访问而改变。本节测量固定空间内所有点的局部响应。新结果没有推翻定理 100，恰好说明要消除反例需要改变哪一项实验。权重 $J$ 只是坐标修正，不能把原来的曲面总变差变成同一个空间积分。
+
+---
+
+### F.24　从物理条件到静态守恒的完整推理
+
+**定理 125（含曲率的称序读出定理）。** 在定理 111 的条件下，选取自伴量可以区分的历史制备对。标尺满足（402）的正性及可微性，体积、取轴和内禀曲率都由当时整个长度场按固定规则给出。固定 $G>0,\kappa\ge0$。对可测的局部读数，任一合格扫描均给出
+
+$$
+E_\kappa(t)=\int_{X} e_\kappa(B_t)\,d\mu_t
+=\int_X\frac{\sqrt{\max_{a=\pm\kappa}(i/S_{t,a}-1)}-\kappa}{8\pi G}\,d\mu_t .
+\tag{450}
+$$
+
+在开区间内，若每处所有标记方向的长度都不变，$E_\kappa$ 恒定。有限时它给出严格的实数守恒律。
+
+**证明。** 定理 111 与定理 107 给出一个正的、与时刻和设置无关的[参照](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L39)。由定理 120 作局部还原，定理 123 给出（450）。对任意区间内的 $s,t$，固定长度条件进一步给出
+
+$$
+H_s=H_t=0,\qquad C_s=C_t,\quad \mu_s=\mu_t .
+\tag{451}
+$$
+
+因为局部常数的导数为零。故（450）两端都恒定。[完整证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L53)允许钟速随时空变化。它没有调用时间平移对称性、正则哈密顿量或先在的能量守恒式。
+
+### F.25　称序守恒在证明中究竟做了什么
+
+**可辨识性的角色。** 对保幺星同态观测，由[观测判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Reading.lean#L31)，所有制备对的称序和相对于历史基准守恒，等价于切片可辨识。两份同样不完整的切片也可能彼此相等。相互比较不能替代与完整历史的比较。
+
+**标定的角色。** 若实际的当前参照为 $i_t$，接收者却使用原来的 $i_r$，在 $i_t>0$ 时由（405）直接算得
+
+$$
+1+\widehat d_{t,a}=(i_r/i_t)(1+d_{t,a}) .
+\tag{452}
+$$
+
+定理 125 排除了这一误差。若每次都能重测两项的和，可以就地定参照，此时无需跨时刻守恒。若两个制备无法区分，参照为零，单靠（401）无法反演。
+
+**几何的角色。** 假如独立知道所有局部几何量，（451）直接保证（450）首项不变。称序守恒提供的是把有限种信息读数对应到同一物理标准的理由。仅由 $S+O=i$，比值 $O/S$ 仍可变化，因而无法单独约束能量。
+
+**范围。** （450）包括物质约束和真空曲率响应。称它为引力标定总量，是为了让实验有一个明确的比较对象。它能否充当全部物理能量，还要与球对称质量、束缚能和无穷远行为分别核对。
+
+---
+
+### F.26　参照损失的能量代价
+
+固定一个物理样品，用完整制备对得到参照 $i$。只借助受限的输出端取得两个对称增益，以原来的 $i$ 代入（442）第二行，记报告为 $\widehat e$。记输出端实际的称序和为 $j$。压缩不等式（428）保证 $j\le i$。当 $j=0$ 时没有可读信号，不能把空白报告记为零能量。
+
+**定理 126（参照损失的最小误差）。** 若 $0<j<i$，令 $r=\sqrt{i/j}$，$z=\kappa+8\pi G e_\kappa$。对任意几何有
+
+$$
+\kappa+8\pi G\widehat e=\sqrt{r^2(1+z^2)-1} .
+\tag{453}
+$$
+
+$$
+\widehat e-e_\kappa\ \ge\ \delta
+=\frac{r-1/r}{8\pi G}>0 .
+\tag{454}
+$$
+
+**证明。** 正比例因子保持两路的大小次序。由（452）得（453）。将两边移项后平方，差恰为
+
+$$
+r^2(1+z^2)-1-(z+r-1/r)^2=(r^2-1)(z-1/r)^2 .
+\tag{455}
+$$
+
+故恰在 $z=1/r$ 时[取等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Distortion.lean#L39)。零偏置、零无迹项、迹为 $1/r$ 时达到此界。它是跨几何和偏置的统一最优界。若给定较大的偏置，取等点可能不在可行域内。
+
+### F.27　一次几何标定能否检验称序守恒？
+
+在空间中处处用同一对制备和同一通道。若可读且存在严格损失，积分（454）给出
+
+$$
+\widehat E\ge E_\kappa+\delta\,\mu(X).
+\tag{456}
+$$
+
+不必将两个可能无穷的量相减。若体积无限，哪怕样品是真正的平直零场，受损报告也会[发散](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Overread.lean#L42)。这与几何本身产生的发散可以分别检验。
+
+**定理 127（一件固定样品的等价检验）。** 固定一件具有正体积、有限物理比较读数的样品。可以是静态平直三环面。在（422）的模型内，下列三项等价。
+
+**甲。** 出射端通过（423）。**乙。** 对所有制备对，称序和都保持完整输入的值。**丙。** 对所有正交纯态对，输出可读，且仅用这同一件样品、以 $i=1/2$ 报告的总量均与独立的比较读数相同。
+
+**证明。** 甲乙由定理 115。乙推出丙用（442）。若丙成立，正交输入给出的 $j$ 至多为 $1/2$。若有严格损失，由（456）及标定值有限，报告必严格偏高。因此每个正交对都保留满分。用（430）和（431）即得甲。[继而可处理其他几何](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/OneStandard.lean#L69)。
+
+丙只固定样品，仍需完整的输入测试族。推导守恒时可以只用甲。丙在这里提供独立的反向实验。
+
+---
+
+### F.28　非静态时三个尺度如何进入总量
+
+**定理 128（主方向的有限时刻公式）。** 在均匀单元中取当时的速率主架，设三个正尺度为 $a_1,a_2,a_3$。若标记方向在该时刻给出这三条主伸缩率，写
+
+$$
+V=V_0a_1a_2a_3,\quad h_i=\frac{\dot a_i}{Na_i},
+\quad b_i=C_{ii}+h_jh_k,\quad(i,j,k)=(1,2,3),\dots .
+\tag{457}
+$$
+
+于是以该主架下的分量计算
+
+$$
+\begin{aligned}
+m&=b_1+b_2+b_3,\\
+v&=\tfrac25\sum_{i<j}(b_i-b_j)^2+\tfrac{12}5\sum_{i<j}C_{ij}^2,\\
+E_\kappa&=\frac{V_0a_1a_2a_3}{8\pi G}
+\left(\sqrt{(\kappa+|m|)^2+v}-\kappa\right).
+\end{aligned}
+\tag{458}
+$$
+
+**证明。** 对角矩阵的余子式为另外两个主速率之积。利用三个数的离均差平方和等于两两差平方和的三分之一，非对角项在弗罗贝尼乌斯范数中出现两次，即得[全部系数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L37)。均匀密度的体积积分给末式。
+
+主架在时间上旋转时，不能对随时重选的单位向量直接求导，仍须按（402）操作。一般非均匀空间还需要各点的空间导数来形成 $C$，再作（450）的积分。只知道三条全局尺度曲线不能替代这些场。
+
+### F.29　有限变化与瞬时变化
+
+同一均匀单元在两个时刻具有数据 $(V,m,v)$ 与 $(W,n,w)$。写 $R=R_\kappa(m,v)$ 和 $R'=R_\kappa(n,w)$，撇号在下式中只表示第二时刻。
+
+**定理 129（总体积与曲率贡献的分解）。** 对任意两个有限端点，有
+
+$$
+\begin{aligned}
+8\pi G\Delta E&=(W-V)R+W(R'-R),\\
+R'-R&=\frac{(|n|-|m|)(2\kappa+|m|+|n|)+w-v}{2\kappa+R'+R}.
+\end{aligned}
+\tag{459}
+$$
+
+分母为零时，两响应都为零，取差为零。对测量误差有统一估计
+
+$$
+|R'-R|\le\sqrt{(|n|-|m|)^2+(\sqrt w-\sqrt v)^2} .
+\tag{460}
+$$
+
+**证明。** 加减 $WR$，再用平方差公式。把根号看作平面向量 $(\kappa+|m|,\sqrt v)$ 的长度，即得[反三角不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Variation.lean#L45)。在可微处，若绝对迹可微且根号非零，直接求导给出
+
+$$
+8\pi G\dot E=\dot V R+
+V\frac{2(\kappa+|m|)\partial_t|m|+\dot v}{2(\kappa+R)} .
+\tag{461}
+$$
+
+零点或尖点处使用（459）。式（461）含速率的导数，所以两时刻读数和瞬时功率所需的数据量不同。
+
+---
+
+### F.30　从空间场方程推出压强功
+
+**定理 130（均匀各向同性极限）。** 取尺度 $a>0$，空间曲率常数 $K$，固有速度 $u=\dot a/N$，同动体积系数 $V_0$。任意偏置均给出
+
+$$
+E_\kappa=\frac{3V_0 a}{8\pi G}|K+u^2|,
+\qquad V=V_0a^3 .
+\tag{462}
+$$
+
+在 $K+u^2$ 局部非负处，若空间爱因斯坦方程成立，则
+
+$$
+2a\frac{\dot u}{N}+u^2+K=-8\pi G P a^2
+\quad\Longrightarrow\quad
+\dot E_\kappa=-P\dot V .
+\tag{463}
+$$
+
+**证明。** 由于 $B=(K+u^2)I_3/a^2$，无迹项消失，立得（462）。在给定符号区间求导得到
+
+$$
+8\pi G\dot E_\kappa=3V_0 Nu\big(K+u^2+2a\dot u/N\big).
+\tag{464}
+$$
+
+代入空间方程即得[功率关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Work.lean#L33)，没有预设流体连续性方程。将宇宙项移到物质一边时，压强也要计入它。圆三球 $K=1$、$V_0=2\pi^2$ 的结果为 $3\pi a(1+u^2)/(4G)$。
+
+在这个扇区，爱因斯坦约束把正支结果等同于有效物质密度乘固有体积。不能据此再加一次物质能量，或据此断定整个宇宙存在唯一的引力时间生成元。
+
+### F.31　每根标尺的平均值都不变
+
+**定理 131（平均静止不保证能量平均值守恒）。** 存在两个等权的闭合均匀制备，任意标记方向的平均长度恒定，平均速度为零，各自满足爱因斯坦与连续性方程及主能量条件，但总量平均值严格变化。
+
+$$
+a_s(t)=1+s(t+t^2/8),\quad
+s=\pm1,\quad |t|\le\tfrac12,\quad N=1 .
+\tag{465}
+$$
+
+**证明。** 两尺度均为正。每个初始长度为 $r$ 的标记平均长度仍为 $r$。把 $8\pi G$ 吸收到源量中，取
+
+$$
+\rho_s=3\dot a_s^2/a_s^2,\qquad
+P_s=-(2a_s\ddot a_s+\dot a_s^2)/a_s^2 .
+\tag{466}
+$$
+
+直接求导得 $\dot\rho_s=-3(\dot a_s/a_s)(\rho_s+P_s)$。由 $a_s\le49/32$，$\dot a_s^2\ge49/64$ 和 $|\ddot a_s|=1/4$ 得[主能量条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FluidPair.lean#L50)。再对（462）求平均
+
+$$
+\overline E(t)=\frac{3V_0}{8\pi G}(1+t/4)^2,\qquad
+\overline E(1/2)=\tfrac{81}{64}\overline E(0).
+\tag{467}
+$$
+
+分支标记是完整制备的一部分。这里没有要求两个流体具有同一个只依赖密度的状态方程。反例排除的是把定理 125 中的长度场相等换成期望值相等。
+
+---
+
+### F.32　闭合、有引力且物质仍在变化
+
+回到第 67 至 69 节的双轴三球。两条水平尺度为 $a$，纤维尺度为 $b$，相应法向速率为 $U,V$。定义
+
+$$
+\psi=(b/a^2)^2+UV,\quad
+\chi=4/a^2-3(b/a^2)^2+U^2,\quad B=\operatorname{diag}(\psi,\psi,\chi).
+\tag{468}
+$$
+
+**定理 132（爱因斯坦、麦克斯韦与尘埃的闭合算例）。** 对该耦合系统的完整制备，两个不同的历史概率律在任意切片上都提供同一正参照。按此读出的总量为
+
+$$
+\begin{aligned}
+m&=2\psi+\chi=\Lambda+L+W,\quad v=\tfrac45(\psi-\chi)^2,\\
+E_\kappa&=\frac{2\pi^2 a^2 b}{8\pi G}R_\kappa(m,v).
+\end{aligned}
+\tag{469}
+$$
+
+**证明。** 由第 67 节的联络直接计算三个空间截面和三个混合项得[式（468）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Squashed.lean#L39)，再用场约束及（458）。由该多项式系统的有限区间唯一性，完整瞬时场辨识历史，故可[传递参照并读出总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/CoupledClock.lean#L41)。
+
+特别取（325）的相位零和 $\pi$，$0<b<a$ 均为常数。电场导数在第一支起点为正，两个相位的几何始终相同。完整切片却区分二者，给 $i=1/2$。此时 $\psi>0$，故（469）为[严格正、有限且不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ClosedClock.lean#L42)的数。此结论无需物质静止。
+
+### F.33　真空环面的非线性读数
+
+**定理 133（真空曲率的体积标定）。** 取附录 E 的卡斯纳真空族。三个尺度为 $t^p,t^q,t^r$，$t>0$，$p+q+r=p^2+q^2+r^2=1$。固定三条轴的标记。在两种扫描中均有
+
+$$
+B=t^{-2}\operatorname{diag}(qr,rp,pq),\quad
+m=0,\quad v=D/t^4,\quad D=-12pqr/5 .
+\tag{470}
+$$
+
+$$
+E_\kappa(t;D)=\frac{\pi^2t}{G}
+\left(\sqrt{\kappa^2+D/t^4}-\kappa\right).
+\tag{471}
+$$
+
+**证明。** 空间切片内禀平直。三个法向速率分别为指数除以固有时。由约束 $pq+qr+rp=0$，平方此式得 $(pq)^2+(qr)^2+(rp)^2=-2pqr$。故（438）给出（470）。固有体积是 $(2\pi)^3t$，所以（450）给出[式（471）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Triaxial.lean#L73)，而定理 124 保证扫描一致。
+
+曲率全部来自各向速率的二阶组合。物质张量为零，故这是该标定响应真空引力的直接检验。对于 $D>0$，体积随时间增大，真空总量却严格减小。单凭隔离无法据此判定某一能量已经逸出。
+
+---
+
+### F.34　只送一次非线性读数
+
+**定理 134（单次读数预报整条时间曲线）。** 在附录 E 的有序开参数族中，从任意两种不同的历史制备取得正参照 $i$。在 $s>0$ 测量目标几何，仅传送无偏的对称增益 $S$。给定两个钟读数与仪器常数，接收者能算出任意 $t>0$ 的总量。
+
+$$
+D=s^4(i/S-1),\qquad
+E_\kappa(t)=\frac{\pi^2t}G\left(
+\sqrt{\kappa^2+(s/t)^4(i/S-1)}-\kappa\right).
+\tag{472}
+$$
+
+**证明。** 由标记的带符号标尺识别历史，故较早的参照仍有效。将（470）代入（438），即得第一式。第二式由（471）得。迹、二次迹与行列式确定三个有序指数，故这里 $D$ 还[区分所有历史](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Forecast.lean#L47)。排列未知时仍能计算总量。
+
+旧的普通增益在这些历史上完全相同。新信号的区别来自先取余子式、后求均方。发送量为一个数，形成信号仍需整个本地张量。式（472）还使用了真空演化律。对于未知物质模型，一次读数没有这种预测能力。
+
+取 $G=s=t=1$ 及参数 $u=2$。复算给 $S/i\approx0.798789$。偏置零和一分别给出 $4.953470$ 与 $1.173310$。
+
+### F.35　真空总量随时间的严格界
+
+**定理 135（真空衰减与响应斜率）。** 取 $D>0$，$0<s<t$，写 $E(t)=E_\kappa(t;D)$。则
+
+$$
+(s/t)^3 E(s)<E(t)\le(s/t)E(s)<E(s).
+\tag{473}
+$$
+
+$$
+-3<\frac{t\dot E(t)}{E(t)}
+=-1-\frac{2\kappa}{\sqrt{\kappa^2+D/t^4}}\le-1 .
+\tag{474}
+$$
+
+**证明。** 有理化（471）得到两个无消去误差的形式
+
+$$
+\begin{aligned}
+t E(t)&=\frac{\pi^2D/G}{\sqrt{D+\kappa^2t^4}+\kappa t^2},\\
+t^3 E(t)&=\frac{\pi^2D/G}{\sqrt{\kappa^2+D/t^4}+\kappa}.
+\end{aligned}
+\tag{475}
+$$
+
+第一式分母不减，第二式分母严格减小，故有[式（473）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Decay.lean#L47)。直接对（471）求导得（474）。零偏置时正好 $E=\pi^2\sqrt D/(Gt)$。正偏置时，早期 $tE$ 趋于 $\pi^2\sqrt D/G$，晚期 $t^3 E$ 趋于 $\pi^2 D/(2G\kappa)$。
+
+两条定律描述同一真空几何。标定中的额外曲率尺度改变了晚期幂次。这种区别可以用几何相同、偏置不同的仪器直接检验。
+
+---
+
+### F.36　噪声下有哪些真空解与记录相容？
+
+把附录 E 的参数换成 $x=1/u$，补入两个端点，令 $d=1+x+x^2$。取
+
+$$
+(p,q,r)=\frac1d\big(x(1+x),-x,1+x\big),\quad
+D(x)=\frac{12x^2(1+x)^2}{5d^3},\quad 0\le x\le1 .
+\tag{476}
+$$
+
+**定理 136（可实现的全部真空振幅）。** 每个参数都给出真空解，振幅恰好填满 $[0,D_*]$，其中 $D_*=16/45$。两端也满足（470）到（472）的测量和总量公式。
+
+**证明。** 直接代入约束和标架方程得[真空条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Span.lean#L37)。取 $y=x(1+x)\in[0,2]$。用 $4(1+y)^3-27y^2=(y-2)^2(4y+1)$ 得上界。端点取等，连续性给出[所有中间值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Span.lean#L78)。按（458）逐项代入得[能量公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Endpoints.lean#L43)。
+
+设仅归一化读数有误差，报告为 $z$，容差为 $\varepsilon\ge0$，其余标准精确。先截取物理区间，再取倒数。定义
+
+$$
+\begin{aligned}
+g(D)&=(1+D/s^4)^{-1},\\
+l&=\max\{g(D_*),z-\varepsilon\},\quad h=\min\{1,z+\varepsilon\}.
+\end{aligned}
+\tag{477}
+$$
+
+若 $l>h$，记录与模型不相容。否则区间内每个增益都由[某个实际真空解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Band.lean#L57)实现。
+
+### F.37　最坏误差的精确值
+
+**定理 137（给定单次报告的唯一最优估计）。** 设 $l\le h$，记 $F(y)=E_\kappa(t;s^4(1/y-1))$。在所有相容历史中，最小化最坏绝对误差的唯一估计及其误差为
+
+$$
+\widehat E=\tfrac12(F(l)+F(h)),\qquad
+\mathcal R=\tfrac12(F(l)-F(h)) .
+\tag{478}
+$$
+
+**证明。** $l>0$，且 $F$ 单调不增。两端能量都能实现，故任何中心到较远端点的距离至少是区间长度的一半。等号强制中心为中点，包括区间退化时。这给出[上下界与唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Noise.lean#L44)。
+
+**定理 138（弱信号端的误差阶）。** 在 $z=1$，$0\le\varepsilon\le1-g(D_*)$ 时，
+
+$$
+\mathcal R=\frac{\pi^2t}{2G}
+\left(\sqrt{\kappa^2+(s/t)^4\frac{\varepsilon}{1-\varepsilon}}-\kappa\right).
+\tag{479}
+$$
+
+故零偏置给出平方根阶。正偏置时，有理化后得到[右极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Accuracy.lean#L62)
+
+$$
+\lim_{\varepsilon\downarrow0}\frac{\mathcal R}{\varepsilon}
+=\frac{\pi^2s^4}{4G\kappa t^3} .
+\tag{480}
+$$
+
+这是目标能量本身随偏置改变的结果。增大偏置没有提高从同一数据推断偏置零能量的精度。
+
+---
+
+### F.38　在同一实验上比较两类误差
+
+**第一类是参照减弱。** 以定理 117 的翻转通道为例，$i=1/2,j=1/8$，故 $r=2$。在平直零场、零偏置处，独立比较仪读零，用旧参照的报告却有 $8\pi G\widehat e=\sqrt3$。在 $z=1/2$ 处恰好达到定理 126 的最小误差。
+
+![图 32　左图为翻转通道造成的额外读数。右图为同一归一化增益误差对两个标定目标的影响，取引力常数和两个钟读数均为一。](figures/intrinsic-errors.svg)
+
+*图 32　左图为翻转通道造成的额外读数。右图为同一归一化增益误差对两个标定目标的影响，取引力常数和两个钟读数均为一。*
+
+**第二类是报告误差。** 若参照精确，在 $G=s=t=1$ 取 $z=1,\varepsilon=0.01$。按（479），偏置零和一的最坏误差半径分别约为 $0.495966$ 和 $0.024861$。图中右侧两个坐标均为对数刻度。
+
+两个图中固定的对象不同。左图用固定的对比度损失检验不同强度的样品。右图保持测量精度不变，比较两个不同的物理目标。表面上的误差降低不说明同一个目标有了更精确的估计。
+
+### F.39　量子伸缩率怎样形成二阶子式
+
+现在让 $C,H$ 的每个独立分量都是同一含幺 $C^*$ 代数中的有界自伴量。在制备 $\omega$ 上分别测量每一设置。一次只要求一个自伴观测量，允许不同设置不对易。平方仪器和实线性叠加确定约旦积
+
+$$
+X\circ Y=\tfrac12\big((X+Y)^2-X^2-Y^2\big)=\tfrac12(XY+YX).
+\tag{481}
+$$
+
+在（403）的每个二阶子式中用它代替普通乘法，记结果为 $J(H)$。例如
+
+$$
+\begin{aligned}
+B&=C+J(H),\\
+J_{11}&=H_{22}\circ H_{33}-H_{23}^2,\quad
+J_{12}=H_{13}\circ H_{23}-H_{12}\circ H_{33}.
+\end{aligned}
+\tag{482}
+$$
+
+其余分量循环得到。若每个分量为实数乘单位元，严格[退化到经典公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Jordan.lean#L58)。这里明确指定量子几何仪器。通常量子力学没有为任意时空提供这一组有界场算子。
+
+取 $T=\operatorname{tr}B$、$Y_j=3d_j^\top B d_j$。沿用方向实验，选择控制前不知抽到哪一路。平均二阶代价乘子为
+
+$$
+d_a=\tfrac16\sum_j\omega((Y_j+a1)^2).
+\tag{483}
+$$
+
+第一对制备用于风险评分，$\omega$ 用于独立的控制实验。不可把同一系统中相关的两个因子无条件分解成期望乘积。
+
+---
+
+### F.40　量子涨落与称序分解
+
+**定理 139（不对易时的迹与无迹响应）。** 在上述实验中，对称和有序增益仍分别为 $I/(1+d_a)$、$Id_a/(1+d_a)$，故和为 $I$。若可传递同一正参照，接收者能读取
+
+$$
+\begin{aligned}
+i/S_a-1&=(\omega(T)+a)^2+v_\omega,\\
+v_\omega&=\omega(T^2)-\omega(T)^2+
+\tfrac65\sum_{i,j}\omega\big((\operatorname{dev}B)_{ij}^2\big).
+\end{aligned}
+\tag{484}
+$$
+
+**证明。** 在（483）中展开偏置。六路均值为 $\omega(T)$。对未加偏置的平方，按第 59 节的成对轴相加，混合项以对称顺序出现。取期望并配方即得[分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/QuantumBank.lean#L69)。第一项方差是 $\omega((T-\omega(T)1)^2)$，故两种贡献都非负。最后使用独立抽样下的两项风险最优化。
+
+考虑等权基态混合上的泡利矩阵 $X,Z$。令 $C=0$，取
+
+$$
+\begin{aligned}
+H_1&=\operatorname{diag}(X,X,Z),&J(H_1)&=\operatorname{diag}(0,0,1),\\
+H_2&=\operatorname{diag}(X,Z,X),&J(H_2)&=\operatorname{diag}(0,1,0).
+\end{aligned}
+\tag{485}
+$$
+
+分量均值全为零，因 $X\circ Z=0$ 却留下不同的二阶方向。两者的[无偏代价均为](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Spin.lean#L61) $9/5$。一个汇总值仍会抹去轴标记。
+
+### F.41　从二次通道读回一阶期望
+
+**定理 140（两组各六路的张量恢复）。** 只须对十二个自伴量各做两个偏置实验，就可恢复六个带标记的 $\omega(H_{ij})$。不需要预先知道 $C$ 的数值，但两组实验中它必须相同。
+
+**证明。** 把六路都设为同一个 $Y$，在其上加正负单位偏置。由（483）得
+
+$$
+\mathcal P(Y)=\tfrac14(i/S_{+}(Y)-i/S_{-}(Y))=\omega(Y).
+\tag{486}
+$$
+
+把（486）用于 $B(H)$ 和 $B(H+I_3)$ 的各六个独立元，其中对角位移取代数单位。约旦积双线性，且 $X\circ1=X$。因此有[算子恒等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Displacement.lean#L43)
+
+$$
+\begin{aligned}
+D&=B(H+I_3)-B(H)-I_3=(\operatorname{tr}H)I_3-H,\\
+H&=\tfrac12(\operatorname{tr}D)I_3-D .
+\end{aligned}
+\tag{487}
+$$
+
+最后取期望即得[恢复结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Displacement.lean#L84)。一次制备给出六个期望。要辨识算子本身还须用能分离这些算子的制备族。十二个量并非一次联合测量，论证也没有要求最小的实验次数。
+
+---
+
+### F.42　平均后开方不能代表能量期望
+
+（484）是有效的称序实验。若把它直接代入（442）的第二行，得到一个依赖制备的均方根响应。下面检验它是否能代表某个固定可观测量的期望。
+
+**定理 141（两种制备与一次混合）。** 对每个 $\kappa\ge0$，都存在同一台仪器的两个输入态，使上述读数在等权混合上严格大于两个读数的均值。
+
+**证明。** 用量子比特，记 $P=(1+Z)/2$，取 $H=\operatorname{diag}(P,P,P)$，$C=0$。因 $P^2=P$，有 $B=H$。令 $q=\omega(P)$，则
+
+$$
+d_a=\omega((3P+a1)^2)=(9+6a)q+a^2 .
+\tag{488}
+$$
+
+较大响应取正偏置。以下以曲率单位表示读数。两个基态与它们的等权混合分别给出
+
+$$
+R(1)=3,\quad R(0)=0,\quad
+R(1/2)=\sqrt{\kappa^2+3\kappa+9/2}-\kappa>3/2.
+\tag{489}
+$$
+
+最后一个不等式平方后只差 $9/4$。固定算子的期望必满足中点等式，故[不存在这样的算子](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Mixing.lean#L75)。此反例连分量不对易都不需要。
+
+关键是规定调零比较发生在量子制备混合之前还是之后。下面在算子层面先规定比较实验，只在最后取期望。
+
+### F.43　不依赖制备的量子标定
+
+取 $Q=\sum_j Y_j^2/6$。由平方仪器可构造它。为延拓经典两路比较，提出两步正算子调零原则。求 $U,X\ge0$ 使
+
+$$
+U^2=T^2,\qquad
+(X+\kappa1)^2=\kappa^2 1+Q+2\kappa U .
+\tag{490}
+$$
+
+**定理 142（固定测试的唯一算子解）。** 令 $Z_\kappa=\kappa^2 1+Q+2\kappa|T|$。对有界场，解存在且唯一，满足
+
+$$
+U=|T|,\qquad X=\sqrt{Z_\kappa}-\kappa1,\qquad
+e_\kappa(\omega)=\omega(X)/(8\pi G).
+\tag{491}
+$$
+
+**证明。** 正根唯一性确定 $U$。因 $Q$ 是自伴平方的平均，$Z_\kappa\ge\kappa^2 1$。连续函数演算给出 $\sqrt{Z_\kappa}\ge\kappa1$，再用一次正根唯一性即得[唯一解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/NullOperator.lean#L47)。没有一步要求 $Q$ 与 $T$ 对易。
+
+对纯数量几何，$Q=(m^2+v)1$，$|T|=|m|1$，故[恢复（442）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScalarLimit.lean#L43)。在定理 141 的样品中有 $X=3P$，混合态读数为 $3/2$。
+
+（490）是新增的标定规定。它不假定不对易算子存在逐点最大值。仅靠经典极限及对混合态的仿射性尚不能确定所有量子修正。
+
+---
+
+### F.44　为什么量子读数不依赖空间标架
+
+**定理 143（空间正交协变性）。** 设实矩阵 $R$ 正交，以 $R^\top H R$ 和 $R^\top C R$ 同时换架。则 $B$ 同样换架，$T,Q,Z_\kappa$ 保持不变，因而（491）的密度也保持不变。
+
+**证明。** 直接交换算子顺序会破坏余子式变换。改在本次计算涉及的有限个自伴元的实张成空间内取基。对这些元有一组实线性坐标 $f_j$ 及自伴元 $Z_j$，使
+
+$$
+A\circ B=\sum_j f_j(A)f_j(B) Z_j .
+\tag{492}
+$$
+
+事实上，把两个展开式代入双线性积。用 $f+g,f,g$ 三个对角乘积消去交叉项，即得[有限分解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Polarize.lean#L32)。这些坐标只为证明所用，不要求为正态或物理测量。
+
+对每个坐标应用（403）的实矩阵协变性，再用（492）重组，得
+
+$$
+J(R^\top H R)=R^\top J(H)R .
+\tag{493}
+$$
+
+再对新旧六路信号使用一次（492），逐坐标用（243），即得[平方和不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Invariance.lean#L36)。迹的线性变换更直接。这一论证允许环境代数无限维。
+
+### F.45　当体积本身也是量子量
+
+以固定标记测度 $\mu$ 为基底，另设独立规定的体积振幅 $D_x$。体积权重为 $D_x^*D_x$。例如给定有界正体积密度 $W_x$，可以选其正平方根作振幅。指定操作次序为
+
+$$
+e_x(\omega)=\frac{\omega(D_x^* X_x D_x)}{8\pi G},\qquad
+E_\kappa(\omega)=\int e_x(\omega)\,d\mu(x) .
+\tag{494}
+$$
+
+**定理 144（正性、混合律与经典极限）。** 局部量非负，对制备仿射。允许零体积权重，无须假定体积与曲率可交换。当几何分量为实数乘单位时，
+
+$$
+e_x(\omega)=\omega(D_x^*D_x)\,e_\kappa(B_x).
+\tag{495}
+$$
+
+**证明。** $D^*X D$ 是 $(\sqrt X D)^*(\sqrt X D)$。由正性和期望的仿射性得到前两项，再用定理 142 得[最后一式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Weighting.lean#L44)。一般情形下，将曲率期望与体积期望相乘会丢失相关性。
+
+完整振幅也是实验规定的一部分。把 $D$ 变成 $UD$，左乘幺正量不改变权重，却会把 $X$ 换成 $U^*XU$。固定标架后的体积操作独立于访问路线。扫描时基底测度只校验一次，不能再乘一次已经进入振幅的体积密度。
+
+---
+
+### F.46　怎样用有限次平方逼近正根
+
+函数演算确定了目标。若仪器本身必须先提供答案，就没有给出独立的测量办法。以下把两个平方根都移到误差证明中，发送端每一档只用多项式。
+
+**定理 145（逐级平方的统一余项）。** 给定正算子 $A$，量程 $L>0$ 满足 $\|A\|\le L^2$。定义
+
+$$
+p_0^L(A)=0,\quad
+p_{m+1}^L(A)=p_m^L(A)+\frac{A-(p_m^L(A))^2}{2L} .
+\tag{496}
+$$
+
+则 $p_m^L(A)$ 非负，随 $m$ 递增，且即使谱含零也有
+
+$$
+0\le\sqrt A-p_m^L(A)\le\eta_m(L)1,\qquad
+\eta_m(L)=\frac{2L}{m+2} .
+\tag{497}
+$$
+
+**证明。** 先在 $0\le x\le L^2$ 上计算。若 $0\le p\le\sqrt x$，递增量非负，且下一步的误差为
+
+$$
+e'=e\left(1-\frac{\sqrt x+p}{2L}\right)
+\le e-e^2/(2L),\qquad e=\sqrt x-p .
+\tag{498}
+$$
+
+括号非负。右边在 $[0,L]$ 上递增，代入 $\eta_m$ 至多为 $\eta_{m+1}$。对同一算子应用连续函数演算，得到[算子不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Uniform.lean#L61)及范数界。量程可随空间点变化，不要求全空间有一个统一上界。
+
+### F.47　两次迭代之间不必对易
+
+**定理 146（输入扰动的线性放大界）。** 若两个正算子 $A,B$ 都满足同一量程上界 $L^2$，则
+
+$$
+\|p_m^L(A)-p_m^L(B)\|\le \frac{m}{2L}\|A-B\| .
+\tag{499}
+$$
+
+**证明。** 写 $a=p_m^L(A)$、$b=p_m^L(B)$、$d=a-b$。若直接把平方差写成两个因子的乘积，会遗漏对易子。保留左右两个乘积得到
+
+$$
+2L\big(p_{m+1}^L(A)-p_{m+1}^L(B)\big)
+=(L1-a)d+d(L1-b)+(A-B).
+\tag{500}
+$$
+
+因 $0\le a,b\le L1$，两个剩余因子的范数至多为 $L$。由三角不等式和范数的次乘性，每次更新至多把差距增加 $\|A-B\|/(2L)$。初始差距为零，故得[线性界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Amplification.lean#L48)。
+
+这一步用于（490）中的内外两层。先逼近 $|T|$ 而形成的中间算子，一般不与理想的 $Z_\kappa$ 对易。式（499）使外层迭代仍可给出独立误差保证。
+
+---
+
+### F.48　不把谱测量作为原始输入
+
+给定量程 $M,L>0$。只在原始平方和、迹的平方上规定可检查的界
+
+$$
+\|T^2\|\le M^2,\qquad
+\kappa^2+\|Q\|+2\kappa M\le L^2 .
+\tag{501}
+$$
+
+**定理 147（有限多项式的内外误差）。** 设 $D$ 是体积振幅。内层计算及其偏差满足
+
+$$
+\begin{aligned}
+Z_n&=\kappa^2 1+Q+2\kappa p_n^M(T^2),\\
+0&\le Z_n\le Z_\kappa\le L^2 1,\quad
+\|Z_\kappa-Z_n\|\le2\kappa\eta_n(M).
+\end{aligned}
+\tag{502}
+$$
+
+对外层精度 $m$，取下列次数与自伴量
+
+$$
+\begin{aligned}
+n&=\left\lceil2\|D\|^2\kappa M m(m+2)/L\right\rceil,\\
+A_m&=D^*\big(p_m^L(Z_n)-\kappa 1\big)D .
+\end{aligned}
+\tag{503}
+$$
+
+**证明。** 式（502）由（497）与 $|T|\le M1$。将（499）用于两个负载，左右乘以体积振幅及其伴随，即得
+
+$$
+\begin{aligned}
+Y_m&=D^*(p_m^L(Z_\kappa)-\kappa 1)D,\\
+\|A_m-Y_m\|&\le\|D\|^2\frac{m\kappa\eta_n(M)}L
+\le\frac1{m+2}.
+\end{aligned}
+\tag{504}
+$$
+
+零偏置时内层步数为零。量程选取和有限设置都没有用到待测能量。
+
+### F.49　只操作当前切片上的量
+
+**定理 148（与制备无关的实际设置）。** 对定理 111 的稠密切片，可选择当前切片上的自伴量 $A'_m$ 满足下式，且选择与制备无关。对定理 115 的无记录通道，则可精确恢复 $A_m$ 的期望。
+
+$$
+\|j_t(A'_m)-A_m\|\le\frac1{m+2},\qquad
+\|j_t(A'_m)-Y_m\|\le\epsilon_m=\frac2{m+2} .
+\tag{505}
+$$
+
+每档用（486）的两个对称增益读取 $\mathcal P(A'_m)$。在通道模型中以（427）给出的共同预测量替换 $A'_m$。用校正后的局部报告
+
+$$
+\begin{aligned}
+q_m&=\frac{\mathcal P(A'_m)-\epsilon_m}{8\pi G},\\
+0&\le e_x(\omega)-q_m
+\le\frac{\eta_m(L)\,\omega(D^*D)+2\epsilon_m}{8\pi G}.
+\end{aligned}
+\tag{506}
+$$
+
+**证明。** 稠密性给出逼近，取自伴部分不增误差。用（504）及三角不等式得（505）。态在自伴量上收缩，故下修后至多损失 $2\epsilon_m$。外层余项（497）经 $D$ 夹乘再取期望给第一项。通道情形利用[精确提升和同一误差界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FiniteRelay.lean#L34)。
+
+有限指的是每档代数运算与设置数。精确增益仍是统计最优值，实验采样误差需要另计。
+
+---
+
+### F.50　极限、积分与扫描的次序
+
+**定理 149（无需全空间控制函数的读出）。** 将每档下修值截为 $w_m=\max(0,q_m)$。假设各档可测。对任意满足（445）、（446）的扫描和汇总器有
+
+$$
+\lim_{m\to\infty}D_{\mathrm{scan}}(w_m\circ u)
+=\int_X e_x(\omega)\,d\mu(x)\ \in[0,\infty] .
+\tag{507}
+$$
+
+**证明。** 由（506），逐点有 $0\le w_m\le e_x(\omega)$ 且收敛到右端被积函数。各档可以不单调。定理 123 允许先在同一切片比较所有积分。于是
+
+$$
+\int e_x\,d\mu\le\liminf_m\int w_m\,d\mu
+\le\limsup_m\int w_m\,d\mu\le\int e_x\,d\mu .
+\tag{508}
+$$
+
+没有用支配收敛定理。若极限无穷，此式说明读数趋向无穷，不能声称能量有限。
+
+**怎样选择可测设置。** 在稠密切片情形，只须每档 $A_m(x)$ 强可测。用简单函数逐点逼近，选第一次进入误差预算一半的指标。对各简单值再作误差预算另一半的切片逼近。每个指标的选择集都可测，每档只用可数多个设置。因此任意实值后处理均可测。[这个选择](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FinitePorts.lean#L44)不需在切片代数上另给拓扑。
+
+### F.51　一台不对易仪器的数值核对
+
+用三个泡利矩阵 $X,Y,Z$，取 $8\pi G=1$、$\kappa=1/2$，样品与振幅为
+
+$$
+B=\operatorname{diag}(1+Z,X,0),\qquad D=(1+Y)/2 .
+\tag{509}
+$$
+
+取第一个基态。由（483）得 $T=1+Z+X$、$Q=(27+6X+18Z)/5$，而 $|T|=\sqrt2\,1+(X+Z)/\sqrt2$。二次负载与绝对迹不对易。可取 $M=3,L=4$。对（503）直接迭代矩阵，再用两层各自的特征值独立复算，得到下图。
+
+![图 33　左图为五个有限阶段与极限。右图用对数坐标比较下修后的实际误差和式（506）的保证值。](figures/intrinsic-nested.svg)
+
+*图 33　左图为五个有限阶段与极限。右图用对数坐标比较下修后的实际误差和式（506）的保证值。*
+
+在外层取 $m=64$ 时，内层取 $3168$ 步，下修后为 $0.961103$。独立平方根给出 $0.991406$。实际差 $0.030303$ 小于保证值 $8/66$。首档报告约为 $-0.49133$，积分使用截断后的零。以上是有界矩阵检验，收敛证明由定理 145 至 149 给出。
+
+---
+
+### F.52　从隔离测试到量子静态读数
+
+**定理 150（量子全过程）。** 在共同历史表示中，给出带标记对数长度算子 $\mathcal L_d(t,x)$、正的实钟速 $N$ 以及从完整当时长度场到标架、$C,D$ 的固定规则。假定六个方向的对数长度对时间范数可微，局部量程与可测性如上。选可区分的历史制备对。以下两条途径各自足够。
+
+**场动力学。** 用定理 111 的内部运算、响应条件和隔离，得切片稠密与称序守恒。对强可测多项式设置使用（505）至（508）。**联合输出。** 用定理 115 的完整表示和各时刻的出射端测试取得同一结论中的辨识与守恒，再用（427）及可测的有限档报告。
+
+$$
+\begin{aligned}
+d_j^\top H d_j&=N^{-1}\partial_t\mathcal L_{d_j},\\
+\mathcal L_d(s,x)&=\mathcal L_d(t,x)\ \ (\forall d,x,\ s,t\in J)
+\ \Longrightarrow\ E_\kappa(s)=E_\kappa(t).
+\end{aligned}
+\tag{510}
+$$
+
+**证明。** 首行由（244）线性反演。两条途径均传递正参照，并给出（494）的[有限级读出](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Protocol.lean#L27)。固定同一历史态 $\omega$。若所有标记在开时间区间 $J$ 内算子值不变，则 $H=0$，$C,D$ 不变，积分不变。[这一步](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/QuantumFull.lean#L30)允许非平凡的物质演化。
+
+这给出有界算子模型的严格推论。能否从某个量子引力理论构造全部这些对象并验证实验前提，仍是物理问题。
+
+### F.53　与球对称引力质量比较
+
+回到经典时空。为了独立检验（450），把同一组原始标尺接到另一台仪器上。它固定一个几何球面，只测球面切平面方向的时空截面曲率。采用一般球对称局部度规
+
+$$
+\begin{aligned}
+ds^2&=-N^2dt^2+A^2dr^2+R^2d\Omega^2,\\
+T&=N^{-1}\partial_t,\qquad X=A^{-1}\partial_r .
+\end{aligned}
+\tag{511}
+$$
+
+其中 $N,A,R$ 光滑且为正，$R$ 是面积半径。记 $\alpha=X\log N$、$h=T\log A$、$u=T\log R$、$b=X\log R$。由于 $[T,X]=\alpha T-hX$，有 $Tb-Xu=\alpha u-hb$。
+
+**定理 151（角向和径向曲率的全部贡献）。** 令 $\mathcal G$ 表示爱因斯坦张量。定义角向截面 $P$、径向截面 $W$，则
+
+$$
+\begin{aligned}
+P&=R^{-2}+u^2-b^2,\qquad W=hu-Xb-b^2,\\
+B&=\operatorname{diag}(P,W,W),\\
+m&=\mathcal G_{TT}=P+2W,\qquad v=\tfrac45(P-W)^2 .
+\end{aligned}
+\tag{512}
+$$
+
+**证明的第一步。** 取单位角向量 $Y,Z$。由度规得内禀块 $\operatorname{diag}(R^{-2}-b^2,-Xb-b^2,-Xb-b^2)$。把 $H=\operatorname{diag}(h,u,u)$ 代入（403）并用（458）。下一页检查包含时间分量的收缩。
+
+---
+
+### F.54　保留混合分量的曲率收缩
+
+在（511）的正交标架中有 $\nabla_T T=\alpha X$、$\nabla_X T=hX$。对 $D=Y,Z$，有 $\nabla_D T=uD$、$\nabla_D X=bD$。球面自身联络系数为 $\cot\theta/R$。余项由度规相容、无挠条件和标架的定义给出。
+
+$$
+\begin{aligned}
+D_0&=Th+h^2-X\alpha-\alpha^2,&D_1&=Tu+u^2-\alpha b,\\
+J_T&=Tb+ub-\alpha u,&J_X&=Xu+bu-hb .
+\end{aligned}
+\tag{513}
+$$
+
+**续证定理 151。** 对每组标架向量使用 $\mathcal R(i,j)k=\nabla_i\nabla_jk-\nabla_j\nabla_ik-\nabla_{[i,j]}k$，对首末指标收缩。标量曲率为 $2D_0+4D_1+4W+2P$，得到
+
+$$
+\begin{aligned}
+\mathcal G_{TT}&=P+2W,&\mathcal G_{XX}&=-2D_1-P,\\
+\mathcal G_{TX}&=-2J_T,&\mathcal G_{XT}&=-2J_X,\\
+\mathcal G_{YY}&=\mathcal G_{ZZ}=-D_0-D_1-W .
+\end{aligned}
+\tag{514}
+$$
+
+其余分量为零。对同一半径场，交换子关系说明两个 $J$ 相同。把两者保留到这一步，可单独检查每个方向的导数符号。[标架收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Einstein.lean#L23)在 Lean 中逐分量完成。另由独立的符号计算从坐标度规生成联络与曲率，再换回标架比较。
+
+### F.55　用稀薄均匀源校准一个球面
+
+固定 $R$。装置处理带符号的角向曲率信号 $s$，输出 $f_R(s)$。给它叠加两个已知的输入信号，并测量稀薄均匀源极限处的斜率。前一个实验在比较电路中完成，不要求叠加两个时空解。
+
+$$
+\begin{aligned}
+f_R(x+y)&=f_R(x)+f_R(y),\\
+\left.\frac d{d\rho}f_R(8\pi G\rho/3)\right|_{\rho=0}
+&=4\pi R^3/3 .
+\end{aligned}
+\tag{515}
+$$
+
+**定理 152（角向标定与米斯纳–夏普质量）。** 设 $G>0$。通过两项测试的唯一读数为
+
+$$
+M=f_R(P)=\frac{R^3 P}{2G}=
+\frac{R}{2G}(1+U^2-q^2),\qquad U=TR,\quad q=XR .
+\tag{516}
+$$
+
+**证明。** 由弱源斜率，$f_R$ 在零处可微，导数为 $R^3/(2G)$。可加性把同一导数移到所有点，并给出 $f_R(0)=0$。中值定理给出[唯一线性函数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BallScale.lean#L41)。代入（512）即可识别标准球对称质量 [12,13]。
+
+用定理 108 的第一组七个偏置恢复角向子式，加上内禀角向曲率即得到 $P$。两路相反偏置另给出 $\mathcal G_{TT}$。[两种信号的读取](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BallRead.lean#L62)都能从同一个称序参照开始。这里的唯一性取决于（515）。
+
+---
+
+### F.56　无需无穷远边界的两个质量变化式
+
+**定理 153（法向标架不变性及局部功率）。** 在同一几何球面上，改变法向平面的洛伦兹标架以及反转径向定向，质量不变。它在两个方向上的导数为
+
+$$
+\begin{aligned}
+TM&=\tfrac{R^2}{2G}\big(q\mathcal G_{TX}-U\mathcal G_{XX}\big),\\
+XM&=\tfrac{R^2}{2G}\big(q\mathcal G_{TT}-U\mathcal G_{XT}\big).
+\end{aligned}
+\tag{517}
+$$
+
+**证明。** 若 $c^2-d^2=1$，取新导数 $(cU+dq,\pm(dU+cq))$。两平方差[不变](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Boost.lean#L36)。对（516）求导，利用
+
+$$
+\begin{aligned}
+TP&=-2u/R^2+2uTu-2bTb,\\
+XP&=-2b/R^2+2uXu-2bXb .
+\end{aligned}
+\tag{518}
+$$
+
+按（514）整理 $3uP+TP$ 和 $3bP+XP$ 得（517）。没有把质量平衡方程当前提。无径向能流时，按爱因斯坦方程写 $P_r$ 为有效径向压强，得
+
+$$
+TM=-4\pi R^2 U P_r .
+\tag{519}
+$$
+
+在标记静态区间内 $u=Tb=0$，故[角向读数恒定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ShellLaw.lean#L86)。面积半径瞬时停止只给 $u=0$，若仍有混合项，不能直接推出静态结论。
+
+### F.57　球壳积分何时与外球面吻合
+
+**定理 154（球壳与球面的一致性）。** 在固定切片上用固有径距 $\ell$ 参数化，从 $R(0)=0$ 的中心走到 $\ell=L>0$。假设内段半径为正，所用一阶导数存在，$\mathcal G_{XT}=0$。要求质量连续至两端、中心质量趋于零，且下式被积函数可积。则
+
+$$
+\int_0^L 4\pi R^2 q\,\frac{\mathcal G_{TT}}{8\pi G}\,d\ell
+=f_{R(L)}(P(L)),\qquad q=XR .
+\tag{520}
+$$
+
+**证明。** 用（438）的两个单位偏置恢复有符号的 $\mathcal G_{TT}$。乘以几何权重，正好等于（517）的径向导数。由积分基本定理和（516）即可。[一致性证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ShellLaw.lean#L61)允许中心的标架系数本身奇异。
+
+**定理 155（圆三球上壳权重的唯一性）。** 在圆三球上对所有角半径都要求吻合，则任一只依赖 $q$ 的连续权重必须等于 $q$ 本身。
+
+$$
+\int_0^\alpha3\sin^2 x\,w(\cos x)\,dx=\sin^3\alpha
+\quad (0\le\alpha\le\pi).
+\tag{521}
+$$
+
+**证明。** 在内点求导再按连续性延拓，得到 $w(q)=q$，逆向直接积分。赤道以外权重变负，整个三球积分为零。这解释了有符号壳质量与正体积标定的区别。
+
+---
+
+### F.58　同一静态恒星的两种读数
+
+取半径 $R$ 的均匀密度恒星。令 $c>0$、$x=cR^2\le3/4$、$m_0=cR^3/2$、$s=\sqrt{1-x}$。用面积半径 $r$ 作坐标，令 $q=1/A$。内外度规取为
+
+$$
+\begin{aligned}
+r\le R,\quad q&=\sqrt{1-cr^2},\qquad N=(3s-q)/2,\\
+r\ge R,\quad q&=N=\sqrt{1-2m_0/r}.
+\end{aligned}
+\tag{522}
+$$
+
+**定理 156（精确静态源与真空外部）。** 内部服从主能量条件，外部里奇张量为零。所有外部球面的标定质量都是 $M=m_0/G$。
+
+$$
+\begin{aligned}
+8\pi G\rho&=3c,\quad 8\pi G P_r=3c\frac{q-s}{3s-q},\quad B_{\mathrm{in}}=cI_3,\\
+B_{\mathrm{out}}&=\frac{m_0}{r^3}\operatorname{diag}(2,-1,-1).
+\end{aligned}
+\tag{523}
+$$
+
+**证明。** 在两区分别计算 $X=q\partial_r$、$\alpha=qN'/N$、$b=q/r$，将（522）代入（514）。内部三个压强相同，由 $1/2\le s\le q\le1$ 得 $0\le P_r\le\rho$。在边界，压强为零，$q,N,\alpha$ [两侧相等](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Star.lean#L58)，故诱导度规和外曲率吻合。由（516）与外部的 $q$ 得[恒星质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarField.lean#L91)。
+
+这里使用经典常密度解 [49]。边界处密度可跳变，（523）表示两侧的单侧极限。
+
+### F.59　束缚能给出的严格障碍
+
+**定理 157（内部已超过外部质量）。** 取定理 156 的恒星。任何满足正各向同性局部标尺、按固有体积可加且外部贡献非负的规则，其总量均严格大于 $M$，不论如何抑制远处的曲率贡献。
+
+$$
+\begin{aligned}
+E_{\mathrm{core}}&=\int_0^R\frac{3cr^2}{2Gq}\,dr
+\ge (1+3x/10)M,\\
+\int_0^R q\,\frac{3cr^2}{2Gq}\,dr&=M .
+\end{aligned}
+\tag{524}
+$$
+
+**证明。** 由 $B_{\mathrm{in}}=cI_3$，局部标尺给 $3c/(8\pi G)$，再乘固有体积元。对于 $0\le y<1$，平方或用凸性得
+
+$$
+(1-y)^{-1/2}\ge1+y/2,\qquad y=cr^2 .
+\tag{525}
+$$
+
+积分 $r^2$ 与 $r^4$ 两项即得[严格差额](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L78)。另一式中 $q$ 正好消去固有体积因子。取 $G=R=1$ 和 $c=1/2$，球面质量为 $1/4$，内部读数至少为 $23/80$。
+
+该差额比较的是固有能量与引力质量。它没有把恒星的全部微观束缚过程简化为某个局部负密度。即使先把真空外部全部删去，局部正加法和球面对照之间的矛盾仍在。
+
+---
+
+### F.60　空间无穷远需要哪种衰减？
+
+**定理 158（任意体积空间的收敛充要条件）。** 对可测的几何场，在 $\kappa=v=0$ 处约定 $v/(\kappa+\sqrt v)=0$。则（450）有限的充要条件是
+
+$$
+\int |m|\,d\mu<\infty,\qquad
+\int \frac{v}{\kappa+\sqrt v}\,d\mu<\infty .
+\tag{526}
+$$
+
+**证明。** 写 $a=|m|$，$b=v/(\kappa+\sqrt v)$，则 $0\le b\le\sqrt v$，$v=(\kappa+\sqrt v)b$。由（443）及 $R_\kappa+a+2\kappa\ge\kappa+\sqrt v$ 得上界。下界将两边平方后整理得
+
+$$
+\begin{aligned}
+4((\kappa+a)^2+v)&-(2\kappa+a+b)^2\\
+&=4\kappa a+2a^2+2b^2+(a-b)^2+4b(\sqrt v-b).
+\end{aligned}
+\tag{527}
+$$
+
+因此有[逐点比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Tail.lean#L32)
+
+$$
+\tfrac12(a+b)\le R_\kappa(m,v)\le a+b .
+\tag{528}
+$$
+
+在扩展非负实数上积分即得结论。这也说明偏置改变了弱无迹场的代价。零偏置要求 $\sqrt v$ 可积。固定正偏置在 $\sqrt v\le\kappa$ 的区域内要求 $v$ 可积。称序和只约束可辨识性，并未给出这些空间积分的上界。
+
+### F.61　同一真空外部的两种尾项
+
+**定理 159（恒星外部收敛的分界）。** 对定理 156 的恒星，给定 $G>0$ 与 $\kappa\ge0$。真空外部的固有体积标定有限，当且仅当 $\kappa>0$。
+
+$$
+v=\frac{36m_0^2}{5r^6},\qquad
+J_\kappa(r)=\frac{r^2}{2Gq}\left(\sqrt{\kappa^2+v}-\kappa\right).
+\tag{529}
+$$
+
+**证明。** 外部的迹为零。由（523）得到（529）。因 $1/2\le q\le1$，直接开方及有理化分别给出
+
+$$
+J_0(r)\ge\frac{m_0}{Gr},\qquad
+0\le J_\kappa(r)\le\frac{36m_0^2}{5G\kappa r^4}\quad(\kappa>0).
+\tag{530}
+$$
+
+从 $R$ 到无穷远，前一个比较积分对数发散，后一个收敛。[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Infinity.lean#L56)只用了外部曲率，没有假设总量有限。
+
+取 $m_0=1/4$，$\kappa=1$，$G=R=1$。由（530）得整个外部读数至多为 $3/20$。但由定理 157，哪怕外部读数为零，也无法复现球面质量。
+
+---
+
+### F.62　恒星上的两项独立检验
+
+![图 34　左图用半径内的球面质量作基准，比较固有体积累积值与有符号球壳积分。右图为同一真空外部的单位半径代价，两个坐标均为对数刻度。](figures/intrinsic-star.svg)
+
+*图 34　左图用半径内的球面质量作基准，比较固有体积累积值与有符号球壳积分。右图为同一真空外部的单位半径代价，两个坐标均为对数刻度。*
+
+图 34 取定理 157 的数值。左图中 $r=R$ 处的竖直差额在物质内部就已确定。右图中正偏置只改变小信号的响应。增加探测范围会放大两种标定的差异。
+
+**怎样否证一个方案。** 若要求每个外部球面均读出同一质量，就能通过检验（520）排除任意多算的真空贡献。若另要求各个方向的潮汐曲率都以正权进入总体积积分，真空中的非零截面就会产生额外的量。同一组原始信号足以对这两项要求作出相反的实验判定。
+
+### F.63　无净流仍可得到无穷或零
+
+**定理 160（乘积空间与平直空间）。** 设静态空间为 $\mathbb R\times S^2(R)$，$R>0$，时空度规为 $-dt^2+dz^2+R^2d\Omega^2$。在每一固定时刻，任意通过体积检验的扫描均给出无穷大。静态平直三环面的同一标定则恒为零。
+
+$$
+\mathcal G=R^{-2}\operatorname{diag}(1,-1,0,0),\qquad
+H=0,\qquad B=R^{-2}\operatorname{diag}(1,0,0).
+\tag{531}
+$$
+
+**证明。** 在（514）中球半径恒定，平直二维因子的联络系数为零，只有球面截面保留。主能量条件成立，轴向压强等于负能量密度，任一横截面的能流为零。单位固有长度的读数为
+
+$$
+\lambda_\kappa=4\pi R^2\,\frac{R_\kappa(R^{-2},4/(5R^4))}{8\pi G}>0 .
+\tag{532}
+$$
+
+沿直线积分即得[发散](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55)。平直静态空间的 $B$ 为零，直接代入即得第二项。两例都可保持同一非零参照。若把整个无外部输入的宇宙都视为孤立，这两例排除了由守恒单独保证有限和严格正的说法。
+
+---
+
+### F.64　扫描同一切片与改变切片
+
+把（531）的轴改成周期 $2\pi$ 的圆，时空封闭于空间方向。现在改变时间标签并同时改变取样的事件。令
+
+$$
+t=\tau+\tfrac12\sin\tau\sin z,\qquad
+u=\partial_z t=\tfrac12\sin\tau\cos z .
+\tag{533}
+$$
+
+**定理 161（同一时空的两个有限读数）。** 这些图面光滑地覆盖时空，处处类空。尽管单位固有长度读数始终相同，每片完整扫描一次却给出
+
+$$
+E_\kappa(\tau)=\lambda_\kappa\!\int_0^{2\pi}\!\sqrt{1-u^2}\,dz,\quad
+0<E_\kappa(\pi/2)\le\tfrac{15}{16}E_\kappa(0).
+\tag{534}
+$$
+
+**证明。** $|u|\le1/2$，$\partial_\tau t\ge1/2$，且 $t-\tau$ 有界，故每个轴坐标处时间映射[一一且满](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Leaves.lean#L58)。新法向是平直因子内的洛伦兹变换。球面半径不变，只有轴向速率可能非零，其二阶子式全为零，故（532）不变。
+
+用 $1-u^2\le\sqrt{1-u^2}\le1-u^2/2$ 和 $\int_0^{2\pi}\cos^2z\,dz=\pi$ 积分即得。定理 123 比较同一几何切片上的取样。新叶片的轴向固有长度已变，所以（534）也不违反静态定理。
+
+### F.65　封闭宇宙里十个球就足以否定精确相容性
+
+取圆三球，写 $R=a\sin\alpha$，则 $q=\cos\alpha$、$U=u\sin\alpha$。由（516），任意中心的闭球都有同一目标值
+
+$$
+M_0=\frac{a(1+u^2)}{2G}>0,\qquad
+M(\alpha)=M_0\sin^3\alpha,\quad 0<\alpha\le\pi/2 .
+\tag{535}
+$$
+
+**定理 162（十个闭球的可测检验）。** 若一个有限非负测度给下述十个球的读数与（535）的相对误差都不超过 $\delta$，则 $\delta\ge5/59$。
+
+**证明。** 将单位三球嵌在四维欧氏空间，坐标记为 $x_j$。以八个有符号坐标轴方向为中心，取 $\pm x_j\ge\sqrt5/3$。每个球的角半径正弦是 $2/3$。球两两不交，因为一个坐标的平方至少是 $5/9$ 就不可能有第二个这样的坐标。相反符号的同轴球也互斥。
+
+再用一对相对的闭半球覆盖整体。无需假设赤道质量为零。将[两侧界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/EightCaps.lean#L80)相接即得
+
+$$
+8(1-\delta)(2/3)^3 M_0\le\mu(S^3)\le 2(1+\delta)M_0 .
+\tag{536}
+$$
+
+整理得到下界。只取这一组有限区域即可排除精确可加的正质量，即使允许各处权重不均匀。
+
+---
+
+### F.66　从四维体积构造角分布
+
+为找出最小可能误差，把质量都除以 $M_0$，下文用 $\mu$ 表示归一后的竞争测度。在实心四维单位球中按体积均匀取点 $w$，将方向 $w/\|w\|$ 的分布记为 $\sigma$。原点可以任意赋值。
+
+**定理 163（每个中心的闭球体积分数）。** 记 $C(x,\alpha)=\{y:x\cdot y\ge\cos\alpha\}$。对任一单位向量 $x$ 和（535）内的角半径，
+
+$$
+\sigma(C(x,\alpha))=F(\alpha)=\frac{\alpha-\sin\alpha\cos\alpha}{\pi} .
+\tag{537}
+$$
+
+**证明。** 正交反射保持体积，故可将中心移到第一坐标轴。按该坐标 $s$ 切分，约去三维单位球体积。全域的截面积分为 $3\pi/8$。锥体的截面先由锥壁决定，之后由球壁决定，故分子为
+
+$$
+\int_0^{\cos\alpha}\!(s\tan\alpha)^3\,ds+
+\int_{\cos\alpha}^1(1-s^2)^{3/2}\,ds
+=\tfrac34\int_0^\alpha\sin^2 t\,dt .
+\tag{538}
+$$
+
+半球处首项取零。第二项令 $s=\cos t$，分部积分消掉首项，除以分母即得[公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L39)。这里的参考测度来自实际欧氏体积。
+
+### F.67　遍历所有球心，允许任意质量分布
+
+**定理 164（任意有限竞争者的必要条件）。** 设 $\mu$ 为任意有限非负博雷尔测度。若所有中心和（535）内的所有半径均满足
+
+$$
+\left|\frac{\mu(C(x,\alpha))}{\sin^3\alpha}-1\right|\le\delta .
+\tag{539}
+$$
+
+则总质量 $W=\mu(S^3)$ 必须满足
+
+$$
+\tfrac{3\pi}{2}(1-\delta)\le W\le 2(1+\delta).
+\tag{540}
+$$
+
+**证明。** 对球心按 $\sigma$ 积分。关联集闭，指示函数有界，两测度有限，故可交换积分顺序。由 $x\cdot y=y\cdot x$ 和（537），
+
+$$
+\int\mu(C(x,\alpha))\,d\sigma(x)=W F(\alpha).
+\tag{541}
+$$
+
+取半球即得上界。为取小角极限，在 $[0,\alpha]$ 上用 $\cos\alpha\le\cos t\le1$ 夹住含 $\sin^2t$ 的积分，得到
+
+$$
+\cos\alpha\, F(\alpha)\le\tfrac{2}{3\pi}\sin^3\alpha\le F(\alpha).
+\tag{542}
+$$
+
+令角半径趋零即得下界。推导没有对 $\mu$ 使用均匀性或密度假设。
+
+---
+
+### F.68　最小的最坏误差
+
+**定理 165（精确极小极大值）。** 在所有有限非负博雷尔测度中，（539）的最小容差与一个达到它的分布为
+
+$$
+\delta_*=\frac{3\pi-4}{3\pi+4},\qquad
+\mu_* = W_*\sigma,\qquad W_*=\frac{12\pi}{3\pi+4} .
+\tag{543}
+$$
+
+**证明。** （540）的区间非空要求 $\delta\ge\delta_*$，等号时两个端点都等于 $W_*$。为证明可达，还需排除中间半径产生更大的误差。
+
+$$
+\frac{2}{3\pi}\le\frac{F(\alpha)}{\sin^3\alpha}\le\frac12 .
+\tag{544}
+$$
+
+下界见（542）。上界令 $g(\alpha)=\frac12\sin^3\alpha-F(\alpha)$。它在两端为零，导数为 $\sin^2\alpha(3\cos\alpha/2-2/\pi)$，括号先正后负，故 $g\ge0$。将（544）乘以 $W_*$，两端分别成为 $1-\delta_*$ 和 $1+\delta_*$，即得[所需极值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L60)。
+
+这里的最优性依赖指定的实验。若改为绝对误差，只测有限个半径，或允许随球心改变权重，就会得到别的优化问题。
+
+### F.69　为什么奇异分布也不能改善结果
+
+**定理 166（最优解的唯一性与稳定性）。** 设（539）成立，$\delta\le1$。记 $c_\delta=3\pi(1-\delta)/2$。则每个博雷尔集 $A$ 都满足
+
+$$
+0\le \mu(A)-c_\delta\sigma(A)
+ \le\tfrac{3\pi+4}{2}(\delta-\delta_*).
+\tag{545}
+$$
+
+**证明。** 取开集 $U$ 及其中任一紧集 $K$。充分小的球以 $K$ 中任一点为中心都落在 $U$ 内。将 $\mu$ 限制到 $U$，用（541）作平均，再只保留这些中心，得到
+
+$$
+\mu(U) F(\alpha)\ge \sigma(K)(1-\delta)\sin^3\alpha .
+\tag{546}
+$$
+
+用（542）令半径趋零，得到 $\mu(U)\ge c_\delta\sigma(K)$。紧度量空间上的有限博雷尔测度正规，先对内紧集取上确界，再对外开集取下确界，得到（545）左侧。
+
+对补集用下界，再由（540）控制全空间，即得右侧。特别是 $\delta=\delta_*$ 时余量处处为零，且 $c_\delta=W_*$，所以[最优测度唯一](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Rigidity.lean#L86)。证明允许竞争者含有原子或奇异部分。
+
+---
+
+### F.70　三种标定在闭合宇宙中如何分离
+
+![图 35　给定圆三球上，不同分布总量对应的有符号相对误差。左端表示小球极限，右端为半球。最优标定的两端误差等大反号。](figures/intrinsic-caps.svg)
+
+*图 35　给定圆三球上，不同分布总量对应的有符号相对误差。左端表示小球极限，右端为半球。最优标定的两端误差等大反号。*
+
+**局部密度。** （462）给出 $W=3\pi/2$，小球误差趋零，半球误差为 $3\pi/4-1$。**半球匹配。** 令 $W=2$ 则半球精确，小球的有符号相对误差趋于 $4/(3\pi)-1$。**最坏误差最小。** 定理 165 给出第三条曲线。
+
+三种标定的分布都与 $\sigma$ 成正比，随时间的总量均正比于 $a(1+u^2)$。在全部方向尺度静止时，它们全都守恒，绝对数值却不同。这是用同一个封闭宇宙检验“守恒能否选出唯一能量”的直接办法。
+
+### F.71　同一点的非线性数据够用吗？
+
+定理 157 的障碍针对局部可加标定。现在改变实验，只用真空区内的一小片邻域去估计同一个球对称质量。先问能否把邻域缩成单点，只留下 $C,H$ 的值。
+
+**定理 167（静态外部的精确简并）。** 取 $G=1$。即使预先知道恒星为定理 156 的常密度解，也不存在仅依赖单点两个张量就能在每个真空外部读出恒星质量的函数。
+
+$$
+\begin{aligned}
+(c_1,R_1,r_1)&=(1/8,1,2),& M_1&=1/16,\\
+(c_2,R_2,r_2)&=(1/8,2,4),& M_2&=1/2 .
+\end{aligned}
+\tag{547}
+$$
+
+**证明。** 两颗星的紧致度分别为 $1/8$ 与 $1/2$。在指定真空点，两个正交标架都以径向为第一轴。由（523）直接得到
+
+$$
+H_1=H_2=0,\quad C_1=C_2=\tfrac1{128}\operatorname{diag}(2,-1,-1).
+\tag{548}
+$$
+
+因此用相同参照、同一设置进行任意次（405）或（438）的试验都给出相同数据。相同输入无法产生这两个不同质量，[矛盾](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Twins.lean#L42)。这没有排除另外测量面积、径向距离或场的导数。
+
+---
+
+### F.72　用邻近的称序读数恢复面积半径
+
+设在受测球面处，$\mathcal G$ 在法向二维平面上的四个分量为零。里奇平坦是充分条件。使用对称轨道规定的角向平面，令 $P$ 为其有符号截面曲率。记 $p_t=TP$、$p_x=XP$。在本节中 $R$ 指当地的面积半径。
+
+**定理 168（三个数给出的球对称质量）。** 当 $P\ne0$ 时，以下读数恢复半径与质量，在法向平面内任意洛伦兹推动及径向反向下不变。
+
+$$
+D=P+\frac{p_x^2-p_t^2}{9P^2},\qquad
+R=D^{-1/2},\qquad M=\frac{P}{2G D^{3/2}} .
+\tag{549}
+$$
+
+**证明。** 由（512）有 $W=-P/2$，$v=9P^2/5$。代入（514）的其余分量并对角向曲率求导，得
+
+$$
+p_t=-3uP,\qquad p_x=-3bP,\qquad
+D=P+b^2-u^2=R^{-2} .
+\tag{550}
+$$
+
+故（516）给出质量。导数的有符号平方差在标架变换下不变。在 $P=0$ 处直接输出零质量，不能用（549）推断半径。这里没有预设静态，也没有先假定任何质量导数为零。
+
+### F.73　从称序参照到三个测量数
+
+**实验安排。** 在受测点沿 $T$ 与 $X$ 各取一条局部测线。用固有时或固有径距作各线在该点的参数。两线在参数零处相交，附近用于测量的事件无需同属真空。每次由（401）、（407）及独立测得的角向内禀截面恢复 $P$。差分的是解码后的截面。
+
+**定理 169（局部测线的导数读出）。** 令 $\widehat P_\gamma(s)$ 为一条测线上每点的解码值，参照来自同一对可分辨制备。假设称序和保持该正参照，各标架量在交点可微，沿两线的导数分别符合两个标架方向。则
+
+$$
+\widehat P_T(0)=P,\qquad
+\widehat P_T'(0)=p_t,\qquad \widehat P_X'(0)=p_x .
+\tag{551}
+$$
+
+**证明。** 由定理 108，测线上每点的恢复恒等式成立，故原始增益自身无需可微。在任一测线上写 $R'=aR$，对（512）求导得
+
+$$
+\widehat P_\gamma'=-2a/R^2+2u u'-2b b'.
+\tag{552}
+$$
+
+两次取 $a=u,b$，即得（551）。在定理 168 的条件下代入（549），[输出正是球面质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sounding.lean#L93)。局部曲率不变量测质量已有研究 [50]。本节检验的是从这些称序实验取得所需不变量的步骤。
+
+---
+
+### F.74　真空区域中任意测线上的守恒
+
+**定理 170（贯穿切片的质量恒等式）。** 在球对称区域中，假设每个受测事件都满足定理 168 的法向场条件。任意两个事件可由下述一条测线连接。则它们的（549）读数相同，零截面按定理 168 处理。
+
+在连通开参数区间上，路径的法向分量为 $A T+B X$。这里 $A,B$ 是实系数，与前面的张量记号无关。角向分量不改变各标量。只要求三个原始几何量满足
+
+$$
+R'=(Au+Bb)R,\qquad
+u'=A Tu+B Xu,\qquad b'=A Tb+B Xb .
+\tag{553}
+$$
+
+**证明。** 由（552）按方向线性分解，再用（550），有 $P'=-3(Au+Bb)P$，包括零截面。乘积求导给出
+
+$$
+\frac{d}{ds}\frac{R^3P}{2G}=
+\frac{R^3}{2G}\big(3(Au+Bb)P+P'\big)=0 .
+\tag{554}
+$$
+
+中值定理给出[任意两点间的结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/VacuumPath.lean#L70)。推导中不曾除以径向速度、时间速度或梯度的洛伦兹范数。因此在零梯度或零模梯度处仍适用。若物质穿过区域，应检查（517）中的源项。
+
+### F.75　连扫描权重也无需预先约定的情形
+
+**定理 171（区域内任意概率扫描的引力质量）。** 在定理 111 的装置条件下，外加项为零，取一对可区分的历史制备。考虑定理 170 的区域。在每个选定事件实施定理 169 的测量。令 $y$ 为访问标签，$\nu$ 为任一概率测度，$\widehat M(y)$ 为当地读数。给任一参考球 $x$ 配备通过（515）测试的比较仪，则
+
+$$
+\int \widehat M(y)\,d\nu(y)=
+f_{R(x)}(P(x))=\frac{R(x)^3 P(x)}{2G} .
+\tag{555}
+$$
+
+**证明。** 定理 111 给出历史态可辨识性。定理 125 的参照步骤使每条测线都使用同一个 $i>0$，允许各次测量处于不同时刻。由（551）和定理 168，报告是当地球面质量。由定理 170，整个被积函数等于同一常数。概率积分保留常数。最后应用定理 152，即得[完整链条](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/VacuumScan.lean#L71)。
+
+与（450）的体积累加不同，这里每一次都在估计同一个量。集中在单个事件的分布也成立，但该事件的测量仍需邻域。在定理 156 的外部，式（555）恢复整颗星的引力质量。一般封闭宇宙可能没有这样的真空区域。
+
+---
+
+### F.76　用恢复的半径选择参考曲率
+
+定理 122 与定理 159 留下一个问题。能否不引入固定的外部长尺，同时控制恒星远处的体积积分？在这个真空外部，答案是肯定的。仍由（549）的三个测量数设置仪器。
+
+**定理 172（局部变偏置的缩放与可积性）。** 固定无量纲的 $d>0$，令 $\kappa=dD$。样品相似缩放时偏置自动按曲率缩放。对定理 156 的外部，偏置等于 $d/r^2$ 且
+
+$$
+0\le J_{d/r^2}(r)\le \frac{36m_0^2}{5Gd\,r^2},
+\qquad
+\int_R^\infty J_{d/r^2}(r)\,dr<\infty .
+\tag{556}
+$$
+
+**证明。** 若长度缩小为原来的 $1/b$，$b>0$，则由（549）
+
+$$
+D(b^2P,b^3p_t,b^3p_x)=b^2D(P,p_t,p_x) .
+\tag{557}
+$$
+
+由（444）即得响应的缩放律。将每个半径点的偏置代入（530），以可积函数比较，得[式（556）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Adaptive.lean#L63)。此法允许参考曲率随位置变化，因而不在定理 122 的固定偏置假设内。
+
+无量纲因子仍待选择。得到的是这类外部的收敛方案，定理 157 的内部差额不受影响。
+
+### F.77　三个数的精确性与稳定性
+
+**定理 173（任意小的绝对噪声允许无界质量）。** 给三个量 $P,p_t,p_x$ 各自规定正的绝对误差。若没有独立的距离或质量范围，读到三个零仍允许任意大的恒星质量。对任何实值估计函数，其最坏绝对误差无界。
+
+**证明。** 固定数值单位后，取不超过三个容差的 $\varepsilon>0$。令 $G=1$，恒星表面半径为 $R$，取 $c=1/(2R^2)$，在 $r=2R$ 测量。紧致度恒为二分之一。由（523）与（550）
+
+$$
+M=R/4,\qquad P=\frac{1}{16R^2},\qquad
+p_t=0,\qquad p_x=-\frac{3q}{32R^3} .
+\tag{558}
+$$
+
+对任意目标下界 $L$，选 $R>\max(1,4L,1/\varepsilon)$。由于 $0<q\le1$，全部信号绝对值均小于容差，真实质量却大于 $L$。再令下界超过估计器在零报告的读数加任意给定误差，即得[结论](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Distant.lean#L83)。
+
+这一族没有奇异中心，测线到表面的距离随恒星一起扩大。固定一颗星、固定一段观测区间是不同的问题。
+
+---
+
+### F.78　有独立误差区间时的最优报告
+
+换用另一种仪器规格。仪器给出 $P\in[p_-,p_+]$ 和 $D\in[d_-,d_+]$ 两个闭区间，仅知道 $0<p_-\le p_+$ 和 $2p_+\le d_-\le d_+$。这里已对（549）中的组合进行标定。该规格不能从定理 173 的绝对容差直接得到。
+
+**定理 174（正规恒星上精确可达的误差带）。** 若仪器只报告上述两个区间，在定理 156 这类恒星的真空外部，最小的质量包围区间为
+
+$$
+M_-=\frac{p_-}{2G d_+^{3/2}},\qquad
+M_+=\frac{p_+}{2G d_-^{3/2}} .
+\tag{559}
+$$
+
+**证明。** 式（549）给出单调性。还须证明角点在物理上可达。对矩形内任意一对 $P,D$，选取观测半径、恒星半径与密度参数
+
+$$
+r=D^{-1/2},\qquad R=2r/3,\qquad c=27P/8 .
+\tag{560}
+$$
+
+因 $cR^2=3P/(2D)\le3/4$，恒星正规。由（523）得角向截面正是 $P$。故两端点都[可达](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/PriceBand.lean#L35)。区间中点是绝对误差下唯一的最优估计，最坏误差是半宽。任一其他估计到较远端的距离更大。
+
+### F.79　实验精度与引力标定的选择
+
+![图 36　左图为定理 173 的恒星族，半径增加时质量升高、角向曲率和梯度降低。右图为定理 174 的独立报告区间，矩形内每点可由正规恒星实现。](figures/intrinsic-probes.svg)
+
+*图 36　左图为定理 173 的恒星族，半径增加时质量升高、角向曲率和梯度降低。右图为定理 174 的独立报告区间，矩形内每点可由正规恒星实现。*
+
+取 $G=1$，$P\in[0.08,0.12]$，$D\in[0.25,1]$。由（559）可得 $M\in[0.04,0.48]$，中点为 $0.26$，最坏误差为 $0.22$。把两个通道各自的中点代入（549）得到约 $0.1012$，其最坏误差约为 $0.3788$。
+
+**复核要点。** 图中质量和截面以固定单位表示。复算时可先从两个角点按（560）生成恒星，再将测得的角向截面和导数代回（549）。这样能分别检验模型实现与接收端运算，避免把一个计算结果同时当作输入和检验标准。
+
+---
+
+### F.80　从物质中心积分到无穷远
+
+下面把定理 154 的有限壳实验与定理 171 的真空读数接起来。取球对称度规（511），用 $\xi\in(0,\infty)$ 标记球面。径向间距是 $A\,d\xi$，固有钟速是 $N$，二者均正。写 $j$ 为（512）至（514）用到的局部标架数据。允许切片随时间改变。
+
+**定理 175（实际标记坐标中的双向导数）。** 以 $u=T\log R$、$b=X\log R$ 记角向速率与径向对数导数。令 $\mathcal M=R^3P/(2G)$。只要原始量的一阶导数符合两个标架方向的运动学关系，就有
+
+$$
+\begin{aligned}
+\partial_\xi\mathcal M&=
+\frac{A R^3}{2G}(b\mathcal G_{TT}-u\mathcal G_{XT})=:J,\\
+\partial_t\mathcal M&=
+\frac{N R^3}{2G}(b\mathcal G_{TX}-u\mathcal G_{XX}) .
+\end{aligned}
+\tag{561}
+$$
+
+**证明。** 用 $\partial_\xi R=AbR$、$\partial_t R=NuR$，对 $u,b$ 也按相应标架微分，再用（514）代换。得到（517）的带权形式。[径向证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LogShell.lean#L50)与[时间证明](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LogShell.lean#L62)均保留混合分量。
+
+这里先从角向标定引出 $\mathcal M$。下面的整体仪器将直接累加局部的 $J$，无需输入任一球面的质量。
+
+### F.81　怎样测量一层的贡献
+
+**定理 176（两次偏置与局部动量修正）。** 令 $D_\pm=i/S_{\pm1}-1$ 为（438）两路的读数，参照正且保持。再用空间邻域测得的 $Xu$。则层源项可用下式独立读出
+
+$$
+J=\frac{A R^3}{2G}
+\left[b\,\frac{D_+-D_-}{4}+2u(Xu+bu-hb)\right].
+\tag{562}
+$$
+
+假设 $b\ge0$、$\mathcal G_{TT}\ge0$，并逐点通过下列两项检验之一，则 $J\ge0$。
+
+$$
+\mathcal G_{XT}=0\quad\text{or}\quad
+\left(|u|\le b,\quad|\mathcal G_{XT}|\le\mathcal G_{TT}\right).
+\tag{563}
+$$
+
+**证明。** 由（438）恢复有符号迹，用（514）的混合分量代入（561）即得（562）。第二分支有 $u\mathcal G_{XT}\le |u|\,|\mathcal G_{XT}|\le b\mathcal G_{TT}$。第一分支无需假设球面未受困，读数化为
+
+$$
+J=4\pi A R^2 (XR)\,\frac{\mathcal G_{TT}}{8\pi G} .
+\tag{564}
+$$
+
+权重来自球面质量的微分。它正好消除了（524）中恒星内部的多算。这里的符号结论依赖局部源条件，无法由孤立二字代替。
+
+---
+
+### F.82　不将空间收敛写成前提
+
+把正规中心所需的极限直接写在标尺上。约定 $R(0)=0$，并要求
+
+$$
+R\longrightarrow0,\qquad Ru\longrightarrow0,\qquad Rb\longrightarrow1
+\quad(\xi\downarrow0).
+\tag{565}
+$$
+
+**定理 177（非紧切片上有限且可测的引力总质量）。** 假设定理 175 的径向条件及（563）的全部符号要求。在某个有限标记 $L>0$ 以外，法向平面内的爱因斯坦张量为零。若（565）成立，则 $J$ 在整个正半轴可积。对任一 $x>L$ 及通过（515）检验的仪器，
+
+$$
+E_{\mathrm{sph}}=\int_0^\infty J(\xi)\,d\xi
+=\mathcal M(x)=f_{R(x)}(P(x))<\infty .
+\tag{566}
+$$
+
+**证明。** 由（516）及（565）质量在中心连续趋零。在外部，（561）右端为零，中值定理给出 $\mathcal M$ 恒为 $\mathcal M(x)$。故在无穷远有已知的有限极限。内部导数非负。应用非负导数的反常积分基本定理，得到[可积性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L136)与[等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L142)。
+
+未假设渐近平直、场在边界取零或积分有界。要求物质源的法向分量局限于有限标记内，是这条定理的实质性适用条件。
+
+### F.83　严格正性和扫描顺序
+
+**定理 178（正质量的局部充要条件）。** 定理 177 的条件下，整个正半轴上有
+
+$$
+\begin{aligned}
+0\le\mathcal M(\xi)&\le E_{\mathrm{sph}},\\
+E_{\mathrm{sph}}>0 &\ \Longleftrightarrow\ \exists\,\xi>0,\quad J(\xi)>0 .
+\end{aligned}
+\tag{567}
+$$
+
+**证明。** 由非负导数和中心极限，球面质量单调不减，外部恒定。总量为零就迫使整条曲线为零，导数也处处为零。反向若没有正层，所有层的积分都为零。这个证明没有把一个孤立正点当作正测度集合。
+
+**扫描。** 层读数已含全部体积与方向权重。用 $\lambda$ 表示正半轴上的勒贝格测度，$z$ 为访问映射，$\nu$ 为扫描权重。对每个可测标签集做（445）的检验，并使用（446）的汇总器。若原始层信号可测，且 $i$ 为守恒的正参照，
+
+$$
+z_*\nu=\lambda\quad\Longrightarrow\quad
+D_{\nu}((\widehat J_i)_+\circ z)=E_{\mathrm{sph}}<\infty .
+\tag{568}
+$$
+
+这里 $\widehat J_i$ 用（562）计算。由非负性截断不改变有效层。[扫描定理](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScanMass.lean#L66)同时检查扩展实数读数有限，避免把无穷大转成实数时误取零。
+
+---
+
+### F.84　物质外缘随时间改变时的守恒
+
+**定理 179（无须固定同一外层的时间守恒）。** 在连通开时间区间内，每一时刻满足定理 175 至 177 的几何和源条件。要求对每个时刻 $t$，存在邻域 $U_t$ 及有限标记 $L_t>0$，使下式成立
+
+$$
+\mathcal G_{ab}(s,\xi)=0\qquad
+(s\in U_t,\ \xi>L_t,\ a,b\in\{T,X\}) .
+\tag{569}
+$$
+
+则 $E_{\mathrm{sph}}$ 在整个区间内严格守恒。对内部各方向的膨胀率没有要求为零。
+
+**证明。** 在该邻域中任取一个固定的 $x>L_t$。对每个 $s\in U_t$，定理 177 都给出 $E_{\mathrm{sph}}(s)=\mathcal M(s,x)$。这是由径向方程得到的等式。另一方面，（561）的时间方程给出
+
+$$
+E_{\mathrm{sph}}'(t)=\partial_t\mathcal M(t,x)
+=\frac{NR^3}{2G}(b\mathcal G_{TX}-u\mathcal G_{XX})(t,x)=0 .
+\tag{570}
+$$
+
+邻域可随时刻而异。由中值定理，[总量在全区间相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66)。外缘本身无需可微，内部压强也无需为零。整个证明未指定类时基灵矢量，也未选择无穷远的时间单位。
+
+### F.85　称序实验与物质总质量的连接
+
+**定理 180（有物质的全过程）。** 在定理 179 的区域及可测性条件下，装置满足定理 111 的内部响应与生成条件，外部端口为零。选一对可辨识的历史制备。在一个时刻把实测的称序和存为 $i$。以后每一时刻都可以用它操作（562），任选通过检验的扫描。所有报告严格相同、有限，并与当时任一物质范围以外的弱源标定相合。若某时刻某层严格为正，则都严格为正。
+
+$$
+D_{\nu_t}((\widehat J_{i,t})_+\circ z_t)
+=E_{\mathrm{sph}}(t)=E_{\mathrm{sph}}(s)=f_{R(s,x)}(P(s,x)) .
+\tag{571}
+$$
+
+**证明。** 由定理 111 得到切片辨识，定理 125 的参照步骤保证 $i>0$ 且可跨时刻、跨层和跨设置复用。左端到第二项用定理 176 及（568）。第二项到第三项用定理 179，末项用定理 177。正性由定理 178。[这一链条](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Whole.lean#L57)把全部条件放在同一条形式命题内。
+
+这里的整体包含可由外部曲率测到的引力效应。无中心、无外层或者处处充满物质的情形，需要另外的标准。
+
+---
+
+### F.86　一个外部对称读数就够了
+
+在定理 180 的物质范围以外，选定任意球面。接收者只知道 $G$、面积半径 $R$ 和存下的称序和 $i$。发送者对当地 $C,H$ 使用式（437）中 $a=0$ 的设置，仅发送 $S$。
+
+**定理 181（单增益总质量公式）。** 若 $t$ 为测量时刻，$s$ 为同一区间内任意时刻，则
+
+$$
+E_{\mathrm{sph}}(s)=\frac{R(t,x)^3}{2G}
+\sqrt{\frac59\left(\frac{i}{S(t,x)}-1\right)} .
+\tag{572}
+$$
+
+**证明。** 由定理 168，外部的迹为零，$v=9P^2/5$。由（438）立即得到
+
+$$
+i/S-1=\tfrac95 P^2,\qquad
+\frac{R^3}{2G}\sqrt{\tfrac59(i/S-1)}=|\mathcal M| .
+\tag{573}
+$$
+
+单独看真空点只能确定绝对值。由正规中心和允许的物质源，定理 178 给出非负号。再由定理 177、179 即得[式（572）](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/GainMass.lean#L65)。无须估计梯度，也无须把全部历史标签发给接收者。
+
+（549）用导数替代半径。（572）用实测半径替代导数。两者都遵守定理 167 的信息限制。
+
+### F.87　称序和在这条公式中是否必要
+
+**定理 182（参照使用的精确判据）。** 保留定理 177 的物理条件，暂不假设称序守恒。任取当时给出正和 $I_t=S+O$ 的实验。在任一外部球面，$S>0$，且有
+
+$$
+R^6\frac{O}{S}=\frac{36}{5}\,G^2 E_{\mathrm{sph}}^2 .
+\tag{574}
+$$
+
+若仅传输 $S$，并用旧参照 $i$ 代替当时的和，则出现以下精确余项
+
+$$
+R^6(i/S-1)-\frac{36}{5}G^2E_{\mathrm{sph}}^2
+=\frac{R^6}{S}(i-I_t) .
+\tag{575}
+$$
+
+**证明。** 由（405），$S$ 为正，且 $O/S=I_t/S-1$。在（573）用当时的参照，再用（566），得到（574）。相减即得（575）。因 $R,S$ 严格为正，左端为零[当且仅当](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63) $i=I_t$。
+
+这个区别排除了一个循环。守恒允许丢掉一个当前读数。若两项同时测量，比例已经消掉了共同参照。跨时刻的物理质量相等由场方程与外部条件保证。用同一个数去定义两种守恒将失去（575）的反向检验能力。
+
+---
+
+### F.88　一颗持续膨胀的尘埃球
+
+用勒梅特、托尔曼与邦迪的球对称尘埃模型 [51–53] 做一次从头到尾的检验。取 $t>0$、$\xi>0$，钟速为一，角向长度为面积半径 $R$。选取下列无量纲化的初始轮廓
+
+$$
+F(\xi)=\begin{cases}
+\xi-\tfrac23\xi^3+\tfrac15\xi^5&0\le\xi\le1,\\
+8/15 &\xi>1 .
+\end{cases}
+\tag{576}
+$$
+
+**定理 183（非紧的正规空间）。** 下列几何满足（565），每张正时刻切片的 $R$ 严格递增至无穷，径向间距 $A>0$，球壳不相交。
+
+$$
+\begin{aligned}
+w&=(t+\xi^2)^{1/3},& u&=\frac{2}{3(t+\xi^2)},\\
+R&=Fw^2,& A&=F'w^2+2\xi R u .
+\end{aligned}
+\tag{577}
+$$
+
+**证明。** 内部 $F'=(1-\xi^2)^2$。在界面上前两阶导数都接零。故 $F>0$，$F'\ge0$。直接微分得 $\partial_\xi R=A>0$、$\partial_t R=uR$。中心处 $R$、$uR$ 趋零，$XR=1$。外部 $F$ 恒为正数，故[半径无界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSignal.lean#L22)。每片用 $R$ 作径向坐标就是欧氏三维空间。
+
+### F.89　时间变化和强剪切同时存在
+
+由（577），径向和角向的对数变化率一般不同。记 $h=\dot A/A$，$b=1/R$。点表示对同动标记的固有时求导，撇号表示对标记求导。
+
+$$
+u'=-3\xi u^2,\qquad
+h=u-\frac{3\xi R u^2}{A},\qquad
+Xu=(h-u)b,\qquad Xb=-b^2 .
+\tag{578}
+$$
+
+**定理 184（曲率完全来自方向速率的乘积）。** 对任一正时间、正半径，有
+
+$$
+\begin{aligned}
+\dot u&=-3u^2/2,&\dot h&=u^2/2-hu-h^2,&\dot b&=-ub,\\
+C&=0,&H&=\operatorname{diag}(h,u,u),&
+B&=\operatorname{diag}(u^2,hu,hu).
+\end{aligned}
+\tag{579}
+$$
+
+**证明。** 先微分 $w^3=t+\xi^2$。由（577）知 $\dot A=u A-3\xi R u^2$，代入 $Xu=u'/A$ 得（578）。求 $h$ 的导数时，用已知的 $\dot A,\dot u,\dot R$ 消去导数。于是（512）中 $P=u^2$、$W=hu$，两个动量分量均为零。由（576）的二阶拼接，径向速率在界面也可微。
+
+外部 $h=-u/2$。角向在伸长，径向在缩短，体积对数变化率为 $3u/2>0$。单独使用各向平均速率会丢掉这些乘积。
+
+---
+
+### F.90　核对全部场方程
+
+**定理 185（压力为零的引力源）。** 在上述时空中，取 $\Lambda=0$。爱因斯坦张量在正交标架中恰为
+
+$$
+\mathcal G=\operatorname{diag}(8\pi G\rho,0,0,0),\qquad
+8\pi G\rho=u^2+2hu=\frac{3u^2F'w^2}{A} .
+\tag{580}
+$$
+
+**证明。** 把（578）及（579）代入（514）。径向时间截面给出 $\dot h+h^2=u^2/2-hu$，时间与球面混合的截面给出 $\dot u+u^2=-u^2/2$。它们和 $W$ 的和为零。径向压力项也由 $-2(\dot u+u^2)-P=0$ 消去。最后由 $A(h-u)=-3\xi Ru^2$ 即得（580）。
+
+在 $0<\xi<1$ 密度严格为正，在 $\xi\ge1$ 为零。外部 $P=u^2>0$，引力曲率并没有消失。通过坐标变换 $dR=A\,d\xi+uR\,dt$，时空度规变成
+
+$$
+ds^2=-dt^2+(dR-uR\,dt)^2+R^2d\Omega^2 .
+\tag{581}
+$$
+
+因 $R$ 关于标记二阶连续可微且 $A>0$，局部反函数在界面也二阶连续可微。这一步解释了同动坐标中 $A$ 的高阶径向正则性为何不妨碍用上述标架核对场方程。
+
+### F.91　整个非紧切片上的质量
+
+**定理 186（尘埃球的全域读数）。** 在定理 180 的实验条件下，取上述解。任取 $G>0$，任取正时刻，任取通过体积检验的重新标记和满足条件的读出单元。报告有限、严格为正，且
+
+$$
+\mathcal M(t,\xi)=\frac{R^3u^2}{2G}=\frac{2F(\xi)^3}{9G},
+\qquad E_{\mathrm{sph}}(t)=\frac{1024}{30375G} .
+\tag{582}
+$$
+
+**证明。** 由 $XR=1$ 及（577）先得第一式。再用（580）把（561）中的层信号化为
+
+$$
+J=\frac{A R^2}{2G}(u^2+2hu)
+=\frac{2F^2F'}{3G}=\partial_\xi\mathcal M .
+\tag{583}
+$$
+
+该函数可测，在 $\xi>1$ 消失。由（576）从中心积分到任意外部球面，得到（582）的第二式。由定理 180，实际的[全域读出](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51)也等于该数。有限性来自求解后得到的支集。此处没有对测量积分人为设置外壁。
+
+取整个正时间轴，任意固定 $\xi>1$ 都在真空中，故同一外层可作每个时刻的见证。无需对过去或未来的时空作平移。
+
+**联合算例。** 两个正交量子态给出二分之一的参照。标记为二时，从时刻四到六十，面积半径变为四倍，收益比降为原来的 1/4096。两组接收值都等于（582）。装置不反作用于度规。[量子参照与尘埃球](https://github.com/beiyu252/papers/blob/c5795b8d78affe399bc4001d60ac17d00e78d722/symmetry-order/verification/LABORATORY.md) · [24 个 Lean 命题](https://github.com/beiyu252/papers/blob/c5795b8d78affe399bc4001d60ac17d00e78d722/symmetry-order/verification/Laboratory.lean) · [运行记录](https://github.com/beiyu252/papers/blob/c5795b8d78affe399bc4001d60ac17d00e78d722/symmetry-order/verification/LABORATORY.txt)
+
+---
+
+### F.92　总质量不变时两项信息如何交换
+
+**定理 187（严格单调的两项收益）。** 固定任一外部标记 $\xi>1$，用（572）的设置。若 $i>0$ 为守恒的称序和，则在整个正时间轴上，两个角向长度都严格增加，径向间距严格减小。对称收益严格增加，有序收益严格减小。
+
+$$
+h=-u/2,\qquad
+S=\frac{i}{1+9u^4/5},\qquad O=i-S .
+\tag{584}
+$$
+
+**证明。** 外部 $F'=0$，由（580）得第一式。因 $u>0$ 且随时刻严格下降，式（578）给出长度的变化方向。由 $P=u^2$ 代入（573）并使用称序和，就得到余下两式与[严格不等式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSignal.lean#L57)。
+
+$$
+\frac{O(t,\xi)}{S(t,\xi)}=
+\frac{36}{5R(t,\xi)^6}\left(\frac{1024}{30375}\right)^2 .
+\tag{585}
+$$
+
+这给出一个可直接检验的定量预言。当同一外层的面积半径增为两倍时，比值降为原来的 $1/64$。若只传输对称收益，结合旧参照用（572）仍可恢复（582）。
+
+### F.93　用三种方法复算同一个数
+
+![图 37　外部标记固定为 1.1。左图是两个标尺相对初值的比。右图是两项收益占称序和的份额。两图的时间均取对数刻度。](figures/intrinsic-dust.svg)
+
+*图 37　外部标记固定为 1.1。左图是两个标尺相对初值的比。右图是两项收益占称序和的份额。两图的时间均取对数刻度。*
+
+令 $G=1$，用（577）和（579）算出几何量。数值复算时保留（583）最左侧的表达式，避免直接积分已知答案的导数。再令扫描参数为 $y$，改用 $\xi=y^3$。外部独立地在 $\xi=2$ 对面积半径作时间微分。
+
+$$
+\int_0^1 J\,d\xi
+=\int_0^1 3y^2 J(t,y^3)\,dy
+=\left.\frac{R(\partial_t R)^2}{2}\right|_{\xi=2} .
+\tag{586}
+$$
+
+在 $t=0.1,1,10$ 的九次计算中，三法均给出 $0.0337119341563786$。计算保留 70 位十进制工作精度，对分数（582）按 $10^{-40}$ 的容差核对。完整记录见 INTRINSIC.txt。数值抽样检验了实现。定理 186、187 对时间的量词覆盖所有正实数。
+
+---
+
+### F.94　如何逐项否证从称序到能量的推理
+
+**第一步，确认制备对象。** （405）的单位是预测平方损失的减小量。对称与有序是同一制备对在同一辨别任务上的两个可比较收益。改变模板、标记或参照对，单项会变。若要求每个单独的态自带一个与任务无关的有序度，这一定义并未提供它。
+
+**第二步，检验隔离。** 先列出全部相变量、切片能测得的量和外部端口。用定理 109、111 检验同一时刻的响应和内部运算，或者用定理 115 检验联合输出。只记录流过边界的平均功率，无法排除定理 114 的两条历史，也检测不到定理 117 所示的相干泄漏。
+
+**第三步，单独检验旧参照。** 在定理 127 的联合模型中，一件标定已知、体积非零、总量有限的样品足以复核全部正交制备对。使用一对制备通过这个实验，仍不能替代全部制备对的检验。记录为零时，（401）的除法没有定义。
+
+**第四步，决定哪一个物理实验定义质量。** 体积标定测试局部曲率代价。球面标定测试均匀弱源极限。真空区域的概率扫描反复测量同一个质量。对恒星，三者之间可用（524）、（549）及（555）交叉核对。若直接把能量定义为称序和的固定倍数，就会错过所有这些区分。
+
+**第五步，核对跨时参照。** 在球对称物体的外部，先只传输对称收益，再同时传输两项收益。式（575）把两种实验的差异精确归到参照变化。即使两种算法报告相同，也需要独立的物质和场方程检验才能作出守恒判断。
+
+### F.95　静态和非静态两项结论的边界
+
+**静态。** 在同一法向标记下，一段开区间内处处所有方向的长度恒定。定理 125、150 保证符合各自假设的读数在该区间守恒。此处允许物质继续运动，定理 132 提供实算例。一个时刻的体积导数为零、每处平均膨胀为零、制备混合后平均长度不变，都比所需条件弱。
+
+**非静态。** （458）使用三个尺度、三个法向对数导数和空间内禀曲率。非均匀时在（450）中逐点使用相应信号。若要将此关系变为对未来的预言，还需知道尺度场的演化或另有决定它的观测。定理 134 在特定真空族上给出了后一种做法。对有压物质需检查（463）的功项。定理 180–187 在存在真空外部的球对称族上给出另一种预言。
+
+**逻辑边界。** 以上读数不使用作用量端点项、正则能量零点、远处光散射或净引力通量。其数值仍取决于测量标准。定理 114、157、160、166 和 173 分别指出了历史分支、束缚能、空间可积性、正可加性和有限精度的障碍。这些结论未排除一切非局域方案。F.137 的补证区分了从不变量恢复质量与沿物理解保持质量。
+
+---
+
+### F.96　从两个最优收益开始
+
+以下每节摘录一个声明或证明片段。各链接给出源码和实测依赖路径。先比较同一预测任务的两种可行域，再检查两个移位怎样消去二次项。
+
+```lean
+theorem predictions (C H : Six ℝ) (a : ℝ) :
+    let d := (trace3 (gauss C H)+a)^2+spread (gauss C H)
+    sym P H (counter C a) = P.I/(1+d) ∧
+    ord P H (counter C a) = d * P.I/(1+d) := by
+```
+
+[余子式称序实验的单次优化和](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3080)）
+
+[非线性读数的迹与各向异性分量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L40)（[23 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3097)）
+
+[任意二维截面的速率行列式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sectional.lean#L22)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6343)）
+
+[任一单次预移位保留反射歧义](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L48)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3122)）
+
+[两个预移位恢复任意有符号速率张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L73)（[24 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3129)）
+
+### F.97　传播要花多少时间
+
+取两个相同的切片状态。若它们后来相距正距离，就得穿过无穷多个尺度。把下界相加，检查正反两个时间方向是否都排除了这一过程。
+
+```lean
+theorem isolated (r : Rates w) (long : ¬ Summable (step w))
+    (test : Test w J F) (hx : Motion J F x p) (hy : Motion J F y q)
+    (px : ∀ u ∈ J, p u = 0) (py : ∀ u ∈ J, q u = 0)
+    (sub : [[s,t]] ⊆ J) (start : x s = y s) : x t = y t :=
+```
+
+[逐级穿越给出有限位预测界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Transit.lean#L80)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2878)）
+
+[无外端口及发散级数下的双向唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LocalChange.lean#L37)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2883)）
+
+[有界线性响应通过逐级检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LocalChange.lean#L46)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2891)）
+
+[标量扰动检验的精确阈值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sharp.lean#L76)（[25 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2944)）
+
+---
+
+### F.98　切片能否认出制备
+
+单条轨道唯一、全体制备可辨以及使用有限过去能预报未来是三个不同命题。检查它们分别量化哪些函数和概率律。
+
+```lean
+theorem faithful (S O : ∀ t, Record t → Record t → ℝ)
+    (nil : ∀ t a, S t a a + O t a a = 0)
+    (pos : ∀ t a a', a ≠ a' → 0 < S t a a' + O t a a') :
+    S s (past b s) (past c s) + O s (past b s) (past c s) <
+    S c (past b c) (past c c) + O c (past b c) (past c c) := by
+```
+
+[经典切片辨认历史概率律](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L70)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2897)）
+
+[封闭的算符动力学辨认完整制备](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L138)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2910)）
+
+[分岔前的全部导数不能预报释放时间](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L40)（[13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2971)）
+
+[忠实的因果信息在分岔时严格增加](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L2986)）
+
+### F.99　同一封闭空间中的分岔
+
+反例共用一个标量势。核对势的正则程度、释放前后的实验结果以及在哪一级扰动检验中失效。没有改变场方程来制造第二条历史。
+
+```lean
+theorem obstruction (H K a d : Six ℝ) :
+    let P := observe (Point.atPoint (past b s)) (Point.atPoint (past c s))
+    let Q := observe (Point.atPoint (past b c)) (Point.atPoint (past c c))
+    EinsteinScalar (scale b) (rate b) (field b) (speed b) ∧
+    EinsteinScalar (scale c) (rate c) (field c) (speed c) ∧
+    (∀ t ≤ s, past b t = past c t) ∧ (∀ x y, |pressure x y| ≤ density x y) ∧
+    3 * rate c c ^ 2 < 3 * rate b c ^ 2 ∧ gain P H a = 0 ∧ gain Q K d = 1/2 :=
+```
+
+[同一势下光滑过去与非线性读数反例](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L65)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3003)）
+
+[单一标量势的全局一阶连续可微性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Potential.lean#L33)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3037)）
+
+[物理约束面上的发散条件失效](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Phase.lean#L39)（[34 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3044)）
+
+---
+
+### F.100　环境记录的代价
+
+使输出的两条支路相干叠加可以检测非对角项。一项内积不消失，就会给出可以下界估计的损失。
+
+```lean
+theorem loss_witness (h : ¬ P.Silent) :
+    ∃ (u v : Ray E) (i j : I), ⟪(u:E),(v:E)⟫_ℂ = 0 ∧ 0 < ‖⟪P.K i u,P.K j v⟫_ℂ‖ ∧
+    (observe (P.output (ray u)) (P.output (ray v))).I ≤
+      (observe (ray u) (ray v)).I - ‖⟪P.K i u,P.K j v⟫_ℂ‖^2/2 := by
+```
+
+[有限辅助输出下的二次判别收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Kraus.lean#L84)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3563)）
+
+[有限振幅族的共同可观测量恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Multiplex.lean#L35)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3576)）
+
+[辅助寄存器无记录时的历史辨识](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/RecoverCP.lean#L38)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3587)）
+
+[辅助寄存器无记录等价于所有实验保持最优增益](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Environment.lean#L48)（[33 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3603)）
+
+[环境留下记录时的定量损失界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Environment.lean#L60)（[29 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3638)）
+
+### F.101　统计可逆推的限度
+
+混合翻转能由强度分布辨认输入，却仍损失最优判别收益。检查证明怎样从全部正交输入对反推环境检验。
+
+```lean
+theorem reduced (H c : Six ℝ) :
+    gain (observe (basisState 0) (basisState 1)) H c = 1/2 ∧
+    gain (observe (channel (basisState 0)) (channel (basisState 1))) H c = 1/8 ∧
+    ∀ p q : State M, (∀ y : selfAdjoint M, (channel p).ev y = (channel q).ev y) →
+      ∀ y : selfAdjoint M, p.ev y = q.ev y := by
+```
+
+[有限寄存器系统端的逐级体积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Relay.lean#L64)（[36 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3669)）
+
+[从单路与两路强度到引力量测](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Operational.lean#L65)（[45 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3707)）
+
+[仅用正交纯态实施必要性检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Environment.lean#L55)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4664)）
+
+[逐时刻输出强度判别条件的必要性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Operational.lean#L58)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4698)）
+
+[单量子比特的统计可逆推与严格信息损失](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Flip.lean#L67)（[23 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3754)）
+
+---
+
+### F.102　任意支路数下的实现
+
+由残差算符的平方得到正的代价差。公共算符的范数界不随支路数增长，因而能从线性张成空间延拓。
+
+```lean
+theorem defect (T : Op E) :
+    (P.residual T).adjoint.comp (P.residual T) =
+    P.view (star T*T)-star (P.view T)*P.view T := by
+```
+
+[任意支路数下有界恢复算符的构造](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/CompleteSpan.lean#L32)（[17 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3779)）
+
+[等距嵌入的二次代价差额](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Compression.lean#L26)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3798)）
+
+[任意多个输出支路的隔离判别与称序守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L79)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3803)）
+
+[任意支路强度检验到含非对易体积的总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ChannelTotal.lean#L62)（[41 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3837)）
+
+### F.103　两个实验的相合
+
+先通过平衡条件求正标度，再把收益除法得到的量代入。两次计算的输入分别是比较仪和原始读数。
+
+```lean
+theorem agreement {G k : ℝ} (hg : 0 < G) (hk : 0 ≤ k) {L : Bank}
+    (h : Tests L) (C H : Six ℝ) (e : ℝ) :
+    pass L G k (gauss C H) e ↔ e = screen P G k i C H := by
+  rw [decode P hi law G hk,physical hg hk h]
+```
+
+[六路平方平衡的唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Balance.lean#L86)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3155)）
+
+[独立配平值与称序反演相同](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L64)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3161)）
+
+[空间曲率块非零时单元正性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/NullTest.lean#L63)（[17 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3195)）
+
+[正交换架不改变单元读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/NullTest.lean#L66)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3214)）
+
+---
+
+### F.104　一个标准留下的自由度
+
+只做各向同性标定不能区分偏置。检查增加一个非各向同性样品和要求尺度协变分别能消除哪些自由度。
+
+```lean
+theorem nonunique {G k j : ℝ} (hg : 0 < G) (hj : 0 ≤ j) (hk : j < k)
+    (B : Six ℝ) (h : 0 < spread B) :
+    instrument square G j ∧ instrument square G k ∧
+    (∀ m : ℝ, charge G j m 0 = charge G k m 0) ∧ density G k B < density G j B := by
+```
+
+[一次各向异性读数选定偏置](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Pedestal.lean#L67)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3227)）
+
+[长度缩放下的偏置与总体积读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Similarity.lean#L39)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3233)）
+
+[不同偏置给出不同的引力读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Similarity.lean#L47)（[24 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3236)）
+
+[常场的总读数与单元体积](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L46)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4957)）
+
+[固定偏置下尺度协变的必要条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Similarity.lean#L25)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4960)）
+
+### F.105　覆盖检验与静态守恒
+
+先让仪器测量区域的指示函数，再逼近一般非负信号。把同一检验用于起伏和平行扫描，最后才比较不同时刻的标尺。
+
+```lean
+theorem two_scans {Z : Type*} [MeasurableSpace Z] {ζ : Measure Z}
+    {u : Y → X} {v : Z → X} (hu : Measurable u) (hv : Measurable v)
+    (a : covers ν u μ) (b : covers ζ v μ) {d : Register Y} {g : Register Z}
+    (hd : Cells ν d) (hg : Cells ζ g) (hf : Measurable f) :
+    d (f ∘ u) = g (f ∘ v) := (scan hu a hd hf).trans (scan hv b hg hf).symm
+```
+
+[所有正场扫描一致的充要条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cells.lean#L56)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3262)）
+
+[两次合格覆盖的单元累计一致](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cells.lean#L70)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3267)）
+
+[从端口扰动检验到固定长度场的总体读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L53)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3272)）
+
+[平行与起伏扫描对同一体积标定一致](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Corrugated.lean#L77)（[17 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3318)）
+
+---
+
+### F.106　无穷远的检验
+
+静态圆柱把同一个正局部信号复制到无穷远。对照平直例和一般可积判据，检查式中使用的是实数还是扩展非负实数。
+
+```lean
+theorem divergent {R G k : ℝ} (hr : 0 < R) (hg : 0 < G) (hk : 0 ≤ k)
+    {d : Register ℝ} (h : Cells volume d) :
+    d (fun _ => ENNReal.ofReal (lineCost G k R)) = ⊤ := by
+```
+
+[偏置体积读数的精确可积判据](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Convergence.lean#L52)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3306)）
+
+[静态圆柱的主导源及零动量流](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L35)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4433)）
+
+[静态非紧圆柱在所有偏置下发散](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55)（[22 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4442)）
+
+[平直静态空间读数为零](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L61)（[18 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4466)）
+
+### F.107　旧参照漂移的后果
+
+固定实际样品，分开比较仪的数值和远端报告。即使二者都非负，误差也可随受测体积无限累积。
+
+```lean
+theorem faithful (hi : 0 < i) (e : P.I ≤ i) :
+    (0 < sym P H (counter C k) ∧
+      screen P G k i C H = density G k (gauss C H)) ↔ P.I = i := by
+```
+
+[误读下界的精确取等点](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Distortion.lean#L49)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4969)）
+
+[参照损失的非线性传播](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ReferenceGap.lean#L46)（[28 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4974)）
+
+[一点读出正确当且仅当参照保真](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ReferenceGap.lean#L75)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5004)）
+
+[误差在无穷体积上的累积](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Overread.lean#L42)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5038)）
+
+---
+
+### F.108　用一个样品测试传输
+
+固定几何样品后仍需遍历全部正交制备对。先在一个样品上排除端口记录，然后才可把结论推广到别的几何。
+
+```lean
+theorem transfer_all (passTest : P.agrees μ C H G k)
+    (p q : State (Op E)) (sep : distinguish p q)
+    {G' k' : ℝ} (hk' : 0 ≤ k') (D J : Six ℝ) :
+    (∀ x y : State (Op E),
+      (∀ Y : selfAdjoint (Op E), (P.output x).ev Y = (P.output y).ev Y) →
+      ∀ X : selfAdjoint (Op E), x.ev X = y.ev X) ∧
+    (∀ K c, gain (P.apparatus p q) K c = (observe p q).I) ∧
+    screen (P.apparatus p q) G' k' (observe p q).I D J = density G' k' (gauss D J) := by
+```
+
+[有限实物检验的必要性与充分性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Overread.lean#L49)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5072)）
+
+[固定实物和所有正交探针对应称序守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/OneStandard.lean#L65)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5106)）
+
+[从单个实物到全部输入及其他几何](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/OneStandard.lean#L69)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5140)）
+
+### F.109　压力功从哪里进入
+
+把体积乘积和曲率响应分别求导。介质压力来自空间场方程，替换在最后进行，因而能看清压力功所需的额外信息。
+
+```lean
+theorem work (hg : 0 < G) (hk : 0 ≤ k)
+    (a' : HasDerivAt a (N*u t) t) (u' : HasDerivAt u (N*g) t)
+    (ha : 0 < a t) (q : ∀ᶠ s in 𝓝 t, 0 ≤ K+u s^2)
+    (field : 2*a t*g+u t^2+K = -8*π*G*p*a t^2) :
+    HasDerivAt (volume V a) (3*V*a t^2*N*u t) t ∧
+    HasDerivAt (total G k V K a u) (-p * (3*V*a t^2*N*u t)) t := by
+```
+
+[任意主伸缩率与非对角空间曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L37)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3337)）
+
+[不同切片间有限变化的有理化公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Variation.lean#L34)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3341)）
+
+[各向同性空间的尺度与速率公式](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L63)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3345)）
+
+[从空间方程推出流体压力功](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Work.lean#L33)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3351)）
+
+[正曲率三球面的整体读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Work.lean#L54)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4736)）
+
+---
+
+### F.110　固定长度的两种含义
+
+把两条平直流体解等概率混合，与单条含电磁场的闭宇宙解对比。前者仅固定平均标尺，后者逐方向固定。
+
+```lean
+theorem counter (hg : 0 < G) (hv : 0 < V) (hk : 0 ≤ k) :
+    (∀ r t : ℝ, (r*scale 1 t + r*scale (-1) t)/2 = r) ∧
+    (∀ t ∈ window, ∀ s : ℝ, s = 1 ∨ s = -1 →
+      0 < density s t ∧ |pressure s t| ≤ density s t) ∧
+    mix G k V 0 < mix G k V (1/2) ∧ mix G k V (1/2) = 81/64 * mix G k V 0 := by
+```
+
+[平均标尺固定而平均总量变化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/MeanLength.lean#L46)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3359)）
+
+[固定均值反例中两条流体解的方程](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FluidPair.lean#L61)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4732)）
+
+[双轴闭宇宙的完整空间曲率块](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Squashed.lean#L39)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3371)）
+
+[爱因斯坦麦克斯韦尘埃解的双尺度关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/CoupledClock.lean#L41)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3375)）
+
+[电场变化而非球形闭宇宙读数固定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ClosedClock.lean#L42)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3409)）
+
+### F.111　从一次记录到另一个时刻
+
+检查真空标记、相同钟速和探测长度。接收端只在这一族内作反演，再把结果带入另一个切片的公式。
+
+```lean
+theorem record (s t : Time) (G k : ℝ) :
+    (∀ μ ν : Measure Sector, μ.map (ruler t) = ν.map (ruler t) → μ = ν) ∧
+    0 < saved p q s ∧ (∀ H c, gain (apparatus.instrument p q t) H c = saved p q s) ∧
+    Function.Injective (message p q t) ∧
+    ∀ u : Sector, ∀ w : Time,
+      forecast G k t (saved p q s) (message p q t u) w =
+      spatialLaw G k ((2*π)^3) 1
+        (scale (powers u).p w) (scale (powers u).q w) (scale (powers u).r w)
+        (deriv (scale (powers u).p) w) (deriv (scale (powers u).q) w)
+        (deriv (scale (powers u).r) w) 0 := by
+```
+
+[三个真空尺度与新标定的联系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Triaxial.lean#L73)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3443)）
+
+[单个非线性读数分辨三轴历史并预报各时刻](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Forecast.lean#L53)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3456)）
+
+[盲接收端对另一真空切片的精确预测](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Forecast.lean#L43)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4923)）
+
+[任意偏置下真空总体曲线的比较](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Decay.lean#L47)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3490)）
+
+[三轴真空能量的对数斜率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Slopes.lean#L43)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3496)）
+
+[非平直环面的潮汐振幅为正](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Triaxial.lean#L25)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6337)）
+
+---
+
+### F.112　补齐两个极限端点
+
+用闭区间处理噪声带时，先确认端点本身也可实现，且几何约束仍成立。这使下一个最坏误差计算可以取到极值。
+
+```lean
+theorem input {V : Type*} [AddCommGroup V] [Module ℝ V] (P : Experiment V)
+    {i : ℝ} (hi : 0 < i) (law : ∀ H c, gain P H c = i) {x : ℝ}
+    (s : ℝ) :
+    sym P (field x s) (counter 0 0) / i = ratio s (strength x) := by
+```
+
+[含两个端点的三轴体积标定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Endpoints.lean#L43)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4905)）
+
+[闭参数区间上的真空约束](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Span.lean#L37)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4913)）
+
+[闭参数区间上的体积演化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Endpoints.lean#L18)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4919)）
+
+[开参数区间的物理解](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Span.lean#L29)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6334)）
+
+[闭参数扇区的实际归一化输入](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Endpoints.lean#L51)（[31 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3501)）
+
+### F.113　不可改进的误差半径
+
+找出同一报告相容的两个端点。它们限制所有估计器。中点达到这个界。比较两种偏置在信号趋弱时的阶数。
+
+```lean
+theorem minimax (k : ℝ) (good : lower s z ε ≤ upper z ε) :
+    (∀ x, fits s z ε x →
+      |mass G k t (strength x) - center G k s t z ε| ≤ radius G k s t z ε) ∧
+    ∀ y r, (∀ x, fits s z ε x → |mass G k t (strength x)-y| ≤ r) →
+      radius G k s t z ε ≤ r ∧
+      (r = radius G k s t z ε → y = center G k s t z ε) := by
+```
+
+[有误差单次读数的最优预测区间](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Noise.lean#L44)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3534)）
+
+[近平直无偏置预测的平方根误差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Accuracy.lean#L39)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3550)）
+
+[正偏置最优半径的一阶系数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Accuracy.lean#L62)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3556)）
+
+---
+
+### F.114　算符次序与混合
+
+先进行算符乘积的极化，再取态平均。反过来的顺序会损失涨落。检查不对易泡利矩阵给出的具体数值。
+
+```lean
+theorem intensity :
+    Filtered.second state 1 (wires (minor K) 0) = 9/5 ∧
+    Filtered.second state 1 (wires (minor H) 0) = 9/5 := by
+  rw [example_pair.2.2.1,example_pair.2.2.2.1,sharp_signal,sharp_signal]
+  norm_num [trace3,spread,Axes.frobenius,Axes.shear,Axes.theta]
+```
+
+[非对易算符的平均平方反演](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/QuantumSignals.lean#L49)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3880)）
+
+[非交换泡利速率的非线性强度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Spin.lean#L61)（[17 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3914)）
+
+[用余子式的两次预移位恢复六个算符均值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Displacement.lean#L84)（[33 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3933)）
+
+[均方根读数不满足制备混合律](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Mixing.lean#L75)（[26 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3968)）
+
+[算符方向信号的正交协变性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Invariance.lean#L69)（[31 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L3996)）
+
+### F.115　谱标定的正性
+
+两个平衡条件各有一个正解。下面的多项式夹逼是序不等式，因而能应用于任意态。
+
+```lean
+theorem bounds (b : k^2 • (1:A) ≤ z) (h : IsSelfAdjoint z) (hL : 0 < L)
+    (t : ‖z‖ ≤ L^2) (n : ℕ) :
+    k • (1:A) ≤ root z ∧ 0 ≤ root z - poly L z n ∧
+    root z - poly L z n ≤ margin L n • (1:A) := by
+```
+
+[非对易正算符平方根的显式逼近界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Uniform.lean#L61)（[7 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4029)）
+
+[两次算符配平唯一确定正标度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/NullOperator.lean#L66)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4038)）
+
+[算符标度在纯数值输入上的退化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScalarLimit.lean#L43)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4744)）
+
+[谱标度的非负性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Spectral.lean#L63)（[13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4795)）
+
+[非对易离散项的非负性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/QuantumBank.lean#L51)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4820)）
+
+---
+
+### F.116　与确定场值的交叉检验
+
+把每个算符换成单位算符的实数倍。检查二次响应、体积振幅和极限是否依次回到相同的经典量。
+
+```lean
+theorem converges :
+    Tendsto (estimate ω P G i hk B L) atTop (𝓝 (density ω G k B)) := by
+  have h := (Series.vanishes L).div_const (8*π*G)
+  rw [zero_div] at h
+  have e := tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
+    (fun n => (remainder ω P hk B hg hi law hL u n).1)
+    (fun n => (remainder ω P hk B hg hi law hL u n).2)
+  simpa only [sub_zero,sub_sub_cancel] using (tendsto_const_nhds
+    (x := density ω G k B)).sub e
+```
+
+[多项式增益序列收敛到谱标定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ReadSpectral.lean#L53)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4055)）
+
+[标量算符与经典体积读数吻合](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Weighting.lean#L44)（[15 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4089)）
+
+[无算符涨落时的经典极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Doubles.lean#L54)（[33 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4826)）
+
+[单位振幅重现密度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Weighting.lean#L40)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6308)）
+
+### F.117　切片上实际可及的总量
+
+稠密性只给近似。需要同一列可测设置同时服务于全部制备，并检验穷竭次序在积分后的效果。
+
+```lean
+theorem integrate (hL : ∀ x, 0 < L x) (b : ∀ x, ‖load k (F x)‖ ≤ L x^2)
+    (m : ∀ n, Measurable (wireAt ω P D F L G i hk n))
+    {μ : Measure X} {ν : Measure Y} {u : Y → X} (hu : Measurable u) (v : covers ν u μ)
+    {d : Register Y} (hd : Cells ν d) :
+    (⨆ n, d (wireAt ω P D F L G i hk n ∘ u)) = quantumTotal ω D F μ G k := by
+```
+
+[逐点界经单调穷竭给出量子总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Integrated.lean#L50)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4106)）
+
+[当前切片可及读数的误差证书](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SliceTest.lean#L40)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4140)）
+
+[稠密切片算符的可测选择与非对易总量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/QuantumFull.lean#L55)（[43 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4174)）
+
+[单位体积权下的单调恢复](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Exhaustion.lean#L65)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4761)）
+
+[稠密像中的有限精度可达性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SliceTest.lean#L29)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4810)）
+
+---
+
+### F.118　内层误差怎样进入外层
+
+从原始量程确定两个多项式的区间。选择内层步数时，先把外层迭代可能放大的误差预留出来。
+
+```lean
+theorem accuracy (m : ℕ) :
+    ‖(polynomial D B k M L m:A) - (target D hk B L m:A)‖ ≤ margin 1 m / 2 := by
+```
+
+[不对易输入的逐步误差传播](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Amplification.lean#L48)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5174)）
+
+[从原始量程到外层平方上界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Raw.lean#L58)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5188)）
+
+[用有限次平方替代迹的绝对值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Raw.lean#L81)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5196)）
+
+[嵌套多项式和联合体积的显式精度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Nested.lean#L62)（[27 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5209)）
+
+[存在统一的双层谱界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Raw.lean#L31)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6305)）
+
+### F.119　有限次实验与极限
+
+各级只要求有限次代数运算。检查下修与截断的顺序以及可变支路数时的范数控制。
+
+```lean
+theorem finite_total (b : ∀ x, controlled k (M x) (L x) (F x))
+    (m : ∀ n, Measurable (P.stream h p q ω D F M L G k i n))
+    (hu : Measurable u) (v : covers ν u μ) (hd : Cells ν d) :
+    Tendsto (fun n => d (P.stream h p q ω D F M L G k i n ∘ u)) atTop
+      (𝓝 (quantumTotal ω D F μ G k)) := by
+```
+
+[只依赖有限目标的切片选择及积分](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FinitePorts.lean#L57)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5238)）
+
+[出射端的有限级误差证书](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FiniteRelay.lean#L34)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5272)）
+
+[多项式测量在任意校正扫描上的总量极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/FiniteRelay.lean#L58)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5306)）
+
+[从出射强度到双偏置有限测量和静态守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Protocol.lean#L27)（[46 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5340)）
+
+---
+
+### F.120　有独立物理标准的球面
+
+由角向截面、面积半径和弱源标准读出质量。再沿同一球面改变法向标架，检查变化前后的结果。
+
+```lean
+theorem measured (M : Precision.Device j W I) (noport : ∀ t, M.port t = 0)
+    (p q : State A) (sep : distinguish p q) (r : ℝ) (H c : Six ℝ)
+    (hg : 0 < G) :
+    let i := Intrinsic.reference p q j r H c
+    (∀ t, determines (j t)) ∧ 0 < i ∧ (∀ t K d, gain (detector p q j t) K d = i) ∧
+    ∀ t, ∀ U : Jet, ∀ R > 0, U.l = 1/R^2 →
+      ∀ f, Tests G R f →
+        f (message (detector p q j t) i U) = Jet.mass G R (R*U.u) (R*U.b) ∧
+        signed (detector p q j t) i U = U.einstein T T := by
+```
+
+[球对称的截面与爱因斯坦张量读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Einstein.lean#L52)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4219)）
+
+[由隔离端口及非线性读数恢复指定球面质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/BallRead.lean#L62)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4225)）
+
+[同一球面质量的径向洛伦兹不变性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Boost.lean#L36)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4259)）
+
+### F.121　沿球面的时间变化
+
+核对压力项和径向能流各自的符号。在静态特例中，先判断哪些标尺固定，再判定导数是否消失。
+
+```lean
+theorem moving (hg : 0 < G) {J : Set ℝ} (o : IsOpen J)
+    (h : ∀ s ∈ J, P.temporal s) (f : ℝ → ℝ → ℝ)
+    (test : ∀ s ∈ J, Tests G (P.R s) (f (P.R s))) {s : ℝ} (hs : s ∈ J) :
+    HasDerivAt (P.angularReading A f i)
+      (P.R s^3*((P.jet s).b*(P.jet s).einstein T X-
+        (P.jet s).u*(P.jet s).einstein X X)/(2*G)) s := by
+```
+
+[无径向流时从壳层积分恢复球面量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ShellLaw.lean#L61)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4262)）
+
+[含压力与动量的球面演化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ShellLaw.lean#L74)（[36 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4296)）
+
+[静态球面的质量恒定](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ShellLaw.lean#L86)（[37 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4334)）
+
+[球对称零流下的压力项](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Boost.lean#L47)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4861)）
+
+---
+
+### F.122　越过赤道后发生什么
+
+有符号的层权重可以反向。若要求正可加，少量球帽已经产生矛盾。有限样本的误差界与全体球帽的最优值应分别核对。
+
+```lean
+theorem impossible (μ : Measure X) [IsFiniteMeasure μ] {m : ℝ} (hm : 0 < m)
+    (small : ∀ i, μ.real (cap S (√5/3) i) = (2/3)^3*m)
+    (big : ∀ sign, μ.real (cap S 0 (0,sign)) = m) : False := by
+  linarith only [hm,bound S μ _ _ (fun i => (small i).ge) (fun i => (big i).le)]
+```
+
+[跨赤道的径向权重唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shell.lean#L36)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4373)）
+
+[非负径向规则的赤道障碍](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Shell.lean#L71)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4377)）
+
+[八个小球与两个半球的有限矛盾](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/EightCaps.lean#L102)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4519)）
+
+[有限球帽样本给出的相对误差下界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/EightCaps.lean#L95)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4657)）
+
+### F.123　检查恒星的界面
+
+先核对内外两侧的导数、钟速和加速度，再核对内部能量条件和外部真空。密度允许在表面跳变。
+
+```lean
+theorem interior {r : ℝ} (h : r ∈ Ioc 0 B.R) (c : ℝ) :
+    let j := B.insideJet r c
+    j.einstein = Jet.block (3*B.c) 0 0 (B.pressure r) (B.pressure r) ∧
+      gauss j.spatial j.speeds = diagonal B.c B.c B.c := by
+```
+
+[恒密度星内部的主导能量条件](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarField.lean#L25)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4382)）
+
+[恒密度星内部场与截面曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarField.lean#L50)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4385)）
+
+[恒星外部真空的爱因斯坦张量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarField.lean#L81)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4395)）
+
+[内区标架数据与径向导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarJet.lean#L33)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4884)）
+
+[外区标架数据与径向导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarJet.lean#L63)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4887)）
+
+[恒星表面的度规与加速度](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Star.lean#L58)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6331)）
+
+---
+
+### F.124　内部的束缚能差额
+
+径向权重校正后，内部积分等于外部球面质量。任何非负的外部追加项都无法消除未经校正的内部超额。
+
+```lean
+theorem weighted :
+    (∫ r in (0:ℝ)..B.R, B.inner r * B.radial G r) = B.mass G := by
+```
+
+[任意外部球面读出同一颗恒星的质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/StarField.lean#L91)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4403)）
+
+[带径向权重的星内积分恰等于标记质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L62)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4407)）
+
+[任意非负外部补项保留星内超额](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L95)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4410)）
+
+[恒星内部的实际单位半径读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L30)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4891)）
+
+### F.125　同一个外部的远端行为
+
+固定几何，依次检验零偏置、常正偏置和局部变化的偏置。收敛性与缩放协变性是两条需要分开检验的性质。
+
+```lean
+theorem precise (hk : 0 ≤ k) :
+    Tails.finite (volume.restrict (Ioi B.R)) (B.vacuumCost G k) ↔ 0 < k := by
+```
+
+[同一真空外部的收敛与发散分界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Infinity.lean#L56)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4417)）
+
+[外部真空单位半径读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Exterior.lean#L37)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4873)）
+
+[用当地偏置保持缩放律](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Adaptive.lean#L23)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5501)）
+
+[从曲率反求的偏置与真空积分元](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Adaptive.lean#L43)（[19 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5505)）
+
+[变偏置在无穷外部的可积性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Adaptive.lean#L63)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5526)）
+
+---
+
+### F.126　重排与换片的区别
+
+两种切片都完整覆盖了空间标记。比较它们的诱导体积即可看出，单张切片上的扫描定理不能用于任意换片。
+
+```lean
+theorem distinct {R G k : ℝ} (hr : 0 < R) (hg : 0 < G) (hk : 0 ≤ k) :
+    0 < total G k R (π/2) ∧ total G k R (π/2) ≤ (15/16)*total G k R 0 ∧
+    total G k R (π/2) < total G k R 0 := by
+```
+
+[紧致乘积上平滑图切片的全局覆盖](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Leaves.lean#L58)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4486)）
+
+[同一时空不同切片的严格体积差额](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SliceCost.lean#L60)（[27 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4490)）
+
+[倾斜切片上轴向伸缩的消去](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Leaves.lean#L72)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4869)）
+
+### F.127　球帽最优标定的唯一性
+
+下界允许任意有限正测度。证明先平均所有中心，再把小球限制转回任意可测集。仅在这个误差目标下得到最优分布的唯一性。
+
+```lean
+theorem minimax :
+    (∀ (μ : Measure Sky) [IsFiniteMeasure μ] (δ : ℝ), roundSpace.error μ δ → optimum ≤ δ) ∧
+    roundSpace.error roundSpace.best optimum ∧
+    (∀ (μ : Measure Sky) [IsFiniteMeasure μ], roundSpace.error μ optimum →
+      μ.real univ = scale) :=
+```
+
+[四维实球截面导出的三球面帽体积](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L39)（[26 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4526)）
+
+[任意有限正测度相对球面质量的尖锐误差](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L60)（[33 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4554)）
+
+[近最优测度在任意可测区域的稳定界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Rigidity.lean#L53)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4589)）
+
+[最优常数下均匀测度的唯一性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Rigidity.lean#L86)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L4623)）
+
+---
+
+### F.128　一对不可区分的恒星
+
+在两个完整解上对照单点数据和梯度数据。再改变尺度检验非零误差如何破坏反演，最后给出有限报告区间的最优值。
+
+```lean
+theorem minimax :
+    (∀ B r, fits W B r → |B.mass G-center W G| ≤ error W G) ∧
+    ∀ m e, (∀ B r, fits W B r → |B.mass G-m| ≤ e) →
+      error W G ≤ e ∧ (e = error W G → m = center W G) := by
+```
+
+[完整的单点空间张量对仍不足以定质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Twins.lean#L42)（[5 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5540)）
+
+[角向梯度精确分辨两颗恒星](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Twins.lean#L59)（[20 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5547)）
+
+[三个微弱信号的任意估计器误差无界](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Distant.lean#L83)（[24 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5569)）
+
+[可实现的区间读数与最优质量报告](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/PriceBand.lean#L59)（[27 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5595)）
+
+### F.129　用邻近读数寻找长度
+
+角向截面的两个导数形成一个在径向标架变换下不变的组合。在非零曲率分支用它确定尺度，在平直分支另外处理。
+
+```lean
+theorem exact_mass (G : ℝ) :
+    weigh G p.round p.dT p.dX = Jet.mass G R (R*p.u) (R*p.b) := by
+```
+
+[三个数在法向标架变换下的引力读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Tidal.lean#L31)（[1 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5388)）
+
+[真空中的迹与无迹信号](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Tidal.lean#L55)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5391)）
+
+[由曲率梯度反推出面积半径与质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Tidal.lean#L77)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5402)）
+
+[实测角向信号的法向与径向导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Sounding.lean#L93)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5414)）
+
+---
+
+### F.130　反复观察同一个质量
+
+真空连通区内各条允许的测线给出同一个数，因此任意概率加权仍给同一质量。这里积分的是重复测量的报告。
+
+```lean
+theorem recovered (M : Precision.Device j W I) (noport : ∀ t, M.port t = 0)
+    (p q : State A) (sep : distinguish p q) (r : ℝ) (H c : Six ℝ)
+    {G : ℝ} (hg : 0 < G) (S : Survey D v) (x : X) (f : ℝ → ℝ)
+    (test : Tests G (D.chart x).R f) :
+    let i := Intrinsic.reference p q j r H c
+    (∀ t, determines (j t)) ∧ 0 < i ∧
+    (∀ t K d, gain (detector p q j t) K d = i) ∧
+    (∫ y, report S (detector p q j) G i y ∂ν) = f (D.chart x).j.round := by
+```
+
+[沿任意运动学测线的质量一致](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/VacuumPath.lean#L70)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5448)）
+
+[从切片辨识到任意概率扫描的球面质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/VacuumScan.lean#L71)（[37 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5462)）
+
+### F.131　有源区的径向项与时间项
+
+场源的混合分量在两个导数中各有自己的系数。核对天平的两次偏置实验怎样给出含动量修正的径向层信号。
+
+```lean
+theorem decoded (B : Experiment V) {i : ℝ} (hi : 0 < i) (w : ∀ H c, gain B H c = i)
+    (G A s : ℝ) : P.receive B i G A s = P.shell G A s := by
+  simp only [receive,shell,volume B hi w,(P.J s).actual_values.2.2.1,Jet.momentum]
+  ring
+```
+
+[任意径向间距的场源导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LogShell.lean#L50)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5624)）
+
+[任意钟速下的径向功和能流](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/LogShell.lean#L62)（[6 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5632)）
+
+[用局部物质与几何测试判定球壳符号](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L35)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5640)）
+
+[带局部动量修正的两次偏置读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L59)（[36 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5644)）
+
+---
+
+### F.132　何时可把积分延伸到无穷
+
+有限性在这里是一个结论。检查中心极限、外层条件及内部符号怎样依次控制积分的两端和正性。
+
+```lean
+theorem total {x : ℝ} (a : L < x) :
+    (∫ s in Ioi (0:ℝ), P.cost A G s) = P.value G x := by
+  have d := integral_Ioi_of_hasDerivAt_of_tendsto (f' := P.cost A G) (P.origin h.1 G).2
+    (fun s hs => P.radial (h.2.1 s hs) G)
+    (P.integrable h v g) (P.at_infinity h v G a)
+  rwa [(P.origin h.1 G).1,sub_zero] at d
+```
+
+[从正规中心和真空外部推出空间可积性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L136)（[13 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5682)）
+
+[整个物质区积分等于外部球面质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L142)（[14 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5697)）
+
+[任意合格重排扫描的有限读数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScanMass.lean#L66)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5713)）
+
+[整体积分与外部弱源标准一致](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScanMass.lean#L47)（[18 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5747)）
+
+[严格正性等价于至少一层有源信号](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/ScanMass.lean#L128)（[17 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5767)）
+
+### F.133　整体推导的形式化入口
+
+下列类型同时列出物质几何条件和实验条件。比较物理质量的等式与接收端等式各自用到的依赖。
+
+```lean
+theorem whole (X : Type*) [MeasurableSpace X]
+    (O : Precision.Device j W I) (iso : ∀ t, O.port t = 0)
+    (p q : State A) (sep : distinguish p q) (r : ℝ) (H c : Six ℝ)
+    (g : 0 < G) {J : Set ℝ} (o : IsOpen J) (z : IsPreconnected J)
+    (h : ∀ t ∈ J, M.active t) (v : ∀ t ∈ J, M.isolated t)
+    (m : ∀ t ∈ J, Measurable ((M.slice t).cost (M.A t) G)) :
+    let i := Intrinsic.reference p q j r H c
+    (∀ t, determines (j t)) ∧ 0 < i ∧ (∀ t K d, gain (detector p q j t) K d = i) ∧
+    (∀ t ∈ J, M.agreement (detector p q j) G i t X ∧
+      IntegrableOn ((M.slice t).cost (M.A t) G) (Ioi 0) ∧ 0 ≤ M.energy G t ∧
+      (0 < M.energy G t ↔ ∃ s > 0, 0 < (M.slice t).cost (M.A t) G s) ∧
+      ∀ L, (M.slice t).surrounding L → ∀ x > L, ∀ f, Tests G (M.R t x) f →
+        M.energy G t = f (M.J t x).round) ∧
+    ∀ s ∈ J, ∀ t ∈ J, M.energy G s = M.energy G t := by
+```
+
+[可随时间改变的真空比较测线](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L46)（[19 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5786)）
+
+[时变物质源的总质量守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66)（[20 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5807)）
+
+[从历史辨识、称序参照、局部场到整体守恒](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/Whole.lean#L57)（[53 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5829)）
+
+---
+
+### F.134　守恒究竟省去了什么
+
+固定存储参照并只发送一项。随后恢复两项同时可得的实验。比较两种实验中的精确误差余项。
+
+```lean
+theorem one_gain (M : Model) (O : Precision.Device j W I) (c : ∀ s, O.port s = 0)
+    (p q : State C) (e : distinguish p q) (r : ℝ) (l k : Six ℝ)
+    (g : 0 < G) {J : Set ℝ} (o : IsOpen J) (z : IsPreconnected J)
+    (h : ∀ t ∈ J, M.active t) (v : ∀ t ∈ J, M.isolated t) :
+    let i := Intrinsic.reference p q j r l k
+    (∀ t, determines (j t)) ∧ 0 < i ∧ (∀ t H d, gain (detector p q j t) H d = i) ∧
+    ∀ t ∈ J, ∀ s ∈ J, ∀ L, (M.slice t).surrounding L → ∀ x > L,
+      meter G (M.R t x) i (send (detector p q j t) (M.J t x)) = M.energy G s := by
+```
+
+[用一个对称读数恢复任意时刻的总质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/GainMass.lean#L65)（[44 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5884)）
+
+[同刻比值与六次尺度的乘积](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L44)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5930)）
+
+[跨时参照准确性的反向实验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5964)）
+
+### F.135　一颗随时间膨胀的物体
+
+从多项式轮廓出发，检查界面、运动学关系和物质源。真空条件在外部验证，内部密度在每个正标记处严格为正。
+
+```lean
+theorem matter (c : ℝ) : (jet t x c).einstein = Jet.block (rho t x) 0 0 0 0 := by
+```
+
+[二阶拼接与两条正标尺](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustProfile.lean#L99)（[3 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L5998)）
+
+[径向伸缩率的时间导数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustClock.lean#L88)（[9 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6003)）
+
+[交界处径向伸缩率的可微性](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSpace.lean#L54)（[10 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6014)）
+
+[时变尘埃的爱因斯坦张量收缩](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSpace.lean#L71)（[11 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6026)）
+
+[内部每点均有物质](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L24)（[4 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6321)）
+
+---
+
+### F.136　同一解中的长度与质量
+
+先核对两种长度和局部所围质量，再看半径无界时的总量。空间和时间都取完整的正半轴。
+
+```lean
+theorem local_scales (G : ℝ) :
+    let u := U t x
+    (system.slice t).value G x = (R t x)^3 * u^2/(2*G) ∧
+    HasDerivAt (fun s => R s x) (u*R t x) t ∧
+    HasDerivAt (fun s => A s x) (H t x*A t x) t ∧
+    HasDerivAt (fun s => H s x) (u^2/2-H t x*u-H t x^2) t := by
+```
+
+[中心条件和全部时间与空间运动学检验](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustTotal.lean#L37)（[27 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6039)）
+
+[非紧切片上的正质量常数](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustTotal.lean#L69)（[41 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6068)）
+
+[标记尺度与有质量球壳的关系](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L35)（[12 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6111)）
+
+[固定正时刻的无穷远极限](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSignal.lean#L22)（[2 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6327)）
+
+### F.137　复核接收端结论
+
+实测积分与单个外部读数各自给出同一个正常数。它们共用同一套物理条件，可以独立核对数据传输的假设。
+
+```lean
+theorem observed (O : Precision.Device j W I) (c : ∀ s, O.port s = 0)
+    (a b : State C) (e : distinguish a b) (r : ℝ) (l w : Six ℝ)
+    {G : ℝ} (g : 0 < G) {u : Y → ℝ} {ν : Measure Y} {d : Register Y}
+    (hu : Measurable u) (f : covers ν u Body.Line.labels) (hd : Cells ν d) :
+    let i := Intrinsic.reference a b j r l w
+    (∀ s, determines (j s)) ∧ 0 < i ∧ (∀ s K z, gain (detector a b j s) K z = i) ∧
+    ∀ t > 0, let E := system.registered (detector a b j) G i t u d
+      E ≠ ⊤ ∧ E.toReal = 2*(8/15)^3/(9*G) ∧ 0 < E.toReal := by
+```
+
+[从称序信号到显式尘埃积分的实测值](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51)（[87 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6125)）
+
+[同一质量下两项收益严格反向变化](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSignal.lean#L57)（[32 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6214)）
+
+[膨胀尘埃的单增益总质量](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustSignal.lean#L73)（[55 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6248)）
+
+[外层的两个伸缩符号与曲率](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Intrinsic/DustTotal.lean#L46)（[8 条路径](https://github.com/beiyu252/papers/blob/b78c0ee2faf9c17667928a05188833d28089fec1/symmetry-order/verification/PATHS.txt#L6311)）
+
+**绝对尺度的作用。** 将 F.71 的测点扩展到全部相对半径。在密度参数固定的恒星族，式（523）中质量参数与半径的三次方同倍改变。因此内外曲率与伸缩率剖面相同，同一实验的两项收益也分别相同。最大允许质量可取到，质量下确界为零。仅凭剖面的最小最坏绝对误差正好是最大质量的一半。这里比较不同静态解。[推论判据与尺度补证](https://github.com/beiyu252/papers/blob/d9fe34820a34199f1e04584670c262df17245504/symmetry-order/verification/SCALE.md) · [32 个 Lean 命题](https://github.com/beiyu252/papers/blob/d9fe34820a34199f1e04584670c262df17245504/symmetry-order/verification/ScaleTest.lean) · [运行记录](https://github.com/beiyu252/papers/blob/d9fe34820a34199f1e04584670c262df17245504/symmetry-order/verification/SCALE.txt)
 
 ---
 
@@ -9716,7 +12881,7 @@ python check_readout.py --lean
 
 \[20\] A. Meurer et al. SymPy: Symbolic computing in Python. [PeerJ Computer Science 3, e103 (2017)](https://doi.org/10.7717/peerj-cs.103). 符号计算使用 [SymPy 1.14.0](https://pypi.org/project/sympy/1.14.0/)，数值积分使用 [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)。
 
-\[21\] 本文配套 Lean 证明。[固定的源文件与内核重验程序](https://github.com/beiyu252/papers/tree/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal)，提交 e4f0834bcc67，2026 年 12 月 27 日。
+\[21\] 本文配套 Lean 证明。[固定的源文件与内核重验程序](https://github.com/beiyu252/papers/tree/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal)，提交 12e26e8b98e5，2026 年 12 月 27 日。
 
 ### 附录 D 补充文献
 
@@ -9774,7 +12939,7 @@ python check_readout.py --lean
 
 \[35\] J. B. Conway. *A Course in Functional Analysis*. 2nd ed. [Graduate Texts in Mathematics 96, Springer (1990)](https://doi.org/10.1007/978-1-4757-4383-8).
 
-文献 [35] 提供线性泛函延拓和算子代数的背景。第 44 节的式（134）在直积空间中给出所用的锥。Lean 中具体的[正延拓步骤](https://github.com/beiyu252/papers/blob/e4f0834bcc672aaeaa0c95ac908acb7b0e788251/symmetry-order/verification/formal/SymmetryOrder/Rate/Margin.lean#L88)可从定理 36 的证明入口到达。
+文献 [35] 提供线性泛函延拓和算子代数的背景。第 44 节的式（134）在直积空间中给出所用的锥。Lean 中具体的[正延拓步骤](https://github.com/beiyu252/papers/blob/12e26e8b98e5ceb15418f4dfde16f443bb56b40f/symmetry-order/verification/formal/SymmetryOrder/Rate/Margin.lean#L88)可从定理 36 的证明入口到达。
 
 ### 从体积到面积
 
@@ -9790,7 +12955,7 @@ python check_readout.py --lean
 
 \[38\] A. S. Kechris. *Classical Descriptive Set Theory*. [Graduate Texts in Mathematics 156, Springer (1995)](https://doi.org/10.1007/978-1-4612-4190-4).
 
-\[39\] R. Brunetti, K. Fredenhagen, R. Verch. The generally covariant locality principle – a new paradigm for local quantum field theory. [Communications in Mathematical Physics 237, 31–68 (2003)](https://doi.org/10.1007/s00220-003-0815-7).
+\[39\] B. Chilian, K. Fredenhagen. The time slice axiom in perturbative quantum field theory on globally hyperbolic spacetimes. [Communications in Mathematical Physics 287, 513–522 (2009)](https://doi.org/10.1007/s00220-008-0670-7).
 
 \[40\] E. H. Lieb, D. W. Robinson. The finite group velocity of quantum spin systems. [Communications in Mathematical Physics 28, 251–257 (1972)](https://doi.org/10.1007/BF01645779).
 
@@ -9798,7 +12963,7 @@ python check_readout.py --lean
 
 对概率制备，问题是从可测单射的像上恢复原来的事件。参考文献 [38] 给出可测嵌入的背景。第 58.6 节只需像上的逆，毋须给不可能出现的切片数据赋予物理历史。
 
-对算符场，问题是由某一时刻可及的代数得到跨时乘积。[39] 中的时间切片条件涉及含有柯西面的区域。本文用给定场表和逐层耦合推导式（233），没有直接引用该条件。
+对算符场，问题是由某一时刻可及的代数得到跨时乘积。[31,39] 中的时间切片条件涉及含有柯西面的区域。本文用给定场表和逐层耦合推导式（233），没有直接引用该条件。
 
 对局域量子系统，[40] 研究空间上的传播速度。第 57 节控制的是相互作用层次的累积时间，层号未必是空间距离。式（226）的阈值在本文直接证明。
 
@@ -9821,3 +12986,41 @@ python check_readout.py --lean
 第 66 节采用 [42] 所研究的齐性真空解族。式（299）限定所用坐标区间，所有比较都在正则部分进行。参考文献 [43] 给出电磁场不继承度规对称性的另一时空。第 69 节有额外的尘埃，文中直接核查所用解的分量方程。
 
 附录 E 采用 [44] 的幂律度规。周期识别、轴标记、曲面族及误差模型在文中另行规定。
+
+---
+
+## 参考文献　量子输出与演化唯一性
+
+\[45\] E. Knill, R. Laflamme. Theory of quantum error-correcting codes. [Physical Review A 55, 900–911 (1997)](https://doi.org/10.1103/PhysRevA.55.900).
+
+\[46\] D. Kretschmann, D. Schlingemann, R. F. Werner. The information-disturbance tradeoff and the continuity of Stinespring’s representation. [IEEE Transactions on Information Theory 54, 1708–1717 (2008)](https://doi.org/10.1109/TIT.2008.917696).
+
+\[47\] W. F. Osgood. Beweis der Existenz einer Lösung der Differentialgleichung dy/dx = f(x,y) ohne Hinzunahme der Cauchy-Lipschitz’schen Bedingung. [Monatshefte für Mathematik und Physik 9, 331–345 (1898)](https://doi.org/10.1007/BF01707876).
+
+\[48\] D. Kretschmann, D. W. Kribs, R. W. Spekkens. Complementarity of private and correctable subsystems in quantum cryptography and error correction. [Physical Review A 78, 032330 (2008)](https://doi.org/10.1103/PhysRevA.78.032330).
+
+### 这些文献在本文中的位置
+
+[45,46,48] 给出纠错、扰动与环境记录的背景。定理 115 直接比较本文的平方判别收益。它包括等距扩张中任意多条支路的情形。
+
+[47] 给出常微分方程唯一性检验的历史背景。本文在同一相空间内对一列阈值计时。定理 114 的反例还需检验场方程、势以及制备的完整过去。
+
+---
+
+## 参考文献　球对称物质与曲率测量
+
+\[49\] H. Bondi. Massive spheres in general relativity. [Proceedings of the Royal Society of London A 282, 303–317 (1964)](https://doi.org/10.1098/rspa.1964.0234).
+
+\[50\] M. Abdelqader, K. Lake. Invariant characterization of the Kerr spacetime. Locating the horizon and measuring the mass and spin of rotating black holes using curvature invariants. [Physical Review D 91, 084017 (2015)](https://doi.org/10.1103/PhysRevD.91.084017).
+
+\[51\] R. C. Tolman. Effect of inhomogeneity on cosmological models. [Proceedings of the National Academy of Sciences 20, 169–176 (1934)](https://doi.org/10.1073/pnas.20.3.169).
+
+\[52\] H. Bondi. Spherically symmetrical models in general relativity. [Monthly Notices of the Royal Astronomical Society 107, 410–425 (1947)](https://doi.org/10.1093/mnras/107.5-6.410).
+
+\[53\] G. Lemaître. The expanding universe. [General Relativity and Gravitation 29, 641–680 (1997, English translation of the 1933 paper)](https://doi.org/10.1023/A:1018855621348).
+
+### 质量与观测
+
+[49] 讨论相对论性物体的质量。[50] 用曲率不变量测量黑洞的参数。本文（549）在球对称真空区使用截面及其两个方向导数。
+
+[51–53] 给出非均匀球对称宇宙学模型的背景。这里直接指定（576）的分布，验算时空的运动学、爱因斯坦张量各项以及球壳积分。

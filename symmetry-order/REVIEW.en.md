@@ -1,6 +1,55 @@
 # Reviewing symmetry–order conservation against the original questions
 
-27 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+28 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+
+## Version 5.2 review
+
+**Short answer.** Both gains can be measured in one loss unit. Their sum is conserved under explicit conditions. Specified geometries and an independent calibration then give static constancy and a relation for changing scales. The stronger demand that isolation alone imply the entire chain conflicts with solutions on closed spatial sections. The following tests separate these claims.
+
+### One measurement, preservation and identification of histories
+
+For an equiprobable pair of preparations, optimize squared prediction loss for a shared template and for the remaining prediction task. Take the cofactor of the marked rate tensor $H$. Let $C$ denote the spatial curvature operator indexed by plane normals. In the fixed units and at zero bias in (437),
+
+$$
+B=C+\operatorname{cof}H,\qquad
+D=(\operatorname{tr}B)^2+\tfrac65\|\operatorname{dev}B\|_F^2,\qquad
+S=\frac{I}{1+D},\quad O=\frac{DI}{1+D}.
+$$
+
+The two optimizations give a [single-time decomposition](verification/formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32). Symmetry refers to the exchange constraint on the prediction template. Order measures the remaining predictability when it is relaxed. The values depend on the preparations, accessible observables and apparatus. This makes tasks comparable without defining an observation-independent constant of the universe. The cofactor alone loses the sign and rank-one information. Two [pre-bias settings](verification/formal/SymmetryOrder/Intrinsic/Shift.lean#L73) and directional marks recover arbitrary tensors as in F.4.
+
+**A direct test of the universal claim.** In one Einstein–scalar theory on a boundaryless three-torus take the continuously differentiable potential (416). Its derivative is not locally Lipschitz near zero. The dominant energy condition holds. Two smooth solutions have scalar fields that start moving after times $b<c$, respectively. All records and derivatives of every order through $b$ agree. At $c$ the rates differ. A sum computed from these causal records that vanishes on identical records and is positive on distinct records cannot be conserved for this pair. The experimental sum changes from $0$ to $1/2$. See [Theorem 114](verification/formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46). Measuring arbitrary nonlinear functions of the present tensor cannot reveal a branch before the histories separate. This example is consistent with uniqueness theorems for well-posed Einstein–matter models.
+
+**Positive result.** Closing the port removes external forcing. Bounds on the internal response at each resolution and a divergent crossing time exclude branching. The step from [trajectory uniqueness](verification/formal/SymmetryOrder/Intrinsic/LocalChange.lean#L37) to [identification of all preparations](verification/formal/SymmetryOrder/Intrinsic/Instant.lean#L138) also needs slice access, preservation of subalgebras by internal operations and generation of the history algebra by fields at all times. For a joint isometric output the test $K_i^*K_j=c_{ij}1$ gives another [necessary and sufficient criterion](verification/formal/SymmetryOrder/Intrinsic/Resolved.lean#L79). It checks if unread degrees of freedom carry an input record. Isolation of the whole system cannot ensure this property for each local readout. Section F.52 provides a quantum protocol under the stated bounded-operator and measurability hypotheses. A universal dynamics of quantum gravity remains outside the proof.
+
+### Why is the static reading constant?
+
+1. The history criterion lets one distinguishable pair supply a positive reference across times. A receiver can convert one symmetry reading into a geometric response. No energy variable enters this step.
+2. Separate channels, equal-amplitude references and a balance test give the local standard (442). A visit map gives the same integral for every nonnegative signal exactly when it sends the survey weights to proper volume. The [survey theorem](verification/formal/SymmetryOrder/Intrinsic/Cells.lean#L56) allows changes of order and compensated revisits. A new slice, a new local standard or uncorrected multiplicities are outside its scope.
+3. If lengths in every direction at every point remain fixed for the same normal markings on an open interval, polarization fixes the whole spatial metric. Then $H=0$ and both $C$ and the volume element computed from the full length field stay fixed. Hence the integral for a fixed calibration stays constant. [Theorem 125](verification/formal/SymmetryOrder/Intrinsic/Complete.lean#L53) assumes no time-translation symmetry. Direct access to the geometric fields gives the same constancy without gain communication. Conservation of the sum permits reference reuse.
+
+In a changing homogeneous cell the scales are $a_i$ and the principal rates are $h_i=\dot a_i/(Na_i)$. In a principal frame $B_{ii}=C_{ii}+h_jh_k$ for cyclic $(i,j,k)$, with $B_{ij}=C_{ij}$ off the diagonal. Put $m=\operatorname{tr}B$ and $v=\tfrac65\|\operatorname{dev}B\|_F^2$. Then [equation (458)](verification/formal/SymmetryOrder/Intrinsic/Principal.lean#L37) gives
+
+$$
+E_\kappa=\frac{V_0a_1a_2a_3}{8\pi G}
+\left(\sqrt{(\kappa+|m|)^2+v}-\kappa\right).
+$$
+
+Integrate the local signals for a general field. With homogeneity, isotropy, the spatial field equation and the sign conditions, [pressure work](verification/formal/SymmetryOrder/Intrinsic/Work.lean#L33) gives $\dot E_\kappa=-P\dot V$. A volume or three global scales alone leave out intrinsic curvature, directional data and evolution laws.
+
+### Cross-checking against an independent gravitational mass
+
+**Scope of failure.** A volume standard [overcounts binding effects](verification/formal/SymmetryOrder/Intrinsic/Binding.lean#L95) for the uniform-density star. It gives zero on a static flat three-torus and [diverges](verification/formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55) on the static infinite cylinder with zero net energy flow. Test all balls up to hemisphere size at all centres of the round three-sphere. The [smallest worst-case relative error](verification/formal/SymmetryOrder/Intrinsic/Sky.lean#L60) for fitting spherical mass by a finite nonnegative additive measure is $(3\pi-4)/(3\pi+4)$, about 40.41%. Two stars can also have equal $C,H$ at vacuum points and [eightfold different masses](verification/formal/SymmetryOrder/Intrinsic/Twins.lean#L42). This excludes specific universal prescriptions while allowing extra radius data, neighbourhoods and nonlocal approaches.
+
+**Necessity of scale.** [Conservation and absolute scale](verification/SCALE.en.md) extends the star example to entire profiles labelled by relative radius. At fixed density parameter all tensor readings and the two associated gains agree pointwise while mass scales as the cube of surface radius. The profile with any further observation recovers mass exactly when together they resolve the radius. This also holds for one exterior symmetry gain at a fixed relative radius. Indistinguishability of different static solutions leaves open whether energy is conserved on each one.
+
+**A complete conditional derivation.** In spherical symmetry with a regular centre, local source signs and a finite matter range locally uniform in time, the radial equation proves [integrability on the noncompact slice](verification/formal/SymmetryOrder/Intrinsic/Layer.lean#L136) and agreement with exterior mass. The time equation proves [conservation across time](verification/formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66). [Theorem 180](verification/formal/SymmetryOrder/Intrinsic/Whole.lean#L57) connects the resulting physical quantity, including gravitational effects, to the gain receiver. Strict positivity requires evidence of a nonzero source. The measuring sphere may vary in the exterior. This route requires no asymptotic flatness. There is no such exterior in a closed universe.
+
+**Test for circularity.** In [Theorem 182](verification/formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63) simultaneous readings cancel the current sum in $O/S$. A stored reference leaves a testable residual. The new [two-sphere experiment](verification/TWO-SPHERE.en.md) receives only two simultaneous exterior symmetry gains and radii. It first recovers the sum and the mass separately, then compares epochs. It can distinguish reference drift from a change in physical mass. The [expanding dust ball](verification/formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51) has constant total mass $1024/(30375G)$ while $O/S$ at a fixed exterior label varies as the inverse sixth power of areal radius. This tests the conserved total, exchange of the two gains and changing directional scales together.
+
+**Can the device be instantiated?** The [worked example](verification/LABORATORY.en.md) uses two orthogonal qubit states and explicitly time-dependent internal response to supply a reference of one half. At label 2 from time 4 to 60, the areal radius quadruples and the gain ratio falls by a factor of 4096. Each reading returns the same mass as the source integral. The device is a test probe. Its backreaction is omitted from the Einstein equations. See [24 proofs](verification/Laboratory.lean) and the [run log](verification/LABORATORY.txt).
+
+[Version 5.2 guide](verification/README.en.md) · [Appendix F checks](verification/INTRINSIC.txt) · [Two-sphere log](verification/TWO-SPHERE.txt) · [Article](paper.en.pdf)
 
 ## Version 5.1 review
 
@@ -130,11 +179,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L300). The [collisionless calculation](verification/PATHS.txt#L382) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L477). The [collisionless calculation](verification/PATHS.txt#L559) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L413) and [error bound](verification/PATHS.txt#L446).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L590) and [error bound](verification/PATHS.txt#L623).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 

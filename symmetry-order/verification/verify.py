@@ -779,9 +779,16 @@ def check_files():
             raise ArithmeticError(
                 f"Triaxial figure {svg.name} differs from its formulas"
             )
-    print("  Rebuilt Figures 6–31, exact SVG matches.")
+    from intrinsic_plots import figures as intrinsic_figures
+
+    for svg, content in intrinsic_figures().items():
+        if svg.read_bytes() != content.encode("utf-8"):
+            raise ArithmeticError(
+                f"Nonlinear figure {svg.name} differs from its formulas"
+            )
+    print("  Rebuilt Figures 6–37, exact SVG matches.")
     print(
-        "  All 119 printed Lean extracts match the original source in both languages and formats."
+        "  All 161 printed Lean extracts match the original source in both languages and formats."
     )
     print("  Checked preprint files:", len(paths))
     print(
@@ -800,6 +807,7 @@ def run_supplements(check_files: bool):
         ("sharp_checks.py", "SHARP.txt"),
         ("directional_checks.py", "DIRECTIONAL.txt"),
         ("kasner_checks.py", "KASNER.txt"),
+        ("intrinsic_checks.py", "INTRINSIC.txt"),
     ]:
         result = subprocess.run(
             [sys.executable, "-B", str(ROOT / script)],
@@ -849,7 +857,7 @@ def main():
             {3: [audit.groups, audit.scalars, audit.inequalities, audit.numerics]}
         )
     print(
-        "\n[8] Appendices D–E and Parts II–IV, independent symbolic checks", flush=True
+        "\n[8] Appendices D–F and Parts II–IV, independent symbolic checks", flush=True
     )
     run_supplements(args.check_files)
     if args.lean:

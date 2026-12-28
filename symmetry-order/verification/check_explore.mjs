@@ -73,4 +73,76 @@ for (let j = 10; j <= 100; ++j) {
 console.log("Positive settings, ordinary rejections, time samples, noisy pairs:",
   count, rejected, epochs, noise);
 console.log("Maximum observed absolute discrepancies in u and E(3):", maxLabel, maxEnergy);
+
+// Cases 31–42. Generated data are compared with direct expressions
+// that bypass the display code and, for dust, with an independent sum.
+let nonlinear = 0, gravity = 0, integrals = 0;
+const close = (x,y,tol=1e-11) => {
+  assert.ok(Number.isFinite(x)&&Number.isFinite(y));
+  assert.ok(Math.abs(x-y)<=tol*Math.max(1,Math.abs(y)),[x,y].join(" vs "));
+};
+for (let i=0; i<=100; ++i) {
+  const u=i/100, h=4*u-2;
+  for(let j=0;j<=20;++j){
+    const b=j/20;
+    const signed=m.signedPair(h,b);
+    if(j===0){
+      assert.equal(signed.recovered,null);
+      close(signed.zero,signed.neg);
+      close(signed.pos,signed.neg);
+    }else{
+      close(signed.recovered,h);
+    }
+    const ch=m.channel(u,b);
+    close(ch.first,ch.lost+ch.after);
+    close(ch.lost,2*u*(1-u)*b*b);
+    const sweep=m.jac(u,1+4*b);
+    close(sweep.x*sweep.x,sweep.test);
+    const x=m.cell(.75*h,1.5*b);
+    const rates=[-.75*h*1.5*b,.75*h*1.5*b,-((.75*h)**2)];
+    const trace=rates.reduce((a,c)=>a+c,0);
+    close(x.plain**2,.6*trace*trace+1.2*rates.reduce((a,c)=>a+c*c,0));
+    assert.ok(x.plain+1e-12>=x.lifted && x.lifted+1e-12>=x.trace);
+    const v=m.kasnerVolume(2*u-1,2*b);
+    assert.ok(v.slope>=-3 && v.slope<=-1);
+    assert.ok(Math.min(v.low,v.high)-1e-12<=v.ratio && v.ratio<=Math.max(v.low,v.high)+1e-12);
+    const mixture=m.spinMixture(u,3*b);
+    close((mixture.raw+3*b)**2,9*b*b+(9+18*b)*u);
+    assert.ok(mixture.gap>=-1e-12);
+    ++nonlinear;
+
+    const star=m.uniformStar(u,.05+.7*b);
+    assert.ok(star.proper+1e-12>=star.sphere);
+    const cap=m.caps(90*u,1.5+3.5*b);
+    assert.ok(Math.abs(cap.err)<=cap.worst+1e-12 && Math.abs(cap.minimal)<=cap.delta+1e-12);
+    const pair=m.twins(.5+1.5*u,.5+1.5*b);
+    close(pair.first.mass,pair.first.direct);
+    close(pair.second.mass,pair.second.direct);
+    const box=m.tidalBox(.25+.75*u,.08+.04*b);
+    assert.ok(Math.abs(box.mass-box.est)<=box.rad+1e-12);
+    const dust=m.flow(2*u,10**(2*b-1));
+    close(dust.mass,dust.fraction*dust.E);
+    close(dust.layer,2*dust.f**2*dust.fp/3);
+    close(dust.S+dust.O,1);
+    assert.ok(dust.A>0);
+    if(u>.5)close(dust.H,-dust.U/2);
+    const rc=m.oneReport(2*u-1,.95+.1*b);
+    close(rc.residual,rc.expected);
+    if(j===10)close(rc.estimate,1024/30375);
+    if(rc.stored<rc.S)assert.equal(rc.estimate,null);
+    else close(rc.estimate**2,rc.E**2+5*rc.residual/36);
+    ++gravity;
+  }
+}
+for(const t of [0.1,1,10])for(const q of [1,2,3,4]){
+  const N=2048, step=1/N;
+  let total=0;
+  for(let i=0;i<=N;++i){
+    const y=i*step, weight=i===0||i===N?1:i%2===0?2:4;
+    total+=weight*(q*y**(q-1))*m.flow(y**q,t).layer;
+  }
+  close(total*step/3,1024/30375,2e-11);
+  ++integrals;
+}
+console.log("Nonlinear trials, gravitational trials and weighted shell integrals:",nonlinear,gravity,integrals);
 console.log("These sample checks do not bound general floating-point error.");
