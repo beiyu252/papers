@@ -1123,6 +1123,383 @@ theorem two_dust_times :
 
 end IntrinsicTests
 
+section ReactionTests
+
+open Reaction Set
+
+theorem reaction_jump :
+    Reaction.total (Release.compare 0 1 0) (Release.actual 0 0) 1 2 3 = 0 ∧
+    Reaction.total (Release.compare 0 1 1) (Release.actual 1 1) 4 5 6 = 1/2 :=
+  Release.measured le_rfl zero_lt_one le_rfl _ _ _ _ _ _ _ _
+
+theorem moving_inside (s : ℝ) :
+    deriv (Release.spin 1) s ≠ 0 ∧
+    0 < (Release.actual 1 s).arm.dispersion (Release.spin 1 s) := by
+  obtain ⟨_,p,h,_⟩ := Release.active 1 s
+  exact ⟨h,p⟩
+
+theorem response_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (P : Rate.Experiment V) (s : Sample) (p : P.I = 0) :
+    symmetry P s 1 2 0 = 0 ∧ order P s 1 2 0 = 0 := by
+  obtain ⟨h,k,_⟩ := partition P s 1 2 0
+  simp [h,k,p]
+
+theorem estimate_both {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (P : Rate.Experiment V) (s : Sample) (h : 0 < P.I) :
+    (transmit P s).trace = s.trace ∧ (transmit P s).stress = s.stress ∧
+    (transmit P s).noise = s.arm.dispersion s.r := by
+  obtain ⟨a,_,b,_,z⟩ := extract P h s
+  exact ⟨a,b,z⟩
+
+theorem change_stress_only {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (P : Rate.Experiment V) (h : 0 < P.I) (s t : Sample) (r : s.B = t.B) :
+    (send P s 2 (-1)).read (Reaction.total P s 2 1 (-1)) 1 2 =
+      (send P t 2 3).read (Reaction.total P s 2 1 (-1)) 1 2 :=
+  two_levels (Q := P) h (by norm_num) one_pos r _ _
+    (by rw [Reaction.sum,Reaction.sum])
+
+theorem axes_sufficient {y : Tri} (p : Cell.positive y) : Cell.universal Cell.Twin.D y :=
+  (Cell.iff_test p).mpr (Or.inl (Cell.Twin.visible p))
+
+theorem no_geometry_test {y : Tri} (p : Cell.positive y) :
+    ¬ Cell.universal ⟨axis 0 1,axis 1 2,axis 0 1,axis 3 4⟩ y := by
+  rw [Cell.iff_test p,Cell.rankTest,Cell.responsive]
+  simp [Cell.K,Cell.arm,FrameTest.det,axis,inner3,wedge]
+
+theorem zero_precession : Cell.universal
+    ⟨⟨3,(-1,-1,-1)⟩,⟨2,(1,0,0)⟩,⟨2,(0,1,0)⟩,⟨2,(0,0,1)⟩⟩ (1,1,1) := by
+  apply (Cell.iff_test (by norm_num [Cell.positive])).mpr
+  exact Or.inr (by norm_num [FrameTest.det,inner3,wedge])
+
+theorem separated_slopes : ∃ J : Set ℝ, ∃ F : Cell.Family Cell.Twin.D J Bool,
+    0 ∈ J ∧ Cell.record (Cell.metric (F.path true)) 0 ≠
+      Cell.record (Cell.metric (F.path false)) 0 := by
+  obtain ⟨J,F,h,_,v⟩ := Cell.Twin.witnesses
+  exact ⟨J,F,h,fun e => by have := F.separate h (v 0 h true) e; contradiction⟩
+
+theorem same_ensemble :
+    Cell.Ensemble.mixed (Cell.Ensemble.tag 0 1) =
+      Cell.Ensemble.mixed (Cell.Ensemble.tag Cell.Ensemble.quarters 0) := by
+  rw [Cell.Ensemble.indistinguishable,Cell.Ensemble.indistinguishable]
+
+theorem reference_does_not_fix_branch :
+    ∃ U V : Set ℝ, ∃ F : Cell.Family Cell.Twin.D U Bool, ∃ H : Cell.Family Cell.Twin.D V Bool,
+      Cell.Ensemble.startState F = Cell.Ensemble.startState H ∧
+      ∃ t ∈ U ∩ V, t ≠ 0 ∧ Cell.Ensemble.frequency F t ≠ Cell.Ensemble.frequency H t := by
+  obtain ⟨U,V,F,H,_,same,_,_,_,v⟩ := Cell.Ensemble.gap
+  obtain ⟨t,⟨h,j,k⟩,n⟩ := (v.and self_mem_nhdsWithin).exists
+  exact ⟨U,V,F,H,same,t,h,n,by rw [j,k]; norm_num⟩
+
+theorem first_cost (d z : ℝ) : Cell.Ensemble.cost (Cell.Ensemble.init d z) = 9/√5 :=
+  (Cell.Ensemble.compatible _ _).1
+
+theorem shift_slope (d : ℝ) :
+    Cell.Ensemble.speed d - Cell.Ensemble.speed 0 = -d*√5 := by
+  unfold Cell.Ensemble.speed
+  ring
+
+theorem entangled_change :
+    Joint.S (Kick.after true) Kick.register Kick.final 0 1 <
+      Joint.S (Kick.after true) Kick.register Kick.final 0 (-1) := by
+  rw [(Kick.measured true).1,(Kick.measured true).2.1]
+  norm_num
+
+theorem positive_jordan_record (b : Bool) :
+    0 < (Joint.emit (Kick.after b) Kick.register Kick.final).covariance := by
+  rw [(Kick.measured b).2.2]
+  norm_num
+
+theorem copies_needed {Y : Type*} [Fintype Y] (M : Copies.Instrument 4 Y)
+    (h : ∀ x, |x| ≤ 1 → M.mean x = (3+x)/2^2) : 1/64 ≤ M.noise 0 := by
+  have k := Copies.density_bound (a := 2) (z := 0) M (by decide) (by norm_num) (by norm_num) h
+  norm_num at k
+  exact k
+
+theorem attains_four :
+    (Copies.sample 4 (3/4) (1/4)).mean 0 = 3/4 ∧
+    (Copies.sample 4 (3/4) (1/4)).noise 0 = 1/64 := by
+  have k := Copies.realized (N := 4) (by decide) (3/4) (1/4) 0
+  norm_num at k
+  exact k
+
+end ReactionTests
+
+section QuantumTests
+
+open Reaction Set
+
+variable {A : Type*} [CStarAlgebra A] {J : Set ℝ}
+    (F : Coherent.Motion A J) (f : Flow.closed J F.flux)
+
+include f
+
+theorem invertible_amplitude {s : ℝ} (h : s ∈ J) :
+    F.U s * star (F.U s) = 1 ∧ star (F.U s) * F.U s = 1 :=
+  ⟨F.onto f h,F.isometry f h⟩
+
+theorem restore_joint {s : ℝ} (h : s ∈ J) (x : selfAdjoint A) :
+    Rate.Test.lift (Coherent.channel (F.both f h)) (Coherent.carry (F.U s) x) = x :=
+  Coherent.recovery _ _
+
+theorem complete_access {t : ℝ} (h : t ∈ J) :
+    Rate.Tomography.determines (Coherent.channel (F.both f h)) :=
+  Coherent.detected _
+
+theorem stress_present {s t : ℝ} (a : s ∈ J) (b : t ∈ J)
+    (p q σ : Prediction.State A) (C D : Joint.Channel A) :
+    Coherent.gains (F.both f a) p q σ C 1 1 =
+      Coherent.gains (F.both f b) p q σ D (-1) 2 :=
+  (F.closed_system f a b p q σ C D _ _ _ _).2
+
+theorem lack_of_commutation {t : ℝ} (h : t ∈ J)
+    (X : A) (n : X * F.L t ≠ F.L t * X) :
+    ¬ HasDerivAt (F.seen (fun _ => X)) 0 t :=
+  fun v => n ((F.point f h X).mp v)
+
+theorem two_readings {t : ℝ} (h : t ∈ J) (X : A)
+    (p q σ : Prediction.State A) (z : 0 < (Rate.observe p q).I)
+    (u v : selfAdjoint A) (B : Directional.Axes.Six (selfAdjoint A)) :
+    Coherent.localRead (F.both f h) p q σ X 1 1 (Rate.observe p q).I B u =
+      Coherent.localRead (F.both f h) p q σ X 1 1 (Rate.observe p q).I B v := by
+  rw [Coherent.value _ _ _ _ _ _ _ _ _ z rfl,Coherent.value _ _ _ _ _ _ _ _ _ z rfl]
+
+end QuantumTests
+
+section RoundTests
+
+open Reaction
+
+theorem gravitational_units : 8*π*Pulse.gamma = 1 := by
+  unfold Pulse.gamma
+  field_simp
+
+variable {J : Set ℝ} (F : Closed.Orbit J) {s t : ℝ}
+
+theorem two_ratios (hs : s ∈ J) (ht : t ∈ J) :
+    F.mass Pulse.gamma 1 s/F.scale s = F.mass Pulse.gamma 1 t/F.scale t :=
+  (F.exactly gravitational_units zero_le_one hs ht 0 1 2 3 4 5).mp (F.so hs ht _ _ _ _ _ _)
+
+theorem unit_reference (hs : s ∈ J) (ht : t ∈ J) :
+    F.mass Pulse.gamma 0 t = F.ratio s hs 0 1 0 * F.scale t :=
+  F.from_information gravitational_units le_rfl hs ht _ _ _
+
+theorem model_positive (ht : t ∈ J) : 0 < F.mass Pulse.gamma 0 t :=
+  (F.strict gravitational_units le_rfl ht).1
+
+theorem at_rest_once (hs : s ∈ J) (ht : t ∈ J) (p : F.speed s = 0) :
+    F.mass Pulse.gamma 1 t = F.mass Pulse.gamma 1 s :=
+  (F.static gravitational_units zero_le_one hs ht p).1
+
+theorem noise_invariant (hs : s ∈ J) (ht : t ∈ J) :
+    F.scale s^4*(F.assay s hs).arm.dispersion (F.spin s) =
+      F.scale t^4*(F.assay t ht).arm.dispersion (F.spin t) :=
+  (F.noise hs hs 1 2 3).trans (F.noise hs ht 1 2 3).symm
+
+theorem round_work (ht : t ∈ J) :
+    HasDerivAt (F.mass Pulse.gamma 0)
+      (-(Closed.stress (F.scale t)).mean (F.spin t)*(3*Closed.V*F.scale t^2*F.speed t)) t :=
+  (F.work gravitational_units le_rfl ht).2
+
+theorem same_information :
+    Closed.Event.low.I = Closed.Event.high.I ∧
+    Closed.Event.low.energy Pulse.gamma 0 ≠ Closed.Event.high.energy Pulse.gamma 0 := by
+  obtain ⟨a,b,_,d⟩ := Closed.Event.distinct gravitational_units le_rfl
+  exact ⟨a.trans b.symm,d⟩
+
+theorem different_backgrounds (r : Sample) :
+    Reaction.total (Closed.localTrial 1 0) r 0 1 2 <
+      Reaction.total (Closed.localTrial 1 Closed.reach) r 0 1 2 :=
+  Closed.nonconservation _ _ _ _ _ _ _ _ _
+
+end RoundTests
+
+section MountedTests
+
+open Reaction Set
+
+theorem phase_at_start : Pulse.lapse 0 (π/3) = 1 := by
+  simp [Pulse.lapse,Pulse.amp]
+
+theorem time_dependent : Pulse.load 1 0 (π/3) ≠ Pulse.load 1 (π/2) (π/3) := by
+  norm_num [Pulse.load,Pulse.lapse,Pulse.amp,sin_pi_div_two,cos_pi_div_three]
+
+theorem invariant_slope :
+    HasDerivAt (fun t => (Pulse.patch 1 t (π/3) 0).scalar) (3/2) 0 := by
+  have i := Pulse.changing (T := fun s => s) (X := fun _ => π/3) one_pos rfl Pulse.point
+    (hasDerivAt_id' 0) (hasDerivAt_const _ _) (fun _ => 0)
+  norm_num [cos_pi_div_three] at i
+  exact i
+
+theorem restless : Pulse.reading 0 < Pulse.reading (π/2) ∧ Pulse.other (π/2) < Pulse.other 0 :=
+  Pulse.different.2.2
+
+theorem fixed_volume (s t : ℝ) :
+    Pulse.measure Pulse.sample 1 t (π/3) 0 2 0 (Pulse.reading s + Pulse.other s) = 6*π^2 :=
+  Pulse.constant (by norm_num) _ _ _
+
+theorem small_body : Material.joint Pulse.sample Pulse.gamma (1/2) := by
+  rw [Material.joint,gravitational_units,Pulse.filled]
+  norm_num
+
+theorem small_G : 0 < Pulse.gamma := by unfold Pulse.gamma; positivity
+
+theorem weighed :
+    (Material.star Pulse.sample small_G (by norm_num) small_body).mass Pulse.gamma = π/2 := by
+  rw [Material.mass,Pulse.filled]
+  ring
+
+theorem deficit_detected :
+    π/2 < (Material.star Pulse.sample small_G (by norm_num) small_body).core Pulse.gamma := by
+  rw [← weighed]
+  exact (Material.binding Pulse.sample small_G (by norm_num) small_body).2.1
+
+theorem binding_amount :
+    3*π/80 ≤ (Material.star Pulse.sample small_G (by norm_num) small_body).core Pulse.gamma - π/2 := by
+  have v := (Material.binding Pulse.sample small_G (by norm_num) small_body).2.2
+  rw [weighed] at v
+  apply le_trans _ v
+  change 3*π/80 ≤ 3*(8*π*Pulse.gamma*Pulse.sample.density/3)^2*(1/2)^5/(20*Pulse.gamma)
+  rw [gravitational_units,Pulse.filled,Pulse.gamma]
+  apply le_of_eq
+  field_simp
+  ring
+
+theorem spin_prepared : (1:ℝ)^2+0^2 ≤ 1 := by norm_num
+
+theorem first_slice : 0 < Cloud.time (Cloud.factor 0) 0 := by norm_num [Cloud.time]
+
+theorem cloud_initial : (Cloud.body (Cloud.factor 0)).energy 1 0 = 2048/30375 := by
+  rw [Cloud.energy one_pos spin_prepared first_slice]
+  norm_num [Cloud.standard]
+
+theorem cloud_conservation {t : ℝ} (p : 0 < Cloud.time (Cloud.factor 0) t) :
+    (Cloud.body (Cloud.factor 0)).energy 1 t = (Cloud.body (Cloud.factor 0)).energy 1 0 := by
+  rw [Cloud.energy one_pos spin_prepared p,Cloud.energy one_pos spin_prepared first_slice]
+
+theorem external_reception :
+    let R := (Cloud.body (Cloud.factor 0)).R 0 2
+    let w := Reaction.pair (Cloud.trial spin_prepared 1 0) (Cloud.location spin_prepared 1 0 2) 0 3
+    Cloud.measurement 1 R (1/2) w = 2048/30375 := by
+  have m := (Cloud.external one_pos spin_prepared first_slice one_ne_zero
+    (by norm_num : (1:ℝ) < 2) 0 1 0 1 0 3).2
+  rw [Cloud.conserved,one_pow] at m
+  exact m.trans cloud_initial
+
+theorem thin_and_thick :
+    Tail.thin.total (Cloud.factor 0) 0 1 ≠ ⊤ ∧ Tail.wide.total (Cloud.factor 0) 0 1 = ⊤ := by
+  have v := Tail.comparison one_pos first_slice spin_prepared rfl one_ne_zero
+  exact ⟨v.2.1,v.2.2.2⟩
+
+theorem decay_only (P : Tail.Profile) :
+    Tendsto (P.measured spin_prepared 1 (Cloud.factor 0) 0) atTop (𝓝 0) :=
+  ((Tail.comparison one_pos first_slice spin_prepared rfl one_ne_zero).1 P).1
+
+end MountedTests
+
+section StaticLimits
+
+open Reaction Set MeasureTheory
+
+theorem uniform_device (t : ℝ) :
+    Support.D.device.mean (Support.D.live t) = 1 ∧
+    (Support.D.test t).I = 1/2 :=
+  ⟨(Support.source t).1,(Support.source t).2.2.2.2⟩
+
+theorem measured_cylinder (t : ℝ) :
+    symmetry (Support.D.test t) (Support.line t) 0 1 0 = 10/81 :=
+  (Support.unchanging t).1
+
+theorem uniform_flat_read {d : Intrinsic.Register ℝ} {μ : Measure ℝ} (l : Intrinsic.Cells μ d) :
+    d (fun _ => ENNReal.ofReal
+      ((send (Support.D.test 1) (Support.flatSite 1) 0 1).read (1/2) 1 0)) = 0 := by
+  have h := (Support.balanced one_pos le_rfl 0 1 l).2
+  rw [(Support.unchanging 0).2.2] at h
+  exact h
+
+theorem no_finite_cylinder {d : Intrinsic.Register ℝ} (l : Intrinsic.Cells volume d) :
+    d (fun _ => ENNReal.ofReal
+      (4*π*(send (Support.D.test 1) (Support.line 1) 0 1).read (1/2) 1 0)) = ⊤ := by
+  have h := (Support.whole one_pos le_rfl 0 1 l).2
+  rw [(Support.unchanging 0).2.1] at h
+  exact h
+
+theorem additive_cylinder {E : Set ℝ → ℝ} (h : Support.extensive E) :
+    ¬ 0 < E (Support.piece 0) :=
+  not_lt.mpr (Support.no_positive h)
+
+end StaticLimits
+
+section SpectrumTests
+
+open Reaction Reaction.Spectrum Reaction.Spectrum.Radius Set
+
+theorem laboratory_law {g : ℝ → ℝ} {J : Set ℝ} (P : Spectrum.Path g J)
+    {G k s t : ℝ} (u : 8*π*G = 1) (h : 0 ≤ k) (i : s ∈ J) (j : t ∈ J) :
+    P.totalValue G k t =
+      Closed.V*(3+√(norm2 (P.r s)-2*P.measured s i 0 1 0))*g (P.a t) :=
+  P.transport u h i j 0 1 0
+
+theorem laboratory_cycle {g : ℝ → ℝ} {J : Set ℝ} (P : Spectrum.Path g J)
+    {G s t : ℝ} (u : 8*π*G = 1) (i : s ∈ J) (j : t ∈ J) (e : P.a s = P.a t) :
+    P.totalValue G 0 t = P.totalValue G 0 s :=
+  P.rigid u le_rfl i j e
+
+theorem levels_visible (X : Lab) : Can (3/2) X :=
+  synthesize (by norm_num) _
+
+theorem levels_hidden (X : Lab) : Can 1 X ↔ X false = X true := by
+  simp [available]
+
+theorem gate_closed : ¬ ∀ X, Can 1 X := by
+  simp [threshold]
+
+theorem spin_removal (j : Bool) : H 1 j * inverse = Closed.V • (1 : Pauli.Q) := by
+  rw [remove_spin,scalar,(prior j le_rfl).2.2.1,mul_one]
+
+theorem exact_gate : robust (3/2) 0 := by
+  rw [threshold_noise (by norm_num),mul_zero]
+  exact signed_gap (by norm_num)
+
+theorem gate_margin : robust (3/2) (Spectrum.separation (3/2)/3) := by
+  rw [threshold_noise (by norm_num)]
+  linarith [signed_gap (show (1:ℝ) < 3/2 by norm_num)]
+
+theorem midpoint_ambiguity : ¬ robust 2 (Spectrum.separation 2/2) := by
+  rw [threshold_noise (by norm_num)]
+  linarith
+
+theorem near_failure : ∀ᶠ a in 𝓝[>] (1:ℝ), ¬ robust a (1/1000) :=
+  loss.2 _ (by norm_num)
+
+variable {J : Set ℝ} (P : Radius true J)
+
+theorem same_high_order : iteratedDeriv 77 P.a 0 = iteratedDeriv 77 P.companion.a 0 :=
+  (P.equal_jets 77).1 ⟨mem_Iic.mpr le_rfl,P.zero⟩
+
+theorem restricted_start :
+    total (P.limitTrial 0) (P.channel 0 P.zero) 2 1 0 = 0 := by
+  simpa using (P.contrasts P.zero 2 1 0).2.2.2
+
+theorem joint_start :
+    total (P.allTrial 0) (P.channel 0 P.zero) 2 1 0 = 1/2 :=
+  (P.contrasts P.zero 2 1 0).2.2.1
+
+theorem restricted_later {t : ℝ} (i : t ∈ J) (h : 0 < t) :
+    total (P.limitTrial t) (P.channel t i) 3 7 9 = 1/2 := by
+  simpa [not_le.mpr h] using (P.contrasts i 3 7 9).2.2.2
+
+theorem changed_total {t G : ℝ} (i : t ∈ J) (h : 0 < t) (u : 8*π*G = 1) :
+    P.path.totalValue G 0 t < P.companion.path.totalValue G 0 t :=
+  P.energy_gap u le_rfl i h
+
+theorem cannot_forecast {t G : ℝ} (i : t ∈ J) (h : 0 < t) (u : 8*π*G = 1) :
+    ¬ ∃ f : (↥(Iic (0:ℝ) ∩ J) → Frame) → ℝ,
+      f (fun x => frame P x) = P.path.totalValue G 0 t ∧
+      f (fun x => frame P.companion x) = P.companion.path.totalValue G 0 t :=
+  P.no_future_reader u le_rfl i h
+
+end SpectrumTests
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -1274,4 +1651,74 @@ end IntrinsicTests
 #print axioms net_normalized
 #print axioms rate_signs
 #print axioms two_dust_times
+#print axioms reaction_jump
+#print axioms moving_inside
+#print axioms response_zero
+#print axioms estimate_both
+#print axioms change_stress_only
+#print axioms axes_sufficient
+#print axioms no_geometry_test
+#print axioms zero_precession
+#print axioms separated_slopes
+#print axioms same_ensemble
+#print axioms reference_does_not_fix_branch
+#print axioms first_cost
+#print axioms shift_slope
+#print axioms entangled_change
+#print axioms positive_jordan_record
+#print axioms copies_needed
+#print axioms attains_four
+#print axioms invertible_amplitude
+#print axioms restore_joint
+#print axioms complete_access
+#print axioms stress_present
+#print axioms lack_of_commutation
+#print axioms two_readings
+#print axioms gravitational_units
+#print axioms two_ratios
+#print axioms unit_reference
+#print axioms model_positive
+#print axioms at_rest_once
+#print axioms noise_invariant
+#print axioms round_work
+#print axioms same_information
+#print axioms different_backgrounds
+#print axioms phase_at_start
+#print axioms time_dependent
+#print axioms invariant_slope
+#print axioms restless
+#print axioms fixed_volume
+#print axioms small_body
+#print axioms small_G
+#print axioms weighed
+#print axioms deficit_detected
+#print axioms binding_amount
+#print axioms spin_prepared
+#print axioms first_slice
+#print axioms cloud_initial
+#print axioms cloud_conservation
+#print axioms external_reception
+#print axioms thin_and_thick
+#print axioms decay_only
+#print axioms uniform_device
+#print axioms measured_cylinder
+#print axioms uniform_flat_read
+#print axioms no_finite_cylinder
+#print axioms additive_cylinder
+#print axioms laboratory_law
+#print axioms laboratory_cycle
+#print axioms levels_visible
+#print axioms levels_hidden
+#print axioms gate_closed
+#print axioms spin_removal
+#print axioms exact_gate
+#print axioms gate_margin
+#print axioms midpoint_ambiguity
+#print axioms near_failure
+#print axioms same_high_order
+#print axioms restricted_start
+#print axioms joint_start
+#print axioms restricted_later
+#print axioms changed_total
+#print axioms cannot_forecast
 end ApplicationCheck

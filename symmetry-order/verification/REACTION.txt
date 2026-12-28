@@ -1,0 +1,69 @@
+SymPy 1.14.0, mpmath 1.3.0
+  01  Qubit state, fluctuation and precession in matrix form  [11]
+  02  Binary preparation scores from the Jordan normal equation  [7]
+  03  Different generators and a common generator  [2]
+  04  Five nonzero couplings invert the joint record  [7]
+  05  Six settings with covariance and a four-setting reference transfer  [7]
+  06  Rank of the six-setting design  [1]
+  07  A noncommuting pair needs the Jordan correlation  [3]
+  08  The two directions of the controlled interaction  [64]
+  09  Full propagator with variable drive and operator work  [64]
+  10  Both reduced states and all gain settings, relative phase 1  [10]
+  11  Both reduced states and all gain settings, relative phase -1  [10]
+  12  Four copies, full outcome law, calibrated density at a=2  [19]
+  13  Excess noise of a collective readout in a rotated basis  [17]
+  14  Torus Einstein tensor from the three scale factors  [10]
+  15  Spin torque, matter balance and propagation of the normal constraint  [4]
+  16  Geometric spin inversion and the response determinant  [8]
+  17  Antipodal spin ensembles and the second metric derivative  [12]
+  18  Calibrated slopes, including the cancellation at kappa=9  [5]
+  19  Conditional two-copy states can retain a preparation label  [2]
+  20  Release, active source, pressure and exchange with the scalar  [10]
+  21  Closed spatial geometry from a general radius  [16]
+  22  Closed coherent medium, virtual work and source variance  [4]
+  23  Schrodinger evolution on a coasting sphere  [5]
+  24  Pressure pulse, all mixed Einstein entries from the metric  [19]
+  25  Proper phase, invariant slope and two changing gains  [6]
+  26  Rigid line and compensated torus, with equal local meters  [34]
+  27  Hydrostatic equilibrium, enclosed mass and the binding bound  [4]
+  28  Arbitrary marginally bound radius from the coordinate connection  [18]
+  29  Profile-independent dust equations and mass balance  [9]
+  30  Compact cloud and two smooth tails  [3]
+  31  Both sixth-power bounds as sums of nonnegative terms  [3]
+  32  Decay in comoving labels, thin profile  [2]
+  33  Decay in comoving labels, wide profile  [2]
+  34  Arbitrary level curves, rotating pure spin and power  [11]
+  35  Sector one, Einstein components from the stress and slope  [5]
+  36  All block targets from level and uniform spin matrices  [48]
+  37  Spin cancellation, midpoint ambiguity and the half-gap  [19]
+Feedback on a unit torus, proper time 0.001
+   axial+   E 4.01600599948824063   event statistic 0.000779074084479998
+   axial-   E 4.01601044232857688   event statistic 0.00104682913281905
+   tilted+   E 4.01443830452428626   event statistic 2.37093188829565
+   tilted-   E 4.01757996682940937   event statistic 2.56601709886083
+Static pressure, two settings, and volume integration
+   t=0.0 closed total 59.2176264065361517
+   t=1.5708 closed total 59.2176264065361517
+   t=2.25 closed total 59.2176264065361517
+Binding for c=1 and 8*pi*G=1
+   binding at R=0.5 0.136710935240481672
+   binding at R=0.866025 3.41501452407075658
+Cloud receivers at two exterior sites, G=1
+   polarization -0.5 mass 0.0505679012345679012
+   polarization 0.0 mass 0.0674238683127572016
+   polarization 0.5 mass 0.0842798353909465021
+Noncompact receiver and direct shell integrations
+   thin x 1.0 M 0.1571348402637 R^6 D 0.4253968253968
+   thin x 10.0 M 0.4378601497074 R^6 D 1.360780161874
+   thin x 100.0 M 0.4443777861101 R^6 D 1.421582485478
+   wide x 1.0 M 0.4444444444444 R^6 D 5.987555555556
+   wide x 10.0 M 444.4444444444 R^6 D 3432757.306232
+   wide x 100.0 M 444444.4444444 R^6 D 3403470655357.0
+Two sectors at fixed radii, compare with a simultaneous coasting solution
+   a 1.04 a0-a 1.031388953e-14 E1/E0 at equal radius 0.9999999999972224 half-gap 2.851025047e-11
+   a 1.1 a0-a 1.915155502e-7 E1/E0 at equal radius 0.9999909200140475 half-gap 9.857745625e-5
+   a 1.12 a0-a 1.41892875e-6 E1/E0 at equal radius 0.9999519261047161 half-gap 0.0005314067679
+   a 1.24 a0-a 0.0003174772936 E1/E0 at equal radius 0.9968992292801981 half-gap 0.03794819163
+   a 1.5 a0-a 0.01003815586 E1/E0 at equal radius 0.9729329433526775 half-gap 0.4007117121
+  57 numerical comparisons at 75 digits, scaled tolerance 1e-40.
+PASS: 37 groups, 481 exact scalar residuals.

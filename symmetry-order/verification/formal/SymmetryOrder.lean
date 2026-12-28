@@ -95,6 +95,23 @@ import SymmetryOrder.Intrinsic.SliceCost
 import SymmetryOrder.Intrinsic.Slopes
 import SymmetryOrder.Intrinsic.Variation
 import SymmetryOrder.Intrinsic.Work
+import SymmetryOrder.Reaction.Anisotropy
+import SymmetryOrder.Reaction.Bell
+import SymmetryOrder.Reaction.Correlated
+import SymmetryOrder.Reaction.Drift
+import SymmetryOrder.Reaction.Extremes
+import SymmetryOrder.Reaction.Obstruction
+import SymmetryOrder.Reaction.Pointwise
+import SymmetryOrder.Reaction.Preparation
+import SymmetryOrder.Reaction.Projective
+import SymmetryOrder.Reaction.QuantumScan
+import SymmetryOrder.Reaction.RegularPair
+import SymmetryOrder.Reaction.Replication
+import SymmetryOrder.Reaction.RigidGain
+import SymmetryOrder.Reaction.Space
+import SymmetryOrder.Reaction.Star
+import SymmetryOrder.Reaction.Unbroken
+import SymmetryOrder.Reaction.Work
 
 /-!
 # Symmetry–order conservation
@@ -211,6 +228,28 @@ Spherical.Radio.reference_test isolate the use of conservation.
 For explicit time-dependent dust see Spherical.Dust.observed,
 Spherical.Dust.trade and Spherical.Dust.recovered.
 These results concern specified detectors, surfaces and slices.
+
+Appendix G includes the reaction of the readout apparatus.
+The following names are relative to SymmetryOrder.Reaction.
+Start with partition, extract and bridge. For an arbitrary
+differentiable coherent propagator with a closed port see
+Coherent.Motion.closed_system and Coherent.Motion.stationary.
+Cell.iff_test characterizes a geometric record of an interacting
+torus. Cell.Family.chain, Cell.energyD and Cell.Ensemble.minimax
+separate a directional balance from a claim about preparations.
+Release.faithful concerns a different obstruction, a smooth
+branching solution with a shared past and an active source.
+Spectrum.Path.transport proves a more general scale law in
+the round case. Spectrum.Radius.counterexample separates
+full-sector access and the laboratory algebra of a smooth
+two-sector apparatus. Spectrum.threshold and Spectrum.loss
+give exact and noisy observability conditions.
+In closed universes see Closed.Orbit and Pulse.obstruction,
+Pulse.prediction and Pulse.constant. For binding see Material.measured.
+Contrast the compact cloud with the test at infinity in Tail.
+Support.whole and Support.balanced contrast two rigid examples.
+Support.cannot_extend uses only finite additivity on slabs, translations
+and monotonicity. These calibrations are model dependent.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.
