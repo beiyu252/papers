@@ -16,6 +16,27 @@ test_extended_consumers (__main__.EditionTests.test_extended_consumers) ... ok
 test_forecast_and_shape_formulas (__main__.EditionTests.test_forecast_and_shape_formulas) ... ok
 test_formula_drift (__main__.EditionTests.test_formula_drift) ... ok
 test_full_editions (__main__.EditionTests.test_full_editions) ... ok
+test_intrinsic_all_displays (__main__.EditionTests.test_intrinsic_all_displays)
+A common transcription error should fail even in parallel editions. ... ok
+test_intrinsic_bias_tail (__main__.EditionTests.test_intrinsic_bias_tail)
+The rationalized expression keeps the small vacuum tail visible. ... ok
+test_intrinsic_caps_endpoint_cost (__main__.EditionTests.test_intrinsic_caps_endpoint_cost) ... ok
+test_intrinsic_changed_register (__main__.EditionTests.test_intrinsic_changed_register)
+Dropping a Jacobian can change a scan even at full coverage. ... ok
+test_intrinsic_comparator_standards (__main__.EditionTests.test_intrinsic_comparator_standards) ... ok
+test_intrinsic_counterexample_projector (__main__.EditionTests.test_intrinsic_counterexample_projector)
+Rank-one signals coincide at zero shift. A second shift separates. ... ok
+test_intrinsic_dependency_roots (__main__.EditionTests.test_intrinsic_dependency_roots) ... ok
+test_intrinsic_figures (__main__.EditionTests.test_intrinsic_figures) ... ok
+test_intrinsic_outside_library (__main__.EditionTests.test_intrinsic_outside_library) ... ok
+test_intrinsic_rectangular_reports (__main__.EditionTests.test_intrinsic_rectangular_reports) ... ok
+test_intrinsic_reference_residual (__main__.EditionTests.test_intrinsic_reference_residual)
+Perturb a stored reference without changing the present experiment. ... ok
+test_intrinsic_rounding (__main__.EditionTests.test_intrinsic_rounding) ... ok
+test_intrinsic_shell_differentiation (__main__.EditionTests.test_intrinsic_shell_differentiation)
+An independent exact radial calculation on rational samples. ... ok
+test_intrinsic_vacuum_length_obstruction (__main__.EditionTests.test_intrinsic_vacuum_length_obstruction)
+At fixed tidal section the masses need not agree. ... ok
 test_inward_displacement (__main__.EditionTests.test_inward_displacement) ... ok
 test_kasner_absolute_and_relative_precision (__main__.EditionTests.test_kasner_absolute_and_relative_precision) ... ok
 test_kasner_consumers (__main__.EditionTests.test_kasner_consumers) ... ok
@@ -89,6 +110,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 85 tests in 576.985s
+Ran 99 tests in 605.234s
 
 OK
