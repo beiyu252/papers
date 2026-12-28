@@ -806,6 +806,323 @@ theorem all_samples_lower (s : Kasner.Time) (a : Noise.Readings → ℝ) :
 
 end TriaxialTests
 
+section IntrinsicTests
+
+open Intrinsic MeasureTheory
+open Directional.Axes (Six)
+open scoped InnerProductSpace
+
+theorem all_orders {s : ℝ} (hs : s ≤ 0) : Delay.past 0 s = Delay.past 1 s :=
+  Delay.same le_rfl zero_lt_one hs
+
+theorem no_jet_forecast :
+    ¬ ∃ f : Delay.Record 0 → ℝ, ∀ b ∈ ({0,1} : Set ℝ), f (Delay.past b 0) = Delay.rate b 1 :=
+  Delay.prediction le_rfl zero_lt_one le_rfl _ (Delay.separates zero_lt_one).ne
+
+theorem late_geometry : 108 < 3 * Delay.rate 0 1 ^ 2 := by
+  have h := Delay.geometry (zero_lt_one : (0:ℝ) < 1)
+  rw [(Delay.stopped le_rfl).1] at h
+  linarith
+
+theorem broken_reference (H K : Six ℝ) :
+    let P := Rate.observe (Prediction.Point.atPoint (Delay.past 0 0)) (Prediction.Point.atPoint (Delay.past 1 0))
+    let Q := Rate.observe (Prediction.Point.atPoint (Delay.past 0 1)) (Prediction.Point.atPoint (Delay.past 1 1))
+    gain P H 0 = 0 ∧ gain Q K 0 = 1/2 :=
+  Delay.measured le_rfl zero_lt_one le_rfl H K 0 0
+
+variable {A : Type*} [AddCommGroup A] [Module ℝ A]
+    (P : Rate.Experiment A) (h : 0 < P.I)
+
+theorem arbitrary_bias (H C : Six ℝ) (b : ℝ) :
+    gain P H (counter C b) = P.I := Intrinsic.sum P _ _
+
+theorem minus_reflection :
+    ∃ H K, H ≠ K ∧ Shift.observed P H (-1) = Shift.observed P K (-1) :=
+  Shift.one_fails P _
+
+include h in
+theorem rank_one_recovered (x : ℝ) :
+    let H := Intrinsic.diagonal x 0 0
+    Directional.Axes.cof H = 0 ∧
+    Shift.solve P.I (fun a => Intrinsic.sym P (Shift.move a H)) = H :=
+  ⟨Shift.blind x,Shift.two P h (Intrinsic.sum P) _⟩
+
+include h in
+theorem chosen_bias (C H : Six ℝ) :
+    screen P 1 7 P.I C H = Intrinsic.density 1 7 (gauss C H) :=
+  Intrinsic.decode P h (Intrinsic.sum P) _ (by norm_num) C H
+
+theorem meter_scale {k : ℝ} (hk : 0 ≤ k) :
+    response k 0 4 = 2*response k 0 1 ↔ k = 0 := by
+  have t := scale_free hk one_pos 0 (show (1:ℝ) < 2 by norm_num)
+  norm_num at t
+  exact t
+
+theorem strict_bias : response 1 0 1 < response 0 0 1 :=
+  drift le_rfl zero_lt_one zero_lt_one 0
+
+theorem total_on_zero {X : Type*} [MeasurableSpace X] (μ : Measure X) :
+    bulk μ (fun _ => ENNReal.ofReal (Intrinsic.density 1 0 (gauss 0 0))) = 0 :=
+  Spherical.flat μ (valid μ) one_pos le_rfl
+
+theorem two_cylinders :
+    let f := fun k => bulk volume (fun _ : ℝ => ENNReal.ofReal (Spherical.lineCost 1 k 1))
+    f 0 = ⊤ ∧ f 1 = ⊤ :=
+  ⟨Spherical.divergent one_pos one_pos le_rfl (valid _),
+    Spherical.divergent one_pos one_pos zero_le_one (valid _)⟩
+
+theorem graph_shorter :
+    Spherical.Leaves.total 1 1 1 (π/2) < Spherical.Leaves.total 1 1 1 0 :=
+  (Spherical.Leaves.distinct one_pos one_pos zero_le_one).2.2
+
+noncomputable def compactStar : Intrinsic.Star.Body :=
+  ⟨1/2,1,by norm_num,one_pos,by norm_num⟩
+
+theorem star_outer :
+    Spherical.Jet.mass 1 8 0 (compactStar.outer 8) = 1/4 := by
+  rw [compactStar.sphere_mass (by norm_num [compactStar])]
+  norm_num [compactStar,Intrinsic.Star.Body.mass,Intrinsic.Star.Body.m]
+
+theorem core_lower : 23/80 ≤ compactStar.core 1 := by
+  have b := compactStar.bound one_pos
+  norm_num [compactStar,Intrinsic.Star.Body.mass,Intrinsic.Star.Body.m] at b
+  exact b
+
+theorem no_added_energy (y : ℝ) (hy : 0 ≤ y) :
+    compactStar.mass 1 < compactStar.core 1 + y :=
+  compactStar.overcounts one_pos (le_add_of_nonneg_right hy)
+
+theorem same_infinity (k : ℝ) (hk : 0 ≤ k) :
+    Tails.finite (volume.restrict (Set.Ioi (1:ℝ))) (compactStar.vacuumCost 1 k) ↔ 0 < k :=
+  compactStar.precise one_pos hk
+
+theorem radial_reversal (R U q : ℝ) :
+    Spherical.Jet.mass 1 R U (-q) = Spherical.Jet.mass 1 R U q := by
+  rw [Spherical.Jet.mass,Spherical.Jet.mass,neg_sq]
+
+theorem nonnegative_shell {w : ℝ → ℝ} (c : Continuous w) (p : ∀ x, 0 ≤ w x) :
+    ¬ Spherical.matchedBalls w := by
+  intro g
+  linarith [Spherical.obstruction c g,p (-1)]
+
+theorem cap_optimum (μ : Measure Balls.Cone.Sky) [IsFiniteMeasure μ]
+    (h : Balls.Cone.roundSpace.error μ Balls.optimum) : μ = Balls.Cone.roundSpace.best :=
+  (Balls.Cone.optimum_iff μ).mp h
+
+theorem reject_quarter (μ : Measure Balls.Cone.Sky) [IsFiniteMeasure μ] :
+    ¬ Balls.Cone.roundSpace.error μ (1/4) := by
+  intro u
+  have v := Balls.Cone.minimax.1 μ _ u
+  rw [Balls.optimum,div_le_iff₀ (by positivity)] at v
+  linarith [Real.pi_gt_three]
+
+theorem new_vacuum (D : ℝ) (p : 0 < D) :
+    Torus.mass 1 1 2 D ≤ Torus.mass 1 1 1 D / 2 := by
+  have h := (Torus.comparison one_pos zero_le_one p one_pos
+    (show (1:ℝ) < 2 by norm_num)).2.1
+  linarith
+
+theorem sharp_limit :
+    Tendsto (fun x => Torus.Closure.radius 1 1 1 1 1 x / x) (𝓝[>] 0) (𝓝 (π^2/4)) := by
+  have v := Torus.Closure.sensitivity 1 1 1 one_pos
+  rwa [show (π^2*1/(2*1)) * ((1:ℝ)/1)^4/(2*1) = π^2/4 by ring] at v
+
+theorem unbiased_radius :
+    Torus.Closure.radius 1 0 1 1 1 (1/100) = π^2/2 * √(1/99) := by
+  rw [Torus.Closure.zero_radius 1 1 1 (by norm_num)
+    (by norm_num [Torus.Closure.ratio,Torus.Closure.cap])]
+  norm_num
+
+theorem actual_flat : ∃ x ∈ Set.Icc (0:ℝ) 1, Torus.Closure.strength x = 0 :=
+  Torus.Closure.attained (by constructor <;> norm_num [Torus.Closure.cap])
+
+theorem spin_signal :
+    ¬ ∃ X : Rate.Spin.M, ∀ ω : Prediction.State Rate.Spin.M, ω.ev X = Operator.Spin.rms ω 1 :=
+  Operator.Spin.impossible zero_le_one
+
+theorem qubit_eighth (H c : Six ℝ) :
+    gain (Rate.observe (Exchange.Flip.channel (Rate.Spin.basisState 0))
+      (Exchange.Flip.channel (Rate.Spin.basisState 1))) H c = 1/8 :=
+  (Exchange.Flip.reduced H c).2.1
+
+variable {E I Z : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [CompleteSpace E] [NormedAddCommGroup Z] [InnerProductSpace ℂ Z] [CompleteSpace Z]
+    (W : Exchange.Dilation I E Z)
+
+theorem ports_only : Exchange.Tests W.K ↔ W.Universal := W.criterion
+
+theorem operator_check (h : Exchange.Tests W.K) (X : selfAdjoint (Exchange.Op E)) :
+    ∃ Y : selfAdjoint (Exchange.Op E),
+    W.view Y = X ∧ W.view ((Y:Exchange.Op E)*Y) = (X:Exchange.Op E)*X :=
+  W.moments h X
+
+theorem lost_quarter (u v : Exchange.Ray E) (i j : I)
+    (h : 1/2 ≤ ‖⟪W.K i u,W.K j v⟫_ℂ‖) :
+    (Rate.observe (W.output (Exchange.ray u)) (W.output (Exchange.ray v))).I ≤ 3/8 := by
+  nlinarith [W.penalty u v i j]
+
+theorem two_arms [Fintype I] (P : Exchange.Packet I (Exchange.Op E)) :
+    P.Tested ↔ P.Orthogonal := P.intensities.trans P.diagnostic
+
+theorem sharp_floor : Transfer.gap 2 = 3/2 ∧
+    1/2 + Transfer.gap 2 = Transfer.boost 2 (1/2) := by
+  constructor
+  · norm_num [Transfer.gap]
+  exact (Transfer.equality (by norm_num : (1:ℝ) < 2) (by norm_num)).mpr rfl
+
+theorem floor_everywhere (z : ℝ) : z + 3/2 ≤ Transfer.boost 2 z := by
+  rw [← sharp_floor.1]
+  exact Transfer.uniform (by norm_num) _
+
+theorem remote_flat_iff :
+    (0 < Intrinsic.sym P 0 (counter 0 1) ∧
+      screen P 1 1 (1/2) 0 0 = Intrinsic.density 1 1 (gauss 0 0)) ↔ P.I = 1/2 :=
+  Transfer.faithful P 0 0 one_pos zero_le_one (by norm_num) (Rate.Experiment.bounds P).2
+
+include h in
+theorem no_finite_report (loss : P.I < 1/2) (C H : ℝ → Six ℝ) :
+    Transfer.remote volume C H P 1 1 (1/2) = ⊤ :=
+  Transfer.infinite volume C H P one_pos zero_le_one Real.volume_univ h loss
+
+theorem flat_universal {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (vol : μ Set.univ ≠ 0) :
+    W.agrees μ (fun _ => 0) (fun _ => 0) 1 0 ↔ W.Universal := by
+  have a := Spherical.flat μ (valid μ) one_pos (le_refl (0:ℝ))
+  apply W.witness μ _ _ one_pos le_rfl vol
+  unfold Transfer.standard
+  rw [a]
+  simp
+
+theorem static_diagnosis {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (vol : μ Set.univ ≠ 0) (C : X → Six ℝ)
+    (fin : Transfer.standard μ C (fun _ => 0) 1 3 ≠ ⊤) :
+    W.agrees μ C (fun _ => 0) 1 3 ↔ Exchange.Tests W.K :=
+  W.one_standard μ C (fun _ => 0) one_pos (by norm_num) vol fin
+
+theorem steps64 : Operator.depth 1 (1/2) 3 4 64 = 3168 := by
+  rw [Operator.depth,Nat.ceil_eq_iff (by decide : 3168 ≠ 0)]
+  norm_num
+
+theorem unbiased_steps (d M L : ℝ) (n : ℕ) :
+    Operator.depth d 0 M L n = 0 := by simp [Operator.depth]
+
+theorem admissible_control (k : ℝ) (B : Six (selfAdjoint (Exchange.Op E))) :
+    ∃ M L, Operator.controlled k M L B := Operator.control B k
+
+theorem closed_loop (t : Exchange.Tests W.K) (D : Exchange.Op E)
+    (B : Six (selfAdjoint (Exchange.Op E))) (M L : ℝ)
+    (r : Operator.controlled 1 M L B) (p q ω : Prediction.State (Exchange.Op E))
+    (pos : 0 < (Rate.observe p q).I) (n : ℕ) :
+    W.finiteRead t p q ω 1 1 (Rate.observe p q).I M L D B n ≤
+      Operator.localMass ω D 1 1 B :=
+  sub_nonneg.mp (W.finite_error t p q ω one_pos zero_le_one pos (W.criterion.mp t p q) D B r n).1
+
+
+theorem boost_handshake (p t x : ℝ) :
+    Spherical.Tidal.weigh 1 p ((5/4)*t+(3/4)*x) (-((3/4)*t+(5/4)*x)) =
+      Spherical.Tidal.weigh 1 p t x := by
+  let L : Spherical.Frame := ⟨5/4,3/4,-1,by norm_num,by norm_num⟩
+  simpa only [L,Spherical.Frame.time,Spherical.Frame.outer,neg_one_mul] using
+    (Spherical.Tidal.boost L p t x 1).2
+
+theorem point_only_fails :
+    ¬ ∃ f : Six ℝ → Six ℝ → ℝ, ∀ B : Star.Body, ∀ r > B.R, ∀ c,
+      f (B.outsideJet r c).spatial (B.outsideJet r c).speeds = B.mass 1 :=
+  Star.Twins.impossible
+
+theorem eightfold :
+    let j := Star.Twins.small.outsideJet 2 0
+    let k := Star.Twins.large.outsideJet 4 0
+    Spherical.Tidal.weigh 1 k.round k.dT k.dX = 8*Spherical.Tidal.weigh 1 j.round j.dT j.dX := by
+  obtain ⟨_,a,b⟩ := Star.Twins.resolve 0 0
+  dsimp only
+  rw [a,b]
+  norm_num
+
+theorem remote_unbounded (f : ℝ → ℝ → ℝ → ℝ) :
+    ∃ B : Star.Body, Star.Distant.quiet (1/1000) (B.outsideJet (2*B.R) 0) ∧
+      100 < |B.mass 1 - f 0 0 0| :=
+  Star.Distant.failure (by norm_num) f 100
+
+theorem adaptive_tail : IntegrableOn (compactStar.adaptive 1 1) (Set.Ioi compactStar.R) :=
+  compactStar.finite one_pos one_pos
+
+theorem moving_bias (r : ℝ) (hr : compactStar.R ≤ r) :
+    Star.Body.pivot 2 (compactStar.outsideJet r 0) = 2/r^2 :=
+  compactStar.reference hr 2 0
+
+theorem sharp_corner : ∃ B r, Star.Box.test B r (3/25) (1/4) :=
+  Star.Box.realizes (by norm_num) (by norm_num)
+
+noncomputable def exampleWindow : Star.Box.Window :=
+  ⟨2/25,3/25,1/4,1,by norm_num,by norm_num,by norm_num,by norm_num⟩
+
+theorem two_intervals :
+    Star.Box.center exampleWindow 1 = 13/50 ∧ Star.Box.error exampleWindow 1 = 11/50 := by
+  have s : √(1/4) = 1/2 := by
+    rw [show (1:ℝ)/4 = (1/2:ℝ)^2 by norm_num,Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 1/2)]
+  unfold Star.Box.center Star.Box.error Star.Box.low Star.Box.high Star.Box.predict exampleWindow
+  dsimp only
+  rw [s,Real.sqrt_one]
+  norm_num
+
+theorem center_unique (y : ℝ)
+    (h : ∀ B r, Star.Box.fits exampleWindow B r → |B.mass 1-y| ≤ 11/50) :
+    y = 13/50 := by
+  have a := ((Star.Box.minimax exampleWindow one_pos).2 y _ h).2 two_intervals.2.symm
+  exact a.trans two_intervals.1
+
+theorem same_mean {Z Y : Type*} [MeasurableSpace Y] {D : Spherical.Tidal.Region Z}
+    {v : Y → Z} (S : Spherical.Tidal.Survey D v)
+    (ν η : Measure Y) [IsProbabilityMeasure ν] [IsProbabilityMeasure η]
+    (A' : ℝ → Rate.Experiment A) (t : ∀ t H c, gain (A' t) H c = 1/2) (x : Z) :
+    (∫ y, Spherical.Tidal.report S A' 1 (1/2) y ∂ν) =
+      ∫ y, Spherical.Tidal.report S A' 1 (1/2) y ∂η :=
+  (Spherical.Tidal.mean A' (by norm_num) t ν S 1 x).trans
+    (Spherical.Tidal.mean A' (by norm_num) t η S 1 x).symm
+
+open Spherical
+
+theorem no_tail_bound (L : Body.Line) (A' : ℝ → ℝ) (x : ℝ) (e : L.interior A')
+    (z : L.surrounding x) :
+    IntegrableOn (L.cost A' 1) (Set.Ioi 0) :=
+  L.integrable e z one_pos
+
+theorem measured_outer (L : Body.Line) (A' : ℝ → ℝ) (x : ℝ) (e : L.interior A')
+    (z : L.surrounding x) :
+    L.entire A' 1 = L.value 1 (2*x) :=
+  L.total e z one_pos (by linarith [z.1])
+
+theorem some_source (L : Body.Line) (A' : ℝ → ℝ) (x : ℝ) (e : L.interior A')
+    (z : L.surrounding x) (a : 0 < L.entire A' 1) :
+    ∃ s > 0, 0 < L.cost A' 1 s :=
+  (L.detects e one_pos z).mp a
+
+theorem varies_inside (M : Body.Model) (h : ∀ t > 0, M.active t)
+    (v : ∀ t > 0, M.isolated t) :
+    M.energy 1 1 = M.energy 1 10 :=
+  M.conserved one_pos isOpen_Ioi (convex_Ioi (0:ℝ)).isPreconnected h v
+    (show (0:ℝ) < 1 by norm_num) (show (0:ℝ) < 10 by norm_num)
+
+theorem dust_positive (t : ℝ) (p : 0 < t) : 0 < Dust.rho t (1/2) :=
+  Dust.nonempty p (by norm_num) (by norm_num)
+
+theorem net_normalized (t : ℝ) (p : 0 < t) :
+    Dust.system.energy 1 t = 1024/30375 := by
+  rw [(Dust.net p one_pos).1]
+  norm_num
+
+theorem rate_signs :
+    0 < Dust.U 1 2 ∧ Dust.H 1 2 < 0 := by
+  obtain ⟨a,b,_⟩ := Dust.moving (by norm_num : (0:ℝ) < 1) (by norm_num : (1:ℝ) < 2)
+  exact ⟨a,by linarith⟩
+
+theorem two_dust_times :
+    Dust.system.energy 1 1 = Dust.system.energy 1 10 :=
+  varies_inside Dust.system (fun _ h => Dust.active h) (fun _ h => Dust.isolated h)
+
+end IntrinsicTests
+
 #print axioms fixed_report
 #print axioms equal_iff_gap
 #print axioms no_uniform_rule
@@ -898,4 +1215,63 @@ end TriaxialTests
 #print axioms precision_limit
 #print axioms one_sample_bound
 #print axioms all_samples_lower
+#print axioms all_orders
+#print axioms no_jet_forecast
+#print axioms late_geometry
+#print axioms broken_reference
+#print axioms arbitrary_bias
+#print axioms minus_reflection
+#print axioms rank_one_recovered
+#print axioms chosen_bias
+#print axioms meter_scale
+#print axioms strict_bias
+#print axioms total_on_zero
+#print axioms two_cylinders
+#print axioms graph_shorter
+#print axioms star_outer
+#print axioms core_lower
+#print axioms no_added_energy
+#print axioms same_infinity
+#print axioms radial_reversal
+#print axioms nonnegative_shell
+#print axioms cap_optimum
+#print axioms reject_quarter
+#print axioms new_vacuum
+#print axioms sharp_limit
+#print axioms unbiased_radius
+#print axioms actual_flat
+#print axioms spin_signal
+#print axioms qubit_eighth
+#print axioms ports_only
+#print axioms operator_check
+#print axioms lost_quarter
+#print axioms two_arms
+#print axioms sharp_floor
+#print axioms floor_everywhere
+#print axioms remote_flat_iff
+#print axioms no_finite_report
+#print axioms flat_universal
+#print axioms static_diagnosis
+#print axioms steps64
+#print axioms unbiased_steps
+#print axioms admissible_control
+#print axioms closed_loop
+#print axioms boost_handshake
+#print axioms point_only_fails
+#print axioms eightfold
+#print axioms remote_unbounded
+#print axioms adaptive_tail
+#print axioms moving_bias
+#print axioms sharp_corner
+#print axioms two_intervals
+#print axioms center_unique
+#print axioms same_mean
+#print axioms no_tail_bound
+#print axioms measured_outer
+#print axioms some_source
+#print axioms varies_inside
+#print axioms dust_positive
+#print axioms net_normalized
+#print axioms rate_signs
+#print axioms two_dust_times
 end ApplicationCheck

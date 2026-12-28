@@ -70,6 +70,31 @@ import SymmetryOrder.Kasner.Conclusion
 import SymmetryOrder.Kasner.FlatSweep
 import SymmetryOrder.Kasner.Rotations
 import SymmetryOrder.Kasner.WorstCase
+import SymmetryOrder.Intrinsic.Accuracy
+import SymmetryOrder.Intrinsic.Adaptive
+import SymmetryOrder.Intrinsic.Binding
+import SymmetryOrder.Intrinsic.BlindPast
+import SymmetryOrder.Intrinsic.ClosedClock
+import SymmetryOrder.Intrinsic.Corrugated
+import SymmetryOrder.Intrinsic.Distant
+import SymmetryOrder.Intrinsic.DustSignal
+import SymmetryOrder.Intrinsic.EightCaps
+import SymmetryOrder.Intrinsic.Endpoints
+import SymmetryOrder.Intrinsic.Flip
+import SymmetryOrder.Intrinsic.Forecast
+import SymmetryOrder.Intrinsic.MeanLength
+import SymmetryOrder.Intrinsic.Mixing
+import SymmetryOrder.Intrinsic.Phase
+import SymmetryOrder.Intrinsic.PriceBand
+import SymmetryOrder.Intrinsic.Protocol
+import SymmetryOrder.Intrinsic.RatioLaw
+import SymmetryOrder.Intrinsic.Rigidity
+import SymmetryOrder.Intrinsic.Sharp
+import SymmetryOrder.Intrinsic.Shell
+import SymmetryOrder.Intrinsic.SliceCost
+import SymmetryOrder.Intrinsic.Slopes
+import SymmetryOrder.Intrinsic.Variation
+import SymmetryOrder.Intrinsic.Work
 
 /-!
 # Symmetry–order conservation
@@ -162,6 +187,30 @@ Noise.upper and Noise.unavoidable match absolute error rates at one.
 FlatSweep.distinct compares regular sweeps in the very same slice.
 For a general tensor see Spectrum.characteristic and
 Spectrum.orientation. The latter keeps the target plane fixed.
+
+Appendix F uses the spatial curvature block and all minors of
+the directional rate tensor. Start at Intrinsic.full. For a quantum
+geometry see Intrinsic.Operator.full and Intrinsic.Exchange.Dilation.full.
+The latter derives recovery from measured outgoing intensities.
+Intrinsic.Exchange.Dilation.protocol also eliminates spectral input
+at every finite stage by two nested polynomials.
+Exchange.Dilation.one_standard relates the same tests to a finite
+physical comparator on just one fixed geometry. Transfer.infinite
+exhibits a distinct cause of divergent reports on infinite volume.
+Precision.sharp tests uniqueness in a phase space, while the
+Einstein–scalar example Delay.obstruction defeats even the full
+smooth past. The two calibration objectives are separated by the
+compact sphere bound and by the interior and exterior of a star.
+Spherical.Tidal.recovered combines identification, differentiation
+of the signed angular signal and arbitrary probability surveys of a
+connected vacuum. Star.Twins.impossible excludes point-only rules.
+Star.Distant.failure and Star.Box.minimax distinguish two noise models.
+Spherical.Body.Model.whole treats compact material sources on an
+unbounded radial domain. Spherical.Radio.one_gain and
+Spherical.Radio.reference_test isolate the use of conservation.
+For explicit time-dependent dust see Spherical.Dust.observed,
+Spherical.Dust.trade and Spherical.Dust.recovered.
+These results concern specified detectors, surfaces and slices.
 
 After building, `lake env lean --run Audit.lean` replays all local declarations
 and checks the union of their transitive axiom dependencies.

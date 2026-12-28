@@ -1,0 +1,76 @@
+SymPy 1.14.0, mpmath 1.3.0
+  01  Spherical spacetime with independent N, A, R  [17]
+  02  Full spatial Riemann block from coordinate curvature  [9]
+  03  Two mass derivatives with nonzero momentum allowed  [2]
+  04  Sphere readout under a radial boost  [1]
+  05  Interior field with isotropic pressure  [5]
+  06  Vacuum Weyl signal survives the Ricci contraction  [6]
+  07  Darmois matching and the core binding margin  [4]
+  08  Independent six-line fourth moment and shifted readout  [17]
+  09  Reconstruct all signed entries, including singular H  [9]
+  10  Cofactors in a reflected chart  [19]
+  11  Polarization, with all ordered Pauli pairs  [48]
+  12  Operator covariance with noncommuting off-diagonal entries  [36]
+  13  Operator fourth moment before taking expectations  [28]
+  14  Failure of affine mixing for the root of a mean  [5]
+  15  Auxiliary Gram matrix and system estimator in dimension four  [176]
+  16  An invertible channel with a strict score loss  [13]
+  17  One potential and two Einstein equations, positive branch  [6]
+  18  Flat release, eight derivative identities and nine left matches  [17]
+  19  Cap averaging and the matching endpoint errors on S3  [5]
+  20  Kasner trace, trace-free power and parameter range  [5]
+  21  Vacuum time derivative and biased rate at small noise  [2]
+  22  Squashed three-sphere and the static product  [2]
+  23  Distortion, exact lower envelope and stationary point  [7]
+  24  Cell with trace 1, exact signed reconstruction  [3]
+  25  Cell with trace -2, exact signed reconstruction  [3]
+  26  Cell with trace 0, exact signed reconstruction  [3]
+  27  Paired gain reconstruction on all three cells  [1]
+  28  Noncommuting trace, quadratic load, volume, and finite update  [15]
+  29  Areal ruler from signed gradients in two orientations  [3]
+  30  Freely falling frame, through the horizon  [4]
+  31  Two stars indistinguishable at zeroth order  [6]
+  32  Realization of every corner of the error box  [4]
+  33  Sharp midpoint and half width in the stellar example  [2]
+  34  Distant star with fixed compactness  [3]
+  35  Adaptive shell under a similarity  [2]
+  36  Two scale factors and the two principal rates  [9]
+  37  Pressureless Einstein equations and local dust balance  [8]
+  38  Independent comparison of local and integrated readings  [9]
+  39  Regular centre, matched material edge and full radial integral  [6]
+  Nested instrument limit  0.991405791589221
+  Outer steps 1, inner steps 3  -0.491332527792067
+  Outer steps 4, inner steps 18  0.521110610097827
+  Outer steps 12, inner steps 126  0.845142441936171
+  Outer steps 32, inner steps 816  0.932582046723236
+  Outer steps 64, inner steps 3168  0.961102761286149
+  Adaptive exterior at d=1  0.127046949591524
+  Whole dust at time 0.1  0.0337119341563786
+  Cubic label scan at time 0.1  0.0337119341563786
+  Exterior sphere at time 0.1  0.0337119341563786
+  Whole dust at time 1.0  0.0337119341563786
+  Cubic label scan at time 1.0  0.0337119341563786
+  Exterior sphere at time 1.0  0.0337119341563786
+  Whole dust at time 10.0  0.0337119341563786
+  Cubic label scan at time 10.0  0.0337119341563786
+  Exterior sphere at time 10.0  0.0337119341563786
+  Core proper integral / M  1.21084186005913
+  Weighted interior / M  1.0
+  Vacuum integral / M at kappa=1  0.18459923816993
+  Tilted product at tau=pi/2  0.934215457667694
+  Cap probability at pi/9  0.00880828567127451
+  Cap probability at pi/5  0.0486346542718686
+  Cap probability at pi/2  0.5
+  u=2  normalized gain  0.798789007918025
+  u=2  E at t=1 kappa=0  4.95347022256951
+  u=2  E at t=1 kappa=1  1.17330999140166
+  u=10  normalized gain  0.979207701742214
+  u=10  E at t=1 kappa=0  1.43818112017271
+  u=10  E at t=1 kappa=1  0.104234176330253
+  u=1000  normalized gain  0.999997602410536
+  u=1000  E at t=1 kappa=0  0.015282263257382
+  u=1000  E at t=1 kappa=1  1.1831651036296e-5
+  Minimax radius at z=1 eps=0.01 kappa=0  0.495966282237178
+  Minimax radius at z=1 eps=0.01 kappa=1  0.0248606218270973
+  34 numerical comparisons at 70 digits, scaled tolerance 1e-40.
+PASS: 39 groups, 520 exact scalar residuals.
