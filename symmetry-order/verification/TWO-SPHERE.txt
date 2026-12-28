@@ -1,0 +1,55 @@
+test_rejects_forged_or_partial (__main__.Audit.test_rejects_forged_or_partial) ... ok
+test_admission (__main__.Spheres.test_admission) ... ok
+test_close_radii (__main__.Spheres.test_close_radii) ... ok
+test_expanding_dust (__main__.Spheres.test_expanding_dust) ... ok
+test_input (__main__.Spheres.test_input) ... ok
+test_mixed_and_touching (__main__.Spheres.test_mixed_and_touching) ... ok
+test_noise (__main__.Spheres.test_noise) ... ok
+test_old_reference (__main__.Spheres.test_old_reference) ... ok
+test_projection (__main__.Spheres.test_projection) ... ok
+test_regular_star (__main__.Spheres.test_regular_star) ... ok
+test_roots (__main__.Spheres.test_roots) ... ok
+test_third_is_falsifiable (__main__.Spheres.test_third_is_falsifiable) ... ok
+test_zero (__main__.Spheres.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.576s
+
+OK
+'SymmetryOrder.TwoSphere.Report.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.positive_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.Report.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.detects_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.two_epochs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.dark_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.single_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.indistinct_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.spurious_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.stale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.bounds_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.TwoSphere.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 36 external two-sphere theorems and their axiom reports.
