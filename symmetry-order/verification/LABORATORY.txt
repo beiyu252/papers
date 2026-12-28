@@ -1,0 +1,35 @@
+test_entire_scan (__main__.Laboratory.test_entire_scan) ... ok
+test_motion (__main__.Laboratory.test_motion) ... ok
+test_quantum_reference (__main__.Laboratory.test_quantum_reference) ... ok
+test_static (__main__.Laboratory.test_static) ... ok
+test_two_epochs (__main__.Laboratory.test_two_epochs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.045s
+
+OK
+'SymmetryOrder.Laboratory.different_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.distinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.changing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.stellar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.static_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.length_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.six_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.raw_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Laboratory.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 24 external laboratory theorems and their axiom reports.
