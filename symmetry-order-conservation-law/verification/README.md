@@ -41,7 +41,7 @@ The [audit](formal/Audit.lean) replays the compiled project declarations in a fr
 
 [紧凸定理 `law_from_minimum`](formal/SymmetryOrderLaw/Recovery.lean) 从紧凸密度矩阵集、稠密试验、同一线性方程的完整历史和平均态幂迹配对推出全部谱重数相同及称序和相同。`LowTrials K D` 要求每个试验输入对任意数学态的重叠都可由某张集内态达到或改进，等价于最低本征值可在紧集上达到。若取闭包，所恢复的分支属于闭包，精确可用性须另证。
 
-The compact result `law_from_minimum` proves preservation of every eigenvalue multiplicity and of the sum. Its assumptions specify a compact convex set of density matrices, dense trials, complete histories with the same linear equation and trace moment matching for the averages. For each trial the overlap with any mathematical state must be matched or improved by some state in the compact set. If the set is a closure the recovered branches are in the closure.
+The compact result `law_from_minimum` proves preservation of every eigenvalue multiplicity and of the sum. Its assumptions specify a compact convex set of density matrices, dense trials, complete histories with the same linear equation and trace moment matching for the averages. For each trial the overlap with any mathematical state must be matched or improved by some state in the compact set. If the set is a closure, the recovered branches are in the closure.
 
 The [opposite witness](formal/SymmetryOrderLaw/Witness.lean) proves `minimum_unavailable` and `strict_twirl_gain` for the two-dimensional signal. Both statements use actual matrices. 反例使用两项幺正共轭的等权平均，并严格证明称序和上升。
 
@@ -74,6 +74,22 @@ python -B -W error exact.py
 ```
 
 - [experiments.py](experiments.py) 执行 20 组检验。内容包括最低谱层的询问次数、信号和时钟、共同等待、局域跃迁、六个方向、两张实配对和相关副本。固定随机种子 271228。浮点检验使用显式容差。These checks illustrate the formulas and test the examples at stated tolerances. They cannot replace a general proof.
-- [exact.py](exact.py) 实现推论 7。将厄米矩阵实化为两倍维数，用整数与有理数精确计算谱矩的导数多项式。输入为一组厄米系数矩阵、生成元及可选的起始坐标。程序不判断全实轴上轨道是否为密度矩阵。It works in rational coordinates and returns the first nonzero derivative in order of moment and derivative degree, or `None` on success. Completeness of each trajectory is an independent hypothesis. The ellipse uses its phase angle as time.
+- [exact.py](exact.py) 实现推论 7。将厄米矩阵实化为两倍维数，用整数与有理数精确计算谱矩的导数多项式。输入为一组厄米系数矩阵、生成元及可选的起始坐标。程序不判断全实轴上轨道是否为密度矩阵。It works in rational coordinates and returns the first nonzero derivative in order of moment and derivative degree, or `None` on success. Completeness of each trajectory is an independent hypothesis. The ellipse uses its phase angle as time. 此程序也核查定理 20 的两种次序检验，穷举长度 4 至 9 的 46,230 个循环次序。It also verifies both ordering tests from Theorem 20 on all 46,230 cyclic orders of lengths four through nine.
 - [RESULTS.txt](RESULTS.txt) 为两项程序的逐行预期输出。Expected output, including the fifth moment of the correlated pair.
 - [figures.py](figures.py) 用 Python 标准库重新生成三幅 SVG。运行它会改写本论文目录的 `figures/` 中的三幅图。This separate script regenerates the three SVG files in place using the Python standard library.
+
+## 整体核查 · Package checks
+
+从本目录运行 `python -B check.py` 即可核对文件哈希、两版目录与独立公式块、计算输出、模块清单。首次使用 Lean 先在 `formal/` 取得缓存。PDF 检查另需 PyMuPDF。完整命令如下。
+
+From this directory run `python -B check.py` for hashes, bilingual section and displayed-equation agreement, computational output and module inventory. For a full independent check after populating the Lean cache, install PyMuPDF as well and run
+
+~~~sh
+python -B check.py --pdf --lean
+~~~
+
+PDF 检查比较页码、书签、页边距以及链接目标。仅指定 `--lean` 也可以重放内核。选择 `--pdf` 或基础检查不会替代 Lean。
+
+The PDF check compares page numbers, outlines, margins and link targets. Use `--lean` to build and replay the proofs. A source inventory or the PDF check alone does not run the Lean kernel.
+
+[SHA256SUMS](../SHA256SUMS) 覆盖本论文的文件，清单自身除外。为兼容 Git 自动换行转换，检查器把文本的 CRLF 还原为 LF。PDF 使用原始字节。The manifest hashes the files of this paper except itself. Text uses LF normalization for Git checkouts. The two PDF digests use raw bytes.
