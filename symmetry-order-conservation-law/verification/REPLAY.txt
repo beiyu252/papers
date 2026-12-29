@@ -1,0 +1,23 @@
+module SymmetryOrderLaw.Branches   declarations 8
+module SymmetryOrderLaw.Moments   declarations 6
+module SymmetryOrderLaw.Spectral   declarations 15
+module SymmetryOrderLaw.Conservation   declarations 27
+module SymmetryOrderLaw.Twirl   declarations 14
+module SymmetryOrderLaw.Mechanism   declarations 9
+module SymmetryOrderLaw.Minimum   declarations 7
+module SymmetryOrderLaw.Refinement   declarations 50
+module SymmetryOrderLaw.Ellipse   declarations 32
+module SymmetryOrderLaw.Qubit   declarations 23
+module SymmetryOrderLaw   declarations 0
+checked SymmetryOrderLaw.branch_rate_zero
+checked SymmetryOrderLaw.isospectral
+checked SymmetryOrderLaw.symmetry_order_law
+checked SymmetryOrderLaw.law_of_internal_pairs
+checked SymmetryOrderLaw.minimum_layer
+checked SymmetryOrderLaw.beats_of_dense
+checked SymmetryOrderLaw.Refinement.queries
+checked SymmetryOrderLaw.Ellipse.actual_entropy_drop
+checked SymmetryOrderLaw.Ellipse.half_spectral
+checked SymmetryOrderLaw.Ellipse.actual_obstruction
+axioms #[Classical.choice, Quot.sound, propext]
+PASS   modules 11   kernel declarations 190   roots 10

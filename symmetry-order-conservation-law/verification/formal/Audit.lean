@@ -1,0 +1,62 @@
+import Lean
+import Lean.Replay
+import Lean.Util.CollectAxioms
+
+/-!
+A separate executable check. Read the compiled project, collect project
+constants by module, import only its external dependencies into a fresh
+environment and ask Lean's kernel to replay the project declarations.
+Audit transitive axioms on the replayed environment.
+-/
+
+open Lean
+
+private def localModule (m : Name) : Bool :=
+  (`SymmetryOrderLaw).isPrefixOf m
+
+private def roots : Array Name := #[
+  `SymmetryOrderLaw.branch_rate_zero, `SymmetryOrderLaw.isospectral,
+  `SymmetryOrderLaw.symmetry_order_law, `SymmetryOrderLaw.law_of_internal_pairs,
+  `SymmetryOrderLaw.minimum_layer, `SymmetryOrderLaw.beats_of_dense,
+  `SymmetryOrderLaw.Refinement.queries, `SymmetryOrderLaw.Ellipse.actual_entropy_drop,
+  `SymmetryOrderLaw.Ellipse.half_spectral, `SymmetryOrderLaw.Ellipse.actual_obstruction]
+
+def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  let src ← importModules #[{module := `SymmetryOrderLaw}] {}
+  let mut constants : Std.HashMap Name ConstantInfo := {}
+  let mut deps : Array Import := #[]
+  let mut seen : NameSet := {}
+  let mut modules := 0
+  for name in src.header.moduleNames, md in src.header.moduleData do
+    if localModule name then
+      modules := modules + 1
+      for imp in md.imports do
+        unless localModule imp.module || seen.contains imp.module do
+          deps := deps.push imp
+          seen := seen.insert imp.module
+      for ci in md.constants do
+        if ci.isUnsafe || ci.isPartial then
+          throw <| IO.userError s!"Cannot replay {ci.name}"
+        if let .axiomInfo _ := ci then
+          throw <| IO.userError s!"Project axiom: {ci.name}"
+        constants := constants.insert ci.name ci
+      IO.println s!"module {name}   declarations {md.constants.size}"
+  if constants.isEmpty then throw <| IO.userError "Empty project"
+  let base ← importModules deps {}
+  for name in base.header.moduleNames do
+    if localModule name then throw <| IO.userError s!"Project imported in base: {name}"
+  let result ← Lean.Environment.replay constants base
+  let mut state : CollectAxioms.State := {}
+  for (name, _) in constants.toList do
+    unless (result.find? name).isSome do throw <| IO.userError s!"Missing replay: {name}"
+    let (_, s) := ((CollectAxioms.collect name).run result).run state
+    state := s
+  for ax in state.axioms do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+      throw <| IO.userError s!"Unexpected axiom: {ax}"
+  for name in roots do
+    unless constants.contains name do throw <| IO.userError s!"Missing conclusion: {name}"
+    IO.println s!"checked {name}"
+  IO.println s!"axioms {state.axioms.map toString |>.qsort (· < ·)}"
+  IO.println s!"PASS   modules {modules}   kernel declarations {constants.size}   roots {roots.size}"
