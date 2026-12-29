@@ -10,11 +10,17 @@ module SymmetryOrderLaw.Ellipse   declarations 32
 module SymmetryOrderLaw.Qubit   declarations 23
 module SymmetryOrderLaw.Density   declarations 28
 module SymmetryOrderLaw.Lowest   declarations 14
-module SymmetryOrderLaw.Recovery   declarations 8
+module SymmetryOrderLaw.Recovery   declarations 9
 module SymmetryOrderLaw.Witness   declarations 16
 module SymmetryOrderLaw.Equivalence   declarations 9
 module SymmetryOrderLaw.Approximation   declarations 5
 module SymmetryOrderLaw.Rigidity   declarations 3
+module SymmetryOrderLaw.Mixing   declarations 19
+module SymmetryOrderLaw.StateSpace   declarations 4
+module SymmetryOrderLaw.Histories   declarations 17
+module SymmetryOrderLaw.FullRank   declarations 6
+module SymmetryOrderLaw.ActualBranches   declarations 6
+module SymmetryOrderLaw.Plane   declarations 17
 module SymmetryOrderLaw   declarations 0
 checked SymmetryOrderLaw.branch_rate_zero
 checked SymmetryOrderLaw.isospectral
@@ -37,5 +43,13 @@ checked SymmetryOrderLaw.Ellipse.strict_twirl_gain
 checked SymmetryOrderLaw.drift_iff_spectrum
 checked SymmetryOrderLaw.law_from_approximation
 checked SymmetryOrderLaw.spectra_of_periods
+checked SymmetryOrderLaw.HistoryData.generator
+checked SymmetryOrderLaw.state_compact
+checked SymmetryOrderLaw.HistoryData.flow
+checked SymmetryOrderLaw.law_from_histories
+checked SymmetryOrderLaw.law_from_full_rank
+checked SymmetryOrderLaw.actual_spectral_branches
+checked SymmetryOrderLaw.Ellipse.plane_counterexample
+checked SymmetryOrderLaw.Ellipse.minimum_not_approximable
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 18   kernel declarations 273   roots 21
+PASS   modules 24   kernel declarations 343   roots 29

@@ -25,7 +25,12 @@ private def roots : Array Name := #[
   `SymmetryOrderLaw.law_from_minimum, `SymmetryOrderLaw.Ellipse.minimum_unavailable,
   `SymmetryOrderLaw.Ellipse.signal_twirl, `SymmetryOrderLaw.Ellipse.strict_twirl_gain,
   `SymmetryOrderLaw.drift_iff_spectrum, `SymmetryOrderLaw.law_from_approximation,
-  `SymmetryOrderLaw.spectra_of_periods]
+  `SymmetryOrderLaw.spectra_of_periods,
+  `SymmetryOrderLaw.HistoryData.generator, `SymmetryOrderLaw.state_compact,
+  `SymmetryOrderLaw.HistoryData.flow, `SymmetryOrderLaw.law_from_histories,
+  `SymmetryOrderLaw.law_from_full_rank, `SymmetryOrderLaw.actual_spectral_branches,
+  `SymmetryOrderLaw.Ellipse.plane_counterexample,
+  `SymmetryOrderLaw.Ellipse.minimum_not_approximable]
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)

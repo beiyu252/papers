@@ -14,11 +14,34 @@ lake env lean -DwarningAsError=true --run Audit.lean
 
 The [audit](formal/Audit.lean) replays the compiled project declarations in a fresh kernel environment containing only external dependencies. It rejects project axioms, unsafe or partial declarations, missing roots and transitive axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Counts in the [replay log](REPLAY.txt) include definitions and compiler-generated auxiliary declarations.
 
-## 从最低层直接到守恒 · From the minimum to the law
+## 直接核查主要结论 · Start with the main results
 
-[主定理 `law_from_minimum`](formal/SymmetryOrderLaw/Recovery.lean) 从紧凸密度矩阵集、稠密试验、同一线性方程的完整历史和平均态幂迹配对推出全部谱重数相同及称序和相同。`LowTrials K D` 要求每个试验输入对任意数学态的重叠都可由某张集内态达到或改进，等价于最低本征值可在紧集上达到。若取闭包，所恢复的分支属于闭包，精确可用性须另证。
+| 形式命题 | 输入和结论 · Assumptions and conclusions |
+| --- | --- |
+| [`law_from_full_rank`](formal/SymmetryOrderLaw/FullRank.lean) | 完整历史族、导数唯一、一张满秩态、非均匀满秩输入的近似最低重叠和平均配对，推出全部谱重数与称序和不变。Given the history hypotheses, one full-rank state, approximate minimum trials on the nonuniform full-rank states and moment matching, it proves preservation of every spectral multiplicity and of their information sum. |
+| [`actual_spectral_branches`](formal/SymmetryOrderLaw/ActualBranches.lean) | 若实际域还闭合，则得到两条属于原有历史族的条件历史，忽略结果时还原整条原历史，并有导数等式。For a closed actual domain, the two actual histories reconstruct the original trajectory and its derivative. |
+| [`drift_iff_spectrum`](formal/SymmetryOrderLaw/Equivalence.lean) | 对任意有限维可微厄米曲线，逐时刻冻结谱块的零漂移与等谱等价。Vanishing of all frozen spectral drifts at every instant is equivalent to isospectrality. |
+| [`plane_counterexample`](formal/SymmetryOrderLaw/Plane.lean) | 同一组历史假设下，实椭圆模型有全程正定、非等谱、称序和严格增加的历史。The ellipse satisfies the same history assumptions and exhibits a full-rank trajectory with a strict increase. |
+| [`minimum_not_approximable`](formal/SymmetryOrderLaw/Plane.lean) | 证明该模型不满足近似最低重叠，防止将充分条件误读为背景公理。This model fails the extra minimum condition even with arbitrary approximation. |
 
-The main result `law_from_minimum` proves preservation of every eigenvalue multiplicity and of the sum. Its assumptions specify a compact convex set of density matrices, dense trials, complete histories with the same linear equation and trace moment matching for the averages. For each trial the overlap with any mathematical state must be matched or improved by some state in the compact set. If the set is a closure the recovered branches are in the closure.
+`HistoryData` 只涉及实时间曲线、密度矩阵切片、混合和起点导数唯一。`MinimumApprox` 要求每张非均匀正定输入和每个正误差都有一张实际准备，其重叠不超过最低本征值加上误差。两项信息按 `MomentMatch` 和 `Twirl.lean` 的谱公式解释。在共同支撑上应用定理，嵌回完整空间时添上固定零重数。若物理维数较大，熵亏损只增加一个不变的常数。
+
+`HistoryData` specifies real-time histories, density matrix slices, mixing and a single derivative at equal states. `MinimumApprox` requires a response to each nonuniform positive definite trial and every positive tolerance with overlap at most the least eigenvalue plus that tolerance. Apply the result on the common support. Embedding it back adds fixed zero multiplicities and a constant to the entropy deficit. For the physical twirl use the moment identity in the physical dimension.
+
+## 推导顺序 · Derivation order
+
+- [Mixing](formal/SymmetryOrderLaw/Mixing.lean) 从历史凸混合和同态同导数导出共同实线性方程。The convex graph of velocities gives a common linear operator on the actual span.
+- [StateSpace](formal/SymmetryOrderLaw/StateSpace.lean) 用希尔伯特–施密特范数界和闭性证明密度矩阵空间紧。The state space is compact by the Hilbert–Schmidt bound and closedness.
+- [Histories](formal/SymmetryOrderLaw/Histories.lean) 用指数算子和常微分方程唯一性构造流。`law_from_histories` 对稠密试验集成立。The flow is derived by exponentiation and ODE uniqueness. Its off-domain extension need not preserve positivity.
+- [FullRank](formal/SymmetryOrderLaw/FullRank.lean) 验证满秩试验稠密，并单独处理标量输入。Positive definite trials are dense, and scalar inputs are automatic.
+- [ActualBranches](formal/SymmetryOrderLaw/ActualBranches.lean) 处理任意比较时刻。The positive branch at the chosen time is the normalized spectral block. A zero-weight outcome requires no canonical conditional interpretation.
+- [Plane](formal/SymmetryOrderLaw/Plane.lean) 在整族实平面信号上检验与主定理相同的 `HistoryData`。It verifies the entire family of eligible planar signal histories, including the mixing rule and derivative uniqueness.
+
+## 紧凸集上的中间定理 · Compact intermediate theorem
+
+[紧凸定理 `law_from_minimum`](formal/SymmetryOrderLaw/Recovery.lean) 从紧凸密度矩阵集、稠密试验、同一线性方程的完整历史和平均态幂迹配对推出全部谱重数相同及称序和相同。`LowTrials K D` 要求每个试验输入对任意数学态的重叠都可由某张集内态达到或改进，等价于最低本征值可在紧集上达到。若取闭包，所恢复的分支属于闭包，精确可用性须另证。
+
+The compact result `law_from_minimum` proves preservation of every eigenvalue multiplicity and of the sum. Its assumptions specify a compact convex set of density matrices, dense trials, complete histories with the same linear equation and trace moment matching for the averages. For each trial the overlap with any mathematical state must be matched or improved by some state in the compact set. If the set is a closure the recovered branches are in the closure.
 
 The [opposite witness](formal/SymmetryOrderLaw/Witness.lean) proves `minimum_unavailable` and `strict_twirl_gain` for the two-dimensional signal. Both statements use actual matrices. 反例使用两项幺正共轭的等权平均，并严格证明称序和上升。
 

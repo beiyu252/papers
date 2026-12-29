@@ -47,12 +47,11 @@ theorem spectral_mixture (ha : A.IsHermitian) :
   (normal_expansion ha).trans (Finset.sum_congr rfl (fun b hb => by rw [block_weight ha hb]))
 
 /-- Reconstruct the input from two actual states at the original probabilities. -/
-theorem binary_pair (hv : Convex ℝ K) (ha : A.IsHermitian) (hs : State A)
+theorem binary_complement (hv : Convex ℝ K) (ha : A.IsHermitian) (hs : State A)
     (layers : ∀ b ∈ levels ha, normalized ha b ∈ K)
     {a : ℝ} (ha' : a ∈ levels ha) (hp : reading (block ha a) A < 1) :
     let r := reading (block ha a) A
-    ∃ Y ∈ K, ∃ N ∈ K, reading (block ha a) Y = 1 ∧ reading (block ha a) N = 0 ∧
-      A = r • Y + (1-r) • N := by
+    ∃ N ∈ K, reading (block ha a) N = 0 ∧ A = r • normalized ha a + (1-r) • N := by
   let p := fun b => reading (block ha b) A
   let s := (levels ha).erase a
   let q := 1 - p a
@@ -70,8 +69,7 @@ theorem binary_pair (hv : Convex ℝ K) (ha : A.IsHermitian) (hs : State A)
       exact div_nonneg (block_nonneg ha b hs) hq.le
     · rw [← Finset.sum_div, he, div_self hq.ne']
     · exact fun b hb => layers _ (Finset.mem_of_mem_erase hb)
-  refine ⟨normalized ha a,layers a ha',N,hn,?_,?_,?_⟩
-  · rw [block_read ha ha', if_pos rfl]
+  refine ⟨N,hn,?_,?_⟩
   · unfold N
     rw [read_sum_right]
     apply Finset.sum_eq_zero
@@ -87,6 +85,17 @@ theorem binary_pair (hv : Convex ℝ K) (ha : A.IsHermitian) (hs : State A)
     apply Finset.sum_congr rfl
     intro b _
     rw [smul_smul, mul_div_cancel₀ _ hq.ne']
+
+theorem binary_pair (hv : Convex ℝ K) (ha : A.IsHermitian) (hs : State A)
+    (layers : ∀ b ∈ levels ha, normalized ha b ∈ K)
+    {a : ℝ} (ha' : a ∈ levels ha) (hp : reading (block ha a) A < 1) :
+    let r := reading (block ha a) A
+    ∃ Y ∈ K, ∃ N ∈ K, reading (block ha a) Y = 1 ∧ reading (block ha a) N = 0 ∧
+      A = r • Y + (1-r) • N := by
+  obtain ⟨N,hn,pn,e⟩ := binary_complement hv ha hs layers ha' hp
+  have py : reading (block ha a) (normalized ha a) = 1 := by
+    rw [block_read ha ha', if_pos rfl]
+  exact ⟨normalized ha a,layers a ha',N,hn,py,pn,e⟩
 
 /-- The same equation on the whole real time axis through each slice in K. -/
 def CompleteOn (L : Mat d →ₗ[ℝ] Mat d) (K : Set (Mat d)) : Prop :=

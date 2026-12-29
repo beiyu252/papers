@@ -7,3 +7,5 @@ import SymmetryOrderLaw.Witness
 import SymmetryOrderLaw.Equivalence
 import SymmetryOrderLaw.Approximation
 import SymmetryOrderLaw.Rigidity
+import SymmetryOrderLaw.ActualBranches
+import SymmetryOrderLaw.Plane
