@@ -1,0 +1,965 @@
+Independent exact network calculations
+  involution = 384
+  wired split = 96
+  device load = 96
+  visibility = 96
+  exact remainder = 96
+  readout bound = 96
+  sheared work = 96
+  elastic estimate = 96
+  nonzero arm = 192
+  Kraus sum = 192
+  sharp reflection = 108
+  sharp unitary = 324
+  Hellinger distance = 36
+  pointer equality = 108
+  merged pointer = 36
+  blind terminal mass = 24
+  blind terminal phase = 24
+  fading separation = 24
+  tail eigenvector = 2
+  site normal = 36
+  site shear = 36
+  fluctuations = 36
+  moving score = 36
+  two finite gauges = 17
+  causal jump = 375
+  reachable set = 184
+  ordering a layer = 96
+  reverse trace = 7
+  mixed Einstein tensor = 16
+  matter divergence = 4
+  radial equation = 1
+  first integral = 1
+  current divergence = 1
+  local phase = 1
+  scalar defect = 1
+  population primitive = 1
+  two ends = 1
+  local count reconstruction = 143
+  radial dominant pressure = 143
+  carrier tail = 4
+  radial pressure = 1
+  transverse difference = 1
+  transverse average = 1
+  two arms = 1
+  phase derivative = 1
+  current feedback = 1
+  two histories = 2
+  symmetric initial mark = 2
+  signed reading = 1
+  positive port = 24
+  other port = 24
+  restricted normal equation = 108
+  two-vector loss = 36
+  ray overlap = 36
+  recovery interval = 36
+  relative bounds = 108
+  finite ratio = 108
+  anisotropic reading = 108
+  even optimum = 8
+  even feasibility = 232
+  residual maximum = 696
+  residual minimum = 232
+  source program = 1
+  geometric impostor = 1
+  force norm = 1
+  torque = 1
+  straight characteristic = 2
+  exact differential = 1
+  normal work = 1
+  shear work = 1
+  absolute zero = 1
+  needle bias = 1
+  fixed endpoint = 1
+  same normal calibration = 1
+  directional cofactors = 1
+  isotropic specialization = 1
+  work versus dynamics = 162
+  source floor = 162
+  matched trace = 2
+Positive checks 5374 in 79 groups
+  rejected / record erasure = 30
+  rejected / elastic superluminality = 24
+  rejected / endpoint topology = 24
+  rejected / nontrivial gate = 1
+  rejected / mean for second moment = 36
+  rejected / site number gauge = 17
+  rejected / overlap without order = 7
+  rejected / equal late data imply equal past = 1
+  rejected / forget sign = 132
+  rejected / finite cut as full volume = 4
+  rejected / remove shear term = 1
+  rejected / amplified response = 5
+  rejected / missing interface = 26
+  rejected / forget geometric reflection = 4
+  rejected / wrong channel = 1
+  rejected / move an endpoint = 1
+  rejected / bias not read = 1
+  rejected / drop the shear = 144
+  rejected / volume only = 1
+Negative checks 460 in 19 groups
+FINITE NETWORK TESTS PASSED
+Checked 745 named theorems in 42 network modules.
+Checked 595 named theorems in 13 controller modules.
+Compiling ClosedChannel.lean with warnings as errors.
+Verified 117 prior axiom reports.
+Compiling SpatialLimit.lean with warnings as errors.
+Verified 126 prior axiom reports.
+Compiling Propagation.lean with warnings as errors.
+Verified 134 prior axiom reports.
+Compiling Controller.lean with warnings as errors.
+Verified 46 prior axiom reports.
+Compiling Reach.lean with warnings as errors.
+Verified 53 prior axiom reports.
+Compiling ClockChain.lean with warnings as errors.
+Verified 34 prior axiom reports.
+Compiling ClockGravity.lean with warnings as errors.
+Verified 37 prior axiom reports.
+Compiling QuantumRecord.lean with warnings as errors.
+Verified 60 prior axiom reports.
+Compiling ClockBranch.lean with warnings as errors.
+Verified 74 prior axiom reports.
+Compiling ClockAxes.lean with warnings as errors.
+Verified 64 prior axiom reports.
+Compiling CausalClock.lean with warnings as errors.
+Verified 62 prior axiom reports.
+Compiling OpticalChain.lean with warnings as errors.
+Verified 16 prior axiom reports.
+Compiling Capture.lean with warnings as errors.
+Verified 25 prior axiom reports.
+Compiling MatchedDrive.lean with warnings as errors.
+Verified 41 prior axiom reports.
+Compiling Throat.lean with warnings as errors.
+Verified 65 prior axiom reports.
+Compiling UniformTube.lean with warnings as errors.
+Verified 18 prior axiom reports.
+Compiling PointerMeter.lean with warnings as errors.
+'SymmetryOrder.Controller.Pointer.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.fringe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.sa_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.sum_ave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.sum_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Meter.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Sharp.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.coarser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Law.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Log.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Log.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Log.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Log.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Trials.from_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 39 named theorems have individual axiom reports.
+Compiling ElasticClock.lean with warnings as errors.
+'SymmetryOrder.Controller.Elastic.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.modulus_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.exists_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.local_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Certificate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Certificate.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 20 named theorems have individual axiom reports.
+Compiling ClockNetwork.lean with warnings as errors.
+'SymmetryOrder.Controller.Network.Layout.finite_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.Reach.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.Reach.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.Reach.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.finite_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.finite_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.delay_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layout.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Local.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Local.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layer.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layer.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Layer.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.brief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.spans_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.span_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.span_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.sees_rev' depends on axioms: [propext, Quot.sound]
+'SymmetryOrder.Controller.Network.Layer.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.finite_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.two_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.regular_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.eventual_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.stable_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.across_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.full_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.full_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Array.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 64 named theorems have individual axiom reports.
+Compiling BlindClock.lean with warnings as errors.
+'SymmetryOrder.Controller.Pointer.Endpoint.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.continuous_ctl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.continuous_clk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.unsettled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.no_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Pointer.Endpoint.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 35 named theorems have individual axiom reports.
+Compiling NetworkEnergy.lean with warnings as errors.
+'SymmetryOrder.Controller.Network.Resolution.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Resolution.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Resolution.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.iff_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Port.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.transmit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.exact_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.source_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Decoder.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.same_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Network.Field.finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 46 named theorems have individual axiom reports.
+Compiling CausalCylinder.lean with warnings as errors.
+'SymmetryOrder.Controller.Cylinder.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.captures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.gradients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.belongs' does not depend on any axioms
+'SymmetryOrder.Controller.Cylinder.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.redshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.flight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Cylinder.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 34 named theorems have individual axiom reports.
+Compiling LatticePair.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.finite_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.product_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.length_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.inD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.exists_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.no_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.local_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.local_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.tail_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 41 named theorems have individual axiom reports.
+Compiling LatticePulse.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.projection_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.projection_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.transmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.binary_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.duration_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.drive_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.drive_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.no_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.exact_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 22 named theorems have individual axiom reports.
+Compiling CylinderArray.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.redshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.run_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.continuous_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 13 named theorems have individual axiom reports.
+Compiling FarNoise.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.unity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.resolved_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.dark_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.price_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.standby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.price_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.flash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.later' depends on axioms: [propext, Quot.sound]
+'SymmetryOrder.Controller.Lattice.further' depends on axioms: [propext, Quot.sound]
+'SymmetryOrder.Controller.Lattice.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.intense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.each_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.flash_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.nonuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 27 named theorems have individual axiom reports.
+Compiling ClockMaterial.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Sample.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Sample.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Sample.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Sample.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Sample.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 named theorems have individual axiom reports.
+Compiling LapseBounds.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.factor_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.ruler_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.moderate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.cost_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.boot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.accelerating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 26 named theorems have individual axiom reports.
+Compiling MaterialLaw.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.distance_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.stream_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.stream_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.stream_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.gravitational' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 15 named theorems have individual axiom reports.
+Compiling ClockRouting.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.Timeline.C_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Wiring.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Wiring.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Wiring.use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Installation.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 named theorems have individual axiom reports.
+Compiling PlaneFlow.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.Plane.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.localPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.existsPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Plane.globalPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling RadialFlow.lean with warnings as errors.
+'SymmetryOrder.Controller.Material.Radial.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Radial.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Radial.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Radial.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Radial.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Radial.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Profile.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.exists_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.continuous_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.changing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 17 named theorems have individual axiom reports.
+Compiling TubeExperiment.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.Tube.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.mean_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.distributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.same_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Material.Timeline.any_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 21 named theorems have individual axiom reports.
+Compiling ForceStandard.lean with warnings as errors.
+'SymmetryOrder.Controller.Force.Needle.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.unit_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Standard.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 16 named theorems have individual axiom reports.
+Compiling StrokeWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Force.Stroke.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Stroke.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.positive_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.anisotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.same_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Needle.reference_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 15 named theorems have individual axiom reports.
+Compiling ForceReading.lean with warnings as errors.
+'SymmetryOrder.Controller.Force.Assay.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Assay.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Assay.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Qubit.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Qubit.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Qubit.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Qubit.calibrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Trial.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Trial.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 named theorems have individual axiom reports.
+Compiling FieldWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Force.Optics.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Optics.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Optics.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Optics.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Optics.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Optics.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Plate.instrument' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling DirectionalWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Force.Dynamic.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Force.Dynamic.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling StrainClosure.lean with warnings as errors.
+'SymmetryOrder.Controller.Elastic.Edge.zero_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Edge.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Edge.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Edge.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Edge.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.sonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 13 named theorems have individual axiom reports.
+Compiling StressField.lean with warnings as errors.
+'SymmetryOrder.Controller.Elastic.Response.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Response.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Response.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Response.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Response.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Response.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Medium.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling Unmarked.lean with warnings as errors.
+'SymmetryOrder.Controller.Elastic.Machine.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.strength_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Elastic.Machine.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 named theorems have individual axiom reports.
+Compiling SealedSystem.lean with warnings as errors.
+'SymmetryOrder.Controller.Lattice.Tube.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Lattice.Tube.instrument' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 named theorems have individual axiom reports.
+Compiling MovingTube.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.mark_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.id_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.diminishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Matter.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Matter.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Matter.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 15 named theorems have individual axiom reports.
+Compiling SmoothLoss.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Path.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.local_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Path.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.modest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.end_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.smooth_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 named theorems have individual axiom reports.
+Compiling HarmonicServo.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Port.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Drive.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Pair.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 17 named theorems have individual axiom reports.
+Compiling LineField.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.resting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Meridian.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.time_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.LineField.local_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 16 named theorems have individual axiom reports.
+Compiling Carriers.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Carriers.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.transport_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.no_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Carriers.all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling DriftingArray.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Rods.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rods.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rods.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rods.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rods.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Rig.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling HybridHistory.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Hybrid.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.operation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling MirrorSignal.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Hybrid.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.at_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling PhaseField.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Instrument.stamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.assay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 named theorems have individual axiom reports.
+Compiling TwoHistories.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Instrument.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.rests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling SelfConsistent.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Instrument.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling JointMirror.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Hybrid.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Family.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling HybridEnergy.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Meter.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Survey.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Survey.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Hybrid.Survey.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling HybridTest.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Instrument.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.setting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.same_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling HybridWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Reading.spread_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Reading.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Instrument.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 named theorems have individual axiom reports.
+Compiling FiniteClock.lean with warnings as errors.
+'SymmetryOrder.Controller.Moving.Population.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.no_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Moving.Population.coexist' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.

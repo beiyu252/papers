@@ -1,0 +1,590 @@
+Independent exact calibration calculations
+  torus tensor with lapse = 16
+  redundant balance check = 1
+  directional virtual stroke = 1
+  loaded torus equations = 16
+  pressure from both rulers = 1
+  dominant matter = 30
+  positive volume = 30
+  integrated normal products = 1
+  same first data = 8
+  proper load rate = 1
+  proper work-square rate = 1
+  normal cancellation = 1
+  work cancellation = 1
+  initial expansion = 1
+  isotropic density = 1
+  isotropic pressure = 1
+  power exponent = 1
+  initial work slope = 1
+  expansion signs = 3
+  static three-sphere = 16
+  sphere volume = 1
+  sphere work = 1
+  virtual pressure on sphere = 1
+  flat vacuum = 16
+  off-diagonal graph tensor = 16
+  graph connection = 4
+  tilt spatial volume = 1
+  future unit normal = 1
+  spatial unit tangent = 1
+  orthogonality = 1
+  normal curvature rate = 1
+  tilted energy density = 1
+  timelike contraction = 1
+  period moment = 1
+  spinor phase = 1
+  two-spinor determinant = 1
+  canonical comparison = 1
+  common projectivity = 150
+  orientation = 150
+  bright and dark = 75
+  private sign = 75
+  closing comparison = 4
+  standard separation = 4
+  one full turn = 4
+  joint gain = 27
+  stationary gain = 243
+  marked fraction = 27
+  marked load = 27
+  scale partition = 108
+  pure needle = 48
+  quantum ratio = 12
+  doubling error = 108
+  two load calibration = 7
+  doubling selection = 7
+  weighted travel cone = 126
+  start weights = 12
+  finite propagation of tails = 120
+  receiver loss bound = 360
+  bounded-time escape = 46
+  normalized moving point = 46
+  endpoint variation = 1
+Positive checks 1969 in 61 groups
+  rejected / omit pressure = 29
+  rejected / drop anisotropy = 1
+  rejected / replace work by matter = 1
+  rejected / reparametrize without lapse = 1
+  rejected / single first-data slope = 1
+  rejected / ignore tilt = 1
+  rejected / common scale missing = 1
+  rejected / stationary standards = 2
+  rejected / double turn without gate = 4
+  rejected / private component ignored = 24
+  rejected / symmetry alone = 72
+  rejected / biased needle = 54
+  rejected / transport to remote flash = 54
+  rejected / replace tightness by normalization = 46
+  rejected / move endpoint = 1
+Negative checks 292 in 15 groups
+FINITE CALIBRATION TESTS PASSED
+Checked 313 named theorems in 39 calibration modules.
+Checked 595 named theorems in 13 controller modules.
+Checked 745 named theorems in 42 network modules.
+Compiling ClosedChannel.lean with warnings as errors.
+Verified 117 prior axiom reports.
+Compiling SpatialLimit.lean with warnings as errors.
+Verified 126 prior axiom reports.
+Compiling Propagation.lean with warnings as errors.
+Verified 134 prior axiom reports.
+Compiling Controller.lean with warnings as errors.
+Verified 46 prior axiom reports.
+Compiling Reach.lean with warnings as errors.
+Verified 53 prior axiom reports.
+Compiling ClockChain.lean with warnings as errors.
+Verified 34 prior axiom reports.
+Compiling ClockGravity.lean with warnings as errors.
+Verified 37 prior axiom reports.
+Compiling QuantumRecord.lean with warnings as errors.
+Verified 60 prior axiom reports.
+Compiling ClockBranch.lean with warnings as errors.
+Verified 74 prior axiom reports.
+Compiling ClockAxes.lean with warnings as errors.
+Verified 64 prior axiom reports.
+Compiling CausalClock.lean with warnings as errors.
+Verified 62 prior axiom reports.
+Compiling OpticalChain.lean with warnings as errors.
+Verified 16 prior axiom reports.
+Compiling Capture.lean with warnings as errors.
+Verified 25 prior axiom reports.
+Compiling MatchedDrive.lean with warnings as errors.
+Verified 41 prior axiom reports.
+Compiling Throat.lean with warnings as errors.
+Verified 65 prior axiom reports.
+Compiling UniformTube.lean with warnings as errors.
+Verified 18 prior axiom reports.
+Compiling PointerMeter.lean with warnings as errors.
+Verified 39 prior axiom reports.
+Compiling ElasticClock.lean with warnings as errors.
+Verified 20 prior axiom reports.
+Compiling ClockNetwork.lean with warnings as errors.
+Verified 64 prior axiom reports.
+Compiling BlindClock.lean with warnings as errors.
+Verified 35 prior axiom reports.
+Compiling NetworkEnergy.lean with warnings as errors.
+Verified 46 prior axiom reports.
+Compiling CausalCylinder.lean with warnings as errors.
+Verified 34 prior axiom reports.
+Compiling LatticePair.lean with warnings as errors.
+Verified 41 prior axiom reports.
+Compiling LatticePulse.lean with warnings as errors.
+Verified 22 prior axiom reports.
+Compiling CylinderArray.lean with warnings as errors.
+Verified 13 prior axiom reports.
+Compiling FarNoise.lean with warnings as errors.
+Verified 27 prior axiom reports.
+Compiling ClockMaterial.lean with warnings as errors.
+Verified 11 prior axiom reports.
+Compiling LapseBounds.lean with warnings as errors.
+Verified 26 prior axiom reports.
+Compiling MaterialLaw.lean with warnings as errors.
+Verified 15 prior axiom reports.
+Compiling ClockRouting.lean with warnings as errors.
+Verified 18 prior axiom reports.
+Compiling PlaneFlow.lean with warnings as errors.
+Verified 10 prior axiom reports.
+Compiling RadialFlow.lean with warnings as errors.
+Verified 17 prior axiom reports.
+Compiling TubeExperiment.lean with warnings as errors.
+Verified 21 prior axiom reports.
+Compiling ForceStandard.lean with warnings as errors.
+Verified 16 prior axiom reports.
+Compiling StrokeWork.lean with warnings as errors.
+Verified 15 prior axiom reports.
+Compiling ForceReading.lean with warnings as errors.
+Verified 11 prior axiom reports.
+Compiling FieldWork.lean with warnings as errors.
+Verified 12 prior axiom reports.
+Compiling DirectionalWork.lean with warnings as errors.
+Verified 8 prior axiom reports.
+Compiling StrainClosure.lean with warnings as errors.
+Verified 13 prior axiom reports.
+Compiling StressField.lean with warnings as errors.
+Verified 12 prior axiom reports.
+Compiling Unmarked.lean with warnings as errors.
+Verified 11 prior axiom reports.
+Compiling SealedSystem.lean with warnings as errors.
+Verified 6 prior axiom reports.
+Compiling MovingTube.lean with warnings as errors.
+Verified 15 prior axiom reports.
+Compiling SmoothLoss.lean with warnings as errors.
+Verified 18 prior axiom reports.
+Compiling HarmonicServo.lean with warnings as errors.
+Verified 17 prior axiom reports.
+Compiling LineField.lean with warnings as errors.
+Verified 16 prior axiom reports.
+Compiling Carriers.lean with warnings as errors.
+Verified 12 prior axiom reports.
+Compiling DriftingArray.lean with warnings as errors.
+Verified 12 prior axiom reports.
+Compiling HybridHistory.lean with warnings as errors.
+Verified 12 prior axiom reports.
+Compiling MirrorSignal.lean with warnings as errors.
+Verified 10 prior axiom reports.
+Compiling PhaseField.lean with warnings as errors.
+Verified 6 prior axiom reports.
+Compiling TwoHistories.lean with warnings as errors.
+Verified 8 prior axiom reports.
+Compiling SelfConsistent.lean with warnings as errors.
+Verified 8 prior axiom reports.
+Compiling JointMirror.lean with warnings as errors.
+Verified 10 prior axiom reports.
+Compiling HybridEnergy.lean with warnings as errors.
+Verified 10 prior axiom reports.
+Compiling HybridTest.lean with warnings as errors.
+Verified 8 prior axiom reports.
+Compiling HybridWork.lean with warnings as errors.
+Verified 11 prior axiom reports.
+Compiling FiniteClock.lean with warnings as errors.
+Verified 9 prior axiom reports.
+Compiling PhaseChord.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.local_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 11 named theorems have individual axiom reports.
+Compiling ChordDetector.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.antisymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Reference.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 14 named theorems have individual axiom reports.
+Compiling ReferenceMotion.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.first_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.second_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.local_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling ClosingClocks.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Closing.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.operates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.approaching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.closer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closing.instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling WeightedMarker.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.PairSource.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.PairSource.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ClockCode.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.same_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling DoublingTest.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Scale.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Scale.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.
+Compiling ClockTerminal.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Trial.receives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 named theorems have individual axiom reports.
+Compiling SectionWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Patch.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ClockEnergy.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Trial.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.spectroscopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.transports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.change_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ClockRulers.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Frame.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 named theorems have individual axiom reports.
+Compiling ClockBulk.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Patch.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.exists_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Patch.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling BulkLaw.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Standards.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Standards.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Frame.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 named theorems have individual axiom reports.
+Compiling VirtualPressure.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Trial.line_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.standardizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.line_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.pressure_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.trial_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 named theorems have individual axiom reports.
+Compiling PowerFlow.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Expansion.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.accel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 13 named theorems have individual axiom reports.
+Compiling RoundCell.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.match_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ClosedStandards.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Closed.volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Closed.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ExpansionWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Round.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.mechanical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Round.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.material' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 named theorems have individual axiom reports.
+Compiling ExpansionSigns.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Expansion.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.common_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.common_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.equal_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.Index.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Expansion.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling DetectorTails.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Sampling.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.exists_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.Detector.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.
+Compiling DetectorTest.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Sampling.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 named theorems have individual axiom reports.
+Compiling CausalScan.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Sampling.atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Sampling.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 named theorems have individual axiom reports.
+Compiling ClockScanner.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Trial.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.at_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.score_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.balance_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling PhysicalReception.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Trial.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Trial.impossible_flash' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 named theorems have individual axiom reports.
+Compiling GraphClock.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tilt.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.slope_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling ProductGravity.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tilt.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 named theorems have individual axiom reports.
+Compiling GraphStrain.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tilt.bending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.differs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.flat_compound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 named theorems have individual axiom reports.
+Compiling GraphLength.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tilt.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 10 named theorems have individual axiom reports.
+Compiling LeafTotals.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tilt.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tilt.compensated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling BiaxialMetric.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Biaxial.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.length_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.slope_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.longitudinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 12 named theorems have individual axiom reports.
+Compiling BiaxialBand.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.elastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.
+Compiling BiaxialField.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.longitudinal_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.sectionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.
+Compiling BiaxialWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.pressure_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.initial_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.still_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.slope_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 9 named theorems have individual axiom reports.
+Compiling BiaxialSigns.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.Mix.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Biaxial.no_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 named theorems have individual axiom reports.
+Compiling DoubleQubit.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Pilot.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 7 named theorems have individual axiom reports.
+Compiling CalibratedWork.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Pilot.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.one_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Pilot.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 5 named theorems have individual axiom reports.
+Compiling FrameTensor.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tensor.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.shearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.gravity' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 named theorems have individual axiom reports.
+Compiling ProductConnection.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tensor.archived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 named theorems have individual axiom reports.
+Compiling TensorReading.lean with warnings as errors.
+'SymmetryOrder.Controller.Calibration.Tensor.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Controller.Calibration.Tensor.fixed_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 4 named theorems have individual axiom reports.
