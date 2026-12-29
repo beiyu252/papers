@@ -1,0 +1,591 @@
+  local: 32
+  composition: 10
+  two-way coupling: 112
+  correlated readout: 22
+  pure dephasing: 34
+  optimal scores: 11
+  closed geometry: 14
+Symbolic checks passed: 7 groups, 235 exact scalar residuals.
+Checked the source inventory of 117 named theorems.
+Compiling ClosedChannel.lean with warnings as errors.
+'SymmetryOrder.ClosedChannel.Evolution.product_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.close_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.applied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.at_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.kick_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.zero_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.exists_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.local_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Evolution.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.resting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.no_linear_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.recorded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.probability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.square_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.no_first_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.initial_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.no_linear_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.complete_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.coeffD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.process_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.sign_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.sign_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.deficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.strict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.blind_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.same_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.altered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.calibrated_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Fringe.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.instrument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Check.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Check.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Check.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Check.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Exposure.Record.full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.end_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.two_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.clock_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Pulse.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.ClosedChannel.Dephasing.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 117 named theorems have individual axiom reports.
+Replaying the supplement and all imported project modules.
+Read 758 project modules, 15532 declarations
+Identical upstream theorems replayed with fresh names: 1
+Kernel replay passed: 15532 declarations (10890 theorem constants)
+Transitive axioms: #[Classical.choice, Quot.sound, propext]
+AUDIT OK
+
+Exposure.branches (7 checked paths)
+  Exposure.branches -> Exposure.instrument -> Exposure.adjoint
+  Exposure.branches -> Exposure.instrument
+  Exposure.branches -> Exposure.instrument -> Exposure.schwarz -> Exposure.residual
+  Exposure.branches -> Exposure.instrument -> Exposure.schwarz
+  Exposure.branches -> Exposure.instrument -> bounded
+  Exposure.branches -> Exposure.instrument -> bounded -> recorded
+  Exposure.branches -> Exposure.instrument -> bounded -> recorded -> single
+
+Exposure.Record.conserved (5 checked paths)
+  Exposure.Record.conserved -> Exposure.Record.shrink -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.conserved -> Exposure.Record.shrink -> Exposure.Record.pass
+  Exposure.Record.conserved -> Exposure.Record.shrink
+  Exposure.Record.conserved -> Exposure.extend
+  Exposure.Record.conserved -> Exposure.vanish
+
+Exposure.Record.unit (9 checked paths)
+  Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both
+  Exposure.Record.unit -> Exposure.Record.conserved -> Exposure.Record.shrink -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both -> Exposure.Check.decompose
+  Exposure.Record.unit -> Exposure.Check.unit
+  Exposure.Record.unit -> Exposure.Record.conserved
+  Exposure.Record.unit -> Exposure.Record.conserved -> Exposure.Record.shrink -> Exposure.Record.pass
+  Exposure.Record.unit -> Exposure.Record.conserved -> Exposure.Record.shrink
+  Exposure.Record.unit -> Exposure.extend
+  Exposure.Record.unit -> Exposure.Record.conserved -> Exposure.vanish
+
+Exposure.Record.transported (9 checked paths)
+  Exposure.Record.transported -> Exposure.Check.both
+  Exposure.Record.transported -> Exposure.Record.shrink -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.transported -> Exposure.Check.both -> Exposure.Check.decompose
+  Exposure.Record.transported -> Exposure.Record.conserved
+  Exposure.Record.transported -> Exposure.Record.expand
+  Exposure.Record.transported -> Exposure.Record.shrink -> Exposure.Record.pass
+  Exposure.Record.transported -> Exposure.Record.shrink
+  Exposure.Record.transported -> Exposure.extend
+  Exposure.Record.transported -> Exposure.vanish
+
+Exposure.Record.past (22 checked paths)
+  Exposure.Record.past -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.past -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both -> Exposure.Check.decompose
+  Exposure.Record.past -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit
+  Exposure.Record.past -> Exposure.Record.bijective
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.conserved
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.expand
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.plus
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.Record.shrink
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported
+  Exposure.Record.past -> Exposure.Record.bijective -> Exposure.Record.unit
+  Exposure.Record.past -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.extend
+  Exposure.Record.past -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.vanish
+  Exposure.Record.past -> scores -> carry -> exists_score
+  Exposure.Record.past -> scores -> recovery
+  Exposure.Record.past -> scores
+  Exposure.Record.past -> scores -> Rate.Test.iff_all
+  Exposure.Record.past -> Rate.Tomography.necessary
+
+Exposure.Record.exact_test (25 checked paths)
+  Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both -> Exposure.Check.decompose
+  Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit
+  Exposure.Record.exact_test -> Exposure.Record.bijective
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.conserved
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.expand
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.plus
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.Record.shrink
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported
+  Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit
+  Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.extend
+  Exposure.Record.exact_test -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.vanish
+  Exposure.Record.exact_test -> scores -> carry -> exists_score
+  Exposure.Record.exact_test -> value -> index
+  Exposure.Record.exact_test -> scores -> recovery
+  Exposure.Record.exact_test -> scores
+  Exposure.Record.exact_test -> value
+  Exposure.Record.exact_test -> scores -> Rate.Test.iff_all
+  Exposure.Record.exact_test -> Rate.Tomography.necessary
+  Exposure.Record.exact_test -> value -> Reaction.Joint.formulas
+
+Exposure.Record.full_chain (36 checked paths)
+  Exposure.Record.full_chain -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass -> Exposure.Check.contraction
+  Exposure.Record.full_chain -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both -> Exposure.Check.decompose
+  Exposure.Record.full_chain -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit
+  Exposure.Record.full_chain -> Exposure.Record.bijective
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.conserved
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap
+  Exposure.Record.full_chain -> Exposure.Record.exact_test
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.expand
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.plus
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.Record.shrink
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported
+  Exposure.Record.full_chain -> Exposure.Record.bijective -> Exposure.Record.unit
+  Exposure.Record.full_chain -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.extend
+  Exposure.Record.full_chain -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.vanish
+  Exposure.Record.full_chain -> Exposure.Record.exact_test -> scores -> carry -> exists_score
+  Exposure.Record.full_chain -> value -> index
+  Exposure.Record.full_chain -> receive -> local_value
+  Exposure.Record.full_chain -> receive
+  Exposure.Record.full_chain -> Exposure.Record.exact_test -> scores -> recovery
+  Exposure.Record.full_chain -> Exposure.Record.exact_test -> scores
+  Exposure.Record.full_chain -> value
+  Exposure.Record.full_chain -> Exposure.Record.exact_test -> scores -> Rate.Test.iff_all
+  Exposure.Record.full_chain -> Exposure.Record.exact_test -> Rate.Tomography.necessary
+  Exposure.Record.full_chain -> value -> Reaction.Joint.formulas
+  Exposure.Record.full_chain -> Rate.Tomography.signal
+  Exposure.Record.full_chain -> receive -> local_value -> Reaction.Joint.transfer
+  Exposure.Record.full_chain -> receive -> local_value -> Reaction.Coherent.expect
+  Exposure.Record.full_chain -> Intrinsic.Operator.mass_nn
+  Exposure.Record.full_chain -> receive -> Intrinsic.scan
+  Exposure.Record.full_chain -> Intrinsic.Operator.Geometry.static
+  Exposure.Record.full_chain -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid -> Intrinsic.Operator.Geometry.stopped
+  Exposure.Record.full_chain -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid
+
+Pulse.two_way (18 checked paths)
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.adjoint
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.schwarz -> Exposure.residual
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.schwarz
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.nested -> Pulse.add
+  Pulse.two_way -> Pulse.readout -> Pulse.end_gate
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.nested
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.normalized
+  Pulse.two_way -> Pulse.readout
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.normalized -> Pulse.reverse
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.two
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded -> recorded
+  Pulse.two_way -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded -> recorded -> single
+  Pulse.two_way -> Reaction.Kick.recoil
+  Pulse.two_way -> Reaction.Kick.source_to_geometry
+
+Pulse.run (44 checked paths)
+  Pulse.run -> Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass -> Exposure.Check.contraction
+  Pulse.run -> Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit -> Exposure.Check.both -> Exposure.Check.decompose
+  Pulse.run -> Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit -> Exposure.Check.unit
+  Pulse.run -> Exposure.Record.exact_test -> Exposure.Record.bijective
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.conserved
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap
+  Pulse.run -> Exposure.Record.exact_test
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.expand
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.pull._proof_4 -> Exposure.Record.pass
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.plus
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.Record.shrink
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported
+  Pulse.run -> Exposure.Record.exact_test -> Exposure.Record.bijective -> Exposure.Record.unit
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.adjoint
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.extend
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.schwarz -> Exposure.residual
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> Exposure.schwarz
+  Pulse.run -> Exposure.Record.pull -> Exposure.Record.conserved -> Exposure.vanish
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.nested -> Pulse.add
+  Pulse.run -> Pulse.clock_test
+  Pulse.run -> Pulse.clock_test -> Pulse.early
+  Pulse.run -> Pulse.clock_test -> Pulse.readout -> Pulse.end_gate
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.nested
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.normalized
+  Pulse.run -> Pulse.clock_test -> Pulse.readout
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.normalized -> Pulse.reverse
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Pulse.two
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded
+  Pulse.run -> Exposure.Record.exact_test -> scores -> carry -> exists_score
+  Pulse.run -> Exposure.Record.exact_test -> value -> index
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded -> recorded
+  Pulse.run -> Exposure.Record.exact_test -> scores -> recovery
+  Pulse.run -> Exposure.Record.exact_test -> scores
+  Pulse.run -> Pulse.coupled -> Pulse.timed -> Pulse.timed._proof_1 -> Pulse.finite -> Exposure.branches -> Exposure.instrument -> bounded -> recorded -> single
+  Pulse.run -> Exposure.Record.exact_test -> value
+  Pulse.run -> Exposure.Record.exact_test -> scores -> Rate.Test.iff_all
+  Pulse.run -> Exposure.Record.exact_test -> Rate.Tomography.necessary
+  Pulse.run -> Exposure.Record.exact_test -> value -> Reaction.Joint.formulas
+
+criterion (21 checked paths)
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.applied
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.at_probe
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit -> Evolution.close_unit
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes -> Evolution.kick_slope
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.plus
+  criterion -> Evolution.product
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit -> Evolution.product_unit
+  criterion -> Evolution.product -> Evolution.segment
+  criterion -> quadratic -> Evolution.slope
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit
+  criterion -> quadratic -> square_change -> Evolution.unital
+  criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes
+  criterion -> Evolution.product -> Evolution.zero_change
+  criterion -> no_linear_noise
+  criterion -> quadratic
+  criterion -> no_linear_noise -> resting
+  criterion -> quadratic -> square_change
+
+speed (3 checked paths)
+  speed -> bounded
+  speed -> bounded -> recorded
+  speed -> bounded -> recorded -> single
+
+probability_iff (5 checked paths)
+  probability_iff -> Evolution.slope -> Evolution.at_probe -> Evolution.applied
+  probability_iff -> Evolution.slope -> Evolution.at_probe
+  probability_iff -> Evolution.unital -> Evolution.segment
+  probability_iff -> Evolution.slope
+  probability_iff -> Evolution.unital
+
+complete_test (34 checked paths)
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.applied
+  complete_test -> Evolution.pull -> Evolution.unital -> Evolution.at_probe
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.backward
+  complete_test -> Evolution.information -> Evolution.bijective
+  complete_test -> Evolution.information -> Evolution.bijective -> Evolution.unit -> Evolution.close_unit
+  complete_test -> Evolution.information
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes -> Evolution.kick_slope
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.plus
+  complete_test -> Evolution.pull -> Evolution.product
+  complete_test -> Evolution.information -> Evolution.bijective -> Evolution.unit -> Evolution.product_unit
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.segment
+  complete_test -> probability_iff -> Evolution.slope
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square
+  complete_test -> Evolution.information -> Evolution.bijective -> Evolution.unit
+  complete_test -> Evolution.pull -> Evolution.unital
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes
+  complete_test -> Evolution.pull -> Evolution.product -> Evolution.zero_change
+  complete_test -> Evolution.information -> scores -> carry -> exists_score
+  complete_test -> Evolution.information -> value -> index
+  complete_test -> no_linear_term -> initial_center
+  complete_test -> no_linear_term -> no_first_square
+  complete_test -> no_linear_term
+  complete_test -> probability_iff
+  complete_test -> no_linear_term -> recorded
+  complete_test -> Evolution.information -> scores -> recovery
+  complete_test -> no_linear_term -> initial_center -> resting
+  complete_test -> Evolution.information -> scores
+  complete_test -> no_linear_term -> recorded -> single
+  complete_test -> Evolution.information -> value
+  complete_test -> Evolution.information -> scores -> Rate.Test.iff_all
+  complete_test -> Evolution.information -> Rate.Tomography.necessary
+  complete_test -> Evolution.information -> value -> Reaction.Joint.formulas
+
+Evolution.stationary (38 checked paths)
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.applied
+  Evolution.stationary -> Evolution.pull -> Evolution.unital -> Evolution.at_probe
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.backward
+  Evolution.stationary -> Evolution.measured -> Evolution.bijective
+  Evolution.stationary -> Evolution.measured -> Evolution.bijective -> Evolution.unit -> Evolution.close_unit
+  Evolution.stationary -> Evolution.measured -> Evolution.information
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes -> Evolution.kick_slope
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz
+  Evolution.stationary -> Evolution.measured
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.plus
+  Evolution.stationary -> Evolution.pull -> Evolution.product
+  Evolution.stationary -> Evolution.measured -> Evolution.bijective -> Evolution.unit -> Evolution.product_unit
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.segment
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes -> Evolution.kick_slope -> Evolution.slope
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square
+  Evolution.stationary -> Evolution.measured -> Evolution.bijective -> Evolution.unit
+  Evolution.stationary -> Evolution.pull -> Evolution.unital
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes
+  Evolution.stationary -> Evolution.pull -> Evolution.product -> Evolution.zero_change
+  Evolution.stationary -> Evolution.measured -> Evolution.information -> scores -> carry -> exists_score
+  Evolution.stationary -> Evolution.measured -> value -> index
+  Evolution.stationary -> Evolution.measured -> receive -> local_value
+  Evolution.stationary -> Evolution.measured -> receive
+  Evolution.stationary -> Evolution.measured -> Evolution.information -> scores -> recovery
+  Evolution.stationary -> Evolution.measured -> Evolution.information -> scores
+  Evolution.stationary -> Evolution.measured -> value
+  Evolution.stationary -> Evolution.measured -> Evolution.information -> scores -> Rate.Test.iff_all
+  Evolution.stationary -> Evolution.measured -> Evolution.information -> Rate.Tomography.necessary
+  Evolution.stationary -> Evolution.measured -> value -> Reaction.Joint.formulas
+  Evolution.stationary -> Evolution.measured -> Rate.Tomography.signal
+  Evolution.stationary -> Evolution.measured -> receive -> local_value -> Reaction.Joint.transfer
+  Evolution.stationary -> Evolution.measured -> receive -> local_value -> Reaction.Coherent.expect
+  Evolution.stationary -> Evolution.measured -> Intrinsic.Operator.mass_nn
+  Evolution.stationary -> Evolution.measured -> receive -> Intrinsic.scan
+  Evolution.stationary -> Intrinsic.Operator.Geometry.static
+  Evolution.stationary -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid -> Intrinsic.Operator.Geometry.stopped
+  Evolution.stationary -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid
+
+Dephasing.impossible (52 checked paths)
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_4 -> Dephasing.adjoint
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate -> Dephasing.coeffD
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double
+  Dephasing.impossible -> Dephasing.failure
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double -> Dephasing.involution
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise -> Dephasing.kraus
+  Dephasing.impossible -> Dephasing.normalized
+  Dephasing.impossible -> Dephasing.process -> Dephasing.process._proof_3 -> Dephasing.present
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate
+  Dephasing.impossible -> Dephasing.normalized -> Dephasing.unital
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.applied
+  Dephasing.impossible -> probability_iff -> Evolution.slope -> Evolution.at_probe
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit -> Evolution.close_unit
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes -> Evolution.kick_slope
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.plus
+  Dephasing.impossible -> criterion -> Evolution.product
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit -> Evolution.product_unit
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.segment
+  Dephasing.impossible -> probability_iff -> Evolution.slope
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.backward -> Evolution.unit
+  Dephasing.impossible -> probability_iff -> Evolution.unital
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change -> Evolution.leibniz -> Evolution.mixed -> Evolution.square -> Evolution.vanishes
+  Dephasing.impossible -> criterion -> Evolution.product -> Evolution.zero_change
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Check.both
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.pass -> Exposure.Check.contraction
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Check.both -> Exposure.Check.decompose
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.conserved
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.expand
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.pass
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.plus
+  Dephasing.impossible -> Exposure.Record.product
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.Record.shrink
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.pass -> Exposure.extend
+  Dephasing.impossible -> Exposure.Record.product -> Exposure.Record.mixed -> Exposure.Record.diagonal_gap -> Exposure.Record.transported -> Exposure.vanish
+  Dephasing.impossible -> criterion
+  Dephasing.impossible -> criterion -> no_linear_noise
+  Dephasing.impossible -> probability_iff
+  Dephasing.impossible -> criterion -> quadratic
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise -> recorded
+  Dephasing.impossible -> criterion -> no_linear_noise -> resting
+  Dephasing.impossible -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise -> recorded -> single
+  Dephasing.impossible -> criterion -> quadratic -> square_change
+
+Fringe.deficient (23 checked paths)
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_4 -> Dephasing.adjoint
+  Fringe.deficient -> Dephasing.failure -> Dephasing.rate -> Dephasing.coeffD
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double
+  Fringe.deficient -> Dephasing.failure
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double -> Dephasing.involution
+  Fringe.deficient -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise -> Dephasing.kraus
+  Fringe.deficient -> Dephasing.normalized
+  Fringe.deficient -> Dephasing.failure -> Dephasing.process -> Dephasing.process._proof_3 -> Dephasing.present
+  Fringe.deficient -> Dephasing.failure -> Dephasing.rate -> Dephasing.process_noise
+  Fringe.deficient -> Dephasing.failure -> Dephasing.rate
+  Fringe.deficient -> Dephasing.normalized -> Dephasing.unital
+  Fringe.deficient -> Fringe.crossing
+  Fringe.deficient -> Fringe.sign_adj
+  Fringe.deficient -> Fringe.sign_mul
+  Fringe.deficient -> no_linear_term -> initial_center
+  Fringe.deficient -> no_linear_term -> no_first_square
+  Fringe.deficient -> no_linear_noise
+  Fringe.deficient -> no_linear_term
+  Fringe.deficient -> no_linear_term -> recorded
+  Fringe.deficient -> no_linear_noise -> resting
+  Fringe.deficient -> no_linear_term -> recorded -> single
+
+Fringe.output (12 checked paths)
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_4 -> Dephasing.adjoint
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative -> Dephasing.coeffD
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double -> Dephasing.involution
+  Fringe.output -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_3 -> Dephasing.present
+  Fringe.output -> Fringe.action
+  Fringe.output -> Fringe.admissible
+  Fringe.output -> Fringe.duality
+  Fringe.output -> Fringe.device -> Fringe.sign_adj
+  Fringe.output -> Fringe.device -> Fringe.sign_mul
+
+Fringe.injective (13 checked paths)
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_4 -> Dephasing.adjoint
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative -> Dephasing.coeffD
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_9 -> Dephasing.derivative
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_5 -> Dephasing.composition -> Dephasing.double -> Dephasing.involution
+  Fringe.injective -> Fringe.device -> Dephasing.process -> Dephasing.process._proof_3 -> Dephasing.present
+  Fringe.injective -> Evolution.bijective
+  Fringe.injective -> Evolution.bijective -> Evolution.unit -> Evolution.close_unit
+  Fringe.injective -> Evolution.bijective -> Evolution.unit -> Evolution.product_unit
+  Fringe.injective -> Evolution.bijective -> Evolution.unit
+  Fringe.injective -> Fringe.device -> Fringe.sign_adj
+  Fringe.injective -> Fringe.device -> Fringe.sign_mul
+
+Fringe.symmetry (0 checked paths)
+
+Fringe.strict_loss (4 checked paths)
+  Fringe.strict_loss -> Fringe.admissible
+  Fringe.strict_loss -> Fringe.strength
+  Fringe.strict_loss -> Reaction.sum
+  Fringe.strict_loss -> Fringe.strength -> Reaction.mixed
+
+Fringe.motion (2 checked paths)
+  Fringe.motion -> Dephasing.coeffD
+  Fringe.motion -> Reaction.Spectrum.Radius.spinD
+
+Fringe.witness (19 checked paths)
+  Fringe.witness -> Fringe.altered -> Fringe.rate -> Fringe.admissible
+  Fringe.witness -> Fringe.altered
+  Fringe.witness -> Fringe.field -> Fringe.blind_axis
+  Fringe.witness -> Fringe.mismatch -> Fringe.calibrated_again
+  Fringe.witness -> Fringe.energy
+  Fringe.witness -> Fringe.field
+  Fringe.witness -> Fringe.mismatch
+  Fringe.witness -> Fringe.altered -> Fringe.purity
+  Fringe.witness -> Fringe.altered -> Fringe.rate
+  Fringe.witness -> Fringe.same_cost
+  Fringe.witness -> Fringe.source
+  Fringe.witness -> Fringe.altered -> Fringe.rate -> Fringe.strength
+  Fringe.witness -> Reaction.Spectrum.Radius.measured -> Reaction.sum
+  Fringe.witness -> Reaction.Spectrum.Radius.measured -> Reaction.mixed
+  Fringe.witness -> Reaction.Spectrum.Radius.exist
+  Fringe.witness -> Fringe.source -> Reaction.Spectrum.Radius.active
+  Fringe.witness -> Fringe.field -> Reaction.Spectrum.Radius.field
+  Fringe.witness -> Fringe.energy -> Reaction.Spectrum.Radius.calibrated
+  Fringe.witness -> Reaction.Spectrum.Radius.measured
+Excluded from Exposure.Record.conserved: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from Exposure.Record.transported: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from Exposure.Record.past: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from Exposure.Record.exact_test: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from Exposure.Record.full_chain: Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from Pulse.run: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, Reaction.Coherent.Motion.isometry, Reaction.Coherent.Motion.normDeriv, ClosedChannel.Evolution.product, ClosedChannel.Evolution.stationary
+Excluded from complete_test: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated
+Excluded from criterion: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated
+Excluded from Fringe.rate: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated
+Excluded from Fringe.motion: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated
+Proof audit passed: 22 roots, 401 paths (356 local and 45 to the library), 10 groups of 69 exclusions.
+Four audit controls rejected an extra axiom, a missing report, a cut path and a spurious dependence on total mass.
