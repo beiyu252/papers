@@ -14,6 +14,10 @@ lake env lean -DwarningAsError=true --run Audit.lean
 
 The [audit](formal/Audit.lean) replays the compiled project declarations in a fresh kernel environment containing only external dependencies. It rejects project axioms, unsafe or partial declarations, missing roots and transitive axiom dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Counts in the [replay log](REPLAY.txt) include definitions and compiler-generated auxiliary declarations.
 
+第 1.1 版共 33 个模块，源码中有 247 条以 `theorem` 声明的命题。模块文件合计有 492 条记录。两个模块各自生成了等式引理 `SymmetryOrderLaw.reading.eq_1`。核验器检查两份的宇宙参数、类型和证明项都相同，按名称计一次，共 491 个不同声明。50 个指定结论供逐项查阅。
+
+Version 1.1 contains 33 modules and 247 explicit theorem statements. Of 492 module entries, two are copies of the generated equation lemma `SymmetryOrderLaw.reading.eq_1`. The audit checks their universe parameters, types and proof terms for equality before counting the name once. It replays 491 distinct declarations, with 50 named conclusions listed separately.
+
 ## 直接核查主要结论 · Start with the main results
 
 | 形式命题 | 输入和结论 · Assumptions and conclusions |
@@ -21,6 +25,9 @@ The [audit](formal/Audit.lean) replays the compiled project declarations in a fr
 | [`law_from_full_rank`](formal/SymmetryOrderLaw/FullRank.lean) | 完整历史族、导数唯一、一张满秩态、非均匀满秩输入的近似最低重叠和平均配对，推出全部谱重数与称序和不变。Given the history hypotheses, one full-rank state, approximate minimum trials on the nonuniform full-rank states and moment matching, it proves preservation of every spectral multiplicity and of their information sum. |
 | [`actual_spectral_branches`](formal/SymmetryOrderLaw/ActualBranches.lean) | 若实际域还闭合，则得到两条属于原有历史族的条件历史，忽略结果时还原整条原历史，并有导数等式。For a closed actual domain, the two actual histories reconstruct the original trajectory and its derivative. |
 | [`drift_iff_spectrum`](formal/SymmetryOrderLaw/Equivalence.lean) | 对任意有限维可微厄米曲线，逐时刻冻结谱块的零漂移与等谱等价。Vanishing of all frozen spectral drifts at every instant is equivalent to isospectrality. |
+| [`whole_counterexample`](formal/SymmetryOrderLaw/Whole.lean) | 任意非空有限辅助与固定整体换基下，实际域含全部符合整台方程的可微密度矩阵历史。存在满秩整态历史，其最高谱投影无确定条件输入，称序和严格上升。A full-rank history in the joint model lacks determinate branches for its top spectral projection and has a strict gain. The family contains all differentiable state histories obeying the joint equation. |
+| [`correlated_bound`](formal/SymmetryOrderLaw/Evolution.lean) | 给出二时刻正性对任意相关整态的限制。Two positive states at a single offset suffice for the bound in Section 3.8. |
+| [`positive_margin`](formal/SymmetryOrderLaw/Stability.lean) | 指定延迟的正号概率容许 0.02 误差，起点投影概率与两个端点的距离仍严格大于 1/300。An absolute probability error of at most 0.02 leaves both margins strictly larger than 1/300. |
 | [`plane_counterexample`](formal/SymmetryOrderLaw/Plane.lean) | 同一组历史假设下，实椭圆模型有全程正定、非等谱、称序和严格增加的历史。The ellipse satisfies the same history assumptions and exhibits a full-rank trajectory with a strict increase. |
 | [`minimum_not_approximable`](formal/SymmetryOrderLaw/Plane.lean) | 证明该模型不满足近似最低重叠，防止将充分条件误读为背景公理。This model fails the extra minimum condition even with arbitrary approximation. |
 
@@ -36,6 +43,20 @@ The [audit](formal/Audit.lean) replays the compiled project declarations in a fr
 - [FullRank](formal/SymmetryOrderLaw/FullRank.lean) 验证满秩试验稠密，并单独处理标量输入。Positive definite trials are dense, and scalar inputs are automatic.
 - [ActualBranches](formal/SymmetryOrderLaw/ActualBranches.lean) 处理任意比较时刻。The positive branch at the chosen time is the normalized spectral block. A zero-weight outcome requires no canonical conditional interpretation.
 - [Plane](formal/SymmetryOrderLaw/Plane.lean) 在整族实平面信号上检验与主定理相同的 `HistoryData`。It verifies the entire family of eligible planar signal histories, including the mixing rule and derivative uniqueness.
+
+## 整台反例 · Joint counterexample
+
+以下模块位于 `SymmetryOrderLaw.Device` 名字空间。The results below are in the `SymmetryOrderLaw.Device` namespace.
+
+- [Wired](formal/SymmetryOrderLaw/Wired.lean) 和 [Device](formal/SymmetryOrderLaw/Device.lean) 处理任意有限维乘积、整体幺正换基、熵可加性、逻辑边缘和历史嵌入。Spectral moments give every multiplicity and the entropy of a wired product. The partial trace identity for the logical signal holds on correlated inputs.
+- [Upper](formal/SymmetryOrderLaw/Upper.lean) 与 [Joint](formal/SymmetryOrderLaw/Joint.lean) 确定整台最高谱投影、导数及称序和增量。The top block is recovered from the affine projection formula. The increment is independent of the fixed auxiliary state, even when it has a kernel.
+- [Delay](formal/SymmetryOrderLaw/Delay.lean) 与 [Evolution](formal/SymmetryOrderLaw/Evolution.lean) 从第 3.7 节的分块作用推导正延迟的精确必要条件。The full block action implies the required component equation on arbitrary inputs with positive states at both ends. The auxiliary unitary cancels under the partial trace.
+- [Stability](formal/SymmetryOrderLaw/Stability.lean) 验证精确的符号等式、误差界和达到端点的完整历史。The tolerated error concerns a binary probability. The corresponding signed expectation has twice that tolerance.
+- [Complete](formal/SymmetryOrderLaw/Complete.lean) 的 `complete_data` 在全部实际解上证明 `HistoryData`。[Whole](formal/SymmetryOrderLaw/Whole.lean) 的 `whole_counterexample` 合并整台结论。Every real offset must satisfy the given joint action. For the paper take the prescribed one-parameter clock unitaries. The proof allows any such individual unitaries and verifies that the full-rank trajectory follows all the offsets.
+
+这里的参数包括固定接线幺正和每个时差对应的辅助幺正。将接线具体分解为写入、控制、传送、读取与复位操作，构造有限环和无限格点网络，仍由论文第 3.1 至 3.3 节说明。
+
+The wiring unitary and the auxiliary unitaries at each offset are parameters. The actual gate sequence, program choices, readout, resetting and spatial assembly of the network in Sections 3.1–3.3 are mathematical arguments in the article.
 
 ## 紧凸集上的中间定理 · Compact intermediate theorem
 
@@ -73,7 +94,7 @@ python -B -W error experiments.py
 python -B -W error exact.py
 ```
 
-- [experiments.py](experiments.py) 执行 20 组检验。内容包括最低谱层的询问次数、信号和时钟、共同等待、局域跃迁、六个方向、两张实配对和相关副本。固定随机种子 271228。浮点检验使用显式容差。These checks illustrate the formulas and test the examples at stated tolerances. They cannot replace a general proof.
+- [experiments.py](experiments.py) 执行 21 组检验。内容包括最低谱层的询问次数、信号和时钟、共同等待、局域跃迁、六个方向、两张实配对、相关副本和含纠缠的单延迟输入。第 21 项只检验两时刻正性，不假定纠缠样例有完整前史。固定随机种子 271228。浮点检验使用显式容差。Test 21 compares the block law with the tensor action and includes an entangled two-time input. Positivity at these two times does not assert a complete history for that input. These checks illustrate the formulas and test the examples at stated tolerances. They cannot replace a general proof.
 - [exact.py](exact.py) 实现推论 7。将厄米矩阵实化为两倍维数，用整数与有理数精确计算谱矩的导数多项式。输入为一组厄米系数矩阵、生成元及可选的起始坐标。程序不判断全实轴上轨道是否为密度矩阵。It works in rational coordinates and returns the first nonzero derivative in order of moment and derivative degree, or `None` on success. Completeness of each trajectory is an independent hypothesis. The ellipse uses its phase angle as time. 此程序也核查定理 20 的两种次序检验，穷举长度 4 至 9 的 46,230 个循环次序。It also verifies both ordering tests from Theorem 20 on all 46,230 cyclic orders of lengths four through nine.
 - [RESULTS.txt](RESULTS.txt) 为两项程序的逐行预期输出。Expected output, including the fifth moment of the correlated pair.
 - [figures.py](figures.py) 用 Python 标准库重新生成三幅 SVG。运行它会改写本论文目录的 `figures/` 中的三幅图。This separate script regenerates the three SVG files in place using the Python standard library.

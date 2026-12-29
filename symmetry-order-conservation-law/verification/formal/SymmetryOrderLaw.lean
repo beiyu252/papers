@@ -9,3 +9,4 @@ import SymmetryOrderLaw.Approximation
 import SymmetryOrderLaw.Rigidity
 import SymmetryOrderLaw.ActualBranches
 import SymmetryOrderLaw.Plane
+import SymmetryOrderLaw.Whole

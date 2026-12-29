@@ -37,7 +37,7 @@
       line(length: 100%, stroke: .55pt + linecolor)
       v(5pt)
       set text(font: ui-face,size: 8.7pt,fill: muted)
-      if cn { [预印本   /   第 1.0 版   /   未经同行评议] } else { [Preprint   /   Version 1.0   /   Not peer reviewed] }
+      if cn { [预印本   /   第 1.1 版   /   未经同行评议] } else { [Preprint   /   Version 1.1   /   Not peer reviewed] }
       h(1fr)
       text(weight: "bold",fill: dark,counter(page).display("1 / 1",both:true))
     })

@@ -56,6 +56,23 @@ def manifest():
             "verification/formal/Audit.lean",
         }
     )
+    required.update(
+        str(path.relative_to(PAPER).as_posix())
+        for path in (FORMAL / "SymmetryOrderLaw").glob("*.lean")
+    )
+    required.update(
+        {
+            "verification/formal/SymmetryOrderLaw.lean",
+            "verification/formal/lake-manifest.json",
+            "verification/formal/lean-toolchain",
+            "verification/formal/lakefile.toml",
+            "verification/README.md",
+            "verification/figures.py",
+            "figures/orbit.svg",
+            "figures/refine.svg",
+            "figures/slope.svg",
+        }
+    )
     check(required <= entries, "manifest entries missing")
     print(f"PASS  {len(entries)} SHA-256 entries")
 
@@ -121,10 +138,52 @@ def formal_layout():
         re.MULTILINE,
     )
     check(matches and int(matches[1]) == len(names), "module count")
+    contributions = re.findall(
+        r"^module \S+\s+declarations (\d+)$", replay, re.MULTILINE
+    )
+    shared = re.findall(
+        r"^shared \S+\s+same statement and proof$", replay, re.MULTILINE
+    )
+    check(
+        sum(map(int, contributions)) - len(shared) == int(matches[2]),
+        "unique kernel declarations",
+    )
     thms = sum(
         len(re.findall(r"^theorem ", read(path), re.MULTILINE)) for path in proof_files
     )
-    check(f"{thms} statements declared" in read(PAPER / "paper.en.md"), "theorem count")
+    roots = re.findall(r"^checked (\S+)$", replay, re.MULTILINE)
+    expected = re.findall(
+        r"\x60(SymmetryOrderLaw\.[a-zA-Z0-9_.]+)", read(FORMAL / "Audit.lean")
+    )
+    check(len(roots) == len(set(roots)) == int(matches[3]), "audit root count")
+    check(set(roots) == set(expected), "audit targets and recorded roots")
+    check(
+        "axioms #[Classical.choice, Quot.sound, propext]" in replay,
+        "recorded axiom inventory",
+    )
+    zh = read(PAPER / "paper.md")
+    en = read(PAPER / "paper.en.md")
+    for locale, items in (
+        (
+            zh,
+            [
+                f"{thms} 条以",
+                f"{matches[1]} 个模块",
+                f"{matches[2]} 个内核声明",
+                f"{matches[3]} 个指定结论",
+            ],
+        ),
+        (
+            en,
+            [
+                f"{thms} statements declared",
+                f"{matches[1]} modules",
+                f"{matches[2]} kernel declarations",
+                f"{matches[3]} named conclusions",
+            ],
+        ),
+    ):
+        check(all(item in locale for item in items), "paper and replay counts")
     print(f"PASS  source inventory, {len(names)} modules, {thms} named theorems")
     print(
         "      Inventory alone does not replay proofs. Use --lean for the kernel check."
@@ -206,6 +265,11 @@ def pdf_checks(anchors):
             check(
                 len([u for u in external if u.startswith("https://doi.org/")]) == 19,
                 "DOI links",
+            )
+            check(
+                "https://github.com/beiyu252/papers/tree/main/"
+                "symmetry-order-conservation-law/verification" in external,
+                "public verification link",
             )
             navigation.append(([(a, c) for a, _, c in outlines], external))
     check(navigation[0] == navigation[1], "PDF navigation differs")

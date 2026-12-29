@@ -30,7 +30,28 @@ private def roots : Array Name := #[
   `SymmetryOrderLaw.HistoryData.flow, `SymmetryOrderLaw.law_from_histories,
   `SymmetryOrderLaw.law_from_full_rank, `SymmetryOrderLaw.actual_spectral_branches,
   `SymmetryOrderLaw.Ellipse.plane_counterexample,
-  `SymmetryOrderLaw.Ellipse.minimum_not_approximable]
+  `SymmetryOrderLaw.Ellipse.minimum_not_approximable,
+  `SymmetryOrderLaw.Device.wired_moments,
+  `SymmetryOrderLaw.Device.wired_entropy,
+  `SymmetryOrderLaw.Device.total_of_wired,
+  `SymmetryOrderLaw.Device.test_marginal,
+  `SymmetryOrderLaw.Device.include_device,
+  `SymmetryOrderLaw.Device.upper_block,
+  `SymmetryOrderLaw.Device.joint_gain,
+  `SymmetryOrderLaw.Device.joint_upper,
+  `SymmetryOrderLaw.Device.joint_rate,
+  `SymmetryOrderLaw.Device.joint_fails,
+  `SymmetryOrderLaw.Device.one_delay_bound,
+  `SymmetryOrderLaw.Device.advance_coords,
+  `SymmetryOrderLaw.Device.correlated_bound,
+  `SymmetryOrderLaw.Device.advance_joint,
+  `SymmetryOrderLaw.Device.complete_data,
+  `SymmetryOrderLaw.Device.actual_bound,
+  `SymmetryOrderLaw.Device.stable_bound,
+  `SymmetryOrderLaw.Device.positive_margin,
+  `SymmetryOrderLaw.Device.attained,
+  `SymmetryOrderLaw.Device.no_minimum,
+  `SymmetryOrderLaw.Device.whole_counterexample]
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
@@ -51,6 +72,16 @@ def main : IO Unit := do
           throw <| IO.userError s!"Cannot replay {ci.name}"
         if let .axiomInfo _ := ci then
           throw <| IO.userError s!"Project axiom: {ci.name}"
+        -- Lean can generate the same equation lemma on demand in two
+        -- modules. Check both payloads before counting the name once.
+        if let some previous := constants[ci.name]? then
+          match previous, ci with
+          | .thmInfo left, .thmInfo right =>
+            unless left.levelParams == right.levelParams &&
+                left.type == right.type && left.value == right.value do
+              throw <| IO.userError s!"Conflicting theorem: {ci.name}"
+            IO.println s!"shared {ci.name}   same statement and proof"
+          | _, _ => throw <| IO.userError s!"Repeated declaration: {ci.name}"
         constants := constants.insert ci.name ci
       IO.println s!"module {name}   declarations {md.constants.size}"
   if constants.isEmpty then throw <| IO.userError "Empty project"

@@ -295,6 +295,50 @@ $ dot(v)_(1 \/ 2) \/ 3 = 2 pi \/ \( 9 sqrt(5) \) > 0 . $
 这些结论排除了三种可能的解释，即简并产生的基选择、漏算控制器与工作记录、以及只在零本征值处发生的奇性。
 ]
 #pagebreak()
+#metadata("03h") <s03h>
+#chapter(true, "3.7", "整台方程对相关输入的作用", sz:13.3pt, ld:1.04em, level:2, subtitle:"一个全程满秩的反例")[
+第 3.4 节用完整轨道限制信号。为直接检验这个限制，以下把方程写成分块形式，并找出足以排除确定分支的一个正延迟。
+
+对任意整态 $R$，将 $W^dagger R W$ 按逻辑信号分成四块 $K_(i j)$，$i \, j = 0 \, 1$。每块均作用在全部辅助部件上。记
+
+$ S = K_00 + K_11 \, quad D_0 = K_01 - K_10 \, quad B = K_01 + K_10 \, quad C = K_00 - K_11 . $
+
+对时间差 $u$，令 $c = cos \( pi u \/ 2 \)$，$s_u = sin \( pi u \/ 2 \)$。信号演化满足
+
+$ B' = c B + 3 s_u C \, #h(2em) C' = c C - s_u B \/ 3 . $
+
+$S \, D_0$ 不变。这一步产生矩阵
+
+$ 1 / 2 mat(delim: "(", S + C', B' + D_0; B' - D_0, S - C') . $
+
+用同一辅助幺正 $V_u$ 共轭矩阵中的每一块，再用 $W$ 把整张矩阵变回物理坐标，就得到整台延迟作用 $cal(L)_u R$。取 $V_u$ 为钟的平移在辅助空间的延拓便得到第 3.1 节的装置。
+
+记 $x = "Re" "Tr" B$，$z = "Re" "Tr" C$。上式直接给出 $x' = c x + 3 s_u z$。各块的迹不受辅助共轭影响。这个计算允许任意信号与辅助的相关性，包括纠缠。它只在需要解释概率的时刻使用整态正性。
+
+若 $R$ 取第 3.4 节的满秩态，辅助最大混合，方程在任意 $V_u$ 下均把该态送到同一轨道上相隔 $u$ 的那一点。
+]
+#pagebreak()
+#metadata("03i") <s03i>
+#chapter(true, "3.8", "一个正延迟的精确界与误差余量", sz:13.3pt, ld:1.04em, level:2, subtitle:"一个全程满秩的反例")[
+固定 $P = P_(+) \( 1 \/ 2 \)$，在任意候选整态 $R$ 上记 $p = "Tr" P R$。取单个等待时间
+
+$ h = 2 / pi arctan \( 1 \/ 9 \) \, #h(2em) kappa = sqrt(41 \/ 45) . $
+
+#strong[命题。] 只要 $R$ 与 $cal(L)_h R$ 是密度矩阵，就有 $\( 2 p - 1 \)^2 lt.eq 41 \/ 45$。两端均由完整历史达到。
+
+#strong[证明。] 因 $P$ 的逻辑方向为 $\( 3 \, 0 \, 1 \) \/ sqrt(10)$，第 3.7 节的 $X$ 分量给出
+
+$ x_h = \( 9 x + 3 z \) \/ sqrt(82) \, #h(2em) 2 p - 1 = \( 3 x + z \) \/ sqrt(10) = kappa x_h . $
+
+延迟端正性使 $\| x_h \| lt.eq 1$。取延迟端信号为 $X$ 的任一纯本征态，辅助取最大混合，将这条椭圆轨道的比较起点选在此前 $h$ 处。两条历史始终为正，分别达到 $2 p - 1 = plus.minus kappa$。
+
+#strong[误差。] 若另一张合法整态的逻辑 $X$ 正号概率为 $q$，且 $\| q - \( 1 + x_h \) \/ 2 \| lt.eq delta$，则 $\| x_h \| lt.eq 1 + 2 delta$，从而
+
+$ \( 2 p - 1 \)^2 lt.eq \( 41 \/ 45 \) \( 1 + 2 delta \)^2 . $
+
+取 $delta = 1 \/ 50$，右端为 $27716 \/ 28125 < \( 149 \/ 150 \)^2$。故 $1 \/ 300 < p < 299 \/ 300$。这里容许的是一次延迟读数的概率误差。结论只约束本模型的候选输入，不能把这个数值当作所有孤立系统的精度标准。
+]
+#pagebreak()
 #metadata("04a") <s04a>
 #chapter(true, "04", "分支可达与一阶相容可以分离", sz:13.3pt, ld:1.04em, level:1, subtitle:"称序守恒定律")[
 #strong[例 1　两条确定分支存在，一阶统计仍不相容。] 给活动信号添加 $m gt.eq 1$ 个静止的两维直和扇区。生成元只作用于活动对角块，在其余对角块及非对角块上取零。取全部双侧正解。原工作程序在活动扇区执行，按直和延拓到其他扇区即可。
@@ -1996,7 +2040,7 @@ $ "Re" "Tr" \( B^m A \) = "Re" "Tr" \( B^m B \) \, #h(2em) m gt.eq 0 . $
 
 `Mechanism.lean` 的 `law_of_internal_pairs` 把经过对应初始态的条件历史与同一线性方程结合。它不假设原历史等谱，也不假设存在一个可以测量任意投影的仪器。
 
-#strong[第 3 节。] `Ellipse.lean`、`Qubit.lean` 和 `Witness.lean` 验证实平面信号的全时正定性、半拍固定投影的导数、最低层不可达，以及具体二元幺正平均下称序和的严格增加。完整装置的接线、工作承诺与有限环嵌入由正文证明。
+#strong[第 3 节。] `Ellipse.lean`、`Qubit.lean` 和 `Witness.lean` 验证实平面信号的全时正定性、半拍固定投影的导数、最低层不可达，以及具体二元幺正平均下称序和的严格增加。第 18.3 节说明整台矩阵方程的验证范围。
 ]
 #pagebreak()
 #metadata("18b") <s18b>
@@ -2013,7 +2057,7 @@ $ forall U in D_0 \, med forall Y in cal(D) \( S \) \, med forall epsilon.alt > 
 
 这条中间定理把共同线性方程、各时刻关于输入的连续性、闭包的紧性及其密度矩阵性质列为前提。下一页说明如何在 Lean 中从有限维、混合与 U 得到这些前提。将实线性生成元任意延拓到矩阵空间即可定义形式流，域外没有保正承诺。
 
-#strong[第 17 节。] `Rigidity.lean` 中的 `spectra_of_periods` 验证从周期正交条件及对数增量的张成条件到逐根相等。环面稠密、复解析继续及这些条件的建立使用正文论证。第 7 至 16 节及定理 19、20也不属于这次内核证明的范围。
+#strong[第 17 节。] `Rigidity.lean` 中的 `spectra_of_periods` 验证从周期正交条件及对数增量的张成条件到逐根相等。环面稠密、复解析继续及这些条件的建立使用正文论证。第 7 至 16 节及定理 19、20 也不属于这次内核证明的范围。
 ]
 #pagebreak()
 #metadata("18c") <s18c>
@@ -2031,9 +2075,20 @@ $ forall epsilon.alt > 0 quad exists W in K quad forall i \, quad "Tr" U W lt.eq
 #strong[反向检验。] `Plane.lean` 在同一历史定义下处理第 3 节的实椭圆截面。`plane_counterexample` 把历史条件、全程正定、平均配对、谱改变与严格称序增益写在一个命题内。最低层准备是可独立失败的附加条件。
 ]
 #pagebreak()
+#metadata("18x") <s18x>
+#chapter(true, "18.3", "整台反例的形式证明", sz:13.3pt, ld:1.04em, level:2, subtitle:"形式证明覆盖的命题")[
+#strong[整态与辅助。] `Wired.lean` 给定两个任意有限维态及一张整台幺正矩阵。由幂迹与插值证明，乘积态经整体共轭后的谱包含所有两两乘积及其重数，熵等于两个因子熵之和。`Device.lean` 证明逆换基再取偏迹能恢复逻辑信号，读数恒等式对非乘积输入也成立。
+
+#strong[最高谱层。] `Upper.lean` 从 $A = x I + y P$、$P^2 = P eq.not 0$ 及 $y > 0$ 识别厄米矩阵的整张最高谱投影。`Joint.lean` 中的 `joint_upper` 和 `joint_rate` 将它用于半拍读数。`joint_gain` 给出包含辅助的精确称序差，允许两个比较时刻有不同的整体幺正换基。
+
+#strong[延迟与完整历史。] `Delay.lean` 和 `Evolution.lean` 对第 3.7 节的整台矩阵作用证明单次延迟界。`Stability.lean` 证明第 3.8 节的误差余量及端点可达。`Complete.lean` 的实际历史族包括满足整台延迟方程的全部可微密度矩阵曲线。内核检查混合、时间平移和起点导数唯一。
+
+`Whole.lean` 中的 `whole_counterexample` 在这个历史族中给出满秩轨道、最高谱投影、确定分支不可达、一阶检验失败及称序和严格增加。取任意非空有限辅助指标类型。整体换基和辅助钟的各次幺正位移都作为参数。本文在第 3.1 至 3.3 节指定这些参数如何实现程序和记录，并证明有限与无限系统相容。这些物理实现步骤保留为正文论证。
+]
+#pagebreak()
 #metadata("18d") <s18d>
-#chapter(true, "18.3", "复验步骤与数值证据", sz:13pt, ld:0.96em, level:2, subtitle:"形式证明覆盖的命题")[
-#strong[形式验证。] 在公开目录 `verification/formal/` 运行以下命令。首次运行需要取得依赖。固定修订见 `lake-manifest.json`。
+#chapter(true, "18.4", "复验步骤与数值证据", sz:13pt, ld:0.96em, level:2, subtitle:"形式证明覆盖的命题")[
+#strong[形式验证。] 进入#link("https://github.com/beiyu252/papers/tree/main/symmetry-order-conservation-law/verification")[公开项目]的 `formal/` 目录运行以下命令。首次运行需要取得依赖。固定修订见 `lake-manifest.json`。
 
 ```sh
 lake exe cache get
@@ -2041,7 +2096,7 @@ lake build
 lake env lean -DwarningAsError=true --run Audit.lean
 ```
 
-`Audit.lean` 在只导入外部依赖的环境中重放项目声明，检查指定定理和全部传递公理。第 1.0 版有 24 个模块、166 条以 `theorem` 声明的命题、343 个内核声明和 29 个指定结论。内核声明含定义和自动生成项。重放只发现 `propext`、`Classical.choice` 和 `Quot.sound`。完整记录在 `REPLAY.txt`。
+`Audit.lean` 在只导入外部依赖的环境中重放项目声明，检查指定定理和全部传递公理。第 1.1 版有 33 个模块、247 条以 `theorem` 声明的命题、491 个内核声明和 50 个指定结论。内核声明含定义和自动生成项。重放只发现 `propext`、`Classical.choice` 和 `Quot.sound`。完整记录在 `REPLAY.txt`。
 
 #strong[计算。] 在 `verification/` 中，用 Python 3.10 或以上及 NumPy 1.24 或以上运行
 
@@ -2050,7 +2105,7 @@ python -B -W error experiments.py
 python -B -W error exact.py
 ```
 
-第一项执行 20 组检验。随机矩阵用固定种子 271228 生成。程序明确给出各项容差。第二项以整数和有理数检验推论 7。例 7 的单台矩阵族通过全部参数的多项式检验。两台抽样得到
+第一项执行 21 组检验。随机矩阵用固定种子 271228 生成。程序明确给出各项容差。第二项以整数和有理数检验推论 7。例 7 的单台矩阵族通过全部参数的多项式检验。两台抽样得到
 
 $ frac(d^2, d t^2) "Tr" Gamma \( t \)^5\|_(t = 0) = - 45 / 17179869184 . $
 

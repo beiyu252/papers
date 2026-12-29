@@ -19,7 +19,8 @@ experiments.py
 18  PASS  real_pair_kernel_compression
 19  PASS  four_level_isospectral_plane
 20  PASS  finite_jet_and_words
-PASS  20 checks
+21  PASS  correlated_single_delay
+PASS  21 checks
 
 exact.py
 PASS  circular rotation, stationary center, elliptic polynomial

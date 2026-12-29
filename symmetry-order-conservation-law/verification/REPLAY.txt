@@ -7,6 +7,7 @@ module SymmetryOrderLaw.Mechanism   declarations 9
 module SymmetryOrderLaw.Minimum   declarations 7
 module SymmetryOrderLaw.Refinement   declarations 50
 module SymmetryOrderLaw.Ellipse   declarations 32
+shared SymmetryOrderLaw.reading.eq_1   same statement and proof
 module SymmetryOrderLaw.Qubit   declarations 23
 module SymmetryOrderLaw.Density   declarations 28
 module SymmetryOrderLaw.Lowest   declarations 14
@@ -21,6 +22,15 @@ module SymmetryOrderLaw.Histories   declarations 17
 module SymmetryOrderLaw.FullRank   declarations 6
 module SymmetryOrderLaw.ActualBranches   declarations 6
 module SymmetryOrderLaw.Plane   declarations 17
+module SymmetryOrderLaw.Wired   declarations 26
+module SymmetryOrderLaw.Device   declarations 23
+module SymmetryOrderLaw.Upper   declarations 6
+module SymmetryOrderLaw.Joint   declarations 18
+module SymmetryOrderLaw.Delay   declarations 19
+module SymmetryOrderLaw.Evolution   declarations 32
+module SymmetryOrderLaw.Complete   declarations 11
+module SymmetryOrderLaw.Stability   declarations 8
+module SymmetryOrderLaw.Whole   declarations 5
 module SymmetryOrderLaw   declarations 0
 checked SymmetryOrderLaw.branch_rate_zero
 checked SymmetryOrderLaw.isospectral
@@ -51,5 +61,26 @@ checked SymmetryOrderLaw.law_from_full_rank
 checked SymmetryOrderLaw.actual_spectral_branches
 checked SymmetryOrderLaw.Ellipse.plane_counterexample
 checked SymmetryOrderLaw.Ellipse.minimum_not_approximable
+checked SymmetryOrderLaw.Device.wired_moments
+checked SymmetryOrderLaw.Device.wired_entropy
+checked SymmetryOrderLaw.Device.total_of_wired
+checked SymmetryOrderLaw.Device.test_marginal
+checked SymmetryOrderLaw.Device.include_device
+checked SymmetryOrderLaw.Device.upper_block
+checked SymmetryOrderLaw.Device.joint_gain
+checked SymmetryOrderLaw.Device.joint_upper
+checked SymmetryOrderLaw.Device.joint_rate
+checked SymmetryOrderLaw.Device.joint_fails
+checked SymmetryOrderLaw.Device.one_delay_bound
+checked SymmetryOrderLaw.Device.advance_coords
+checked SymmetryOrderLaw.Device.correlated_bound
+checked SymmetryOrderLaw.Device.advance_joint
+checked SymmetryOrderLaw.Device.complete_data
+checked SymmetryOrderLaw.Device.actual_bound
+checked SymmetryOrderLaw.Device.stable_bound
+checked SymmetryOrderLaw.Device.positive_margin
+checked SymmetryOrderLaw.Device.attained
+checked SymmetryOrderLaw.Device.no_minimum
+checked SymmetryOrderLaw.Device.whole_counterexample
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 24   kernel declarations 343   roots 29
+PASS   modules 33   kernel declarations 491   roots 50

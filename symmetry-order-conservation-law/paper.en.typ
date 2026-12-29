@@ -4,7 +4,7 @@
 #front(false, "The Symmetry–Order Conservation Law")[
 We ask when the sum of two structural information quantities is conserved in a finite isolated system. For a compact unitary average and the maximally mixed reference, the sum equals the entropy deficit of the whole state. Which physical preparations suffice to fix its spectrum without postulating microscopic reversibility?
 
-Under the operational definitions used here, finite local capacity, absence of external boundary data, independent internal implementation of local interventions and local consistency between finite and infinite systems jointly allow a gain of about $0.41087$ bits in one tick. The whole state in the counterexample is analytic and full rank on the real line. It includes the clock, controller and records. Time evolution preserves positivity on the actual domain and fails to do so on all mathematical inputs.
+Under the operational definitions used here, finite local capacity, absence of external boundary data, independent internal implementation of local interventions and local consistency between finite and infinite systems jointly allow a gain of about $0.41087$ bits in one tick. The whole state in the counterexample is analytic and full rank on the real line. It includes the clock, controller and records. Evolution preserves positivity on the actual domain. Some inputs outside it acquire a negative eigenvalue.
 
 Our sufficient test uses the lowest eigenspace. Assume complete differentiable histories closed under finite mixing, with the derivative fixed by the whole state. If the lowest eigenspace of every nonuniform full-rank actual state supports one actual preparation, we recover all canonical spectral conditional states, prove isospectrality and construct a common Hamiltonian on the actual span. At most $2 r - 1$ queries suffice for a block of rank $r$. An overlap infimum equal to the least eigenvalue suffices for conservation even without attainment. For a finite-dimensional linear equation with constant coefficients, constant entropy on one complete trajectory is equivalent to isospectrality. We give a multiple-copy criterion and Lean proofs.
 ]
@@ -137,7 +137,7 @@ Call these determinate branches. First-order agreement on this projection after 
 
 $ p \( t + u \) - r q_1 \( t + u \) - \( 1 - r \) q_0 \( t + u \) = o \( u \) \, #h(2em) u arrow.b 0 . $
 
-The weights are fixed at the comparison time. For $r = 0$ or $1$, the original history suffices. An event of probability zero does not determine a conditional state. If $S$ is proper, a demand for a certain branch outside the common support would contradict the definition of $S$.
+The weights are fixed at the comparison time. For $r = 0$ or $1$, the original history suffices. An event of probability zero does not determine a conditional state. If $S$ is proper, a demand for a determinate branch outside the common support would contradict the definition of $S$.
 
 #strong[Theorem 1.] Whenever the two determinate branches exist, the limit of the left-hand side divided by $u$ equals $"Tr" P dot(rho)_t$ for every choice of branches. Vanishing of these traces at every time for all distinct eigenvalues is equivalent to isospectrality of the entire history, with multiplicities.
 
@@ -284,7 +284,7 @@ The gain from zero to one is $log_2 \( 7^7 \/ \( 3^3 5^5 \) \) \/ 8$, approximat
 
 $ gamma_j \( 1 + b v_t \) \/ 2 \, #h(2em) gamma_j \( 1 - b v_t \) \/ 2 . $
 
-Within each pair the ratio is at most seven, below the ratio eight between neighboring auxiliary weights. All eigenvalues remain positive and simple for all times. The largest spectral projection is dominated by the original $P_(+) \( t \)$, so the certain branch is still absent at half a tick. Its fixed-projection derivative becomes $gamma_0 pi \/ \( 4 sqrt(5) \)$ because the auxiliary eigenvector has unit overlap probability with itself and zero overlap derivative. The information difference is unchanged.
+Within each pair the ratio is at most seven, below the ratio eight between neighboring auxiliary weights. All eigenvalues remain positive and simple for all times. The largest spectral projection is dominated by the original $P_(+) \( t \)$, so the determinate branch is still absent at half a tick. Its fixed-projection derivative becomes $gamma_0 pi \/ \( 4 sqrt(5) \)$ because the auxiliary eigenvector has unit overlap probability with itself and zero overlap derivative. The information difference is unchanged.
 
 #strong[Working state.] Return to the positive label in the read mode of Section 3.2, average over the biased coin and take the other working factors pure. The largest whole-system eigenvalue is $\( 1 + v_t \) \/ 3$, simple. Freezing its projection at half a tick gives probability derivative
 
@@ -293,6 +293,50 @@ $ dot(v)_(1 \/ 2) \/ 3 = 2 pi \/ \( 9 sqrt(5) \) > 0 . $
 This trajectory itself admits determinate conditional histories for every promised record. Replacing the working trajectory $Gamma_t$ by $\( 1 - epsilon.alt \) Gamma_t + epsilon.alt I_D \/ D$ with $0 < epsilon.alt < 1$ gives a full-rank history with the same spectral projections and the derivative multiplied by $1 - epsilon.alt$. The exact working commitments apply to the original preparation.
 
 Thus choices of basis in a degenerate block, omitted control or record registers and singular behavior at a zero eigenvalue are all dispensable.
+]
+#pagebreak()
+#metadata("03h") <s03h>
+#chapter(false, "3.7", "How the joint equation acts on correlated inputs", sz:12.75pt, ld:0.78em, level:2, subtitle:"A counterexample of full rank at all times")[
+Section 3.4 used the whole orbit to constrain the signal. A block form of the equation will isolate one positive delay that already excludes determinate branches.
+
+For any joint state $R$, split $W^dagger R W$ into four blocks $K_(i j)$ according to the logical signal, with $i \, j = 0 \, 1$. Each acts on the entire auxiliary space. Write
+
+$ S = K_00 + K_11 \, quad D_0 = K_01 - K_10 \, quad B = K_01 + K_10 \, quad C = K_00 - K_11 . $
+
+For an offset $u$ put $c = cos \( pi u \/ 2 \)$ and $s_u = sin \( pi u \/ 2 \)$. The linear action in Section 3 gives
+
+$ B' = c B + 3 s_u C \, #h(2em) C' = c C - s_u B \/ 3 . $
+
+The other two components $S \, D_0$ are unchanged. The signal update therefore produces
+
+$ 1 / 2 mat(delim: "(", S + C', B' + D_0; B' - D_0, S - C') . $
+
+Conjugate each block by the same auxiliary unitary $V_u$, then return to physical coordinates with $W$. This gives the joint delay $cal(L)_u R$. Taking $V_u$ to be the clock shift extended to the auxiliary space recovers Section 3.1.
+
+Write $x = "Re" "Tr" B$ and $z = "Re" "Tr" C$. The block formula gives $x' = c x + 3 s_u z$. Conjugation on the auxiliary space leaves every block trace unchanged. This calculation permits arbitrary correlations between signal and auxiliary, including entanglement. Positivity is needed only at times where probabilities are used.
+
+For the full-rank state in Section 3.4 with maximally mixed auxiliary, the equation takes the state to the point on the same orbit at offset $u$ for every $V_u$.
+]
+#pagebreak()
+#metadata("03i") <s03i>
+#chapter(false, "3.8", "A sharp bound from one delay and its error margin", sz:12.75pt, ld:0.78em, level:2, subtitle:"A counterexample of full rank at all times")[
+Freeze $P = P_(+) \( 1 \/ 2 \)$. For any candidate joint state $R$ put $p = "Tr" P R$. Use the single waiting time
+
+$ h = 2 / pi arctan \( 1 \/ 9 \) \, #h(2em) kappa = sqrt(41 \/ 45) . $
+
+#strong[Proposition.] If $R$ and $cal(L)_h R$ are density matrices, then $\( 2 p - 1 \)^2 lt.eq 41 \/ 45$. Complete histories attain both endpoints.
+
+#strong[Proof.] The logical direction of $P$ is $\( 3 \, 0 \, 1 \) \/ sqrt(10)$. Using the $X$ component in Section 3.7 gives
+
+$ x_h = \( 9 x + 3 z \) \/ sqrt(82) \, #h(2em) 2 p - 1 = \( 3 x + z \) \/ sqrt(10) = kappa x_h . $
+
+Positivity at the delayed time implies $\| x_h \| lt.eq 1$. Take either pure $X$ eigenstate at that time and a maximally mixed auxiliary. Locate the comparison point on the elliptic orbit an interval $h$ earlier. Both histories remain positive and give the two values $2 p - 1 = plus.minus kappa$.
+
+#strong[Errors.] Suppose another valid joint state gives probability $q$ for the positive logical $X$ outcome, with $\| q - \( 1 + x_h \) \/ 2 \| lt.eq delta$. Then $\| x_h \| lt.eq 1 + 2 delta$, so
+
+$ \( 2 p - 1 \)^2 lt.eq \( 41 \/ 45 \) \( 1 + 2 delta \)^2 . $
+
+For $delta = 1 \/ 50$ the right side is $27716 \/ 28125 < \( 149 \/ 150 \)^2$. Thus $1 \/ 300 < p < 299 \/ 300$. The tolerance refers to the probability of one delayed readout. The conclusion concerns candidate inputs to this model. It gives no universal accuracy requirement for isolated systems.
 ]
 #pagebreak()
 #metadata("04a") <s04a>
@@ -354,7 +398,7 @@ For $s = 1 \/ 3$ and $delta = 1 \/ 4$ the right side lies strictly below the eig
 
 The sector distribution of any complete positive solution lies in the inscribed disk of the probability triangle. Otherwise some rotation would make one probability negative. Conversely, each point of that disk is realized by $sum_j p_j P_j \/ r$. The maximum probability of any sector is $2 \/ 3$, and all proper marginals stay fixed.
 
-Take $p_j \( t \) = \( 1 + b cos \( t + 2 pi j \/ 3 \) \) \/ 3$ with $0 < b < 1$. At zero $P_0$ is the top spectral projection and admits no certain branch. At $t = pi \/ 6$ the three probabilities are distinct and the frozen $P_0$ derivative is $- b \/ 6$. All states and spectral projections on this curve commute.
+Take $p_j \( t \) = \( 1 + b cos \( t + 2 pi j \/ 3 \) \) \/ 3$ with $0 < b < 1$. At zero $P_0$ is the top spectral projection and admits no determinate branch. At $t = pi \/ 6$ the three probabilities are distinct and the frozen $P_0$ derivative is $- b \/ 6$. All states and spectral projections on this curve commute.
 
 Purity alone misses the change. Plane rotation preserves $sum_j p_j^2$ and hence $"Tr" R_t^2$. However,
 
@@ -1996,7 +2040,7 @@ $ "Re" "Tr" \( B^m A \) = "Re" "Tr" \( B^m B \) \, #h(2em) m gt.eq 0 . $
 
 In `Mechanism.lean`, `law_of_internal_pairs` combines conditional histories through the relevant states with a common linear equation. It requires neither prior isospectrality nor a device able to measure arbitrary projections.
 
-#strong[Section 3.] The files `Ellipse.lean`, `Qubit.lean` and `Witness.lean` verify all-time positive definiteness of the real-plane signal, its frozen-projection derivative at half a tick, failure of minimum attainment and strict increase of the sum for a concrete binary unitary average. The full apparatus, working commitments and finite-ring embeddings are mathematical arguments in the article.
+#strong[Section 3.] The files `Ellipse.lean`, `Qubit.lean` and `Witness.lean` verify all-time positive definiteness of the real-plane signal, its frozen-projection derivative at half a tick, failure of minimum attainment and strict increase of the sum for a concrete binary unitary average. Section 18.3 describes the verification of the joint matrix equation.
 ]
 #pagebreak()
 #metadata("18b") <s18b>
@@ -2031,9 +2075,20 @@ Together with moment matching for the average, this proves preservation of spect
 #strong[Countertest.] `Plane.lean` treats the real elliptic section of the signal in Section 3. Within the same history definition, `plane_counterexample` combines completeness, positive definiteness throughout, moment matching, spectral change and strict information gain. The minimum preparation guarantee can fail independently.
 ]
 #pagebreak()
+#metadata("18x") <s18x>
+#chapter(false, "18.3", "Formal proof for the entire finite device", sz:12.75pt, ld:0.78em, level:2, subtitle:"Scope of the formal proofs")[
+#strong[Joint states.] `Wired.lean` takes two finite states and a unitary on their product space. Trace powers and interpolation recover all pairwise products of eigenvalues with multiplicities and give entropy additivity. `Device.lean` proves that undoing the wiring and tracing out the auxiliary recovers the logical signal. The readout identity holds for correlated inputs.
+
+#strong[Upper block.] `Upper.lean` identifies the entire top spectral projection of a Hermitian matrix from $A = x I + y P$, $P^2 = P eq.not 0$ and $y > 0$. In `Joint.lean`, `joint_upper` and `joint_rate` treat the half-tick readout. The exact change in the information sum in `joint_gain` includes the auxiliary and permits different global unitary changes of basis at the two times.
+
+#strong[Delay and complete histories.] `Delay.lean` and `Evolution.lean` prove the single-delay bound for the full matrix action in Section 3.7. `Stability.lean` proves the error margin and endpoint attainment in Section 3.8. The family in `Complete.lean` includes all differentiable density matrix curves satisfying the joint delay equation. Mixing, time shifts and uniqueness of the derivative at equal states are checked.
+
+In `Whole.lean`, `whole_counterexample` gives the full-rank trajectory, upper spectral projection, absence of determinate branches, failure of the first-order test and strict gain in the information sum. The auxiliary index type can be any nonempty finite type. The global wiring and auxiliary clock unitaries are parameters. Sections 3.1--3.3 specify how these parameters implement the programs and records and prove finite--infinite consistency. Those physical constructions are justified in the text.
+]
+#pagebreak()
 #metadata("18d") <s18d>
-#chapter(false, "18.3", "Reproduction and numerical evidence", sz:12.75pt, ld:0.78em, level:2, subtitle:"Scope of the formal proofs")[
-#strong[Formal verification.] Run these commands in `verification/formal/`. The first run requires access to dependencies pinned in `lake-manifest.json`.
+#chapter(false, "18.4", "Reproduction and numerical evidence", sz:12.75pt, ld:0.78em, level:2, subtitle:"Scope of the formal proofs")[
+#strong[Formal verification.] Run these commands in the `formal/` directory of the #link("https://github.com/beiyu252/papers/tree/main/symmetry-order-conservation-law/verification")[public project]. The first run requires access to dependencies pinned in `lake-manifest.json`.
 
 ```sh
 lake exe cache get
@@ -2041,7 +2096,7 @@ lake build
 lake env lean -DwarningAsError=true --run Audit.lean
 ```
 
-`Audit.lean` replays the project in an environment containing only external dependencies. It checks named conclusions and all transitive axioms. Version 1.0 has 24 modules, 166 statements declared with `theorem`, 343 kernel declarations and 29 named conclusions. Declarations include definitions and generated auxiliaries. The only axioms found were `propext`, `Classical.choice` and `Quot.sound`. See `REPLAY.txt`.
+`Audit.lean` replays the project in an environment containing only external dependencies. It checks named conclusions and all transitive axioms. Version 1.1 has 33 modules, 247 statements declared with `theorem`, 491 kernel declarations and 50 named conclusions. Declarations include definitions and generated auxiliaries. The only axioms found were `propext`, `Classical.choice` and `Quot.sound`. See `REPLAY.txt`.
 
 #strong[Computation.] In `verification/`, use Python 3.10 or later with NumPy 1.24 or later.
 
@@ -2050,7 +2105,7 @@ python -B -W error experiments.py
 python -B -W error exact.py
 ```
 
-The first command runs 20 checks with explicit tolerances and random seed 271228. The second tests Corollary 7 using integers and rational numbers. The one-system pencil in Example 7 passes the polynomial test on its entire parameter space. The correlated pair gives
+The first command runs 21 checks with explicit tolerances and random seed 271228. The second tests Corollary 7 using integers and rational numbers. The one-system pencil in Example 7 passes the polynomial test on its entire parameter space. The correlated pair gives
 
 $ frac(d^2, d t^2) "Tr" Gamma \( t \)^5\|_(t = 0) = - 45 / 17179869184 . $
 

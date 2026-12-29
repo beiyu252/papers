@@ -901,6 +901,71 @@ def finite_jet_and_words():
     close(power, [power[0]] * 3)
 
 
+@test
+def correlated_single_delay():
+    """Compare the joint block law and tensor action, including entangled inputs."""
+    h = 2 * np.arctan(1 / 9) / pi
+    k = sqrt(41 / 45)
+    delta = Fraction(1, 50)
+    assert Fraction(41, 45) * (1 + 2 * delta) ** 2 == Fraction(27716, 28125)
+    assert Fraction(27716, 28125) < Fraction(149, 150) ** 2
+
+    def run_case(n):
+        E = eye(n)
+        W = unitary(2 * n)
+        V = unitary(n)
+        upper = conj(W, kron(fixed(0.5), E))
+        xmeter = conj(W, kron(X, E))
+
+        def advance(R):
+            K = conj(adj(W), R).reshape(2, n, 2, n).transpose(0, 2, 1, 3)
+            a, b0, c, d = K[0, 0], K[0, 1], K[1, 0], K[1, 1]
+            B, C = b0 + c, a - d
+            co, si = cos(pi * h / 2), sin(pi * h / 2)
+            b1 = co * B + 3 * si * C
+            c1 = co * C - si * B / 3
+            turned = (
+                np.block([[a + d + c1, b1 + (b0 - c)], [b1 - (b0 - c), a + d - c1]]) / 2
+            )
+            direct = sum(
+                kron(T(h, np.outer(I[:, i], I[j, :])), K[i, j])
+                for i in range(2)
+                for j in range(2)
+            )
+            close(direct, turned)
+            return conj(W @ kron(I, V), turned)
+
+        def check_pair(R):
+            R1 = advance(R)
+            check_state(R)
+            check_state(R1)
+            value = 2 * hs(upper, R) - 1
+            close(value, k * hs(xmeter, R1))
+            assert value**2 <= 41 / 45 + TOL
+            return value
+
+        for sign in (-1, 1):
+            R = conj(W, kron(T(-h, (I + sign * X) / 2), E / n))
+            close(check_pair(R), sign * k)
+        for _ in range(5):
+            R = 0.8 * eye(2 * n) / (2 * n) + 0.2 * mixed(2 * n)
+            check_pair(R)
+        if n == 2:
+            bell = dyad(np.array([1, 0, 0, 1], dtype=complex) / sqrt(2))
+            K = 0.52 * bell + 0.48 * eye(4) / 4
+            # Negative partial transpose, before the fixed physical wiring.
+            pt = K.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
+            assert eig(pt)[0] < -0.1
+            check_pair(conj(W, K))
+            # A real auxiliary Y correlation is retained by the full block law.
+            check_pair(conj(W, (eye(4) + 0.6 * kron(Y, Y)) / 4))
+            # Both endpoints in time are positive here. No claim is made
+            # that the entangled test state stays positive at every delay.
+
+    for n in (2, 3, 5):
+        run_case(n)
+
+
 if __name__ == "__main__":
     for j, check in enumerate(tests, 1):
         check()

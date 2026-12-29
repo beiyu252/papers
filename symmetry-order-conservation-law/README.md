@@ -5,17 +5,17 @@
 **整态谱投影、内部条件历史与孤立系统的结构信息**  
 *Whole-system spectral projections, internal conditional histories and structural information in isolated systems*
 
-预印本 1.0 · 2026-12-29 · 未经同行评议  
-Preprint 1.0 · Not peer reviewed
+预印本 1.1 · 2026-12-29 · 未经同行评议  
+Preprint 1.1 · Not peer reviewed
 
 | 正文 · Article | 排印版 · PDF | 在线阅读 · Read online | 源文件 · Source |
 | --- | --- | --- | --- |
 | 中文 | [paper.pdf](paper.pdf) | [目录与全文](paper.md) | [paper.typ](paper.typ) |
 | English | [paper.en.pdf](paper.en.pdf) | [Contents and article](paper.en.md) | [paper.en.typ](paper.en.typ) |
 
-两版各 116 页，章节、定理和页码一一对应。Both 116-page editions share the same section, theorem and page numbers.
+两版各 119 页，章节、定理和页码一一对应。Both 119-page editions share the same section, theorem and page numbers.
 
-[Lean 主定理](verification/formal/SymmetryOrderLaw/FullRank.lean) · [反例](verification/formal/SymmetryOrderLaw/Plane.lean) · [Verification guide](verification/) · [Replay](verification/REPLAY.txt) · [Exact computation](verification/exact.py) · [SHA-256](SHA256SUMS)
+[Lean 主定理](verification/formal/SymmetryOrderLaw/FullRank.lean) · [整台反例](verification/formal/SymmetryOrderLaw/Whole.lean) · [Verification guide](verification/) · [Replay](verification/REPLAY.txt) · [Exact computation](verification/exact.py) · [SHA-256](SHA256SUMS)
 
 ## 研究结论 · Findings
 
@@ -41,6 +41,7 @@ $$
 | --- | --- | --- |
 | 谱分支与一阶统计 · Conditional histories and first derivatives | [第 2 节](paper.md#sec-02a) | [Section 2](paper.en.md#sec-02a) |
 | 整台反例 · Countermodel with apparatus | [第 3 节](paper.md#sec-03a) | [Section 3](paper.en.md#sec-03a) |
+| 一次延迟的误差界 · One-delay error margin | [第 3.8 节](paper.md#sec-03i) | [Section 3.8](paper.en.md#sec-03i) |
 | 最低层恢复与共同哈密顿量 · Recovery and common Hamiltonian | [第 5–7 节](paper.md#sec-05a) | [Sections 5–7](paper.en.md#sec-05a) |
 | 延迟读数与独立副本 · Delays and copies | [第 8–12 节](paper.md#sec-08a) | [Sections 8–12](paper.en.md#sec-08a) |
 | 跳跃、局域作用、体积极限 · Jumps, local laws and volume limits | [第 13–16 节](paper.md#sec-13a) | [Sections 13–16](paper.en.md#sec-13a) |
@@ -59,9 +60,15 @@ lake build
 lake env lean -DwarningAsError=true --run Audit.lean
 ~~~
 
-[复验说明](verification/README.md)列出 Python、NumPy、PDF 检查工具和 Lean 依赖。内核重放覆盖主要条件定理和信号反例。完整控制装置、复分析论证、共同哈密顿量及无限系统的结论须阅读正文。
+[复验说明](verification/README.md)列出 Python、NumPy、PDF 检查工具和 Lean 依赖。内核重放覆盖主要条件定理、整台矩阵反例及一次延迟的误差界。控制器的具体接线、复分析论证、共同哈密顿量及无限系统的结论须阅读正文。
 
-The [verification guide](verification/README.md) describes requirements, assumptions and coverage. The Lean project covers the core conditional theorem and the signal obstruction. The complete device model, analytic continuation, common Hamiltonian and infinite-system arguments rely on the mathematical text.
+The [verification guide](verification/README.md) describes requirements, assumptions and coverage. The Lean project covers the conditional theorem, the joint matrix counterexample and the single-delay error bound. The physical wiring of the controller, analytic continuation, common Hamiltonian and infinite-system arguments rely on the mathematical text.
+
+## 第 1.1 版 · Revision 1.1
+
+[第 1.0 版](https://github.com/beiyu252/papers/tree/36c5b2789b4de8affb0a3f9a3434c0cc7d72fe0b/symmetry-order-conservation-law)的条件主定理和反例不变。本版把反例的矩阵验证推广到含任意有限维辅助的整台。对半拍最高谱投影，任意候选态在指定延迟后仍为正的必要条件是 $(2p-1)^2\le 41/45$。两端都可达到。延迟端概率容许两个百分点误差时，仍有 $1/300<p<299/300$。这是对该模型的约束。
+
+The [first edition](https://github.com/beiyu252/papers/tree/36c5b2789b4de8affb0a3f9a3434c0cc7d72fe0b/symmetry-order-conservation-law) contains the same conditional theorem and counterexample. This revision checks the joint matrix obstruction with arbitrary finite auxiliaries. For the upper spectral projection at half a tick, positivity at the selected delay requires $(2p-1)^2\le 41/45$. Both endpoints are attained. Even with a probability error of two percentage points, $1/300<p<299/300$ in this model.
 
 ## 排印 · Typesetting
 
