@@ -1,0 +1,663 @@
+  edge gates: 12420
+  cycle: 1272
+  local limit: 30048
+  phase response: 5088
+  two states: 2616
+  density and pressure: 144
+  restricted scores: 969
+  two optima: 216
+  exterior average: 2544
+Passed 9 groups and 55317 scalar checks.
+Checked the inventory of 126 named spatial theorems.
+Compiling ClosedChannel.lean from source.
+Validated 117 short-step axiom reports. Compiling SpatialLimit.lean.
+'SymmetryOrder.SpatialLimit.Approx.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.maps_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.maps_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.compact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.bounded_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Witness.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Witness.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Witness.positiveExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.mean_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Approx.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.dense_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Boxes.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Boxes.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Boxes.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Boxes.lightcone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Local.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Local.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Local.short_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Local.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Scan.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.response_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.response_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.local_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Regions.causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Protocol.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Protocol.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Protocol.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.response_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.remote_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.remote_of_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Source.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.norm_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.ket_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.local_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.S_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.S_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.vacuum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.skips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.on_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.on_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.stable_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.stable_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.plus_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.starScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.normUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.separation_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.norm_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.terminal_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.last_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.zero_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.phase_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.remote_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.Z_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.Z_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.SpatialLimit.Shift.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 126 named theorems have individual axiom reports.
+Replaying both supplements and all local imports.
+Read 759 project modules, 15874 declarations
+Identical upstream theorems replayed with fresh names: 1
+Kernel replay passed: 15874 declarations (11119 theorem constants)
+Transitive axioms: #[Classical.choice, Quot.sound, propext]
+AUDIT OK
+
+Approx.inverse (6 checked paths)
+  Approx.inverse -> Approx.attained
+  Approx.inverse -> Approx.attained -> Approx.closed
+  Approx.inverse -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Approx.inverse -> Approx.iso
+  Approx.inverse -> Approx.point
+  Approx.inverse -> Approx.attained -> Approx.separation
+
+Approx.local_test (9 checked paths)
+  Approx.local_test -> Approx.attained
+  Approx.local_test -> Approx.closed
+  Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Approx.local_test -> Approx.closed -> Approx.iso
+  Approx.local_test -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Approx.local_test -> Approx.pull -> Approx.maps_star
+  Approx.local_test -> Approx.attained -> Approx.point
+  Approx.local_test -> Approx.attained -> Approx.separation
+  Approx.local_test -> Approx.pull -> Approx.unit
+
+Approx.sharp (15 checked paths)
+  Approx.sharp -> Approx.separation -> Approx.compact_test -> Approx.closed
+  Approx.sharp -> Approx.separation -> Approx.compact_test
+  Approx.sharp -> Approx.separation -> Approx.compact_test -> Approx.iso
+  Approx.sharp -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Approx.sharp -> Approx.pull -> Approx.maps_star
+  Approx.sharp -> Approx.upper -> Approx.mean_upper
+  Approx.sharp -> Approx.separation -> Approx.point
+  Approx.sharp -> Approx.separation
+  Approx.sharp -> Approx.pull -> Approx.unit
+  Approx.sharp -> Approx.upper
+  Approx.sharp -> Approx.witness
+  Approx.sharp -> Approx.witness -> Witness.positiveExtension
+  Approx.sharp -> Approx.witness -> Witness.rule
+  Approx.sharp -> Approx.witness -> Witness.span
+  Approx.sharp -> Approx.witness -> Rate.Margin.dual
+
+Approx.criterion (20 checked paths)
+  Approx.criterion -> Approx.local_test -> Approx.attained
+  Approx.criterion -> Approx.local_test -> Approx.closed
+  Approx.criterion -> Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Approx.criterion -> Approx.onto -> Approx.detected
+  Approx.criterion -> Approx.faithful
+  Approx.criterion -> Approx.local_test -> Approx.closed -> Approx.iso
+  Approx.criterion -> Approx.local_test
+  Approx.criterion -> Approx.onto -> Approx.maps_smul
+  Approx.criterion -> Approx.pull -> Approx.maps_star
+  Approx.criterion -> Approx.onto
+  Approx.criterion -> Approx.local_test -> Approx.attained -> Approx.point
+  Approx.criterion -> Approx.local_test -> Approx.attained -> Approx.separation
+  Approx.criterion -> Approx.pull -> Approx.unit
+  Approx.criterion -> Approx.onto -> Approx.detected -> Approx.witness
+  Approx.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.positiveExtension
+  Approx.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.rule
+  Approx.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.span
+  Approx.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Rate.Margin.dual
+  Approx.criterion -> Approx.faithful -> Rate.Tomography.necessary
+  Approx.criterion -> ClosedChannel.value -> Reaction.Joint.formulas
+
+Boxes.criterion (24 checked paths)
+  Boxes.criterion -> Approx.onto -> Approx.attained
+  Boxes.criterion -> Boxes.transfer -> Boxes.compact -> Approx.bounded_menu
+  Boxes.criterion -> Approx.onto -> Approx.closed
+  Boxes.criterion -> Approx.onto -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Boxes.criterion -> Approx.criterion
+  Boxes.criterion -> Approx.onto -> Approx.detected
+  Boxes.criterion -> Approx.faithful
+  Boxes.criterion -> Approx.onto -> Approx.closed -> Approx.iso
+  Boxes.criterion -> Approx.criterion -> Approx.local_test
+  Boxes.criterion -> Approx.onto -> Approx.maps_smul
+  Boxes.criterion -> Approx.pull -> Approx.maps_star
+  Boxes.criterion -> Approx.onto
+  Boxes.criterion -> Approx.onto -> Approx.attained -> Approx.point
+  Boxes.criterion -> Approx.onto -> Approx.attained -> Approx.separation
+  Boxes.criterion -> Approx.pull -> Approx.unit
+  Boxes.criterion -> Approx.onto -> Approx.detected -> Approx.witness
+  Boxes.criterion -> Boxes.transfer -> Boxes.compact
+  Boxes.criterion -> Boxes.transfer
+  Boxes.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.positiveExtension
+  Boxes.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.rule
+  Boxes.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.span
+  Boxes.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Rate.Margin.dual
+  Boxes.criterion -> Approx.faithful -> Rate.Tomography.necessary
+  Boxes.criterion -> ClosedChannel.value -> Reaction.Joint.formulas
+
+Boxes.lightcone (0 checked paths)
+
+Local.isolation (28 checked paths)
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test -> Approx.attained
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Boxes.compact -> Approx.bounded_menu
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test -> Approx.closed
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Local.isolation -> Local.circuit -> Approx.faithful
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test -> Approx.closed -> Approx.iso
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test
+  Local.isolation -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Local.isolation -> Approx.pull -> Approx.maps_star
+  Local.isolation -> Approx.pull -> Approx.maps_star -> Approx.point
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Approx.local_test -> Approx.attained -> Approx.separation
+  Local.isolation -> Approx.pull -> Approx.unit
+  Local.isolation -> Local.circuit -> Boxes.transfer -> Boxes.compact
+  Local.isolation -> Local.circuit -> Boxes.lightcone
+  Local.isolation -> Local.circuit -> Boxes.transfer
+  Local.isolation -> Local.circuit
+  Local.isolation -> Local.circuit -> Local.radius
+  Local.isolation -> Local.short_layer
+  Local.isolation -> dense_extension
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.product
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Local.isolation -> Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Local.isolation -> Local.circuit -> Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Local.isolation -> Local.circuit -> Approx.faithful -> Rate.Tomography.necessary
+  Local.isolation -> Local.circuit -> ClosedChannel.value -> Reaction.Joint.formulas
+
+Scan.whole (28 checked paths)
+  Scan.whole -> Boxes.transfer -> Approx.local_test -> Approx.attained
+  Scan.whole -> Boxes.transfer -> Boxes.compact -> Approx.bounded_menu
+  Scan.whole -> Boxes.transfer -> Approx.local_test -> Approx.closed
+  Scan.whole -> Boxes.transfer -> Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Scan.whole -> Approx.faithful
+  Scan.whole -> Boxes.transfer -> Approx.local_test -> Approx.closed -> Approx.iso
+  Scan.whole -> Boxes.transfer -> Approx.local_test
+  Scan.whole -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Scan.whole -> Approx.pull -> Approx.maps_star
+  Scan.whole -> Approx.pull -> Approx.maps_star -> Approx.point
+  Scan.whole -> Boxes.transfer -> Approx.local_test -> Approx.attained -> Approx.separation
+  Scan.whole -> Approx.pull -> Approx.unit
+  Scan.whole -> Boxes.transfer -> Boxes.compact
+  Scan.whole -> Boxes.transfer
+  Scan.whole -> Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Scan.whole -> Approx.faithful -> Rate.Tomography.necessary
+  Scan.whole -> ClosedChannel.value -> Reaction.Joint.formulas
+  Scan.whole -> Rate.Tomography.signal
+  Scan.whole -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Joint.transfer
+  Scan.whole -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Coherent.expect
+  Scan.whole -> Intrinsic.Operator.mass_nn
+  Scan.whole -> ClosedChannel.receive -> Intrinsic.scan
+  Scan.whole -> Intrinsic.Operator.Geometry.static
+  Scan.whole -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid -> Intrinsic.Operator.Geometry.stopped
+  Scan.whole -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid
+  Scan.whole -> ClosedChannel.value
+  Scan.whole -> ClosedChannel.receive
+  Scan.whole -> ClosedChannel.receive -> ClosedChannel.local_value -> ClosedChannel.recovery
+
+Regions.criterion (29 checked paths)
+  Regions.criterion -> Approx.onto -> Approx.attained
+  Regions.criterion -> Approx.onto -> Approx.closed
+  Regions.criterion -> Approx.onto -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Regions.criterion -> Approx.criterion
+  Regions.criterion -> Approx.onto -> Approx.detected
+  Regions.criterion -> Approx.faithful
+  Regions.criterion -> Approx.onto -> Approx.closed -> Approx.iso
+  Regions.criterion -> Approx.criterion -> Approx.local_test
+  Regions.criterion -> Approx.onto -> Approx.maps_smul
+  Regions.criterion -> Approx.pull -> Approx.maps_star
+  Regions.criterion -> Approx.onto
+  Regions.criterion -> Approx.onto -> Approx.attained -> Approx.point
+  Regions.criterion -> Approx.onto -> Approx.attained -> Approx.separation
+  Regions.criterion -> Approx.pull -> Approx.unit
+  Regions.criterion -> Approx.onto -> Approx.detected -> Approx.witness
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.deviation
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.local_value
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.lower
+  Regions.criterion -> Regions.transfer
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.upper
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff
+  Regions.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.positiveExtension
+  Regions.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.rule
+  Regions.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Witness.span
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.upper -> response_bound
+  Regions.criterion -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> response_move
+  Regions.criterion -> Approx.onto -> Approx.detected -> Approx.witness -> Rate.Margin.dual
+  Regions.criterion -> Approx.faithful -> Rate.Tomography.necessary
+  Regions.criterion -> ClosedChannel.value -> Reaction.Joint.formulas
+
+Protocol.history (31 checked paths)
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.closed
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Protocol.history -> Approx.faithful
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.closed -> Approx.iso
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test
+  Protocol.history -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Protocol.history -> Approx.pull -> Approx.maps_star
+  Protocol.history -> Approx.point
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained -> Approx.separation
+  Protocol.history -> Approx.pull -> Approx.unit
+  Protocol.history -> Protocol.reversible
+  Protocol.history -> Protocol.reversible -> Regions.causal
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.deviation
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.local_value
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower
+  Protocol.history -> Protocol.reversible -> Regions.transfer
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.upper
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff
+  Protocol.history -> Protocol.system -> Protocol.system._proof_1 -> dense_extension
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.upper -> response_bound
+  Protocol.history -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> response_move
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.product
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Protocol.history -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Protocol.history -> Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Protocol.history -> Approx.faithful -> Rate.Tomography.necessary
+  Protocol.history -> ClosedChannel.value -> Reaction.Joint.formulas
+
+Protocol.survey (43 checked paths)
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.closed
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained -> Approx.separation -> Approx.compact_test
+  Protocol.survey -> Protocol.history -> Approx.faithful
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.closed -> Approx.iso
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test
+  Protocol.survey -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Protocol.survey -> Approx.pull -> Approx.maps_star
+  Protocol.survey -> Protocol.history -> Approx.point
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Approx.local_test -> Approx.attained -> Approx.separation
+  Protocol.survey -> Approx.pull -> Approx.unit
+  Protocol.survey -> Protocol.history
+  Protocol.survey -> Protocol.reversible
+  Protocol.survey -> Protocol.reversible -> Regions.causal
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.deviation
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> Regions.local_value
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower
+  Protocol.survey -> Protocol.reversible -> Regions.transfer
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.upper
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff
+  Protocol.survey -> Protocol.system -> Protocol.system._proof_1 -> dense_extension
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.upper -> response_bound
+  Protocol.survey -> Protocol.reversible -> Regions.transfer -> Regions.zero_iff -> Regions.lower -> response_move
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.product
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Protocol.survey -> Protocol.cut -> Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Protocol.survey -> Protocol.history -> Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Protocol.survey -> Protocol.history -> Approx.faithful -> Rate.Tomography.necessary
+  Protocol.survey -> Protocol.history -> ClosedChannel.value -> Reaction.Joint.formulas
+  Protocol.survey -> Rate.Tomography.signal
+  Protocol.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Joint.transfer
+  Protocol.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Coherent.expect
+  Protocol.survey -> Intrinsic.Operator.mass_nn
+  Protocol.survey -> ClosedChannel.receive -> Intrinsic.scan
+  Protocol.survey -> Intrinsic.Operator.Geometry.static
+  Protocol.survey -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid -> Intrinsic.Operator.Geometry.stopped
+  Protocol.survey -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid
+  Protocol.survey -> Protocol.history -> ClosedChannel.value
+  Protocol.survey -> ClosedChannel.receive
+  Protocol.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> ClosedChannel.recovery
+
+Shift.shift (7 checked paths)
+  Shift.shift -> Shift.sends -> Shift.action
+  Shift.shift -> Shift.fixed
+  Shift.shift -> Shift.fixed -> Shift.orth -> Shift.norm_e
+  Shift.shift -> Shift.fixed -> Shift.orth
+  Shift.shift -> Shift.outside
+  Shift.shift -> Shift.path_step
+  Shift.shift -> Shift.sends
+
+Shift.fixed (2 checked paths)
+  Shift.fixed -> Shift.orth -> Shift.norm_e
+  Shift.fixed -> Shift.orth
+
+Shift.expected (0 checked paths)
+
+Shift.zero_phase (1 checked paths)
+  Shift.zero_phase -> Shift.far -> Shift.far._proof_1 -> Shift.entry
+
+Shift.counterexample (80 checked paths)
+  Shift.counterexample -> Shift.escape -> Approx.separation -> Approx.compact_test -> Approx.closed
+  Shift.counterexample -> Shift.escape -> Approx.separation -> Approx.compact_test
+  Shift.counterexample -> Shift.escape -> Approx.separation -> Approx.compact_test -> Approx.iso
+  Shift.counterexample -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Shift.counterexample -> Approx.pull -> Approx.maps_star
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Approx.upper -> Approx.mean_upper
+  Shift.counterexample -> Approx.point
+  Shift.counterexample -> Shift.escape -> Approx.separation
+  Shift.counterexample -> Approx.pull -> Approx.unit
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Approx.upper
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first -> Shift.S_adj
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial -> Shift.S_unit
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial -> Shift.S_unit -> Shift.twice -> Shift.action
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.adj
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first -> Shift.S_adj -> Shift.self -> Shift.adjoint
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast -> Shift.bad -> Shift.back
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast -> Shift.bad
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.dense
+  Shift.counterexample -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap -> Shift.entry
+  Shift.counterexample -> Shift.equality
+  Shift.counterexample -> Shift.escape
+  Shift.counterexample -> Shift.finite_gain
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift -> Shift.fixed
+  Shift.counterexample -> Shift.escape -> Shift.gap
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast -> Shift.good
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.representation -> Shift.implement
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first -> Shift.S_adj -> Shift.self -> Shift.adjoint -> Shift.ket_apply
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial -> Shift.S_unit -> Shift.twice -> Shift.length
+  Shift.counterexample -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost
+  Shift.counterexample -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap -> Shift.matrix
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.misses
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first -> Shift.instNormOneClassSubtypeOpMemStarSubalgebraComplexM -> Shift.normUnit
+  Shift.counterexample -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm -> Shift.norm_e
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_scalar
+  Shift.counterexample -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm -> Shift.orth
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift -> Shift.outside
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.representation -> Shift.path_step
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast -> Shift.bad -> Shift.phase_effect
+  Shift.counterexample -> Shift.w -> Shift.w._proof_1 -> Shift.phase_norm
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.phase_star
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.phase_twice
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.plus
+  Shift.counterexample -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.product
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.phase_twice -> Shift.projected
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.representation
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same
+  Shift.counterexample -> Shift.escape -> Shift.gap -> Shift.norm_first -> Shift.S_adj -> Shift.self
+  Shift.counterexample -> Shift.separation_fails -> Shift.contrast -> Shift.bad -> Shift.sends
+  Shift.counterexample -> Shift.separation_fails
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.skips
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.misses -> Shift.stable_value
+  Shift.counterexample -> Shift.instStarModuleRealSubtypeOpMemStarSubalgebraComplexM -> Shift.starScalar
+  Shift.counterexample -> Shift.terminal_gain
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.times
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial -> Shift.S_unit -> Shift.twice
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_scalar -> Shift.unitary
+  Shift.counterexample -> Shift.separation_fails -> Shift.lost -> Shift.same -> Shift.phase_star -> Shift.vacuum_star
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> dense_extension
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.product
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Shift.counterexample -> ClosedChannel.scores -> Rate.Test.iff_all
+  Shift.counterexample -> Rate.Tomography.necessary
+  Shift.counterexample -> Shift.terminal_gain -> Reaction.Joint.formulas
+  Shift.counterexample -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.representation -> Shift.implement -> ClosedChannel.Pulse.end_gate
+  Shift.counterexample -> Shift.equality -> Shift.stages -> Shift.step -> Shift.pulse -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Shift.counterexample -> Shift.terminal_gain -> Rate.Tomography.invisible
+  Shift.counterexample -> Shift.finite_gain -> Shift.initial -> Rate.Experiment.bounds
+
+Shift.saturation (77 checked paths)
+  Shift.saturation -> Shift.remote -> Shift.misses -> Approx.closed
+  Shift.saturation -> Shift.remote -> Shift.misses -> Approx.closed -> Approx.iso
+  Shift.saturation -> Shift.gap -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Shift.saturation -> Shift.gap -> Approx.pull -> Approx.maps_star
+  Shift.saturation -> Shift.gap -> Approx.upper -> Approx.mean_upper
+  Shift.saturation -> remote_bound -> Approx.point
+  Shift.saturation -> Shift.gap -> Approx.pull -> Approx.unit
+  Shift.saturation -> Shift.gap -> Approx.upper
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.S_adj
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.S_unit
+  Shift.saturation -> Shift.remote_response -> Shift.sends -> Shift.action
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.adj
+  Shift.saturation -> Shift.phase_size -> Shift.phase_star -> Shift.vacuum_star -> Shift.adjoint
+  Shift.saturation -> Shift.gap -> Shift.contrast -> Shift.bad -> Shift.back
+  Shift.saturation -> Shift.gap -> Shift.contrast -> Shift.bad
+  Shift.saturation -> Shift.gap -> Shift.contrast
+  Shift.saturation -> Shift.remote -> Shift.misses -> Shift.dense
+  Shift.saturation -> Shift.far -> Shift.far._proof_1 -> Shift.entry
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift -> Shift.fixed
+  Shift.saturation -> Shift.gap
+  Shift.saturation -> Shift.gap -> Shift.contrast -> Shift.good
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.representation -> Shift.implement
+  Shift.saturation -> Shift.phase_size -> Shift.phase_star -> Shift.vacuum_star -> Shift.adjoint -> Shift.ket_apply
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.last_site
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.S_unit -> Shift.twice -> Shift.length
+  Shift.saturation -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap
+  Shift.saturation -> Shift.gap -> Shift.lost
+  Shift.saturation -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap -> Shift.matrix
+  Shift.saturation -> Shift.remote -> Shift.misses
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.instNormOneClassSubtypeOpMemStarSubalgebraComplexM -> Shift.normUnit
+  Shift.saturation -> Shift.phase_size -> Shift.norm_e
+  Shift.saturation -> Shift.gap -> Shift.norm_first
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_scalar
+  Shift.saturation -> Shift.remote_response -> Shift.phase_next -> Shift.orth
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift -> Shift.outside
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.last_site -> Shift.path_step
+  Shift.saturation -> Shift.gap -> Shift.contrast -> Shift.bad -> Shift.phase_effect
+  Shift.saturation -> Shift.remote_response -> Shift.phase_next
+  Shift.saturation -> Shift.gap -> Shift.w -> Shift.w._proof_1 -> Shift.phase_norm
+  Shift.saturation -> Shift.phase_size
+  Shift.saturation -> Shift.phase_size -> Shift.phase_star
+  Shift.saturation -> Shift.remote_response -> Shift.phase_start
+  Shift.saturation -> Shift.phase_size -> Shift.phase_twice
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.plus
+  Shift.saturation -> Shift.gap -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.product
+  Shift.saturation -> Shift.phase_size -> Shift.phase_twice -> Shift.projected
+  Shift.saturation -> Shift.remote
+  Shift.saturation -> Shift.remote_response
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.representation
+  Shift.saturation -> Shift.phase_size -> Shift.returns
+  Shift.saturation -> Shift.gap -> Shift.lost -> Shift.same
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.S_adj -> Shift.self
+  Shift.saturation -> Shift.remote_response -> Shift.sends
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.shift
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.skips
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local
+  Shift.saturation -> Shift.remote -> Shift.misses -> Shift.stable_value
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.times
+  Shift.saturation -> Shift.gap -> Shift.norm_first -> Shift.S_unit -> Shift.twice
+  Shift.saturation -> Shift.phase_size -> Shift.returns -> Shift.unitary
+  Shift.saturation -> Shift.phase_size -> Shift.phase_star -> Shift.vacuum_star
+  Shift.saturation -> Shift.system -> Shift.system._proof_1 -> dense_extension
+  Shift.saturation -> remote_bound
+  Shift.saturation -> Shift.remote -> remote_of_return
+  Shift.saturation -> remote_bound -> response_add
+  Shift.saturation -> Shift.remote_response -> response_bound
+  Shift.saturation -> remote_bound -> response_move
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.product
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Shift.saturation -> Shift.stages -> Shift.step -> Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Shift.saturation -> Shift.stages -> Shift.step -> Shift.pulse -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+
+Shift.stress (61 checked paths)
+  Shift.stress -> Shift.still -> Shift.same -> Shift.misses -> Approx.closed
+  Shift.stress -> Shift.still -> Shift.same -> Shift.misses -> Approx.closed -> Approx.iso
+  Shift.stress -> Approx.pull -> Approx.pull._proof_4 -> Approx.maps_smul
+  Shift.stress -> Approx.pull -> Approx.maps_star
+  Shift.stress -> Shift.measured -> Approx.point
+  Shift.stress -> Approx.pull -> Approx.unit
+  Shift.stress -> Shift.still -> Shift.implement -> Shift.S_adj
+  Shift.stress -> Shift.balance -> Shift.stages -> Shift.step -> Shift.pulse -> Shift.S_unit
+  Shift.stress -> Shift.Z_adj
+  Shift.stress -> Shift.Z_unit
+  Shift.stress -> Shift.still -> Shift.bad -> Shift.sends -> Shift.action
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.adj
+  Shift.stress -> Shift.Z_adj -> Shift.phase_star -> Shift.vacuum_star -> Shift.adjoint
+  Shift.stress -> Shift.still -> Shift.bad -> Shift.back
+  Shift.stress -> Shift.still -> Shift.bad
+  Shift.stress -> Shift.balance
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.dense
+  Shift.stress -> Shift.far -> Shift.far._proof_1 -> Shift.entry
+  Shift.stress -> Shift.still -> Shift.expected
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.shift -> Shift.fixed
+  Shift.stress -> Shift.still -> Shift.good
+  Shift.stress -> Shift.still -> Shift.implement
+  Shift.stress -> Shift.Z_adj -> Shift.phase_star -> Shift.vacuum_star -> Shift.adjoint -> Shift.ket_apply
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.unitary -> Shift.twice -> Shift.length
+  Shift.stress -> Shift.still -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap
+  Shift.stress -> Shift.balance -> Shift.mapped
+  Shift.stress -> Shift.still -> Shift.S -> Shift.S._proof_1 -> Shift.local_swap -> Shift.matrix
+  Shift.stress -> Shift.measured
+  Shift.stress -> Shift.still -> Shift.same -> Shift.misses
+  Shift.stress -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm -> Shift.norm_e
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_scalar
+  Shift.stress -> Shift.still -> Shift.opposite
+  Shift.stress -> Shift.Z_unit -> Shift.phase_twice -> Shift.projected -> Shift.orth
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.shift -> Shift.outside
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.representation -> Shift.path_step
+  Shift.stress -> Shift.still -> Shift.bad -> Shift.phase_effect
+  Shift.stress -> Shift.w -> Shift.w._proof_1 -> Shift.phase_norm
+  Shift.stress -> Shift.Z_adj -> Shift.phase_star
+  Shift.stress -> Shift.Z_unit -> Shift.phase_twice
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.plus
+  Shift.stress -> Shift.u -> Shift.u._proof_1 -> Shift.plus_norm
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.product
+  Shift.stress -> Shift.Z_unit -> Shift.phase_twice -> Shift.projected
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.representation
+  Shift.stress -> Shift.still -> Shift.same
+  Shift.stress -> Shift.still -> Shift.opposite -> Shift.self
+  Shift.stress -> Shift.still -> Shift.bad -> Shift.sends
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.shift
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.on_entry -> Shift.skips
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local
+  Shift.stress -> Shift.still -> Shift.same -> Shift.misses -> Shift.stable_value
+  Shift.stress -> Shift.still
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> Shift.stabilizes -> Shift.stable_local -> Shift.times
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.unitary -> Shift.twice
+  Shift.stress -> Shift.balance -> Shift.unbiased
+  Shift.stress -> Shift.balance -> Shift.mapped -> Shift.unitary
+  Shift.stress -> Shift.Z_adj -> Shift.phase_star -> Shift.vacuum_star
+  Shift.stress -> Source.moments
+  Shift.stress -> Shift.system -> Shift.system._proof_1 -> dense_extension
+Excluded from Approx.covered: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap
+Excluded from Approx.separation: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value
+Excluded from Approx.sharp: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value
+Excluded from Approx.criterion: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey
+Excluded from Boxes.tight: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Local.support: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, ClosedChannel.Exposure.Record.bijective
+Excluded from Local.circuit: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey
+Excluded from Regions.averaging: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Regions.signal: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Regions.consistent: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Regions.criterion: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey
+Excluded from Protocol.common: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Protocol.bounded: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, SpatialLimit.Approx.result, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered
+Excluded from Protocol.history: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, SpatialLimit.Regions.criterion, SpatialLimit.Approx.criterion, SpatialLimit.Boxes.transfer
+Excluded from Shift.misses: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Rate.Tomography.determines, Rate.Test.law, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value
+Excluded from Shift.counterexample: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, SpatialLimit.Approx.sharp, SpatialLimit.Approx.witness, SpatialLimit.Regions.criterion
+Excluded from Shift.saturation: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey
+Excluded from Shift.stress: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, SpatialLimit.Shift.terminal_gain, SpatialLimit.Shift.initial, SpatialLimit.Shift.counterexample
+Proof audit passed: 18 roots, 461 paths (379 local and 82 to the library), 18 groups of 250 exclusions.
+Six fault controls detected an extra axiom, wrong owner, a cut path and three forbidden dependencies.

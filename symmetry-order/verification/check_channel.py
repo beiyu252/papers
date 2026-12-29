@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from dataclasses import dataclass
 from collections import Counter, deque
 from pathlib import Path
 import os
@@ -290,9 +291,46 @@ def digest(lines):
     return hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
 
 
-def inventory():
+@dataclass(frozen=True)
+class ProofPlan:
+    source: Path
+    ns: str
+    owner: str
+    modules: int
+    expected: dict
+    named: int
+    fingerprint: str
+    roots: list
+    dependencies: dict
+    exclusions: dict
+    local_count: int
+    paths_digest: str
+
+
+CHANNEL = ProofPlan(
+    SOURCE,
+    NS,
+    "supplement",
+    758,
+    {
+        ("library", "def"): 4562,
+        ("library", "thm"): 10659,
+        ("supplement", "def"): 80,
+        ("supplement", "thm"): 231,
+    },
+    117,
+    "172af3d48b544a1101c0d7112b2302b31121df41c6ce3ca0b90a601f851c43ec",
+    ROOTS,
+    LIBRARY,
+    EXCLUDE,
+    356,
+    "aef6665a5411a1d71259e2a4a0697adefd5bff4eb4508f5f44caa708cceaa517",
+)
+
+
+def inventory(plan=CHANNEL):
     """Track the actual names of all public supplement theorems."""
-    src = SOURCE.read_text(encoding="utf-8")
+    src = plan.source.read_text(encoding="utf-8")
     text = re.sub(r"/-.*?-/", "", src, flags=re.S)
     require(
         not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", text),
@@ -310,11 +348,13 @@ def inventory():
             names.append(".".join(filter(None, [*namespace, row.split()[1]])))
         elif row.startswith("#print axioms "):
             reports.append(row.split()[2])
-    require(not namespace and len(names) == len(set(names)) == 117, "Theorem inventory")
+    require(
+        not namespace and len(names) == len(set(names)) == plan.named,
+        "Theorem inventory",
+    )
     require(reports == names, "Missing or misordered axiom requests")
     require(
-        digest(names)
-        == "172af3d48b544a1101c0d7112b2302b31121df41c6ce3ca0b90a601f851c43ec",
+        digest(names) == plan.fingerprint,
         "Unexpected theorem name",
     )
     return names
@@ -325,6 +365,10 @@ def check_axioms(names, result):
     for row in result.splitlines():
         if not row.strip():
             continue
+        no_deps = re.fullmatch(r"'([^']+)' does not depend on any axioms", row)
+        if no_deps:
+            reports.append(no_deps[1])
+            continue
         m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]+)\]", row)
         require(m and set(m[2].split(", ")) <= AXIOMS, "Axiom report: " + row)
         reports.append(m[1])
@@ -333,7 +377,7 @@ def check_axioms(names, result):
     print(f"All {len(reports)} named theorems have individual axiom reports.")
 
 
-def term_graph(output):
+def term_graph(output, plan=CHANNEL):
     graph, kinds, notes = {}, {}, []
     for row in output.splitlines():
         if not row.startswith("NODE\t"):
@@ -346,22 +390,20 @@ def term_graph(output):
         kinds[name] = (group, kind)
     require(all(q in graph for edges in graph.values() for q in edges), "Orphan edge")
     require(
-        Counter(kinds.values())
-        == {
-            ("library", "def"): 4562,
-            ("library", "thm"): 10659,
-            ("supplement", "def"): 80,
-            ("supplement", "thm"): 231,
-        },
+        Counter(kinds.values()) == plan.expected,
         f"Term inventory {Counter(kinds.values())}",
     )
+    count = sum(plan.expected.values())
+    proved = sum(n for (_, kind), n in plan.expected.items() if kind == "thm")
     require(
-        notes[0] == "Read 758 project modules, 15532 declarations"
+        notes
+        and notes[0] == f"Read {plan.modules} project modules, {count} declarations"
         and notes[-1] == "AUDIT OK",
         "Incomplete declaration replay",
     )
     require(
-        "Kernel replay passed: 15532 declarations (10890 theorem constants)" in notes,
+        f"Kernel replay passed: {count} declarations ({proved} theorem constants)"
+        in notes,
         "Unexpected replay totals",
     )
     require(
@@ -389,22 +431,22 @@ def routes(graph, root):
     return result
 
 
-def paths(names, graph, kinds):
+def paths(names, graph, kinds, plan=CHANNEL):
     for name in names:
         require(
-            kinds.get(name) == ("supplement", "thm"), "Wrong owner or kind for " + name
+            kinds.get(name) == (plan.owner, "thm"), "Wrong owner or kind for " + name
         )
     local, required = [], []
 
     def short(s):
-        return s.removeprefix(NS).removeprefix(PROJECT)
+        return s.removeprefix(plan.ns).removeprefix(PROJECT)
 
-    for name in ROOTS:
-        start = NS + name
+    for name in plan.roots:
+        start = plan.ns + name
         seen = routes(graph, start)
         targets = sorted(n for n in names if n in seen and n != start)
         local.extend(name + " " + short(n) for n in targets)
-        targets.extend(PROJECT + key for key in LIBRARY.get(name, ()))
+        targets.extend(PROJECT + key for key in plan.dependencies.get(name, ()))
         print(f"\n{name} ({len(targets)} checked paths)")
         for n in targets:
             require(
@@ -415,16 +457,14 @@ def paths(names, graph, kinds):
             required.append((name, n))
             print("  " + " -> ".join(map(short, path)))
     require(
-        len(local) == 356
-        and digest(sorted(local))
-        == "aef6665a5411a1d71259e2a4a0697adefd5bff4eb4508f5f44caa708cceaa517",
+        len(local) == plan.local_count and digest(sorted(local)) == plan.paths_digest,
         "Named dependencies of the supplement changed",
     )
-    covered = {NS + n for n in (*ROOTS, *" ".join(local).split())}
+    covered = {plan.ns + n for n in (*plan.roots, *" ".join(local).split())}
     require(covered == set(names), "Theorem outside the named checks")
     excluded = 0
-    for name, absent in EXCLUDE.items():
-        seen = routes(graph, NS + name)
+    for name, absent in plan.exclusions.items():
+        seen = routes(graph, plan.ns + name)
         for n in absent:
             key = PROJECT + n
             require(
@@ -433,9 +473,9 @@ def paths(names, graph, kinds):
             excluded += 1
         print(f"Excluded from {name}: " + ", ".join(absent))
     print(
-        f"Proof audit passed: {len(ROOTS)} roots, {len(required)} paths "
+        f"Proof audit passed: {len(plan.roots)} roots, {len(required)} paths "
         f"({len(local)} local and {len(required) - len(local)} to the library), "
-        f"{len(EXCLUDE)} groups of {excluded} exclusions."
+        f"{len(plan.exclusions)} groups of {excluded} exclusions."
     )
 
 
