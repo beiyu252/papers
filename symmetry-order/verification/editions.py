@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent
 PROOF_REVISION = "d39af03d54c07c7d1863c5fee811ed8c6d101dab"
 RUN_REVISION = "7679352dd210395ced713d586c1d1c4ba0f6acf9"
 CHANNEL_REVISION = "bdcf311a54927b7b14692ecd2b04443771701b72"
+CONTROL_REVISION = "af5beea725934cdda8311df99bdec18af747220e"
+CONTROL_PROOF_REVISION = "43e792b250b6a40b0dc092dc4326bd4ea5122b41"
 SCALE_REVISION = "d9fe34820a34199f1e04584670c262df17245504"
 LABORATORY_REVISION = "c5795b8d78affe399bc4001d60ac17d00e78d722"
 PAIR_REVISION = "7bf1b9c0110cd7db63874beb9c35cfc4a0834020"
@@ -534,7 +536,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 709)]
+TAGS = [str(i) for i in range(1, 755)]
 FIGURES = (
     "split",
     "threshold",
@@ -583,9 +585,146 @@ FIGURES = (
     "reaction-tails",
     "reaction-sector",
 )
+
+
+CONTROL_FIGURES = ("range", "clocks", "gains", "fork", "shear")
+CONTROL_THEOREMS = (
+    (  # H.1
+        "Bench.gains",
+        "Bench.decode",
+        "Bench.first",
+        "Bench.covariance",
+    ),
+    (  # H.2
+        "Source.contact",
+        "Contact.reduction",
+        "Contact.local_bound",
+        "Rail.unbounded",
+    ),
+    (  # H.3
+        "Chart.budget",
+        "Wire.barrier",
+        "Wire.screen",
+        "Windows.simultaneous",
+        "Windows.interchange",
+    ),
+    (  # H.4
+        "Cone.back",
+        "Cone.Relay.precise",
+        "Cone.Relay.price",
+        "Rail.Optical.criterion",
+    ),
+    (  # H.5
+        "Cone.EndChart.cauchy",
+        "Cone.Signals.exact_cut",
+        "Cone.Signals.strength",
+        "Cone.Signals.conservation",
+    ),
+    (  # H.6
+        "Rail.populations",
+        "Rail.Optical.exact_profile",
+        "Rail.Exchanges.terminal",
+        "Rail.erased",
+        "Rail.record",
+    ),
+    (  # H.7
+        "Matched.matched",
+        "Throat.all_cells",
+        "Throat.terminal",
+        "Throat.obstruction",
+        "Throat.Plain.comparison",
+    ),
+    (  # H.8
+        "Tag.exact_gain",
+        "Tag.Run.overlap",
+        "Tag.Plate.persistent",
+        "Tag.Plate.coincidence",
+        "Tag.Reading.iff_transfer",
+    ),
+    (  # H.9
+        "Tag.Sphere.calibrate",
+        "Tag.Sphere.forecast",
+        "Tag.Sphere.rigid",
+        "Tag.Sphere.work",
+        "Cone.Recorder.round",
+    ),
+    (  # H.10
+        "Fork.Direction.match_field",
+        "Fork.Direction.margin",
+        "Fork.Direction.active",
+        "Fork.merge",
+        "Fork.no_history",
+    ),
+    (  # H.11
+        "Fork.obstruction",
+        "Fork.rough",
+        "Tag.Sphere.strength",
+        "Tag.Sphere.history",
+        "Tag.Sphere.same_time",
+    ),
+    (  # H.12
+        "Rulers.Rule.virtual",
+        "Rulers.Periods.work",
+        "Rulers.Periods.einstein",
+        "Rulers.Launch.solve",
+        "Rulers.Periods.history",
+    ),
+    (  # H.13
+        "Rulers.Periods.forecast",
+        "Rulers.Periods.power",
+        "Rulers.Launch.triaxial",
+        "Rulers.Launch.unequal",
+        "Rulers.Periods.calibrator",
+    ),
+    (  # H.14
+        "Cone.Recorder.actual",
+        "Cone.Recorder.all_directions",
+        "Cone.Recorder.fixed_label",
+        "Cone.Recorder.static",
+    ),
+    (  # H.15
+        "Rulers.Survey.scan",
+        "Rulers.Survey.finite",
+        "Rulers.Boundary.cylinder_test",
+        "Rulers.Boundary.torus_test",
+        "Rulers.Periods.separate",
+    ),
+    (  # H.16
+    ),
+)
+CONTROL_BLOB = BLOB.replace(PROOF_REVISION, CONTROL_PROOF_REVISION)
+
+
+def controller_targets() -> dict[str, str]:
+    """Bind each named Appendix H citation to the separate 595-row proof index."""
+    index = (ROOT / "CONTROL.proofs.md").read_text(encoding="utf-8")
+    pairs = re.findall(r"\[\x60([^\x60\]]+)\x60\]\((\w+\.lean#L\d+)\)", index)
+    if len(pairs) != 595 or len(dict(pairs)) != 595 or len({t for _, t in pairs}) != 595:
+        raise ValueError("Incomplete or ambiguous controller theorem index")
+    return {key: CONTROL_BLOB + target for key, target in pairs}
+
+
+def check_control_page(
+    n: int, page: str, urls: list[str], destinations: dict[str, str]
+) -> None:
+    """Reject a valid but unrelated cited theorem, even if both languages agree."""
+    if not 1 <= n <= len(CONTROL_THEOREMS) or not re.search(rf"^### H\.{n}　", page, re.M):
+        raise ValueError("Incorrect Appendix H section")
+    expected = [destinations.get(key) for key in CONTROL_THEOREMS[n - 1]]
+    if urls != expected:
+        raise ValueError(f"Misdirected Appendix H proof in H.{n}")
+    if n == 16:
+        normalized = page.replace(",", "")
+        for count in (595, 773, 18533, 12781, 105, 3909, 1630, 6282):
+            if not re.search(rf"(?<!\d){count}(?!\d)", normalized):
+                raise ValueError(f"Missing Appendix H verification count {count}")
+
+
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
-} | {f"figures/{name}.svg" for name in FIGURES}
+} | {f"figures/{name}.svg" for name in FIGURES} | {
+    f"verification/control-{name}.svg" for name in CONTROL_FIGURES
+}
 CLAIMS = [
     "Theorem 1",
     "Theorem 2",
@@ -625,7 +764,7 @@ CLAIMS = [
     "Theorem 49",
     "Theorem 50",
     "Theorem 51",
-    *(f"Theorem {i}" for i in range(52, 245)),
+    *(f"Theorem {i}" for i in range(52, 258)),
 ]
 
 
@@ -704,11 +843,15 @@ def appendix(text: str) -> tuple[list[tuple[str, str, str]], list[str]]:
     return rows, values
 
 
-def source_locations(md: str, allowed: set[str]) -> list[str]:
+def source_locations(
+    md: str, allowed: set[str], extra: set[str] | None = None
+) -> list[str]:
     urls = re.findall(r"\]\(([^)\s]+\.lean#L[^)\s]*)\)", md)
     if len(urls) != md.count(".lean#L"):
         raise ValueError("Malformed paper source link")
     for url in urls:
+        if extra is not None and url in extra:
+            continue
         if not url.startswith(BLOB) or url.removeprefix(BLOB) not in allowed:
             raise ValueError(f"Unindexed or unpinned paper source link {url}")
     return urls
@@ -816,6 +959,15 @@ def check_run_links(article: str, trace: str, source: str) -> None:
             )
     if article.count(channel) != 5:
         raise ValueError(f"{source} unexpected channel link")
+    control = f"{root}{CONTROL_REVISION}/symmetry-order/verification/"
+    for name in (
+        f"CONTROL{suffix}.md", f"CONTROL{suffix}.pdf", "CONTROL.proofs.md",
+        "CONTROL.txt", "check_control.py", "control.html",
+    ):
+        if article.count(control + name) != 1:
+            raise ValueError(f"{source} missing or duplicated controller reference {name}")
+    if article.count(control) != 6:
+        raise ValueError(f"{source} unexpected controller link")
     if BLOB + "Applications.lean" not in article:
         raise ValueError(f"{source} missing archived external examples")
 
@@ -1531,6 +1683,52 @@ dfb41f5ad633b420141558ed159427d49ce6a7e61beba345628f981659320edf
 97d8ec3f65bbe4ff6f873d62e0e6e0e76db07eeb7776c058b29604d3a796dbe4
 ce922da26532421c1f62787aa4ecce0b0c810eb755e9ce44344de053ad9c50e6
 7d1871fa91c9ce9aba4ae49189993b1decb2e1633298db2ccf603b828d1f2e4c
+d34205c9b5929f2c3730486d6a743e92635095838f3cfa2c88a6b79abc3d33dd
+5aaa45d2ce86ec78088bb182f748ab7e5c688c42f4824d2d1a174bba0a073dc7
+cc72944e301f24bb48017bfceb30bc4bfb0f10136a621d8e01b2d3c5d391c854
+800229f5677c4b6b084678c3ae02581d9ddc1b1c2cb7db073ba14da4393e2fed
+716af8e9603fe603aa10797a8252adfc86cccc4fcf0f95de858f882636a068c4
+096a210659261fe3a037e8ab54a8feaf6fe8cd5d9f8f56af39303332dd717f1f
+b2d8378846ed2ebc9d468c37ba2665246810543d870f8c4992c5d737df1dbc5d
+d06c88ac7795fcbd447eddb0270281aeef9135bde7f5df0862acdc1df04932c0
+d2ce95a0db15d377cd08bea7c8c0766ed584e4f8f4b618349e3e7861ca8924f9
+e360a606f5bc6dd35cd8ea11c1d00e2d0b2d06c7a1f096bf0e3af65324d1e459
+98b460e0b0b775ac5c59de16fe95cef86d7e3b13d7dec5b42e04be2f0963bcc0
+98f4026e3763210a59be08ff38a250c0852356a0f1fef5fc2f83d9311033e22b
+d0717b52de648e0323cc642e7ba9a7e9f6a199db447f7ee22ac0851d287c07a4
+7d4978a8869326eb58417ef19fcacce190588b8af050a612d1fbc8476059057d
+aca9cb3576610f82a5600522cf0f214037bc7f7d486baa0db8d0eac146086237
+e20479c93b1a58fb45cbc0d33a6ac7a1cb2a7af61e96325d024b326280895696
+0be83299f5f89f5371b2e55842471aefba9b7bf6dac30e69cff8e3f1b955a165
+1d1d0b74596eb586815d6d127a1a09dbaec4bbb196e67dbd30d0d813a61bb10c
+4f340aa6c7dd6eb3e98f28b6e9cf92e8ea5496925af076aef0045a154c119a05
+a7615044c5dcdff7943017af96540257e067f7f97cf146541157090c4a587669
+3606daba416448441373bc2d9805d58f829a40a7b4b4d5bf0d2c2792891a5277
+efe372b5333243a17552f70aa13ac7152189c27f4643b4e8d2d26a80f05a6d1a
+2882409bc50bae4219e754c577e4e356f522c55d0e30ffcd843b1b2d19290121
+e3b69eae4c8c50b4326349f90477ec6cb948ff5bf829a52dd041d8a0e8abe06e
+aeccce4509af5b23b827c78883c2a88abeca681dca94d0f5b483d0fd393a28f9
+f9e6d37bc6dada5fb69741270a402fa8a8eb88c26c39fb37402068aba917bed3
+2e2f7b8cc09744ced4bb89aed8a2ffe51912e0fcbad2f1f19f804aadca70448a
+82eab38407efbce31afe65a1384e60d49434b5291e7867ae0356080459738764
+6cb2d5785a9062ecebc9c65cd39c3641f430b06b1edb448611185b60c88a7e8a
+2dc43145cb7afdb382b668485587357fd117d4f16076ddf5e7039183566c2ead
+3c804f96949cad98f5005bf724ca19ece0619b9cb9adb28e4ac8886a9255c237
+4a79793a0fb5d4f3b8115f7a397c727923e41c4ad68c50881ce051dc7924bae3
+c4b44852d578e98314df4a3a82b3a2312b2abc89c1e308f93f607c785b79198e
+2894c0e2957784826b983be9c47f6ff084a442a8575f8afe3ddf9ebaaa806483
+fb4f418eff486dec19cdf8943e0f2aee11d1de9bc5b46b1e6e01850be82f5453
+07ed4e597f77b202b71da3a0495a42e7ef548e8fcd0e94ff9ac50ea8410b6e3c
+657529a0e2d932396efb12673209f7c39f44e4c93c0ee49da7718bd13d13901c
+83c6805ac3510df67f81ba8b5b00e1bcc03ac2222909c4d58480968e3a121b58
+f0763c40644933301bbabf68c276e078e859c1b7d2f3d88b20669a85487650e5
+98a5e8d3935d26a3ee4667839193b80ded1e0c715a7b53e1b65427387fb794ae
+c65873990fd27db6cdc95a3a44a639c72c681ca1f3218319c412da3565dcfb56
+daf5eb135b932c8f0fa8c4bbbc6b94c309792b32fd34b711e896f2b84f266286
+d39c7675e8bd15e8d77cbebef89f12b3d2fbc5f8e248e1c0ea0421e8644ada17
+59a5310d8d6365ca6251aabbb44c92034c199e57aeedecd4803412fa3b359a68
+6e3d2bde6de40dff3ec0b9a4c142ff40c23883afed4383f3894d190b7c460b46
+e369f1dcd48d608d189a00109adecd10409328e668dec4465760d1e85ea4bafa
 """.splitlines()
 
 
@@ -1554,6 +1752,8 @@ def typst_check(typ: str, locations: list[str]) -> None:
         raise ValueError("Different Typst proof references")
     if re.findall(r'#graphic\("figures/([\w-]+)\.svg"\)', typ) != list(FIGURES):
         raise ValueError("Missing or reordered Typst figure")
+    if re.findall(r'#graphic\("verification/control-([\w-]+)\.svg"\)', typ) != list(CONTROL_FIGURES):
+        raise ValueError("Missing or reordered Typst controller figure")
     if any(marker in typ for marker in (r"\$\$", "FIGURETOKEN", "VBAR")):
         raise ValueError("Unconverted Typst content")
 
@@ -1897,7 +2097,7 @@ def check_rates(article: str) -> None:
     """Check high-impact transcriptions even when both editions share a typo.
 
     The comparisons bind selected earlier formulas and every equation from
-    (169) through (708) to this edition. Lean handles
+    (169) through (754) to this edition. Lean handles
     the implications. Recompute the two visit gaps here using rational arithmetic.
     """
     from fractions import Fraction
@@ -2530,6 +2730,52 @@ def check_rates(article: str) -> None:
         706: r"I_{\mathrm{full}}=\tfrac12,\qquadI_{\mathrm{acc}}=\begin{cases}0&\quadt\le0,\\\tfrac12&\quadt>0,\end{cases}\qquadI_{\mathrm{m}}=\tfrac7{32}.",
         707: r"x_j=V_*g_j(a),\qquad\Delta=x_0-x_1=V_*ab(a)/5>0.",
         708: r"2\epsilon<\Delta,\qquad\lim_{a\downarrow1}\Delta^{-1}=+\infty.",
+        709: r"S=\sup_xF(x,x),\qquadO=\sup_zF(Dz,-z).",
+        710: r"S=I/(1+D),\qquadO=DI/(1+D),\qquad0\leS+O=I\le1/2.",
+        711: r"D(\alpha,l)=\omega[(X+\alpha\mathbf1+lT)^2]+R,\qquadR\ge0.",
+        712: r"M=V(Q-\Lambda)/\gamma=\omega([d]+[c+Bk]+u(u+2)[k]).",
+        713: r"f=-\omega(\{c,k\}_+)+p,\qquadU=\cos(fh)\mathbf1+i\sin(fh)B.",
+        714: r"\omega([d])+u|f|\leM.",
+        715: r"h_i=N_{n_i}(s_i)\Deltat_i,\qquad|f_i|h_i\leW_{n_i}\Deltat_i/u.",
+        716: r"\sum_{n\inE}a_n(m)/W_n\le2T/u,\quad\|F_m^{\pm1}x-F_{m,n}^{\pm1}x\|\lea_n(m)\|x\|.",
+        717: r"\sum_nW_n^{-1}=\infty\quad\lor\quad\sum_nd_n=\infty.",
+        718: r"G^{-1}x=G^2x-(4\cos^2\theta-1)(Gx-x).",
+        719: r"T\ge\sum_{n\gej+1}\max(d_n,r/W_n),\qquadr=\deltau/(4\|x\|).",
+        720: r"ds^2_{\mathrm{rad}}=-N^2dt^2+m^2dx^2,\qquadF'(x)=m/N.",
+        721: r"\lim_{x\to\infty}F(x)=\infty.",
+        722: r"\|F_l^{\pm1}x-F_i^{\pm1}x\|\le2B_0(t_l-t_i)\|x\|.",
+        723: r"\xi_\pm=e^{i\piZ/4}(\pme_0+e_1)/\sqrt2,\qquadp_0=0,\quadp_{i\ge1}=1/2.",
+        724: r"h_i=\max(d_i,\pi\alpha_i/(8W_i)),\quadw_i=\pi/(8h_i),",
+        725: r"k=\sqrt{w_i},\quadc=-2k,\quadd=\sqrt{W_i-(\alpha_i-1)w_i}.",
+        726: r"F(\lambda\mathbf1+K)=\lambda\mathbf1+LKL^*.",
+        727: r"ds^2=-N^2dt^2+dx^2+d\Omega_2^2,\qquadG_{\hata\hatb}=\operatorname{diag}(1,-1,N''/N,N''/N).",
+        728: r"A=\pi(3q^2-2q^3)/2,\quadf=A',\quadH_{\mathrm{op}}=(V+p_if)\mathbf1-fB_i.",
+        729: r"\lim_{t\uparrow4}I_t=1/2,\qquadI_{\mathrm{end}}=0.",
+        730: r"x_*=P_u-P_v,\quadI=(1-|\langleu,v\rangle|^2)/2,\quad\fracd{dt}\langleu,v\rangle=0.",
+        731: r"Pu=Pv,\qquad\langleP^\perpu,P^\perpv\rangle=0,\qquadp=\|Pu\|^2=\sqrt{1-2I}.",
+        732: r"M=b+(53-24\sqrt{1-2I})g.",
+        733: r"v_J=\tfrac65\|J-Q\mathbf1/3\|_F^2,\quadE_\kappa=\frac1\gamma\int\big(\sqrt{(\kappa+|Q|)^2+v_J}-\kappa\big)\,dV.",
+        734: r"E_\kappa(t)=3V_0a_t(1+v_t^2)=b(a_t)+C_sg(a_t).",
+        735: r"P=-\frac{b'+C_sg'}{3V_0a^2},\qquad\dotE_\kappa=-3V_0a^2vP.",
+        736: r"g=V_0a/20,\qquadb=V_0a[19/20+3(a-1)\sqrt{(a-1)_+}].",
+        737: r"q=(dt/4)_+,\quada=1+q^4,\quadv=dq^3,\quad\dotv=3q^2/4.",
+        738: r"\rho=3(1+v^2)/a^2,\qquadP=-(1+v^2+2a\dotv)/a^2.",
+        739: r"\dotA_j=b+jg\quad(j=29,53),\qquad0<\dotA_{53}-\dotA_{29}=24g\le2E_\kappa.",
+        740: r"\|D_t\|\leb+53g\le(53/29)M=(159/29)V_0a(1+v^2).",
+        741: r"\dota=v,\qquad\dotv=-(1+v^2+a^2P)/(2a).",
+        742: r"b=b_0+\sum_iB_iy_i,\qquadg=g_0+\sum_iG_iy_i.",
+        743: r"p_i=-a_i\partial_{a_i}M/V=A_iy_i/V,\qquad\dotM=-V\sum_ih_ip_i.",
+        744: r"\doty_i=-h_iy_i,\qquad\doth_i=-\thetah_i+p_i+(\rho-\sum_jp_j)/2.",
+        745: r"\dot\rho=-\theta\rho-\sum_ih_ip_i,\qquad\fracd{dt}[V^2(Q-\rho)]=0.",
+        746: r"v_J=\tfrac25\sum_{i<j}(w_i-w_j)^2,\qquadE_\kappa=\sqrt{(\kappaV+M)^2+V^2v_J}-\kappaV.",
+        747: r"(E_\kappa-M)(E_\kappa+M+2\kappaV)=V^2v_J.",
+        748: r"\dotE_\kappa=\thetaE_\kappa+V[2(\kappa+Q)\dotQ+\dotv_J]/(2D).",
+        749: r"E_0=\sqrt{657/5},\qquad\dotM=-987/50,\qquad\dotE_0=-61029/(250\sqrt{657/5}).",
+        750: r"r_j(t,x)=N_t(x)^{-1}\partial_t\logL_t(x,v_j).",
+        751: r"q_t=\Lambda+\gamman_t[b_t+(53-24\sqrt{1-2i})g_t].",
+        752: r"E_\kappa(s)=\mathcalE_s(i)=\mathcalE_t(i)=E_\kappa(t).",
+        753: r"(A+B)/2\le\gamma\varepsilon_\kappa\leA+B.",
+        754: r"4\pi(\sqrt{(\kappa+1)^2+4/5}-\kappa)>0.",
     }
     for n, target in expected.items():
         if (
@@ -2721,18 +2967,22 @@ def compare(
             raise ValueError("Incorrect equation or statement numbering")
         if re.findall(r"!\[.*?\]\(figures/([\w-]+)\.svg\)", doc) != list(FIGURES):
             raise ValueError("Missing or reordered figure")
+        if re.findall(r"!\[.*?\]\(verification/control-([\w-]+)\.svg\)", doc) != list(CONTROL_FIGURES):
+            raise ValueError("Missing or reordered controller figure")
     if printed_counts(zh) != printed_counts(en):
         raise ValueError("Different verification counts in Appendix C")
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 416 or len(pages[1]) != 416:
-        raise ValueError("Expected 416 aligned text sections in each edition")
+    if len(pages[0]) != 432 or len(pages[1]) != 432:
+        raise ValueError("Expected 432 aligned text sections in each edition")
+    destinations = controller_targets()
+    controller_urls = set(destinations.values())
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
         headings = [
-            re.findall(r"^#{2,3} ((?:[A-G]|\d+)(?:\.\d+)*)　", s, re.M)
+            re.findall(r"^#{2,3} ((?:[A-H]|\d+)(?:\.\d+)*)　", s, re.M)
             for s in (left, right)
         ]
         if headings[0] != headings[1]:
@@ -2745,12 +2995,16 @@ def compare(
         d = sum(item.startswith("$$") for item in a)
         displays += d
         inline += len(a) - d
-        paths = [source_locations(s, allowed) for s in (left, right)]
+        extra = controller_urls if 407 <= at <= 422 else None
+        paths = [source_locations(s, allowed, extra) for s in (left, right)]
+        if extra is not None:
+            for page, links in zip((left, right), paths, strict=True):
+                check_control_page(at - 406, page, links, destinations)
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (3945, 937, 1227, 1025):
-        raise ValueError("Unexpected v5.3 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (4137, 983, 1297, 1095):
+        raise ValueError("Unexpected v5.4 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)

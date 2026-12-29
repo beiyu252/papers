@@ -1417,6 +1417,12 @@ def show_paths(paths: dict[str, list[list[str]]], root: str) -> None:
 
 def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, int]:
     """Check the cross-reference as an index. Semantic review still requires a reader."""
+    from check_appendix_h import check_labels, split_article
+
+    # The two indices have different kernel environments. Verify the full
+    # numbering first, then match each statement in its own proof inventory.
+    paper, controls = split_article(paper)
+    check_labels(controls)
     equations = re.findall(r"\\tag\{(\d+)\}", paper)
     if equations != [str(n) for n in range(1, 709)]:
         raise ValueError("Unexpected equation numbering in the paper")
@@ -1723,6 +1729,9 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     chains = dependency_paths(report, owners)
     index = (ROOT / "PROOFS.md").read_text("utf-8")
     rows, cited = proof_index(index, PAPER.read_text("utf-8"), owners)
+    from check_appendix_h import audit as audit_h
+
+    audit_h()
     edition = check_editions()
     replayed = re.search(
         r"^Kernel replay passed: (\d+) declarations \((\d+) theorem constants\)$",
@@ -1757,6 +1766,10 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
             print(line)
     print(
         f"Checked {rows} proof-index entries, 708 numbered equations, {cited} distinct citations."
+    )
+    print(
+        "Checked 64 Appendix H cross-references. "
+        "Run check_control.py --lean to replay the separate controller modules."
     )
     print(
         f"Validated {sum(map(len, chains.values()))} proof paths across {len(chains)} roots."

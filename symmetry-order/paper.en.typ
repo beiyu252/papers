@@ -1,5 +1,5 @@
-// Standalone manuscript for Typst 0.15.2 with the forty-six local SVG figures.
-// Lean declaration links target proof revision d39af03d54c0.
+// Standalone manuscript for Typst 0.15.2 with the fifty-one local SVG figures in figures/ and verification/.
+// Lean declaration links target revisions d39af03d54c0 and 43e792b250b6 (Appendix H).
 #let zh = false
 #set document(title: "Symmetry–order conservation, gravitational mass and spatial scale", keywords: ("symmetry–order conservation","quantum channels","predictive gain","gravitational energy","scaling laws","shear","spatial rates","quasi-local mass","Lean"), date: none)
 #let ink = rgb("#142732")
@@ -81,6 +81,11 @@
   else if n <= 378 {if zh [物质源与非紧空间] else [Matter and noncompact space]}
   else if n <= 384 {if zh [能级与扇区辨识] else [Levels and sector access]}
   else if n <= 406 {if zh [附录 G 的形式化] else [Proofs for Appendix G]}
+  else if n <= 410 {if zh [时钟与局部强度] else [Clocks and local strength]}
+  else if n <= 414 {if zh [因果路径与量子标记] else [Causal paths and quantum markers]}
+  else if n <= 417 {if zh [封闭宇宙的历史] else [Histories in a closed universe]}
+  else if n <= 421 {if zh [方向功率与空间积分] else [Power and spatial integration]}
+  else if n <= 422 {if zh [附录 H 的核查] else [Checks for Appendix H]}
   else {if zh [参考文献] else [References]}
 }
 #set page(paper:"a4",margin:(left:60pt,right:60pt,top:60pt,bottom:55pt),
@@ -98,7 +103,7 @@
     #line(length:100%,stroke:.55pt+linecol)
     #v(2pt)
     #set text(font:sans,fill:gray,size:8.9pt)
-    #if zh [预印本　·　第 5.3 版　·　2026 年 12 月 29 日] else [Preprint　·　Version 5.3　·　29 December 2026]
+    #if zh [预印本　·　第 5.4 版　·　2026 年 12 月 29 日] else [Preprint　·　Version 5.4　·　29 December 2026]
     #h(1fr) #context counter(page).display("1")　/　#context counter(page).final().first()
   ])
 #set text(font:bodyface,lang:if zh {"zh"} else {"en"},fill:ink,size:12pt)
@@ -181,6 +186,8 @@
   #link(<intrinsic>)[#if zh [非线性] else [Gains]　284]
   #h(1fr)
   #link(<reaction>)[#if zh [反作用] else [Feedback]　353]
+  #h(1fr)
+  #link(<control>)[#if zh [时钟] else [Clocks]　407]
 ]
 
 #let leanfrag(t, tight:false) = block(width:100%,above:11pt,below:12pt,breakable:false,fill:rgb("#f1f5f6"),
@@ -198,24 +205,24 @@
   #t]
 
 // Symmetry–order conservation, gravitational mass and spatial scale
-#sheet(13.45pt,13.35pt,19pt)[
+#sheet(13.2pt,12.7pt,18pt)[
 #head[Symmetry--order conservation, gravitational mass and spatial scale]
-#deck[Gravitational backreaction and the identifiability of histories]
+#deck[How apparatus, controllers and clocks affect spacetime and records]
 
-#version[Preprint · Version 5.3 · 29 December 2026 · Not peer reviewed]
+#version[Preprint · Version 5.4 · 29 December 2026 · Not peer reviewed]
 
 == Abstract
-A quantum instrument can change the geometry it records. We define symmetry information $S$ and order information $O$ as decreases in squared prediction loss for two preparations, optimizing over a template and its orthogonal residual. A cost $D$ includes cofactors of directional strain rates, spatial curvature and a second stress moment. For repeated preparations,
+Reversible exchanges can send a record to infinity. Starting from squared prediction loss for two preparations, we optimize on a common direction and its orthogonal complement to obtain symmetry information $S$ and order information $O$. The cost $D$ includes strain rate cofactors, intrinsic curvature and joint source fluctuations of apparatus, controller and clock. The total gain $I$ satisfies
 
 #identity[$ S = frac(I, 1 + D) \, #h(2em) O = frac(D I, 1 + D) \, #h(2em) S + O = I . $]
 
-The sum $I$ measures distinguishability in this experiment. On a three-torus we derive a necessary and sufficient test for a finite record of past lengths to identify a gravitating spin. For composable joint instruments, short-step bounds on probability loss and disturbance imply reversible transport of all joint scores.
+Under testable response laws, closing the bias port bounds local rotation by the measured gravitational source. For a serial nearest-neighbor chain, optical distances and bounds on sources and clocks give an exact test for preserving distinguishability for every compatible protocol. Initial coverage of incoming radial paths implies a finite region of influence for each local experiment.
 
-In a closed round universe the sum, purity and normal gravitational constraint give an energy ratio fixed by the level curve. In another closed universe all lengths stay fixed while spins precess and pressure varies. There is no timelike symmetry, yet the volume balance is conserved. Neither time translation symmetry nor total energy conservation enters as a premise.
+A quantum marker converts the conserved sum into a normalized source. Gravitational constraints and directional calibration give totals and powers on a closed sphere and a triaxial torus, and conservation for fields at rest in every direction. We assume neither time translation symmetry nor energy conservation.
 
-Isolation alone is insufficient. Smooth histories can share their entire past. Even unique evolution can hide a sector from the observer. Identical local decay on noncompact space permits finite and infinite masses. Lean checks the conditional derivations and counterexamples. We also test the models numerically.
+Isolation alone is insufficient. Histories can merge in a closed universe. Recoverable records on noncompact space can coexist with a divergent total. Appendix H and its supplement give derivations, counterexamples and Lean checks.
 
-#strong[Keywords]　symmetry and order　backreaction　quantum measurement　gravitational mass　Lean
+#strong[Keywords]　symmetry and order　backreaction　quantum clocks　gravity　Lean
 
 #guide()
 ]
@@ -14002,6 +14009,650 @@ theorem deterministic (Q : Radius j J) {G k : ℝ} (g : 8*π*G = 1) (hk : 0 ≤ 
 #link("https://github.com/beiyu252/papers/blob/d39af03d54c07c7d1863c5fee811ed8c6d101dab/symmetry-order/verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L48")[Unique evolution given the sector] (#link("https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/PATHS.txt#L10193")[25 paths])
 
 #link("https://github.com/beiyu252/papers/blob/d39af03d54c07c7d1863c5fee811ed8c6d101dab/symmetry-order/verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60")[A visible-history counterexample with well-posed dynamics] (#link("https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/PATHS.txt#L10220")[26 paths])
+]
+
+#pagebreak()
+
+// Appendix H　Clocks, controllers and gravitational energy
+#sheet(13.65pt,13.35pt,19.4pt)[
+#metadata("control") <control>
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+= Appendix H　Clocks, controllers and gravitational energy
+== H.1　Two readings of one experiment
+Appendix G leaves a spatial limit unresolved. Can a record pass beyond every finite region in finite time if each exchange is reversible? We put the source, the timing and the response of spacetime in the same experiment. Use comoving rulers, their normal clocks and $c = ℏ = 1$. Static means that proper lengths stay fixed in every direction.
+
+For two equiprobable preparations on the joint observable algebra, let $L$ be half the difference of score expectations and $C$ the mean expectation of the squared score. Use all self-adjoint scores with repeated preparations. Write $I$ for half the optimal single-channel reduction in squared loss. Use the joint objective $F \( x \, y \) = L \( x \) - \[ C \( x \) + D C \( y \) \] \/ 2$ and optimize twice.
+
+#numberedeq("709")[$ S = sup_x F \( x \, x \) \, #h(2em) O = sup_z F \( D z \, - z \) . $]
+
+#statement[#strong[Theorem 245 (Joint readings).] The common and difference directions are orthogonal in the cost inner product. Reflection about the common direction has opposite signs on them. For $D gt.eq 0$, quotienting out null directions gives]
+
+#numberedeq("710")[$ S = I \/ \( 1 + D \) \, #h(2em) O = D I \/ \( 1 + D \) \, #h(2em) 0 lt.eq S + O = I lt.eq 1 \/ 2 . $]
+
+Rescaling the common score by $1 + D$ recovers the single-channel problem. The difference objective is $D$ times the common one. This calculation concerns one event.
+
+For the logarithmic strain rate tensor $H$ and dual spatial curvature matrix $cal(C)$, set $J = cal(C) + "cof" H$, $Q = "tr" J$. For each instrument arm $T$ use joint reference state $omega$ and fixed units to set
+
+#numberedeq("711")[$ D \( alpha \, l \) = omega \[ \( X + alpha upright(bold(1)) + l T \)^2 \] + R \, #h(2em) R gt.eq 0 . $]
+
+Classically take $X = Q upright(bold(1))$, $R = 6 norm(J - Q upright(bold(1)) \/ 3)_F^2 \/ 5$. Quantum readings allow correlations. With a positive reference gain read cost as $I \/ S - 1$. The mixed difference at four sign settings divided by eight gives the mean source. A second difference measures its fluctuations.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L221")[Bench.gains] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L231")[Bench.decode] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L235")[Bench.first] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L245")[Bench.covariance]]
+]
+
+#pagebreak()
+
+// H.2　Measuring the gravitational cost of a clock
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.2　Measuring the gravitational cost of a clock
+#strong[Hypothesis one (Joint response).] Write the apparatus, controller and clock amplitudes as $d \, c \, k$ and the working reflection as $B = B^(*) = B^(- 1)$. Put $\[ a \] = a^(*) a$ and ${ a \, b }_(+) = a^(*) b + b^(*) a$. Measure $\[ d \] \, \[ c \] \, \( 1 + u \)^2 \[ k \] \, { c \, B k }_(+)$ separately. Calibrate $u > 0$ by wiring tests. Require their sum in expectation to match the nonvacuum source of a homogeneous cell of volume $V$ from the normal field equation, with $gamma = 8 pi G > 0$.
+
+#numberedeq("712")[$ M = V \( Q - Lambda \) \/ gamma = omega \( \[ d \] + \[ c + B k \] + u \( u + 2 \) \[ k \] \) . $]
+
+#strong[Hypothesis two (Phase response).] Substitute the two signs of the identity in the same reference state. Half the difference of the source readings plus external bias $p$ sets the proper rate of rotation. Up to a common phase the gate over duration $h$ is
+
+#numberedeq("713")[$ f = - omega \( { c \, k }_(+) \) + p \, #h(2em) U = cos \( f h \) upright(bold(1)) + i sin \( f h \) B . $]
+
+#statement[#strong[Theorem 246 (Local strength).] Given both responses, closing the port, $p = 0$, implies]
+
+#numberedeq("714")[$ omega \( \[ d \] \) + u \| f \| lt.eq M . $]
+
+Set $t = 1 + u$ and $A = omega \( \[ c \] \) + t^2 omega \( \[ k \] \)$. For $z = k \, B k$, positivity $omega \( \[ c plus.minus t z \] \) gt.eq 0$ gives $t \| omega \( { c \, z }_(+) \) \| lt.eq A$. The second estimate leaves at least $\( 1 - 1 \/ t \) A$ for work and clock in (712). The first bounds this below by $u \| f \|$. The argument allows entanglement and time dependence.
+
+#strong[Counterexample H.1 (Cancellation).] Set $u = 0$ in a positive eigenstate of the swap with real scalars $d = 1 \, c = - k$. Then $M = 1$ while $f = 2 k^2$. Two orthogonal projections can be exchanged arbitrarily fast with the port closed. The clock cost matters independently.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L114")[Source.contact] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L359")[Contact.reduction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L306")[Contact.local\_bound] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L471")[Rail.unbounded]]
+]
+
+#pagebreak()
+
+// H.3　Dispensing with a global rate bound
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.3　Dispensing with a global rate bound
+Activate one nearest-neighbor link at a time. Contact $i$ has address $n_i$, recording duration $Delta t_i$ and proper duration $h_i$. Total recording time is at most $T$. Reflections at least two links apart commute. Probes commuting with all sufficiently distant reflections are dense. Revisits and arbitrary order are allowed.
+
+Each site has continuous positive clock rate $N_n$ and a continuous source envelope $M_n$ covering each initial reading. On the finite recording interval put $hat(g) = max \( 1 \, sup g \)$ and $W_n = hat(M)_n hat(N)_n$. The mean value theorem and (714) give
+
+#numberedeq("715")[$ h_i = N_(n_i) \( s_i \) Delta t_i \, #h(2em) \| f_i \| h_i lt.eq W_(n_i) Delta t_i \/ u . $]
+
+#statement[#strong[Theorem 247 (Spatial weights).] If $sum_n W_n^(- 1) = oo$, the score pullbacks of this closed-port serial protocol and their inverses converge in pointwise norm to mutual inverses. Every preparation pair retains its sum.]
+
+#strong[Proof.] Write $F_m$ for the pullback through $m$ contacts and $F_(m \, n)$ for its restriction to addresses below $n$. Let $a_n \( m \)$ record the action at address $n$ by summing $2 \| f_i \| h_i$ in this prefix. For any finite set $E$ of sites and probe $x$ inside the cut,
+
+#numberedeq("716")[$ sum_(n in E) a_n \( m \) \/ W_n lt.eq 2 T \/ u \, quad norm(F_m^(plus.minus 1) x - F_(m \, n)^(plus.minus 1) x) lt.eq a_n \( m \) norm(x) . $]
+
+Durations are disjoint. In telescoping the gates, those beyond the cut commute past retained gates. Only the cut itself costs error. Choose distant $E$ with large reciprocal sum. One cut must have small action for every prefix, or the latest first violation contradicts (716). On a fixed truncation the remaining time vanishes. Both directions converge. Extend by density and isometry, then pass to the limit in the inverse identities.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L229")[Chart.budget] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L114")[Wire.barrier] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L212")[Wire.screen] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L432")[Windows.simultaneous] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L459")[Windows.interchange]]
+]
+
+#pagebreak()
+
+// H.4　A criterion involving two series
+#sheet(12.35pt,10.3pt,14.1pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.4　A criterion involving two series
+Specify exterior tests at each cut. Interior scores commute with every such test. Reflections to the left are interior and those to the right belong to the tests. Scores interior at all sufficiently distant cuts are dense. Write $d_n$ for distances between real optical positions.
+
+#strong[Hypothesis three (Detectable propagation).] If contact at a cut makes any interior score detectable outside, require a causal path between stations during that contact. Thus $Delta t_i gt.eq d_(n_i)$. Only the forward contact is tested.
+
+#statement[#strong[Theorem 248 (All serial protocols).] In the unitization of the compact operators in supplement Section 17, take $u = 1$ and fix the positions and $W_n gt.eq 1$. For every closed-port protocol under the three hypotheses and H.3, distinguishability and the sum survive every finite duration if and only if]
+
+#numberedeq("717")[$ sum_n W_n^(- 1) = oo quad or quad sum_n d_n = oo . $]
+
+#strong[Sufficiency.] The first case follows from Theorem 247. In the second, arbitrarily distant cuts have every contact shorter than the optical distance. Otherwise one contact per link would exceed the available time. For a reflection gate of angle $theta$ with conjugation $G$, expansion gives
+
+#numberedeq("718")[$ G^(- 1) x = G^2 x - \( 4 cos^2 theta - 1 \) \( G x - x \) . $]
+
+These cuts preserve the interior both ways. Deleting all gates to their right leaves interior scores unchanged. Take the time limit inside a fixed truncation. Suppose two preparations ultimately merge and $x$ is interior from cut $j$ onwards. Let $delta > 0$ be the initial absolute difference on this score. The single-site estimate in (716) also gives
+
+#numberedeq("719")[$ T gt.eq sum_(n gt.eq j + 1) max \( d_n \, r \/ W_n \) \, #h(2em) r = delta u \/ \( 4 norm(x) \) . $]
+
+Each site must meet both time costs. H.6 proves necessity by constructing the exchanges.
+
+#graphic("verification/control-range.svg")[Figure 47　Reciprocal sums and time bounds. Taking the larger cost per site gives eighteen.]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L329")[Cone.back] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L520")[Relay.precise] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L833")[Relay.price] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/OpticalChain.lean#L223")[Optical.criterion]]
+]
+
+#pagebreak()
+
+// H.5　Defining isolation by incoming causal paths
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.5　Defining isolation by incoming causal paths
+A stronger test uses the metric. Consider one outward radial end. The positive clock rate $N$ and radial ruler $m$ may vary in time provided their ratio depends only on position. Introduce optical coordinate $F$.
+
+#numberedeq("720")[$ d s_(upright(r a d))^2 = - N^2 d t^2 + m^2 d x^2 \, #h(2em) F' \( x \) = m \/ N . $]
+
+#strong[Isolation test.] Close the bias ports and require every past-directed radial causal path $t = tau \( x \)$ continued outwards indefinitely from any site to reach $t lt.eq 0$. This excludes signals bypassing the initial surface without referring to information or energy. Multiple ends and transverse routes would require further tests. Here we stay on the radial end.
+
+#statement[#strong[Theorem 249 (Finite region of influence).] Under the responses, locality and continuous readings of H.2--H.4, suppose $x_n arrow.r oo$ and the isolation test passes. Each local probe needs only finitely many sites on any finite recording interval. Both proper and recording rates affecting it have a common finite bound. Initial distinguishability is recoverable for every pair.]
+
+#strong[Proof.] Coverage by the initial surface is equivalent to
+
+#numberedeq("721")[$ lim_(x arrow.r oo) F \( x \) = oo . $]
+
+Causality gives $\( tau + F \)' lt.eq 0$, proving sufficiency. For necessity take any constant $b$ and the null curve $tau = b - F$. Projected signal speed is at most one. Choose a station farther from the probe than the available time. The proof of Theorem 248 gives a cut blocking both directions in between.
+
+Let the maximum of $W_n \/ u$ over retained sites plus one be $B_0$. Equations (714) and (715) control both rates. Summing over gates for prefixes $i lt.eq l$ gives
+
+#numberedeq("722")[$ norm(F_l^(plus.minus 1) x - F_i^(plus.minus 1) x) lt.eq 2 B_0 \( t_l - t_i \) norm(x) . $]
+
+Cauchy convergence in both directions yields a surjective pullback. It transports every score and its square, preserving the sum.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L77")[EndChart.cauchy] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L232")[Signals.exact\_cut] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L308")[Signals.strength] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L332")[Signals.conservation]]
+]
+
+#pagebreak()
+
+// H.6　Losing a phase when both series converge
+#sheet(14.1pt,14.7pt,21.6pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.6　Losing a phase when both series converge
+#strong[Necessity in Theorem 248.] On $ell^2 \( bb(N) \)$ denote the projection onto $e_j$ by $P_j$. Put $Z = upright(bold(1)) - 2 P_0$ and apply successive reflections $B_i$ swapping the basis vector at $i$ with its successor. The orthogonal preparations below have a quarter-cycle relative phase at step zero. One component then stays at site zero. The reflection mean $p_i$ is independent of the label at every step.
+
+#numberedeq("723")[$ xi_plus.minus = e^(i pi Z \/ 4) \( plus.minus e_0 + e_1 \) \/ sqrt(2) \, #h(2em) p_0 = 0 \, quad p_(i gt.eq 1) = 1 \/ 2 . $]
+
+Set $alpha_i = 9 - 4 p_i$. With unit clock rate take
+
+#numberedeq("724")[$ h_i = max \( d_i \, pi alpha_i \/ \( 8 W_i \) \) \, quad w_i = pi \/ \( 8 h_i \) \, $]
+
+#numberedeq("725")[$ k = sqrt(w_i) \, quad c = - 2 k \, quad d = sqrt(W_i - \( alpha_i - 1 \) w_i) . $]
+
+The roots are real, the source is exactly $W_i$ and the angle is $pi \/ 2$. A straight path fits into every contact. Choose the reflections on the right as exterior tests. Finite matrices with the identity give dense scores. Convergence of both series makes total time finite.
+
+Write $L$ for the unilateral shift. Eventually both indices of each pulled-back matrix unit increase by one. By norm density the terminal pullback on compact $K$ satisfies
+
+#numberedeq("726")[$ F \( lambda upright(bold(1)) + K \) = lambda upright(bold(1)) + L K L^(*) . $]
+
+Every element of the image commutes with $P_0$. The two preparations agree there. The sum is $1 \/ 2$ at each finite prefix and zero on the limit readout. The inverse pullbacks of the fixed score $Z$ have pairwise distance two. This completes the criterion and exhibits the gap in an argument based on finite reversibility alone.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L364")[Rail.populations] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/OpticalChain.lean#L166")[Optical.exact\_profile] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L184")[Exchanges.terminal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L267")[Rail.erased] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L273")[Rail.record]]
+]
+
+#pagebreak()
+
+// H.7　Realizing the entire chain in one spacetime
+#sheet(12.9pt,11.4pt,16.5pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.7　Realizing the entire chain in one spacetime
+#strong[Counterexample H.2 (Static tube).] Take $gamma = 1 \, Lambda = 0$ and a unit two-sphere. Compare $N = e^x$ with $N = 1$. The two factors have Gaussian curvatures $- N'' \/ N$ and one, giving the Einstein tensor in an orthonormal frame.
+
+#numberedeq("727")[$ d s^2 = - N^2 d t^2 + d x^2 + d Omega_2^2 \, #h(2em) G_(hat(a) hat(b)) = "diag" \( 1 \, - 1 \, N'' \/ N \, N'' \/ N \) . $]
+
+Put $ell = log 2$, stations at $i ell$ and left cell edges at $i ell + log ell$. Each cell has volume $V = 4 pi ell$. The station lapse equals the cell average. Identical local pulses last two proper time units. Clip elapsed proper time minus one to the unit interval to obtain $q$. Use the mean in (723).
+
+#numberedeq("728")[$ A = pi \( 3 q^2 - 2 q^3 \) \/ 2 \, quad f = A' \, quad H_(upright(o p)) = \( V + p_i f \) upright(bold(1)) - f B_i . $]
+
+Supplement Sections 32--35 sum the four arms to obtain this operator. It drives the rotation and has constant expectation $V$. For virtual stretches $lambda \, mu \, nu$ let the materials give sources $V lambda \/ \( mu nu \)$ and $V lambda$ respectively. Negative partial derivatives per volume reproduce every principal pressure in (727). Momentum and off-diagonal stress vanish.
+
+In the exponential tube the start times are $4 \( 1 - 2^(- i) \)$. A signal can arrive before rotation begins. Each fixed score converges to (726) even through partial rotations. Hence
+
+#numberedeq("729")[$ lim_(t arrow.t 4) I_t = 1 \/ 2 \, #h(2em) I_(upright(e n d)) = 0 . $]
+
+The null path $tau = e^(- x)$ stays positive, violating isolation. The uniform tube passes and retains distinguishability at each finite time. This comparison uses semiclassical mean stress and programmed starts. It does not establish microcausality for interventions at arbitrary intermediate times.
+
+#graphic("verification/control-clocks.svg")[Figure 48　Recording times for identical local rotations in the uniform and exponential tubes.]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/MatchedDrive.lean#L290")[Matched.matched] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L570")[Throat.all\_cells] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L696")[Throat.terminal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L749")[Throat.obstruction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/UniformTube.lean#L290")[Plain.comparison]]
+]
+
+#pagebreak()
+
+// H.8　Coupling the sum to a gravitational source
+#sheet(12.4pt,10.7pt,14.8pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.8　Coupling the sum to a gravitational source
+Fix the standby parameter at one and let $u \, v$ denote unit vectors. Allow bounded self-adjoint scores on any complex Hilbert space. Use a common instantaneous symmetric generator $D_t$ with inputs closed. Compare existing strongly differentiable solutions in its common domain.
+
+#statement[#strong[Theorem 250 (Quantum marker).] Write $P_u \, P_v$ for the rank-one projections of the vectors. The optimum, gain and invariant satisfy]
+
+#numberedeq("730")[$ x_(*) = P_u - P_v \, quad I = \( 1 - \| chevron.l u \, v chevron.r \|^2 \) \/ 2 \, quad frac(d, d t) chevron.l u \, v chevron.r = 0 . $]
+
+#strong[Proof.] For any score $x$, pair $\( upright(bold(1)) - x \) u$ with $v$, then $u$ with $\( upright(bold(1)) + x \) v$. Adding cancels the score terms. Cauchy--Schwarz bounds the squared risk below by $\| chevron.l u \, v chevron.r \|^2$, with equality for the displayed score. The two generator terms cancel upon differentiation even with time dependence.
+
+Let a projection $P$ preserve the domain and commute with the generator. Initially prepare equal projected components and orthogonal remainders. Differentiating the projected inner products gives, throughout,
+
+#numberedeq("731")[$ P u = P v \, #h(2em) chevron.l P^perp u \, P^perp v chevron.r = 0 \, #h(2em) p = norm(P u)^2 = sqrt(1 - 2 I) . $]
+
+Wire the two subspaces separately. Write $L \( x \, y \) = x P + y P^perp$ and calibrate $b gt.eq 0 \, g > 0$. The four arms of supplement Section 42 sum to $L \( b + 29 g \, b + 53 g \)$. This is both generator and source, with mean
+
+#numberedeq("732")[$ M = b + \( 53 - 24 sqrt(1 - 2 I) \) g . $]
+
+Thus equality of sums at two events is equivalent to equality of normalized sources. The two preparations supply the same mean. If control depends on other data, common driving must be checked separately.
+
+#graphic("verification/control-gains.svg")[Figure 49　Varying the cost splits the gain. Varying the marker probability changes both gain and normalized source.]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L49")[Tag.exact\_gain] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L97")[Run.overlap] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L229")[Plate.persistent] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L421")[Plate.coincidence] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L492")[Reading.iff\_transfer]]
+]
+
+#pagebreak()
+
+// H.9　From a dimensionless reading to a total with units
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.9　From a dimensionless reading to a total with units
+#strong[Hypothesis four (Directional calibration).] On a specified comoving slice use isotropic experiments to set trace units and anisotropic experiments to test the response to directional deviations. Let $kappa gt.eq 0$ have curvature units. Use
+
+#numberedeq("733")[$ v_J = 6 / 5 norm(J - Q upright(bold(1)) \/ 3)_F^2 \, quad E_kappa = 1 / gamma integral #scale(x: 120%, y: 120%)[\(] sqrt(\( kappa + \| Q \| \)^2 + v_J) - kappa #scale(x: 120%, y: 120%)[\)] thin d V . $]
+
+This includes intrinsic curvature and strain rate cofactors on a space without boundary. Action endpoint terms leave it unchanged. It uses no canonical Hamiltonian, net gravitational flux or scattering data. All totals below refer to this calibration. Its physical interpretation needs independent mechanical tests.
+
+#statement[#strong[Theorem 251 (Closed three-sphere).] Take $gamma = 1 \, Lambda = 0$, radius $a > 0$, normal speed $v = dot(a)$ and unit volume $V_0 = 2 pi^2$. Let instrument curves depend only on radius. In H.8 let one measured sum be $I_s$ and put $C_s = 53 - 24 sqrt(1 - 2 I_s)$. Then]
+
+#numberedeq("734")[$ E_kappa \( t \) = 3 V_0 a_t \( 1 + v_t^2 \) = b \( a_t \) + C_s g \( a_t \) . $]
+
+#strong[Proof.] Every principal section gives $\( 1 + v^2 \) \/ a^2$. Dispersion vanishes. Integration gives the middle expression. The normal constraint identifies it with the source. Theorem 249 allows lossless readout. Theorem 250 and (732) transfer the coefficient from the initial event. Equal radii give equal totals. A static solution has a positive constant total.
+
+Where both curves are differentiable, take virtual volume work at fixed marker and differentiate separately along the solution to obtain
+
+#numberedeq("735")[$ P = - frac(b' + C_s g', 3 V_0 a^2) \, #h(2em) dot(E)_kappa = - 3 V_0 a^2 v P . $]
+
+Conservation was never a premise. Static geometry alone also fixes the reading. The sum adds a prediction across scales and an independent check.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L609")[Sphere.calibrate] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L624")[Sphere.forecast] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L639")[Sphere.rigid] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L680")[Sphere.work] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L402")[Recorder.round]]
+]
+
+#pagebreak()
+
+// H.10　Two pasts meeting in a closed universe
+#sheet(13.1pt,11.8pt,17.2pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.10　Two pasts meeting in a closed universe
+#strong[Counterexample H.3 (Low material regularity).] In a three-dimensional quantum space put the common component on the first axis and each remainder on a different axis, with amplitude moduli $1 \/ sqrt(2)$. Then $I = 3 \/ 8$ and $C_s = 41$. Keep a single marker and material, taking
+
+#numberedeq("736")[$ g = V_0 a \/ 20 \, #h(2em) b = V_0 a \[ 19 \/ 20 + 3 \( a - 1 \) sqrt(\( a - 1 \)_(+)) \] . $]
+
+Use $d = 0 \, plus.minus 1$ only to enumerate solutions. It does not enter the field equations. Take
+
+#numberedeq("737")[$ q = \( d t \/ 4 \)_(+) \, quad a = 1 + q^4 \, quad v = d q^3 \, quad dot(v) = 3 q^2 \/ 4 . $]
+
+The join is twice differentiable. Since $v^2 = q^6$, (734) holds. Virtual differentiation in (735) gives equal principal pressures. Momentum and off-diagonal stresses vanish, and
+
+#numberedeq("738")[$ rho = 3 \( 1 + v^2 \) \/ a^2 \, #h(2em) P = - \( 1 + v^2 + 2 a dot(v) \) \/ a^2 . $]
+
+This checks every reduced Einstein equation. Also $a^2 \( rho + P \) = 1 + \( q^2 - 1 \)^2 \( q^2 + 2 \) \/ 2$, so $rho > \| P \|$. The quantum components acquire phases at the measured spectral rates. Write $A_j$ for the unwrapped phases integrated from zero. Then
+
+#numberedeq("739")[$ dot(A)_j = b + j g quad \( j = 29 \, 53 \) \, #h(2em) 0 < dot(A)_53 - dot(A)_29 = 24 g lt.eq 2 E_kappa . $]
+
+For $t gt.eq 0$ the contracting and stationary solutions agree in every record, including both unwrapped phases and clock readings. Yet at $t = - 4$ their totals differ by a factor of four. Even the entire future fails to identify the past. Each solution still conserves its own marker gain.
+
+#graphic("verification/control-fork.svg")[Figure 50　Radius and total for contraction, rest and expansion. All three records agree at zero.]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L639")[Direction.match\_field] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L203")[Direction.margin] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L617")[Direction.active] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L558")[Fork.merge] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L568")[Fork.no\_history]]
+]
+
+#pagebreak()
+
+// H.11　Separating causality from uniqueness
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.11　Separating causality from uniqueness
+#statement[#strong[Theorem 252 (Limits on redefinition).] In any class containing the three H.10 solutions consider a real score comparing two histories. If it vanishes on identical pasts and is strictly positive for different current records, it cannot be conserved for every pair of solutions.]
+
+#strong[Proof.] The stationary and expanding solutions share their entire past through zero. At every positive time their radii differ. Their score goes from zero to positive. This allows arbitrary memory, all available derivatives, joint quantum fluctuations and nonlinear geometry. A retrospective branch label would violate the first condition.
+
+Even the generator including its common phase has a local bound. In (734), $b gt.eq 0 \, g > 0$ give
+
+#numberedeq("740")[$ norm(D_t) lt.eq b + 53 g lt.eq \( 53 \/ 29 \) M = \( 159 \/ 29 \) V_0 a \( 1 + v^2 \) . $]
+
+This is finite on compact time intervals. The virtual force in (736) has unbounded difference quotients near rest. Well-posed Einstein initial data with regular matter remain consistent with this example.
+
+#statement[#strong[Theorem 253 (Recovering coupled histories).] With shared material and projection in H.9, suppose the pressure at fixed marker is $C^1$ in positive radius. Equal radius, velocity and both state vectors determine identical solutions on their common connected interval.]
+
+#strong[Proof.] The sum fixes the same material coefficient. The spatial equation gives
+
+#numberedeq("741")[$ dot(a) = v \, #h(2em) dot(v) = - \( 1 + v^2 + a^2 P \) \/ \( 2 a \) . $]
+
+Local Lipschitz continuity gives uniqueness both ways. With geometry fixed, the vectors share a generator. Apply (730). Phase clocks aligned once also agree. For instance, omit the radical term in (736). Then $a = 1 \, v = 0$ gives the unique solution through these data. Phases keep moving and the total is $3 V_0$.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L577")[Fork.obstruction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L725")[Fork.rough] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L932")[Sphere.strength] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L847")[Sphere.history] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L870")[Sphere.same\_time]]
+]
+
+#pagebreak()
+
+// H.12　How three rulers enter the field equations
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.12　How three rulers enter the field equations
+Use a flat three-torus with unit coordinate periods, $gamma = 1 \, Lambda = 0$ and normal proper time. The positive periods $a_i$ give $V = a_1 a_2 a_3$, $y_i = 1 \/ a_i$, $h_i = dot(a)_i \/ a_i$, $theta = sum_i h_i$. Calibrate by independent stretches.
+
+#numberedeq("742")[$ b = b_0 + sum_i B_i y_i \, #h(2em) g = g_0 + sum_i G_i y_i . $]
+
+#statement[#strong[Theorem 254 (Testing the normal constraint once).] Suppose $b \, g$ are initially positive. Use the H.8 marker. Put $A_i = B_i + C_s G_i$, $M = b + C_s g$, $rho = M \/ V$. Conservation of the sum and virtual work give]
+
+#numberedeq("743")[$ p_i = - a_i partial_(a_i) M \/ V = A_i y_i \/ V \, #h(2em) dot(M) = - V sum_i h_i p_i . $]
+
+Take the spatial evolution equations below with $Q = sum_(i < j) h_i h_j$. If $Q = rho$ initially, a unique local coupled solution exists and satisfies the equality throughout.
+
+#numberedeq("744")[$ dot(y)_i = - h_i y_i \, #h(2em) dot(h)_i = - theta h_i + p_i + \( rho - sum_j p_j \) \/ 2 . $]
+
+#strong[Proof.] Include the two phase rates in (739). The eight real variables have polynomial right sides, giving local existence and uniqueness near positive data. Restore the quantum vectors by phases on the two projected components. Equation (732) supplies the source used. Differentiate (742) along the solution to get the power in (743). Consequently
+
+#numberedeq("745")[$ dot(rho) = - theta rho - sum_i h_i p_i \, #h(2em) frac(d, d t) \[ V^2 \( Q - rho \) \] = 0 . $]
+
+For the second identity differentiate the directional products using (744) and insert the first. Initial error vanishes and volume stays positive. Substitution checks the Einstein equations component by component. Positive sources here preclude simultaneous rest in every direction.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L88")[Rule.virtual] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L227")[Periods.work] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L211")[Periods.einstein] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L482")[Launch.solve] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L388")[Periods.history]]
+]
+
+#pagebreak()
+
+// H.13　A nonstatic total and three directional rates
+#sheet(12.9pt,11.4pt,16.5pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.13　A nonstatic total and three directional rates
+#statement[#strong[Theorem 255 (Triaxial total).] On a solution of Theorem 254 put $w = \( h_2 h_3 \, h_3 h_1 \, h_1 h_2 \)$. Intrinsic spatial curvature vanishes, so these are the eigenvalues of $J$. One measurement of the sum determines the function $M = b + C_s g$ of the scales. Then]
+
+#numberedeq("746")[$ v_J = 2 / 5 sum_(i < j) \( w_i - w_j \)^2 \, #h(2em) E_kappa = sqrt(\( kappa V + M \)^2 + V^2 v_J) - kappa V . $]
+
+#strong[Proof.] Insert the propagated normal constraint $Q = M \/ V > 0$ into (733) and integrate over the homogeneous cell. Squaring yields
+
+#numberedeq("747")[$ \( E_kappa - M \) \( E_kappa + M + 2 kappa V \) = V^2 v_J . $]
+
+The total is at least the source. If the three products agree, trace positivity makes each nonzero and all rates equal. When the products differ, put $D = sqrt(\( kappa + Q \)^2 + v_J)$. Direct differentiation gives
+
+#numberedeq("748")[$ dot(E)_kappa = theta E_kappa + V \[ 2 \( kappa + Q \) dot(Q) + dot(v)_J \] \/ \( 2 D \) . $]
+
+Equation (744) supplies all rate derivatives. Source and geometric powers can differ.
+
+#strong[Counterexample H.4 (Two powers at one event).] At unit periods take $h = \( 1 \, 2 \, 3 \)$, $b_0 = 9 \/ 10 \, g_0 = 1 \/ 25$, $B = \( 1 \, 2 \, 3 \)$, $G_i = B_i \/ 100$, $I_s = 3 \/ 8$. Both sides of the constraint equal eleven, so a solution passes through the data. At $kappa = 0$,
+
+#numberedeq("749")[$ E_0 = sqrt(657 \/ 5) \, #h(2em) dot(M) = - 987 \/ 50 \, #h(2em) dot(E)_0 = - 61029 \/ \( 250 sqrt(657 \/ 5) \) . $]
+
+An independent total at an anisotropic event fixes the parameter within this family by (747). Inserting a value computed from (746) tests only the algebra.
+
+#graphic("verification/control-shear.svg")[Figure 51　The calibration parameter varies horizontally. The right panel shows the energy gap and the dashed power gap.]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L254")[Periods.forecast] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L311")[Periods.power] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L689")[Launch.triaxial] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L724")[Launch.unequal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L771")[Periods.calibrator]]
+]
+
+#pagebreak()
+
+// H.14　The field theorem at rest in all directions
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.14　The field theorem at rest in all directions
+At each comoving point and direction measure length $L_t \( x \, v \) > 0$. Use six directions sufficient to reconstruct a symmetric tensor. Freeze the direction labels when differentiating. Convert to proper time with local clock rate $N_t \( x \) > 0$, giving
+
+#numberedeq("750")[$ r_j \( t \, x \) = N_t \( x \)^(- 1) partial_t log L_t \( x \, v_j \) . $]
+
+Let the full length field determine intrinsic curvature, volume measure and material functions $b_t \, g_t \, n_t$, the last being number density. Each point has a separately preserved marker and a readout satisfying Theorem 249. Denote the measured initial field of sums by $i \( x \)$. Put
+
+#numberedeq("751")[$ q_t = Lambda + gamma n_t \[ b_t + \( 53 - 24 sqrt(1 - 2 i) \) g_t \] . $]
+
+#statement[#strong[Theorem 256 (Transfer from a field of markers).] Suppose these sources satisfy the normal constraint. Substituting $q_t$ for the trace in (733) predicts $cal(E)_t \( i \)$ equal to the actual $E_kappa \( t \)$. If every directional length derivative vanishes everywhere throughout a connected open time interval, then for any two times]
+
+#numberedeq("752")[$ E_kappa \( s \) = cal(E)_s \( i \) = cal(E)_t \( i \) = E_kappa \( t \) . $]
+
+#strong[Proof.] Recorder recovery and common driving preserve each actual sum. Equation (732) converts it to the joint source. The normal constraint gives the trace. These are the two outer equalities. Vanishing directional derivatives fix the full length field and give zero strain rates. Curvature, materials and measure agree. This proves the middle equality for any fixed input field.
+
+Clock rates may vary. Time translations have not been assumed. If internal exchange destroys local markers, closing external ports alone cannot give the outer equalities. The integral initially takes extended nonnegative values. Finiteness requires a separate test.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L368")[Recorder.actual] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L448")[Recorder.all\_directions] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L453")[Recorder.fixed\_label] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L466")[Recorder.static]]
+]
+
+#pagebreak()
+
+// H.15　Spatial convergence, strict positivity and uniqueness
+#sheet(13.65pt,13.35pt,19.4pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.15　Spatial convergence, strict positivity and uniqueness
+#statement[#strong[Theorem 257 (Spatial convergence).] Set $A = \| q_t \|$ and $B = v_J \/ \( kappa + sqrt(v_J) \)$ and at $v_J = 0$ use $B = 0$. Write $epsilon_kappa$ for the volume density in (733). For measurable data,]
+
+#numberedeq("753")[$ \( A + B \) \/ 2 lt.eq gamma epsilon_kappa lt.eq A + B . $]
+
+Thus finiteness is equivalent to separate integrability. Add the calibration constant and square. For the lower bound use $v_J gt.eq kappa B + B^2$ and $3 A^2 - 2 A B + 3 B^2 gt.eq 0$, for the upper $kappa + B gt.eq sqrt(v_J)$. For scan independence require the weights to push forward to actual volume, readings on constants to scale with volume, additivity on disjoint regions and preservation of monotone limits. Apply the rules to simple functions and then pass to a limit.
+
+#strong[Counterexample H.5 (Three outcomes for the same reading).] Take $gamma = 1$, the H.10 marker, $I = 3 \/ 8$ and source $L = 3 V_0$ per reference cell. Compare three geometries.
+
+On the stationary sphere of H.11 the total is $L$. On the static product of a unit two-sphere and the real line choose cells of volume $L$ with proportional response to axial stretch alone. The source density is one and pressures are $\( - 1 \, 0 \, 0 \)$. For $Lambda = 0$ the contribution per axial length is
+
+#numberedeq("754")[$ 4 pi \( sqrt(\( kappa + 1 \)^2 + 4 \/ 5) - kappa \) > 0 . $]
+
+Both optical ends are infinite and the total diverges. On a static flat torus of volume $L$ let the response be proportional in each direction. All pressures are minus one. With $Lambda = - 1$ the source cancels, the stresses fit a zero Einstein tensor and the geometric total vanishes.
+
+All clocks advance. Local recovery requires no source decay at infinity. By (747) different calibrations can also give different totals on identical anisotropic data.
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L908")[Survey.scan] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L917")[Survey.finite] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L1001")[Boundary.cylinder\_test] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L1026")[Boundary.torus\_test] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L791")[Periods.separate]]
+]
+
+#pagebreak()
+
+// H.16　Scope and machine checks
+#sheet(14pt,14.2pt,21pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.16　Scope and machine checks
+#strong[What can be measured?] For specified preparations and costs, symmetry and order admit separate optimizations. Their sum measures predictive ability in this experiment. Equation (710) splits one reading. Cross-time conservation needs faithful transport. Cancellation, infinite exchanges and branching in a closed universe test different steps.
+
+#strong[What else enters energy prediction?] The marker connects a measured sum to the source. Instrument spectra and the gravitational constant set units. Rulers and field equations constrain geometry. See (752) at rest and (746), (748) for triaxial motion. A dimensionless number cannot fix an absolute total. Testing semiclassical mean stress leaves the dynamics of quantized geometry open.
+
+#strong[How to check the argument.] The #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.en.md")[supplement] and its #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.en.pdf")[print edition] contain 75 sections and 16 references. Sections 1--38 cover local strength, causal paths and exchanges. Sections 39--68 derive the marker, branching, powers and integrals. The #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/control.html")[offline experiment] varies clocks, markers, rates and calibration.
+
+The #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.proofs.md")[new index] links 595 named results in 13 modules to source and axiom reports. The #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/check_control.py")[checker] replays local declarations and tests dependencies. The #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.txt")[log] covers 773 project modules and 18,533 declarations including 12,781 theorem constants. The audit checks 105 roots, 3,909 dependency paths and 1,630 exclusions. It rejected all 16 dependency and axiom alterations.
+
+Independent symbolic calculations check 6,282 scalar or matrix entries and detect 105 altered predictions. The kernel checks deductions. Physical response and calibration require experiments. The counterexamples limit any unconditional assertion for all isolated gravitating systems.
 ]
 
 #pagebreak()

@@ -251,9 +251,110 @@ class EditionTests(unittest.TestCase):
     def test_full_editions(self) -> None:
         stats = self.compare()
         self.assertEqual(
-            (stats.rows, stats.citations, stats.sources), (2219, 1227, 1025)
+            (stats.rows, stats.citations, stats.sources), (2219, 1297, 1095)
         )
-        self.assertEqual((stats.displays, stats.inline), (937, 3945))
+        self.assertEqual((stats.displays, stats.inline), (983, 4137))
+
+    def test_controller_label_coverage(self) -> None:
+        from check_appendix_h import audit, check_labels, split_article
+
+        audit()
+        for paper in (self.zh, self.en):
+            _, pages = split_article(paper)
+            for key in (
+                "定理 257" if paper is self.zh else "Theorem 257",
+                "反例 H.3" if paper is self.zh else "Counterexample H.3",
+                r"\tag{725}",
+            ):
+                changed = [s.replace(key, key + "9" if key[0] != "\\" else "") for s in pages]
+                self.assertNotEqual(changed, pages)
+                with self.assertRaisesRegex(ValueError, "Appendix H label"):
+                    check_labels(changed)
+
+    def test_controller_correspondence(self) -> None:
+        import check_appendix_h as guide
+
+        original = guide.ROUTES
+        entries = original.splitlines()
+        self.assertEqual(len(entries), 64)
+        for n, row in enumerate(entries):
+            mutated = "\n".join(entries[:n] + entries[n + 1:])
+            with patch.object(guide, "ROUTES", mutated):
+                with self.assertRaisesRegex(ValueError, "Unmatched Appendix H"):
+                    guide.audit()
+        for before, after, reason in [
+            ("Tag.Sphere.rigid", "Tag.Sphere.work", "differs"),
+            ("L 两次优化", "M 两次优化", "differs"),
+            ("T251 L", "T252 L", "label"),
+        ]:
+            self.assertIn(before, original)
+            with patch.object(guide, "ROUTES", original.replace(before, after, 1)):
+                with self.assertRaisesRegex(ValueError, reason):
+                    guide.audit()
+
+    def test_controller_display_mutations(self) -> None:
+        from editions import check_rates, check_displays
+
+        for text in (self.zh, self.en):
+            for number in range(709, 755):
+                marker = rf"\tag{{{number}}}"
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"transcription in \({number}\)"):
+                    check_rates(text.replace(marker, "+1" + marker))
+        for text in self.typ:
+            for number in range(709, 755):
+                marker = f'#numberedeq("{number}")['
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"changed in \({number}\)"):
+                    check_displays(text.replace(marker, marker + "-"))
+
+    def test_controller_valid_but_unrelated_proof(self) -> None:
+        from editions import controller_targets, check_control_page, CONTROL_THEOREMS
+
+        targets = controller_targets()
+        self.assertEqual(len(targets), 595)
+        for doc in (self.zh, self.en):
+            pages = doc.strip().split("\n\n---\n\n")[406:422]
+            for n, (page, names) in enumerate(zip(pages, CONTROL_THEOREMS, strict=True), 1):
+                urls = [targets[name] for name in names]
+                check_control_page(n, page, urls, targets)
+                for at in range(len(urls)):
+                    bad = urls.copy()
+                    bad[at] = targets["Source.cancellation"]
+                    self.assertNotEqual(bad[at], urls[at])
+                    with self.assertRaisesRegex(ValueError, "Misdirected"):
+                        check_control_page(n, page, bad, targets)
+        before = targets["Cone.Recorder.static"]
+        after = targets["Cone.Recorder.actual"]
+        with self.assertRaisesRegex(ValueError, "Misdirected"):
+            compare(self.zh.replace(before, after), self.en.replace(before, after), self.idx, self.eng)
+
+    def test_controller_unpinned_sources_and_missing_counts(self) -> None:
+        from editions import CONTROL_PROOF_REVISION
+
+        for before, after, reason in [
+            (CONTROL_PROOF_REVISION, "main", "Unindexed or unpinned"),
+            ("12,781", "12,782", "verification count"),
+            ("control-clocks.svg", "control-ramp.svg", "controller figure"),
+        ]:
+            self.assertIn(before, self.en)
+            with self.assertRaisesRegex(ValueError, reason):
+                self.compare(en=self.en.replace(before, after, 1))
+
+    def test_controller_archived_guides(self) -> None:
+        from editions import check_run_links, CONTROL_REVISION
+
+        trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
+        for doc, kind in (
+            (self.en, "Markdown"), (self.zh, "Markdown"),
+            (self.typ[1], "Typst"), (self.typ[0], "Typst"),
+        ):
+            self.assertEqual(doc.count(CONTROL_REVISION), 6)
+            for part in doc.split(CONTROL_REVISION)[1:]:
+                file = re.match(r"/symmetry-order/verification/[\w.]+", part)[0]
+                mutated = doc.replace(CONTROL_REVISION + file, "main" + file)
+                with self.assertRaisesRegex(ValueError, "controller"):
+                    check_run_links(mutated, trace, kind)
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -914,7 +1015,7 @@ class EditionTests(unittest.TestCase):
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
         self.assertIn("D.6　", pieces[245])
-        with self.assertRaisesRegex(ValueError, "416 aligned"):
+        with self.assertRaisesRegex(ValueError, "432 aligned"):
             self.compare(en="\n\n---\n\n".join(pieces[:245] + pieces[246:]))
 
     def test_motion_equation(self) -> None:

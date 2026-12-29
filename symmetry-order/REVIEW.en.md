@@ -2,6 +2,107 @@
 
 29 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
+## Version 5.4 review
+
+**How far can the original proposal be proved?** The apparatus, controller and clock can enter one measurable symmetry–order experiment. With specified instrument responses, geometric isolation implies a local interaction bound and reversible readout in finite time. Extending those results to arbitrary isolated gravitating systems encounters a closed-universe counterexample. Even the entire future may fail to identify the past.
+
+[Appendix H, pp. 407–422](paper.en.pdf) · [Clocks, gravity and symmetry–order conservation](verification/CONTROL.en.md) · [64 entries by equation and claim](verification/APPENDIX-H.md) · [Run log](verification/CONTROL.txt) · [Interactive experiments](verification/control.html)
+
+### How the controller and clock enter both gains
+
+Compare two equiprobable preparations with repeated access to the joint system. Optimize twice, once on the invariant directions of a reflection and once on the directions it reverses. Use apparatus, controller and clock amplitudes $d,c,k$, working reflection $B$ and measurable standby coefficient $u$ to construct four source arms. Write $[a]=a^*a$. Each arm can enter the quadratic cost separately. Together they face two different tests.
+
+* **Working connection.** The sum of the four expectations must match the normal source required by geometry. It includes interference and standby contributions.
+* **Wiring trials.** Replacing the reflection with the two signs of the identity gives two source readings. Half their difference must predict the actual relative rotation rate. Conjugation on scores eliminates the common phase.
+
+$$
+M=\omega([d]+[c+Bk]+u(u+2)[k]),\qquad
+S=\frac{I}{1+D},\qquad O=\frac{DI}{1+D}.
+$$
+
+The cost $D$ is sensitive to cofactors of directional strain rates, spatial curvature, arm fluctuations and symmetrized covariances. Changing the cost reallocates the two components. Their sum $I$ is half the optimal reduction in squared risk in a binary prediction experiment. It depends on the preparation pair and the available observations. Adding the two optima at one event establishes a decomposition. Transport between events is a further question.
+
+[Two optima](verification/Controller.lean#L221) · [Joint source](verification/Controller.lean#L114) · [Interference and fluctuations](verification/Controller.lean#L245) · [Phase response](verification/Controller.lean#L359)
+
+### What bounds the interaction under isolation?
+
+Close the bias port. The two independently falsifiable responses and positivity of the joint state imply a bound on the actual proper rate $f$.
+
+$$
+\omega([d])+u|f|\le M .
+$$
+
+The isolation test does not contain this inequality. For $u>0$ it bounds the rate in each cell. For $u=0$ a swap reflection can exchange orthogonal projections arbitrarily fast while the measured source stays at one. The independent response condition matters.
+
+Now consider serial nearest-neighbor protocols with at most one active contact at a time. Source readings and clock speeds have continuous envelopes at each station. Let $W_n$ be the product of the two peaks after taking each to be at least one in the chosen units. Let $d_n$ be the optical length of that link. Assume dense local probes, commutation at a distance and enough time for a causal path whenever a contact can be detected across its cut. For the algebra in Section 26 of the supplement, calibration $u=1$ and fixed optical positions, **every** compatible protocol preserves distinguishability and the sum in finite recording time if and only if
+
+$$
+\sum_n W_n^{-1}=\infty\quad\lor\quad\sum_n d_n=\infty .
+$$
+
+The first condition supplies arbitrarily distant cuts with arbitrarily small total action. The second forces a distant link that cannot be crossed. The inverse of conjugation by a reflection gate is a polynomial in the forward action, so the same cut works in reverse. If both sums converge, a failing protocol exists. Other protocols may still work.
+
+On a radial end strengthen isolation by closing the bias port and requiring every incoming causal route traced outwards into the past to reach the specified initial surface. When the ratio of radial ruler to clock rate depends only on position, this coverage test forces infinite optical distance. A local experiment over a finite interval then needs only finitely many stations. The cell estimates give a common bound there without prescribing a global bound.
+
+[Local bound](verification/Controller.lean#L306) · [Cancellation](verification/ClockChain.lean#L471) · [Two-series criterion](verification/OpticalChain.lean#L223) · [Coverage and optical length](verification/Capture.lean#L70) · [Finite region](verification/Capture.lean#L308) · [Reversible readout](verification/Capture.lean#L332)
+
+### Can a clock that never stops distinguish two pasts?
+
+Comparing preparations under a common drive and comparing self-consistent solutions on different geometries are distinct experiments.
+
+| Experiment | Direct check | Consequence |
+| --- | --- | --- |
+| Static tube with exponential lapse | Each local exchange takes two proper units. The recording durations sum to four. Detectable actions allow signal travel, but a null path bypasses the initial surface. | Each finite prefix has $I=1/2$. The terminal readout gives $I=0$. Strengthened isolation fails. |
+| Static tube with uniform lapse | The spatial metric, cell volumes and proper pulses are unchanged. The material response to transverse stretch differs. | Strengthened isolation holds. Distinguishability survives each finite time. The same loss appears only in an infinite-time limit. |
+| Marker on a closed three-sphere | One material, no external drive and no spatial boundary. The generator is bounded on compact intervals and matter obeys $\rho>\lvert P\rvert$. | Pressure lacks regularity near rest. Different pasts can merge even with both unwrapped phases retained. |
+
+The last row directly tests whether redefining information can help. Use $d=0,\pm1$ only to enumerate solutions. Write $q=(dt/4)_+$. The three solutions have $a=1+q^4$ and $\dot a=dq^3$. The contracting and stationary solutions share every record throughout $t\ge0$. The expanding and stationary solutions agree throughout $t\le0$. This excludes a score on all pairs of histories in this class that vanishes on identical pasts, is positive for different current records and remains constant. Both components may use the entire accessible past.
+
+The marker remains conserved within each solution. If pressure is continuously differentiable in positive radius, the geometry problem at fixed marker is locally Lipschitz. Equal initial data determine the same geometry. A common drive then gives identical quantum histories. This locates the role of regularity.
+
+A third question remains. Does uniqueness of the equations preserve the original gain of every pair of quantum preparations? If feedback gives the two branches spin generators $k,l$ and the pure states have Bloch vectors $r,s$, the [local drift theorem](verification/formal/SymmetryOrder/Reaction/Rate.lean#L62) in Appendix G gives
+
+$$
+\dot I=-\tfrac12(k-l)\cdot(r\times s).
+$$
+
+Uniqueness alone does not cancel this triple product. The formula describes the local gain from reading spin alone. If geometry carries an accessible branch record, the joint algebra requires a separate test. H.8 uses a common drive. H.10 compares the full records of self-consistent solutions.
+
+[Exponential tube](verification/Throat.lean#L749) · [Uniform tube](verification/UniformTube.lean#L290) · [Merging histories](verification/ClockBranch.lean#L558) · [General obstruction](verification/ClockBranch.lean#L577) · [Regular pressure](verification/ClockBranch.lean#L847)
+
+### From the conserved sum to a reading including gravity
+
+Choose two quantum vectors with equal projections onto a common subspace and orthogonal remainders. Test the initial marker and commutation of the generator with its projection independently. The two source levels are $b+29g$ and $b+53g$, where $b\ge0,g>0$ are separately calibrated material functions. Common driving and faithful readout carry one measured gain $I_s$ to subsequent events. The prediction is
+
+$$
+C_s=53-24\sqrt{1-2I_s},\qquad M_t=b_t+C_sg_t .
+$$
+
+With this marker, equal sums are equivalent to equal normalized sources. Without the preparation condition the same gain can accompany different sources. Commutation itself also preserves the marker probability. The sum is one measurable invariant of this dynamics.
+
+Equation (733) calibrates the geometric total by the normal trace and directional dispersion. It is unaffected by endpoint terms in an action and uses neither net gravitational flux nor distant scattering. With calibration fixed, admissible scans give the same integral. Take $8\pi G=1,\Lambda=0$ in the following homogeneous examples.
+
+* **Closed sphere.** The field equations give $E_\kappa=3V_0a(1+\dot a^2)=b(a)+C_sg(a)$. Fixed lengths in all directions give a constant total. For differentiable curves, $\dot E_\kappa=-3V_0a^2\dot a P$ with pressure measured by virtual work at fixed preparation.
+* **Three-torus.** Set $h_i=\dot a_i/a_i$, $w=(h_2h_3,h_3h_1,h_1h_2)$ and $v_J=(2/5)\sum_{i<j}(w_i-w_j)^2$. The coupled solutions constructed in the supplement require the normal constraint only once in the initial data. Directional virtual work and the spatial equations propagate it and yield
+
+$$
+E_\kappa=\sqrt{(\kappa V+M_t)^2+V^2v_J}-\kappa V,\qquad V=a_1a_2a_3 .
+$$
+
+For an actual solution at unit periods and rates $(1,2,3)$, $M=11$ and $E_0=\sqrt{657/5}$. The powers are about $-19.74$ and $-21.30$ respectively. Substituting source power for total power would miss a directional contribution.
+
+**Static fields.** For systems allowing marker preparation and recovery point by point, the initial readings predict the correct normal trace. If every comoving directional length derivative vanishes throughout the interval, the strain rates vanish and spatial curvature, material readings and volume measure stay fixed. So does the total. Geometry alone also explains constancy for a fixed static calibration. The sum adds source identification from actual records and predictions across scales. Neither time translation symmetry nor total energy conservation enters as a premise.
+
+[Information and source in both directions](verification/QuantumRecord.lean#L492) · [Sphere](verification/Capture.lean#L402) · [Three axes](verification/Capture.lean#L417) · [Power discrepancy](verification/ClockAxes.lean#L724) · [Static field theorem](verification/Capture.lean#L466)
+
+### Which stronger claims remain unsupported?
+
+The same marker $I=3/8$ fits three geometries. The stationary sphere has a positive finite calibrated total. A uniform infinite cylinder has infinite optical distance at both ends but contributes the same positive amount per unit length, so the integral diverges. A stationary flat torus with a cancelling vacuum term has zero geometric total. At a single anisotropic event, different choices of $\kappa$ can also yield different totals for the same readings and dynamics.
+
+Recovery does not force sufficient spatial decay. A positive instrument source does not ensure a strictly positive geometric total. Information alone does not choose an absolute energy scale. The calibration must face an independent test of anisotropic stress and work. The instrument source is an operator. The geometric examples use semiclassical expectations and reduced field equations. They leave general quantized metric dynamics open.
+
+[Integrability](verification/ClockAxes.lean#L917) · [Cylinder](verification/ClockAxes.lean#L1001) · [Flat torus](verification/ClockAxes.lean#L1026) · [Parameter separation](verification/ClockAxes.lean#L791) · [Reproduction](verification/README.en.md)
+
 ## Version 5.3 review
 
 **There are three questions.** A single loss defines symmetry and order separately, allowing both to respond to the gravitating apparatus. Comparing two times requires knowing which readings the joint system can transport. Expressing a total in energy units also requires a rule relating the rulers to stress, curvature and volume. Appendix G and the [supplement on short steps and spatial limits](verification/CHANNEL.en.md) give proofs and failure tests for each step.

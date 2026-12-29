@@ -1,5 +1,5 @@
-// Standalone manuscript for Typst 0.15.2 with the forty-six local SVG figures.
-// Lean declaration links target proof revision d39af03d54c0.
+// Standalone manuscript for Typst 0.15.2 with the fifty-one local SVG figures in figures/ and verification/.
+// Lean declaration links target revisions d39af03d54c0 and 43e792b250b6 (Appendix H).
 #let zh = true
 #set document(title: "称序守恒、引力质量与空间尺度", keywords: ("称序守恒","量子通道","预测增益","引力能量","尺度关系","剪切","变化率","准局域质量","Lean"), date: none)
 #let ink = rgb("#142732")
@@ -81,6 +81,11 @@
   else if n <= 378 {if zh [物质源与非紧空间] else [Matter and noncompact space]}
   else if n <= 384 {if zh [能级与扇区辨识] else [Levels and sector access]}
   else if n <= 406 {if zh [附录 G 的形式化] else [Proofs for Appendix G]}
+  else if n <= 410 {if zh [时钟与局部强度] else [Clocks and local strength]}
+  else if n <= 414 {if zh [因果路径与量子标记] else [Causal paths and quantum markers]}
+  else if n <= 417 {if zh [封闭宇宙的历史] else [Histories in a closed universe]}
+  else if n <= 421 {if zh [方向功率与空间积分] else [Power and spatial integration]}
+  else if n <= 422 {if zh [附录 H 的核查] else [Checks for Appendix H]}
   else {if zh [参考文献] else [References]}
 }
 #set page(paper:"a4",margin:(left:60pt,right:60pt,top:60pt,bottom:55pt),
@@ -98,7 +103,7 @@
     #line(length:100%,stroke:.55pt+linecol)
     #v(2pt)
     #set text(font:sans,fill:gray,size:8.9pt)
-    #if zh [预印本　·　第 5.3 版　·　2026 年 12 月 29 日] else [Preprint　·　Version 5.3　·　29 December 2026]
+    #if zh [预印本　·　第 5.4 版　·　2026 年 12 月 29 日] else [Preprint　·　Version 5.4　·　29 December 2026]
     #h(1fr) #context counter(page).display("1")　/　#context counter(page).final().first()
   ])
 #set text(font:bodyface,lang:if zh {"zh"} else {"en"},fill:ink,size:12pt)
@@ -181,6 +186,8 @@
   #link(<intrinsic>)[#if zh [非线性] else [Gains]　284]
   #h(1fr)
   #link(<reaction>)[#if zh [反作用] else [Feedback]　353]
+  #h(1fr)
+  #link(<control>)[#if zh [时钟] else [Clocks]　407]
 ]
 
 #let leanfrag(t, tight:false) = block(width:100%,above:11pt,below:12pt,breakable:false,fill:rgb("#f1f5f6"),
@@ -198,24 +205,24 @@
   #t]
 
 // 称序守恒、引力质量与空间尺度
-#sheet(13.6pt,14pt,21pt)[
+#sheet(13.8pt,15.6pt,24pt)[
 #head[称序守恒、引力质量与空间尺度]
-#deck[量子装置的引力反作用与历史可辨识性]
+#deck[量子装置、控制器和时钟如何改变时空与历史读出]
 
-#version[预印本 · 第 5.3 版 · 2026 年 12 月 29 日 · 未经同行评议]
+#version[预印本 · 第 5.4 版 · 2026 年 12 月 29 日 · 未经同行评议]
 
 == 摘要
-量子装置既可以记录引力场，也可以改变它。本文用同一项二元预测实验的平方损失降幅定义对称结构信息 $S$ 和有序结构信息 $O$，分别在模板与正交残差上优化。设 $D$ 为含方向伸缩率余子式、空间曲率与装置应力二阶矩的代价。对重复制备有
+一次交换可逆，一串交换却可能把记录送到无穷远。本文从两种制备的平方预测损失出发，在公共方向及其正交补上分别优化，得到对称结构信息 $S$ 和有序结构信息 $O$。代价 $D$ 包含方向伸缩率的余子式、内禀曲率和量子装置、控制器、时钟的联合源涨落。单次实验的总收益 $I$ 满足
 
 #identity[$ S = frac(I, 1 + D) \, #h(2em) O = frac(D I, 1 + D) \, #h(2em) S + O = I . $]
 
-和 $I$ 衡量该实验对两种制备的辨识度。三维环面上，有限阶的过去标尺记录能否辨认有源自旋，有一个可测的充要条件。在可复合的联合仪器上，短时概率损失与均方扰动的界给出联合评分的可逆传递。
+在可独立检验的联合响应下，关闭偏置使局部转动强度受实测引力源约束。对串行近邻链，光程及各站源与钟速的上界给出所有兼容协议均能保持制备可辨性的充要判据。若初始面覆盖所有径向来路，可以推出每个局部实验的有限作用区。
 
-在封闭圆球宇宙中，称序和、纯度与引力约束给出总量随半径的变化律，倍率由能谱决定。另一个所有空间方向长度恒定的闭宇宙中，装置进动，压力变化，类时对称不存在，体积配平总量仍守恒。推导未预设时间平移对称性或总能量守恒。
+量子标记把守恒的称序和转成归一化源读数。结合引力约束与方向标定，得到封闭球面和三轴环面的总量与功率，以及所有方向静止时的整场守恒式。推导不预设时间平移对称性或能量守恒。
 
-物理隔离本身不足以保证以上结果。即使量子装置持续供源，两条光滑历史仍可共享全部过去。即使演化唯一，观测也可能漏掉内部扇区。非紧空间上，相同的局部衰减也允许有限和无穷两种质量。本文以 Lean 复核条件推导与反例，并独立复算。
+单靠物理隔离不能保证普遍结论。封闭宇宙中两条历史可以汇合，非紧空间上可恢复的记录也允许发散的总量。附录 H 和配套补论给出推导、反例与 Lean 核验。
 
-#strong[关键词]　称序守恒　反作用　量子测量　引力质量　空间尺度　形式化证明
+#strong[关键词]　称序守恒　反作用　量子时钟　引力质量　空间尺度　形式化证明
 
 #guide()
 ]
@@ -13953,6 +13960,650 @@ theorem deterministic (Q : Radius j J) {G k : ℝ} (g : 8*π*G = 1) (hk : 0 ≤ 
 #link("https://github.com/beiyu252/papers/blob/d39af03d54c07c7d1863c5fee811ed8c6d101dab/symmetry-order/verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L48")[给定扇区后恢复唯一演化]（#link("https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/PATHS.txt#L10193")[25 条路径]）
 
 #link("https://github.com/beiyu252/papers/blob/d39af03d54c07c7d1863c5fee811ed8c6d101dab/symmetry-order/verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60")[良定演化的可见历史反例]（#link("https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/PATHS.txt#L10220")[26 条路径]）
+]
+
+#pagebreak()
+
+// 附录 H　时钟、控制器与引力总量
+#sheet(13.8pt,15.6pt,23pt)[
+#metadata("control") <control>
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+= 附录 H　时钟、控制器与引力总量
+== H.1　一个实验的两个读数
+空间极限给附录 G 留下了一个问题。每次交换都可逆时，记录能否在有限时间内移出每一个有限区域？回答它要把交换的供源、计时和时空响应放到同一实验里。以下用随体标尺及其法向钟，取 $c = ℏ = 1$。静态只要求各方向的固有长度不变。
+
+对联合可观测代数中等先验的两个制备，令 $L$ 为评分的期望差的一半，$C$ 为评分平方的平均期望。取所有自伴评分，允许重复制备。令 $I$ 为单路最优平方损失降幅的一半。双路实验取目标 $F \( x \, y \) = L \( x \) - \[ C \( x \) + D C \( y \) \] \/ 2$。分别优化得
+
+#numberedeq("709")[$ S = sup_x F \( x \, x \) \, #h(2em) O = sup_z F \( D z \, - z \) . $]
+
+#statement[#strong[定理 245　联合读数。] 公共方向和差异方向在代价内积下正交，关于公共方向的反射在两者上分别取正负号。对 $D gt.eq 0$，把零代价方向取商后有]
+
+#numberedeq("710")[$ S = I \/ \( 1 + D \) \, #h(2em) O = D I \/ \( 1 + D \) \, #h(2em) 0 lt.eq S + O = I lt.eq 1 \/ 2 . $]
+
+把公共评分乘以 $1 + D$ 即得到单路优化。差异方向的目标值是同一公共目标值的 $D$ 倍。此处没有使用跨时守恒。
+
+令 $H$ 为方向对数伸缩率张量，$cal(C)$ 为对偶空间曲率矩阵，$J = cal(C) + "cof" H$，$Q = "tr" J$。对每个仪器臂 $T$，以联合基准态 $omega$ 和固定单位取
+
+#numberedeq("711")[$ D \( alpha \, l \) = omega \[ \( X + alpha upright(bold(1)) + l T \)^2 \] + R \, #h(2em) R gt.eq 0 . $]
+
+经典几何取 $X = Q upright(bold(1))$，$R = 6 norm(J - Q upright(bold(1)) \/ 3)_F^2 \/ 5$。量子读数允许源与几何相关。对正收益参考对，用 $I \/ S - 1$ 读代价。四个正负档的混合差除以八给出源均值，沿单臂取二阶差还可测其涨落。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L221")[Bench.gains] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L231")[Bench.decode] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L235")[Bench.first] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L245")[Bench.covariance]]
+]
+
+#pagebreak()
+
+// H.2　测量时钟的引力代价
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.2　测量时钟的引力代价
+#strong[独立假说一　联合响应。] 装置、控制器和时钟的振幅依次为 $d \, c \, k$，工作反射为 $B = B^(*) = B^(- 1)$。记 $\[ a \] = a^(*) a$，${ a \, b }_(+) = a^(*) b + b^(*) a$。分别测量 $\[ d \] \, \[ c \] \, \( 1 + u \)^2 \[ k \] \, { c \, B k }_(+)$。用接线试验标定 $u > 0$。法向场方程给出体积为 $V$ 的均匀单元所需的非真空源。假说要求四臂的期望之和与它相符，取 $gamma = 8 pi G > 0$。
+
+#numberedeq("712")[$ M = V \( Q - Lambda \) \/ gamma = omega \( \[ d \] + \[ c + B k \] + u \( u + 2 \) \[ k \] \) . $]
+
+#strong[独立假说二　相位响应。] 同一参考态换接正负单位，测两支源值。其半差加上外加偏置 $p$ 给出相对转动的固有时速率。忽略公共相位，历时 $h$ 的门为
+
+#numberedeq("713")[$ f = - omega \( { c \, k }_(+) \) + p \, #h(2em) U = cos \( f h \) upright(bold(1)) + i sin \( f h \) B . $]
+
+#statement[#strong[定理 246　局部强度。] 上述响应成立且外口关闭，即 $p = 0$ 时，]
+
+#numberedeq("714")[$ omega \( \[ d \] \) + u \| f \| lt.eq M . $]
+
+令 $t = 1 + u$，$A = omega \( \[ c \] \) + t^2 omega \( \[ k \] \)$。对 $z = k \, B k$ 分别用 $omega \( \[ c plus.minus t z \] \) gt.eq 0$，得 $t \| omega \( { c \, z }_(+) \) \| lt.eq A$。第二次估计使式（712）至少留下 $\( 1 - 1 \/ t \) A$ 给工作和钟。第一次使此项至少等于 $u \| f \|$。无需乘积态或时间平移对称性。
+
+#strong[反例 H.1　相消。] 若 $u = 0$，取交换反射正本征态及实标量 $d = 1 \, c = - k$。仍有 $M = 1$，但 $f = 2 k^2$。两正交投影能在任意短的时间内交换。关闭外口无法替代第一项假说里的钟代价。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L114")[Source.contact] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L359")[Contact.reduction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Controller.lean#L306")[Contact.local\_bound] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L471")[Rail.unbounded]]
+]
+
+#pagebreak()
+
+// H.3　无需全空间一致上界
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.3　无需全空间一致上界
+一次只开一条近邻链路。接触 $i$ 的地址为 $n_i$，记录时长为 $Delta t_i$，固有时长为 $h_i$，总记录时长至多为 $T$。相隔至少两格的反射对易。与足够远的全部反射对易的探针稠密。允许多次重访和任意次序。
+
+各站有连续的正钟速 $N_n$ 和连续的源包络 $M_n$，源包络覆盖每次起点的实际读数。对有限记录区间，令 $hat(g) = max \( 1 \, sup g \)$，$W_n = hat(M)_n hat(N)_n$。中值定理及式（714）给出
+
+#numberedeq("715")[$ h_i = N_(n_i) \( s_i \) Delta t_i \, #h(2em) \| f_i \| h_i lt.eq W_(n_i) Delta t_i \/ u . $]
+
+#statement[#strong[定理 247　按位置加权。] 上述闭口串行协议若满足 $sum_n W_n^(- 1) = oo$，其评分拉回与逆同时有逐点范数极限，彼此互逆。对所有制备对，称序和保持不变。]
+
+#strong[证明。] 记 $F_m$ 为前 $m$ 次接触的拉回，$F_(m \, n)$ 删去地址不小于 $n$ 的门。令 $a_n \( m \)$ 为此段地址恰为 $n$ 的各项 $2 \| f_i \| h_i$ 之和。对任意有限位置集 $E$ 和在切口以内的探针 $x$，
+
+#numberedeq("716")[$ sum_(n in E) a_n \( m \) \/ W_n lt.eq 2 T \/ u \, quad norm(F_m^(plus.minus 1) x - F_(m \, n)^(plus.minus 1) x) lt.eq a_n \( m \) norm(x) . $]
+
+第一式用时段互不重叠。第二式逐门相减，切口以远的门与保留门对易，只有切口本身需要估计。选远处的 $E$ 使倒数和任意大。必有同一处对每个前缀都小，否则取各处首次超限的最晚时刻即矛盾。固定截断内余时趋于零，故正逆均收敛。由等距性和稠密性推广，并取极限于逆恒等式。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L229")[Chart.budget] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L114")[Wire.barrier] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L212")[Wire.screen] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L432")[Windows.simultaneous] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Reach.lean#L459")[Windows.interchange]]
+]
+
+#pagebreak()
+
+// H.4　两个级数的充要判据
+#sheet(12.9pt,11.45pt,16.5pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.4　两个级数的充要判据
+在每个切口指定一组外部测试。与全部测试对易的评分称为内部评分。左侧反射在内部，右侧反射属于测试，最终处处在内部的评分稠密。两站实光学坐标的距离为 $d_n$。
+
+#strong[独立假说三　可检出的传播。] 当切口处的一次接触把某个内部评分传到外部可检出的范围，要求这段时间内存在连接两站的因果路径，故 $Delta t_i gt.eq d_(n_i)$。这项检验只涉及正向接触。
+
+#statement[#strong[定理 248　所有串行协议。] 在补论第 17 节的紧算符代数的单位化中，取 $u = 1$，固定位置与 $W_n gt.eq 1$。满足前三项假说及 H.3 条件的闭口协议，在任意有限时间内都保持制备可辨性与称序和，当且仅当]
+
+#numberedeq("717")[$ sum_n W_n^(- 1) = oo quad or quad sum_n d_n = oo . $]
+
+#strong[充分性。] 第一种情形用定理 247。第二种情形必有任意远的切口，其每次接触均短于光程，否则为每条链路选一次就会超过总时长。对转角为 $theta$ 的反射门的共轭作用 $G$，展开平方得
+
+#numberedeq("718")[$ G^(- 1) x = G^2 x - \( 4 cos^2 theta - 1 \) \( G x - x \) . $]
+
+因此这些切口双向保持内部。删掉切口右侧全部门对内部评分无影响。固定截断的时间极限给出结论。若初始评分 $x$ 在自 $j$ 起的切口内，而两制备最终完全合并，令 $delta > 0$ 为它们在该评分上的初始期望差的绝对值。结合式（716）的单点估计还得到
+
+#numberedeq("719")[$ T gt.eq sum_(n gt.eq j + 1) max \( d_n \, r \/ W_n \) \, #h(2em) r = delta u \/ \( 4 norm(x) \) . $]
+
+每站必须同时负担两种时间代价。必要性将在 H.6 用一次具体交换实现。
+
+#graphic("verification/control-range.svg")[图 47　左图比较倒数和。右图两项交替占优，总用时至少为十八。]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L329")[Cone.back] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L520")[Relay.precise] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/CausalClock.lean#L833")[Relay.price] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/OpticalChain.lean#L223")[Optical.criterion]]
+]
+
+#pagebreak()
+
+// H.5　用可进入的因果路径定义隔离
+#sheet(13.8pt,15.6pt,23pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.5　用可进入的因果路径定义隔离
+给出一个可由度规检验的加强条件。考虑单一向外延伸的径向端。钟速 $N$ 与径向标尺 $m$ 均为正，可随时刻改变，要求比值只依赖位置。引入光学坐标 $F$。
+
+#numberedeq("720")[$ d s_(upright(r a d))^2 = - N^2 d t^2 + m^2 d x^2 \, #h(2em) F' \( x \) = m \/ N . $]
+
+#strong[隔离试验。] 除关闭偏置端口外，要求从任意位置向外回溯的每一条无限延伸的径向因果来路 $t = tau \( x \)$ 都达到 $t lt.eq 0$。它排除绕过初始面的可能信号，无需测量信息或能量。多端空间还须检查各端和横向通路。以下限定在此径向模型。
+
+#statement[#strong[定理 249　有限作用区。] 在 H.2 至 H.4 的响应、局部性与连续读数条件下，若站点 $x_n arrow.r oo$ 且通过隔离试验，则每个局部探针在任意有限记录区间内只需有限多个站。影响它的固有速率和记录速率有共同的有限上界。任意制备可按其初始可辨程度恢复。]
+
+#strong[证明。] 首先检验初始面覆盖等价于
+
+#numberedeq("721")[$ lim_(x arrow.r oo) F \( x \) = oo . $]
+
+因果性给出 $\( tau + F \)' lt.eq 0$，故式（721）足够。反向取任意常数 $b$ 和零线 $tau = b - F$ 即得必要性。信号投影到光学坐标后速率至多为一。选择一个与探针所在站相距超过总时长的站。由定理 248 的证明，两站之间必有一个双向阻断切口。
+
+取保留站中 $W_n \/ u$ 的最大值再加一为 $B_0$。式（714）和（715）控制两种速率。对前缀 $i lt.eq l$，逐门相加即得
+
+#numberedeq("722")[$ norm(F_l^(plus.minus 1) x - F_i^(plus.minus 1) x) lt.eq 2 B_0 \( t_l - t_i \) norm(x) . $]
+
+正逆柯西性给出满射拉回。它保持评分及其平方的期望，故称序和守恒。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L77")[EndChart.cauchy] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L232")[Signals.exact\_cut] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L308")[Signals.strength] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L332")[Signals.conservation]]
+]
+
+#pagebreak()
+
+// H.6　两个级数收敛时怎样失去一个相位
+#sheet(14.3pt,17.1pt,26pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.6　两个级数收敛时怎样失去一个相位
+#strong[必要性证明（定理 248）。] 在 $ell^2 \( bb(N) \)$ 上记 $e_j$ 的投影为 $P_j$。取 $Z = upright(bold(1)) - 2 P_0$，依次施加反射 $B_i$，交换第 $i$ 与下一基向量。下列正交制备在第零步有四分之一周相对相位，此后总有一个分量固定于零号。故每步的反射均值 $p_i$ 与输入标签无关。
+
+#numberedeq("723")[$ xi_plus.minus = e^(i pi Z \/ 4) \( plus.minus e_0 + e_1 \) \/ sqrt(2) \, #h(2em) p_0 = 0 \, quad p_(i gt.eq 1) = 1 \/ 2 . $]
+
+令 $alpha_i = 9 - 4 p_i$。用单位钟速，取
+
+#numberedeq("724")[$ h_i = max \( d_i \, pi alpha_i \/ \( 8 W_i \) \) \, quad w_i = pi \/ \( 8 h_i \) \, $]
+
+#numberedeq("725")[$ k = sqrt(w_i) \, quad c = - 2 k \, quad d = sqrt(W_i - \( alpha_i - 1 \) w_i) . $]
+
+根号合法，源恰为 $W_i$，相位转角为 $pi \/ 2$。每次直线路径都能按时走完。以右侧反射为外部测试，有限矩阵加单位给出稠密评分。两级数收敛使总用时有限。
+
+记右移为 $L$。每个矩阵单位经过足够多门拉回后，两指标各增一。由范数稠密性，最终拉回在紧算符 $K$ 上满足
+
+#numberedeq("726")[$ F \( lambda upright(bold(1)) + K \) = lambda upright(bold(1)) + L K L^(*) . $]
+
+像中元素全部与 $P_0$ 对易，两种制备在其上完全相同。每个有限前缀的称序和为 $1 \/ 2$，极限读出的和为零。逆拉回在固定评分 $Z$ 上的各项两两距离为二。这既完成了充要判据，也说明仅证明有限实验可逆会漏掉什么。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L364")[Rail.populations] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/OpticalChain.lean#L166")[Optical.exact\_profile] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L184")[Exchanges.terminal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L267")[Rail.erased] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockChain.lean#L273")[Rail.record]]
+]
+
+#pagebreak()
+
+// H.7　在同一时空内实现整条链
+#sheet(13.4pt,12.8pt,18pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.7　在同一时空内实现整条链
+#strong[反例 H.2　静态管道。] 取 $gamma = 1 \, Lambda = 0$ 和单位二球。比较钟速 $N = e^x$ 及 $N = 1$。由两个二维因子的高斯曲率分别为 $- N'' \/ N$ 和一，得正交标架中的爱因斯坦张量
+
+#numberedeq("727")[$ d s^2 = - N^2 d t^2 + d x^2 + d Omega_2^2 \, #h(2em) G_(hat(a) hat(b)) = "diag" \( 1 \, - 1 \, N'' \/ N \, N'' \/ N \) . $]
+
+令 $ell = log 2$，站点在 $i ell$，格子左界在 $i ell + log ell$。每格体积 $V = 4 pi ell$，站点钟速恰为格内均值。两例局部脉冲相同。每格历时两个固有时单位。令 $q$ 为固有时减一后截到单位区间的值。以式（723）的均值接线。
+
+#numberedeq("728")[$ A = pi \( 3 q^2 - 2 q^3 \) \/ 2 \, quad f = A' \, quad H_(upright(o p)) = \( V + p_i f \) upright(bold(1)) - f B_i . $]
+
+补论第 32--35 节由四臂相加得到这个算符，核对它既产生转角又有恒定期望 $V$。若三方向虚伸长为 $lambda \, mu \, nu$，让两种材料的合源分别变成 $V lambda \/ \( mu nu \)$ 和 $V lambda$。负偏导除以体积给出式（727）的全部主压强。取零动量和零非对角应力。
+
+在指数管道，各步起点为 $4 \( 1 - 2^(- i) \)$。足速信号在实际旋转前就能到达。对任意固定评分，连同部分旋转也收敛到式（726）。故
+
+#numberedeq("729")[$ lim_(t arrow.t 4) I_t = 1 \/ 2 \, #h(2em) I_(upright(e n d)) = 0 . $]
+
+零线 $tau = e^(- x)$ 始终为正，隔离试验未通过。均匀管道通过，每个有限时刻可辨。这一比较采用半经典期望应力与给定启动程序，未证明任意时刻插入干预后的微观因果性。
+
+#graphic("verification/control-clocks.svg")[图 48　相同的本地旋转时段，在均匀管道与指数管道中的记录时间。]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/MatchedDrive.lean#L290")[Matched.matched] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L570")[Throat.all\_cells] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L696")[Throat.terminal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L749")[Throat.obstruction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/UniformTube.lean#L290")[Plain.comparison]]
+]
+
+#pagebreak()
+
+// H.8　把称序和接到一个引力源上
+#sheet(13.05pt,12.3pt,18pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.8　把称序和接到一个引力源上
+从此取待机参数为一，用 $u \, v$ 表示一对单位向量。在任意复希尔伯特空间上允许有界自伴评分。用同一瞬时对称发生元 $D_t$ 驱动两向量，关闭输入。只比较已存在、强可微且处在共同定义域中的解。
+
+#statement[#strong[定理 250　量子标记。] 记向量对应的秩一投影为 $P_u \, P_v$。最优评分、收益与跨时不变量为]
+
+#numberedeq("730")[$ x_(*) = P_u - P_v \, quad I = \( 1 - \| chevron.l u \, v chevron.r \|^2 \) \/ 2 \, quad frac(d, d t) chevron.l u \, v chevron.r = 0 . $]
+
+#strong[证明。] 对任意评分 $x$，将 $\( upright(bold(1)) - x \) u$ 与 $v$ 配对，再将 $u$ 与 $\( upright(bold(1)) + x \) v$ 配对。相加后评分项消去。柯西不等式给出平方风险下界 $\| chevron.l u \, v chevron.r \|^2$，所列评分达到等号。内积求导时发生元的两项相消，不需要它恒定。
+
+让投影 $P$ 保持定义域并与发生元对易。初态取公共投影相同、余下分量正交。对投影后的内积再次求导，得全程
+
+#numberedeq("731")[$ P u = P v \, #h(2em) chevron.l P^perp u \, P^perp v chevron.r = 0 \, #h(2em) p = norm(P u)^2 = sqrt(1 - 2 I) . $]
+
+在这两个子空间分别接线。用 $L \( x \, y \) = x P + y P^perp$，标定 $b gt.eq 0 \, g > 0$。补论第 42 节的四臂合成 $L \( b + 29 g \, b + 53 g \)$。它既是发生元又是源，均值为
+
+#numberedeq("732")[$ M = b + \( 53 - 24 sqrt(1 - 2 I) \) g . $]
+
+因此两事件称序和相同当且仅当归一化源相同。两种制备给出同一个源。若控制还依赖其他量，必须另验共同驱动。
+
+#graphic("verification/control-gains.svg")[图 49　左图只改变测量代价。右图改变标记概率，比较称序和与归一化源。]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L49")[Tag.exact\_gain] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L97")[Run.overlap] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L229")[Plate.persistent] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L421")[Plate.coincidence] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L492")[Reading.iff\_transfer]]
+]
+
+#pagebreak()
+
+// H.9　从无量纲读数到有量纲总量
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.9　从无量纲读数到有量纲总量
+#strong[独立假说四　方向标定。] 在指定随体切片上，以各向同性实验确定迹的单位，以非各向同性实验检验方向偏差的响应。令 $kappa gt.eq 0$ 与曲率同量纲。采用
+
+#numberedeq("733")[$ v_J = 6 / 5 norm(J - Q upright(bold(1)) \/ 3)_F^2 \, quad E_kappa = 1 / gamma integral #scale(x: 120%, y: 120%)[\(] sqrt(\( kappa + \| Q \| \)^2 + v_J) - kappa #scale(x: 120%, y: 120%)[\)] thin d V . $]
+
+此量包含内禀曲率和方向伸缩率的余子式，直接在无边界空间积分。读数不随作用量端点项改变，不使用正则哈密顿量、净引力通量或散射数据。以下说的总量都指此标定。它的物理解释仍需独立的力学检验。
+
+#statement[#strong[定理 251　闭合三维球面。] 取 $gamma = 1 \, Lambda = 0$，半径 $a > 0$，法向速度 $v = dot(a)$，单位体积 $V_0 = 2 pi^2$。令仪器曲线只依赖半径。在 H.8 的标记实验中，记一次实测的称序和为 $I_s$，令 $C_s = 53 - 24 sqrt(1 - 2 I_s)$。则]
+
+#numberedeq("734")[$ E_kappa \( t \) = 3 V_0 a_t \( 1 + v_t^2 \) = b \( a_t \) + C_s g \( a_t \) . $]
+
+#strong[证明。] 每个主截面给出 $\( 1 + v^2 \) \/ a^2$，方向偏差为零。积分得中项。法向约束使它等于合源。由定理 249 可无损读取，定理 250 及式（732）把系数从初始事件传来。两时刻半径相同即有相同总量。静态时它为正常数。
+
+在两条曲线可微处，固定标记取体积虚功，沿真实解另作时间微分，得到
+
+#numberedeq("735")[$ P = - frac(b' + C_s g', 3 V_0 a^2) \, #h(2em) dot(E)_kappa = - 3 V_0 a^2 v P . $]
+
+没有预设守恒。静态时几何本身也足以固定读数。称序和提供了跨尺度预报和独立核对。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L609")[Sphere.calibrate] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L624")[Sphere.forecast] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L639")[Sphere.rigid] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L680")[Sphere.work] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L402")[Recorder.round]]
+]
+
+#pagebreak()
+
+// H.10　封闭宇宙里会合的两条过去
+#sheet(13.45pt,13pt,19.2pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.10　封闭宇宙里会合的两条过去
+#strong[反例 H.3　光滑性不足的材料。] 在三维量子空间取公共分量沿第一轴、其余两个分量各沿另一轴，振幅的模都为 $1 \/ sqrt(2)$。于是 $I = 3 \/ 8$，$C_s = 41$。保持同一套标记和材料，取
+
+#numberedeq("736")[$ g = V_0 a \/ 20 \, #h(2em) b = V_0 a \[ 19 \/ 20 + 3 \( a - 1 \) sqrt(\( a - 1 \)_(+)) \] . $]
+
+令 $d = 0 \, plus.minus 1$ 只用于列举解，不出现在场方程中。取
+
+#numberedeq("737")[$ q = \( d t \/ 4 \)_(+) \, quad a = 1 + q^4 \, quad v = d q^3 \, quad dot(v) = 3 q^2 \/ 4 . $]
+
+接合点二阶可微。因 $v^2 = q^6$，式（734）成立。由式（735）取虚功导数，三个主压强相同，动量与非对角应力均为零，且
+
+#numberedeq("738")[$ rho = 3 \( 1 + v^2 \) \/ a^2 \, #h(2em) P = - \( 1 + v^2 + 2 a dot(v) \) \/ a^2 . $]
+
+这核对了全部约化的爱因斯坦方程。还有 $a^2 \( rho + P \) = 1 + \( q^2 - 1 \)^2 \( q^2 + 2 \) \/ 2$，故 $rho > \| P \|$。各量子分量按实测谱线转相。令 $A_j$ 为从零起积分的完整相位，则
+
+#numberedeq("739")[$ dot(A)_j = b + j g quad \( j = 29 \, 53 \) \, #h(2em) 0 < dot(A)_53 - dot(A)_29 = 24 g lt.eq 2 E_kappa . $]
+
+在 $t gt.eq 0$，内收解与静止解的全部记录相同，包括不按整周取余的两支相位和钟数。但它们在 $t = - 4$ 的总量相差四倍。即使拥有整个未来，也无法读出唯一过去。每条解内部的标记守恒与这件事相容。
+
+#graphic("verification/control-fork.svg")[图 50　内收、静止和外扩三条解的半径与总量。零时刻读数相同。]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L639")[Direction.match\_field] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L203")[Direction.margin] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L617")[Direction.active] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L558")[Fork.merge] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L568")[Fork.no\_history]]
+]
+
+#pagebreak()
+
+// H.11　把因果性与解的唯一性分开
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.11　把因果性与解的唯一性分开
+#statement[#strong[定理 252　重定义的限度。] 在包含 H.10 三条解的类中，任取一个比较两条历史的实数总分。若它在完全相同的过去上为零，在不同的当前记录上严格为正，就不可能对每一对解跨时守恒。]
+
+#strong[证明。] 静止解和外扩解截至零时刻的整个过去相同，任意正时刻的半径不同。故两者的分数从零变为正。证明允许任意长的历史、任意多个可获得的导数、联合量子涨落及非线性几何项。用事后赋予的分支编号会违反第一项条件。
+
+发生元即使连同公共相位也有局部强度界。在式（734）下，$b gt.eq 0 \, g > 0$ 给出
+
+#numberedeq("740")[$ norm(D_t) lt.eq b + 53 g lt.eq \( 53 \/ 29 \) M = \( 159 \/ 29 \) V_0 a \( 1 + v^2 \) . $]
+
+这个界在紧时间段上有限。反例的困难出在式（736）的虚功力，其增量与半径增量之比在静止点附近无界。它没有否定良定物质方程下的爱因斯坦初值理论。
+
+#statement[#strong[定理 253　恢复耦合历史。] 在 H.9 的共同材料及投影下，若固定标记的压强关于正半径为 $C^1$，则相同的半径、速度和两态向量在公共连通区间上确定同一条解。]
+
+#strong[证明。] 称序和确定相同的材料系数。由空间方程，
+
+#numberedeq("741")[$ dot(a) = v \, #h(2em) dot(v) = - \( 1 + v^2 + a^2 P \) \/ \( 2 a \) . $]
+
+右边局部利普希茨，正逆解唯一。几何固定后，两态受同一发生元驱动，再用式（730）。同一时刻对准的相位钟也一致。例如去掉式（736）中含根号的项，$a = 1 \, v = 0$ 就是唯一通过该初值的解。两分量仍在转相，总量为 $3 V_0$。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L577")[Fork.obstruction] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L725")[Fork.rough] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L932")[Sphere.strength] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L847")[Sphere.history] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L870")[Sphere.same\_time]]
+]
+
+#pagebreak()
+
+// H.12　三条标尺如何进入场方程
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.12　三条标尺如何进入场方程
+取平直三环面，坐标周期为一，$gamma = 1 \, Lambda = 0$。用法向固有时。三条正周期 $a_i$ 给出 $V = a_1 a_2 a_3$，$y_i = 1 \/ a_i$，$h_i = dot(a)_i \/ a_i$，$theta = sum_i h_i$。以独立伸长试验标定
+
+#numberedeq("742")[$ b = b_0 + sum_i B_i y_i \, #h(2em) g = g_0 + sum_i G_i y_i . $]
+
+#statement[#strong[定理 254　用一次初值检验法向约束。] 设 $b \, g$ 在初始事件为正，取 H.8 的标记。令 $A_i = B_i + C_s G_i$，$M = b + C_s g$，$rho = M \/ V$。由称序守恒和虚功，]
+
+#numberedeq("743")[$ p_i = - a_i partial_(a_i) M \/ V = A_i y_i \/ V \, #h(2em) dot(M) = - V sum_i h_i p_i . $]
+
+取空间演化方程及 $Q = sum_(i < j) h_i h_j$。若起点 $Q = rho$，局部存在唯一的耦合解且沿解恒有该等式。
+
+#numberedeq("744")[$ dot(y)_i = - h_i y_i \, #h(2em) dot(h)_i = - theta h_i + p_i + \( rho - sum_j p_j \) \/ 2 . $]
+
+#strong[证明。] 联立式（739）的两支相位速率。八个实变量的右端为多项式，故在正数据附近局部可解且唯一。按两个投影分别转相还原量子态，式（732）给出所用源。对式（742）沿解求导得到式（743）的功率。因而
+
+#numberedeq("745")[$ dot(rho) = - theta rho - sum_i h_i p_i \, #h(2em) frac(d, d t) \[ V^2 \( Q - rho \) \] = 0 . $]
+
+第二式由式（744）对方向乘积求导并代入第一式得到。初始误差为零，体积为正，故约束传播。再代回可逐分量核对爱因斯坦方程。此模型下正源不允许所有方向速率同时为零。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L88")[Rule.virtual] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L227")[Periods.work] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L211")[Periods.einstein] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L482")[Launch.solve] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L388")[Periods.history]]
+]
+
+#pagebreak()
+
+// H.13　非静态总量与三个方向的变化率
+#sheet(13.05pt,12.3pt,18pt)[
+#show math.equation.where(block:true):set text(size:12.45pt, fill:deep)
+#show math.equation.where(block:true):set block(above:8pt,below:8pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:8pt,below:8pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:8pt,below:8pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:5.5pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.13　非静态总量与三个方向的变化率
+#statement[#strong[定理 255　三轴总量。] 对定理 254 的解，令 $w = \( h_2 h_3 \, h_3 h_1 \, h_1 h_2 \)$。空间内禀曲率为零，三个分量是 $J$ 的本征值。一次称序和测量确定 $M = b + C_s g$ 在各尺度的函数。此时]
+
+#numberedeq("746")[$ v_J = 2 / 5 sum_(i < j) \( w_i - w_j \)^2 \, #h(2em) E_kappa = sqrt(\( kappa V + M \)^2 + V^2 v_J) - kappa V . $]
+
+#strong[证明。] 把已传播的法向约束 $Q = M \/ V > 0$ 代入式（733），齐次积分即可。移项平方得到
+
+#numberedeq("747")[$ \( E_kappa - M \) \( E_kappa + M + 2 kappa V \) = V^2 v_J . $]
+
+所以总量不小于源。若三个乘积相等，则由迹为正知三者皆非零，三条速率相同。若乘积不同，令 $D = sqrt(\( kappa + Q \)^2 + v_J)$。直接微分得
+
+#numberedeq("748")[$ dot(E)_kappa = theta E_kappa + V \[ 2 \( kappa + Q \) dot(Q) + dot(v)_J \] \/ \( 2 D \) . $]
+
+右端的速率导数均由式（744）确定。源功率和几何功率一般不同。
+
+#strong[反例 H.4　同一事件的两种功率。] 在单位周期处取 $h = \( 1 \, 2 \, 3 \)$，$b_0 = 9 \/ 10 \, g_0 = 1 \/ 25$，$B = \( 1 \, 2 \, 3 \)$，$G_i = B_i \/ 100$，$I_s = 3 \/ 8$。约束两侧都是十一，故存在经过这组数据的解。在 $kappa = 0$ 时有
+
+#numberedeq("749")[$ E_0 = sqrt(657 \/ 5) \, #h(2em) dot(M) = - 987 \/ 50 \, #h(2em) dot(E)_0 = - 61029 \/ \( 250 sqrt(657 \/ 5) \) . $]
+
+若能独立测出各向异性事件的总量，式（747）可唯一反解本族的参数。用式（746）算出的数回代，只能核对代数。
+
+#graphic("verification/control-shear.svg")[图 51　横轴为标定参数。右图实线为总量与源之差，虚线为对应的功率差。]
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L254")[Periods.forecast] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L311")[Periods.power] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L689")[Launch.triaxial] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L724")[Launch.unequal] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L771")[Periods.calibrator]]
+]
+
+#pagebreak()
+
+// H.14　全部方向静止时的整场结论
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.14　全部方向静止时的整场结论
+对每个随体点及方向测量长度 $L_t \( x \, v \) > 0$。用六个足以重建对称张量的方向，在求导时冻结方向标签。用当地钟速 $N_t \( x \) > 0$ 换算固有时间，得到
+
+#numberedeq("750")[$ r_j \( t \, x \) = N_t \( x \)^(- 1) partial_t log L_t \( x \, v_j \) . $]
+
+以整张长度场确定内禀曲率、体积测度以及材料函数 $b_t \, g_t \, n_t$，其中最后一个为数量密度。各点有独立保持的标记和满足定理 249 的读出。记初始实测称序和场为 $i \( x \)$。取
+
+#numberedeq("751")[$ q_t = Lambda + gamma n_t \[ b_t + \( 53 - 24 sqrt(1 - 2 i) \) g_t \] . $]
+
+#statement[#strong[定理 256　标记场的总量传递。] 若法向约束由这些合源满足，用 $q_t$ 代替式（733）中的迹得到的预报 $cal(E)_t \( i \)$ 等于实际 $E_kappa \( t \)$。若在一个连通开时间区间内，每点每个方向的长度导数处处为零，则任意两个时刻都有]
+
+#numberedeq("752")[$ E_kappa \( s \) = cal(E)_s \( i \) = cal(E)_t \( i \) = E_kappa \( t \) . $]
+
+#strong[证明。] 由记录仪的恢复定理和共同驱动，实际读出的和在各点保持。式（732）把它转成合源，法向约束给出迹。这证明两个外侧等号。方向导数全为零使整张长度场不变，伸缩率为零，曲率、材料和测度相同。这证明中间等号，对任何固定输入场都成立。
+
+这里没有冻结钟速，也没有引入时间平移。若内部交换使点标记失效，仅仅关闭系统外口无法证明外侧等号。积分先取扩展非负实数值，有限性要另查。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L368")[Recorder.actual] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L448")[Recorder.all\_directions] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L453")[Recorder.fixed\_label] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Capture.lean#L466")[Recorder.static]]
+]
+
+#pagebreak()
+
+// H.15　空间收敛、严格正性与标定唯一性
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.15　空间收敛、严格正性与标定唯一性
+#statement[#strong[定理 257　空间收敛。] 令 $A = \| q_t \|$，$B = v_J \/ \( kappa + sqrt(v_J) \)$，在 $v_J = 0$ 处取 $B = 0$。以 $epsilon_kappa$ 记式（733）的体积密度。对可测数据有]
+
+#numberedeq("753")[$ \( A + B \) \/ 2 lt.eq gamma epsilon_kappa lt.eq A + B . $]
+
+因此有限性等价于两项分别可积。把两侧加上标定常数再平方。下界用 $v_J gt.eq kappa B + B^2$ 和 $3 A^2 - 2 A B + 3 B^2 gt.eq 0$，上界用 $kappa + B gt.eq sqrt(v_J)$。若扫描的权重推到实际体积测度，仪器对常量按体积计量，对不交区域可加并保持单调极限，先对简单函数再取极限，即得扫描次序无关。
+
+#strong[反例 H.5　相同读数的三个结果。] 取 $gamma = 1$，采用 H.10 的标记，$I = 3 \/ 8$，每个标准单元的合源为 $L = 3 V_0$。比较三种几何。
+
+在 H.11 的静止球面上，总量为 $L$。在单位二球与实轴的静态乘积中，每格体积取 $L$，材料只对轴向相对伸长作同比例响应。源密度为一，三个压强为 $\( - 1 \, 0 \, 0 \)$。令 $Lambda = 0$，则每单位轴长贡献
+
+#numberedeq("754")[$ 4 pi \( sqrt(\( kappa + 1 \)^2 + 4 \/ 5) - kappa \) > 0 . $]
+
+两端光程均无穷大，总量发散。另取体积 $L$ 的静止平直环面，材料对三向均同比例响应。三个压强都是负一，$Lambda = - 1$ 抵消源，应力与零爱因斯坦张量相符，几何总量为零。
+
+三例的钟都前进。局部历史可恢复不要求无穷远处的源衰减。再由式（747），不同标定还可在相同各向异性数据上给出不同总量。
+
+#block(width:100%,above:14pt,below:1pt,fill:pale,inset:(x:10pt,y:8pt))[
+  #set par(justify:false,leading:5.2pt)
+  #set text(font:sans,size:10.65pt,fill:gray)
+  #strong[Lean]　#link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L908")[Survey.scan] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L917")[Survey.finite] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L1001")[Boundary.cylinder\_test] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L1026")[Boundary.torus\_test] · #link("https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L791")[Periods.separate]]
+]
+
+#pagebreak()
+
+// H.16　推导的适用范围与机器核查
+#sheet(14.2pt,16.4pt,24.8pt)[
+#show math.equation.where(block:true):set text(size:13.0pt, fill:deep)
+#show math.equation.where(block:true):set block(above:14pt,below:14pt,breakable:false)
+#let numberedeq(n,t)=block(width:100%,breakable:false,above:14pt,below:14pt)[
+  #place(right+horizon,dx:1pt)[#text(font:bodyface,size:10.9pt,fill:gray)[(#n)]]
+  #align(center)[#t]]
+#let statement(t)=block(width:100%,above:14pt,below:14pt,inset:(x:10pt,y:7pt),
+  fill:pale,stroke:(left:1.6pt+teal),breakable:false)[
+  #set par(leading:7pt)
+  #t]
+#show heading.where(level:2):it=>block(above:0pt,below:17pt,sticky:true)[
+  #set par(justify:false,leading:5pt)
+  #text(font:sans,fill:deep,weight:"bold",size:if zh {16.8pt} else {16.3pt},it.body)]
+== H.16　推导的适用范围与机器核查
+#strong[可以测量什么。] 对指定的制备和代价，称和序可各自优化。二者之和度量这项实验的预测能力。单次分解见式（710），跨时守恒还要证明评分能保真传递。器件相消、无穷交换与封闭宇宙分支检验了不同的必要环节。
+
+#strong[能量预报多用到什么。] 标记制备把实际称序和连到源，独立的仪器谱线和引力常数给出单位，标尺及场方程确定几何约束。静态预报见式（752），非静态三轴预报见式（746）和（748）。只给一个无量纲数无法确定绝对总量。半经典期望应力的验证也没有给出量子化度规的演化方程。
+
+#strong[如何复核。] #link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.md")[时钟与引力补论]及其#link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.pdf")[排印版]给出 75 节推导和 16 项参考文献。前 38 节讨论局部作用、因果路径和交换反例，第 39 至 68 节推导标记、分支、功率与空间积分。#link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/control.html")[离线实验]可以分别改变钟速、标记、方向速率和标定参数。
+
+#link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.proofs.md")[新增证明索引]把 13 个模块的 595 条具名定理逐条连到源文件和公理报告。#link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/check_control.py")[验证程序]重放全部本地声明，检查关键依赖并运行故障测试。#link("https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.txt")[运行记录]覆盖 773 个项目模块、18,533 个声明及其中 12,781 个定理常量。另查 105 个根结论、3,909 条依赖路径和 1,630 项排除关系。16 项依赖与公理改动均被拒绝。
+
+独立符号计算核对 6,282 项标量或矩阵元，识别出 105 项被改动的预言。内核核查数学推理，实验仍须检验响应和标定。对任意含引力孤立系统的无条件命题，以上反例给出了不能省略的限制。
 ]
 
 #pagebreak()

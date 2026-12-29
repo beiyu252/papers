@@ -1,7 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
-  Rebuilt Figures 6–46, exact SVG matches.
+  Rebuilt Figures 6–51, exact SVG matches.
   All 205 printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 52
+  Checked preprint files: 57
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -684,8 +684,9 @@ Identical upstream theorems replayed with fresh names: 1
 Kernel replay passed: 15221 declarations (10659 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
 Checked 2219 proof-index entries, 708 numbered equations, 3457 distinct citations.
+Checked 64 Appendix H cross-references. Run check_control.py --lean to replay the separate controller modules.
 Validated 8412 proof paths across 608 roots.
-Bilingual check: 3945 inline and 937 display formulas, 1227 paper citations to 1025 Lean source locations.
+Bilingual check: 4137 inline and 983 display formulas, 1297 paper citations to 1095 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

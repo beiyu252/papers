@@ -793,7 +793,14 @@ def check_files():
             raise ArithmeticError(
                 f"Backreaction figure {svg.name} differs from its formulas"
             )
-    print("  Rebuilt Figures 6–46, exact SVG matches.")
+    from control_plot import FIGURES as controller_draw
+    from editions import CONTROL_FIGURES
+
+    for name in CONTROL_FIGURES:
+        svg = ROOT / ("control-" + name + ".svg")
+        if svg.read_bytes() != controller_draw[name]().encode("utf-8"):
+            raise ArithmeticError(f"Controller figure {name} differs from its formulas")
+    print("  Rebuilt Figures 6–51, exact SVG matches.")
     print(
         "  All 205 printed Lean extracts match the original source in both languages and formats."
     )

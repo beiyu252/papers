@@ -2,6 +2,8 @@
 
 [English paper](../paper.en.md) · [Chinese paper](../paper.md) · [Chinese proof index](PROOFS.md) · [Run log](RESULTS.txt)
 
+For Theorems 245–257, Counterexamples H.1–H.5 and equations (709)–(754), see the [Appendix H correspondence](APPENDIX-H.md) and [clock supplement index](CONTROL.proofs.md). The tables below retain the 2,219 entries for the main library.
+
 The Part I entries cover the four theorems, one numbered lemma, two numbered propositions, Eqs. (1)–(32), the corollaries, counterexamples and analytic results in the appendices. Links give the source line of each declaration. The common outer namespace `SymmetryOrder.` is omitted.
 
 ## From local readings to total energy
