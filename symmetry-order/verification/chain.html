@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>量子链上的历史记录 · History on a quantum chain</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f3f;--muted:#445d6b;--paper:#f7f5ee;--line:#c8d3cf;--white:#fff;--teal:#00665d;--mint:#dcefe9;--rust:#9c411e;--peach:#fce5d4}
+html[lang^=zh] .en,html[lang=en] .zh{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1100px,95vw);padding:28px 1% 45px}
+header,nav,.line,.legend,.reading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:2px solid var(--ink)}
+.top,.cap{color:var(--teal);font-weight:700;font-size:.83em;letter-spacing:.065em}
+h1{font-size:clamp(1.8em,4.8vw,3.1em);line-height:1.18;margin:27px 0 10px;letter-spacing:-.025em}
+h2{font-size:1.13em;margin:0 0 .6em}
+p{margin:.48em 0 .88em}
+a{color:var(--teal);text-underline-offset:4px}
+button{background:transparent;border:1px solid #809898;border-radius:24px;color:var(--ink);padding:8px 15px;cursor:pointer;min-height:42px;font:inherit;font-size:.94em;font-weight:580}
+button:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b95f2a;outline-offset:4px}
+.deck{max-width:860px;color:var(--muted);font-size:1.05em;line-height:1.7}
+.grid{margin:28px 0 20px;display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.controls,.plate,.energy{min-width:0;padding:clamp(15px,2.3vw,28px)}
+.controls{background:#edf3f1;border-right:1px solid var(--line)}
+.field{margin:0 0 23px}
+label{font-weight:650}
+output{font-weight:750;color:var(--teal)}
+input{width:100%;min-height:30px;accent-color:var(--teal);margin:4px 0}
+.hint,.legend,footer{color:var(--muted);font-size:.88em}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.plate{display:flex;flex-direction:column;justify-content:space-between}
+.plate svg{width:100%;display:block;min-width:0}
+.state{font-weight:700;color:var(--teal);font-size:1.13em}
+.blind .state{color:var(--rust)}
+.legend{justify-content:flex-start;gap:10px 24px;margin:12px 0}
+.legend b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--teal)}
+.legend b.dim{background:var(--rust)}
+.status{background:var(--mint);border-radius:8px;padding:14px 17px}
+.blind .status{background:var(--peach)}
+.status p{margin:5px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:12px}
+.metrics strong{display:block;font-size:clamp(1.32rem,3vw,2.05rem);line-height:1.3;margin:3px 0 4px}
+.metrics small,.reading small{display:block;color:var(--muted);line-height:1.45}
+.rail{height:8px;border-radius:6px;background:#e5eceb;overflow:hidden;margin:8px 0}
+.rail span{display:block;height:100%;background:var(--teal)}
+.rail .orange{background:var(--rust)}
+.energy{border:1px solid var(--line);border-radius:15px;background:#fff}
+.energy .metrics{border-top:1px solid var(--line)}
+.setting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin:20px 0 0}
+.reading{margin:16px 0}
+.reading>div{border-left:3px solid var(--teal);padding:0 14px;min-width:125px}
+.reading strong{font-size:1.32em}
+.eq{display:flex;gap:4px 22px;flex-wrap:wrap;font:1.1em/1.7 Cambria,"Times New Roman",serif}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:bold}
+details p{max-width:940px}
+footer{margin-top:25px}
+footer a{display:inline-block;margin-right:20px}
+@media(max-width:760px){main{padding-top:18px}.grid{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}.field{margin-bottom:13px}.deck{font-size:1em}.metrics{gap:14px}.reading{gap:19px}}
+@media(max-width:495px){.metrics{grid-template-columns:1fr;gap:8px}.metrics>div{display:grid;grid-template-columns:minmax(110px,1fr) auto;align-items:center;gap:0 9px}.rail{grid-column:1/-1}.setting{grid-template-columns:1fr;gap:0}.line{gap:5px}button{font-size:.87em;padding:7px 12px}.cap{letter-spacing:0}.reading>div{padding:0 8px;min-width:108px}.reading strong{font-size:1.12em}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="top"><span class="zh">称序守恒 5.3　/　补论实验 02</span><span class="en">SYMMETRY–ORDER 5.3　/　EXPERIMENT 02</span></div>
+<nav><button id="lang" type="button"><span class="zh">English</span><span class="en">中文</span></button></nav></header>
+<h1><span class="zh">记录去了哪里？</span><span class="en">Where did the record go?</span></h1>
+<p class="deck zh">两种制备只差一个相对相位。每次交换把记录的一端移到下一站。改变交换次数和探测范围，比较能看见全链的仪器和只能看见前几个位置的仪器。</p>
+<p class="deck en">Two preparations differ only in relative phase. Each exchange moves one end of the record. Compare a detector that follows the whole chain with one confined to the first few sites.</p>
+<div class="grid">
+<section class="controls">
+<div class="field"><div class="line"><label for="moves"><span class="zh">交换次数</span><span class="en">Exchanges</span> <i>n</i></label><output for="moves" id="n"></output></div>
+<input type="range" min="1" max="24" value="7" step="1" id="moves">
+<div class="hint zh">依次交换 0 与 1、1 与 2，直到位置 <i>n</i>。</div><div class="hint en">Swap 0 and 1, then 1 and 2, up to site <i>n</i>.</div></div>
+<div class="field"><div class="line"><label for="reach"><span class="zh">可读位置数</span><span class="en">Sites in reach</span> <i>k</i></label><output for="reach" id="k"></output></div>
+<input type="range" min="1" max="25" value="5" step="1" id="reach">
+<div class="hint zh">从位置 0 到 <span class="last"></span> 可作任意联合测量。外部仅保留共同常数。</div>
+<div class="hint en">Any joint score is allowed on sites 0 to <span class="last"></span>. The exterior has a common scalar score.</div></div>
+<div class="actions">
+<button type="button" id="track" aria-pressed="false"><span class="zh">跟随记录</span><span class="en">Follow record</span></button>
+<button type="button" id="freeze"><span class="zh">固定五站</span><span class="en">Fix five sites</span></button>
+<button type="button" id="reset"><span class="zh">重置</span><span class="en">Reset</span></button>
+</div>
+</section>
+<section class="plate" id="plate">
+<div class="cap"><span class="zh">末态　·　相对相位</span><span class="en">FINAL STATE　·　RELATIVE PHASE</span></div>
+<svg id="graph" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 178"></svg>
+<div class="legend"><span><b></b><span class="zh">可读区域</span><span class="en">Within reach</span></span><span><b class="dim"></b><span class="zh">范围之外的记录</span><span class="en">Record beyond reach</span></span></div>
+<div class="status" aria-live="polite"><div class="state" id="outcome"></div><p id="why"></p></div>
+<div class="metrics">
+<div><small><span class="zh">全链称序和</span><span class="en">Full gain</span></small><strong>0.5</strong><div class="rail"><span style="width:100%"></span></div></div>
+<div><small><span class="zh">区域称序和</span><span class="en">Local gain</span></small><strong id="local"></strong><div class="rail"><span id="part"></span></div></div>
+<div><small><span class="zh">受限成功率</span><span class="en">Success in region</span></small><strong id="success"></strong></div>
+</div>
+</section>
+</div>
+<section class="energy">
+<h2><span class="zh">同一密度读数下，称与序如何分配？</span><span class="en">How do the gains split at the same density?</span></h2>
+<p class="zh">把位置 0 的相位翻转记作 <i>Z</i>，取密度算符 <i>T</i> = (3 + <i>Z</i>) / <i>a</i>²。两种制备在每个有限终点的平均密度相同。下列圆球标定使用 8π<i>G</i> = 1。半径滑块比较不同的瞬时数据。</p>
+<p class="en">Let <i>Z</i> reverse the phase at site 0. The density <i>T</i> = (3 + <i>Z</i>) / <i>a</i>² has the same mean for both preparations at every finite endpoint. Use 8π<i>G</i> = 1 on the round sphere. The radius slider compares separate snapshots.</p>
+<div class="setting">
+<div class="field"><div class="line"><label for="radius"><span class="zh">球半径</span><span class="en">Radius</span> <i>a</i></label><output id="a" for="radius"></output></div><input id="radius" type="range" min="0.5" max="4" step="0.05" value="1.5"></div>
+<div class="field"><div class="line"><label for="coupling"><span class="zh">应力增益</span><span class="en">Stress gain</span> ℓ</label><output id="l" for="coupling"></output></div><input id="coupling" type="range" min="-2" max="2" step="0.05" value="0"></div>
+</div>
+<div class="metrics">
+<div><small><span class="zh">区域对称收益</span><span class="en">Local symmetry</span> <i>S</i></small><strong id="sym"></strong><div class="rail"><span id="barS"></span></div></div>
+<div><small><span class="zh">区域有序收益</span><span class="en">Local order</span> <i>O</i></small><strong id="ord"></strong><div class="rail"><span id="barO" class="orange"></span></div></div>
+<div><small><span class="zh">全链两项</span><span class="en">Full split</span></small><strong id="full" style="font-size:1.1em"></strong></div>
+</div>
+<div class="reading">
+<div><small><span class="zh">平均密度</span><span class="en">Mean density</span> 3/<i>a</i>²</small><strong id="rho"></strong></div>
+<div><small><span class="zh">密度方差</span><span class="en">Variance</span> 1/<i>a</i>⁴</small><strong id="var"></strong></div>
+<div><small><span class="zh">圆球标定</span><span class="en">Round reading</span> 6π²<i>a</i></small><strong id="mass"></strong></div>
+</div>
+<div class="eq"><span><i>D</i> = [(3 + 3ℓ)² + ℓ²] / <i>a</i>⁴</span><span><i>S</i> = <i>I</i> / (1 + <i>D</i>)</span><span><i>O</i> = <i>DI</i> / (1 + <i>D</i>)</span></div>
+<p class="hint zh">此处取几何读数 <i>X</i> = 3/<i>a</i>²，偏置与残差为零。区域称序和为零时，旧参照解码没有定义。圆球读数直接取自独立的几何标定。</p>
+<p class="hint en">Use geometric reading <i>X</i> = 3/<i>a</i>² with zero offset and residual. At zero local gain, decoding with the stored reference is undefined. The round reading comes directly from independent geometry.</p>
+</section>
+<details open>
+<summary><span class="zh">两个极限为什么不同？</span><span class="en">Why do the limits differ?</span></summary>
+<p class="zh">先选“固定五站”，增加交换次数。一旦 <i>n</i> ≥ <i>k</i>，两种末态对整个区域内的读数都相同，只能猜测。再选“跟随记录”，仪器每次都读到位置 <i>n</i>。这需要不断扩大范围。固定任一位置数后再取极限，与先允许全部有限测量再取极限，结果分别为 0 和 1/2。</p>
+<p class="en">Choose “Fix five sites” and increase the exchange count. Once <i>n</i> ≥ <i>k</i>, both preparations agree on the entire region and only guessing remains. “Follow record” reaches site <i>n</i> every time by expanding the instrument. Taking the chain limit with a fixed region gives zero. Optimizing first over each finite run gives 1/2.</p>
+<p class="zh">图只画有限次交换。补论证明了对局部算符及其范数闭包的极限结论。这里没有把无限次操作压缩到有限固有时间，也没有求出驱动交换和时钟所需的完整引力源。</p>
+<p class="en">The plot uses finite exchanges. The supplement proves the limit for the norm closure of the local operators. No finite proper duration is assigned to infinitely many exchanges. The drive and clock have no complete gravitational model here.</p>
+</details>
+<footer><a class="zh" href="CHANNEL.pdf#page=27">补论第 27 页</a><a class="en" href="CHANNEL.en.pdf#page=27">Supplement p. 27</a><a href="SpatialLimit.lean">Lean</a><a href="LIMIT.txt"><span class="zh">内核记录</span><span class="en">Replay log</span></a><a href="channel.html"><span class="zh">退相位与方向伸缩率</span><span class="en">Dephasing and directional rates</span></a></footer>
+</main>
+<script>
+/* BEGIN NUMERIC */
+function chain(n,k,a,l){
+  if(!Number.isInteger(n)||!Number.isInteger(k)||n<1||k<1||
+    !Number.isFinite(a)||a<=0||!Number.isFinite(l)) throw new RangeError('Invalid settings');
+  const visible=k>n, I=visible?0.5:0;
+  const D=((3+3*l)**2+l*l)/a**4;
+  const f=.5/(1+D);
+  return {visible,I,D,S:I/(1+D),O:I*D/(1+D),s:f,o:D*f,
+    rho:3/a**2,variance:1/a**4,energy:6*Math.PI**2*a,success:visible?1:.5};
+}
+/* END NUMERIC */
+const el=id=>document.getElementById(id);
+let english=false, follow=false;
+const say=(zh,en)=>english?en:zh;
+const fmt=(v,p=4)=>Number(v.toFixed(p)).toString();
+function draw(n,k,visible){
+  const svg=el('graph'),x=j=>26+j*22.8;
+  const color=visible?'#00665d':'#9c411e';
+  const end=x(n);
+  const label=say('相对相位','relative phase');
+  const body=['<rect x="13" y="86" width="'+(x(k-1)+1)+'" height="61" rx="13" fill="#dcefe9"/>',
+    '<path d="M26 113 H574" stroke="#8a9da2" stroke-width="2" fill="none"/>',
+    '<path d="M26 99 V66 Q26 48 42 48 H'+(end-10)+' Q'+end+' 48 '+end+' 62 V99" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+(visible?'none':'6 4')+'"/>',
+    '<text x="298" y="24" fill="'+color+'" font-size="19" font-weight="600" text-anchor="middle">'+label+'  (|0⟩ ± |'+n+'⟩) / √2</text>'];
+  for(let j=0;j<25;j++){
+    const c=j<k?'#00665d':j===n?color:'#abbabe', main=j===0||j===n;
+    body.push('<circle cx="'+x(j)+'" cy="113" r="'+(main?8.4:3.75)+'" fill="'+c+'"/>');
+    if(main||j%4===0&&Math.abs(j-n)>1)
+      body.push('<text x="'+x(j)+'" y="'+(j===n?162:139)+'" font-size="'+(main?19:16)+'" text-anchor="middle" font-weight="'+(main?700:400)+'" fill="'+(main?c:'#445d6b')+'">'+j+'</text>');
+  }
+  svg.innerHTML=body.join('');
+  svg.setAttribute('aria-label',say('位置 0 和 '+n+' 之间的相对相位，可读 '+k+' 个位置。','Relative phase between sites 0 and '+n+'. '+k+' sites in reach.'));
+}
+function render(){
+  let n=+el('moves').value;
+  if(follow)el('reach').value=n+1;
+  const k=+el('reach').value,a=+el('radius').value,l=+el('coupling').value;
+  const v=chain(n,k,a,l);
+  for(const [id,x] of Object.entries({n,k,a,l,local:v.I,sym:v.S,ord:v.O,rho:v.rho,var:v.variance,mass:v.energy})) el(id).textContent=fmt(x);
+  document.querySelectorAll('.last').forEach(q=>q.textContent=k-1);
+  el('success').textContent=Math.round(100*v.success)+'%';
+  el('full').textContent=fmt(v.s)+' + '+fmt(v.o);
+  el('barS').style.width=200*v.S+'%';
+  el('barO').style.width=200*v.O+'%';
+  el('part').style.width=200*v.I+'%';
+  el('track').setAttribute('aria-pressed',String(follow));
+  el('plate').classList.toggle('blind',!v.visible);
+  el('outcome').textContent=v.visible?say('两态可以完全区分','Perfect discrimination'):say('区域读数完全相同','Identical readings in the region');
+  el('why').textContent=v.visible?say('位置 '+n+' 在范围内。联合测量可以读出相位的正负。','Site '+n+' is in reach. A joint measurement can recover the sign of the phase.'):say('还要向外读 '+(n-k+1)+' 个位置才能看到相位的另一端。','Extend the region by '+(n-k+1)+' more site'+(n===k?'':'s')+' to reach the other end of the phase.');
+  draw(n,k,v.visible);
+}
+for(const id of ['moves','reach','radius','coupling'])el(id).oninput=()=>{if(id==='reach')follow=false;render()};
+el('lang').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'zh-Hans';render()};
+el('track').onclick=()=>{follow=!follow;render()};
+el('freeze').onclick=()=>{follow=false;el('reach').value=5;render()};
+el('reset').onclick=()=>{follow=false;for(const id of ['moves','reach','radius','coupling'])el(id).value=el(id).defaultValue;render()};
+render();
+</script>
+</body>
+</html>

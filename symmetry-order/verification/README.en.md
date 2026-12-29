@@ -10,11 +10,11 @@ Version 4.1 develops the two-rate law and the single-rod counterexample on pp. 1
 
 [Calculating a total from raw gains](#from-supplied-readings-to-a-prescribed-sweep) · [20 receiver proofs](Readout.lean)
 
-## Appendix G and the short-step supplement
+## Appendix G and the three supplement checks
 
 Pages 353–384 present Theorems 188–244, equations (587)–(708) and Figures 38–46. Pages 385–406 give 44 extracts and the 186 proof roots for Appendix G. The main library adds 611 named theorems in 110 modules. It adds 3,344 paths, 1,303 exclusions in 230 groups and 70 external applications. The supplement imports the main library with the same Lean and Mathlib versions.
 
-**From a short-time test to a gravitational reading.** [English text](CHANNEL.en.md) · [PDF](CHANNEL.en.pdf) · [Typst](CHANNEL.en.typ) · [中文](CHANNEL.md) · [Log](CHANNEL.txt)
+**From a short-time test to a gravitational reading.** [English text](CHANNEL.en.md) · [PDF](CHANNEL.en.pdf) · [Typst](CHANNEL.en.typ) · [中文](CHANNEL.md) · [Short-step log](CHANNEL.txt)
 
 1. [Test branch amplitudes](ClosedChannel.lean#L1046). The instrument has no probability amplification. Measure the missing probability and the sum of squared distances of the amplitudes from commuting references. If each divided by the step length tends uniformly to zero on compact segments, the [instrument conditions](ClosedChannel.lean#L1077) follow. This is an extra physical assumption even in a universe without an outer boundary.
 2. [Transport the unit effect](ClosedChannel.lean#L1155), then [transport squared scores](ClosedChannel.lean#L1193). Bisection and contraction give the exact finite-time identities. [Complex polarization](ClosedChannel.lean#L1246) and [short-step inversion](ClosedChannel.lean#L1174) give a correspondence in both directions. Neither [the history test](ClosedChannel.lean#L1311) nor [the joint gain sum](ClosedChannel.lean#L1291) uses gravitational calibration. There is a separate [criterion for norm-differentiable processes](ClosedChannel.lean#L515).
@@ -29,14 +29,30 @@ python check_lean.py --trace Reaction.Closed.Orbit.from_information
 python check_lean.py --trace Reaction.Coherent.Motion.stationary
 python check_lean.py --trace Reaction.Spectrum.Radius.counterexample
 python check_channel.py --lean
+python check_limit.py --lean
+python check_propagation.py --lean
 python check_channel_editions.py
 python channel_plot.py
 node check_channel.mjs
+python chain_plot.py
+node check_chain.mjs
+python propagation_plot.py
+node check_propagation.mjs
 ```
 
 The [supplement checker](check_channel.py) compiles [ClosedChannel.lean](ClosedChannel.lean) with warnings as errors and checks each of 117 axiom reports. [ChannelAudit.lean](ChannelAudit.lean) starts with upstream dependencies only. It replays 15,532 declarations including 10,890 theorem constants across 758 modules. These figures include the main library. Of 401 paths from 22 roots, 356 stay inside the supplement and 45 reach the main library. The audit also checks 69 exclusions in 10 groups and four fault controls. Paths detect specified dependencies. Physical equivalence of hypotheses requires separate review.
 
 Omit `--lean` to check the source inventory and seven groups of 235 exact scalar residuals alone. The [edition check](check_channel_editions.py) uses the Python standard library. Install PyMuPDF and add `--pdf` to verify equation numbers, bookmarks and page links. The [plot script](channel_plot.py) constructs [Figure C1](channel.svg) from the formulas. The [bilingual offline experiment](channel.html) compares two reference errors under dephasing on the same geometry. It also varies directional rates at fixed volume and expansion. The [Node.js test](check_channel.mjs) independently averages six squared directional readings and checks 63 dephasing and 9,216 torus cases with 38,445 scalar comparisons.
+
+### Spatial limits and local propagation
+
+**Supplement pp. 19–32.** Follow the [sharp error](SpatialLimit.lean#L314) to the [spatial criterion](SpatialLimit.lean#L346) and the [gravitational survey](SpatialLimit.lean#L782). Compare the [infinite swap counterexample](SpatialLimit.lean#L1279) with the [best bounded-region scores](Propagation.lean#L1225). The [spatial checker](check_limit.py) adds 126 named theorems. Replay with the short-step file and main library covers 759 modules, 15,874 declarations and 11,119 theorem constants. The audit checks 461 paths from 18 roots, 250 exclusions and six fault controls. A separate calculation checks 55,317 exact residuals. [Log](LIMIT.txt) · [Figure C2](chain.svg) · [Offline test](chain.html) · [42,000 settings and 462,000 comparisons](check_chain.mjs)
+
+**Supplement pp. 33–46.** [Decay in both directions](Propagation.lean#L196), [interchange](Propagation.lean#L867) and [prediction error](Propagation.lean#L1011) assume no integrability of global energy. The [two surveys](Propagation.lean#L686) use volume coverage and a geometric calibration. Check the time hypothesis using the [strength lower bound](Propagation.lean#L1089) and [two schedules on one device](Propagation.lean#L1510). The [propagation checker](check_propagation.py) adds 134 named theorems and verifies all 377 supplement axiom reports. The final replay includes the main library in its 760 project modules, 16,340 declarations and 11,432 theorem constants. It rechecks the two earlier sets of paths and exclusions and checks 639 new paths from 21 roots, 484 exclusions in 23 groups and eleven fault controls. The three replay counts overlap.
+
+The [combined log](PROPAGATION.txt) also gives 14,650 exact residuals and 191 high-precision comparisons. Open the [offline test](propagation.html) to vary the range estimate and see the nonzero distant signal from successively halved angles. [Figure C3](propagation.svg) · [532,628 comparisons and twelve invalid inputs](check_propagation.mjs)
+
+The extensions use the same Lean, Mathlib, SymPy and mpmath dependencies. See commands above to check plots and web experiments. Run `python check_channel_editions.py --pdf` to check 46 pages, 99 numbered equations and 138 proof links per edition.
 
 ### 40 routes through Appendix G
 

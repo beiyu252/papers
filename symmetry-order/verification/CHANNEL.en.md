@@ -16,7 +16,7 @@ Symmetry and order are separately optimized predictive gains. Their sum supplies
 
 **Limit.** A probability-preserving dephasing channel leaves the field equations and geometric reading on a round universe unchanged while reducing the sum for a mirror pair. Absence of an outer boundary alone gives no guarantee of the short-time conditions.
 
-Sections G.1–G.64 of the [main paper](https://github.com/beiyu252/papers/blob/main/symmetry-order/paper.en.md) give the field equations, counterexamples and calibration. This supplement develops the multichannel extension and its independent Lean audit.
+Sections G.1–G.64 of the [main paper](https://github.com/beiyu252/papers/blob/main/symmetry-order/paper.en.md) give the field equations, counterexamples and calibration. Sections 18–31 examine spatial limits. Sections 32–45 derive decay from local interaction bounds and compare two ways of operating the same chain.
 
 ---
 
@@ -561,13 +561,13 @@ Lean　[Branching](https://github.com/beiyu252/papers/blob/d39af03d54c07c7d1863c
 
 ---
 
-## 17　Reproduction and scope
+## 17　Verifying the short-time tests
 
-**Proofs.** We use Lean 4.24.0 and the Mathlib revision locked by the main paper. The [source](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/ClosedChannel.lean) contains 117 named theorems. After individual axiom reports, a [replay program](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/ChannelAudit.lean) reads the supplement and all imported local modules as data. Starting from upstream dependencies only, it checks 15,532 declarations in 758 modules, including 10,890 theorem constants. These totals include the main library. Adding the two counts would double count it.
+**Proofs.** We use Lean 4.24.0 and the Mathlib revision locked by the main paper. The [source](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/ClosedChannel.lean) for Sections 1–16 contains 117 named theorems. After individual axiom reports, a [replay program](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/ChannelAudit.lean) reads these proofs and all imported local modules as data. Starting from upstream dependencies only, it checks 15,532 declarations in 758 modules, including 10,890 theorem constants. These totals include the main library. Adding the two counts would double count it.
 
 The axiom closure consists of propositional extensionality, classical choice and quotient soundness. Counts include generated declarations. All named theorems are covered by 22 proof roots, 401 checked paths and 69 exclusions. Four controls catch an unexpected axiom, a missing report, a cut path and a spurious dependence of gain conservation on total mass.
 
-**Independent computations.** The [checker](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/check_channel.py) also computes 235 exact scalar residuals in seven SymPy groups, including optimized scores, correlated readouts, the pressure equation and both reference errors. The [run log](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/CHANNEL.txt) lists the formal theorems, axiom reports and paths.
+**Independent computations.** The [checker](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/check_channel.py) also computes 235 exact scalar residuals in seven SymPy groups, including optimized scores, correlated readouts, the pressure equation and both reference errors. The [run log](https://github.com/beiyu252/papers/blob/ce02419e74b31359722a2c06a7c21e49676b7414/symmetry-order/verification/CHANNEL.txt) lists the formal theorems, axiom reports and paths.
 
 From the main paper directory, install Lean, the Mathlib cache and Python dependencies following the verification guide. Then run
 
@@ -581,3 +581,838 @@ python check_channel.py --lean
 **Interpretation.** The kernel checks implications in the stated models. It cannot establish that a real apparatus meets the short-time bounds or certify one universally unique calibration of gravitational energy.
 
 [Main paper](https://github.com/beiyu252/papers/blob/main/symmetry-order/paper.en.md)　[Verification guide](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/README.en.md)　[Offline experiment](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/channel.html)
+
+---
+
+## 18　Removing the spatial cutoff
+
+Section 5 proves reversibility for a given process. Suppose we can perform those tests only in successively larger regions. Does the conclusion survive in infinite space? Keep the joint algebra fixed and enlarge the operations we can perform. This lets us compare the same probe across cutoffs.
+
+Let $A$ be a nonzero unital complex $C^*$-algebra. Write $P_n$ for the pullback from observation to preparation at cutoff $n$. Each cutoff may involve finitely many layers satisfying (5) and (7) separately. By Theorem 2 each $P_n$ is an isometric star automorphism. Neither depth nor short-step bounds need be uniform in the cutoff.
+
+**Local limit.** Suppose that for each fixed $x$ in a norm-dense family of probes, $P_nx$ is norm Cauchy. For any $y\in A$,
+
+$$
+\|P_ny-P_my\|\le 2\|y-x\|+\|P_nx-P_mx\| .
+\tag{42}
+$$
+
+Choose a nearby local probe first, then sufficiently large cutoffs. Completeness gives $Py=\lim_nP_ny$. Addition, complex scaling, adjoints, products and the unit pass to the limit. Also,
+
+$$
+\|Py-Px\|=\|y-x\| .
+\tag{43}
+$$
+
+Thus $P$ is injective with closed range. Distinct terminal probes have distinct pullbacks. To identify a history we must also ask whether every initial score can be realized at the terminal face. That is a question of surjectivity.
+
+For example, an initial state $p$ gives terminal expectation $p(Px)$. The approximation holds separately at each fixed $x$. It supplies no uniform estimate on the full family of scores that might optimize prediction.
+
+Lean　[Dense extension](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L357)　[Limit](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L39)　[Isometry](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L53)　[Layer](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L436)
+
+---
+
+## 19　Testing surjectivity at finite cutoffs
+
+For an initial probe $y$ measure the best readout error in operator norm,
+
+$$
+\Delta(y)=\inf_{x\in A}\|y-Px\| .
+\tag{44}
+$$
+
+Positive error rules out exact realization by any terminal joint score.
+
+**Definition.** Call $y$ covered if for every $\epsilon>0$ we can first choose a norm-compact control set $K$ such that at arbitrarily large cutoffs $n$ some $x\in K$ satisfies $\|y-P_nx\|<\epsilon$. Settings may adapt to the cutoff within the chosen set.
+
+**Theorem 8 (Cutoff test).** We have $\Delta(y)\ge r$ exactly when for every compact $K$ and every $e<r$ there is $N$ such that
+
+$$
+n\ge N,\quad x\in K\quad\Longrightarrow\quad\|y-P_nx\|\ge e .
+\tag{45}
+$$
+
+Take a finite net in the compact set. Equation (43) and the cutoff isometries promote pointwise convergence on the net to uniform convergence on the set. Thus any positive slack transfers the lower bound to finite cutoffs. Conversely, take singletons and let the slack tend to zero.
+
+By closed range, coverage is equivalent to $y\in P(A)$. It is also equivalent to norm convergence of $P_n^{-1}y$, since
+
+$$
+\|P_n^{-1}y-x\|=\|y-P_nx\| .
+\tag{46}
+$$
+
+Compactness matters. With only a norm bound we could always use $P_n^{-1}y$, whose norm is exactly $\|y\|$. Every sequence would pass that test.
+
+Lean　[Compact sets](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L85)　[Bound](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L100)　[Coverage](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L116)　[Inverse](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L168)
+
+---
+
+## 20　How large a difference can go unseen?
+
+Write $pP=qP$ for equality of expectations on every self-adjoint terminal score. We allow all algebraic states, beyond density matrices in a selected representation.
+
+**Theorem 9 (Sharp error).** For self-adjoint $y$,
+
+$$
+\max_{pP=qP}\{p(y)-q(y)\}=2\Delta(y) .
+\tag{47}
+$$
+
+**Upper bound.** The two states agree on the self-adjoint real part of $Px$. Taking this part of $y-Px$ cannot increase its norm, which bounds either absolute expectation. Take the infimum over $x$.
+
+**Attainment.** Put $U=P(A_{\mathrm{sa}})$, $r=\Delta(y)$. For $b\in U$, if $-s1\le y-b\le s1$, the spectrum gives $s\ge r$. In two copies of the self-adjoint space form the cone of pairs satisfying
+
+$$
+u+tr1+(ty-b)\ge0,\qquad v+tr1-(ty-b)\ge0
+\tag{48}
+$$
+
+for some real $t$ and $b\in U$. If $u=v=c1$ then $c\ge0$. Indeed, $c<0$ would force $t>0$ by addition. Division gives the impossible bound $r+c/t<r$.
+
+Extend the diagonal value $c$ to a linear functional $f$ positive on this cone by positive extension. Both signs of the shifts in (48) are available. Thus $2f(0,\cdot)$ and $2f(\cdot,0)$ agree on $U$, are normalized, and differ on $y$ by exactly $2r$. No best probe is required.
+
+The unit supplies the majorization needed for extension. Adding one sufficiently large scalar makes both entries positive. Evaluation on self-adjoint real parts now gives the expectations in (47).
+
+Lean　[Spectrum](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L199)　[Attainment](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L249)　[Bound](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L286)　[Equality](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L314)
+
+---
+
+## 21　When conservation identifies a history
+
+**Theorem 10.** Fix the common process and joint algebra of Section 18 and a norm-dense family of local probes. The following statements are equivalent.
+
+1. Every local probe is covered.
+2. The limiting pullback $P$ is onto.
+3. Equality of all terminal expectations implies equality of all initial expectations for any two preparations.
+4. For every pair, every apparatus state and all settings in (21) the terminal gains satisfy
+
+$$
+S_{\mathrm{end}}+O_{\mathrm{end}}=I(p,q) .
+\tag{49}
+$$
+
+**Proof.** Theorem 8 and closed range equate the first two statements. Surjectivity transports scores and squares together in (2). Equation (4) gives the fourth.
+
+If the third fails, take a pair agreeing at the terminal face but differing on some initial self-adjoint score. Choose its sign so $L(x)>0$. For sufficiently small $\lambda>0$,
+
+$$
+\lambda L(x)-\tfrac12\lambda^2 C(x)>0 .
+\tag{50}
+$$
+
+The terminal optimum is zero, contradicting the fourth. Finally, by Theorem 9 the third forces zero error on every self-adjoint probe. Decomposition into real and imaginary parts gives surjectivity.
+
+Under known common evolution each earlier reading pulls back to preparation. The third statement then identifies historical expectations. An unknown process or one prescribed pair alone does not justify this inference.
+
+Lean　[Local test](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L133)　[Onto](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L323)　[Inference](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L337)　[Equivalence](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L346)
+
+---
+
+## 22　Causal radius at finite resolution
+
+Let increasing finite-dimensional complex subspaces $L_j$ describe linear readings available within growing regions. Assume their union is norm dense. Can the required probes stay in a bounded region at fixed accuracy?
+
+**Corollary 11.** For every $y\in L_j$ and $\epsilon>0$, suppose we can choose $k$ such that at arbitrarily large cutoffs $n$,
+
+$$
+\exists x\in L_k,\qquad \|y-P_nx\|<\epsilon .
+\tag{51}
+$$
+
+Then historical expectations are identifiable and the gain sum is conserved. Conversely, conservation for all preparations implies this condition.
+
+**Proof.** Isometry gives $\|x\|\le\|y\|+\epsilon$. Closed balls in finite dimension are compact, so apply Theorem 10. Conversely take an exact limiting probe by surjectivity. Approximate it in norm by one local probe. Pointwise convergence makes this work for all sufficiently large cutoffs.
+
+**A radius from the hardware.** Suppose a local input at each layer can be read by enlarging the region by $R$ cells. For the layer pullback $Q$ this says
+
+$$
+y\in L_j\quad\Longrightarrow\quad
+\exists x\in L_{j+R},\quad Qx=y .
+\tag{52}
+$$
+
+With depth bounded by $m$, iteration gives $k=j+mR$. Check also that pullbacks of fixed local probes are Cauchy. Equation (52) assumes genuine readability at each layer. We next test isolation through the effect of distant operations on local readings.
+
+Lean　[Compactness](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L393)　[Criterion](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L411)　[Radius](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L458)　[Layers](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L515)
+
+---
+
+## 23　Testing isolation by distant operations
+
+Allow infinitely many degrees of freedom per region. Write $L_k$ for interior probes and $B_k$ for available exterior operations. Require a norm-dense union of interiors and
+
+$$
+x\in L_k,\ z\in B_k\quad\Longrightarrow\quad
+[x,z]=0,\quad \|z\|\le1 .
+\tag{53}
+$$
+
+Test the commutator of an initial reading $y$ with the pulled-back distant operation. For unitary $z$ its norm measures the operator change under conjugation. Say that the response obeys bound $c$ if
+
+$$
+\begin{aligned}
+&\forall e>c,\;\exists k,N,\;\forall n\ge N,\;\forall z\in B_k,\\
+&\qquad\qquad\|[y,P_nz]\|\le e .
+\end{aligned}
+\tag{54}
+$$
+
+The distant response vanishes if this holds for every local $y$ at $c=0$. Choose the region first. Outside it, the control may track the cutoff. Testing each fixed control separately is insufficient.
+
+**Lemma 12.** For any $y$, (54) holds at $c=2\Delta(y)$. Given $e>2\Delta(y)$, density and (43) supply $x\in L_k$ with $\|y-Px\|<e/2$. At sufficiently large cutoffs,
+
+$$
+\|[y,P_nz]\|\le 2\|y-P_nx\|<e ,
+\tag{55}
+$$
+
+since $P_nx$ and $P_nz$ commute. Coverage therefore suffices to make this response vanish. The converse requires sufficiently rich exterior operations.
+
+If the identity is the only exterior operation, every process has zero response. An experiment must therefore report the available exterior controls along with any null result.
+
+Lean　[Commutator](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L574)　[Quantifiers](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L606)　[Bound](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L609)
+
+---
+
+## 24　The converse by exterior averaging
+
+**Exterior controls.** For every region $k$, operator $x$ and $\delta>0$, one can choose $m>0$ controls $z_i\in B_k$ with $z_i^*z_i=1$ and some $b\in L_k$ such that
+
+$$
+\left\|m^{-1}\sum_{i=1}^m z_i^*xz_i-b\right\|<\delta .
+\tag{56}
+$$
+
+For example, in a finite tensor product average conjugation on an exterior qubit by $1,X,Z,XZ$ with equal weights. This gives the normalized partial trace tensored with the identity on that qubit. The test is independent of evolution. It needs separate verification under gravitational constraints.
+
+**Local consistency.** For each region, beyond one cutoff all pullbacks agree throughout that region. They therefore equal the limit there.
+
+**Theorem 13.** Under these hypotheses (54) implies $\Delta(y)\le c$. Thus vanishing distant response, identification of historical expectations and conservation for every pair are equivalent.
+
+**Proof.** For $e>c$ take a region and cutoff from (54) large enough for consistency. Put $x=P_n^{-1}y$. Each term in (56) satisfies
+
+$$
+\|x-z_i^*xz_i\|\le\|[x,z_i]\|=\|[y,P_nz_i]\|\le e .
+\tag{57}
+$$
+
+Average and use $Pb=P_nb$ to get $\Delta(y)\le\|x-b\|<e+\delta$. Send both margins to zero and apply Lemma 12 and Theorem 10.
+
+Lean　[Averaging](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L633)　[Consistency](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L644)　[Bound](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L675)　[Equivalence](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L711)
+
+---
+
+## 25　Two readings in infinite space
+
+**Theorem 14.** Start at one preparation and consider three protocols for storing the reference and performing the first and second surveys. At each cutoff each consists of finitely many layers satisfying (5) and (7). Require exterior averaging and local consistency. For every initial region $j$ also require $k,N$ such that
+
+$$
+n\ge N,\ y\in L_j,\ z\in B_k\quad\Longrightarrow\quad
+[y,P_nz]=0 .
+\tag{58}
+$$
+
+The three cutoffs, depths and radii may differ. Under the geometric, preparation and measurement conditions of Theorem 5 a single positive reference then gives
+
+$$
+\begin{aligned}
+i&=I_t=I_u=I(p,q)>0,\\
+\widehat E_t&=E_\kappa(t),\qquad \widehat E_u=E_\kappa(u) .
+\end{aligned}
+\tag{59}
+$$
+
+**Proof.** Theorem 2 gives two-way transport at each cutoff. Consistency supplies convergence for (42). Equation (58) makes the response in (54) vanish. Apply Theorem 13 to transport the reference and all scores separately. Recover both geometric means by (23), then integrate using volume coverage.
+
+Fixed lengths in every direction give (27). For changing lengths one can use (29) or (37) under the corresponding geometry and source equations. We first take an algebraic limit and then integrate each reading. We never interchange a limit and a spatial integral. No integrable bound for an infinite space follows.
+
+One may weaken (58) to the accuracy-dependent condition (54) at zero by applying Theorem 13 and Section 9 in turn. The linked two-survey proof starts directly from (58).
+
+Lean　[Identification](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L767)　[Two surveys](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L782)　[Finite resolution](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L539)
+
+---
+
+## 26　A chain of nearest-neighbor swaps
+
+In the one-particle space $\ell^2(\mathbb N)$ of a half-chain write $e_j$ for the site basis and $E_{ij}=|e_i\rangle\langle e_j|$ for matrix units. Take the norm closure $A$ of the star algebra generated by these units and the identity. It contains the matrix operations on every finite interval. All limits below are tested in this algebra.
+
+**One step.** Set
+
+$$
+v_j=e_j-e_{j+1},\qquad B_j=1-|v_j\rangle\langle v_j| .
+\tag{60}
+$$
+
+Since $\|v_j\|^2=2$, we have $B_j^*=B_j$ and $B_j^2=1$. This swaps two neighbors and fixes every other site. With $B=B_j$ in (30) the pulse from zero to $\pi/2$ acts by $X\mapsto B_jXB_j$. Every step passes the short tests.
+
+**Cutoff.** Perform $n$ swaps. In pullback order,
+
+$$
+U_n=B_0B_1\cdots B_{n-1},\qquad P_nX=U_nXU_n^* .
+\tag{61}
+$$
+
+Successive neighbor exchanges give
+
+$$
+U_ne_i=
+\begin{cases}
+e_{i+1},&i<n,\\
+e_0,&i=n,\\
+e_i,&i>n .
+\end{cases}
+\tag{62}
+$$
+
+Each cutoff is unitary. At observation the preparation vectors have been acted on by $U_n^*$. A swap travels one cell, but total depth grows with the cutoff. The depth bound in Section 22 fails.
+
+After three swaps, for example, the amplitude at zero appears at site three and that at site one returns to zero. A score spanning those two sites can still detect their relative phase.
+
+Lean　[Pulse](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L999)　[Composition](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1010)　[Shift](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1028)　[Last site](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1288)
+
+---
+
+## 27　A phase retained at every cutoff
+
+**Theorem 15.** The pullbacks in Section 26 converge in norm on every fixed probe. One pair of orthogonal pure states has maximal gain sum at every finite cutoff and zero sum in the limit.
+
+**Proof.** A matrix unit has constant pullback once the cutoff passes both indices. Finite algebraic operations preserve stabilization. Density and (42) give
+
+$$
+PE_{ij}=E_{i+1,j+1},\quad P1=1,\quad
+[PX,E_{00}]=0\quad(X\in A).
+\tag{63}
+$$
+
+The last identity holds on generators and extends by closedness. Prepare opposite relative phases,
+
+$$
+u=(e_0+e_1)/\sqrt2,\qquad w=(e_1-e_0)/\sqrt2 .
+\tag{64}
+$$
+
+These are eigenvectors of $B_0$ with eigenvalues plus and minus one. That score predicts the label without error. Equation (2) gives initial gain $1/2$. At each cutoff one can transport the score to the terminal face.
+
+Yet $w=(1-2E_{00})u$, and all readings in (63) commute with this reflection. The two states agree on the range. Optimizing in (2) and using (4) gives, for every apparatus cost,
+
+$$
+I_n=S_n+O_n=\tfrac12,\qquad I_\infty=S_\infty+O_\infty=0 .
+\tag{65}
+$$
+
+Subscripts denote cutoffs. Taking a limit on fixed scores and optimizing before taking a limit give different answers.
+
+Lean　[Commutation](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1140)　[Agreement](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1202)　[Initial gain](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1229)　[Example](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1279)
+
+---
+
+## 28　Saturating the distant response bound
+
+Take the phase flip $Z_j=1-2E_{jj}$ as control. Its norm is one. An operation at site $n$ becomes invisible to every fixed probe, yet at cutoff $n$ it returns exactly to the origin,
+
+$$
+\lim_n\|[X,Z_n]\|=0,\qquad P_nZ_n=Z_0 .
+\tag{66}
+$$
+
+The first identity follows from the second and (63), or from eventual commutation with each local matrix. For any sequence $z_n$ of contractions satisfying the first identity,
+
+$$
+\limsup_n\|[y,P_nz_n]\|\le 2\Delta(y) .
+\tag{67}
+$$
+
+Indeed subtract and add $P_nx$. Before the limit the norm is at most $2\|y-P_nx\|+\|[x,z_n]\|$. Take the upper limit at fixed $x$, then the infimum over probes.
+
+On this chain set $y=B_0$. The commutator of two unitaries has norm at most two. Acting on $e_0$ gives $-2e_1$, so
+
+$$
+\|[B_0,P_nZ_n]\|=2,\qquad \Delta(B_0)=1 .
+\tag{68}
+$$
+
+The zero probe gives the upper bound on the gap. The first equality and (67) give the lower bound. The factor two in (47) is also sharp.
+
+Each pulse takes time $\pi/2$. Duration grows with cutoff. This cannot refute a finite-time theorem with a common propagation bound.
+
+With distance measured in cells, (66) also tells us how to seek a falsifying test. Track the outermost phase flip and test its commutation with the fixed initial swap.
+
+Lean　[General bound](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L829)　[Sequence](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1315)　[Saturation](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1341)　[Gap](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1253)
+
+---
+
+## 29　Apparatus stress across the limit
+
+Connect the phase experiment to the round calibration in Section 13. Compare source data only at preparation and observation. Take spectral curve $g(a)=a$, radius $a>0$ and $8\pi G=\hbar=1$. At each readout use
+
+$$
+Z=Z_0,\qquad T=(3\,1+Z)/a^2,\qquad W=-T/3 .
+\tag{69}
+$$
+
+Both preparations give probability one half at sites zero and one. At the identity cutoff $P_0 Z=Z_0$. For $n>0$ we have $P_n Z=Z_1$ and $PZ=Z_1$. Thus at every cutoff and in the limit both states give $\langle Z\rangle=0$.
+
+**Proposition 16.** Since $Z^2=1$, all these events have
+
+$$
+\begin{aligned}
+\rho=\langle T\rangle&=3/a^2,\qquad \operatorname{Var}T=1/a^4,\\
+\langle W\rangle&=-1/a^2,\qquad 2\pi^2 a^3\rho=6\pi^2a .
+\end{aligned}
+\tag{70}
+$$
+
+The means meet the density and pressure conditions of a rigid round space, with strictly positive fluctuations. Both sides of (65) have the same gravitational source readings. The old reference permits decoding on one side. On the other the denominator vanishes.
+
+**Scope.** The chain indexes accessible sites. No embedding in a round space or stress history for clock and swap drives has been supplied. Equation (70) establishes endpoint moment compatibility only. Section 14 gives a comparison along a spacetime solution.
+
+Lean　[Moments](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L866)　[Limit](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1385)　[Cutoffs](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1404)　[Calibration](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean#L1413)
+
+---
+
+## 30　Fixed region or moving detector?
+
+![Figure C2　In A the green band covers five sites. The arc joins the two components. In B the axes give swaps and sites in reach. Numbers hold five sites fixed. Rings follow the record.](chain.svg)
+
+For $n\ge1$ the terminal vectors are balanced superpositions at zero and $n$ with opposite relative signs. Allow any matrix score on the first $k$ sites and one scalar on the rest, without cross terms. With both endpoints inside, exchanging them distinguishes perfectly. Otherwise every allowed expectation agrees. Thus
+
+$$
+I_k(n)=\tfrac12\,\mathbf{1}_{n<k},\quad
+\lim_k\lim_n I_k(n)=0,\quad \lim_n\lim_k I_k(n)=\tfrac12 .
+\tag{71}
+$$
+
+In the [offline experiment](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/chain.html) fix five sites, compare four and five swaps, then follow the record. With local $X=3\,1/a^2$ and $\alpha=R=0$, (21) gives
+
+$$
+D=\big[(3+3\ell)^2+\ell^2\big]/a^4 .
+\tag{72}
+$$
+
+Varying the coupling redistributes the gains still accessible. It cannot recover the phase outside the region. The round total follows independently from (70).
+
+[Matrix check](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/check_limit.py)　[Figure source](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/chain_plot.py)　[Page tests](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/check_chain.mjs)
+
+---
+
+## 31　Verifying the spatial limit
+
+**Formal proofs.** The [spatial source](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/SpatialLimit.lean) adds 126 named theorems. Compile both parts and check every axiom report, then replay from upstream dependencies. This checks 15,874 declarations in 759 project modules, including 11,119 theorem constants. These totals include Section 17. The axiom closure is unchanged.
+
+The [record](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/LIMIT.txt) checks 461 paths from 18 roots and 250 exclusions. Exterior averaging has no dependence on total mass. The survey uses local instruments, spatial transport and independent calibration. Six controls detect an extra axiom, a wrong module, a cut path and three forbidden dependencies.
+
+**Independent calculations.** The [exact test](https://github.com/beiyu252/papers/blob/633cba011b7631e5aa482d113653302a99b6db27/symmetry-order/verification/check_limit.py) checks 55,317 scalar residuals in nine groups for one through nine swaps, including restricted scores in (71), exterior averaging and source moments. Lean separately proves the full algebra limit and (65). The page test makes 462,000 numerical comparisons across 42,000 cases.
+
+After the setup in Section 17 run in the verification directory
+
+~~~sh
+python check_limit.py --lean
+python chain_plot.py
+node check_chain.mjs
+python check_channel_editions.py --pdf
+~~~
+
+**Conclusion.** No external exchange, recoverability as regions grow and integrability over space are distinct requirements. Local response and propagation bounds can support the second. The integral still depends on geometry, sources and calibration.
+
+[Main paper](https://github.com/beiyu252/papers/blob/main/symmetry-order/paper.en.md)　[Reproduction](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/README.en.md)　[Chain experiment](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/chain.html)
+
+---
+
+## 32　Can we derive a propagation bound?
+
+Equation (58) requires an exactly zero response beyond some radius. A measured response might instead be small and nonzero at every distance. We derive a spatial estimate from local coupling and finite time. Each site in the joint algebra may have infinitely many degrees of freedom.
+
+**Local pulses.** Number the interfaces between adjacent regions by nonnegative integers. At layer $i$ and interface $n$ a self-adjoint involution $B_{in}$ generates a pulse of angle $\theta_{in}$. An idle interface may use the identity and zero angle. Require
+
+$$
+\begin{aligned}
+[B_{in},B_{im}]&=0\quad(m<n),\\
+[B_{in},B_{lm}]&=0\quad(m+1<n).
+\end{aligned}
+\tag{73}
+$$
+
+Active operations in a layer can run together. Adjacent interfaces in different layers may fail to commute. A probe $x$ has radius $j$ if for all layers and $n\ge j$ it satisfies $[x,B_{in}]=0$. Assume the probes of some finite radius form a norm-dense set.
+
+A schedule $w$ is a finite ordered list. Repetitions cost time again. For rate bound $J\ge0$ and layer durations $h_i\ge0$, every temporal refinement between the same events satisfies
+
+$$
+0\le\theta_{in}\le Jh_i,\qquad \sum_{i\in w} h_i\le T .
+\tag{74}
+$$
+
+This specifies local angles. No speed of propagation, history law, gain sum or energy has been specified. Proper distance per cell requires separate rulers.
+
+Lean　[Local conditions](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L521)　[Schedule](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L667)　[Time](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L541)　[Refinement](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L545)
+
+---
+
+## 33　What can one layer change?
+
+Apply (30) to one step at one interface. Suppress the layer and site indices and write
+
+$$
+U=\cos\theta\,1+\mathrm{i}\sin\theta\,B,\qquad E(x)=U^*xU .
+\tag{75}
+$$
+
+Each pulse satisfies (7). Theorem 2 yields an invertible isometric joint readout. This test applies to one control interval. Invertibility after removing the spatial cutoff remains to be proved.
+
+**Lemma 17.** For any probe,
+
+$$
+\begin{aligned}
+E(x)-x&=\mathrm{i}\sin\theta\,U^*(xB-Bx),\\
+\|E(x)-x\|&\le 2\theta\|x\|\le b_i\|x\|,\qquad b_i=2Jh_i .
+\end{aligned}
+\tag{76}
+$$
+
+Use $U^*U=1$ and $|\sin\theta|\le\theta$. A probe commuting with $B$ stays fixed.
+
+Write $A_{i,n}$ for the layer restricted to the first $n$ interfaces and $E_{i,n}$ for the next operation. Equation (73) gives
+
+$$
+A_{i,n+1}=A_{i,n}E_{i,n}=E_{i,n}A_{i,n}.
+\tag{77}
+$$
+
+For $m<n$ we also have $E_{i,n}A_{l,m}=A_{l,m}E_{i,n}$. The largest index among the first $m$ interfaces is $m-1$, at least two below the new interface. Charging $b_i$ for the layer avoids adding strengths at all the independent interfaces in that layer.
+
+Only the local involution and angle bound enter the displacement estimate. Many interfaces can act at once. A bound on the norm of an entire layer generator uniform in the spatial cutoff is unnecessary.
+
+Lean　[Pulse](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L509)　[Strength](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L483)　[Edges](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L571)　[Total](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L598)
+
+---
+
+## 34　Error between neighboring cutoffs
+
+Let $P_{w,n}$ be the pullback for list $w$ on the first $n$ interfaces. Prepending layer $i$ gives $P_{iw,n}=A_{i,n}P_{w,n}$. Fix a probe of radius $j$ and call it $x$. Define
+
+$$
+d_n(w)=\|P_{w,n+1}x-P_{w,n}x\| .
+\tag{78}
+$$
+
+**Lemma 18.** For $n+1\ge j$,
+
+$$
+d_{n+1}(iw)\le d_{n+1}(w)+b_i d_n(w) .
+\tag{79}
+$$
+
+**Proof.** Insert $A_{i,n+2}P_{w,n+1}x$. By isometry the first error equals the previous increment. By (77) the second is $\|E(y)-y\|$, where $E=E_{i,n+1}$ and $y=P_{w,n+1}x$.
+
+Take $z=P_{w,n}x$. The new interface commutes with every layer of this shorter evolution and fixes $x$. Thus $Ez=z$. Apply (76) to the difference,
+
+$$
+\|E(y)-y\|=\|E(y-z)-(y-z)\|\le b_i\|y-z\| .
+\tag{80}
+$$
+
+**Reverse order.** By isometry the inverse operation has the same displacement norm. Commutation survives inversion. The same recurrence applies after reversing the list. The short-time tests have already furnished the inverse for each finite list. No symmetry under time reversal has been imposed.
+
+Compare the locality mechanism in the [Lieb–Robinson bound](https://doi.org/10.1007/BF01645779). Here the quantity propagated is the difference in readout when one interface is added. The recurrence controls both readout and recovery because it works in either order.
+
+Lean　[Interior](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L119)　[Recurrence](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L139)　[Inversion](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L54)　[Reversal](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L98)
+
+---
+
+## 35　Spatial decay from interaction strength
+
+Set $B(w)=\sum_{i\in w}b_i$. Equation (74) gives $B(w)\le 2JT$. Here $B(w)$ is dimensionless accumulated interaction strength.
+
+**Theorem 19 (Two-sided decay).** Take $0<r<1$ and a nonnegative integer $k$. For a probe of radius $j$ denoted by $x$, both forward and inverse increments obey
+
+$$
+d_{k+j}(w)\le 2\|x\|\exp(B(w)/r)\,r^k .
+\tag{81}
+$$
+
+**Proof.** Induct on depth. The empty list has zero error. At the innermost radius the crude bound is $2\|x\|$. Suppose (81) holds at all distances for the old list. By (79) the factor needed one cell farther out is controlled by
+
+$$
+r^{k+1}+b_i r^k
+=r^{k+1}(1+b_i/r)\le r^{k+1}\exp(b_i/r) .
+\tag{82}
+$$
+
+Strengths add in the exponent. Reversal preserves their sum. This completes the induction. Summing (81) from the current radius to any larger cutoff gives a uniform remainder bound
+
+$$
+\mathcal E_k(r)=\frac{2\|x\|\exp(2JT/r)\,r^k}{1-r} .
+\tag{83}
+$$
+
+It holds simultaneously for all finite lists under a time bound, with no common depth bound. It controls the error of a specified local probe. It gives no estimate on spatial stress density and cannot prove integrability of gravitational energy.
+
+Lean　[Exponent](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L160)　[Induction](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L174)　[Both ways](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L196)　[Sum](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L737)
+
+---
+
+## 36　Connecting two limits
+
+Take schedules $w_l$ with increasing temporal resolution. At each fixed finite cutoff $n$, require that for every $\epsilon>0$ some $N$ works for all $a,b\ge N$ and probes,
+
+$$
+\|P_{w_a,n}x-P_{w_b,n}x\|\le\epsilon\|x\| .
+\tag{84}
+$$
+
+This tests time discretization in operator norm on a finite region. The threshold may depend on that region. In Section 41 only finitely many pulses remain active at any fixed cutoff. The left side eventually vanishes.
+
+**Theorem 20.** Under (73), (74), local density and (84), time refinement gives a limit $P_n$ at each cutoff. Removing the spatial cutoff gives a star automorphism $P$. The two limits commute. Any pair of diverging index sequences gives the same result, also for the inverses.
+
+**Proof.** For finite pullbacks $F,G$,
+
+$$
+\|F^{-1}x-G^{-1}x\|=\|(G-F)G^{-1}x\| .
+\tag{85}
+$$
+
+Thus (84) also holds in reverse. Equation (46) and completeness make each time limit bijective. Bound (81) passes to this limit. Summability makes both spatial sequences Cauchy on local probes. Extend to the full algebra by (42), then apply (46) again for surjectivity.
+
+The time convergence test leads to spatial convergence because (83) is uniform in the refinement. We prove interchange next.
+
+Lean　[Inverse](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L217)　[Passage](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L291)　[Onto](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L324)　[Both tails](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L342)
+
+---
+
+## 37　Joint refinement and prediction error
+
+For a probe of radius $j$ denoted by $x$, choose $m=k+j$ so that (83) is below one third of the desired tolerance. For every $n\ge m$,
+
+$$
+\begin{aligned}
+\|P_{w_l,n}x-Px\|&\le 2\mathcal E_k(r)\\
+&\quad+\|P_{w_l,m}x-P_m x\| .
+\end{aligned}
+\tag{86}
+$$
+
+The last term tends to zero at fixed radius. Extend by density. If space is taken first, each finite schedule eventually stabilizes on local inputs. Starting from zero increments, (79) propagates at most one cell per layer. Thus each spatial limit exists. Send the cutoff in (86) to infinity for the same answer. Equation (85) also works with a fixed limiting inverse probe.
+
+**Corollary 21 (Finite probes).** Write the gain of a single score as $f(x)=L(x)-C(x)/2$. For self-adjoint $x$ implement $v=P_{k+j}^{-1}x$ at the terminal face. Then
+
+$$
+\begin{aligned}
+\|Pv-x\|&\le\mathcal E_k(r),\\
+|f(Pv)-f(x)|&\le(1+\|x\|)\mathcal E_k(r).
+\end{aligned}
+\tag{87}
+$$
+
+The first line follows by the inverse tail and isometry. The scores have equal norms. Expand the square difference into two products. Its norm is at most $2\|x\|$ times the score difference. Bound each absolute expectation by the norm and use (1). No global optimizer is needed.
+
+For $\|x\|=1$ an absolute gain tolerance of $0.01$ requires accounting for the second factor in (87). A norm error below $0.005$ certified by (83) suffices.
+
+Lean　[Joint limit](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L785)　[Interchange](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L867)　[Gain](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L997)　[Error](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1011)
+
+---
+
+## 38　Gravity with nonzero distant response
+
+**Theorem 22.** For reference storage and for each of two surveys use separate protocols satisfying Theorem 20. Resolutions, rates and durations may differ. Use the same distinguishable preparations, all self-adjoint scores, one history state and the calibration and measurement conditions of Section 9. Historical expectations are then identified and
+
+$$
+\begin{aligned}
+S_s+O_s&=S_t+O_t=S_u+O_u>0,\\
+\widehat E_t&=E_\kappa(t),\qquad \widehat E_u=E_\kappa(u) .
+\end{aligned}
+\tag{88}
+$$
+
+**Proof.** Theorem 20 gives surjectivity for each protocol. All scores with their squares are realizable. Theorem 10 gives the first line. Known earlier readings pull back to preparation, so terminal expectations determine them. Normalize (23) by the first line and integrate by volume coverage. This uses no exterior averaging, strict causal radius or time-translation symmetry.
+
+When all directional length operators are constant on the open interval, volume and intrinsic curvature stay fixed and rates vanish. The readings coincide. In changing geometry use (29) for a flat three-torus or (37) for the sourced round model under (35) and (36).
+
+**Scope.** A dimensionless constant cannot select the unit of energy. The calibration supplies units and geometric dependence. Bound (83) controls local recovery errors. It places no bound on the number of disjoint positive contributions. Section 16 still applies.
+
+Lean　[Preparations](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L650)　[Earlier readings](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L367)　[Full proof](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L686)
+
+---
+
+## 39　The cost of a complete exchange
+
+**Proposition 23.** Suppose the origin phase $Z_0$ of (66) has radius $j$. At neighboring cutoffs $n=k+j$ and $n+1$, suppose the protocol pulls back the terminal phases $Z_n$ and $Z_{n+1}$ exactly to $Z_0$. A common bound $B$ on accumulated strength must satisfy
+
+$$
+B\ge k/\mathrm{e} .
+\tag{89}
+$$
+
+**Proof.** The two reflections have unit norm. They act oppositely at site $n$, so their distance is two. Apply (81) in reverse with $r=\exp(-1)$ to obtain
+
+$$
+2\le 2\exp(\mathrm{e} B-k) .
+\tag{90}
+$$
+
+This proves the claim. With $B=2JT$ from (74), the time required at fixed rate grows at least linearly in distance. No optimal constant is claimed.
+
+**Allowing error.** Even without a prescribed radius for the origin phase, every protocol of Theorem 20 has, for each $\epsilon<1$, arbitrarily large $n$ with
+
+$$
+\|P_nZ_n-Z_0\|>\epsilon .
+\tag{91}
+$$
+
+Otherwise isometry eventually bounds the distance between $P_n^{-1}Z_0$ and $Z_n$ by $\epsilon$. The inverse probes are Cauchy while two distinct site reflections always have distance two. This contradicts the triangle inequality.
+
+The failure in Section 27 cannot be reproduced at fixed duration and rate under these pulse hypotheses. This argument supplies no bound for gravity outside them.
+
+Lean　[Phase distance](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1069)　[Strength](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1089)　[Robust bound](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1104)
+
+---
+
+## 40　Two optima in a finite region
+
+Return to Section 30. For any number of swaps $n>0$ allow self-adjoint terminal scores that act as the same real scalar at every site numbered at least $k$, without mixing the two regions. Call the set $M_k$. It is closed under real scaling.
+
+**Theorem 24.** For every $D\ge0$ both optima are attained and
+
+$$
+\begin{aligned}
+\max_{z\in M_k}F(z,z)&=I_k(n)/(1+D),\\
+\max_{z\in M_k}F(Dz,-z)&=D I_k(n)/(1+D) .
+\end{aligned}
+\tag{92}
+$$
+
+**Proof.** If $n\ge k$, all scores commute with $Z_n$. Their pullbacks commute with $Z_0$. The states agree, so zero is optimal. If $n<k$, use $P_n^{-1}B_0$. It acts as identity outside and distinguishes both labels perfectly inside. Nonnegative square loss precludes improvement. This proves the first equality of (71) at every cutoff.
+
+Writing $f$ for the gain of one score, expand (3) to get
+
+$$
+f((1+D)z)=(1+D)F(z,z),\quad F(Dz,-z)=D F(z,z) .
+\tag{93}
+$$
+
+Divide the optimizer by $1+D$ for (92). At $D=0$ the second term vanishes identically. A fixed region eventually loses all gain. Taking $k=n+1$ retains it throughout. This explains the two orders of limits by explicit scores.
+
+Thus even exact optimum values at a given cutoff require specifying how the measured region changes with the experiment. An observer using a fixed window and one following the record can reach different conclusions from the same evolution.
+
+Lean　[Regional optimum](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1187)　[Both gains](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1206)　[Limits](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1225)
+
+---
+
+## 41　Two pulse schedules for one device
+
+Keep the half-chain, swap generators (60), preparations, source observables and readout algebra. The first schedule uses full exchanges. In the second only one interface is active at a time, in increasing order, with
+
+$$
+\theta_i=h_i=2^{-(i+1)},\qquad J=1,\quad
+\sum_{i=0}^{m-1}h_i=1-2^{-m} .
+\tag{94}
+$$
+
+**Theorem 25.** The second schedule satisfies Theorem 20 and identifies histories after infinitely many layers. For the pair (64) at any cost,
+
+$$
+I_{\mathrm{full}}=0,\qquad I_{\mathrm{partial}}=\tfrac12,\qquad
+\rho=3/a^2,\quad \operatorname{Var}T=1/a^4
+\tag{95}
+$$
+
+where the last two readings coincide for both limits. Mean pressure agrees with (70).
+
+**Proof.** Nonadjacent swaps commute. Finite matrices and scalars commute with sufficiently distant interfaces and generate a dense subalgebra. At fixed cutoff all later layers are inactive. This gives (84). Theorem 20 and (65) give the two different gains.
+
+The first pulse changes only the global phase of each preparation. Every subsequent generator commutes with the origin reflection. Its expectation remains zero throughout partial pulses and at the limit. Apply (69) for equal moments. Those three source readings alone cannot distinguish the two kinds of history transport.
+
+This remains the calibration comparison of Section 29. The schedules supply no full stress history of controller and clock.
+
+Lean　[Time](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1355)　[Refinement](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1303)　[Identification](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1386)　[Gains and source](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1510)
+
+---
+
+## 42　A weak response at every distance
+
+**Theorem 26.** For the limiting pullback $P$ of (94), the origin projection and distant reflections satisfy
+
+$$
+R_k=\|[E_{00},PZ_k]\|>0\quad(k\ge1),\qquad
+\lim_{k\to\infty}R_k=0 .
+\tag{96}
+$$
+
+**Proof.** Write the amplitude $a_{mj}=\langle e_m,V_m e_j\rangle$ with $V_m=U_{m-1}\cdots U_0$ and pulses (75). Put $c_m=\cos\theta_m$, $s_m=\mathrm{i}\sin\theta_m$. From site zero or one the next unreached site has zero amplitude, hence
+
+$$
+a_{10}=s_0,\qquad a_{11}=c_0,\qquad
+a_{m+1,j}=s_m a_{mj}\quad(m\ge1,\ j=0,1).
+\tag{97}
+$$
+
+Pulse $k$ leaves a fraction of the amplitude at site $k$ with factor $c_k$. Later pulses leave this projection unchanged. Thus
+
+$$
+\langle e_0,(PE_{kk})e_1\rangle
+=\overline{c_k a_{k0}}\,c_k a_{k1}\ne0 .
+\tag{98}
+$$
+
+Commutation with the origin projection would make this entry zero. Since $Z_k=1-2E_{kk}$, the response is positive. By isometry it also equals $\|[P^{-1}E_{00},Z_k]\|$. The inverse probe is fixed, so (66) gives decay.
+
+A strict causal radius is therefore unnecessary for conservation. Distance here counts cells on a chain. Interpreting it as spacelike distance in a general spacetime would require additional geometry.
+
+The witness needs only the entry involving sites zero, one and $k$. Decay in (96) concerns the norm of the entire commutator. Decay of one entry alone would not establish it.
+
+Lean　[Amplitude](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1603)　[Nonzero](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1680)　[Decay](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1719)　[Conservation](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L1728)
+
+---
+
+## 43　Choosing a finite measurement range
+
+![Figure C3　Both vertical scales are base-ten logarithms. Solid and open markers in A show bounds (83). The dashed level is one percent. B shows the nonzero absolute matrix entry in (99).](propagation.svg)
+
+**Error guarantee.** Take $\|x\|=J=T=1$. To keep the norm error in the recovered score below $0.01$, choose $r=1/2$ in (83). Fifteen extra cells suffice. With $r=1/4$, ten suffice. These are sufficient radii certified by the respective bounds. Varying the estimate leaves the device unchanged.
+
+**Distant response.** Use the pulses (94). The commutator entry between sites zero and one bounds the norm from below. Equations (97) and (98) give
+
+$$
+R_k\ge L_k=\sin(1)\cos^2\theta_k
+\prod_{m=1}^{k-1}\sin^2\theta_m\quad(k\ge1).
+\tag{99}
+$$
+
+For example $L_1\approx0.790$ while $L_{12}\approx3.58\times10^{-47}$. Failure to resolve such a weak signal does not imply exact commutation.
+
+The plotted lower bound rules out strict localization. Estimating the full response would also require control of the other entries.
+
+[Interactive test](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/propagation.html)　[Plot source](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/propagation_plot.py)　[Independent checks](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/check_propagation.py)
+
+---
+
+## 44　Checking the proof from pulses to readings
+
+**Formal proof.** The [propagation file](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean) has 134 named theorems. The three supplement files have 377 together. Compile and check axioms in import order. Starting with upstream dependencies only, replay the main library and all three files. The 760 project modules contain 16,340 declarations including 11,432 theorem constants. These totals include Sections 17 and 31. Only propositional extensionality, classical choice and quotient soundness occur in the axiom closure.
+
+The [log](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/PROPAGATION.txt) checks both earlier dependency graphs again. The new audit traces 639 paths from 21 roots and checks 484 exclusions in 23 groups. For example, the derivation of decay from local strength must not invoke gravitational totals or history recovery. Eleven controls detect an extra axiom, a wrong module, three broken paths and six forbidden dependencies.
+
+**Independent calculations.** The [checker](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/check_propagation.py) tests 14,650 exact residuals in 20 groups and makes 191 numerical comparisons at 95 decimal digits. The [web tests](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/check_propagation.mjs) cover 133,149 parameter settings and 16 distant matrix entries with 532,628 numerical comparisons. These catch formula and implementation errors. The proofs establish the limits.
+
+After the setup in Section 17, run in the verification directory
+
+~~~sh
+python check_propagation.py --lean
+python propagation_plot.py
+node check_propagation.mjs
+python check_channel_editions.py --pdf
+~~~
+
+[Instructions](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/README.en.md)　[Experiment](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/propagation.html)　[Proof for two surveys](https://github.com/beiyu252/papers/blob/ddb775af4ba52820207dcb75e8c99577a61ae952/symmetry-order/verification/Propagation.lean#L686)
+
+---
+
+## 45　Experiments that separate the claims
+
+**Change the observation range.** Choose two preparations distinguishable by the full scores. Keep the source mean and variance fixed and run the two schedules of Section 41. The gains sum to $1/2$ at every finite cutoff. In the limit complete swaps give zero. Successively halved angles retain $1/2$. Report the range, duration and accessible scores together. Source moments alone cannot decide history recovery.
+
+**Test the stored reference.** Optimize both gains independently at each event. Decode the same four current readings with the old and current references. If the two estimates of the geometry differ, (23) quantifies a normalization failure. When the measured mean vanishes the comparison is blind. Use a probe of known unit mean. Attributing a discrepancy to information transfer requires control of both readouts and preparations.
+
+**Test the energy calibration.** The same sum admits different $\kappa$. For $v_B>0$, (29) gives distinct predictions to compare with independent calorimetry. On a round space (37) relates geometry to the device levels. A static solution gives $6\pi^2a$. During evolution the ratio is $g(a_t)/g(a_s)$. Counting the source again would double count.
+
+Conservation supplies a common reference across events. Absence of external exchange alone leaves room for branching, hidden records and transport to infinity. With the stated calibration a rigid geometry fixes the reading. A flat torus gives zero and an infinite cylinder gives a divergent integral. A unique, finite, strictly positive energy for every isolated system does not follow from this reference.
+
+[Main paper](https://github.com/beiyu252/papers/blob/main/symmetry-order/paper.en.md)　[Dephasing](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/channel.html)　[Swaps](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/chain.html)　[Propagation](https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/propagation.html)

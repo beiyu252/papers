@@ -10,11 +10,11 @@
 
 [从原始读数计算总量](#从实际输入到指定扫描) · [20 项接收端证明](Readout.lean)
 
-## 附录 G 和短时响应补论
+## 附录 G 与补论的三项验证
 
 主论文第 353–384 页有定理 188–244、式（587）至式（708）和图 38–46。第 385–406 页收录 44 段证明摘录，列出附录 G 的 186 个核查起点。主库新增的 110 个模块共含 611 条具名定理。新增 3,344 条路径，另有 230 组共 1,303 项排除检查和 70 个库外应用。补论单独导入主库，使用相同的 Lean 和 Mathlib。
 
-**从短时实验到能量读数。** [中文补论](CHANNEL.md) · [PDF](CHANNEL.pdf) · [Typst](CHANNEL.typ) · [English](CHANNEL.en.md) · [验证记录](CHANNEL.txt)
+**从短时实验到能量读数。** [中文补论](CHANNEL.md) · [PDF](CHANNEL.pdf) · [Typst](CHANNEL.typ) · [English](CHANNEL.en.md) · [短时验证](CHANNEL.txt)
 
 1. [检验分支振幅](ClosedChannel.lean#L1046)。短步不放大概率。检查未返回的概率、各分支与对易参考之间的平方距离。两项除以步长后在紧时间段上一致趋零，给出 [所需的仪器条件](ClosedChannel.lean#L1077)。这些是假设，不能仅由无外边界得出。
 2. [传播单位效应](ClosedChannel.lean#L1155)，再[传播平方读数](ClosedChannel.lean#L1193)。通过二分复合和收缩性推出精确的有限时间结论。[复极化](ClosedChannel.lean#L1246)和[短步求逆](ClosedChannel.lean#L1174)给出全体有界读数的双向对应。[历史判据](ClosedChannel.lean#L1311)和[完整称序和](ClosedChannel.lean#L1291)不使用引力标定。另有独立的[范数可微过程判据](ClosedChannel.lean#L515)。
@@ -29,14 +29,30 @@ python check_lean.py --trace Reaction.Closed.Orbit.from_information
 python check_lean.py --trace Reaction.Coherent.Motion.stationary
 python check_lean.py --trace Reaction.Spectrum.Radius.counterexample
 python check_channel.py --lean
+python check_limit.py --lean
+python check_propagation.py --lean
 python check_channel_editions.py
 python channel_plot.py
 node check_channel.mjs
+python chain_plot.py
+node check_chain.mjs
+python propagation_plot.py
+node check_propagation.mjs
 ```
 
 [补论程序](check_channel.py)以警告为错误编译 [ClosedChannel.lean](ClosedChannel.lean)，逐条检查 117 份公理输出。[ChannelAudit.lean](ChannelAudit.lean) 从只含上游依赖的环境重放主库和补论共 758 个模块、15,532 个声明和 10,890 个定理常量。这里包含主库，计数不相加。22 个起点的 401 条路径中，356 条在补论内，45 条通往主库。另查 10 组 69 项排除条件，做四项故障注入。检查路径能发现指定依赖，不能判断假设在物理上是否等价。
 
 去掉 `--lean` 只核对源码清单和七组 235 个精确标量残差。[补论文件检查](check_channel_editions.py)只需 Python 标准库，另装 PyMuPDF 后加 `--pdf` 可查每页公式编号、书签和链接。[解析曲线](channel_plot.py)直接生成[图 C1](channel.svg)。[双语离线实验](channel.html)比较同一几何上的退相位与两种误差，也可固定体积和总膨胀率后改变方向伸缩率。[Node.js 测试](check_channel.mjs)独立取六个方向的平方平均，复核 63 个退相位和 9,216 个环面样例，共 38,445 处标量比较。
+
+### 空间极限与局部传播
+
+**补论第 19–32 页。** 从[最坏误差](SpatialLimit.lean#L314)读到[空间判据](SpatialLimit.lean#L346)和[引力测量](SpatialLimit.lean#L782)。比较[无穷交换反例](SpatialLimit.lean#L1279)与[有限范围的最优评分](Propagation.lean#L1225)。[空间程序](check_limit.py)增加 126 条具名定理，连同短时证明及主库重放 759 个模块、15,874 个声明和 11,119 个定理常量。核查 18 个起点的 461 条路径和 250 项排除关系，六项故障均被检出。另验 55,317 个精确残差。[记录](LIMIT.txt) · [图 C2](chain.svg) · [离线实验](chain.html) · [42,000 组输入与 462,000 次比较](check_chain.mjs)
+
+**补论第 33–46 页。** [正逆双向的衰减](Propagation.lean#L196)、[换序](Propagation.lean#L867)和[预测误差](Propagation.lean#L1011)不要求全空间能量收敛。[两次测量](Propagation.lean#L686)才用到体积覆盖和几何标定。用[作用强度下界](Propagation.lean#L1089)与[同一装置的两份脉冲表](Propagation.lean#L1510)检验时间条件。[传播程序](check_propagation.py)增加 134 条具名定理，逐条核对补论共 377 份公理报告。最终联合重放含主库在内的 760 个项目模块、16,340 个声明和 11,432 个定理常量。复查前两份路径和排除条件，再验 21 个起点的 639 条路径、23 组共 484 项排除关系及十一项故障。三次重放的计数互有包含。
+
+[联合记录](PROPAGATION.txt)另含 14,650 个精确残差及 191 次高精度比较。无须联网即可打开[传播误差实验](propagation.html)，比较估计参数对所需格数的影响，再看逐次减半的脉冲怎样在远处留下非零响应。[图 C3](propagation.svg) · [532,628 次比较及十二组无效输入](check_propagation.mjs)
+
+扩展只依赖同一套 Lean、Mathlib、SymPy 和 mpmath。图表和网页的复算命令见上。运行 `python check_channel_editions.py --pdf` 复查两版补论各 46 页、99 个编号公式和 138 个证明位置。
 
 ### 附录 G 的 40 个核查入口
 

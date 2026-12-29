@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>有限用时与传播范围 · Finite time and range</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f3f;--muted:#445d6b;--paper:#f7f5ee;--line:#c8d3cf;--white:#fff;--teal:#00665d;--mint:#dcefe9;--rust:#9c411e;--peach:#fce5d4}
+html[lang^=zh] .en,html[lang=en] .zh{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(1100px,95vw);padding:28px 1% 45px}
+header,nav,.line,.legend,.reading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:2px solid var(--ink)}
+.top,.cap{color:var(--teal);font-weight:700;font-size:.83em;letter-spacing:.065em}
+h1{font-size:clamp(1.8em,4.8vw,3.1em);line-height:1.18;margin:27px 0 10px;letter-spacing:-.025em}
+h2{font-size:1.13em;margin:0 0 .6em}
+p{margin:.48em 0 .88em}
+a{color:var(--teal);text-underline-offset:4px}
+button{background:transparent;border:1px solid #809898;border-radius:24px;color:var(--ink);padding:8px 15px;cursor:pointer;min-height:42px;font:inherit;font-size:.94em;font-weight:580}
+button:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b95f2a;outline-offset:4px}
+.deck{max-width:860px;color:var(--muted);font-size:1.05em;line-height:1.7}
+.grid{margin:28px 0 20px;display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.controls,.plate,.energy{min-width:0;padding:clamp(15px,2.3vw,28px)}
+.controls{background:#edf3f1;border-right:1px solid var(--line)}
+.field{margin:0 0 23px}
+label{font-weight:650}
+output{font-weight:750;color:var(--teal)}
+input{width:100%;min-height:30px;accent-color:var(--teal);margin:4px 0}
+.hint,.legend,footer{color:var(--muted);font-size:.88em}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.plate{display:flex;flex-direction:column;justify-content:space-between}
+.plate svg{width:100%;display:block;min-width:0}
+.state{font-weight:700;color:var(--teal);font-size:1.13em}
+.blind .state{color:var(--rust)}
+.legend{justify-content:flex-start;gap:10px 24px;margin:12px 0}
+.legend b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--teal)}
+.legend b.dim{background:var(--rust)}
+.status{background:var(--mint);border-radius:8px;padding:14px 17px}
+.blind .status{background:var(--peach)}
+.status p{margin:5px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:12px}
+.metrics strong{display:block;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.3;margin:3px 0 4px}
+.metrics small,.reading small{display:block;color:var(--muted);line-height:1.45}
+.energy{border:1px solid var(--line);border-radius:15px;background:#fff}
+.energy .metrics{border-top:1px solid var(--line)}
+.setting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin:20px 0 0}
+.reading{margin:16px 0}
+.reading>div{border-left:3px solid var(--teal);padding:0 14px;min-width:125px}
+.reading strong{font-size:1.32em}
+.eq{font:1.1em/1.7 Cambria,"Times New Roman",serif}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:bold}
+details p{max-width:940px}
+footer{margin-top:25px}
+footer a{display:inline-block;margin-right:20px}
+@media(max-width:760px){main{padding-top:18px}.grid{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}.field{margin-bottom:13px}.deck{font-size:1em}.metrics{gap:14px}.reading{gap:19px}}
+@media(max-width:495px){.metrics{grid-template-columns:1fr;gap:8px}.metrics>div{display:grid;grid-template-columns:minmax(110px,1fr) auto;align-items:center;gap:0 9px}.rail{grid-column:1/-1}.setting{grid-template-columns:1fr;gap:0}.line{gap:5px}button{font-size:.87em;padding:7px 12px}.cap{letter-spacing:0}.reading>div{padding:0 8px;min-width:108px}.reading strong{font-size:1.12em}}
+
+.chart{margin:7px 0 12px}
+.chart svg{width:100%;display:block;background:#fff;overflow:visible}
+.half{display:grid;grid-template-columns:minmax(240px,.83fr) minmax(250px,1.17fr);gap:28px;align-items:center}
+.strong{font-weight:700;color:var(--teal);font-size:1.48em}
+summary{font-weight:650}
+h2{font-size:1.35rem}
+.eq{overflow-wrap:anywhere}
+.caption{margin-bottom:10px;font-size:.9rem;color:#475a68}
+section{scroll-margin-top:18px}
+@media(max-width:760px){.half{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:420px){.metrics>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}.metrics strong{font-size:1.12rem}.grid{margin-top:15px}.half>div{min-width:0}}
+</style>
+</head>
+<body><main>
+<header><div class="top"><span class="zh">称序守恒 5.3　/　补论实验 03</span><span class="en">SYMMETRY–ORDER 5.3　/　EXPERIMENT 03</span></div>
+<nav><button id="reset"><span class="zh">重置</span><span class="en">Reset</span></button><button id="lang"><span class="zh">English</span><span class="en">中文</span></button></nav></header>
+<h1><span class="zh">需要向外多读几格？</span><span class="en">How far must a probe reach?</span></h1>
+<p class="deck zh">先选目标精度，再试不同的脉冲和探测范围。上图检验一个局部评分能恢复到什么精度。下图单独检验一条量子链在远处还剩多少响应。</p>
+<p class="deck en">Choose a tolerance, then vary pulse settings and range. The first plot bounds the recovery error of one local score. The second tests the response of a particular quantum chain.</p>
+<div class="grid"><section class="controls">
+<div class="field"><div class="line"><label for="rate"><span class="zh">角速度上界</span><span class="en">Rate bound</span> J</label><output id="rateVal" for="rate">1</output></div>
+<input type="range" id="rate" min="0" max="2" step="0.1" value="1">
+<span class="hint zh">单个接口单位时间的最大转角。</span><span class="hint en">Maximum angle per unit time on one bond.</span></div>
+<div class="field"><div class="line"><label for="time"><span class="zh">总用时</span><span class="en">Duration</span> T</label><output id="timeVal" for="time">1</output></div>
+<input type="range" id="time" min="0" max="2" step="0.1" value="1">
+<span class="hint zh">同时操作的接口共同计时。</span><span class="hint en">Simultaneous operations share a time interval.</span></div>
+<div class="field"><div class="line"><label for="ratio"><span class="zh">估计参数</span><span class="en">Bound parameter</span> r</label><output id="ratioVal" for="ratio">0.5</output></div>
+<input type="range" id="ratio" min="0.05" max="0.9" step="0.05" value="0.5">
+<span class="hint zh">调整数学估计，装置保持不变。</span><span class="hint en">Changes the estimate. The device is fixed.</span></div>
+<div class="field"><div class="line"><label for="want"><span class="zh">范数误差容限</span><span class="en">Norm tolerance</span> ε</label><output id="wantVal" for="want">2</output></div>
+<input type="range" id="want" min="1" max="6" step="1" value="2">
+<span class="hint zh">探针范数归一。收益误差另算。</span><span class="hint en">Unit norm probe. Gain error is separate.</span></div>
+<div class="actions"><button id="quarter"><span class="zh">试用四分之一</span><span class="en">Try one quarter</span></button><button id="half"><span class="zh">试用二分之一</span><span class="en">Try one half</span></button></div>
+</section>
+<section class="plate" id="panel">
+<div class="cap"><span class="zh">A　局部评分的恢复误差上界</span><span class="en">A　UPPER BOUND ON RECOVERY ERROR</span></div>
+<div class="metrics" aria-live="polite">
+<div><small><span class="zh">累计强度上界 2JT</span><span class="en">Strength limit 2JT</span></small><strong id="action"></strong></div>
+<div><small><span class="zh">足够的额外格数</span><span class="en">Sufficient extra cells</span></small><strong id="cells"></strong></div>
+<div><small><span class="zh">当前误差上界</span><span class="en">Current bound</span></small><strong id="err"></strong></div>
+</div>
+<div class="chart"><svg id="bound" role="img" viewBox="0 0 600 258"></svg></div>
+<div class="caption"><span class="zh">横轴为额外格数，纵轴为上界的常用对数。虚线表示允许误差。</span><span class="en">Extra cells versus the base-ten logarithm of the bound. The dashed line marks the tolerance.</span></div>
+<div class="field"><div class="line"><label for="extra"><span class="zh">向外多读</span><span class="en">Extra reach</span> k</label><output id="extraVal" for="extra">12</output></div>
+<input type="range" id="extra" min="0" max="42" step="1" value="12">
+<span class="hint zh"></span><span class="hint en"></span></div>
+<div class="status" aria-live="polite"><div class="state" id="cert"></div><p id="reason"></p></div>
+<div class="actions" style="margin-top:17px"><button id="match"><span class="zh">按上界选半径</span><span class="en">Use sufficient radius</span></button></div>
+</section></div>
+<section class="energy"><div class="cap"><span class="zh">B　指定脉冲表的远处响应</span><span class="en">B　DISTANT RESPONSE FOR A FIXED SCHEDULE</span></div>
+<div class="half"><div>
+<h2><span class="zh">微弱的信号能否证明非零？</span><span class="en">Can a weak signal certify a response?</span></h2>
+<p class="zh">在另一项实验中，每个脉冲的转角都是前一个的一半，从半弧度开始。下图取原点投影与远处相位翻转的对易子，读其中一个矩阵元的绝对值。它给出响应的下界。上方滑块不改变这条链。</p>
+<p class="en">In this separate test, the angles start at half a radian and halve each step. One absolute matrix entry of the commutator between the origin projection and a distant phase flip bounds the response from below. The controls above leave this chain unchanged.</p>
+<div class="field"><div class="line"><label for="site"><span class="zh">相位操作位置</span><span class="en">Phase flip site</span> k</label><output id="siteVal" for="site">5</output></div>
+<input type="range" id="site" min="1" max="16" step="1" value="5">
+<span class="hint zh"></span><span class="hint en"></span></div>
+<span class="zh">响应至少为</span><span class="en">Response at least</span> <strong class="strong" id="echo" aria-live="polite"></strong></div>
+<div><div class="chart"><svg id="matrix" role="img" viewBox="0 0 600 258"></svg></div>
+<div class="caption"><span class="zh">纵轴是绝对值的常用对数。每个正距离处均有信号。距离趋于无穷时响应趋零。</span><span class="en">Base-ten logarithm of the absolute entry. Every positive distance has a nonzero signal. The limit is zero.</span></div></div>
+</div></section>
+<details><summary><span class="zh">怎样读这两个界</span><span class="en">Interpreting the two bounds</span></summary>
+<p class="zh">上图使用补论式（83）。估计的是局部评分在有限截断上的恢复误差。下图使用式（99），只对指定脉冲链的一个对易子成立。两图的纵轴量不同。单位范数时，按式（87）估计的收益误差上界是范数误差上界的两倍。局部误差随格数下降，无从确定全空间是否有有限的能量积分。</p>
+<p class="en">The upper panel uses (83) for the error of a local score at finite cutoff. The lower panel uses (99) for a commutator in one specified pulse sequence. For a unit probe, (87) bounds the gain error by twice the norm bound. The vertical axes are different quantities. Neither determines whether energy is integrable over the entire space.</p>
+<div class="eq">E<sub>k</sub> = 2 exp(2JT/r) r<sup>k</sup> / (1 − r)</div>
+</details>
+<footer><a class="zh" href="CHANNEL.pdf#page=44">补论第 44 页</a><a class="en" href="CHANNEL.en.pdf#page=44">Supplement p. 44</a><a href="Propagation.lean">Lean</a><a href="PROPAGATION.txt"><span class="zh">内核记录</span><span class="en">Replay log</span></a><a href="chain.html"><span class="zh">完整交换实验</span><span class="en">Complete exchanges</span></a><a href="channel.html"><span class="zh">退相位实验</span><span class="en">Dephasing</span></a></footer>
+</main>
+<script>
+'use strict';
+/* BEGIN NUMERIC */
+function radiusEstimate(k,J,T,r,epsilon){
+  if(!Number.isInteger(k)||k<0||k>320||![J,T,r,epsilon].every(Number.isFinite)||
+    J<0||J>2||T<0||T>2||r<.05||r>.9||epsilon<1e-6||epsilon>1)
+       throw new RangeError('Settings outside the experiment');
+  const b=2*J*T, intercept=Math.log(2/(1-r))+b/r, step=Math.log(r);
+  let cells=Math.max(0,Math.floor((Math.log(epsilon)-intercept)/step)+1);
+  while(cells>0 && Math.exp(intercept+(cells-1)*step)<epsilon) cells--;
+  while(Math.exp(intercept+cells*step)>=epsilon) cells++;
+  const E=Math.exp(intercept+k*step);
+  return {b,E,score:2*E,cells,met:E<epsilon};
+}
+function echoAt(k){
+  if(!Number.isInteger(k)||k<1||k>24)throw new RangeError('Positive site required');
+  // Transition amplitudes use a unit duration and the prescribed dyadic train.
+  let logL=Math.log10(Math.sin(1))+2*Math.log10(Math.cos(2**(-k-1)));
+  for(let j=1;j<k;j++)logL+=2*Math.log10(Math.sin(2**(-j-1)));
+  return {angle:2**(-k-1),logL,L:10**logL};
+}
+/* END NUMERIC */
+const by=id=>document.getElementById(id);
+let en=false;
+const say=(a,b)=>en?b:a;
+const sci=x=>x>0.00099&&x<1000?String(+x.toPrecision(4)):x.toExponential(3);
+function plot(id,title,a,b,fn,k,base){
+  const svg=by(id);
+  svg.setAttribute('aria-label',title);
+  const data=Array.from({length:b-a+1},(_,j)=>fn(a+j));
+  const lo=Math.floor(Math.min(...data,base??0));
+  const hi=Math.ceil(Math.max(...data,base??0));
+  const h=4*Math.max(1,Math.ceil((hi-lo)/4)), top=lo+h;
+  const x=i=>64+502*(i-a)/(b-a), y=v=>14+(top-v)*196/h;
+  const result=['<g fill="#405b68" font-size="20" font-family="system-ui,sans-serif">'];
+  for(let t=0;t<=4;t++){
+    const v=lo+h*t/4;
+    result.push('<path d="M64 '+y(v)+' H566" stroke="#dbe3e6" stroke-width="1.7"/>',
+      '<text text-anchor="end" x="57" y="'+(y(v)+6)+'">'+Number(v.toFixed(1))+'</text>');
+    const i=Math.round(a+(b-a)*t/4);
+    result.push('<text text-anchor="middle" x="'+x(i)+'" y="241">'+i+'</text>');
+  }
+  if(base!==null) result.push('<path d="M64 '+y(base)+' H566" stroke="#a64326" stroke-width="2.8" stroke-dasharray="7 5"/>');
+  result.push('<polyline fill="none" stroke="#00665d" stroke-width="3.8" points="'+data.map((v,i)=>x(i+a)+','+y(v)).join(' ')+'"/>');
+  if(b-a<32) data.forEach((v,i)=>result.push('<circle cx="'+x(i+a)+'" cy="'+y(v)+'" r="4" fill="#00665d"/>'));
+  result.push('<path d="M'+x(k)+' 213 V'+y(fn(k))+'" stroke="#152f3f" stroke-width="2" stroke-dasharray="3 4"/>',
+    '<circle cx="'+x(k)+'" cy="'+y(fn(k))+'" r="8.8" stroke="#fff" stroke-width="2" fill="#a64326"/>',
+    '<text x="583" y="241" font-style="italic">k</text></g>');
+  svg.innerHTML=result.join('');
+}
+function render(){
+  const J=+by('rate').value,T=+by('time').value,r=+by('ratio').value,w=+by('want').value;
+  const epsilon=10**(-w),cell=radiusEstimate(0,J,T,r,epsilon).cells;
+  by('extra').max=Math.max(24,cell+5);
+  const k=+by('extra').value,q=+by('site').value;
+  const v=radiusEstimate(k,J,T,r,epsilon);
+  by('action').textContent=String(+v.b.toFixed(4));
+  by('cells').textContent=cell;
+  by('err').textContent=sci(v.E);
+  by('rateVal').textContent=J;by('timeVal').textContent=T;by('ratioVal').textContent=r;
+  by('wantVal').textContent=epsilon.toFixed(w);by('extraVal').textContent=k;by('siteVal').textContent=q;
+  by('panel').classList.toggle('blind',!v.met);
+  by('cert').textContent=v.met?say('已满足范数误差要求','Norm tolerance certified'):say('当前界还不能保证精度','Bound still above tolerance');
+  by('reason').textContent=v.met?
+    say('相应的收益误差至多为 '+sci(v.score)+'。','Prediction gain error is at most '+sci(v.score)+'.'):
+    say('按此估计再多读 '+(cell-k)+' 格就足够。实际误差可能更小。','This bound certifies the target with '+(cell-k)+' more cells. Actual error may be smaller.');
+  by('echo').textContent=sci(echoAt(q).L);
+  plot('bound',say('额外半径与误差上界的对数','Extra reach and log error bound'),0,+by('extra').max,
+    j=>(Math.log(2/(1-r))+v.b/r+j*Math.log(r))/Math.LN10,k,-w);
+  plot('matrix',say('位置与响应下界的对数','Site and log response witness'),1,16,j=>echoAt(j).logL,q,null);
+}
+by('lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'zh-Hans';render()};
+by('reset').onclick=()=>{for(const s of document.querySelectorAll('input'))s.value=s.defaultValue;render()};
+by('quarter').onclick=()=>{by('ratio').value=.25;render()};
+by('half').onclick=()=>{by('ratio').value=.5;render()};
+by('match').onclick=()=>{by('extra').value=by('cells').textContent;render()};
+for(const s of document.querySelectorAll('input'))s.oninput=render;
+render();
+</script>
+</body>
+</html>
