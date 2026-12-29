@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>称序实验 · Symmetry and order</title>
+<style>
+:root{--ink:#133445;--soft:#4c6470;--main:#006a62;--rule:#c8d8dc;--warm:#ac4326;--light:#edf5f3}
+*{box-sizing:border-box}
+[hidden],html[lang="en"] .zh,html[lang="zh-Hans"] .en{display:none!important}
+body{margin:0;color:var(--ink);background:#f9faf8;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:26px 34px 48px}
+button,select{color:inherit;font:inherit;font-size:14px;padding:6px 13px;background:white;border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+button:hover{background:#e2f2ee}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc8b28;outline-offset:4px}
+header,.row,nav,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:.09em;color:var(--main)}
+header button{font-weight:500;letter-spacing:normal}
+h1,h2,p{margin:0}
+h1{font:700 clamp(27px,3.3vw,43px)/1.25 Georgia,"SimSun",serif;margin:22px 0 12px;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.35;margin-bottom:14px}
+p{font-size:15px;color:var(--soft)}
+nav{gap:0;border-bottom:1px solid var(--rule);margin:22px 0}
+nav button{background:none;border:none;font-size:16px;flex:0 auto;padding:11px 24px;border-bottom:3px solid transparent;border-radius:0;font-weight:600}
+nav button[aria-pressed=true]{color:var(--main);border-bottom-color:var(--main);background:#eef6f3}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(280px,34%) minmax(0,1fr);margin:18px 0}
+article,aside,.results{background:white;border:1px solid var(--rule);border-radius:10px;padding:22px;min-width:0}
+aside{background:var(--light)}
+.small{font-size:13px;line-height:1.65;color:var(--soft)}
+input[type=range]{display:block;width:100%;margin:8px 0 16px;accent-color:var(--main);height:24px}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;line-height:1.5}
+output,.number,.formula,td{font-variant-numeric:tabular-nums}
+output{color:var(--main);font-weight:700}
+.formula{font:19px/1.6 Cambria,Georgia,"SimSun",serif;overflow-wrap:anywhere}
+aside .formula{margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--rule)}
+svg{width:100%;display:block;max-height:274px}
+svg text{fill:var(--soft);font-family:inherit;font-size:15px;font-variant-numeric:tabular-nums}
+.rule{stroke:var(--rule);stroke-width:1}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.read>div{display:flex;flex-direction:column;justify-content:space-between;padding-top:9px;border-top:1px solid var(--rule);font-size:13px;color:var(--soft)}
+.number{color:var(--ink);font-size:clamp(17px,2.3vw,27px);font-weight:600}
+.teal{color:var(--main)}.red{color:var(--warm)}
+.row{gap:8px}
+.row label{font-weight:400}
+.row select{font-weight:600;min-width:68px}
+.results{margin:18px 0}
+.results h2{margin-bottom:7px}
+.results .read{margin-bottom:8px}
+.results .read>div{padding:13px 14px;border:none;background:#f4f7f8;border-radius:5px}
+.results .read div span+span{margin-top:3px}
+caption{text-align:left;font-weight:600;margin:10px 0 5px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr.active{background:var(--light);color:var(--main);font-weight:600}
+details{margin:16px 0;border-top:1px solid var(--rule);padding-top:13px}
+summary{cursor:pointer;color:var(--main);font-weight:600}
+details p{margin:7px 0}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;gap:20px}
+a{color:var(--main);text-underline-offset:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.pair>div{min-width:0}
+#directions .read{margin-bottom:16px}
+.note{margin-top:10px}
+@media(max-width:780px){
+ main{padding:16px 18px 38px}.grid{grid-template-columns:1fr}article,aside,.results{padding:17px}nav button{padding:10px 16px}
+}
+@media(max-width:500px){
+ main{padding:13px 12px 32px}article,aside,.results{padding:14px}
+ h1{margin:14px 0 9px}nav button{font-size:14px;padding:9px 7px;flex:1}
+ header{font-size:11px;letter-spacing:0}header button{padding:4px 8px}
+ .read{gap:7px}.read>div{font-size:12px}.number{font-size:16px}
+ .results .read{grid-template-columns:1fr}.results .read>div{flex-direction:row;align-items:baseline;gap:5px}
+ .results .number{font-size:19px}.formula{font-size:17px}
+ td,th{padding:7px 3px;font-size:12px}svg text{font-size:19px}
+}
+@media(max-width:366px){.read{grid-template-columns:1fr 1fr}.row{gap:5px}.row button{padding:6px 8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><span class="zh">称序守恒　/　补论 5.3</span><span class="en">SYMMETRY AND ORDER　/　5.3</span></span><button id="language" type="button">English</button></header>
+<h1><span class="zh">同一个参照还能用吗？</span><span class="en">Can we reuse the same reference?</span></h1>
+<p><span class="zh">改变装置相干性或空间伸缩率，比较可直接计算的几何总量和从称序读数恢复的值。</span><span class="en">Change the coherence or spatial rates. Compare a geometric total with a reading reconstructed from the two gains.</span></p>
+<nav aria-label="Experiments">
+ <button type="button" aria-controls="ball" aria-pressed="true" id="showBall"><span class="zh">01　闭宇宙与退相位</span><span class="en">01　Dephasing</span></button>
+ <button type="button" aria-controls="directions" aria-pressed="false" id="showDir"><span class="zh">02　三方向伸缩</span><span class="en">02　Three rates</span></button>
+</nav>
+
+<section id="ball">
+<div class="grid">
+<aside>
+<h2><span class="zh">固定纵向分量，改变横向相干</span><span class="en">Keep the longitudinal spin fixed</span></h2>
+<label for="t"><span class="zh">时间间隔</span><span class="en">Elapsed time</span> <output id="time"></output></label>
+<input type="range" min="0" max="1.6" step="any" id="t" value="0.6931471805599453">
+<label for="rate"><span class="zh">退相位率</span><span class="en">Dephasing rate</span> λ <output id="lambda"></output></label>
+<input type="range" min="0" max="2" step="0.01" id="rate" value="1">
+<div class="row">
+<button id="half"><span class="zh">幅度减半</span><span class="en">Half amplitude</span></button>
+<button id="none"><span class="zh">相干进动</span><span class="en">Coherent</span></button>
+</div>
+<div class="formula">a = 1 + t/2　·　d = exp(−λt)<br>r₃ = 3/4　·　8πG = 1</div>
+<p class="small"><span class="zh">采用闭宇宙线性膨胀支 g(a) = a。退相位只改变横向分量。它描述有效通道，完整环境未纳入读出。</span><span class="en">Use the expanding closed solution with g(a) = a. Effective dephasing acts on transverse spin. Its environment is outside the readout.</span></p>
+</aside>
+<article>
+<h2><span class="zh">镜像制备的两项最优收益</span><span class="en">Optimal gains for a mirror pair</span></h2>
+<div class="row">
+<label for="setting"><span class="zh">读出设置</span><span class="en">Setting</span> (α, ℓ)
+<select id="setting">
+<option value="0">+, +</option><option value="1">−, +</option>
+<option value="2">+, −</option><option value="3" selected>−, −</option>
+</select></label>
+<span class="small"><b class="teal">S</b> <span class="zh">称</span><span class="en">Symmetry</span>　<b class="red">O</b> <span class="zh">序</span><span class="en">Order</span>　<b>I</b> <span class="zh">和</span><span class="en">Sum</span></span>
+</div>
+<svg id="gainChart" viewBox="0 0 550 226" role="img" aria-label="S, O, I"></svg>
+<div class="read" aria-live="polite">
+<div>S<span class="number teal" id="S"></span></div>
+<div>O<span class="number red" id="O"></span></div>
+<div>I = S + O<span class="number" id="I"></span></div>
+</div>
+<p class="small note" id="spin"></p>
+</article>
+</div>
+<div class="results">
+<h2><span class="zh">以几何总量为基准</span><span class="en">Compared with the geometric total</span></h2>
+<p><span class="zh">切换解码所用的参照，保持当下的称序读数、应力和几何不变。</span><span class="en">Switch the reference used for decoding. The measured gains, stress and geometry stay fixed.</span></p>
+<div class="row note"><label for="reference"><span class="zh">解码方式</span><span class="en">Reference</span>
+<select id="reference"><option class="stale" value="old"></option><option class="fresh" value="fresh"></option></select></label></div>
+<div class="read" aria-live="polite">
+<div><span><span class="zh">引力约束</span><span class="en">Constraint</span></span><span class="number" id="true"></span><span>3 V* a (1 + ȧ²)</span></div>
+<div><span><span class="zh">四次发送</span><span class="en">Four settings</span></span><span class="number" id="four"></span><span id="fourDiff"></span></div>
+<div><span><span class="zh">极化恢复</span><span class="en">Polarization</span></span><span class="number" id="polar"></span><span id="polarDiff"></span></div>
+</div>
+<p id="finding" class="note"></p>
+<details><summary><span class="zh">四项实测值与两个解码公式</span><span class="en">Four measurements and both decoders</span></summary>
+<p><span class="zh">几何读数用法向方程标定为 X = 3 + Z，密度算符 T = X/a²。用两能级概率 7/8 与 1/8 对 (X + α + ℓT)² 求期望得到 D。</span><span class="en">The normal equation calibrates X = 3 + Z. With density T = X/a², average (X + α + ℓT)² using level probabilities 7/8 and 1/8 to get D.</span></p>
+<table>
+<thead><tr><th>α, ℓ</th><th>D</th><th>S</th><th>O</th><th>S + O</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="formula">E₄ = V* a i ∑(α / S) / 8<br>Eᵣ = V* a [3 + √(ν − 2I)]</p>
+<p class="small"><span class="zh">V* = 2π²。当前参照取 i = I 和 ν = 9/16 + 2I，旧参照取 i = 7/32 和 ν = 1。当下的 I 总是由实际读数取得。</span><span class="en">V* = 2π². Use i = I and ν = 9/16 + 2I for a current reference. The old values are i = 7/32 and ν = 1. The present I is always measured.</span></p>
+</details>
+</div>
+</section>
+<section id="directions" hidden>
+<h2><span class="zh">体积和总膨胀率相同，几何总量会相同吗？</span><span class="en">Can equal volume and expansion hide a difference?</span></h2>
+<p><span class="zh">选择两个不同方向组合，再比较每个余子式。这里使用单位坐标周期的平坦环面，8πG = 1。各组数据无需满足同一物质模型。</span><span class="en">Compare rate products on a flat torus with unit coordinate periods and 8πG = 1. Data sets need not share a matter model.</span></p>
+<div class="grid">
+<aside>
+<h2><span class="zh">即时几何数据</span><span class="en">Instantaneous geometry</span></h2>
+<div class="pair" id="axes"></div>
+<label for="k"><span class="zh">标定参数</span><span class="en">Calibration</span> κ<output id="kappa"></output></label>
+<input id="k" type="range" min="0" max="4" step=".05" value="0">
+<div class="row">
+<button data-h="1,1,1"><span class="zh">各向相同</span><span class="en">Isotropic</span></button>
+<button data-h="2,1,0"><span class="zh">同膨胀率</span><span class="en">Same expansion</span></button>
+<button data-h="1,-1,0"><span class="zh">体积不变</span><span class="en">Fixed volume</span></button>
+<button data-h="0,0,0"><span class="zh">各向静止</span><span class="en">Rigid</span></button>
+</div>
+<p class="note small"><span class="zh">预设只改变三项伸缩率，保留当前长度和标定。</span><span class="en">Presets change only the three rates, keeping lengths and calibration intact.</span></p>
+</aside>
+<article>
+<h2><span class="zh">伸缩率张量的三个余子式</span><span class="en">Three cofactor products</span></h2>
+<svg id="bars" viewBox="0 0 550 184" role="img" aria-label="h₂h₃, h₃h₁, h₁h₂"></svg>
+<div class="read" aria-live="polite">
+<div>V<span class="number" id="vol"></span></div>
+<div>Σ h<span class="number" id="expan"></span></div>
+<div>Q = Σ b<span class="number" id="trace"></span></div>
+<div>vB<span class="number" id="shear"></span></div>
+<div>Eκ<span class="number teal" id="energy"></span></div>
+<div><span class="zh">各向相同时</span><span class="en">Isotropic peer</span><span class="number" id="peer"></span></div>
+</div>
+<p id="why"></p>
+</article>
+</div>
+<div class="results">
+<h2><span class="zh">几何标定与适用条件</span><span class="en">Geometric calibration and scope</span></h2>
+<div class="formula">b = (h₂h₃, h₃h₁, h₁h₂)　　 vB = (6/5) ∑(bᵢ − Q/3)²<br>Eκ = V [√((κ + |Q|)² + vB) − κ]</div>
+<p class="note"><span class="zh">这是式（29）的局部几何标定。各项采用固定单位。仅凭称序守恒不能确定 κ。比较值把三个方向的伸缩率都取为当前平均值。</span><span class="en">This is the geometric calibration in (29), expressed in fixed units. Gain conservation alone does not choose κ. The comparison uses the current mean rate on all three axes.</span></p>
+</div>
+</section>
+
+<div class="foot">
+ <a id="note" href="CHANNEL.pdf"><span class="zh">补论 PDF</span><span class="en">Supplement PDF</span></a>
+ <a id="main" href="../paper.pdf"><span class="zh">主论文</span><span class="en">Main paper</span></a>
+ <a href="ClosedChannel.lean"><span class="zh">形式化证明</span><span class="en">Lean proofs</span></a>
+ <a href="CHANNEL.txt"><span class="zh">核查记录</span><span class="en">Run log</span></a>
+ <button id="reset"><span class="zh">恢复初值</span><span class="en">Reset values</span></button>
+</div>
+</main>
+<script id="math">
+"use strict";
+
+function sphere(t, rate) {
+  // The linear branch g(a)=a with initial radius 1 and da/dt=1/2.
+  const a = 1 + t / 2, d = Math.exp(-rate * t);
+  const V = 2 * Math.PI ** 2, z = 3/4, start = 7/32;
+  const current = start * d ** 2, nu = z ** 2 + 2 * current;
+  // Directly weigh the two eigenvalues of X=3+Z, T=X/a².
+  const rows = [];
+  for (const ell of [1,-1]) for (const alpha of [1,-1]) {
+    const shift = x => x + alpha + ell * x / a ** 2;
+    const cost = 7/8 * shift(4) ** 2 + 1/8 * shift(2) ** 2;
+    rows.push({alpha, ell, cost, S:current/(1+cost), O:current*cost/(1+cost)});
+  }
+  const decode = ref => V*a*ref*rows.reduce((sum, q) => sum + q.alpha / q.S, 0)/8;
+  const polar = purity => V*a*(3 + Math.sqrt(purity-2*current));
+  const E = 3*V*a*(1+0.5**2);
+  return {a, d, nu, E, start, current, rows, trueFour:decode(current), oldFour:decode(start),
+    truePolar:polar(nu), oldPolar:polar(1), z2:nu-2*current, rho:(3+z)/a**2};
+}
+
+function torus(lengths, rates, k) {
+  const volume = lengths.reduce((a,b) => a*b,1);
+  const [x,y,z] = rates, b = [y*z, z*x, x*y];
+  const q = b[0]+b[1]+b[2];
+  const v = 6/5 * b.reduce((r,i) => r + (i-q/3)**2,0);
+  const root = Math.hypot(k+Math.abs(q),Math.sqrt(v));
+  // Rationalize near a flat static slice.
+  const density = root+k === 0 ? 0 : (2*k*Math.abs(q)+q*q+v)/(root+k);
+  return {volume, b, q, v, expansion:x+y+z, energy:volume*density};
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const number = id => Number(byId(id).value);
+const out = (id,value) => {byId(id).textContent=value;};
+let english = false;
+const label = (zh,en) => english ? en : zh;
+const format = (v,n=4) => Math.abs(v)<.5*10**(-n) ? (0).toFixed(n) : v.toFixed(n).replace("-","−");
+const axisNames = ["₁","₂","₃"];
+const shades = ["#006a62","#ac4326","#133445"];
+
+for (let n=0;n<3;n++) for (const a of ["a","h"]){
+  const id=a+n, widget=document.createElement("div");
+  widget.innerHTML='<label for="'+id+'">'+a+axisNames[n]+'<output id="v'+id+'"></output></label>'+
+    '<input type="range" id="'+id+'" min="'+(a==="a"?.25:-2)+'" max="2" step=".05" value="1">';
+  byId("axes").append(widget);
+}
+function gainChart(time,rate,k){
+ const x=t=>50+478*t/1.6, y=v=>192-170*v/.24;
+ let parts=[];
+ for (const v of [0,.05,.10,.15,.20]){
+   parts.push('<path class="rule" d="M50 '+y(v)+'H528"/><text x="41" y="'+(y(v)+5)+'" text-anchor="end">'+format(v,2)+'</text>');
+ }
+ for (const v of [0,.4,.8,1.2,1.6]){
+   parts.push('<text x="'+x(v)+'" y="217" text-anchor="middle">'+v+'</text>');
+ }
+ parts.push('<text x="543" y="217">t</text>');
+ const path=[[],[],[]];
+ for(let n=0;n<=200;n++){
+   const t=n*1.6/200, m=sphere(t,rate), pair=m.rows[k];
+   [pair.S,pair.O,m.current].forEach((q,j)=>path[j].push(x(t)+","+y(q)));
+ }
+ const m=sphere(time,rate), pair=m.rows[k];
+ parts.push('<path stroke="#7d9ca1" stroke-dasharray="4 4" d="M'+x(time)+' 14V192"/>');
+ [pair.S,pair.O,m.current].forEach((q,j)=>{
+  parts.push('<polyline points="'+path[j].join(' ')+'" fill="none" stroke="'+shades[j]+'" stroke-width="3" '+(j===2?'stroke-dasharray="7 4"':'')+'/>');
+  parts.push('<circle cx="'+x(time)+'" cy="'+y(q)+'" r="5.25" fill="'+shades[j]+'" stroke="white" stroke-width="2"/>');
+ });
+ byId("gainChart").innerHTML=parts.join("");
+}
+
+function refreshBall(){
+ const t=number("t"), rate=number("rate"), k=number("setting"), m=sphere(t,rate);
+ const fresh=byId("reference").value==="fresh";
+ out("time",format(t,4));out("lambda",format(rate,2));
+ out("S",format(m.rows[k].S,6));out("O",format(m.rows[k].O,6));out("I",format(m.current,6));
+ out("spin","d = "+format(m.d)+"　　 ν = "+format(m.nu)+"　　 ν − 2I = "+format(m.z2));
+ out("true",format(m.E,3));
+ for (const [key,value] of [["four",fresh?m.trueFour:m.oldFour],["polar",fresh?m.truePolar:m.oldPolar]]){
+   out(key,format(value,3));
+   const percent=100*(value/m.E-1);
+   out(key+"Diff",(percent>0.00005?"+":"")+format(percent,3)+"%");
+   byId(key+"Diff").className=percent>.00005?"red":"teal";
+ }
+ const msg=fresh ? label("使用同步参照，两个解码结果都与几何总量一致。","Matched reference values reproduce the geometric total in both protocols.") :
+  rate*t===0 ? label("横向振幅未衰减，初始参照仍可用。","The transverse amplitude is unchanged and the initial reference remains valid.") :
+  label("与同一时刻的相干解相比，概率和引力源不变。使用旧称序和引起倍率误差，使用旧纯度则会高估纵向极化。","Probability and source match the coherent case at this time. The old sum multiplies the four-setting reading. The old purity overestimates the longitudinal spin.");
+ out("finding",msg);
+ byId("rows").innerHTML=m.rows.map((q,index)=>'<tr class="'+(k===index?"active":"")+'"><td>'+(q.alpha>0?"+":"−")+', '+(q.ell>0?"+":"−")+'</td>'+[q.cost,q.S,q.O,q.S+q.O].map(v=>'<td>'+format(v,5)+'</td>').join("")+'</tr>').join("");
+ gainChart(t,rate,k);
+}
+
+function refreshTorus(){
+ const data=["a","h"].map(p=>axisNames.map((_,n)=>{const v=number(p+n);out("v"+p+n,format(v,2));return v;}));
+ const [a,h]=data,k=number("k"),m=torus(a,h,k),peer=torus(a,Array(3).fill(m.expansion/3),k);
+ out("kappa",format(k,2));
+ for (const [key,val] of Object.entries({vol:m.volume,expan:m.expansion,trace:m.q,shear:m.v,energy:m.energy,peer:peer.energy})){
+   out(key,format(val,4));
+ }
+ const parts=['<path class="rule" d="M271 8V175"/>'];
+ m.b.forEach((b,n)=>{
+   const y=34+57*n,len=44*b;
+   parts.push('<text x="8" y="'+(y+5)+'">'+["h₂h₃","h₃h₁","h₁h₂"][n]+'</text>');
+   parts.push('<rect x="'+Math.min(271,271+len)+'" y="'+(y-13)+'" width="'+Math.abs(len)+'" height="26" rx="3" fill="'+(b>=0?shades[0]:shades[1])+'"/>');
+   parts.push('<text x="540" y="'+(y+5)+'" text-anchor="end">'+format(b,3)+'</text>');
+ });
+ byId("bars").innerHTML=parts.join("");
+ const rigid = h.every(x=>x===0);
+ out("why",rigid ? label("这个静态平坦环面的标定总量为零。","This rigid flat torus has zero calibrated total.") :
+   Math.abs(m.energy-peer.energy)<1e-8 ? label("这组数据给出相同读数。可用等膨胀率的预设比较。","These readings agree. Try the same-expansion preset.") :
+   label("总膨胀率和体积都匹配，读数仍不同。","The total expansion and volume match, yet the readings differ."));
+}
+function switchLang(){
+ document.documentElement.lang=english?"en":"zh-Hans";
+ out("language",label("English","中文"));
+ document.querySelector(".stale").textContent=label("混用初始参照","Initial values");
+ document.querySelector(".fresh").textContent=label("当下同步参照","Current values");
+ byId("note").href=label("CHANNEL.pdf","CHANNEL.en.pdf");
+ byId("main").href=label("../paper.pdf","../paper.en.pdf");
+ refreshBall();refreshTorus();
+}
+byId("language").onclick=()=>{english=!english;switchLang();};
+for(const b of document.querySelectorAll("nav button")){
+ b.onclick=()=>{
+   for(const p of document.querySelectorAll("nav button")){
+     byId(p.getAttribute("aria-controls")).hidden=p!==b;
+     p.setAttribute("aria-pressed",p===b?"true":"false");
+   }
+ };
+}
+byId("half").onclick=()=>{byId("t").value=Math.LN2;byId("rate").value="1";refreshBall();};
+byId("none").onclick=()=>{byId("rate").value="0";refreshBall();};
+byId("reset").onclick=()=>{
+ for(const node of document.querySelectorAll("input"))node.value=node.defaultValue;
+ byId("setting").value="3";byId("reference").value="old";refreshBall();refreshTorus();
+};
+for(const node of document.querySelectorAll("[data-h]"))node.onclick=()=>{
+ node.dataset.h.split(",").forEach((v,j)=>byId("h"+j).value=v);refreshTorus();
+};
+for(const node of document.querySelectorAll("input,select"))node.addEventListener("input",node.closest("#ball")?refreshBall:refreshTorus);
+switchLang();
+</script>
+</body>
+</html>
