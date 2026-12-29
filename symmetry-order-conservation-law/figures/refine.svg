@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="153" viewBox="0 0 780 153">
+<title>Five queries identifying three orthogonal uniform pieces</title>
+<text font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="17" x="74" y="22" fill="#006d66">Q1</text>
+<rect x="20" y="40" width="36" height="42" fill="#163a55" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="38" y="67" fill="#ffffff">1/5</text>
+<rect x="57" y="40" width="36" height="42" fill="#163a55" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="75" y="67" fill="#ffffff">1/5</text>
+<rect x="94" y="40" width="36" height="42" fill="#163a55" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="112" y="67" fill="#ffffff">3/5</text>
+<line x1="139" y1="61" x2="164" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="158" y1="56" x2="164" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="158" y1="66" x2="164" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="18" x="75" y="128" fill="#163a55">B = 4</text>
+<text font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="17" x="231" y="22" fill="#006d66">Q2</text>
+<rect x="177" y="40" width="36" height="42" fill="#946534" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="195" y="67" fill="#ffffff">1/3</text>
+<rect x="214" y="40" width="36" height="42" fill="#946534" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="232" y="67" fill="#ffffff">2/3</text>
+<rect x="251" y="40" width="36" height="42" fill="#ffffff" stroke="#b4c5ce" stroke-width="1.2"/>
+<line x1="296" y1="61" x2="321" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="315" y1="56" x2="321" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="315" y1="66" x2="321" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="18" x="232" y="128" fill="#163a55">B = 3</text>
+<text font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="17" x="388" y="22" fill="#006d66">Q3</text>
+<rect x="334" y="40" width="36" height="42" fill="#946534" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="352" y="67" fill="#ffffff">1/3</text>
+<rect x="371" y="40" width="36" height="42" fill="#946534" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="389" y="67" fill="#ffffff">2/3</text>
+<rect x="408" y="40" width="36" height="42" fill="#006d66" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="426" y="67" fill="#ffffff">1</text>
+<line x1="453" y1="61" x2="478" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="472" y1="56" x2="478" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="472" y1="66" x2="478" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="18" x="389" y="128" fill="#163a55">B = 2</text>
+<text font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="17" x="545" y="22" fill="#006d66">Q4</text>
+<rect x="491" y="40" width="36" height="42" fill="#5d5479" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="509" y="67" fill="#ffffff">1</text>
+<rect x="528" y="40" width="36" height="42" fill="#ffffff" stroke="#b4c5ce" stroke-width="1.2"/>
+<rect x="565" y="40" width="36" height="42" fill="#006d66" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="583" y="67" fill="#ffffff">1</text>
+<line x1="610" y1="61" x2="635" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="629" y1="56" x2="635" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<line x1="629" y1="66" x2="635" y2="61" stroke="#163a55" stroke-width="1.8"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="18" x="546" y="128" fill="#163a55">B = 1</text>
+<text font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" font-size="17" x="702" y="22" fill="#006d66">Q5</text>
+<rect x="648" y="40" width="36" height="42" fill="#5d5479" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="666" y="67" fill="#ffffff">1</text>
+<rect x="685" y="40" width="36" height="42" fill="#a64b26" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="703" y="67" fill="#ffffff">1</text>
+<rect x="722" y="40" width="36" height="42" fill="#006d66" stroke="white" stroke-width="1.2"/>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="16" x="740" y="67" fill="#ffffff">1</text>
+<text font-family="Arial, sans-serif" font-weight="normal" text-anchor="middle" font-size="18" x="703" y="128" fill="#163a55">B = 0</text>
+</svg>
