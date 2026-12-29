@@ -72,6 +72,17 @@ test_published_counts (__main__.EditionTests.test_published_counts) ... ok
 test_rate_boundaries (__main__.EditionTests.test_rate_boundaries) ... ok
 test_rate_plots (__main__.EditionTests.test_rate_plots) ... ok
 test_rate_proof_locations (__main__.EditionTests.test_rate_proof_locations) ... ok
+test_reaction_applications (__main__.EditionTests.test_reaction_applications) ... ok
+test_reaction_dependency_roots (__main__.EditionTests.test_reaction_dependency_roots) ... ok
+test_reaction_display_mutations (__main__.EditionTests.test_reaction_display_mutations) ... ok
+test_reaction_falloff_constants (__main__.EditionTests.test_reaction_falloff_constants) ... ok
+test_reaction_gain_decoder (__main__.EditionTests.test_reaction_gain_decoder) ... ok
+test_reaction_joint_covariance (__main__.EditionTests.test_reaction_joint_covariance) ... ok
+test_reaction_numerical_mutations (__main__.EditionTests.test_reaction_numerical_mutations) ... ok
+test_reaction_ode_invariants (__main__.EditionTests.test_reaction_ode_invariants) ... ok
+test_reaction_rank_and_purity (__main__.EditionTests.test_reaction_rank_and_purity) ... ok
+test_reaction_rk_against_independent_log (__main__.EditionTests.test_reaction_rk_against_independent_log) ... ok
+test_reaction_static_readings (__main__.EditionTests.test_reaction_static_readings) ... ok
 test_response_budget_tails (__main__.EditionTests.test_response_budget_tails) ... ok
 test_scalar_samples (__main__.EditionTests.test_scalar_samples) ... ok
 test_separator_consumers (__main__.EditionTests.test_separator_consumers) ... ok
@@ -85,6 +96,12 @@ test_sharp_shared_mutations (__main__.EditionTests.test_sharp_shared_mutations)
 Mutating both languages can defeat a simple comparison. ... ok
 test_sign_table (__main__.EditionTests.test_sign_table) ... ok
 test_size_figure (__main__.EditionTests.test_size_figure) ... ok
+test_spectrum_block_synthesis (__main__.EditionTests.test_spectrum_block_synthesis) ... ok
+test_spectrum_error_boundary (__main__.EditionTests.test_spectrum_error_boundary) ... ok
+test_spectrum_information_ledger (__main__.EditionTests.test_spectrum_information_ledger) ... ok
+test_spectrum_normal_power (__main__.EditionTests.test_spectrum_normal_power) ... ok
+test_spectrum_sector_readings (__main__.EditionTests.test_spectrum_sector_readings) ... ok
+test_spectrum_sectors_against_decimal (__main__.EditionTests.test_spectrum_sectors_against_decimal) ... ok
 test_stability_between_branches (__main__.EditionTests.test_stability_between_branches) ... ok
 test_static_sources_and_rates (__main__.EditionTests.test_static_sources_and_rates) ... ok
 test_supplement_records (__main__.EditionTests.test_supplement_records) ... ok
@@ -110,6 +127,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 99 tests in 605.234s
+Ran 116 tests in 674.908s
 
 OK

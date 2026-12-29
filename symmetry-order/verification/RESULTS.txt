@@ -1,7 +1,7 @@
 Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
-  Rebuilt Figures 6–37, exact SVG matches.
-  All 161 printed Lean extracts match the original source in both languages and formats.
-  Checked preprint files: 43
+  Rebuilt Figures 6–46, exact SVG matches.
+  All 205 printed Lean extracts match the original source in both languages and formats.
+  Checked preprint files: 52
   Chinese and English equations, figures, source references and appendix values agree.
 
 [1] Projections, detector, majorization and the qubit cut-off
@@ -56,7 +56,7 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   Eq. 31, G/a times maximum and variation = 0.5, 1.0
   All nine reported appendix values agree in both editions after rounding.
 
-[8] Appendices D–F and Parts II–IV, independent symbolic checks
+[8] Appendices D–G and Parts II–IV, independent symbolic checks
   review_checks.py: 11 groups, 90 exact residuals.
   moving_checks.py: 9 groups, 80 exact residuals.
   prediction_checks.py: 13 groups, 86 exact residuals.
@@ -65,11 +65,12 @@ Python 3.12.16, SymPy 1.14.0, mpmath 1.3.0
   directional_checks.py: 36 groups, 341 exact residuals.
   kasner_checks.py: 15 groups, 96 exact residuals.
   intrinsic_checks.py: 39 groups, 520 exact residuals.
+  reaction_checks.py: 37 groups, 481 exact residuals.
 
 [9] Lean build, kernel replay and proof index
-Building 647 Lean modules with warnings as errors.
+Building 757 Lean modules with warnings as errors.
 Replaying project declarations and auditing proof dependencies.
-Read 647 project modules, 13093 declarations
+Read 757 project modules, 15221 declarations
 Proof links: SymmetryOrder.Prediction.Trial.chain (4 required theorems)
 Proof links: SymmetryOrder.Prediction.State.quantum (6 required theorems)
 Proof links: SymmetryOrder.Prediction.Classical.histories (5 required theorems)
@@ -492,13 +493,199 @@ Proof links: SymmetryOrder.Intrinsic.Star.Body.surface (1 required theorems)
 Proof links: SymmetryOrder.Intrinsic.Torus.Closure.interior (1 required theorems)
 Proof links: SymmetryOrder.Intrinsic.Torus.pos (4 required theorems)
 Proof links: SymmetryOrder.Intrinsic.sectional_value (1 required theorems)
-Separation checks passed: 430 dependency sets
+Proof links: SymmetryOrder.Reaction.Meter.nonneg (5 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.positive (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.second (6 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.all (18 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.contrast (18 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.common (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Pauli.local_drift (26 required theorems)
+Proof links: SymmetryOrder.Reaction.mixed (20 required theorems)
+Proof links: SymmetryOrder.Reaction.ambiguous (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Sample.axes (9 required theorems)
+Proof links: SymmetryOrder.Reaction.partition (23 required theorems)
+Proof links: SymmetryOrder.Reaction.limit_channel (24 required theorems)
+Proof links: SymmetryOrder.Reaction.extract (16 required theorems)
+Proof links: SymmetryOrder.Reaction.exact_reference (16 required theorems)
+Proof links: SymmetryOrder.Reaction.balanced_signal (14 required theorems)
+Proof links: SymmetryOrder.Reaction.comparison (24 required theorems)
+Proof links: SymmetryOrder.Reaction.bridge (21 required theorems)
+Proof links: SymmetryOrder.Reaction.transport (25 required theorems)
+Proof links: SymmetryOrder.Reaction.two_levels (22 required theorems)
+Proof links: SymmetryOrder.Reaction.fixed (22 required theorems)
+Proof links: SymmetryOrder.Reaction.Flow.isolated (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.virtual (1 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.device_work (7 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.sourceD (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.regular (1 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.history (5 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.constraintD (13 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.local_solution (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.compliant (6 required theorems)
+Proof links: SymmetryOrder.Reaction.determined (4 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.reconstruction (19 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.causal (1 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.record_eq (16 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.past (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.full (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.chain (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.antipodes (12 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.realize_blind (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.iff_test (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.rank_law (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Twin.witnesses (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.split_energy (9 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.branch (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.law3 (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Family.work (12 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.energyD (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Ensemble.solutions (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Ensemble.progression (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Ensemble.gap (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Ensemble.minimax (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.exchange (11 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.continuity (11 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.coupled (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.active (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.equal (19 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.faithful (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.failure (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.finite_memory (18 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.active (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.required (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.invisible (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.energy (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.nonconservation (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Event.iff_equal (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Event.distinct (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.so (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.longitudinal (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.noise (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.affine (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.solved (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.from_information (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.strict (8 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.exactly (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.static (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.work (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.polynomial (8 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.extracted (13 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.full (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.measured (15 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.drift (14 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.conservation (16 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.scan (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.skew (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.isometry (8 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.onto (11 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.history (23 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.closed_system (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.value (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.calibrated (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.stationary (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.chart (4 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.point (13 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.recoil (6 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.invisible (11 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.complete (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.measured (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Copies.exact_loss (13 required theorems)
+Proof links: SymmetryOrder.Reaction.Copies.Instrument.limit (24 required theorems)
+Proof links: SymmetryOrder.Reaction.Copies.realized (22 required theorems)
+Proof links: SymmetryOrder.Reaction.Copies.density_bound (25 required theorems)
+Proof links: SymmetryOrder.Reaction.Material.Medium.recovered (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.equations (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.pressure_source (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.obstruction (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.prediction (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.different (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.constant (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Material.interior (17 required theorems)
+Proof links: SymmetryOrder.Reaction.Material.binding (9 required theorems)
+Proof links: SymmetryOrder.Reaction.Material.measured (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.field (16 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.finite (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.internal (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.external (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.separation (19 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.active (20 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.match_source (12 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.extended (11 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.read (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.weighted (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.iff_weighted (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.raw (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.comparison (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.Twin.radiation (4 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.periods (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Cell.superposed (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.Orbit.change (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.coexist (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Closed.normal_jet (1 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.conservation (4 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.nontrivial (5 required theorems)
+Proof links: SymmetryOrder.Reaction.Cloud.unbounded (3 required theorems)
+Proof links: SymmetryOrder.Reaction.Coherent.Motion.fixed (14 required theorems)
+Proof links: SymmetryOrder.Reaction.Copies.obstruction (17 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.decoupled (17 required theorems)
+Proof links: SymmetryOrder.Reaction.Joint.unitary (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.first_price (5 required theorems)
+Proof links: SymmetryOrder.Reaction.Kick.source_to_geometry (6 required theorems)
+Proof links: SymmetryOrder.Reaction.Material.material (7 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.temporal (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Pulse.radial_acc (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.hidden (22 required theorems)
+Proof links: SymmetryOrder.Reaction.Release.pressure_work (10 required theorems)
+Proof links: SymmetryOrder.Reaction.Tail.Profile.spacings (12 required theorems)
+Proof links: SymmetryOrder.Reaction.local_total (16 required theorems)
+Proof links: SymmetryOrder.Reaction.stress_noise (21 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.source (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.string (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.cancel (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.whole (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.balanced (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Support.cannot_extend (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.same (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.recover (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.transport (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.comparison (6 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.ratio (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.rigid (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.power (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Path.einstein (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.smooth_speed (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.pressure (12 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.exist (5 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.unique (6 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.smooth (3 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.paired (15 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.measured (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.agreement (14 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.energy_gap (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.smooth_test (15 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.equal_jets (18 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.full (16 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.available (12 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.all_scores (19 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.equality (22 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.distinct (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.remove_spin (2 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.threshold_noise (3 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.loss (7 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.contrasts (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.no_future_reader (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.coefficient_fails (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.coupled (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.levels (26 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.deterministic (25 required theorems)
+Proof links: SymmetryOrder.Reaction.Spectrum.Radius.counterexample (26 required theorems)
+Separation checks passed: 660 dependency sets
 Identical upstream theorems replayed with fresh names: 1
-Kernel replay passed: 13093 declarations (9212 theorem constants)
+Kernel replay passed: 15221 declarations (10659 theorem constants)
 Transitive axioms: #[Classical.choice, Quot.sound, propext]
-Checked 1744 proof-index entries, 586 numbered equations, 2846 distinct citations.
-Validated 5068 proof paths across 422 roots.
-Bilingual check: 3590 inline and 815 display formulas, 1026 paper citations to 830 Lean source locations.
+Checked 2219 proof-index entries, 708 numbered equations, 3457 distinct citations.
+Validated 8412 proof paths across 608 roots.
+Bilingual check: 3945 inline and 937 display formulas, 1227 paper citations to 1025 Lean source locations.
 'ApplicationCheck.fixed_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.equal_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -650,7 +837,77 @@ Bilingual check: 3590 inline and 815 display formulas, 1026 paper citations to 8
 'ApplicationCheck.net_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.rate_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApplicationCheck.two_dust_times' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application checks passed: 151 outside the replayed library.
+'ApplicationCheck.reaction_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.moving_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.response_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.estimate_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.change_stress_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.axes_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_geometry_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.zero_precession' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.separated_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.same_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.reference_does_not_fix_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.shift_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.entangled_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.positive_jordan_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.copies_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.attains_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.invertible_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.restore_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.complete_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.stress_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.lack_of_commutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.two_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.gravitational_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.two_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.unit_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.model_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.at_rest_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.noise_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.round_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.same_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.different_backgrounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.phase_at_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.time_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.invariant_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.restless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.fixed_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.small_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.small_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.weighed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.deficit_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.binding_amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spin_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.first_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.cloud_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.cloud_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.external_reception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.thin_and_thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.decay_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.uniform_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.measured_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.uniform_flat_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.no_finite_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.additive_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.laboratory_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.laboratory_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.levels_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.levels_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.gate_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.spin_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.exact_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.gate_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.midpoint_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.near_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.same_high_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.restricted_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.joint_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.restricted_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.changed_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApplicationCheck.cannot_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Application checks passed: 221 outside the replayed library.
 AUDIT OK
 
 PASS: main suite, 30 groups, 181 exact scalar residuals, 56 assertions and 21 numerical comparisons.
