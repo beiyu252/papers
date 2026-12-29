@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>时钟、引力与称序守恒 · Clocks, gravity and symmetry–order conservation</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e3b;--sub:#425967;--green:#006660;--ocean:#215c99;--brick:#a3450a;--paper:#f6f5f0;--line:#cedbd8;--sand:#f7e7d2;--aqua:#e5f3ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html[lang^=zh] .en,html[lang=en] .zh,[hidden]{display:none!important}
+main{width:min(1140px,94%);margin:auto;padding:23px 0 34px}
+h1,h2,h3,p{margin:0}
+h1{margin:26px 0 13px;font:700 clamp(29px,4.1vw,49px)/1.13 Georgia,serif;letter-spacing:-.018em}
+html[lang^=zh] h1{font-family:system-ui,sans-serif}
+h2{font-size:clamp(21px,2vw,26px);line-height:1.35}
+h3{font-size:1em}
+.subtitle{font-size:1.02em;max-width:900px;color:var(--sub);margin:0 0 24px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--brick)}
+button,input{font:inherit;accent-color:var(--green)}
+button{color:var(--ink);cursor:pointer;border:1px solid #9eb6b0;background:transparent;border-radius:5px;min-height:39px;padding:6px 13px;line-height:1.3}
+button:hover{background:#edf6f3}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:4px}
+header,footer,.strip,.buttons,.tick,.heading,.setting,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px}
+header b{font-size:13px;color:var(--green);letter-spacing:.065em}
+header .buttons,footer,.note,.small{font-size:14px;color:var(--sub)}
+#lang{font-weight:700}
+nav{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 14px}
+nav button{font-weight:640;text-align:left;min-height:53px;display:flex;align-items:center;gap:11px;font-size:16px}
+nav b{font:italic 17px Georgia,serif;color:var(--green)}
+nav [aria-pressed=true] b{color:#d0ece4}
+article{background:#fff;border:1px solid var(--line);border-radius:9px;padding:clamp(15px,2.3vw,29px)}
+.heading{margin-bottom:10px;align-items:baseline}
+.eq{color:var(--green);font:600 14px/1.5 system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:minmax(230px,32%) 1fr;gap:24px;margin:21px 0}
+.knobs{border-right:1px solid var(--line);padding-right:24px;display:flex;flex-direction:column;gap:17px}
+.setting label{font-weight:640}
+output{font-size:16px;color:var(--green);font-weight:750;overflow-wrap:anywhere}
+input[type=range]{width:100%;display:block;height:25px;margin:5px 0 0;cursor:ew-resize}
+.tick{font-size:12px;color:var(--sub)}
+.buttons,.legend{justify-content:flex-start}
+.knobs button,.legend{font-size:14px}
+.knobs .buttons{gap:7px}
+.chart{min-width:0;display:grid;align-content:center;gap:9px}
+.chart svg{width:100%;max-height:310px;display:block}
+.chart text{font:14px system-ui,sans-serif;fill:var(--sub);font-variant-numeric:tabular-nums}
+.chart .tag{font-weight:700;fill:var(--ink)}
+.legend{gap:6px 18px;line-height:1.35;padding-left:3px}
+.legend>span:before{content:'';border-top:3px solid var(--green);display:inline-block;width:18px;vertical-align:middle;margin-right:7px}
+.legend>.dash:before{border-color:var(--brick);border-top-style:dashed}
+.legend>.dot:before{border-color:var(--ocean);border-top-style:dotted}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#eef5f3;border-block:1px solid var(--line);padding:14px 0}
+.metrics>div{padding:0 16px;border-right:1px solid var(--line);display:grid;align-content:space-between;gap:5px}
+.metrics>div:last-child{border-right:none}
+.metrics b{font-size:clamp(20px,2.15vw,26px);font-weight:675;line-height:1.26;color:var(--green);overflow-wrap:anywhere}
+.metrics span{font-size:14px;line-height:1.3}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:16px 0 0;align-items:start}
+.details div{border-top:1px solid var(--line);padding-top:11px}
+.details p{font-size:15px}
+.details h3{margin-bottom:4px}
+.formula{font-family:Cambria,Georgia,serif;color:var(--ink);font-size:1.07em;line-height:1.6;overflow-wrap:anywhere;margin:4px 0}
+.reading{margin-top:15px;line-height:1.55;padding:12px 16px;border-left:3px solid var(--green);background:#f5f8f7}
+.warn{border-color:var(--brick);background:#ffefdd}
+.pins{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 19px;font-size:14px;border-top:1px solid var(--line);margin-top:19px;padding-top:12px}
+.pins a{overflow-wrap:anywhere}
+footer{padding-top:14px;gap:9px 22px;align-items:baseline}
+footer p{max-width:830px}
+@media(max-width:900px){
+  nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:minmax(200px,34%) 1fr;gap:15px}
+  .knobs{padding-right:15px}
+  .metrics>div{padding:0 13px}
+}
+@media(max-width:735px){
+  main{padding:14px 0 25px}
+  h1{margin-top:19px}
+  .grid{grid-template-columns:1fr}
+  .knobs{padding:0;border-right:0;gap:12px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 0}
+  .metrics>div:nth-child(2){border-right:none}
+  .details{grid-template-columns:1fr}
+  .details div{padding-top:10px}
+  .legend{font-size:13px}
+  nav button{font-size:14px;gap:6px;padding:7px}
+  header b{font-size:12px}
+  nav{gap:6px}
+  button{min-height:42px}
+  .reading{padding:10px}
+}
+@media(max-width:400px){nav b{display:none} .metrics>div{padding:0 9px} .legend{gap:6px 10px}}
+@media print{body{background:white} header,nav,button,footer{display:none} article{border:none} main{width:100%} }
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><span class="zh">数学物理　／　称序守恒　·　5.4</span><span class="en">MATHEMATICAL PHYSICS   /   SYMMETRY–ORDER   ·   5.4</span></b>
+<div class="buttons"><button type="button" id="reset"><span class="zh">恢复初值</span><span class="en">Reset</span></button><button type="button" id="lang" lang="en">English</button></div>
+</header>
+<h1><span class="zh">时钟、引力与称序守恒</span><span class="en">Clocks, gravity and symmetry–order conservation</span></h1>
+<p class="subtitle"><span class="zh">同一次量子交换，在不同钟上要花多长时间？从四个实验检验信息传输、历史和能量之间的联系。</span><span class="en">How long does a quantum exchange take on two different clocks? Four experiments test the links between transmission, histories and energy.</span></p>
+<nav aria-label="实验 / Experiments">
+<button id="tab0" aria-pressed="true" aria-controls="panel0"><b>01</b><span class="zh">两个时钟</span><span class="en">Two clocks</span></button>
+<button id="tab1" aria-pressed="false" aria-controls="panel1"><b>02</b><span class="zh">量子标记</span><span class="en">Quantum marker</span></button>
+<button id="tab2" aria-pressed="false" aria-controls="panel2"><b>03</b><span class="zh">历史汇合</span><span class="en">Merging histories</span></button>
+<button id="tab3" aria-pressed="false" aria-controls="panel3"><b>04</b><span class="zh">方向与剪切</span><span class="en">Directional shear</span></button>
+</nav>
+<article id="panel0" aria-labelledby="tab0">
+<div class="heading"><h2><span class="zh">无限次交换能在有限时间内结束吗？</span><span class="en">Can infinitely many exchanges end in finite time?</span></h2><span class="eq">§§ 30–38　(57)–(72)</span></div>
+<p><span class="zh">两个空间的方向长度都不变。每格等待一个固有时间单位，再用一个单位完成交换。移动滑块，比较同一个脉冲事件在两只记录钟上的读数。</span><span class="en">All directional lengths are fixed. Each cell waits one proper unit, then takes one unit to exchange. Compare two recording clocks at the same event.</span></p>
+<div class="grid">
+<div class="knobs">
+<div><div class="setting"><label for="site"><span class="zh">站号 i</span><span class="en">Station i</span></label><output id="siteVal" for="site"></output></div>
+<input id="site" type="range" min="0" max="14" step="1" value="3">
+<div class="tick" aria-hidden="true"><span>0</span><span>14</span></div></div>
+<div><div class="setting"><label for="tau"><span class="zh">站内固有时 τ</span><span class="en">Local proper time τ</span></label><output id="tauVal" for="tau"></output></div>
+<input id="tau" type="range" min="0" max="2" step="0.01" value="1.5">
+<div class="tick" aria-hidden="true"><span>0</span><span>2</span></div></div>
+<div class="buttons"><button id="early"><span class="zh">静候</span><span class="en">Waiting</span></button><button id="peak"><span class="zh">脉冲峰值</span><span class="en">Peak</span></button><button id="finish"><span class="zh">完成</span><span class="en">End of pulse</span></button></div>
+<p class="small"><span class="zh">每格合源</span><span class="en">Total source per cell</span>　<b>4π log 2</b><br><span class="zh">时钟与控制器同在引力源中。</span><span class="en">The clock and controller both gravitate.</span></p>
+</div>
+<div class="chart">
+<svg id="curve0" role="img" aria-label="两条时钟曲线 / Recording times"></svg>
+<div class="legend"><span><span class="zh">均匀钟速</span><span class="en">Uniform lapse</span></span><span class="dash"><span class="zh">指数钟速</span><span class="en">Exponential lapse</span></span><span class="dot"><span class="zh">极限值 4</span><span class="en">Limit 4</span></span></div>
+</div>
+</div>
+<div class="metrics">
+<div><span><span class="zh">均匀管道 t</span><span class="en">Uniform tube t</span></span><b id="plain">…</b></div>
+<div><span><span class="zh">指数管道 t</span><span class="en">Exponential tube t</span></span><b id="fast">…</b></div>
+<div><span><span class="zh">相对转角 A / π</span><span class="en">Rotation A / π</span></span><b id="area">…</b></div>
+<div><span><span class="zh">固有速率 f / π</span><span class="en">Proper rate f / π</span></span><b id="freq">…</b></div>
+</div>
+<p class="reading" id="note0" aria-live="polite"></p>
+<div class="details"><div><h3><span class="zh">量子涨落</span><span class="en">Quantum fluctuations</span></h3>
+<p id="noise"></p><p class="small"><span class="zh">装置、控制器、时钟、干涉和合源的方差比是 1 ∶ 4 ∶ 1 ∶ 16 ∶ 16，零脉冲时都为零。</span><span class="en">Variances of device, controller, clock, interference and total are in proportion 1 ∶ 4 ∶ 1 ∶ 16 ∶ 16. All vanish when the pulse is off.</span></p></div>
+<div><h3><span class="zh">有限时刻和极限</span><span class="en">Finite times and limits</span></h3>
+<p><span class="zh">图中实点对应的收益均为 1/2。指数管道在 t 趋近 4 时逐点评分收敛，极限收益为零。它不满足初始面覆盖。均匀管道只有在无限时间才有相同的损失。</span><span class="en">The marked finite events all have gain 1/2. On the exponential end, scores converge as t approaches 4, yet the limiting gain is zero. Initial-slice coverage fails there. The uniform tube has this loss only at infinite time.</span></p></div></div>
+<div class="pins"><b>Lean</b> <a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/MatchedDrive.lean#L185">Matched.fluctuations</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L722">Throat.actual_schedule</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/Throat.lean#L749">Throat.obstruction</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/UniformTube.lean#L290">Plain.comparison</a></div>
+</article>
+<article id="panel1" aria-labelledby="tab1" hidden>
+<div class="heading"><h2><span class="zh">称与序如何变成源读数？</span><span class="en">How do the two gains predict a source?</span></h2><span class="eq">§§ 39–45　(73)–(86)</span></div>
+<p><span class="zh">两种制备共享同一投影分量，另外两分量正交。改变测量代价，只会改变信息的分配。改变公共概率，则同时改变可辨性和引力源。</span><span class="en">The two preparations share a projection and have orthogonal residuals. Changing the measurement cost redistributes the gain. Changing the common weight changes both distinguishability and source.</span></p>
+<div class="grid">
+<div class="knobs">
+<div><div class="setting"><label for="prob"><span class="zh">公共概率 p</span><span class="en">Common weight p</span></label><output id="probVal" for="prob"></output></div>
+<input id="prob" type="range" min="0" max="1" step="0.01" value="0.5">
+<div class="tick" aria-hidden="true"><span>0</span><span>1</span></div></div>
+<div><div class="setting"><label for="cost"><span class="zh">代价 D</span><span class="en">Cost D</span></label><output id="costVal" for="cost"></output></div>
+<input id="cost" type="range" min="0" max="5" step="0.05" value="1">
+<div class="tick" aria-hidden="true"><span>0</span><span>5</span></div></div>
+<div class="buttons"><button id="apart"><span class="zh">正交</span><span class="en">Orthogonal</span></button><button id="share"><span class="zh">半数共享</span><span class="en">Half shared</span></button><button id="same"><span class="zh">重合</span><span class="en">Identical</span></button></div>
+<p class="small"><span class="zh">本例固定参数</span><span class="en">Fixed parameters</span>　b = 6.9, g = 0.1<br><span class="zh">考察源标定，不改变几何方程的初值。</span><span class="en">This is a source calibration in isolation from the geometric initial value problem.</span></p>
+</div>
+<div class="chart">
+<svg id="curve1" role="img" aria-label="称序分配 / Two optimal gains"></svg>
+<div class="legend"><span><span class="zh">称 S</span><span class="en">Symmetry S</span></span><span class="dash"><span class="zh">序 O</span><span class="en">Order O</span></span><span class="dot"><span class="zh">总收益 I</span><span class="en">Sum I</span></span></div>
+</div></div>
+<div class="metrics">
+<div><span><span class="zh">称 S</span><span class="en">Symmetry S</span></span><b id="even">…</b></div>
+<div><span><span class="zh">序 O</span><span class="en">Order O</span></span><b id="odd">…</b></div>
+<div><span><span class="zh">称序和 I</span><span class="en">Sum I</span></span><b id="info">…</b></div>
+<div><span><span class="zh">合源 M</span><span class="en">Source M</span></span><b id="load">…</b></div>
+</div>
+<p class="reading" id="note1" aria-live="polite"></p>
+<div class="details">
+<div><h3><span class="zh">由制备到预测</span><span class="en">From preparation to prediction</span></h3>
+<p class="formula">I = (1 − p²) / 2　·　S = I / (1 + D)　·　O = DS</p>
+<p class="formula">M = b + (53 − 24√(1 − 2I))g</p>
+<p><span class="zh">右式中的系数来自四个物理臂的谱线。若没有制备条件，仅用 I 无法反演任意源。</span><span class="en">Coefficients come from the four arms. Without the preparation condition, I cannot identify a general source.</span></p></div>
+<div><h3><span class="zh">同一个 I，三种总量</span><span class="en">One I, three totals</span></h3>
+<p><span class="zh">补论第 49、66、67 节各自选取相应的几何和材料曲线。相同的 I = 3/8 分别伴随 6π²、正无穷和零。几何总量还依赖引力响应、真空项和体积。</span><span class="en">Sections 49, 66 and 67 use their own geometries and material curves. The same I = 3/8 accompanies 6π², infinity and zero. The geometric total also depends on gravitational response, vacuum and volume.</span></p>
+</div></div>
+<div class="pins"><b>Lean</b> <a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L60">Tag.value</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L229">Plate.persistent</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L492">Reading.iff_transfer</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/QuantumRecord.lean#L547">Lab.gain</a></div>
+</article>
+<article id="panel2" aria-labelledby="tab2" hidden>
+<div class="heading"><h2><span class="zh">知道完整的未来，能恢复过去吗？</span><span class="en">Does the whole future determine the past?</span></h2><span class="eq">§§ 50–54　(94)–(102)</span></div>
+<p><span class="zh">三条闭合圆球解使用相同材料曲线。比较两个分支与静止解的半径、总量和连续钟数。钟数以静止解在单位时间内的增量为单位。</span><span class="en">Three closed round solutions share one material law. Compare radii, totals and unwrapped clocks to the static branch. Clock readings are in units of its one-time-unit advance.</span></p>
+<div class="grid">
+<div class="knobs">
+<div><div class="setting"><label for="instant"><span class="zh">固有时间 t</span><span class="en">Proper time t</span></label><output id="instantVal" for="instant"></output></div>
+<input id="instant" type="range" min="-4" max="4" step="0.01" value="-3">
+<div class="tick" aria-hidden="true"><span>-4</span><span>4</span></div></div>
+<div class="buttons"><button id="past">t = −4</button><button id="zero">t = 0</button><button id="future">t = 4</button></div>
+<div class="buttons"><button id="radius" aria-pressed="false"><span class="zh">半径</span><span class="en">Radius</span></button><button id="energy" aria-pressed="true"><span class="zh">总量</span><span class="en">Total</span></button><button id="phase" aria-pressed="false"><span class="zh">钟数</span><span class="en">Clock</span></button></div>
+<p class="small" id="branchdata"></p>
+</div>
+<div class="chart">
+<svg id="curve2" role="img" aria-label="封闭宇宙的三条解 / Three closed solutions"></svg>
+<div class="legend"><span><span class="zh">内收 d = −1</span><span class="en">Contracting d = −1</span></span><span class="dash"><span class="zh">外扩 d = +1</span><span class="en">Expanding d = +1</span></span><span class="dot"><span class="zh">静止 d = 0</span><span class="en">Rest d = 0</span></span></div>
+</div></div>
+<div class="metrics">
+<div><span><span class="zh">内收</span><span class="en">Contracting</span></span><b id="back">…</b></div>
+<div><span><span class="zh">静止</span><span class="en">Stationary</span></span><b id="still">…</b></div>
+<div><span><span class="zh">外扩</span><span class="en">Expanding</span></span><b id="out">…</b></div>
+<div><span><span class="zh">各分支内的 I</span><span class="en">I within each branch</span></span><b id="common">…</b></div>
+</div>
+<p class="reading" id="note2" aria-live="polite"></p>
+<div class="details"><div>
+<h3><span class="zh">解析解</span><span class="en">Exact trajectory</span></h3>
+<p class="formula">q = max(0, dt/4)　·　a = 1 + q⁴　·　v = dq³</p>
+<p class="formula">E / (3V₀) = a(1 + v²)　·　V₀ = 2π²</p>
+<p class="formula">Θ / (24g(1)) = t + 4dq⁵/5</p>
+</div>
+<div><h3><span class="zh">两种历史</span><span class="en">Two histories</span></h3>
+<p><span class="zh">同一解内的标记对始终保持可辨。不同解的过去可以汇合，完整钟数也一样。式（102）说明静止点的压力正则性不足。此例没有满足定理 17 的唯一性条件。</span><span class="en">Within each solution the marker pair stays distinguishable. Different pasts can merge with the same unwrapped clock. Pressure lacks the regularity at rest required by Theorem 17, as seen in (102).</span></p>
+</div></div>
+<div class="pins"><b>Lean</b> <a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L558">Fork.merge</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L549">Fork.split</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L577">Fork.obstruction</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockBranch.lean#L683">Direction.run_cost</a></div>
+</article>
+<article id="panel3" aria-labelledby="tab3" hidden>
+<div class="heading"><h2><span class="zh">为何合源与总能量会不同？</span><span class="en">Why can source and total energy differ?</span></h2><span class="eq">§§ 55–62　(103)–(121)</span></div>
+<p><span class="zh">所有初值都取单位体积，I = 3/8，合源和法向迹均为 11。改变三条主速率的间距，保持法向约束。再改变标定参数 κ，比较总量与变化率。</span><span class="en">Every initial event has unit volume, I = 3/8 and source and normal trace both 11. Vary the principal rates while preserving the constraint. Then change the calibration κ to compare totals and powers.</span></p>
+<div class="grid">
+<div class="knobs">
+<div><div class="setting"><label for="deviation"><span class="zh">速率间距 λ</span><span class="en">Rate spacing λ</span></label><output id="deviationVal" for="deviation"></output></div>
+<input id="deviation" type="range" min="0" max="1.5" step="0.01" value="1">
+<div class="tick" aria-hidden="true"><span>0</span><span>1.5</span></div></div>
+<div><div class="setting"><label for="kappa"><span class="zh">标定 κ</span><span class="en">Calibration κ</span></label><output id="kappaVal" for="kappa"></output></div>
+<input id="kappa" type="range" min="0" max="20" step="0.1" value="0">
+<div class="tick" aria-hidden="true"><span>0</span><span>20</span></div></div>
+<div class="buttons"><button id="equal"><span class="zh">等速</span><span class="en">Equal rates</span></button><button id="example"><span class="zh">论文初值</span><span class="en">Paper data</span></button></div>
+<p class="small" id="kinematics"></p>
+</div>
+<div class="chart">
+<svg id="curve3" role="img" aria-label="方向修正量 / Directional corrections"></svg>
+<div class="legend"><span>E − M</span><span class="dash">dE/dt − dM/dt</span><span class="dot">0</span></div>
+</div></div>
+<div class="metrics">
+<div><span><span class="zh">合源 M</span><span class="en">Source M</span></span><b id="initialSource">…</b></div>
+<div><span><span class="zh">总量 E</span><span class="en">Total E</span></span><b id="geom">…</b></div>
+<div><span><span class="zh">源功率</span><span class="en">Source power</span></span><b id="mdot">…</b></div>
+<div><span><span class="zh">总功率</span><span class="en">Total power</span></span><b id="edot">…</b></div>
+</div>
+<p class="reading" id="note3" aria-live="polite"></p>
+<div class="details">
+<div><h3><span class="zh">同一法向约束</span><span class="en">A common constraint</span></h3>
+<p class="formula">c = √((11 + λ²)/3)　·　h = (c − λ, c, c + λ)</p>
+<p class="formula">p = (1.41, 2.82, 4.23)　·　dM/dt = −h · p</p>
+<p><span class="zh">λ = 1，κ = 0 对应式（119）和（120）的精确算例。</span><span class="en">λ = 1 and κ = 0 reproduce the exact example (119) and (120).</span></p>
+</div>
+<div><h3><span class="zh">标定的限制</span><span class="en">Calibration limit</span></h3>
+<p><span class="zh">等速时所有 κ 给同一总量。各向异性时，式（121）需要另一次独立的总量测量来定标。在本页代回生成值只核对代数，不构成物理标定。</span><span class="en">All κ agree for equal rates. Under anisotropy (121) requires an independent total measurement to calibrate the response. Substituting a generated value here only checks the algebra.</span></p>
+</div></div>
+<div class="pins"><b>Lean</b> <a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L724">Launch.unequal</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L311">Periods.power</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L266">Periods.shear</a>
+<a href="https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc092dc4326bd4ea5122b41/symmetry-order/verification/ClockAxes.lean#L771">Periods.calibrator</a></div>
+</article>
+<footer>
+<p><span class="zh">离线计算，显示数值经过舍入。滑块用于理解公式，证明和物理假设以补论为准。</span><span class="en">Offline calculations with rounded displays. Sliders illustrate formulas. See the supplement for proofs and physical assumptions.</span></p>
+<a id="book" href="https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/CONTROL.md"><span class="zh">阅读补论 ↗</span><span class="en">Read supplement ↗</span></a>
+</footer>
+</main>
+<script>
+'use strict';
+/* BEGIN NUMERIC */
+function clocks(i,tau){
+  const step=2**(-i), q=Math.min(Math.max(tau-1,0),1);
+  const area=q*q*(1.5-q), freq=3*q*(1-q), mean=i===0?0:0.5;
+  const variance=(Math.PI*freq)**2*(1-mean**2);
+  return {plain:2*i+tau, fast:4-(4-tau)*step, area, freq, variance,
+    pos:i+tau/2, remaining:(4-tau)*step, gap:step/2};
+}
+function marker(p,D){
+  const I=(1-p*p)/2, S=I/(1+D), O=D*S, M=6.9+(53-24*p)/10;
+  // The endpoint p = 0 loses precision under a square root of round-off.
+  const radicand=1-2*(S+O);
+  return {S,O,I,M,recovered:radicand<=4*Number.EPSILON?0:Math.sqrt(radicand)};
+}
+function branch(d,t){
+  const q=Math.max(0,d*t/4), radius=1+q**4, speed=q===0?0:d*q**3, acc=0.75*q*q;
+  const energy=radius*(1+speed**2), phase=t+4*d*q**5/5;
+  const pressure=-(1+speed**2+2*radius*acc)/(radius*radius),rho=3*energy/radius**3;
+  return {radius,speed,acc,energy,phase,pressure,rho};
+}
+function triaxial(lambda,k){
+  const c=Math.sqrt((11+lambda**2)/3), h=[c-lambda,c,c+lambda];
+  const p=[141/100,282/100,423/100], theta=h.reduce((a,b)=>a+b);
+  const M=11, mdot=-p.reduce((s,pi,i)=>s+pi*h[i],0), qdot=mdot-theta*M;
+  const d=h.map((v,i)=>-theta*v+p[i]+(M-p.reduce((a,b)=>a+b))/2);
+  const cyclic=f=>[f(0,1),f(1,2),f(2,0)];
+  const w=cyclic((i,j)=>h[i]*h[j]), u=cyclic((i,j)=>d[i]*h[j]+h[i]*d[j]);
+  const spread=0.4*cyclic((i,j)=>(w[i]-w[j])**2).reduce((a,b)=>a+b);
+  const slope=0.8*cyclic((i,j)=>(w[i]-w[j])*(u[i]-u[j])).reduce((a,b)=>a+b);
+  const root=Math.sqrt((k+M)**2+spread);
+  const gap=spread/(root+k+M), E=M+gap;
+  // Differentiate the rationalized energy gap for numerical stability.
+  const powerGap=theta*gap+(slope/2-gap*qdot)/root;
+  return {h,d,M,E,mdot,edot:mdot+powerGap,spread,gap,powerGap};
+}
+/* END NUMERIC */
+const $=id=>document.getElementById(id);
+const zh=()=>document.documentElement.lang==='zh-Hans';
+const tr=(a,b)=>zh()?a:b;
+const read=id=>Number($(id).value);
+const show=(id,text)=>{$(id).textContent=text};
+const value=(id,r)=>{$(id).value=String(r)};
+const fmt=(r,n=5)=>Math.abs(r)<5e-10?'0':(Math.abs(r)<.0001?r.toExponential(3):String(+r.toFixed(n)));
+let page=0, mode='energy';
+function press(key,is){$(key).setAttribute('aria-pressed',String(is))}
+function note(i,s,warn=false){show('note'+i,s);$('note'+i).classList.toggle('warn',warn)}
+function metric(id,r,n=5){show(id,fmt(r,n))}
+function ticks(lo,hi,n){return Array.from({length:n+1},(_,j)=>lo+(hi-lo)*j/n)}
+function render(i,tag,label,xt,yt,curves,x,yscale=v=>v){
+  const svg=$('curve'+i), width=Math.max(275,svg.clientWidth);
+  const w=Math.round(Math.min(735,width)),h=w<460?234:268;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  const a=53,b=w-16,c=31,d=h-36;
+  const sx=r=>a+(r-xt[0])*(b-a)/(xt[xt.length-1]-xt[0]);
+  const sy=r=>d-(yscale(r)-yscale(yt[0]))*(d-c)/(yscale(yt[yt.length-1])-yscale(yt[0]));
+  const line=(x1,y1,x2,y2,color,size=1,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+size+'" stroke-dasharray="'+(dash||'none')+'"/>';
+  const text=(x,y,t,align='middle',style='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+style+'">'+t+'</text>';
+  let art='<title>'+tag+' '+label+'</title><rect x="'+a+'" y="'+c+'" width="'+(b-a)+'" height="'+(d-c)+'" fill="#f8fbfa"/>';
+  art+=text(a,18,label,'start','tag')+text(b,18,tag,'end','tag');
+  for(const y of yt){
+    art+=line(a,sy(y),b,sy(y),'#cfddda')+text(a-8,sy(y)+5,fmt(y,3),'end');
+  }
+  for(const v of xt)art+=line(sx(v),d,sx(v),d+6,'#b1c3c2')+text(sx(v),d+23,fmt(v,2));
+  art+=line(a,c,a,d,'#6a817f')+line(a,d,b,d,'#6a817f');
+  const inks=['#006660','#a3450a','#215c99'],lines=['none','8 5','2 5'];
+  const xs=ticks(xt[0],xt[xt.length-1],300);
+  curves.forEach((f,j)=>{
+    const points=xs.map(k=>sx(k).toFixed(2)+','+sy(f(k)).toFixed(2)).join(' ');
+    art+='<polyline points="'+points+'" fill="none" stroke="'+inks[j]+'" stroke-width="'+(j===2?2:2.75)+'" stroke-linejoin="round" stroke-dasharray="'+lines[j]+'"/>';
+  });
+  art+=line(sx(x),c,sx(x),d,'#142e3b',1.3,'3 4');
+  curves.forEach((f,j)=>{
+    if((i===0||i===3)&&j===2)return;
+    art+='<circle cx="'+sx(x)+'" cy="'+sy(f(x))+'" r="'+(6.6-1.5*j)+'" fill="'+(j===1?'white':inks[j])+'" stroke="'+(j===1?inks[j]:'white')+'" stroke-width="2"/>';
+  });
+  svg.innerHTML=art;
+}
+function update(){
+  if(page===0){
+    const i=read('site'),t=read('tau'),v=clocks(i,t);
+    show('siteVal',i);show('tauVal',t.toFixed(2));
+    const lim=Math.max(6,Math.ceil((i+1)/3)*3);
+    render(0,'i + τ/2',tr('t  ·  对数刻度','t  ·  log(1 + t)'),ticks(0,lim,3),[0,1,2,4,8,16,32],
+      [x=>2*x,x=>clocks(Math.floor(x),2*(x%1)).fast,()=>4],v.pos,Math.log1p);
+    for(const key of ['plain','fast','area','freq'])metric(key,v[key],key==='fast'?8:6);
+    const stage=t<=1?tr('尚在静候。','Still waiting. '):t<2?tr('交换正在进行。','Exchange in progress. '):tr('该站交换完成。','Exchange complete. ');
+    note(0,stage+tr('指数管道距极限还有 ','Time to the exponential limit is ')+fmt(v.remaining,9)+tr('。本站光程为 ',' and this optical gap is ')+fmt(v.gap,9)+tr('。此处仍是有限时刻。','. This is still a finite event.'));
+    show('noise','Var(H) = '+fmt(v.variance,7)+'   ·   Var(K) = '+fmt(v.variance/16,7));
+  } else if(page===1){
+    const p=read('prob'),D=read('cost'),v=marker(p,D);
+    show('probVal',p.toFixed(2));show('costVal',D.toFixed(2));
+    render(1,'D',tr('最优收益','Optimal gains'),[0,1,2,3,4,5],[0,.1,.2,.3,.4,.5],
+      [d=>marker(p,d).S,d=>marker(p,d).O,()=>v.I],D);
+    for(const [id,r] of [['even',v.S],['odd',v.O],['info',v.I],['load',v.M]])metric(id,r,7);
+    note(1,tr('从两路最优收益恢复 p = ','Recover p from the two gains, p = ')+fmt(v.recovered,5)+tr('。','.')+
+      (p===1?tr(' 此时 I = 0，不能把它用作偏置反演的分母。',' I = 0 cannot serve as the positive reference in a bias test.'):
+        tr(' 直接加权两条源谱线也得到 M = ',' Weighting the two source levels directly also gives M = ')+fmt(p*9.8+(1-p)*12.2)+tr('。','.')),p===1);
+  } else if(page===2){
+    const t=read('instant'),f=d=>x=>branch(d,x)[mode];
+    show('instantVal',t.toFixed(2));
+    const ys=mode==='phase'?[-5,-2.5,0,2.5,5]:mode==='radius'?[1,1.25,1.5,1.75,2]:[1,2,3,4];
+    const label={phase:'Θ / (24g(1))',radius:'a',energy:'E / (3V₀)'}[mode];
+    render(2,'t',label,[-4,-2,0,2,4],ys,[f(-1),f(1),f(0)],t);
+    for(const j of ['radius','energy','phase'])press(j,mode===j);
+    for(const [id,d] of [['back',-1],['still',0],['out',1]])metric(id,f(d)(t),8);
+    show('common','3/8');
+    show('branchdata',tr('下方比较 ','Readings below show ')+label+tr('。在静止点，三者的速度和加速度也完全相同。','. At the join even velocity and acceleration agree.'));
+    note(2,t===0?tr('三个分支在这里共享全部瞬时记录。完整未来仍不能区分此前的静止和内收。','All instantaneous data agree at the join. Even the whole future misses the difference between earlier rest and contraction.'):
+      t<0?tr('内收分支与静止分支有不同的过去。外扩分支仍在静止。','The contracting branch differs from the static one. The expanding branch is still at rest.'):
+      tr('内收与静止分支在整个未来重合。外扩与静止分支曾有相同的过去。','The contracting and static records coincide for the whole future. The expanding and static branches shared a common past.'));
+  } else {
+    const a=read('deviation'),k=read('kappa'),v=triaxial(a,k);
+    show('deviationVal',a.toFixed(2));show('kappaVal',k.toFixed(1));
+    const state=j=>triaxial(a,j),data=ticks(0,20,100).flatMap(j=>[state(j).gap,state(j).powerGap]);
+    const magnitude=Math.max(.02,...data.map(Math.abs));
+    const width=magnitude>1?Math.ceil(magnitude):Math.ceil(magnitude*100)/100;
+    render(3,'κ',tr('差值','Differences'),[0,5,10,15,20],[-width,-width/2,0,width/2,width],
+      [j=>state(j).gap,j=>state(j).powerGap,()=>0],k);
+    show('kinematics','h = ('+v.h.map(x=>fmt(x,4)).join(', ')+')   ·   vⱼ = '+fmt(v.spread,5));
+    for(const [id,r] of [['initialSource',v.M],['geom',v.E],['mdot',v.mdot],['edot',v.edot]])metric(id,r,6);
+    note(3,a===0?tr('三条主速率相等。总量等于合源，所有 κ 都给出相同读数，式（121）的分母为零。','Equal principal rates. Source and total coincide for every κ. The denominator of (121) is zero.'):
+      'E − M = '+fmt(v.gap,8)+'　·　dE/dt − dM/dt = '+fmt(v.powerGap,8)+tr('。给定几何，κ 会改变方向修正。','. At fixed geometry κ changes the directional correction.'),a===0);
+  }
+}
+function click(id,f){$(id).addEventListener('click',()=>{f();update()})}
+function choose(i){
+  page=i;
+  for(let j=0;j<4;j++){
+    $('panel'+j).hidden=i!==j;
+    press('tab'+j,i===j);
+  }
+}
+for(let i=0;i<4;i++)click('tab'+i,()=>choose(i));
+for(const el of document.querySelectorAll('input'))el.addEventListener('input',update);
+for(const [id,t] of [['early',.5],['peak',1.5],['finish',2]])click(id,()=>value('tau',t));
+for(const [id,p] of [['apart',0],['share',.5],['same',1]])click(id,()=>value('prob',p));
+for(const [id,t] of [['past',-4],['zero',0],['future',4]])click(id,()=>value('instant',t));
+for(const k of ['phase','energy','radius'])click(k,()=>{mode=k});
+click('equal',()=>value('deviation',0));
+click('example',()=>{value('deviation',1);value('kappa',0)});
+click('reset',()=>{
+  for(const el of document.querySelectorAll('input'))el.value=el.defaultValue;
+  mode='energy';
+});
+function language(en){
+  document.documentElement.lang=en?'en':'zh-Hans';
+  $('lang').lang=en?'zh-Hans':'en';
+  show('lang',en?'中文':'English');
+  $('book').href='https://github.com/beiyu252/papers/blob/main/symmetry-order/verification/CONTROL'+(en?'.en':'')+'.md';
+}
+click('lang',()=>language(zh()));
+window.addEventListener('resize',update);
+language(location.hash==='#en');
+update();
+</script>
+</body>
+</html>
