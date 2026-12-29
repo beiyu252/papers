@@ -3,7 +3,7 @@ import Lean.Util.CollectAxioms
 import Lean.Util.Path
 
 /-!
-# Replay the short-step supplement and optionally its spatial extension
+# Replay the short-step supplement and optional spatial and propagation extensions
 
 The corpus and kernel checks follow formal/Audit.lean.
 The only preloaded declarations for replay come from upstream dependencies.
@@ -16,7 +16,7 @@ open Lean
 namespace ChannelAudit
 
 def localModule (n : Name) : Bool :=
-  n == `ClosedChannel || n == `SpatialLimit || (`SymmetryOrder).isPrefixOf n
+  n == `ClosedChannel || n == `SpatialLimit || n == `Propagation || (`SymmetryOrder).isPrefixOf n
 
 structure Corpus where
   modules : NameSet := {}
@@ -25,8 +25,8 @@ structure Corpus where
   owners : Std.HashMap Name Name := {}
 
 /-- Follow the actual import graph, including the supplement. -/
-def readCorpus (limit : Bool) : IO Corpus := do
-  let mut work := #[if limit then `SpatialLimit else `ClosedChannel]
+def readCorpus (limit prop : Bool) : IO Corpus := do
+  let mut work := #[if prop then `Propagation else if limit then `SpatialLimit else `ClosedChannel]
   let mut c : Corpus := {}
   while !work.isEmpty do
     let mod := work.back!
@@ -71,9 +71,11 @@ def checkNormalized (c : Corpus) : IO Unit := do
       throw <| IO.userError s!"Normalized name collision: {k} ({previous}, {n})"
     seen := seen.insert k n
 
-def run (limit details : Bool) : IO Unit := do
+def run (limit prop details : Bool) : IO Unit := do
   initSearchPath (← findSysroot)
-  let c ← readCorpus limit
+  let c ← readCorpus limit prop
+  unless c.modules.contains `Propagation == prop do
+    throw <| IO.userError "Unexpected propagation module inventory"
   unless c.modules.contains `SpatialLimit == limit do
     throw <| IO.userError "Unexpected spatial module inventory"
   unless c.modules.contains `SymmetryOrder && c.modules.contains `ClosedChannel do
@@ -116,7 +118,8 @@ def run (limit details : Bool) : IO Unit := do
       for j in ci.getUsedConstantsAsSet do
         if c.decls.contains j then edges := edges.push j.toString
       let kind := if let .thmInfo _ := ci then "thm" else "def"
-      let unit := if c.owners[n]! == `SpatialLimit then "spatial"
+      let unit := if c.owners[n]! == `Propagation then "propagation"
+        else if c.owners[n]! == `SpatialLimit then "spatial"
         else if c.owners[n]! == `ClosedChannel then "supplement" else "library"
       IO.println ("NODE\t" ++ String.intercalate "\t" ([unit, kind, n.toString] ++ edges.toList))
   if copies > 0 then
@@ -136,6 +139,7 @@ def run (limit details : Bool) : IO Unit := do
 end ChannelAudit
 
 def main (args : List String) : IO Unit := do
-  if args.any (fun s => s != "--list" && s != "--limit") then
-    throw <| IO.userError "Expected --limit or --list"
-  ChannelAudit.run (args.contains "--limit") (args.contains "--list")
+  if args.any (fun s => s != "--list" && s != "--limit" && s != "--propagation") then
+    throw <| IO.userError "Expected --propagation, --limit or --list"
+  let prop := args.contains "--propagation"
+  ChannelAudit.run (args.contains "--limit" || prop) prop (args.contains "--list")

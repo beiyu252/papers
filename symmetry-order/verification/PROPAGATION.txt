@@ -1,0 +1,885 @@
+Exact scalar residuals
+  rescaling: 2
+  common: 816
+  difference: 816
+  sum: 816
+  geometric increment: 13
+  finite tail: 143
+  dyadic clock: 13
+  unitarity: 1176
+  extension: 2352
+  same layer: 2352
+  occupancy: 12
+  phase balance: 12
+  density: 36
+  variance: 36
+  pressure: 36
+  round total: 36
+  off diagonal: 21
+  phase test: 21
+  interior: 4564
+  disjoint bonds: 1377
+Passed 20 groups and 14650 checks.
+Numerical comparisons at 95 digits
+  first amplitude: 17
+  second amplitude: 17
+  matrix element: 17
+  stabilized element: 136
+  population: 2
+  unit ray: 2
+Passed 6 groups and 191 checks.
+Checked 134 named propagation theorems.
+Compiling ClosedChannel.lean with warnings as errors.
+Verified 117 prior axiom reports.
+Compiling SpatialLimit.lean with warnings as errors.
+Verified 126 prior axiom reports.
+Compiling Propagation.lean with warnings as errors.
+'SymmetryOrder.Propagation.commute_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.local_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.budget_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.budget_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.budget_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.inner_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.add_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.tuned_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.tuned_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.reverse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.finite_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.star_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Turn.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.local_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.read_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.localAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Drive.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Schedule.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.together_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.no_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Strip.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.spatial_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.full_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.refine_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Scores.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Mesh.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.allows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.range_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.regional_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.fixed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Train.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Train.local_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Train.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Train.held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Train.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.edge_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.far_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.balance_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.balance_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.weak_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Chain.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.behind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.projection_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.from_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryOrder.Propagation.Wave.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 134 named theorems have individual axiom reports.
+Replaying all local declarations from upstream modules.
+Read 760 project modules, 16340 declarations
+Identical upstream theorems replayed with fresh names: 1
+Kernel replay passed: 16340 declarations (11432 theorem constants)
+Transitive axioms: #[Classical.choice, Quot.sound, propext]
+AUDIT OK
+Rechecked archived proof paths and exclusions from ClosedChannel.lean
+Rechecked archived proof paths and exclusions from SpatialLimit.lean
+
+Strip.empty (0 checked paths)
+
+Strip.reverse (3 checked paths)
+  Strip.reverse -> Strip.append
+  Strip.reverse -> Strip.append -> Strip.head
+  Strip.reverse -> Strip.back -> Strip.back._proof_2 -> commute_back
+
+Strip.two_sides (15 checked paths)
+  Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Strip.two_sides -> Strip.reverse -> Strip.append
+  Strip.two_sides -> Strip.budget_back
+  Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Strip.two_sides -> Strip.decay
+  Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Strip.two_sides -> Strip.local_back
+  Strip.two_sides -> Strip.mono
+  Strip.two_sides -> Strip.decay -> Strip.near
+  Strip.two_sides -> Strip.reverse
+  Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Strip.two_sides -> Strip.decay -> Strip.step
+  Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+
+Mesh.past (32 checked paths)
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_limit
+  Mesh.past -> Mesh.history
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Mesh.past -> Mesh.history -> Mesh.reversible
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.past -> Mesh.history -> Mesh.reversible -> recovery
+  Mesh.past -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Mesh.past -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.past -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.past -> Mesh.history -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.past -> Mesh.history -> Mesh.reversible -> recovery -> SpatialLimit.Approx.local_test
+  Mesh.past -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Mesh.past -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary
+  Mesh.past -> Mesh.history -> ClosedChannel.value -> Reaction.Joint.formulas
+  Mesh.past -> Mesh.history -> ClosedChannel.value
+
+Mesh.exterior (28 checked paths)
+  Mesh.exterior -> Mesh.reversible -> Mesh.both
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_limit
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Mesh.exterior -> Mesh.reversible
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.exterior -> Mesh.reversible -> recovery
+  Mesh.exterior -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Mesh.exterior -> Mesh.reversible -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.exterior -> Mesh.reversible -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.exterior -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.exterior -> SpatialLimit.Approx.local_test
+  Mesh.exterior -> SpatialLimit.Regions.upper
+
+Mesh.distant (31 checked paths)
+  Mesh.distant -> Mesh.tails -> Mesh.backward
+  Mesh.distant -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Mesh.finite_back
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Mesh.finite_limit
+  Mesh.distant -> Mesh.tails -> Mesh.forward
+  Mesh.distant -> Mesh.tails -> Mesh.increment
+  Mesh.distant -> Mesh.transport -> Mesh.reversible
+  Mesh.distant -> Mesh.tails
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides
+  Mesh.distant -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.distant -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Mesh.distant -> Mesh.tails -> Mesh.backward -> reverse_limit
+  Mesh.distant -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.distant -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.distant -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.distant -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+  Mesh.distant -> SpatialLimit.response_bound
+
+Mesh.predict (36 checked paths)
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.backward
+  Mesh.predict -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Mesh.finite_back
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Mesh.finite_limit
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.forward
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment
+  Mesh.predict -> Mesh.realize
+  Mesh.predict -> Mesh.transport -> Mesh.reversible
+  Mesh.predict -> Mesh.realize -> Mesh.tails
+  Mesh.predict -> Scores.rate -> Scores.perturb -> Scores.fluctuation
+  Mesh.predict -> Scores.rate -> Scores.perturb -> Scores.mean
+  Mesh.predict -> Scores.rate -> Scores.perturb
+  Mesh.predict -> Scores.rate
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.predict -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Mesh.predict -> Mesh.realize -> Mesh.tails -> Mesh.backward -> reverse_limit
+  Mesh.predict -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.predict -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.predict -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.predict -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+  Mesh.predict -> Scores.rate -> Scores.perturb -> Scores.mean -> SpatialLimit.Approx.mean_upper
+
+Mesh.simultaneous (35 checked paths)
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.tails -> Mesh.backward
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.tails -> Mesh.increment -> Mesh.finite_back
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.finite_limit
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.tails -> Mesh.forward
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.tails -> Mesh.increment
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.tails
+  Mesh.simultaneous -> Mesh.together
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.budget_back
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.local_back
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.mono
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.reverse
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.step
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> accumulate
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible -> recovery
+  Mesh.simultaneous -> reverse_limit
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.simultaneous -> Mesh.together -> Mesh.together_local -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible -> recovery -> SpatialLimit.Approx.local_test
+  Mesh.simultaneous -> Mesh.transport -> Mesh.reversible -> SpatialLimit.dense_extension
+
+Mesh.interchange (40 checked paths)
+  Mesh.interchange -> Mesh.backward
+  Mesh.interchange -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Mesh.interchange -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.finite_limit
+  Mesh.interchange -> Mesh.forward
+  Mesh.interchange -> Mesh.refine_full -> Mesh.full_limit
+  Mesh.interchange -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer
+  Mesh.interchange -> Mesh.refine_full
+  Mesh.interchange -> Mesh.transport -> Mesh.reversible
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.tails
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.reverse -> Strip.append
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.budget_back
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.reverse -> Strip.append -> Strip.head
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.stable -> Strip.no_jump -> Strip.step -> Strip.inner_fixed
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.local_back
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.mono
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides -> Strip.decay -> Strip.near
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.stable -> Strip.no_jump
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.reverse
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.stable -> Strip.no_jump -> Strip.step -> Strip.scale
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.stable
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.stable -> Strip.no_jump -> Strip.step
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> Strip.two_sides
+  Mesh.interchange -> Mesh.refine_full -> Mesh.together -> Mesh.together_local -> Mesh.outer -> accumulate
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Mesh.interchange -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Mesh.interchange -> reverse_limit
+  Mesh.interchange -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Mesh.interchange -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Mesh.interchange -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Mesh.interchange -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+  Mesh.interchange -> Mesh.full -> Mesh.spatial_bijective -> SpatialLimit.dense_extension
+
+Drive.radius (50 checked paths)
+  Drive.radius -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Drive.agrees
+  Drive.radius -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge
+  Drive.radius -> Drive.localAt -> Drive.strip -> Drive.extend
+  Drive.radius -> Drive.localAt
+  Drive.radius -> Drive.localAt -> Drive.strip -> Drive.strip._proof_3 -> Drive.local_fix
+  Drive.radius -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward
+  Drive.radius -> Mesh.tails -> Mesh.backward
+  Drive.radius -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Mesh.finite_back
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Mesh.finite_limit
+  Drive.radius -> Mesh.tails -> Mesh.forward
+  Drive.radius -> Mesh.tails -> Mesh.increment
+  Drive.radius -> Mesh.realize
+  Drive.radius -> Mesh.transport -> Mesh.reversible
+  Drive.radius -> Mesh.tails
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Drive.radius -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge -> Strip.budget_head
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Drive.radius -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Strip.head
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides
+  Drive.radius -> Drive.localAt -> Turn.compute
+  Drive.radius -> Drive.localAt -> Turn.fixes
+  Drive.radius -> Drive.localAt -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump
+  Drive.radius -> Drive.localAt -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.length
+  Drive.radius -> Drive.localAt -> Turn.fixes -> Turn.star_left
+  Drive.radius -> Drive.localAt -> Drive.strip -> Drive.strip._proof_3 -> Turn.switches
+  Drive.radius -> Mesh.tails -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Drive.radius -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Drive.radius -> Mesh.tails -> Mesh.backward -> reverse_limit
+  Drive.radius -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Drive.radius -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Drive.radius -> Drive.localAt -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Drive.radius -> Drive.localAt -> Turn.act -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Drive.radius -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Drive.radius -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+
+Drive.history (53 checked paths)
+  Drive.history -> Drive.read_forward -> Drive.agrees
+  Drive.history -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge
+  Drive.history -> Drive.strip -> Drive.extend
+  Drive.history -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt
+  Drive.history -> Drive.strip -> Drive.strip._proof_3 -> Drive.local_fix
+  Drive.history -> Drive.read_forward
+  Drive.history -> Mesh.backward
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Drive.history -> Mesh.finite_limit
+  Drive.history -> Mesh.forward
+  Drive.history -> Mesh.history
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Drive.history -> Mesh.history -> Mesh.reversible
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Drive.history -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge -> Strip.budget_head
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Drive.history -> Drive.read_forward -> Strip.head
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Drive.history -> Drive.read_forward -> Drive.agrees -> Turn.compute
+  Drive.history -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.fixes
+  Drive.history -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump
+  Drive.history -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.length
+  Drive.history -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.star_left
+  Drive.history -> Drive.strip -> Drive.strip._proof_3 -> Turn.switches
+  Drive.history -> Mesh.history -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Drive.history -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Drive.history -> Mesh.backward -> reverse_limit
+  Drive.history -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Drive.history -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Drive.history -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Drive.history -> Drive.strip -> Turn.act -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Drive.history -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Drive.history -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+  Drive.history -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Drive.history -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary
+  Drive.history -> Mesh.history -> ClosedChannel.value -> Reaction.Joint.formulas
+  Drive.history -> Mesh.history -> ClosedChannel.value
+
+Schedule.survey (62 checked paths)
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Drive.agrees
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.extend
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_3 -> Drive.local_fix
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward
+  Schedule.survey -> Mesh.reversible -> Mesh.both
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_limit
+  Schedule.survey -> Mesh.survey -> Mesh.history
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Schedule.survey -> Mesh.reversible
+  Schedule.survey -> Mesh.survey
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge -> Strip.budget_head
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Strip.head
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.compute
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.fixes
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.length
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.fixes -> Turn.star_left
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_3 -> Turn.switches
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Schedule.survey -> Mesh.reversible -> recovery
+  Schedule.survey -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Schedule.survey -> Mesh.reversible -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Schedule.survey -> Mesh.reversible -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Schedule.survey -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Turn.act -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Schedule.survey -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Schedule.survey -> Mesh.reversible -> recovery -> SpatialLimit.Approx.local_test
+  Schedule.survey -> Mesh.survey -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Schedule.survey -> Mesh.survey -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary
+  Schedule.survey -> Mesh.survey -> Mesh.history -> ClosedChannel.value -> Reaction.Joint.formulas
+  Schedule.survey -> Mesh.survey -> Rate.Tomography.signal
+  Schedule.survey -> Mesh.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Joint.transfer
+  Schedule.survey -> Mesh.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> Reaction.Coherent.expect
+  Schedule.survey -> Mesh.survey -> Intrinsic.Operator.mass_nn
+  Schedule.survey -> Mesh.survey -> ClosedChannel.receive -> Intrinsic.scan
+  Schedule.survey -> Mesh.survey -> Intrinsic.Operator.Geometry.static
+  Schedule.survey -> Mesh.survey -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid -> Intrinsic.Operator.Geometry.stopped
+  Schedule.survey -> Mesh.survey -> Intrinsic.Operator.Geometry.static -> Intrinsic.Operator.Geometry.rigid
+  Schedule.survey -> Mesh.survey -> Mesh.history -> ClosedChannel.value
+  Schedule.survey -> Mesh.survey -> ClosedChannel.receive
+  Schedule.survey -> Mesh.survey -> ClosedChannel.receive -> ClosedChannel.local_value -> ClosedChannel.recovery
+
+Chain.score (1 checked paths)
+  Chain.score -> SpatialLimit.Shift.returns
+
+Chain.lower (29 checked paths)
+  Chain.lower -> Chain.distance -> Chain.diagonal
+  Chain.lower -> Chain.distance
+  Chain.lower -> Mesh.increment -> Mesh.finite_back
+  Chain.lower -> Mesh.increment -> Mesh.finite_limit
+  Chain.lower -> Mesh.increment
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Chain.lower -> Mesh.increment -> Strip.two_sides
+  Chain.lower -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Chain.lower -> price
+  Chain.lower -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Chain.lower -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Chain.lower -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Chain.lower -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Chain.lower -> SpatialLimit.Shift.phase_size
+  Chain.lower -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.inverse
+  Chain.lower -> Mesh.cut -> Mesh.cut._proof_1 -> recovery -> SpatialLimit.Approx.local_test
+
+Chain.obstruction (30 checked paths)
+  Chain.obstruction -> Chain.distance -> Chain.diagonal
+  Chain.obstruction -> Chain.distance
+  Chain.obstruction -> uniform_obstruction -> Mesh.backward
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Mesh.finite_limit
+  Chain.obstruction -> uniform_obstruction -> Mesh.backward -> Mesh.forward
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_head
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.head
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Chain.obstruction -> uniform_obstruction -> Mesh.transport -> Mesh.reversible -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Chain.obstruction -> Mesh.cut -> Mesh.cut._proof_1 -> recovery
+  Chain.obstruction -> uniform_obstruction -> Mesh.backward -> reverse_limit
+  Chain.obstruction -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Chain.obstruction -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Chain.obstruction -> uniform_obstruction
+
+Chain.regional_gains (23 checked paths)
+  Chain.regional_gains -> Chain.region -> Chain.allows_zero
+  Chain.regional_gains -> Chain.region -> Chain.equal
+  Chain.regional_gains -> Chain.region -> Chain.equal -> Chain.invariant
+  Chain.regional_gains -> Chain.region -> Chain.range_score
+  Chain.regional_gains -> Chain.region
+  Chain.regional_gains -> Chain.region -> Scores.hi
+  Chain.regional_gains -> Chain.region -> Scores.nil
+  Chain.regional_gains -> Chain.region -> Scores.off
+  Chain.regional_gains -> Chain.region -> Scores.perfect
+  Chain.regional_gains -> Scores.two -> Scores.split -> Scores.scale
+  Chain.regional_gains -> Scores.two -> Scores.split
+  Chain.regional_gains -> Scores.two
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.contrast
+  Chain.regional_gains -> Chain.region -> Chain.equal -> SpatialLimit.Shift.returns
+  Chain.regional_gains -> Chain.region -> Chain.range_score -> SpatialLimit.Shift.representation
+  Chain.regional_gains -> Chain.region -> Chain.range_score -> SpatialLimit.Shift.outside
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Chain.regional_gains -> Chain.region -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Shift.pulse -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+
+Chain.different (3 checked paths)
+  Chain.different -> Chain.fixed_range
+  Chain.different -> Chain.follow
+  Chain.different -> Chain.unlimited
+
+Chain.balance_first (2 checked paths)
+  Chain.balance_first -> Chain.balanced
+  Chain.balance_first -> Chain.balanced -> Chain.original
+
+Chain.balance_later (3 checked paths)
+  Chain.balance_later -> Chain.far_swap
+  Chain.balance_later -> Turn.fixes
+  Chain.balance_later -> Turn.fixes -> Turn.star_left
+
+Chain.comparison (75 checked paths)
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut
+  Chain.comparison -> Chain.weak_source -> Chain.balanced
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Chain.clock
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Chain.duration
+  Chain.comparison -> Chain.weak_source -> Chain.turns -> Chain.edge_disjoint
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.idle -> Chain.far_swap
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.finite
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.idle
+  Chain.comparison -> Chain.weak_source -> Chain.balanced -> Chain.original
+  Chain.comparison -> Chain.restored
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.starts
+  Chain.comparison -> Chain.weak_source -> Chain.turns -> Chain.turns._proof_2 -> Chain.support
+  Chain.comparison -> Chain.weak_source
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.idle -> Drive.agrees
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.extend
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.idle -> Drive.local_fix
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.finite -> Mesh.finite_limit
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Mesh.forward
+  Chain.comparison -> Chain.restored -> Mesh.history
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment
+  Chain.comparison -> Chain.restored -> Mesh.history -> Mesh.reversible
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge -> Strip.budget_head
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Strip.head
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles -> Train.held
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Train.drive -> Train.drive._proof_4 -> Train.local_cell
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles -> Train.held -> Train.rest
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Train.drive -> Train.drive._proof_2 -> Train.separate
+  Chain.comparison -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.compute
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.starts -> Turn.fixes
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.length
+  Chain.comparison -> Chain.weak_source -> Chain.endpoint -> Chain.at_cut -> Chain.starts -> Turn.fixes -> Turn.star_left
+  Chain.comparison -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_3 -> Turn.switches
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Chain.comparison -> Chain.restored -> Mesh.history -> Mesh.reversible -> recovery
+  Chain.comparison -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Chain.comparison -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Chain.comparison -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Chain.comparison -> SpatialLimit.Shift.finiteReading -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Shift.pulse -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Chain.comparison -> Chain.restored -> Mesh.history -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Chain.comparison -> Chain.restored -> Mesh.history -> Mesh.reversible -> recovery -> SpatialLimit.Approx.local_test
+  Chain.comparison -> Chain.restored -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Chain.comparison -> Chain.restored -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary
+  Chain.comparison -> Chain.restored -> SpatialLimit.Shift.terminal_gain -> Reaction.Joint.formulas
+  Chain.comparison -> Chain.restored -> Mesh.history -> ClosedChannel.value
+  Chain.comparison -> SpatialLimit.Shift.stress
+  Chain.comparison -> Chain.restored -> SpatialLimit.Shift.initial
+  Chain.comparison -> Chain.weak_source -> SpatialLimit.Source.moments
+  Chain.comparison -> Chain.restored -> SpatialLimit.Shift.terminal_gain
+
+Wave.both (88 checked paths)
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Chain.clock
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.duration
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.turns -> Chain.edge_disjoint
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.matrix -> Chain.finite
+  Wave.both -> Chain.restored
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.turns -> Chain.turns._proof_2 -> Chain.support
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Drive.agrees
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.extend
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_3 -> Drive.local_fix
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Mesh.finite_back
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Mesh.finite_limit
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.limit -> Mesh.forward
+  Wave.both -> Chain.restored -> Mesh.history
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment
+  Wave.both -> Mesh.transport -> Mesh.reversible
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.add_cost
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse -> Strip.append
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.budget_back
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.budget_ge
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_1 -> Drive.charge -> Strip.budget_head
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_2 -> Drive.read_forward -> Strip.head
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.inner_fixed
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.local_back
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.mono
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.near
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.reverse
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step -> Strip.scale
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.decay -> Strip.step
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles -> Train.held
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Train.drive -> Train.drive._proof_4 -> Train.local_cell
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles -> Train.held -> Train.rest
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.duration -> Train.drive -> Train.drive._proof_2 -> Train.separate
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Train.schedule -> Train.settles
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.compute
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.fixes
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_5 -> Turn.jump -> Turn.length
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.mesh._proof_3 -> Drive.localAt -> Turn.fixes -> Turn.star_left
+  Wave.both -> Chain.weak -> Schedule.mesh -> Drive.mesh -> Drive.strip -> Drive.strip._proof_3 -> Turn.switches
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.behind -> Wave.ahead
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.matrix -> Wave.next -> Wave.alone
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.angle
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.behind
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.front -> Wave.border
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.limit -> Wave.stable -> Wave.disjoint
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.matrix -> Wave.next -> Wave.earlier
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.behind -> Wave.evolve
+  Wave.both -> Wave.positive -> Wave.from_phase
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.front
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.front -> Wave.initial
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.limit
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.matrix
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.matrix -> Wave.next
+  Wave.both -> Wave.positive -> Wave.offdiag
+  Wave.both -> Wave.positive
+  Wave.both -> Wave.positive -> Wave.projection_detects
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.second
+  Wave.both -> Wave.positive -> Wave.offdiag -> Wave.coefficient -> Wave.limit -> Wave.stable
+  Wave.both -> Wave.vanishing
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Strip.two_sides -> Strip.back -> Strip.back._proof_2 -> commute_back
+  Wave.both -> Mesh.transport -> Mesh.reversible -> recovery
+  Wave.both -> Mesh.system -> Mesh.system._proof_1 -> Mesh.both -> Mesh.increment -> Mesh.finite_back -> reverse_limit
+  Wave.both -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_back
+  Wave.both -> Mesh.system -> Mesh.cut -> Mesh.cut._proof_1 -> tuned_regular
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.product -> ClosedChannel.Exposure.Record.mixed -> ClosedChannel.Exposure.Record.diagonal_gap -> ClosedChannel.Exposure.Record.transported
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.bijective -> ClosedChannel.Exposure.Record.unit
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Local.gate -> ClosedChannel.Exposure.Record.conserved -> ClosedChannel.Exposure.Record.shrink
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.stages -> SpatialLimit.Shift.step -> SpatialLimit.Shift.pulse -> ClosedChannel.Pulse.timed -> ClosedChannel.Pulse.timed._proof_1 -> ClosedChannel.Pulse.finite
+  Wave.both -> Mesh.transport -> Mesh.reversible -> recovery -> SpatialLimit.Approx.inverse
+  Wave.both -> Mesh.transport -> Mesh.reversible -> recovery -> SpatialLimit.Approx.local_test
+  Wave.both -> Chain.restored -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary -> Rate.Test.iff_all
+  Wave.both -> Chain.restored -> Mesh.history -> SpatialLimit.Approx.faithful -> Rate.Tomography.necessary
+  Wave.both -> Chain.restored -> SpatialLimit.Shift.terminal_gain -> Reaction.Joint.formulas
+  Wave.both -> Chain.restored -> Mesh.history -> ClosedChannel.value
+  Wave.both -> Wave.vanishing -> SpatialLimit.Shift.remote
+  Wave.both -> Chain.restored -> SpatialLimit.Shift.initial
+  Wave.both -> Chain.weak -> Chain.exampleSchedule -> Chain.turns -> Chain.edge_disjoint -> SpatialLimit.Shift.fixed
+  Wave.both -> SpatialLimit.Shift.system -> SpatialLimit.Shift.system._proof_1 -> SpatialLimit.Shift.stabilizes
+Excluded from Turn.read: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Turn.jump: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Strip: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from tuned: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Drive: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Drive.resolves: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Schedule: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded, Propagation.Strip.decay, Propagation.Strip.jump, Propagation.Mesh.system, Propagation.Mesh.reversible, Propagation.Mesh.tails, Propagation.Mesh.transport, Propagation.Mesh.simultaneous, SpatialLimit.Local.gate, ClosedChannel.Exposure.Record.bijective
+Excluded from Strip.decay: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.gap, SpatialLimit.Approx.covered, SpatialLimit.Regions.isolated, SpatialLimit.Regions.causal, SpatialLimit.Regions.averaging, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.bounded
+Excluded from Mesh.reversible: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history, SpatialLimit.Approx.criterion, SpatialLimit.Regions.transfer
+Excluded from Mesh.tails: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Mesh.simultaneous: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Mesh.interchange: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Drive.radius: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Drive.history: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, SpatialLimit.Regions.transfer, SpatialLimit.Approx.criterion, SpatialLimit.Protocol.reversible, SpatialLimit.Boxes.transfer
+Excluded from Chain.lower: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Chain.obstruction: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, Rate.Tomography.determines, SpatialLimit.Approx.preserved, ClosedChannel.gains, ClosedChannel.value, Propagation.Mesh.history, Propagation.Drive.history
+Excluded from Chain.regional_gains: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, SpatialLimit.Shift.counterexample, SpatialLimit.Shift.terminal_gain, SpatialLimit.Shift.initial, Propagation.Chain.restored
+Excluded from Chain.balance_first: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, SpatialLimit.Shift.counterexample, SpatialLimit.Shift.terminal_gain, SpatialLimit.Shift.initial, Propagation.Chain.restored
+Excluded from Chain.weak_source: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, SpatialLimit.Shift.counterexample, SpatialLimit.Shift.terminal_gain, SpatialLimit.Shift.initial, Propagation.Chain.restored
+Excluded from Chain.comparison: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey
+Excluded from Wave.positive: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey, SpatialLimit.Shift.counterexample, SpatialLimit.Shift.terminal_gain, SpatialLimit.Shift.initial, Propagation.Chain.restored
+Excluded from Wave.vanishing: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey
+Excluded from Wave.both: Intrinsic.Operator.Geometry.total, Intrinsic.Operator.mass_nn, Intrinsic.Operator.Geometry.static, Reaction.Joint.transfer, Reaction.Spectrum.Radius.calibrated, ClosedChannel.receive, ClosedChannel.Exposure.Record.full_chain, SpatialLimit.Scan.whole, SpatialLimit.Protocol.survey, Propagation.Mesh.survey, Propagation.Schedule.survey
+Proof audit passed: 21 roots, 639 paths (524 local and 115 to the library), 23 groups of 484 exclusions.
+Eleven controls rejected an extra axiom, a wrong module, three broken paths and six forbidden dependencies.
