@@ -2,3 +2,5 @@ import SymmetryOrderLaw.Mechanism
 import SymmetryOrderLaw.Minimum
 import SymmetryOrderLaw.Refinement
 import SymmetryOrderLaw.Qubit
+import SymmetryOrderLaw.Recovery
+import SymmetryOrderLaw.Witness

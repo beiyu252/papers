@@ -19,7 +19,11 @@ private def roots : Array Name := #[
   `SymmetryOrderLaw.symmetry_order_law, `SymmetryOrderLaw.law_of_internal_pairs,
   `SymmetryOrderLaw.minimum_layer, `SymmetryOrderLaw.beats_of_dense,
   `SymmetryOrderLaw.Refinement.queries, `SymmetryOrderLaw.Ellipse.actual_entropy_drop,
-  `SymmetryOrderLaw.Ellipse.half_spectral, `SymmetryOrderLaw.Ellipse.actual_obstruction]
+  `SymmetryOrderLaw.Ellipse.half_spectral, `SymmetryOrderLaw.Ellipse.actual_obstruction,
+  `SymmetryOrderLaw.recover_face, `SymmetryOrderLaw.all_layers,
+  `SymmetryOrderLaw.binary_pair, `SymmetryOrderLaw.pairs_from_minimum,
+  `SymmetryOrderLaw.law_from_minimum, `SymmetryOrderLaw.Ellipse.minimum_unavailable,
+  `SymmetryOrderLaw.Ellipse.signal_twirl, `SymmetryOrderLaw.Ellipse.strict_twirl_gain]
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
