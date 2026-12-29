@@ -31,6 +31,10 @@ The [opposite witness](formal/SymmetryOrderLaw/Witness.lean) proves `minimum_una
 - [Density](formal/SymmetryOrderLaw/Density.lean)、[Lowest](formal/SymmetryOrderLaw/Lowest.lean) 和 [Recovery](formal/SymmetryOrderLaw/Recovery.lean) 将紧凸引理用于复密度矩阵，逐层提升已知谱块，恢复各规范分支并完成条件守恒证明。Hilbert–Schmidt embedding, spectral induction by lifting lower blocks, binary reconstruction and conservation.
 - [Ellipse](formal/SymmetryOrderLaw/Ellipse.lean) 和 [Qubit](formal/SymmetryOrderLaw/Qubit.lean) 验证反例的解析信号、正定性、固定投影的导数及严格熵降。Analytic signal, positive definiteness, nonzero fixed-projection derivative and strict entropy loss.
 
+- [Equivalence](formal/SymmetryOrderLaw/Equivalence.lean) 在任意有限维可微厄米轨道上证明逐时刻零谱漂移与重数不变等价。An all-time equivalence for differentiable Hermitian paths, including degenerate blocks.
+- [Approximation](formal/SymmetryOrderLaw/Approximation.lean) 的 `law_from_approximation` 允许原始稠密试验只在任意误差内达到重叠下确界。It obtains the compact trial property on the closure and transfers the continuous flow to it. All matrices in this file are finite dimensional.
+- [Rigidity](formal/SymmetryOrderLaw/Rigidity.lean) 验证定理 18 最后一步的实代数论证。The final logarithmic pairing is checked. The analytic continuation and the derivation of the period constraints are in the paper.
+
 内核证明有前提。局域装置组装、实际干预的物理范围、有限与无限嵌入和实验解释需要阅读正文。核验通过没有把四项物理要求变成普遍守恒的证明。
 
 The proofs have hypotheses. The device construction, interpretation of physical interventions and finite–infinite embeddings require the article. Kernel acceptance does not imply unconditional conservation from the four physical requirements.

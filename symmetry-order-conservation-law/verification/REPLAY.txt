@@ -12,6 +12,9 @@ module SymmetryOrderLaw.Density   declarations 28
 module SymmetryOrderLaw.Lowest   declarations 14
 module SymmetryOrderLaw.Recovery   declarations 8
 module SymmetryOrderLaw.Witness   declarations 16
+module SymmetryOrderLaw.Equivalence   declarations 9
+module SymmetryOrderLaw.Approximation   declarations 5
+module SymmetryOrderLaw.Rigidity   declarations 3
 module SymmetryOrderLaw   declarations 0
 checked SymmetryOrderLaw.branch_rate_zero
 checked SymmetryOrderLaw.isospectral
@@ -31,5 +34,8 @@ checked SymmetryOrderLaw.law_from_minimum
 checked SymmetryOrderLaw.Ellipse.minimum_unavailable
 checked SymmetryOrderLaw.Ellipse.signal_twirl
 checked SymmetryOrderLaw.Ellipse.strict_twirl_gain
+checked SymmetryOrderLaw.drift_iff_spectrum
+checked SymmetryOrderLaw.law_from_approximation
+checked SymmetryOrderLaw.spectra_of_periods
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 15   kernel declarations 256   roots 18
+PASS   modules 18   kernel declarations 273   roots 21

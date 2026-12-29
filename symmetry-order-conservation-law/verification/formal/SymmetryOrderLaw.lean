@@ -4,3 +4,6 @@ import SymmetryOrderLaw.Refinement
 import SymmetryOrderLaw.Qubit
 import SymmetryOrderLaw.Recovery
 import SymmetryOrderLaw.Witness
+import SymmetryOrderLaw.Equivalence
+import SymmetryOrderLaw.Approximation
+import SymmetryOrderLaw.Rigidity
