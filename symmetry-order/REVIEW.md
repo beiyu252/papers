@@ -1,6 +1,83 @@
 # 对照最初目标复查称序守恒
 
-2026 年 12 月 28 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+2026 年 12 月 29 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
+
+## 第 5.3 版复查结论
+
+**最初的问题有三个层次。** 可以用一个损失函数分别定义称与序，并使两项都响应装置引力。要比较两个时刻，必须知道哪些读数能随联合系统传递。要再得到以能量为单位的总量，还须说明标尺怎样响应应力、曲率和体积。附录 G 和[短时响应补论](verification/CHANNEL.md)给出这三步各自的证明与失效条件。
+
+### 1　两项收益共同测量什么？
+
+在同一组重复实验中以相同先验比较两种制备 $p,q$。允许自伴评分 $x$。令 $L(x)=(p(x)-q(x))/2$、$C(x)=(p(x^2)+q(x^2))/2$。用联合态 $\omega$ 测几何 $X$ 和装置应力 $T$，统一单位后取
+
+$$
+D=\omega((X+\alpha 1+\ell T)^2)+R,\qquad R\ge0,\qquad
+F(x,y)=L(x)-\tfrac12[C(x)+D C(y)] .
+$$
+
+$D$ 包含应力方差和几何与应力的对称协方差。改变制备后，源的平均值还会通过场方程改变几何。取 $I=\sup_z F(z,0)$，分别优化相同评分与费用正交的评分。通过缩放变量得到
+
+$$
+S=\sup_z F(z,z)=\frac I{1+D},\qquad
+O=\sup_z F(Dz,-z)=\frac{D I}{1+D}.
+$$
+
+[分解定理](verification/formal/SymmetryOrder/Reaction/Gains.lean#L64)中两项独立定义，零权重时第二项为零。[算符关联](verification/formal/SymmetryOrder/Reaction/Correlated.lean#L34)可用六次设置分离。$I$ 衡量一对制备在给定读数下的最优预测收益。对一件物体给出无须说明比较对象或量法的绝对称序值，仍无此结论。
+
+### 2　从隔离到历史可辨还缺什么？
+
+**半经典标尺。** 外端口输入为零使两条轨道服从同一内部方程。局部 Lipschitz 正则性保证相遇后在整个连通区间上一致。再由三条爱因斯坦空间方程恢复方向压力。在附录 G.11 的记号中，$v_i$ 为各方向响应的泡利向量，$k$ 为进动轴向量。对允许的全部初始速率与自旋，一份含压力响应导数的几何记录能辨识历史，当且仅当
+
+$$
+(\exists\,i,\ v_i\times k\ne 0)\quad\lor\quad \det(v_1,v_2,v_3)\ne 0 .
+$$
+
+见[相点的唯一性](verification/formal/SymmetryOrder/Reaction/Flow.lean#L44)、[可观测性判据](verification/formal/SymmetryOrder/Reaction/Rank.lean#L49)、[从历史律到总量的证明](verification/formal/SymmetryOrder/Reaction/Pipeline.lean#L44)。判据只对指定的有限阶记录成立。
+
+**联合量子读数。** 提出可单独检验的短时条件。各步在同一联合代数上按时间复合，保持伴随，无概率放大。以有限分支 $Q(x)=\sum_j W_j^*xW_j$ 为例。在每个紧时间段上，步长 $h$ 趋零时一致要求
+
+$$
+\|1-Q(1)\|=o(h),\qquad
+\sup_{\|x\|\le1}\left\|\sum_j[x,W_j]^*[x,W_j]\right\|=o(h).
+$$
+
+两项分别限制概率漏失与扰动。[分支振幅检验](verification/ClosedChannel.lean#L1046)给出充分条件。[二分复合](verification/ClosedChannel.lean#L1155)先恢复单位效应，再使[平方读数的缺陷](verification/ClosedChannel.lean#L1193)为零。极化与短步求逆导出保乘法的双射。于是末端全部联合期望值决定[过去的期望值记录](verification/ClosedChannel.lean#L1311)。最优评分和二阶费用双向传递，[称序和守恒](verification/ClosedChannel.lean#L1291)。不需要预设时间平移对称性、能量守恒或逆演化。此处不保证单份未知态的零误差判别。
+
+### 3　称序和在总能量证明中用在哪里？
+
+取早期正参照 $i=I_s$，在当下同一制备的重复实验中取 $\alpha,\ell=\pm1$。由上面的分解直接得到
+
+$$
+\frac i8\left(S_{++}^{-1}-S_{-+}^{-1}+S_{+-}^{-1}-S_{--}^{-1}\right)
+=\frac{i}{I_t}\omega(X).
+$$
+
+称序守恒消去误差因子。装置已造成的曲率变化仍在 $X$ 中。独立的体积标定用 $B=C_{\mathrm{geom}}+\operatorname{cof}H$ 表示几何响应，其中 $H$ 是固有时间伸缩率张量。补论式（24）至式（26）规定算符次序、体积权重和耦合常数。[两次扫描定理](verification/ClosedChannel.lean#L1326)要求可测性、体积覆盖及可列可加记录。若开区间内所有标记方向的长度算符固定，则 $H=0$，内禀曲率和体积权重不变，两个积分相等。积分有限时才是实值守恒。直接测得几何也能给出静态等式。称序守恒的可检验作用是允许复用旧参照。
+
+**方向尺度律。** 平直三环面取固有周期 $a_i>0$，$h_i=\dot a_i/a_i$，$b=(h_2h_3,h_3h_1,h_1h_2)$，$Q=\sum_i b_i$。对选定的 $\kappa\ge0$ 和 $G>0$，[式（616）](verification/formal/SymmetryOrder/Reaction/Anisotropy.lean#L36)为
+
+$$
+E_\kappa=\frac{\prod_i a_i}{8\pi G}
+\left(\sqrt{(\kappa+|Q|)^2+\tfrac65\sum_i(b_i-Q/3)^2}-\kappa\right).
+$$
+
+**封闭三球。** 取 $8\pi G=\hbar=1$、$V_*=2\pi^2$ 和独立标定的能级曲线 $0<g(a)\le a$，含公共零点。对镜像制备，进动保持 $I$ 和布洛赫向量长度平方 $\nu$。法向引力约束选定纵向极化的正负号。[式（691）](verification/formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L33)和[式（692）](verification/formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L47)给出
+
+$$
+E_\kappa(t)=3V_*a_t(1+\dot a_t^2)=V_*g(a_t)\big(3+\sqrt{\nu_s-2I_s}\big),\qquad
+\frac{E_\kappa(t)}{E_\kappa(s)}=\frac{g(a_t)}{g(a_s)} .
+$$
+
+这时几何总量与源的平均能级相同，二者相加会重复计量。恒定半径给出 $6\pi^2a$。运动段的压力方程见[G.55 的场方程检验](verification/formal/SymmetryOrder/Reaction/SpectrumField.lean#L46)。G.31–G.34 还给出[长度固定、压力改变](verification/formal/SymmetryOrder/Reaction/RigidGain.lean#L51)且[没有类时等距流](verification/formal/SymmetryOrder/Reaction/Rigid.lean#L39)的解。
+
+### 4　哪些反例仍然有效？
+
+- **动力学。** [定理 209](verification/formal/SymmetryOrder/Reaction/Obstruction.lean#L29)给出同一内部作用律下具有共同完整过去的平滑解，装置应力涨落严格为正。后来几何不同。凡相同记录得零、不同记录得正的因果辨识量都无法守恒。此处的相互作用缺少局部 Lipschitz 正则性。
+- **可用读数。** [定理 243 的扇区算例](verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60)有唯一的完整演化。完整、受限、镜像三种实验分别给出 $1/2$、从 $0$ 变到 $1/2$、$7/32$。无外部输入不能规定可访问的观测量。
+- **仅保概率。** 在[同一有源几何](verification/ClosedChannel.lean#L941)上，约化退相位使镜像和降至 $7d^2/32$，源和压强的均值与方差不变。该比较只检验有效通道，未把环境计入整体测量。[幅度减半实验](verification/channel.html)给出四倍读数及约 5.17% 的另一种偏差。
+- **能量的定义域。** [无穷圆柱](verification/formal/SymmetryOrder/Reaction/Replication.lean#L42)上等价条带的正读数排除了非负、有限可加的有限总量。[刚性平直环面](verification/formal/SymmetryOrder/Reaction/Counterweight.lean#L68)上读数可为零。各向异性时改变 $\kappa$ 还可改变总量。唯一、有限、非零的普适物理总能量仍不能由这套称序数据确定。
+
+[第 5.3 版复验指南](verification/README.md) · [主库运行记录](verification/RESULTS.txt) · [附录 G 复算](verification/REACTION.txt) · [补论重验](verification/CHANNEL.txt) · [中文补论 PDF](verification/CHANNEL.pdf)
 
 ## 第 5.2 版复查结论
 
@@ -49,7 +126,7 @@ $$
 
 **能否实际代入全部实验参数？** [联合算例](verification/LABORATORY.md)用两个正交量子态和显含时间的内部响应产生二分之一的参照。标记二处从时刻四到六十，面积半径变为四倍，收益比降为原来的 1/4096。用两次读数分别复原的质量与源积分相同。此处把量子装置作为测试探针，未把它的反作用写入爱因斯坦方程。见 [24 个证明](verification/Laboratory.lean) 和[运行记录](verification/LABORATORY.txt)。
 
-[第 5.2 版程序说明](verification/README.md) · [附录 F 复算](verification/INTRINSIC.txt) · [两球验证](verification/TWO-SPHERE.txt) · [论文](paper.pdf)
+[第 5.2 版程序说明](https://github.com/beiyu252/papers/blob/7d837850411df66ee7de12ae3e678e7160cd10e0/symmetry-order/verification/README.md) · [附录 F 复算](verification/INTRINSIC.txt) · [两球验证](verification/TWO-SPHERE.txt) · [论文](paper.pdf)
 
 ## 第 5.1 版复查结论
 
@@ -179,11 +256,11 @@ $$
 
 先指定两个物理制备、对称作用和可用读数。对一次实验，预测增益是标签均方误差相对恒报零的降低量。对不同时刻，需从态的搬运或记录映射验证模拟条件。把整个时空解保存在任一时刻可用的外部档案中，会把该条件变成记账约定。第 24 节要求说明实际的完整记录。
 
-能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L477)。无碰撞模型的[运动推导](verification/PATHS.txt#L559)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
+能量另由物理仪器和场方程确定。静态推导使用[局部总量、积分与标定的依赖记录](verification/PATHS.txt#L663)。无碰撞模型的[运动推导](verification/PATHS.txt#L745)使用早期占据权重、红移和法向场约束。权重保持来自粒子配对，不能据此声称仅由称序守恒得出了物质演化方程。
 
 ### 一个可复算的否定检验
 
-第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L590)和[误差下界](verification/PATHS.txt#L623)。
+第 30 节的闭合宇宙具有内部标量场源。取 $t=0,\pi$，空间尺度都是 1，速度分别为 $1/32$ 和 $3/32$。赤道质量 $M=a(1+\dot a^2)/(2G)$ 相差 $1/(256G)$。对两半球总变差，差值为 $1/(128G)$。一个同时适用于这两个事件、只使用守恒标签和内禀尺度的估计量，至少在一个事件上误差达到 $1/(512G)$，这里以赤道质量为目标。可查[同一历史反例](verification/PATHS.txt#L776)和[误差下界](verification/PATHS.txt#L809)。
 
 在[离线实验](verification/explore.html)中选择“同一宇宙”，把两时刻对调，差值变号。选择“静态压力”，固定测站并改变时刻，可以单独查看压力响应。示例采用数值计算，精确证明见[索引](verification/PROOFS.md)。
 

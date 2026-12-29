@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="243" viewBox="0 0 720 243" role="img">
+<title>Activation of a second level curve</title><desc>Left, the ratio of energy per radius in sector one to sector zero. Right, a single scalar reading tolerates error strictly below half the level separation. The vertical scale in the second panel is logarithmic.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-size="15">
+<text x="56.00" y="22.00" fill="#143A50" font-size="17" text-anchor="start" font-weight="bold">(E₁/a) / (E₀/a)</text>
+<polyline points="56.00,207.00 301.00,207.00" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.00" y="212.00" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">0.92</text>
+<polyline points="56.00,171.27 301.00,171.27" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.00" y="176.27" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">0.94</text>
+<polyline points="56.00,135.54 301.00,135.54" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.00" y="140.54" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">0.96</text>
+<polyline points="56.00,99.81 301.00,99.81" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.00" y="104.81" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">0.98</text>
+<polyline points="56.00,64.08 301.00,64.08" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46.00" y="69.08" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">1</text>
+<polyline points="56.00,48.00 56.00,207.00 301.00,207.00" fill="none" stroke="#435F70" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="56.00,207.00 56.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">0.8</text>
+<polyline points="96.83,207.00 96.83,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96.83" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1</text>
+<polyline points="137.67,207.00 137.67,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="137.67" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.2</text>
+<polyline points="178.50,207.00 178.50,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="178.50" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.4</text>
+<polyline points="219.33,207.00 219.33,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="219.33" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.6</text>
+<polyline points="260.17,207.00 260.17,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260.17" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.8</text>
+<polyline points="301.00,207.00 301.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="301.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">2</text>
+<text x="325.00" y="227.00" fill="#143A50" font-size="16" text-anchor="start" font-weight="bold">a</text>
+<polyline points="56.00,64.08 301.00,64.08" fill="none" stroke="#143A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<polyline points="56.00,64.08 57.36,64.08 58.72,64.08 60.08,64.08 61.44,64.08 62.81,64.08 64.17,64.08 65.53,64.08 66.89,64.08 68.25,64.08 69.61,64.08 70.97,64.08 72.33,64.08 73.69,64.08 75.06,64.08 76.42,64.08 77.78,64.08 79.14,64.08 80.50,64.08 81.86,64.08 83.22,64.08 84.58,64.08 85.94,64.08 87.31,64.08 88.67,64.08 90.03,64.08 91.39,64.08 92.75,64.08 94.11,64.08 95.47,64.08 96.83,64.08 98.19,64.08 99.56,64.08 100.92,64.08 102.28,64.08 103.64,64.08 105.00,64.08 106.36,64.08 107.72,64.08 109.08,64.08 110.44,64.08 111.81,64.08 113.17,64.08 114.53,64.08 115.89,64.09 117.25,64.09 118.61,64.11 119.97,64.13 121.33,64.16 122.69,64.21 124.06,64.28 125.42,64.36 126.78,64.47 128.14,64.60 129.50,64.77 130.86,64.96 132.22,65.19 133.58,65.46 134.94,65.76 136.31,66.10 137.67,66.49 139.03,66.91 140.39,67.37 141.75,67.87 143.11,68.41 144.47,69.00 145.83,69.62 147.19,70.28 148.56,70.98 149.92,71.71 151.28,72.48 152.64,73.29 154.00,74.12 155.36,74.99 156.72,75.90 158.08,76.83 159.44,77.78 160.81,78.77 162.17,79.78 163.53,80.81 164.89,81.87 166.25,82.95 167.61,84.04 168.97,85.16 170.33,86.29 171.69,87.45 173.06,88.61 174.42,89.79 175.78,90.99 177.14,92.19 178.50,93.41 179.86,94.63 181.22,95.87 182.58,97.12 183.94,98.37 185.31,99.63 186.67,100.89 188.03,102.16 189.39,103.44 190.75,104.72 192.11,106.00 193.47,107.28 194.83,108.57 196.19,109.86 197.56,111.14 198.92,112.43 200.28,113.72 201.64,115.01 203.00,116.30 204.36,117.59 205.72,118.87 207.08,120.16 208.44,121.44 209.81,122.72 211.17,123.99 212.53,125.26 213.89,126.53 215.25,127.80 216.61,129.06 217.97,130.31 219.33,131.56 220.69,132.81 222.06,134.05 223.42,135.29 224.78,136.52 226.14,137.75 227.50,138.97 228.86,140.19 230.22,141.40 231.58,142.60 232.94,143.80 234.31,145.00 235.67,146.18 237.03,147.36 238.39,148.54 239.75,149.71 241.11,150.87 242.47,152.02 243.83,153.17 245.19,154.32 246.56,155.45 247.92,156.58 249.28,157.70 250.64,158.82 252.00,159.93 253.36,161.03 254.72,162.13 256.08,163.22 257.44,164.30 258.81,165.38 260.17,166.45 261.53,167.51 262.89,168.57 264.25,169.62 265.61,170.66 266.97,171.70 268.33,172.73 269.69,173.75 271.06,174.77 272.42,175.78 273.78,176.78 275.14,177.78 276.50,178.77 277.86,179.75 279.22,180.73 280.58,181.70 281.94,182.67 283.31,183.62 284.67,184.58 286.03,185.52 287.39,186.46 288.75,187.40 290.11,188.32 291.47,189.24 292.83,190.16 294.19,191.07 295.56,191.97 296.92,192.87 298.28,193.76 299.64,194.64 301.00,195.52" fill="none" stroke="#00746A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="131.54" y="124.82" fill="#00746A" font-size="16" text-anchor="middle" font-weight="bold">1 − b / 5</text>
+<text x="404.00" y="22.00" fill="#143A50" font-size="17" text-anchor="start" font-weight="bold">Δ / 2</text>
+<polyline points="404.00,192.55 649.00,192.55" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="197.55" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">10⁻¹⁰</text>
+<polyline points="404.00,163.64 649.00,163.64" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="168.64" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">10⁻⁸</text>
+<polyline points="404.00,134.73 649.00,134.73" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="139.73" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">10⁻⁶</text>
+<polyline points="404.00,105.82 649.00,105.82" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="110.82" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">10⁻⁴</text>
+<polyline points="404.00,76.91 649.00,76.91" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="81.91" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">10⁻²</text>
+<polyline points="404.00,48.00 649.00,48.00" fill="none" stroke="#D1E1E4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394.00" y="53.00" fill="#435F70" font-size="14" text-anchor="end" font-weight="normal">1</text>
+<polyline points="404.00,48.00 404.00,207.00 649.00,207.00" fill="none" stroke="#435F70" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="404.00,207.00 404.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.04</text>
+<polyline points="453.00,207.00 453.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="453.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.08</text>
+<polyline points="502.00,207.00 502.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="502.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.12</text>
+<polyline points="551.00,207.00 551.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="551.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.16</text>
+<polyline points="600.00,207.00 600.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.2</text>
+<polyline points="649.00,207.00 649.00,211.00" fill="none" stroke="#435F70" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="649.00" y="227.00" fill="#435F70" font-size="14" text-anchor="middle" font-weight="normal">1.24</text>
+<text x="673.00" y="227.00" fill="#143A50" font-size="16" text-anchor="start" font-weight="bold">a</text>
+<polyline points="404.00,200.42 405.36,196.17 406.72,192.15 408.08,188.33 409.44,184.70 410.81,181.25 412.17,177.96 413.53,174.83 414.89,171.84 416.25,168.98 417.61,166.24 418.97,163.62 420.33,161.11 421.69,158.70 423.06,156.39 424.42,154.17 425.78,152.03 427.14,149.97 428.50,147.99 429.86,146.08 431.22,144.24 432.58,142.46 433.94,140.75 435.31,139.09 436.67,137.49 438.03,135.94 439.39,134.44 440.75,132.99 442.11,131.58 443.47,130.21 444.83,128.89 446.19,127.61 447.56,126.36 448.92,125.15 450.28,123.97 451.64,122.83 453.00,121.72 454.36,120.64 455.72,119.58 457.08,118.56 458.44,117.56 459.81,116.59 461.17,115.64 462.53,114.72 463.89,113.82 465.25,112.94 466.61,112.08 467.97,111.25 469.33,110.43 470.69,109.63 472.06,108.85 473.42,108.09 474.78,107.35 476.14,106.62 477.50,105.91 478.86,105.21 480.22,104.53 481.58,103.86 482.94,103.21 484.31,102.57 485.67,101.95 487.03,101.33 488.39,100.73 489.75,100.14 491.11,99.57 492.47,99.00 493.83,98.45 495.19,97.90 496.56,97.37 497.92,96.85 499.28,96.33 500.64,95.83 502.00,95.33 503.36,94.85 504.72,94.37 506.08,93.90 507.44,93.44 508.81,92.99 510.17,92.54 511.53,92.10 512.89,91.68 514.25,91.25 515.61,90.84 516.97,90.43 518.33,90.03 519.69,89.63 521.06,89.24 522.42,88.86 523.78,88.48 525.14,88.11 526.50,87.75 527.86,87.39 529.22,87.04 530.58,86.69 531.94,86.34 533.31,86.01 534.67,85.67 536.03,85.35 537.39,85.02 538.75,84.70 540.11,84.39 541.47,84.08 542.83,83.78 544.19,83.48 545.56,83.18 546.92,82.89 548.28,82.60 549.64,82.31 551.00,82.03 552.36,81.76 553.72,81.48 555.08,81.22 556.44,80.95 557.81,80.69 559.17,80.43 560.53,80.17 561.89,79.92 563.25,79.67 564.61,79.43 565.97,79.18 567.33,78.94 568.69,78.71 570.06,78.47 571.42,78.24 572.78,78.02 574.14,77.79 575.50,77.57 576.86,77.35 578.22,77.13 579.58,76.92 580.94,76.70 582.31,76.49 583.67,76.29 585.03,76.08 586.39,75.88 587.75,75.68 589.11,75.48 590.47,75.29 591.83,75.09 593.19,74.90 594.56,74.71 595.92,74.52 597.28,74.34 598.64,74.16 600.00,73.97 601.36,73.80 602.72,73.62 604.08,73.44 605.44,73.27 606.81,73.10 608.17,72.93 609.53,72.76 610.89,72.59 612.25,72.43 613.61,72.26 614.97,72.10 616.33,71.94 617.69,71.78 619.06,71.63 620.42,71.47 621.78,71.32 623.14,71.17 624.50,71.02 625.86,70.87 627.22,70.72 628.58,70.57 629.94,70.43 631.31,70.29 632.67,70.14 634.03,70.00 635.39,69.86 636.75,69.73 638.11,69.59 639.47,69.45 640.83,69.32 642.19,69.19 643.56,69.05 644.92,68.92 646.28,68.79 647.64,68.66 649.00,68.54" fill="none" stroke="#A44A2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="404.00,91.36 649.00,91.36" fill="none" stroke="#143A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 4"/>
+<text x="574.28" y="114.49" fill="#143A50" font-size="16" text-anchor="middle" font-weight="bold">ε = 0.001</text>
+</g>
+</svg>

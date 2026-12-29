@@ -11,8 +11,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-PROOF_REVISION = "12e26e8b98e5ceb15418f4dfde16f443bb56b40f"
-RUN_REVISION = "b78c0ee2faf9c17667928a05188833d28089fec1"
+PROOF_REVISION = "d39af03d54c07c7d1863c5fee811ed8c6d101dab"
+RUN_REVISION = "7679352dd210395ced713d586c1d1c4ba0f6acf9"
+CHANNEL_REVISION = "e5ead52eecf05a7381a99e198f33d9054bff53dc"
 SCALE_REVISION = "d9fe34820a34199f1e04584670c262df17245504"
 LABORATORY_REVISION = "c5795b8d78affe399bc4001d60ac17d00e78d722"
 PAIR_REVISION = "7bf1b9c0110cd7db63874beb9c35cfc4a0834020"
@@ -340,6 +341,192 @@ TRACE_ROOTS = (
     ("Intrinsic.Spherical.Dust.trade", 32),
     ("Intrinsic.Spherical.Dust.recovered", 55),
     ("Intrinsic.Spherical.Dust.moving", 8),
+    ("Reaction.Meter.nonneg", 5),
+    ("Reaction.Pauli.positive", 2),
+    ("Reaction.Pauli.second", 6),
+    ("Reaction.Pauli.all", 18),
+    ("Reaction.Pauli.contrast", 18),
+    ("Reaction.Pauli.common", 26),
+    ("Reaction.Pauli.local_drift", 26),
+    ("Reaction.mixed", 20),
+    ("Reaction.ambiguous", 21),
+    ("Reaction.stress_noise", 21),
+    ("Reaction.Sample.axes", 9),
+    ("Reaction.partition", 23),
+    ("Reaction.limit_channel", 24),
+    ("Reaction.local_total", 16),
+    ("Reaction.extract", 16),
+    ("Reaction.exact_reference", 16),
+    ("Reaction.balanced_signal", 14),
+    ("Reaction.comparison", 24),
+    ("Reaction.bridge", 21),
+    ("Reaction.transport", 25),
+    ("Reaction.two_levels", 22),
+    ("Reaction.fixed", 22),
+    ("Reaction.Flow.isolated", 2),
+    ("Reaction.Cell.virtual", 1),
+    ("Reaction.Cell.device_work", 7),
+    ("Reaction.Cell.sourceD", 10),
+    ("Reaction.Cell.regular", 1),
+    ("Reaction.Cell.history", 5),
+    ("Reaction.Cell.constraintD", 13),
+    ("Reaction.Cell.local_solution", 26),
+    ("Reaction.Cell.compliant", 6),
+    ("Reaction.determined", 4),
+    ("Reaction.Cell.reconstruction", 19),
+    ("Reaction.Cell.causal", 1),
+    ("Reaction.Cell.record_eq", 16),
+    ("Reaction.Cell.Family.past", 26),
+    ("Reaction.Cell.Family.full", 26),
+    ("Reaction.Cell.Family.chain", 26),
+    ("Reaction.Cell.Family.rank_law", 26),
+    ("Reaction.Cell.antipodes", 12),
+    ("Reaction.Cell.realize_blind", 26),
+    ("Reaction.Cell.iff_test", 26),
+    ("Reaction.Cell.Twin.witnesses", 26),
+    ("Reaction.Cell.Twin.radiation", 4),
+    ("Reaction.Cell.split_energy", 9),
+    ("Reaction.Cell.Family.branch", 26),
+    ("Reaction.Cell.Family.law3", 26),
+    ("Reaction.Cell.superposed", 21),
+    ("Reaction.Cell.Family.work", 12),
+    ("Reaction.Cell.energyD", 21),
+    ("Reaction.Cell.periods", 2),
+    ("Reaction.Cell.Ensemble.solutions", 26),
+    ("Reaction.Cell.Ensemble.progression", 26),
+    ("Reaction.Cell.Ensemble.gap", 26),
+    ("Reaction.Cell.Ensemble.minimax", 26),
+    ("Reaction.Release.exchange", 11),
+    ("Reaction.Release.continuity", 11),
+    ("Reaction.Release.coupled", 26),
+    ("Reaction.Release.active", 26),
+    ("Reaction.Release.pressure_work", 10),
+    ("Reaction.Release.equal", 19),
+    ("Reaction.Release.faithful", 21),
+    ("Reaction.Release.failure", 26),
+    ("Reaction.Release.finite_memory", 18),
+    ("Reaction.Release.hidden", 22),
+    ("Reaction.Closed.active", 10),
+    ("Reaction.Closed.required", 2),
+    ("Reaction.Closed.invisible", 26),
+    ("Reaction.Closed.energy", 26),
+    ("Reaction.Closed.nonconservation", 26),
+    ("Reaction.Closed.Event.iff_equal", 26),
+    ("Reaction.Closed.Event.distinct", 26),
+    ("Reaction.Closed.coexist", 26),
+    ("Reaction.Closed.Orbit.so", 26),
+    ("Reaction.Closed.Orbit.longitudinal", 26),
+    ("Reaction.Closed.Orbit.noise", 26),
+    ("Reaction.Closed.normal_jet", 1),
+    ("Reaction.Closed.Orbit.affine", 26),
+    ("Reaction.Closed.Orbit.solved", 26),
+    ("Reaction.Closed.Orbit.from_information", 26),
+    ("Reaction.Closed.Orbit.strict", 8),
+    ("Reaction.Closed.Orbit.exactly", 26),
+    ("Reaction.Closed.Orbit.static", 26),
+    ("Reaction.Closed.Orbit.work", 26),
+    ("Reaction.Closed.Orbit.change", 26),
+    ("Reaction.Material.Medium.recovered", 26),
+    ("Reaction.Pulse.equations", 10),
+    ("Reaction.Pulse.pressure_source", 21),
+    ("Reaction.Pulse.temporal", 2),
+    ("Reaction.Pulse.radial_acc", 2),
+    ("Reaction.Pulse.obstruction", 10),
+    ("Reaction.Pulse.prediction", 26),
+    ("Reaction.Pulse.different", 26),
+    ("Reaction.Pulse.constant", 26),
+    ("Reaction.Joint.polynomial", 8),
+    ("Reaction.Joint.extracted", 13),
+    ("Reaction.Joint.full", 10),
+    ("Reaction.Joint.measured", 15),
+    ("Reaction.Joint.decoupled", 17),
+    ("Reaction.Joint.drift", 14),
+    ("Reaction.Joint.conservation", 16),
+    ("Reaction.Joint.scan", 26),
+    ("Reaction.Joint.unitary", 26),
+    ("Reaction.Coherent.Motion.skew", 2),
+    ("Reaction.Coherent.Motion.isometry", 8),
+    ("Reaction.Coherent.Motion.onto", 11),
+    ("Reaction.Coherent.history", 23),
+    ("Reaction.Coherent.Motion.closed_system", 26),
+    ("Reaction.Coherent.value", 21),
+    ("Reaction.Coherent.Motion.calibrated", 26),
+    ("Reaction.Coherent.Motion.stationary", 26),
+    ("Reaction.Coherent.Motion.chart", 4),
+    ("Reaction.Coherent.Motion.point", 13),
+    ("Reaction.Coherent.Motion.fixed", 14),
+    ("Reaction.Kick.recoil", 6),
+    ("Reaction.Kick.invisible", 11),
+    ("Reaction.Kick.complete", 26),
+    ("Reaction.Kick.measured", 26),
+    ("Reaction.Kick.first_price", 5),
+    ("Reaction.Kick.source_to_geometry", 6),
+    ("Reaction.Copies.exact_loss", 13),
+    ("Reaction.Copies.Instrument.limit", 24),
+    ("Reaction.Copies.realized", 22),
+    ("Reaction.Copies.density_bound", 25),
+    ("Reaction.Copies.obstruction", 17),
+    ("Reaction.Material.interior", 17),
+    ("Reaction.Material.binding", 9),
+    ("Reaction.Material.measured", 26),
+    ("Reaction.Material.material", 7),
+    ("Reaction.Cloud.field", 16),
+    ("Reaction.Cloud.finite", 26),
+    ("Reaction.Cloud.conservation", 4),
+    ("Reaction.Cloud.nontrivial", 5),
+    ("Reaction.Cloud.unbounded", 3),
+    ("Reaction.Cloud.internal", 26),
+    ("Reaction.Cloud.external", 26),
+    ("Reaction.Cloud.separation", 19),
+    ("Reaction.Tail.Profile.active", 20),
+    ("Reaction.Tail.Profile.match_source", 12),
+    ("Reaction.Tail.extended", 11),
+    ("Reaction.Tail.Profile.read", 26),
+    ("Reaction.Tail.Profile.spacings", 12),
+    ("Reaction.Tail.Profile.weighted", 26),
+    ("Reaction.Tail.Profile.iff_weighted", 26),
+    ("Reaction.Tail.Profile.raw", 26),
+    ("Reaction.Tail.comparison", 26),
+    ("Reaction.Support.source", 26),
+    ("Reaction.Support.string", 26),
+    ("Reaction.Support.cancel", 26),
+    ("Reaction.Support.whole", 26),
+    ("Reaction.Support.balanced", 26),
+    ("Reaction.Support.cannot_extend", 26),
+    ("Reaction.Spectrum.Path.same", 26),
+    ("Reaction.Spectrum.Path.recover", 26),
+    ("Reaction.Spectrum.Path.transport", 26),
+    ("Reaction.Spectrum.Path.comparison", 6),
+    ("Reaction.Spectrum.Path.ratio", 26),
+    ("Reaction.Spectrum.Path.rigid", 26),
+    ("Reaction.Spectrum.Path.power", 26),
+    ("Reaction.Spectrum.Path.einstein", 26),
+    ("Reaction.Spectrum.smooth_speed", 2),
+    ("Reaction.Spectrum.pressure", 12),
+    ("Reaction.Spectrum.Radius.exist", 5),
+    ("Reaction.Spectrum.Radius.unique", 6),
+    ("Reaction.Spectrum.Radius.smooth", 3),
+    ("Reaction.Spectrum.Radius.paired", 15),
+    ("Reaction.Spectrum.Radius.measured", 26),
+    ("Reaction.Spectrum.Radius.agreement", 14),
+    ("Reaction.Spectrum.Radius.smooth_test", 15),
+    ("Reaction.Spectrum.Radius.equal_jets", 18),
+    ("Reaction.Spectrum.full", 16),
+    ("Reaction.Spectrum.available", 12),
+    ("Reaction.Spectrum.Radius.all_scores", 19),
+    ("Reaction.Spectrum.Radius.equality", 22),
+    ("Reaction.Spectrum.Radius.distinct", 26),
+    ("Reaction.Spectrum.remove_spin", 2),
+    ("Reaction.Spectrum.threshold_noise", 3),
+    ("Reaction.Spectrum.loss", 7),
+    ("Reaction.Spectrum.Radius.energy_gap", 26),
+    ("Reaction.Spectrum.Radius.contrasts", 26),
+    ("Reaction.Spectrum.Radius.no_future_reader", 26),
+    ("Reaction.Spectrum.Radius.coefficient_fails", 26),
+    ("Reaction.Spectrum.Radius.coupled", 26),
+    ("Reaction.Spectrum.Radius.levels", 26),
+    ("Reaction.Spectrum.Radius.deterministic", 25),
+    ("Reaction.Spectrum.Radius.counterexample", 26),
 )
 BLOB = f"https://github.com/beiyu252/papers/blob/{PROOF_REVISION}/symmetry-order/verification/"
 INDEX_LINK = re.compile(
@@ -347,7 +534,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 587)]
+TAGS = [str(i) for i in range(1, 709)]
 FIGURES = (
     "split",
     "threshold",
@@ -386,6 +573,15 @@ FIGURES = (
     "intrinsic-caps",
     "intrinsic-probes",
     "intrinsic-dust",
+    "reaction-balances",
+    "reaction-twins",
+    "reaction-events",
+    "reaction-delayed",
+    "reaction-sphere",
+    "reaction-pulse",
+    "reaction-quantum",
+    "reaction-tails",
+    "reaction-sector",
 )
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
@@ -429,7 +625,7 @@ CLAIMS = [
     "Theorem 49",
     "Theorem 50",
     "Theorem 51",
-    *(f"Theorem {i}" for i in range(52, 188)),
+    *(f"Theorem {i}" for i in range(52, 245)),
 ]
 
 
@@ -477,7 +673,7 @@ def index_rows(text: str) -> list[tuple[str, list[tuple[str, str, str]]]]:
 def paired_index(zh: str, en: str) -> tuple[int, set[str]]:
     """Chinese links are checked against kernel-replayed owners by check_lean.py."""
     a, b = index_rows(zh), index_rows(en)
-    if len(a) != 1744 or len(b) != len(a):
+    if len(a) != 2219 or len(b) != len(a):
         raise ValueError("Incomplete bilingual proof index")
     targets = set()
     for (key, left), (tag, right) in zip(a, b):
@@ -546,7 +742,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         raise ValueError(f"{source} unpinned or misdirected dependency paths")
     # Each new appendix pointer also prints a count next to the theorem.
     for (theorem, size), url in zip(TRACE_ROOTS, expected):
-        if theorem.startswith(("Directional.", "Kasner.", "Intrinsic.")):
+        if theorem.startswith(("Directional.", "Kasner.", "Intrinsic.", "Reaction.")):
             labels = (f"{size} 条路径", f"{size} paths")
             if source == "Markdown":
                 anchored = any(f"[{s}]({url})" in article for s in labels)
@@ -564,6 +760,7 @@ def check_run_links(article: str, trace: str, source: str) -> None:
         "DIRECTIONAL.txt",
         "KASNER.txt",
         "INTRINSIC.txt",
+        "REACTION.txt",
         "TESTS.txt",
     ):
         if archive + name not in article:
@@ -604,6 +801,21 @@ def check_run_links(article: str, trace: str, source: str) -> None:
             )
     if article.count(laboratory + "LABORATORY.") != 2:
         raise ValueError(f"{source} unexpected laboratory guide")
+    channel = f"{root}{CHANNEL_REVISION}/symmetry-order/verification/"
+    suffix = "" if "多分支推广" in article else ".en"
+    for name in (
+        "ClosedChannel.lean",
+        "CHANNEL.txt",
+        "channel.html",
+        f"CHANNEL{suffix}.md",
+        f"CHANNEL{suffix}.pdf",
+    ):
+        if article.count(channel + name) != 1:
+            raise ValueError(
+                f"{source} missing or duplicated channel supplement {name}"
+            )
+    if article.count(channel) != 5:
+        raise ValueError(f"{source} unexpected channel link")
     if BLOB + "Applications.lean" not in article:
         raise ValueError(f"{source} missing archived external examples")
 
@@ -1197,6 +1409,128 @@ fc6a3daec447dc34414425a463e36f4cfa2bbe78ebf003ef6be0d2cdc33ff1d7
 3c45cc747bdd604a0c495ffd7fadbe18ea22ad1410159a0b119747654d34662b
 b32a2599a472384e7bf610fd4500432e3206eb697f39125db84a80196cc1a663
 8fcfde6d12556bff499fa86d0dcb08259223dc1ae370548148676a76b7509d73
+b63aadb0cee7cf55b6f48a17751daa470cbbf277c4d46361f7627feb16962b8a
+a49cada4c431da91a988ee576f5f561af6af265904add5f550038510e6fe72dc
+6ca0305e28268c0cbc8322e38518d4dfea581b38e62aa44ca01c3a588d5e8a76
+ed07f86d5d7781fdf60b9dec7153f66bbde1ab8850207b6d2d0d688a08ba979a
+844f21c5dd339c6675dab5eb500bc3718f38495ff82626d2eefc2a4d1c77ebe8
+1e5898041f71212990d18e65f2f98d3c61404c2ad3308ae21f6fe3f06f09e005
+0af6dad9a232b016ed860a062ce479eab217170a5e79ff5b6aae70d32687f5d9
+f53764fee957ee54a221ded8a5f07bc74600ab07a21fa06ddb292646af217b62
+f382297e0bce4a56ccd6590ec8793bbb3ef4bc642bf5c3e2b88681994429eb4a
+49c66cfabf840d34ec8f3572195b1d0f097efc03f34da0c4e624676a161ce8e9
+76a03a35d9dea2ed00361bc2c3fa5dd3c5b226dfab817c7f1e162cd6a3796246
+e44e4126f157b4098a898fefb75af534f9ab5e61ec25ef64fda077605bd02510
+89d34f25f4dfffce4aa45e6dc6327b464da0c609982a5d0b0008df0443e7ece8
+734c9bb9205490d529af8a358210a63ed781b06a2108866674f67002832af03a
+9715f6ef4aae78aa6a98bc34240652e41336081760de787631e152709f5bae94
+8dbe76012c8ab81e900299f915e9f3caa7968f68d902476b7f7830682c28b0b2
+d3727dc5ccfa58612fdb02a0d62c26227bd3b8380f9ab20cd6ff227d82d73fed
+63124411d6b7988a4c88709d75c3abc1a84d6625a770c312b4f4abcc8df8aa30
+6606d501c18970778a67b5642f88c69ebcb9b349bcdc6878234f8460e8e15c97
+29bf702d3f7aa1fc83ae58c50de350bbb82cd90f675951734b16336384f89aec
+6141e223c8c1b7766476c1965ff9e8c8f0ceab90dcc408ece1cfa32e62e4aa69
+0ee893d0d4c2a49857f2504a2872a180374947cfcd889e22897654989a953015
+60dad76a6061ea160a35377e046fd1dc2210a7dd6777f51d5353312652e60ac5
+ab2af041baab85c4c0a415d172bb6772d6011314ddd22e4ee3690a9a7c21b11b
+5afa5d6c47542f2ecd84768d61d5ffd6eabd845299b591d82f1b6e018188350c
+0940d62be1eb5c0130d880828af1209f4a56833627795ae54c58c019af519da8
+9febc9249c5545f76eb804d8404ada5622013c6c6080c0488ea4347f75117ee4
+d31a615fe4cd6c7fd7648c05b2d6f747a34f1c516ae769b99796f0498c61200f
+2bcdf15da2f78a5824f98c9309f6d883aba8196896e918c7876b55e7122fc8e1
+de613b27e48fdc8259b5b62c9dc45d4f866605e7f179fb3e9feca48800051a5e
+42b781d5f3b5ed6bea7fdd84f4652d41ed83b2d5fa3138bee9f021d554a392a9
+97a24f52834f5da92bad082170608dd77ca505d8cd56b4b2490d1ecc08ba758f
+32ad75d7c2d08a04d99e184e4bc08c4e641df257fe4c77cf367ed0a82083fd97
+7d6b330a71ce28d3d399e5315de0f89a8464e1b24ec15b51baae3ea4e94202f5
+e488eccec6b42087f799988df4cb685a11d1f461cf930ff79f981a3390ccb295
+c81c58d1905284aa4f79c3c37cc6be77bcd2e9a1abd522dc36145eb2cb76c69c
+cc9e428598563a73086d767afed8d163c1ff21e86dc2c06bbdeacc1e1bc2822e
+52dfaf4f05a825c43590cf5077170edc4dedd726b03c39b49c42433e62b9a96d
+afbd18cf4845206c9ceb13576f18d1e1df97c8b28dbb3507d6aa366e8029da7e
+7d47b0aac570c38718f5bc40328fbb77c8a9f2e524ebbe0a502ac016654104a1
+1f67a2a78f124a6c44755ad9fdb4ed9c1338f2744704fc0dade9c4635fc0be65
+8448f7d27758deb221d8a808185fb2d610076b4ec617901e3b3cc9d27be7e6df
+ac691af907f9463ec0d89feb0784778a7a8bf1485c6c0c6dddf3d559b60eaa11
+40573e9730165ff3051a3f65bee2dfaa7a0c7f0973cc0127dfed3c99cd11733f
+62ef17071010e425b1109a8a70f915cb2bb815e121bddc64bdf413a5d1b8a585
+6e8b7a2e327bc559cd18f88b8fe15e70c23a1f6abfc4627f6d37d4e8a0f225f8
+2de20c4e693a891661fb118ac3ca14250b4e2308300336cd14a688ff12c6438a
+4dbe9b3cca9d6d1f0ebb201e4ea62f2471e5358f9dbaced5f6e116391a1a537c
+e1597dda9e7e1e44c98180955fb307426dfdf22b4975e455b8dac249edec8b50
+29edcacf2b80f611d65ab9430a9b40cdf16a22d3dad5611dbcbf3614e6ba07c5
+74f4e237d39b8ee859b380b47c7301cec20a7c22c3e39c23b6ebed13052ae554
+6eeef7abbb8806f00f890a2c7341f84ceac9296d33ca88bf45f1e068770ea775
+adda015e299e180a63fe468defe371685ad8433da998e64b909eb8eb2d36d63a
+baf4bfae05b146bef7a9a29924f51ab346657f39005c526bc1a177c67f1cc723
+33230d3dd2cfaf87b15d2618f54f964e70b1beb45fe200bf8bde3651d5411045
+cbf78594f8ce725ceeeb123d84e17bf9a75ca59ade5f6699ac52a00a4cbee610
+5e3a6dfb7e10037b77e84822dab8cb67345bf46cc75cc5b3c5b83b2ded871d86
+2929db5dd39b7f65ed8b3d83ac48806cff6f2c09b7590f196610584376713913
+1c310e4ff056999bec22161cb9cf47e85167d0b95ba4eefc00a1af9a9380f49f
+75ac383ca2024f355da8a3f9f4079cc33d4339fbd77f9b915edfc8844eb3ab69
+ce4c8ff6cdcc8b8cd51be0a67ae13a01c450f91b8b6020be2884bf5f3217700e
+0b729ed176d6877c19cf8e3b1e613e14771c7278a1568e598c54e7f5724c89da
+c20f5e08ee62031a2c8f9a80dff5ef69fd83a3d1a222afbb6dcfe7620eff16fd
+e9277129502e1f0a39cb0043627824cfd755ad386e04e7e321cb1d76621cbe9d
+1c0202a7f34d792612e8022a142bb11ee4e0ad2ddb2ae0d45ed7e209e4b56543
+01672ec37139611b7456e3b5372168203551f1bc47bfec55eaec8fb200c2bc1e
+7f5152aac787db2082d4e0bba925b621e28692978e5f205ef90d9f808747c649
+739356bbe44f7c1928d20dae3fb924d4bbff35c4df45e8f085c01e5c64694bcf
+19a6933daf207b16c1bd9f54d277b6b9b762ffad39ed4f0cf418a106a14ce68a
+3f436b7d5494e47abc63ee8cac31aca741b026b7375d46a71a4deb80f16801a9
+7b1a716abbcbf9a19e804cf9cc64b70c101aafecf8db5ead888e96ef7a37071c
+3de75b16f2da52e1420f9fd3ff1ff1b42d707e8dc916b766c34c24a005a4ef63
+befd3aa70be7e6066e8fc2cc7cc9427b870766f5c099ea72beabf8f83e8384b8
+eaeddd4102de908fac075e2b1e83f9aced1ab8568f4fe90e844dc2e26f31437d
+c5109234941d6e898043d32e666b4b75bd5777b0bfe478c1fc701ab9dd8e0683
+9a1ffcd1de0015ffe9f3318bca229cf8c400b67ac3149b22990ac3771e03c587
+d0fedb546a4353c7b91afb67dad0fbcf916149b0e9955df60c490a1e471b1128
+e8f3fe31789ddf1c4e3af6e9252d0efaf6419ab330479c482345b50bcc592606
+766c2e0e5c3e10066887e1505b3109c9295669fed9bf82eb127489c5738092dc
+60c43762e496e824c0ea2a72f63566824ad924e634dfeb9f3faa41e686270e34
+7d95939bfc9cc6beffde3b13a177bc1c32840ad913ffafeded015c9170fe3f25
+296918e7a1e5e4fd98499758bcf2c25d7d876ad2cfc9b66614df1fbfaab381ed
+ad81c4511f3b065542faf20dfa95d947de5e16f2c3080547efe49a9e1eea6eb1
+f1ef1b69eb35d7ddbe0f6a2d013632b3385b400b2da6d945bbaa2881a4fe0e9b
+cdde59d4a247ef65d6fdcc515791c28ef7e17034d0911c3f3f22433fff987a99
+28b31ab379ac631d6174d7d28c8fc80ae853cdceaf04825f9ddfff341e24b441
+fa7f78027aff703763db9466160cca6e4bacc7023efb44a9ae9732110820ee72
+63ae6dcd023b3949544706e22eebb27302543ab5154992dd6bf1f35d1d857651
+3f68e1b22fa5c3e41cb92ecaac54677b1327cc8517e0fa0cb321b9229adc2fc2
+261b32b2933ae841d1632726bbae8fccb5dfca5d41579ef2a087dd27d2228e23
+c44b2ea8a8d8df219eddeb6c7b66c2d2293034a6ab77cee6803b1f12e6c4ce70
+058b9f017cbd297a8bf7353f99af9a0e0bd6d56ff47f2371be1333ad31921cfb
+31d0687d1f42078f1c21dcfad9b9fae70bb0ae4961430d7b0c174633116e8cfe
+6f54c09d869ac4e2a2640311a098e758dab2d6a8b34ab429bf8f13ad8829d1b3
+11913053a6757ac7a699fa8d318b25f665f94c1b8c2c6340553161ec37d99904
+cf350e8f413805a74e98bab26cf16005abedfb308060db57f590b5943877d5f2
+99d4d12b10b77ddb509aa282c60ca2a9f6b6379164c77480de56c9a88341eedb
+76fd12bf6b21248cd2d80f3b6be1391483130040ad9e1f597afeb5d72c1327c1
+7de5aa9c94068ca020cf2702434f160ba9f02707ec01c4169b087139e074d503
+a153e02d62fab1d8d97021f66cffa2fdca71447d78c9a2b23b371b194c9d8bb9
+c0136bc40e3f3e94c2101768ea3362f93104a9720d7d504ed3c152483dcbc9a5
+9dedb6b6c7e2bb2bd95b467c51404886d91398ccc21cfd0f4a3eb331e2330698
+29205f0c9e2e33b00dc326cdff263ebcba9c2de1ded17fa005327065d1c257d9
+a83410fb6882bc355355380cbc23477f9dd4247b86a50f09f8c96334705d3a06
+58599b49a5f47666026a7e5e5b26d3115ffabe57227eec9e257b2f2180583eba
+66416b0fd192515f6c63de74a8692dd8647703a182817b8e930b43ee7636e54e
+0c0aa72db52b42d53ee918e2ba847d4183f819dcf3d9d201813975e8b384636a
+de486dcb2584b362e613a14fca86bc5a292d26b270adfb9eac38140d9f51c0dd
+b93e26f44635015d8a99a67852b33f4808387dc2ab8332be42ef1993b0be30cc
+851bbef12705823dc4f07eb681227ebc28e716a897e5a96fc02cd10b2f085c82
+590c9bf22fbd798be3c05258f6062d7e1754de443ee1093a1912b6311476d677
+487b7cae7ecc62a3149068392f4803617526b625f876060940334f5b2b529a1f
+b65cf8783fba63a327b7bead9d9ae6f258983b3879b64a4428afb2780819878f
+000437bc82d823a501d417feb140976417b30b8c396dba81ea397058de436f24
+cb425722c977e1c85658e4aaaaa843bcd3d519deac78295f0e8269193705a6ec
+7a4265d57b11a39a6293ccfca283d568fd54bddf5fffa7746b3b3ff07ecc4a8e
+cf3907c7ee28516ca10cdaa28574efe807bee72a1c8bc18252fa143d00db8e4a
+bdb99a46082c9fb6c165303d91183aaf673f8047b901f681b4d14d83961727f8
+dfb41f5ad633b420141558ed159427d49ce6a7e61beba345628f981659320edf
+97d8ec3f65bbe4ff6f873d62e0e6e0e76db07eeb7776c058b29604d3a796dbe4
+ce922da26532421c1f62787aa4ecce0b0c810eb755e9ce44344de053ad9c50e6
+7d1871fa91c9ce9aba4ae49189993b1decb2e1633298db2ccf603b828d1f2e4c
 """.splitlines()
 
 
@@ -1386,6 +1720,50 @@ EXTRACTS = (
     ("Intrinsic/DustSpace", 71, 71),
     ("Intrinsic/DustEvery", 35, 40),
     ("Intrinsic/DustEvery", 51, 58),
+    ("Reaction/Contrast", 40, 45),
+    ("Reaction/Rate", 51, 55),
+    ("Reaction/Gains", 64, 68),
+    ("Reaction/Five", 59, 65),
+    ("Reaction/Bridge", 21, 25),
+    ("Reaction/Flow", 44, 50),
+    ("Reaction/Constraint", 26, 34),
+    ("Reaction/Vision", 75, 81),
+    ("Reaction/Pipeline", 44, 52),
+    ("Reaction/Rank", 49, 57),
+    ("Reaction/Anisotropy", 36, 44),
+    ("Reaction/Power", 41, 45),
+    ("Reaction/Preparation", 77, 82),
+    ("Reaction/Torque", 64, 68),
+    ("Reaction/Obstruction", 29, 33),
+    ("Reaction/Universe", 44, 48),
+    ("Reaction/Pointwise", 59, 65),
+    ("Reaction/Orbit", 71, 73),
+    ("Reaction/Closure", 37, 40),
+    ("Reaction/Closure", 79, 82),
+    ("Reaction/PulseTensor", 62, 70),
+    ("Reaction/Rigid", 39, 44),
+    ("Reaction/Correlated", 34, 38),
+    ("Reaction/Transfer", 32, 36),
+    ("Reaction/Defect", 42, 49),
+    ("Reaction/Backwards", 71, 75),
+    ("Reaction/Unbroken", 44, 52),
+    ("Reaction/Bell", 70, 77),
+    ("Reaction/Projective", 52, 57),
+    ("Reaction/Star", 71, 79),
+    ("Reaction/MassSource", 65, 70),
+    ("Reaction/CloudLaw", 46, 50),
+    ("Reaction/NoEdge", 63, 70),
+    ("Reaction/TailTest", 38, 46),
+    ("Reaction/Supports", 65, 70),
+    ("Reaction/Replication", 42, 50),
+    ("Reaction/SpectrumLaw", 33, 36),
+    ("Reaction/SpectrumLaw", 58, 66),
+    ("Reaction/RegularMotion", 31, 37),
+    ("Reaction/EqualJets", 54, 60),
+    ("Reaction/Threshold", 32, 39),
+    ("Reaction/Sensitivity", 41, 49),
+    ("Reaction/Signals", 26, 30),
+    ("Reaction/RegularPair", 48, 56),
 )
 
 
@@ -1434,7 +1812,7 @@ def printed_counts(text: str) -> list[list[int]]:
         for cell in cells
     ]
     counts = [v for v in rows if v]
-    if [len(items) for items in counts] != [3, 3, 3, 4, 16]:
+    if [len(items) for items in counts] != [3, 3, 3, 4, 18]:
         raise ValueError("Malformed verification counts in Appendix C")
     return counts
 
@@ -1519,7 +1897,7 @@ def check_rates(article: str) -> None:
     """Check high-impact transcriptions even when both editions share a typo.
 
     The comparisons bind selected earlier formulas and every equation from
-    (169) through (586) to this edition. Lean handles
+    (169) through (708) to this edition. Lean handles
     the implications. Recompute the two visit gaps here using rational arithmetic.
     """
     from fractions import Fraction
@@ -2030,6 +2408,128 @@ def check_rates(article: str) -> None:
         584: r"h=-u/2,\qquadS=\frac{i}{1+9u^4/5},\qquadO=i-S.",
         585: r"\frac{O(t,\xi)}{S(t,\xi)}=\frac{36}{5R(t,\xi)^6}\left(\frac{1024}{30375}\right)^2.",
         586: r"\int_0^1J\,d\xi=\int_0^13y^2J(t,y^3)\,dy=\left.\frac{R(\partial_tR)^2}{2}\right|_{\xi=2}.",
+        587: r"\rho_r=\tfrac12(1+r\cdot\sigma),\quad|r|\le1,\quadM=a\,1+w\cdot\sigma,\quad\langleM\rangle_r=a+w\cdotr.",
+        588: r"2I=\max_{a,w}\{2w\cdotd-a^2-|w|^2-2a\,w\cdotm\}=|d|^2+\frac{(m\cdotd)^2}{1-|m|^2}.",
+        589: r"\dotr=2k\timesr,\qquad\dots=2l\timess,\qquad(r\cdots)^{\displaystyle\cdot}=2(k-l)\cdot(r\timess).",
+        590: r"I=\tfrac14(1-r\cdots),\qquad\dotI=-\tfrac12(k-l)\cdot(r\timess).",
+        591: r"B=C+\operatorname{cof}H,\qquadm_B=\operatorname{tr}B,\qquadv_B=\tfrac65\|B-m_B1/3\|_F^2.",
+        592: r"D=(m_B+\alpha)^2+v_B+\ell^2\big[(\langleT\rangle-b)^2+\operatorname{Var}T\big].",
+        593: r"S=\fracI{1+D},\qquadO=\frac{DI}{1+D},\qquadS+O=I.",
+        594: r"(\alpha,\ell,b)=(0,1,0),\(1,1,0),\(-1,1,0),\(0,2,0),\(0,1,1).",
+        595: r"I=\frac2{1/S_++1/S_--2/S_0},\qquadD_j=I/S_j-1.",
+        596: r"\begin{aligned}m_B&=(D_+-D_-)/4,&\langleT^2\rangle&=(D_2-D_0)/3,\\\langleT\rangle&=(1+D_0-D_b)/2,&v_B&=D_0-\langleT^2\rangle-m_B^2.\end{aligned}",
+        597: r"K_\alpha=\tfrac13\left(\frac4{S(\alpha,1,b)}-\frac1{S(\alpha,2,b)}\right),\qquadW=\max(K_\kappa,K_{-\kappa}).",
+        598: r"1+(\kappa+\gammae)^2=iW\quad\Longleftrightarrow\quadi=I.",
+        599: r"e_\kappa=\frac{\sqrt{iW-1}-\kappa}{\gamma}=\frac{\sqrt{(\kappa+|m_B|)^2+v_B}-\kappa}{\gamma}.",
+        600: r"E_\kappa=\int_\Sigmae_\kappa\,dV\\in[0,\infty].",
+        601: r"\dotx=F(x)+u,\qquadu(t)=0,\quadt\inJ.",
+        602: r"\begin{aligned}ds^2&=-dt^2+\sum_ia_i^2\,dx_i^2,\quadY_i=1/a_i,\quadn=\prod_iY_i=1/V,\\K&=A_0+\sum_iY_iA_i=K_0\,1+k\cdot\sigma,\qquadU=\langleK\rangle_r.\end{aligned}",
+        603: r"\rho=nU,\qquadp_i=-n\,\partial_{\loga_i}U\rvert_r=nY_i\langleA_i\rangle_r,\qquadT=nY_1A_1.",
+        604: r"\begin{aligned}\dotY_i&=-h_iY_i,\quad\dotr=2k\timesr,\quadQ(t_0)=\rho(t_0),\\\doth_i&=-\thetah_i+p_i+\tfrac12(\rho-\textstyle\sum_jp_j).\end{aligned}",
+        605: r"\dotU=-V\sum_ih_ip_i,\qquad\dot\rho=-\theta\rho-h\cdotp,\qquad(Q-\rho)^{\displaystyle\cdot}=-2\theta(Q-\rho).",
+        606: r"p_i=-(\doth_j+\doth_k+h_j^2+h_k^2+h_jh_k),\quadq_i=\frac{p_i}{nY_i},\quad\mathcal{J}=(Y,h,\doth,\dotq).",
+        607: r"A=Q/n-K_0=k\cdotr,\quadB=w\cdotq-A_w^0=u\cdotr,\quadC=w\cdot\dotq=2(u\timesk)\cdotr.",
+        608: r"r=\frac{(|u|^2A-k\cdotu\,B)k+(|k|^2B-k\cdotu\,A)u+(C/2)u\timesk}{|u\timesk|^2}.",
+        609: r"(\exists\,i,\v_i\timesk\ne0)\quad\lor\quad\det(v_1,v_2,v_3)\ne0.",
+        610: r"r_\pm=\pmr,\qquadh=(1,nK_0,0),\qquadQ=\rho=nK_0.",
+        611: r"|u\timesk|^2=g^2,\qquadA_\pm=B_\pm=0,\qquadC_\pm=\mp2g.",
+        612: r"I((\mathcal{J}_t)_*\mu,(\mathcal{J}_t)_*\eta)=I(\mu,\eta),\qquadI(\mu,\eta)>0\\Longleftrightarrow\\mu\ne\eta.",
+        613: r"A_0=0,\(A_1,A_2,A_3)=(1+X,1+Y,1),\quadh=(0,1,3),\quadr_\pm=(0,0,\pm1).",
+        614: r"p=(1,1,1),\quad\doth=(1,-3,-11),\quad\operatorname{Var}T=1,\quad\dotq_\pm=\pm(2,-2,0).",
+        615: r"b=(h_2h_3,h_3h_1,h_1h_2),\quadQ=\sumb_i,\quadv_B=\tfrac65(|b|^2-Q^2/3),\quadV=\proda_i.",
+        616: r"E_\kappa=\fracV\gamma(\sqrt{iW-1}-\kappa)=\fracV\gamma\left(\sqrt{(\kappa+|Q|)^2+v_B}-\kappa\right).",
+        617: r"E_\kappa\ge|U|,\qquad(E_\kappa-|U|)(E_\kappa+|U|+2\kappaV)=V^2v_B.",
+        618: r"I_s=I_t=\tfrac12(r_1^2+r_2^2),\qquadr_3(t)=\epsilon\sqrt{\nu-2I_s}.",
+        619: r"U(t)=K_0(Y(t))+k_3(Y(t))\,\epsilon\sqrt{\nu-2I_s},\qquadQ(t)=U(t)/V(t).",
+        620: r"\begin{aligned}\dotQ&=-\thetaQ-h\cdotp,\qquad\dotb_i=\doth_jh_k+h_j\doth_k,\\\dotv_B&=\tfrac{12}5(b\cdot\dotb-Q\dotQ/3).\end{aligned}",
+        621: r"\dotE_\kappa=\thetaE_\kappa+\fracV\gamma\,\frac{2(\kappa+Q)\dotQ+\dotv_B}{2\sqrt{(\kappa+Q)^2+v_B}}.",
+        622: r"r_\pm=\pm(d,-d,z),\qquad2d^2+z^2=1,\qquad\tfrac12(\rho_++\rho_-)=\tfrac12\,1.",
+        623: r"\begin{aligned}\doth&=(1+d,-3-d,-11),\quad\dotQ=-16+d,\quad\dotv_B=-528/5-24d,\\E_0(0)&=9/\sqrt5,\qquad\dotE_0(0)=-(4+d)\sqrt5.\end{aligned}",
+        624: r"Z_t=\left(\frac{E_0(t)-9/\sqrt5}{t}+4\sqrt5\right)^2,\qquad\mathcal{A}_t=\{Z_t>1\}.",
+        625: r"T=V(\phi)(\tfrac34\,1+\tfrac12Z),\quadK=a^3T,\quadL(r)=\tfrac34+\tfrac12r_3,\quad\langleT\rangle=L(r)V.",
+        626: r"\begin{aligned}\rho&=y^2/2+LV,\quadp=y^2/2-LV,\quad3h^2=\rho,\quad2\doth=-3h^2-p,\\\dota&=ha,\quad\doty=-3hy-LV'(\phi),\quad\dotr=a^3V\,e_3\timesr.\end{aligned}",
+        627: r"\partial_t\langleT\rangle=LV'y,\qquad\partial_t(y^2/2)=-3hy^2-LV'y,\qquad\dot\rho=-3h(\rho+p).",
+        628: r"f=-6-(2xL_2+2xL_1+x^2)/8,\qquadV=3f^2-L_2^2/2\ge36.",
+        629: r"\begin{aligned}\phi_b(t)&=\begin{cases}0&t\leb,\\\exp(-1/(t-b))&t>b,\end{cases}\qquadh_b=f(\phi_b),\quada_b=\exp\int_0^th_b\,dt,\\\Theta_b&=\int_0^ta_b^3V(\phi_b)\,dt,\qquadr_b=(\tfrac{\sqrt3}2\cos\Theta_b,\tfrac{\sqrt3}2\sin\Theta_b,\tfrac12).\end{aligned}",
+        630: r"\langleT\rangle=V\ge36,\qquad\operatorname{Var}T=3V^2/16,\qquad|\dotr|=\sqrt3\,a_b^3V/2>0.",
+        631: r"R_b(s)=R_c(s)\quad(s\leb),\qquad3h_b(c)^2>3h_c(c)^2.",
+        632: r"F_s(R_b(s),R_c(s))=0<F_c(R_b(c),R_c(c))\qquad(s\leb).",
+        633: r"(S+O)_s=0,\qquad(S+O)_c=\tfrac12.",
+        634: r"\begin{aligned}ds^2&=-dt^2+a^2d\Omega_3^2,\quadK=V_*a(3\,1+Z),\\T&=K/(V_*a^3),\qquad\rho=(3+r_3)/a^2.\end{aligned}",
+        635: r"\dota=v,\qquad\dotr=2V_*a\,e_3\timesr,\qquad\frac{3(1+v^2)}{a^2}=\langleT\rangle.",
+        636: r"I_s=I_t=\tfrac12(r_1^2+r_2^2),\quad\nu_s=\nu_t,\qquad\nu_s-2I_s=r_3(t)^2.",
+        637: r"r_3(t)=\sqrt{\nu_s-2I_s}=3v(t)^2,\qquada(t)^4\operatorname{Var}T(t)=1-\nu_s+2I_s.",
+        638: r"\begin{aligned}E_\kappa(t)&=V_*a(t)\big(3+\sqrt{\nu_s-2I_s}\big)\\&=3V_*a(t)(1+v(t)^2)=\langleK(a(t))\rangle_{r(t)}.\end{aligned}",
+        639: r"\frac{E_\kappa(t)}{E_\kappa(s)}=\frac{a(t)}{a(s)},\qquada\\text{constant}\\Longrightarrow\E_\kappa=6\pi^2a.",
+        640: r"I=\tfrac12\left[\nu-\left(\frac{E_\kappa}{V_*a}-3\right)^2\right],\qquad\frac{E_\kappa}{V_*a}-3\ge0.",
+        641: r"(v,r)=(1/4,(1/2,0,3/16)),\qquad(1/2,(1/2,0,3/4)).",
+        642: r"a=A+vt,\qquad\ddota=0,\qquad\mathcal{G}_{ii}=-\frac{1+v^2+2a\ddota}{a^2}=-\rho/3=p.",
+        643: r"\dotV=3V_*a^2v,\qquad\dotE_\kappa=-p\dotV.",
+        644: r"\Theta=V_*(2At+vt^2),\qquadr=(u\cos\Theta,u\sin\Theta,3v^2),\qquadI_{\mathrm{mirror}}=u^2/2.",
+        645: r"I_{\mathrm{loc}}(t)=\tfrac14\left(1-\tfrac{\sqrt7}4\cos(V_*t^2/2)\right),\qquadt_*=\sqrt{2\pi/V_*}.",
+        646: r"\begin{aligned}K_{\mathrm{at}}&=\mu(2\,1+Z),\qquadr=(u\cos2\mu\tau,u\sin2\mu\tau,z),\\U_{\mathrm{at}}&=\langleK_{\mathrm{at}}\rangle-p(w-1/n),\qquad\rho=n\mu(2+z).\end{aligned}",
+        647: r"\begin{aligned}ds^2&=-N^2dt^2+a^2(d\chi^2+\sin^2\chi\,d\Omega_2^2),\\N&=1+\tfrac12\sint\cos\chi,\qquad\tau=t+\tfrac12(1-\cost)\cos\chi.\end{aligned}",
+        648: r"\frac{d\psi}{d\tau}=\tfrac32(1+p/\rho),\qquadp/\rho=-1+\frac{2}{3(1+\lambda\sin\psi/2)}.",
+        649: r"\mathcal{G}=\operatorname{diag}(3/a^2,p,p,p),\qquadp=-3/a^2+2/(a^2N),\qquadN(\rho+p)=2/a^2.",
+        650: r"\mathcal{R}=\frac{12}{a^2}-\frac6{a^2N},\qquad\frac{d\mathcal{R}}{ds}\rvert_0=\frac{3}{2a^2}\,\frac{dt}{ds}\rvert_0\ne0.",
+        651: r"S(0)=2/65,\quadS(\pi/2)=50/1481,\qquadS+O=1/2,\quadE_\kappa=6\pi^2.",
+        652: r"E_\kappa=V_*a^3\,n\mu\big(2+\epsilon\sqrt{\nu-2I}\big)=6\pi^2a.",
+        653: r"\begin{aligned}D_{\alpha\ell}&=\omega[(X+\alpha1+\ellT)^2]+R\\&=B+\alpha^2+2\alphax+\ell^2F+2\ellJ+2\alpha\ellf,\\B&=\omega(X^2)+R,\quadx=\omega(X),\quadF=\omega(T^2),\quadf=\omega(T),\quadJ=\tfrac12\omega(XT+TX).\end{aligned}",
+        654: r"\begin{aligned}D_{\alpha\ell}&=(x+\alpha+\ellf)^2+\operatorname{Var}X+R+\ell^2\operatorname{Var}T+2\ell(J-xf),\\S&=I/(1+D_{\alpha\ell}),\quadO=ID_{\alpha\ell}/(1+D_{\alpha\ell}).\end{aligned}",
+        655: r"(\alpha,\ell)=(0,1),(0,-1),(0,2),(1,1),(-1,1),(1,-1).",
+        656: r"\begin{aligned}I&=\frac{2}{1/S_4+1/S_5-2/S_1},\qquadJ=(D_1-D_2)/4,\\F&=(2D_3-3D_1+D_2)/6,\quadB=(D_1+D_2)/2-F.\end{aligned}",
+        657: r"x+f=(D_4-D_5)/4,\qquadx-f=(D_6-D_2-1)/2.",
+        658: r"\mathcal{D}(i)=\tfraci8\left(\frac1{S_{++}}-\frac1{S_{-+}}+\frac1{S_{+-}}-\frac1{S_{--}}\right)=\fraciI\,\omega(X).",
+        659: r"\dotU=L(t)U,\quadU(t_0)=1,\quad\partial_\varepsilon[(1+\varepsilonL)^*(1+\varepsilonL)]_{\varepsilon=0}=-\Phi(t).",
+        660: r"L^*+L=0,\qquad\partial_t(U^*U)=0,\qquadU^*U=UU^*=1.",
+        661: r"Y_t=U_tYU_t^*,\quadU_t^*Y_tU_t=Y,\qquadS_t+O_t=I(p,q).",
+        662: r"L_\kappa=\kappa^21+P(B)+2\kappa\sqrt{Q^2},\qquadX=D_V^*\sqrt{L_\kappa}\,D_V-\kappaD_V^*D_V.",
+        663: r"E_\kappa(t)=\int\frac{\omega(X_t)}{\gamma}\,d\mu.",
+        664: r"\frac{d}{dt}(U^*XU)=U^*(\dotX+[X,L])U.",
+        665: r"\dotX=DX_{(Y,h)}\big((-Y_ih_i)_i,(\doth_i)_i\big).",
+        666: r"U^*Z_gU=Z_dZ_g,\qquadU^*X_dU=X_dX_g.",
+        667: r"|\Phi_\pm\rangle=\tfrac1{\sqrt2}(|00\rangle\pm|11\rangle),\quadD_{0\ell}=(1+\ell)^2,\quadS_{0,-1}=\tfrac12,\quadS_{0,1}=\tfrac1{10}.",
+        668: r"\operatorname{Var}Y\geg^2(1-z^2)/N,\qquad\operatorname{Var}\widehat\rho\ge(1-z^2)/(Na^4).",
+        669: r"\operatorname{Var}Y-\frac{g^2(1-z^2)}N=\mathbbE\left[v_x+\left(f_x-\mathbbEY-gC_x/N\right)^2\right].",
+        670: r"N=(3s-f)/2,\qquadp=\rho(f-s)/(3s-f),\qquad\tau=N(r)t.",
+        671: r"M=\frac{cR^3}{2G}=\frac{4\piR^3}{3}\,n\mu(2+\epsilon\sqrt{\nu-2I}).",
+        672: r"E_{\mathrm{proper}}-M=4\pi\rho\int_0^Rr^2(1/f(r)-1)\,dr\\ge\\frac{3c^2R^5}{20G}>0.",
+        673: r"\begin{aligned}K_{\mathrm{at}}&=\tfrac{2}{3G}(2\,1+Z),\qquadc=\sqrt{2+z},\\r&=(u\cos(4t/(3G)),u\sin(4t/(3G)),z).\end{aligned}",
+        674: r"F(x)=\begin{cases}x-2x^3/3+x^5/5&0\lex\le1,\\8/15&x>1,\end{cases}\qquadR=F(x)(s+x^2)^{2/3},\quadA=\partial_xR.",
+        675: r"\begin{aligned}ds^2&=-dt^2+A^2dx^2+R^2d\Omega_2^2,\qquadn=F^2F'/(4\piAR^2),\\U&=\frac{2}{3(s+x^2)},\qquad\frac{\dotR}R=cU,\qquad\frac{\dotA}A=c(U-3xRU^2/A).\end{aligned}",
+        676: r"M=\frac{1024}{30375G}(2+\epsilon\sqrt{\nu-2I}),\qquadI=u^2/2,\quad\nu=u^2+z^2.",
+        677: r"M=\frac{R^3(cU)^2}{2G}=\frac{R^3}{2G}\sqrt{\tfrac59(iK_0-1)},\qquadR^6v_B=\tfrac{36}5G^2M^2.",
+        678: r"A=F'(s+x^2)^{2/3}+2xRU,\qquadd=\frac{F'(s+x^2)^{2/3}}A\in(0,1),\qquadB=(cU)^2.",
+        679: r"\begin{aligned}m_B&=3Bd,\qquadv_B=\tfrac95B^2(1-d)^2,\\T&=3U^2d(2\,1+Z),\qquad\langleT^2\rangle=9U^4d^2(5+4z).\end{aligned}",
+        680: r"M(x)=\frac{R^3}{2G}\left(\frac{m_B}3+\sqrt{5v_B/9}\right)=\frac{2c^2F^3}{9G},\qquad\partial_tM(x)=0.",
+        681: r"\frac{18}{11}B^2\leD\le21B^2,\qquad\frac{72}{11}G^2M(x)^2\leR^6D\le84G^2M(x)^2.",
+        682: r"M_{\mathrm{total}}<\infty\quad\Longleftrightarrow\quad\sup_{x>0}R^6D<\infty.",
+        683: r"F_1=\frac{x}{\sqrt{1+x^2}},\quadM_1=\frac{2c^2}{9G},\qquadF_2=x,\quadM_2=+\infty.",
+        684: r"U_{\parallel}=4\piL\,\langleT\rangle,\qquadU_{\mathrm{iso}}=4\piLA\,\langleT\rangle.",
+        685: r"\begin{aligned}(\rho,p_1,p_2,p_3)&=(1,-1,0,0),&E_\kappa&=+\infty,\\(\rho,p_1,p_2,p_3)&=(1,-1,-1,-1),&E_\kappa&=0.\end{aligned}",
+        686: r"m_B=1,\quadv_B=4/5,\quad\langleT^2\rangle=5/4,\quadS(0,1,0)=10/81,\quadI=1/2.",
+        687: r"E([0,N))=E(\varnothing)+Nm\leE(\mathbbR)\qquad(N\in\mathbbN).",
+        688: r"E([0,\infty))=m+E([1,\infty))=m+E([0,\infty)).",
+        689: r"K=V_*g(a)B,\qquadT=\frac{g(a)}{a^3}B,\qquadW=-\frac{g'(a)}{3a^2}B.",
+        690: r"\dotr=2V_*g(a)e_3\timesr,\qquad3a(1+v^2)=g(a)(3+r_3).",
+        691: r"\begin{aligned}E_\kappa(t)&=3V_*a(t)(1+v(t)^2)\\&=V_*g(a(t))\big(3+\sqrt{\nu_s-2I_s}\big)=\langleK\rangle_t>0.\end{aligned}",
+        692: r"\frac{E_\kappa(t)}{E_\kappa(s)}=\frac{g(a(t))}{g(a(s))},\qquada(t)=a(s)\\Longrightarrow\E_\kappa(t)=E_\kappa(s).",
+        693: r"\dotE_\kappa=-p\,3V_*a^2v.",
+        694: r"3(1+v^2+2a\dotv)=g'(a)(3+r_3),\qquad-\frac{1+v^2+2a\dotv}{a^2}=p.",
+        695: r"\begin{aligned}b(a)&=\begin{cases}0&a\le1,\\e^{-1/(a-1)}&a>1,\end{cases}\\g_j(a)&=a(1-jb(a)/5),\qquadF_j(a)=\tfrac12\sqrt{1-jb(a)}.\end{aligned}",
+        696: r"0<F_j,\quad0<ag_j'\leg_j\lea,\quad-\rho/3\lep<0,\qquad\rho=\langleT\rangle.",
+        697: r"\begin{aligned}\theta_j(t)&=2V_*\int_0^tg_j(a_j(x))\,dx,\\r_j(t)&=\tfrac14(\sqrt7\cos\theta_j,\sqrt7\sin\theta_j,3).\end{aligned}",
+        698: r"\dota_j=F_j(a_j),\qquad\dotr_j\ne0,\qquad\operatorname{Var}T_j>0,\qquadI_{\mathrm{m}}=7/32.",
+        699: r"R_j=(a_j,\dota_j,\theta_j,r_j,K_j,T_j,W_j).",
+        700: r"\begin{aligned}a_1(t)&=a_0(t)=1+t/2\qquad(t\le0),\\1<a_1(t)&<a_0(t)=1+t/2\qquad(t>0).\end{aligned}",
+        701: r"\begin{aligned}E_j(t)&=\tfrac{15}{4}V_*g_j(a_j(t)),\\E_1(t)&<E_0(t),\qquad\frac{E_1(t)}{a_1(t)}<\frac{E_0(t)}{a_0(t)}\quad(t>0).\end{aligned}",
+        702: r"\omega_{j,r}(X)=\operatorname{tr}(\rho_rX_j),\quadH(a)=(K_0(a),K_1(a)),\quadL=(1,-1).",
+        703: r"I_{\mathrm{full}}=\tfrac12,\qquadE_j(t)=\omega_{j,r_j(t)}(H(a_j(t))).",
+        704: r"a>1\qquad\text{or}\qquadX_0=X_1.",
+        705: r"\begin{aligned}N&=\frac{B^{-1}}{V_*(g_1(a)-g_0(a))},\\X&=\underline{X_0}+(H-\underline{K_0})\,\underline{N(X_1-X_0)}.\end{aligned}",
+        706: r"I_{\mathrm{full}}=\tfrac12,\qquadI_{\mathrm{acc}}=\begin{cases}0&\quadt\le0,\\\tfrac12&\quadt>0,\end{cases}\qquadI_{\mathrm{m}}=\tfrac7{32}.",
+        707: r"x_j=V_*g_j(a),\qquad\Delta=x_0-x_1=V_*ab(a)/5>0.",
+        708: r"2\epsilon<\Delta,\qquad\lim_{a\downarrow1}\Delta^{-1}=+\infty.",
     }
     for n, target in expected.items():
         if (
@@ -2119,6 +2619,94 @@ def intrinsic_values(text: str, log: str) -> None:
         raise ValueError("Wrong intrinsic numerical comparison summary")
 
 
+def reaction_values(text: str, log: str) -> None:
+    """Reconcile both event columns, the threshold and the mass readings."""
+    from decimal import Decimal, localcontext
+
+    def section(num: int) -> str:
+        found = re.findall(
+            rf"^### G\.{num}　.*?(?=^### G\.|^---$|\Z)", text, re.S | re.M
+        )
+        if len(found) != 1:
+            raise ValueError(f"Expected a single section G.{num}")
+        return found[0]
+
+    if (
+        supplement_counts(log) != (37, 481)
+        or log.count("57 numerical comparisons at 75 digits, scaled tolerance 1e-40.")
+        != 1
+    ):
+        raise ValueError("Wrong backreaction run totals")
+
+    signed = re.findall(
+        r"^   (axial[+-]|tilted[+-]) +E ([0-9.]+) +event statistic ([0-9.]+)$",
+        log,
+        re.M,
+    )
+    printed = re.findall(
+        r"^\| ([^|]+?) \| ([0-9]+\.[0-9]{8}) \| ([0-9]+\.[0-9]{8}) \|$",
+        section(20),
+        re.M,
+    )
+    if [k[0] for k in signed] != ["axial+", "axial-", "tilted+", "tilted-"]:
+        raise ValueError("Expected the four branches in the numerical record")
+    if [k[0] for k in printed] not in (
+        ["轴向正", "轴向负", "倾斜正", "倾斜负"],
+        ["Axial +", "Axial −", "Tilted +", "Tilted −"],
+    ):
+        raise ValueError("Missing or reordered measured events")
+
+    with localcontext() as ctx:
+        ctx.prec = 55
+        for (_, e, value), (_, a, b) in zip(signed, printed, strict=True):
+            if f"{Decimal(e):.8f}" != a or f"{Decimal(value):.8f}" != b:
+                raise ValueError("Rounded event value in G.20")
+            root = Decimal(5).sqrt()
+            test = ((Decimal(e) - 9 / root) * 1000 + 4 * root) ** 2
+            if abs(test - Decimal(value)) > Decimal("2e-13"):
+                raise ValueError("Inconsistent energy and event statistic")
+        if not all((Decimal(v) > 1) == n.startswith("tilted") for n, e, v in signed):
+            raise ValueError("Event ordering")
+        if "t=10^{-3}" not in section(20) or "Z_t>1" not in section(19):
+            raise ValueError("Missing observation time or threshold")
+
+        binding = re.findall(r"^   binding at R=0\.5 ([0-9.]+)$", log, re.M)
+        if len(binding) != 1 or f"{Decimal(binding[0]):.6f}" not in section(44):
+            raise ValueError("Rounded binding gap in G.44")
+        mass = re.findall(r"^   polarization ([-.0-9]+) mass ([.0-9]+)$", log, re.M)
+        if [a for a, b in mass] != ["-0.5", "0.0", "0.5"]:
+            raise ValueError("Missing cloud reading")
+        for a, b in mass:
+            if abs((Decimal(a) + 2) * 1024 / 30375 - Decimal(b)) > Decimal("1e-18"):
+                raise ValueError("Cloud mass at the wrong polarization")
+        if ",".join(f"{Decimal(b):.6f}" for a, b in mass) not in section(46):
+            raise ValueError("Rounded cloud readings in G.46")
+
+        results = re.findall(
+            r"^   a ([.0-9]+) a0-a ([.0-9e-]+) E1/E0 at equal radius ([.0-9]+) half-gap ([.0-9e-]+)$",
+            log,
+            re.M,
+        )
+        if [row[0] for row in results] != ["1.04", "1.1", "1.12", "1.24", "1.5"]:
+            raise ValueError("Missing sector sample or repeated radius")
+        for radius, offset, ratio, half in results:
+            a = Decimal(radius)
+            b = (-1 / (a - 1)).exp()
+            pin = Decimal("3.141592653589793238462643383279502884197169399375")
+            if (
+                abs(Decimal(ratio) - (1 - b / 5)) > Decimal("1e-15")
+                or abs(Decimal(half) / (pin**2 * a * b / 5) - 1) > Decimal("1e-9")
+                or Decimal(offset) <= 0
+            ):
+                raise ValueError("Inconsistent sector levels, radii or error bound")
+        shown = section(64)
+        if (
+            "a=1.12,1.24" not in shown
+            or ",".join(f"{Decimal(row[3]):.8f}" for row in results[2:4]) not in shown
+        ):
+            raise ValueError("Rounded error ceilings in G.64")
+
+
 def compare(
     zh: str,
     en: str,
@@ -2138,13 +2726,13 @@ def compare(
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 361 or len(pages[1]) != 361:
-        raise ValueError("Expected 361 aligned text sections in each edition")
+    if len(pages[0]) != 416 or len(pages[1]) != 416:
+        raise ValueError("Expected 416 aligned text sections in each edition")
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
         headings = [
-            re.findall(r"^#{2,3} ((?:[A-F]|\d+)(?:\.\d+)*)　", s, re.M)
+            re.findall(r"^#{2,3} ((?:[A-G]|\d+)(?:\.\d+)*)　", s, re.M)
             for s in (left, right)
         ]
         if headings[0] != headings[1]:
@@ -2161,8 +2749,8 @@ def compare(
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (3590, 815, 1026, 830):
-        raise ValueError("Unexpected v5.2 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (3945, 937, 1227, 1025):
+        raise ValueError("Unexpected v5.3 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)
@@ -2171,6 +2759,7 @@ def compare(
     for article in (zh, en):
         kasner_table(article, log)
         intrinsic_values(article, (ROOT / "INTRINSIC.txt").read_text("utf-8"))
+        reaction_values(article, (ROOT / "REACTION.txt").read_text("utf-8"))
     check_end_signs(zh, False)
     check_end_signs(en, True)
     trace = (ROOT / "PATHS.txt").read_text("utf-8")

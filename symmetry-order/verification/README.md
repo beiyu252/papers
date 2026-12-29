@@ -2,7 +2,7 @@
 
 [中文正文](../paper.md) · [中文 PDF](../paper.pdf) · [英文正文](../paper.en.md) · [英文 PDF](../paper.en.pdf) · [证明对照](PROOFS.md) · [运行记录](RESULTS.txt) · [English guide](README.en.md)
 
-第 5.2 版预印本，2026 年 12 月 28 日，中英文各 361 页，页码对应。第一部分讨论尺度探针与爱因斯坦星团。第二部分在第 36 至 63 页检验预测增益。第三部分在第 64 至 150 页研究方向速率、历史态判据和优化总量。第 199 至 240 页给出证明摘录和运行记录，第 241 至 252 页为附录 D，第 253 至 283 页为附录 E，第 284 至 352 页为附录 F。此前的反例见[第 3.0 版](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order)。历史版本见[第一版预印本](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order)和[第一批完整 Lean 证明](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification)。
+第 5.3 版预印本，2026 年 12 月 29 日，中英文各 416 页，页码对应。第一部分讨论尺度探针与爱因斯坦星团。第二部分在第 36 至 63 页检验预测增益。第三部分在第 64 至 150 页研究方向速率、历史态判据和优化总量。第 199 至 240 页给出证明摘录和运行记录，第 241 至 252 页为附录 D，第 253 至 283 页为附录 E，第 284 至 352 页为附录 F，第 353 至 406 页为附录 G。此前的反例见[第 3.0 版](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order)。历史版本见[第一版预印本](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order)和[第一批完整 Lean 证明](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification)。
 
 第 4.1 版在第 123 至 150 页给出双速率定律和单标尺反例。[第 4.0 版](https://github.com/beiyu252/papers/tree/5d8c63860b126d5043bd7091b249b24a64ce706d/symmetry-order)保留最初的下界与证明。
 
@@ -10,41 +10,114 @@
 
 [从原始读数计算总量](#从实际输入到指定扫描) · [20 项接收端证明](Readout.lean)
 
+## 附录 G 和短时响应补论
+
+主论文第 353–384 页有定理 188–244、式（587）至式（708）和图 38–46。第 385–406 页收录 44 段证明摘录，列出附录 G 的 186 个核查起点。主库新增的 110 个模块共含 611 条具名定理。新增 3,344 条路径，另有 230 组共 1,303 项排除检查和 70 个库外应用。补论单独导入主库，使用相同的 Lean 和 Mathlib。
+
+**从短时实验到能量读数。** [中文补论](CHANNEL.md) · [PDF](CHANNEL.pdf) · [Typst](CHANNEL.typ) · [English](CHANNEL.en.md) · [验证记录](CHANNEL.txt)
+
+1. [检验分支振幅](ClosedChannel.lean#L1046)。短步不放大概率。检查未返回的概率、各分支与对易参考之间的平方距离。两项除以步长后在紧时间段上一致趋零，给出 [所需的仪器条件](ClosedChannel.lean#L1077)。这些是假设，不能仅由无外边界得出。
+2. [传播单位效应](ClosedChannel.lean#L1155)，再[传播平方读数](ClosedChannel.lean#L1193)。通过二分复合和收缩性推出精确的有限时间结论。[复极化](ClosedChannel.lean#L1246)和[短步求逆](ClosedChannel.lean#L1174)给出全体有界读数的双向对应。[历史判据](ClosedChannel.lean#L1311)和[完整称序和](ClosedChannel.lean#L1291)不使用引力标定。另有独立的[范数可微过程判据](ClosedChannel.lean#L515)。
+3. 对可区分的制备，使用同一正参照，[两次扫描的总定理](ClosedChannel.lean#L1326)连接四次发送、局部非负性、体积覆盖和空间静态条件。这个总量取扩展非负实数值。只有积分有限时才得到实值守恒。比较[无穷圆柱](formal/SymmetryOrder/Reaction/Counterweight.lean#L51)和[零总量环面](formal/SymmetryOrder/Reaction/Counterweight.lean#L68)。
+4. 以[双向作用](ClosedChannel.lean#L1482)和[不同时段的不同作用](ClosedChannel.lean#L1506)检验正面条件。以[退相位的短时障碍](ClosedChannel.lean#L1529)和[有源圆球解](ClosedChannel.lean#L941)检验反面。后者检验保概率这个较弱条件，不把约化通道等同于孤立整体。
+
+先按下文构建主库。随后在本目录执行
+
+```sh
+python check_lean.py --trace Reaction.Cell.Family.chain
+python check_lean.py --trace Reaction.Closed.Orbit.from_information
+python check_lean.py --trace Reaction.Coherent.Motion.stationary
+python check_lean.py --trace Reaction.Spectrum.Radius.counterexample
+python check_channel.py --lean
+python check_channel_editions.py
+python channel_plot.py
+node check_channel.mjs
+```
+
+[补论程序](check_channel.py)以警告为错误编译 [ClosedChannel.lean](ClosedChannel.lean)，逐条检查 117 份公理输出。[ChannelAudit.lean](ChannelAudit.lean) 从只含上游依赖的环境重放主库和补论共 758 个模块、15,532 个声明和 10,890 个定理常量。这里包含主库，计数不相加。22 个起点的 401 条路径中，356 条在补论内，45 条通往主库。另查 10 组 69 项排除条件，做四项故障注入。检查路径能发现指定依赖，不能判断假设在物理上是否等价。
+
+去掉 `--lean` 只核对源码清单和七组 235 个精确标量残差。[补论文件检查](check_channel_editions.py)只需 Python 标准库，另装 PyMuPDF 后加 `--pdf` 可查每页公式编号、书签和链接。[解析曲线](channel_plot.py)直接生成[图 C1](channel.svg)。[双语离线实验](channel.html)比较同一几何上的退相位与两种误差，也可固定体积和总膨胀率后改变方向伸缩率。[Node.js 测试](check_channel.mjs)独立取六个方向的平方平均，复核 63 个退相位和 9,216 个环面样例，共 38,445 处标量比较。
+
+### 附录 G 的 40 个核查入口
+
+| 页 | 物理问题 | 源文件 | 依赖路径数 |
+| --- | --- | --- | --- |
+| G.2 · 353 | 量子比特评分 | [`Pauli.contrast`](formal/SymmetryOrder/Reaction/Contrast.lean#L40) | [18](PATHS.txt#L6571) |
+| G.3 · 354 | 局部称序和变化 | [`Pauli.local_drift`](formal/SymmetryOrder/Reaction/Rate.lean#L62) | [26](PATHS.txt#L6619) |
+| G.4 · 354 | 装置反作用的两项收益 | [`partition`](formal/SymmetryOrder/Reaction/Gains.lean#L64) | [23](PATHS.txt#L6703) |
+| G.5 · 355 | 五次测量的反演 | [`extract`](formal/SymmetryOrder/Reaction/Five.lean#L59) | [16](PATHS.txt#L6754) |
+| G.6 · 355 | 旧参照检验 | [`bridge`](formal/SymmetryOrder/Reaction/Bridge.lean#L21) | [21](PATHS.txt#L6832) |
+| G.8 · 356 | 零输入与解唯一性 | [`Flow.isolated`](formal/SymmetryOrder/Reaction/Flow.lean#L44) | [2](PATHS.txt#L6930) |
+| G.10 · 357 | 装置与引力约束的局部解 | [`Cell.local_solution`](formal/SymmetryOrder/Reaction/Constraint.lean#L63) | [26](PATHS.txt#L6983) |
+| G.12 · 358 | 有限阶记录辨识的充要条件 | [`Cell.iff_test`](formal/SymmetryOrder/Reaction/Rank.lean#L49) | [26](PATHS.txt#L7193) |
+| G.15 · 360 | 从历史到引力总量 | [`Cell.Family.chain`](formal/SymmetryOrder/Reaction/Pipeline.lean#L44) | [26](PATHS.txt#L7123) |
+| G.15 · 360 | 三方向长度和伸缩率 | [`Cell.Family.law3`](formal/SymmetryOrder/Reaction/Anisotropy.lean#L36) | [26](PATHS.txt#L7316) |
+| G.17 · 361 | 功率与方向压力 | [`Cell.energyD`](formal/SymmetryOrder/Reaction/Power.lean#L41) | [21](PATHS.txt#L7358) |
+| G.19 · 362 | 单份量子态的预报限制 | [`Cell.Ensemble.minimax`](formal/SymmetryOrder/Reaction/Preparation.lean#L77) | [26](PATHS.txt#L7465) |
+| G.22 · 363 | 有源的平滑分支 | [`Release.coupled`](formal/SymmetryOrder/Reaction/Torque.lean#L51) | [26](PATHS.txt#L7519) |
+| G.24 · 364 | 对忠实因果评分的限制 | [`Release.faithful`](formal/SymmetryOrder/Reaction/Obstruction.lean#L29) | [21](PATHS.txt#L7596) |
+| G.24 · 364 | 过去相同，最优读数改变 | [`Release.failure`](formal/SymmetryOrder/Reaction/Obstruction.lean#L45) | [26](PATHS.txt#L7619) |
+| G.26 · 365 | 从镜像实验恢复纵向源 | [`Closed.Orbit.longitudinal`](formal/SymmetryOrder/Reaction/Orbit.lean#L71) | [26](PATHS.txt#L7851) |
+| G.27 · 366 | 封闭圆球的尺度律 | [`Closed.Orbit.from_information`](formal/SymmetryOrder/Reaction/Closure.lean#L37) | [26](PATHS.txt#L7963) |
+| G.28 · 366 | 称序和与半径相同、能量不同 | [`Closed.Event.distinct`](formal/SymmetryOrder/Reaction/Pointwise.lean#L80) | [26](PATHS.txt#L7795) |
+| G.33 · 369 | 没有类时等距流 | [`Pulse.obstruction`](formal/SymmetryOrder/Reaction/Rigid.lean#L39) | [10](PATHS.txt#L8613) |
+| G.33 · 369 | 压力改变而总量恒定 | [`Pulse.constant`](formal/SymmetryOrder/Reaction/RigidGain.lean#L51) | [26](PATHS.txt#L8681) |
+| G.36 · 370 | 读出几何与应力关联 | [`Joint.extracted`](formal/SymmetryOrder/Reaction/Six.lean#L73) | [13](PATHS.txt#L8095) |
+| G.38 · 371 | 相干模型的可逆性 | [`Coherent.Motion.onto`](formal/SymmetryOrder/Reaction/Defect.lean#L42) | [11](PATHS.txt#L8215) |
+| G.39 · 372 | 完整的联合可辨识性 | [`Coherent.Motion.closed_system`](formal/SymmetryOrder/Reaction/Backwards.lean#L71) | [26](PATHS.txt#L8253) |
+| G.40 · 372 | 固定空间的两次扫描 | [`Coherent.Motion.stationary`](formal/SymmetryOrder/Reaction/Unbroken.lean#L44) | [26](PATHS.txt#L8332) |
+| G.42 · 373 | 两个比特间的相位记录 | [`Kick.complete`](formal/SymmetryOrder/Reaction/Bell.lean#L18) | [26](PATHS.txt#L8402) |
+| G.43 · 374 | 有限样本的误差下界 | [`Copies.density_bound`](formal/SymmetryOrder/Reaction/Projective.lean#L52) | [25](PATHS.txt#L8523) |
+| G.44 · 374 | 引力结合能 | [`Material.binding`](formal/SymmetryOrder/Reaction/Star.lean#L71) | [9](PATHS.txt#L8728) |
+| G.46 · 375 | 非静态尘埃球的守恒质量 | [`Cloud.internal`](formal/SymmetryOrder/Reaction/CloudLaw.lean#L36) | [26](PATHS.txt#L8813) |
+| G.48 · 376 | 无穷远的加权测量 | [`Tail.Profile.iff_weighted`](formal/SymmetryOrder/Reaction/TailTest.lean#L38) | [26](PATHS.txt#L8995) |
+| G.51 · 378 | 平移不变的圆柱与有限可加性 | [`Support.cannot_extend`](formal/SymmetryOrder/Reaction/Replication.lean#L42) | [26](PATHS.txt#L9534) |
+| G.54 · 379 | 非线性能谱下的引力总量 | [`Spectrum.Path.transport`](formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L33) | [26](PATHS.txt#L9618) |
+| G.54 · 379 | 两次能量的比值 | [`Spectrum.Path.ratio`](formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L47) | [26](PATHS.txt#L9654) |
+| G.55 · 380 | 功率与虚功 | [`Spectrum.Path.power`](formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L58) | [26](PATHS.txt#L9710) |
+| G.55 · 380 | 由法向约束推出空间方程 | [`Spectrum.Path.einstein`](formal/SymmetryOrder/Reaction/SpectrumField.lean#L46) | [26](PATHS.txt#L9738) |
+| G.57 · 381 | 固定扇区内的唯一演化 | [`Spectrum.Radius.deterministic`](formal/SymmetryOrder/Reaction/RegularPair.lean#L48) | [25](PATHS.txt#L10193) |
+| G.58 · 381 | 所有时间导数相同 | [`Spectrum.Radius.equal_jets`](formal/SymmetryOrder/Reaction/EqualJets.lean#L54) | [18](PATHS.txt#L9910) |
+| G.59 · 382 | 无法仅据过去记录预报能量 | [`Spectrum.Radius.no_future_reader`](formal/SymmetryOrder/Reaction/Signals.lean#L39) | [26](PATHS.txt#L10081) |
+| G.61 · 383 | 观测量合成的充要条件 | [`Spectrum.available`](formal/SymmetryOrder/Reaction/Threshold.lean#L32) | [12](PATHS.txt#L9948) |
+| G.62 · 383 | 良定反例与三种读数 | [`Spectrum.Radius.counterexample`](formal/SymmetryOrder/Reaction/RegularPair.lean#L60) | [26](PATHS.txt#L10220) |
+| G.63 · 384 | 误差容限的严格界 | [`Spectrum.threshold_noise`](formal/SymmetryOrder/Reaction/Sensitivity.lean#L41) | [3](PATHS.txt#L10039) |
+
 ## 附录 F 的复验路线
 
-第 284 至 331 页提出定理 107 至 187 和式（401）至（586）。第 332 至 352 页给出 42 段摘录和全部新增入口。下表选取其中 27 条，最后一栏链接到对应入口的实测依赖路径。其余见[完整索引](PROOFS.md)。本版新增 154 个库模块、177 个依赖入口、3,114 条路径和 225 组共 943 项排除检查。
+第 284 至 331 页提出定理 107 至 187 和式（401）至（586）。第 332 至 352 页给出 42 段摘录和全部新增入口。下表选取其中 27 条，最后一栏链接到对应入口的实测依赖路径。其余见[完整索引](PROOFS.md)。第 5.2 版新增 154 个库模块、177 个依赖入口、3,114 条路径和 225 组共 943 项排除检查。
 
 **审阅推理时先分开两个方向。** 定理 111 从可独立检验的内部响应、代数生成和零端口得到历史辨识。定理 114 给出没有足够响应控制时的无边界反例。定理 125 使用固定空间几何与指定体积标定。在物质球上，先看定理 177 和 179 的空间与时间方程，最后看定理 180 怎样让称序仪器读到该质量。定理 182 还检验旧参照是否有效。把三条入口逐一追到声明的类型，可以检查哪一步要求的是可辨识、质量标定或动力学。
 
 | 节 · 页 | 检查 | Lean 声明 | 路径 |
 | --- | --- | --- | --- |
-| F.85 · 326 | 整体定理 | [`Body.Model.whole`](formal/SymmetryOrder/Intrinsic/Whole.lean#L57) | [53](PATHS.txt#L5829) |
-| F.3 · 285 | 非线性称序 | [`sum`](formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32) | [15](PATHS.txt#L3080) |
-| F.4 · 286 | 速率符号 | [`Shift.two`](formal/SymmetryOrder/Intrinsic/Shift.lean#L73) | [24](PATHS.txt#L3129) |
-| F.6 · 287 | 逐尺度传播 | [`Precision.isolated`](formal/SymmetryOrder/Intrinsic/LocalChange.lean#L37) | [6](PATHS.txt#L2883) |
-| F.7 · 287 | 历史制备 | [`Precision.Device.reference`](formal/SymmetryOrder/Intrinsic/Instant.lean#L138) | [32](PATHS.txt#L2910) |
-| F.11 · 289 | 光滑分支 | [`Delay.faithful`](formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46) | [15](PATHS.txt#L2986) |
-| F.15 · 291 | 环境记录 | [`Exchange.Dilation.criterion`](formal/SymmetryOrder/Intrinsic/Resolved.lean#L79) | [32](PATHS.txt#L3803) |
-| F.17 · 292 | 可逆推的损失 | [`Exchange.Flip.reduced`](formal/SymmetryOrder/Intrinsic/Flip.lean#L67) | [23](PATHS.txt#L3754) |
-| F.52 · 310 | 量子仪器 | [`Exchange.Dilation.protocol`](formal/SymmetryOrder/Intrinsic/Protocol.lean#L27) | [46](PATHS.txt#L5340) |
-| F.24 · 296 | 静态结论 | [`full`](formal/SymmetryOrder/Intrinsic/Complete.lean#L53) | [32](PATHS.txt#L3272) |
-| F.22 · 295 | 扫描判据 | [`scan_iff`](formal/SymmetryOrder/Intrinsic/Cells.lean#L56) | [3](PATHS.txt#L3262) |
-| F.28 · 298 | 方向公式 | [`pair_signal`](formal/SymmetryOrder/Intrinsic/Principal.lean#L37) | [2](PATHS.txt#L3337) |
-| F.30 · 299 | 压力功 | [`Homogeneous.work`](formal/SymmetryOrder/Intrinsic/Work.lean#L33) | [6](PATHS.txt#L3351) |
-| F.34 · 301 | 换时预报 | [`Torus.record`](formal/SymmetryOrder/Intrinsic/Forecast.lean#L53) | [32](PATHS.txt#L3456) |
-| F.59 · 313 | 恒星束缚 | [`Star.Body.overcounts`](formal/SymmetryOrder/Intrinsic/Binding.lean#L95) | [5](PATHS.txt#L4410) |
-| F.63 · 315 | 无穷总量 | [`divergent`](formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55) | [22](PATHS.txt#L4442) |
-| F.68 · 318 | 球帽误差 | [`Balls.Cone.minimax`](formal/SymmetryOrder/Intrinsic/Sky.lean#L60) | [33](PATHS.txt#L4554) |
-| F.69 · 318 | 最优分布 | [`Balls.Cone.optimum_iff`](formal/SymmetryOrder/Intrinsic/Rigidity.lean#L86) | [32](PATHS.txt#L4623) |
-| F.71 · 319 | 单点障碍 | [`Star.Twins.impossible`](formal/SymmetryOrder/Intrinsic/Twins.lean#L42) | [5](PATHS.txt#L5540) |
-| F.72 · 320 | 曲率标尺 | [`Tidal.exact_mass`](formal/SymmetryOrder/Intrinsic/Tidal.lean#L77) | [10](PATHS.txt#L5402) |
-| F.75 · 321 | 真空测线 | [`Tidal.recovered`](formal/SymmetryOrder/Intrinsic/VacuumScan.lean#L71) | [37](PATHS.txt#L5462) |
-| F.82 · 325 | 空间收敛 | [`Body.Line.integrable`](formal/SymmetryOrder/Intrinsic/Layer.lean#L136) | [13](PATHS.txt#L5682) |
-| F.84 · 326 | 时变物质 | [`Body.Model.conserved`](formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66) | [20](PATHS.txt#L5807) |
-| F.86 · 327 | 一个读数 | [`Radio.one_gain`](formal/SymmetryOrder/Intrinsic/GainMass.lean#L65) | [44](PATHS.txt#L5884) |
-| F.87 · 327 | 反向检验 | [`Radio.reference_test`](formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63) | [32](PATHS.txt#L5964) |
-| F.91 · 329 | 动态尘埃 | [`Dust.observed`](formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51) | [87](PATHS.txt#L6125) |
-| F.92 · 330 | 严格交换 | [`Dust.trade`](formal/SymmetryOrder/Intrinsic/DustSignal.lean#L57) | [32](PATHS.txt#L6214) |
+| F.85 · 326 | 整体定理 | [`Body.Model.whole`](formal/SymmetryOrder/Intrinsic/Whole.lean#L57) | [53](PATHS.txt#L6015) |
+| F.3 · 285 | 非线性称序 | [`sum`](formal/SymmetryOrder/Intrinsic/Nonlinear.lean#L32) | [15](PATHS.txt#L3266) |
+| F.4 · 286 | 速率符号 | [`Shift.two`](formal/SymmetryOrder/Intrinsic/Shift.lean#L73) | [24](PATHS.txt#L3315) |
+| F.6 · 287 | 逐尺度传播 | [`Precision.isolated`](formal/SymmetryOrder/Intrinsic/LocalChange.lean#L37) | [6](PATHS.txt#L3069) |
+| F.7 · 287 | 历史制备 | [`Precision.Device.reference`](formal/SymmetryOrder/Intrinsic/Instant.lean#L138) | [32](PATHS.txt#L3096) |
+| F.11 · 289 | 光滑分支 | [`Delay.faithful`](formal/SymmetryOrder/Intrinsic/BlindPast.lean#L46) | [15](PATHS.txt#L3172) |
+| F.15 · 291 | 环境记录 | [`Exchange.Dilation.criterion`](formal/SymmetryOrder/Intrinsic/Resolved.lean#L79) | [32](PATHS.txt#L3989) |
+| F.17 · 292 | 可逆推的损失 | [`Exchange.Flip.reduced`](formal/SymmetryOrder/Intrinsic/Flip.lean#L67) | [23](PATHS.txt#L3940) |
+| F.52 · 310 | 量子仪器 | [`Exchange.Dilation.protocol`](formal/SymmetryOrder/Intrinsic/Protocol.lean#L27) | [46](PATHS.txt#L5526) |
+| F.24 · 296 | 静态结论 | [`full`](formal/SymmetryOrder/Intrinsic/Complete.lean#L53) | [32](PATHS.txt#L3458) |
+| F.22 · 295 | 扫描判据 | [`scan_iff`](formal/SymmetryOrder/Intrinsic/Cells.lean#L56) | [3](PATHS.txt#L3448) |
+| F.28 · 298 | 方向公式 | [`pair_signal`](formal/SymmetryOrder/Intrinsic/Principal.lean#L37) | [2](PATHS.txt#L3523) |
+| F.30 · 299 | 压力功 | [`Homogeneous.work`](formal/SymmetryOrder/Intrinsic/Work.lean#L33) | [6](PATHS.txt#L3537) |
+| F.34 · 301 | 换时预报 | [`Torus.record`](formal/SymmetryOrder/Intrinsic/Forecast.lean#L53) | [32](PATHS.txt#L3642) |
+| F.59 · 313 | 恒星束缚 | [`Star.Body.overcounts`](formal/SymmetryOrder/Intrinsic/Binding.lean#L95) | [5](PATHS.txt#L4596) |
+| F.63 · 315 | 无穷总量 | [`divergent`](formal/SymmetryOrder/Intrinsic/Cylinder.lean#L55) | [22](PATHS.txt#L4628) |
+| F.68 · 318 | 球帽误差 | [`Balls.Cone.minimax`](formal/SymmetryOrder/Intrinsic/Sky.lean#L60) | [33](PATHS.txt#L4740) |
+| F.69 · 318 | 最优分布 | [`Balls.Cone.optimum_iff`](formal/SymmetryOrder/Intrinsic/Rigidity.lean#L86) | [32](PATHS.txt#L4809) |
+| F.71 · 319 | 单点障碍 | [`Star.Twins.impossible`](formal/SymmetryOrder/Intrinsic/Twins.lean#L42) | [5](PATHS.txt#L5726) |
+| F.72 · 320 | 曲率标尺 | [`Tidal.exact_mass`](formal/SymmetryOrder/Intrinsic/Tidal.lean#L77) | [10](PATHS.txt#L5588) |
+| F.75 · 321 | 真空测线 | [`Tidal.recovered`](formal/SymmetryOrder/Intrinsic/VacuumScan.lean#L71) | [37](PATHS.txt#L5648) |
+| F.82 · 325 | 空间收敛 | [`Body.Line.integrable`](formal/SymmetryOrder/Intrinsic/Layer.lean#L136) | [13](PATHS.txt#L5868) |
+| F.84 · 326 | 时变物质 | [`Body.Model.conserved`](formal/SymmetryOrder/Intrinsic/SourceMotion.lean#L66) | [20](PATHS.txt#L5993) |
+| F.86 · 327 | 一个读数 | [`Radio.one_gain`](formal/SymmetryOrder/Intrinsic/GainMass.lean#L65) | [44](PATHS.txt#L6070) |
+| F.87 · 327 | 反向检验 | [`Radio.reference_test`](formal/SymmetryOrder/Intrinsic/RatioLaw.lean#L63) | [32](PATHS.txt#L6150) |
+| F.91 · 329 | 动态尘埃 | [`Dust.observed`](formal/SymmetryOrder/Intrinsic/DustEvery.lean#L51) | [87](PATHS.txt#L6311) |
+| F.92 · 330 | 严格交换 | [`Dust.trade`](formal/SymmetryOrder/Intrinsic/DustSignal.lean#L57) | [32](PATHS.txt#L6400) |
 
 在本目录安装依赖并构建后，可以分别复查静态读数、物质总质量与膨胀解。
 
@@ -61,7 +134,7 @@ cd ..
 python check_laboratory.py --lean
 ~~~
 
-[两球实验](TWO-SPHERE.md)在同一时刻读两次对称收益，无需预存称序和。[独立程序](two_sphere.py)输出相容性、当下称序和、质量平方与质量的向外舍入区间。[验证记录](TWO-SPHERE.txt)包括 13 项测试和 [36 个 Lean 命题](TwoSphere.lean)。这些命题单独编译，未计入下面的正式库或 151 个应用。另可下载[离线图](two-sphere.html)，用 `node check_spheres.mjs` 逐项核对 1,296 组网页与程序的输出。通过有限样本的接收检验不能替代全制备判据。
+[两球实验](TWO-SPHERE.md)在同一时刻读两次对称收益，无需预存称序和。[独立程序](two_sphere.py)输出相容性、当下称序和、质量平方与质量的向外舍入区间。[验证记录](TWO-SPHERE.txt)包括 13 项测试和 [36 个 Lean 命题](TwoSphere.lean)。这些命题单独编译，未计入下面的正式库或 221 个应用。另可下载[离线图](two-sphere.html)，用 `node check_spheres.mjs` 逐项核对 1,296 组网页与程序的输出。通过有限样本的接收检验不能替代全制备判据。
 
 [守恒推论与尺度补证](SCALE.md)将不变量的逻辑判据用于恒星的整个相对半径剖面。另有 [32 项 Lean 证明](ScaleTest.lean) 和 [6 项测试](check_scale.py)，见[运行记录](SCALE.txt)。
 
@@ -77,37 +150,37 @@ python check_laboratory.py --lean
 
 | 页 | 要验证的结论 | 入口 | 已核对的路径数 |
 | --- | --- | --- | --- |
-| 253 | 由三个增益恢复特征多项式 | [`Spectrum.characteristic`](formal/SymmetryOrder/Kasner/ThreeGains.lean#L57) | [9](PATHS.txt#L2596) |
-| 254 | 三个读数在正交共轭下不变 | [`Spectrum.invariant`](formal/SymmetryOrder/Kasner/Rotations.lean#L47) | [4](PATHS.txt#L2607) |
-| 254 | 相同主速率谱与不同的定向截面 | [`Spectrum.orientation`](formal/SymmetryOrder/Kasner/Rotations.lean#L55) | [5](PATHS.txt#L2613) |
-| 255 | 三轴时空的真空方程 | [`Powers.vacuum`](formal/SymmetryOrder/Kasner/Metric.lean#L45) | [4](PATHS.txt#L2620) |
-| 255 | 三轴真空中的非零曲率 | [`Powers.curved`](formal/SymmetryOrder/Kasner/Metric.lean#L63) | [3](PATHS.txt#L2626) |
-| 256 | 收缩方向的标尺与跨时刻称序参照 | [`transfer`](formal/SymmetryOrder/Kasner/Snapshots.lean#L57) | [10](PATHS.txt#L2631) |
-| 257 | 非线性探测器的三阶不变量 | [`Powers.moment`](formal/SymmetryOrder/Kasner/Moments.lean#L58) | [7](PATHS.txt#L2643) |
-| 257 | 全部时刻的标量记录相同 | [`coincide`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35) | [7](PATHS.txt#L2652) |
-| 257 | 三轴族的一次非线性补测 | [`single`](formal/SymmetryOrder/Kasner/Signals.lean#L57) | [8](PATHS.txt#L2661) |
-| 258 | 周期图面的唯一覆盖 | [`Graph.covers`](formal/SymmetryOrder/Kasner/Foliation.lean#L49) | [3](PATHS.txt#L2684) |
-| 258 | 倾斜图面的面积元 | [`Surface.metric`](formal/SymmetryOrder/Kasner/Plane.lean#L32) | [3](PATHS.txt#L2689) |
-| 259 | 倾斜切平面的时空曲率 | [`Surface.spatial`](formal/SymmetryOrder/Kasner/Plane.lean#L51) | [1](PATHS.txt#L2694) |
-| 259 | 图面上的局部标定 | [`Surface.calibrated`](formal/SymmetryOrder/Kasner/Plane.lean#L64) | [4](PATHS.txt#L2697) |
-| 259 | 从逐点测试到周期质量曲线 | [`entire`](formal/SymmetryOrder/Kasner/Meter.lean#L42) | [7](PATHS.txt#L2703) |
-| 260 | 无退化端点的整周变差 | [`variation`](formal/SymmetryOrder/Kasner/Shape.lean#L77) | [11](PATHS.txt#L2712) |
-| 260 | 三条标尺确定的正扫描总量 | [`reading`](formal/SymmetryOrder/Kasner/Meter.lean#L58) | [6](PATHS.txt#L2725) |
-| 261 | 在同一三轴真空中比较两种正则扫描 | [`FlatSweep.distinct`](formal/SymmetryOrder/Kasner/FlatSweep.lean#L57) | [8](PATHS.txt#L2868) |
-| 261 | 由一个读数预报任意正时刻的标定扫描 | [`calibrated_forecast`](formal/SymmetryOrder/Kasner/Recovery.lean#L48) | [11](PATHS.txt#L2671) |
-| 262 | 面积函数的全局支撑不等式 | [`Leaf.tangent`](formal/SymmetryOrder/Kasner/Area.lean#L73) | [6](PATHS.txt#L2733) |
-| 263 | 总量在两个时刻之间的幂界 | [`Powers.bound`](formal/SymmetryOrder/Kasner/Bounds.lean#L45) | [10](PATHS.txt#L2741) |
-| 263 | 三轴真空扫描总量严格下降 | [`Powers.decreasing`](formal/SymmetryOrder/Kasner/Bounds.lean#L57) | [6](PATHS.txt#L2753) |
-| 264 | 小斜率极限与早期幂次 | [`Powers.early_limit`](formal/SymmetryOrder/Kasner/FirstPower.lean#L33) | [8](PATHS.txt#L2761) |
-| 264 | 大斜率极限与晚期幂次 | [`Powers.late_limit`](formal/SymmetryOrder/Kasner/LastPower.lean#L56) | [7](PATHS.txt#L2771) |
-| 266 | 同一完整标量记录下总量比无上界 | [`all_times`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55) | [10](PATHS.txt#L2780) |
-| 266 | 标量时间记录的倍数估计障碍 | [`no_factor`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44) | [7](PATHS.txt#L2792) |
-| 267 | 跨时刻和补测参数的一致误差界 | [`Noise.uniform`](formal/SymmetryOrder/Kasner/Uniform.lean#L50) | [5](PATHS.txt#L2801) |
-| 267 | 非线性补测在有限精度下的相对误差障碍 | [`Noise.indistinguishable`](formal/SymmetryOrder/Kasner/Precision.lean#L54) | [8](PATHS.txt#L2808) |
-| 268 | 由行列式控制两个非负坐标 | [`Noise.controls`](formal/SymmetryOrder/Kasner/Modulus.lean#L79) | [6](PATHS.txt#L2818) |
-| 269 | 单个带误差的补测给出全局绝对误差上界 | [`Noise.upper`](formal/SymmetryOrder/Kasner/WorstCase.lean#L37) | [9](PATHS.txt#L2826) |
-| 270 | 任意全记录估计器的绝对误差下界 | [`Noise.unavoidable`](formal/SymmetryOrder/Kasner/WorstCase.lean#L47) | [7](PATHS.txt#L2837) |
-| 283 | 三轴真空的辨识、测量与演化 | [`full`](formal/SymmetryOrder/Kasner/Conclusion.lean#L26) | [20](PATHS.txt#L2846) |
+| 253 | 由三个增益恢复特征多项式 | [`Spectrum.characteristic`](formal/SymmetryOrder/Kasner/ThreeGains.lean#L57) | [9](PATHS.txt#L2782) |
+| 254 | 三个读数在正交共轭下不变 | [`Spectrum.invariant`](formal/SymmetryOrder/Kasner/Rotations.lean#L47) | [4](PATHS.txt#L2793) |
+| 254 | 相同主速率谱与不同的定向截面 | [`Spectrum.orientation`](formal/SymmetryOrder/Kasner/Rotations.lean#L55) | [5](PATHS.txt#L2799) |
+| 255 | 三轴时空的真空方程 | [`Powers.vacuum`](formal/SymmetryOrder/Kasner/Metric.lean#L45) | [4](PATHS.txt#L2806) |
+| 255 | 三轴真空中的非零曲率 | [`Powers.curved`](formal/SymmetryOrder/Kasner/Metric.lean#L63) | [3](PATHS.txt#L2812) |
+| 256 | 收缩方向的标尺与跨时刻称序参照 | [`transfer`](formal/SymmetryOrder/Kasner/Snapshots.lean#L57) | [10](PATHS.txt#L2817) |
+| 257 | 非线性探测器的三阶不变量 | [`Powers.moment`](formal/SymmetryOrder/Kasner/Moments.lean#L58) | [7](PATHS.txt#L2829) |
+| 257 | 全部时刻的标量记录相同 | [`coincide`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L35) | [7](PATHS.txt#L2838) |
+| 257 | 三轴族的一次非线性补测 | [`single`](formal/SymmetryOrder/Kasner/Signals.lean#L57) | [8](PATHS.txt#L2847) |
+| 258 | 周期图面的唯一覆盖 | [`Graph.covers`](formal/SymmetryOrder/Kasner/Foliation.lean#L49) | [3](PATHS.txt#L2870) |
+| 258 | 倾斜图面的面积元 | [`Surface.metric`](formal/SymmetryOrder/Kasner/Plane.lean#L32) | [3](PATHS.txt#L2875) |
+| 259 | 倾斜切平面的时空曲率 | [`Surface.spatial`](formal/SymmetryOrder/Kasner/Plane.lean#L51) | [1](PATHS.txt#L2880) |
+| 259 | 图面上的局部标定 | [`Surface.calibrated`](formal/SymmetryOrder/Kasner/Plane.lean#L64) | [4](PATHS.txt#L2883) |
+| 259 | 从逐点测试到周期质量曲线 | [`entire`](formal/SymmetryOrder/Kasner/Meter.lean#L42) | [7](PATHS.txt#L2889) |
+| 260 | 无退化端点的整周变差 | [`variation`](formal/SymmetryOrder/Kasner/Shape.lean#L77) | [11](PATHS.txt#L2898) |
+| 260 | 三条标尺确定的正扫描总量 | [`reading`](formal/SymmetryOrder/Kasner/Meter.lean#L58) | [6](PATHS.txt#L2911) |
+| 261 | 在同一三轴真空中比较两种正则扫描 | [`FlatSweep.distinct`](formal/SymmetryOrder/Kasner/FlatSweep.lean#L57) | [8](PATHS.txt#L3054) |
+| 261 | 由一个读数预报任意正时刻的标定扫描 | [`calibrated_forecast`](formal/SymmetryOrder/Kasner/Recovery.lean#L48) | [11](PATHS.txt#L2857) |
+| 262 | 面积函数的全局支撑不等式 | [`Leaf.tangent`](formal/SymmetryOrder/Kasner/Area.lean#L73) | [6](PATHS.txt#L2919) |
+| 263 | 总量在两个时刻之间的幂界 | [`Powers.bound`](formal/SymmetryOrder/Kasner/Bounds.lean#L45) | [10](PATHS.txt#L2927) |
+| 263 | 三轴真空扫描总量严格下降 | [`Powers.decreasing`](formal/SymmetryOrder/Kasner/Bounds.lean#L57) | [6](PATHS.txt#L2939) |
+| 264 | 小斜率极限与早期幂次 | [`Powers.early_limit`](formal/SymmetryOrder/Kasner/FirstPower.lean#L33) | [8](PATHS.txt#L2947) |
+| 264 | 大斜率极限与晚期幂次 | [`Powers.late_limit`](formal/SymmetryOrder/Kasner/LastPower.lean#L56) | [7](PATHS.txt#L2957) |
+| 266 | 同一完整标量记录下总量比无上界 | [`all_times`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L55) | [10](PATHS.txt#L2966) |
+| 266 | 标量时间记录的倍数估计障碍 | [`no_factor`](formal/SymmetryOrder/Kasner/Indistinguishable.lean#L44) | [7](PATHS.txt#L2978) |
+| 267 | 跨时刻和补测参数的一致误差界 | [`Noise.uniform`](formal/SymmetryOrder/Kasner/Uniform.lean#L50) | [5](PATHS.txt#L2987) |
+| 267 | 非线性补测在有限精度下的相对误差障碍 | [`Noise.indistinguishable`](formal/SymmetryOrder/Kasner/Precision.lean#L54) | [8](PATHS.txt#L2994) |
+| 268 | 由行列式控制两个非负坐标 | [`Noise.controls`](formal/SymmetryOrder/Kasner/Modulus.lean#L79) | [6](PATHS.txt#L3004) |
+| 269 | 单个带误差的补测给出全局绝对误差上界 | [`Noise.upper`](formal/SymmetryOrder/Kasner/WorstCase.lean#L37) | [9](PATHS.txt#L3012) |
+| 270 | 任意全记录估计器的绝对误差下界 | [`Noise.unavoidable`](formal/SymmetryOrder/Kasner/WorstCase.lean#L47) | [7](PATHS.txt#L3023) |
+| 283 | 三轴真空的辨识、测量与演化 | [`full`](formal/SymmetryOrder/Kasner/Conclusion.lean#L26) | [20](PATHS.txt#L3032) |
 
 ```sh
 python check_lean.py --trace Kasner.full
@@ -132,31 +205,31 @@ python kasner_checks.py
 
 | 页 | 要验证的结论 | 入口 | 已核对的路径数 |
 | --- | --- | --- | --- |
-| 152–153 | 无源标量引力分叉 | [`Branch.isolated_pair`](formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) | [14](PATHS.txt#L1852) |
-| 154–156 | 任意闭子代数的精确阈值 | [`Response.real_test`](formal/SymmetryOrder/Directional/OptimalTime.lean#L32) | [13](PATHS.txt#L1901) |
-| 157 | 由输入隔离生成全部历史 | [`Response.Network.full`](formal/SymmetryOrder/Directional/Histories.lean#L44) | [5](PATHS.txt#L1916) |
-| 158 | 有局部耦合界的量子演化 | [`Response.Spin.tomography`](formal/SymmetryOrder/Directional/Quantum.lean#L61) | [5](PATHS.txt#L1930) |
-| 160–162 | 膨胀与剪切的两个增益 | [`Axes.shear_gain`](formal/SymmetryOrder/Directional/Gains.lean#L40) | [4](PATHS.txt#L1973) |
-| 163 | 有参照的七组读数 | [`Axes.seven`](formal/SymmetryOrder/Directional/Gains.lean#L66) | [3](PATHS.txt#L1994) |
-| 164 | 标定误差的最优上界 | [`Axes.sharp`](formal/SymmetryOrder/Directional/Noise.lean#L32) | [4](PATHS.txt#L2018) |
-| 165–166 | 隔离、称序守恒与总量 | [`Survey.closed_system`](formal/SymmetryOrder/Directional/Total.lean#L60) | [15](PATHS.txt#L2054) |
-| 166–167 | 从实际长度读数到整体能量 | [`Survey.from_rods`](formal/SymmetryOrder/Directional/ReadingChain.lean#L81) | [16](PATHS.txt#L2168) |
-| 169–170 | 量子可达区间 | [`Filtered.Twin.exact_range`](formal/SymmetryOrder/Directional/SharpInterval.lean#L49) | [5](PATHS.txt#L2125) |
-| 171–172 | 量子滤波到含引力总量 | [`Filtered.chain`](formal/SymmetryOrder/Directional/QuantumChain.lean#L38) | [10](PATHS.txt#L2156) |
-| 173–174 | 同一圆三球的两种总量 | [`Hopf.two_totals`](formal/SymmetryOrder/Directional/PathChoice.lean#L39) | [5](PATHS.txt#L2195) |
-| 175–177 | 封闭真空解的全过程 | [`Berger.Ensemble.chain`](formal/SymmetryOrder/Directional/VacuumMeter.lean#L27) | [18](PATHS.txt#L2225) |
-| 178–179 | 标量预测没有统一倍数界 | [`Taub.no_factor`](formal/SymmetryOrder/Directional/Unbounded.lean#L31) | [8](PATHS.txt#L2269) |
-| 180 | 非平直真空中的零点与尖点 | [`Taub.crossing`](formal/SymmetryOrder/Directional/Crossing.lean#L52) | [10](PATHS.txt#L2385) |
-| 181–182 | 从物理分量方程到常微分方程 | [`Berger.Matter.Path.reduce`](formal/SymmetryOrder/Directional/Physical.lean#L41) | [9](PATHS.txt#L2286) |
-| 183 | 剪切、电磁场与总量变化 | [`Berger.Matter.Path.forecast`](formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [6](PATHS.txt#L2314) |
-| 184 | 含物质和引力的完整推导 | [`Berger.Matter.Laboratory.full`](formal/SymmetryOrder/Directional/Complete.lean#L30) | [21](PATHS.txt#L2329) |
-| 185–186 | 电磁场变化的静态闭宇宙 | [`Berger.Matter.Standing.realized`](formal/SymmetryOrder/Directional/Realization.lean#L38) | [16](PATHS.txt#L2367) |
-| 187 | 相同守恒参照与不同空间收敛性 | [`Outer.compare`](formal/SymmetryOrder/Directional/EndsPair.lean#L41) | [12](PATHS.txt#L2412) |
-| 189 | 直接检验仪器总量恒定 | [`Berger.Matter.Laboratory.power_test`](formal/SymmetryOrder/Directional/PowerMeter.lean#L38) | [13](PATHS.txt#L2442) |
-| 190–191 | 守恒参照与任意短时间内的总量变化 | [`Berger.Ensemble.drift`](formal/SymmetryOrder/Directional/VacuumDrift.lean#L52) | [10](PATHS.txt#L2482) |
-| 191 | 同一制备空间上的运动真空反例 | [`Taub.two_histories`](formal/SymmetryOrder/Directional/MovingPair.lean#L46) | [11](PATHS.txt#L2502) |
-| 192–194 | 单个标量时间记录恢复含引力总量 | [`Berger.Trace.timed`](formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) | [14](PATHS.txt#L2542) |
-| 195–196 | 同一对真空解的精确时间阶数 | [`Taub.optimal`](formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) | [18](PATHS.txt#L2576) |
+| 152–153 | 无源标量引力分叉 | [`Branch.isolated_pair`](formal/SymmetryOrder/Directional/ScalarRicci.lean#L38) | [14](PATHS.txt#L2038) |
+| 154–156 | 任意闭子代数的精确阈值 | [`Response.real_test`](formal/SymmetryOrder/Directional/OptimalTime.lean#L32) | [13](PATHS.txt#L2087) |
+| 157 | 由输入隔离生成全部历史 | [`Response.Network.full`](formal/SymmetryOrder/Directional/Histories.lean#L44) | [5](PATHS.txt#L2102) |
+| 158 | 有局部耦合界的量子演化 | [`Response.Spin.tomography`](formal/SymmetryOrder/Directional/Quantum.lean#L61) | [5](PATHS.txt#L2116) |
+| 160–162 | 膨胀与剪切的两个增益 | [`Axes.shear_gain`](formal/SymmetryOrder/Directional/Gains.lean#L40) | [4](PATHS.txt#L2159) |
+| 163 | 有参照的七组读数 | [`Axes.seven`](formal/SymmetryOrder/Directional/Gains.lean#L66) | [3](PATHS.txt#L2180) |
+| 164 | 标定误差的最优上界 | [`Axes.sharp`](formal/SymmetryOrder/Directional/Noise.lean#L32) | [4](PATHS.txt#L2204) |
+| 165–166 | 隔离、称序守恒与总量 | [`Survey.closed_system`](formal/SymmetryOrder/Directional/Total.lean#L60) | [15](PATHS.txt#L2240) |
+| 166–167 | 从实际长度读数到整体能量 | [`Survey.from_rods`](formal/SymmetryOrder/Directional/ReadingChain.lean#L81) | [16](PATHS.txt#L2354) |
+| 169–170 | 量子可达区间 | [`Filtered.Twin.exact_range`](formal/SymmetryOrder/Directional/SharpInterval.lean#L49) | [5](PATHS.txt#L2311) |
+| 171–172 | 量子滤波到含引力总量 | [`Filtered.chain`](formal/SymmetryOrder/Directional/QuantumChain.lean#L38) | [10](PATHS.txt#L2342) |
+| 173–174 | 同一圆三球的两种总量 | [`Hopf.two_totals`](formal/SymmetryOrder/Directional/PathChoice.lean#L39) | [5](PATHS.txt#L2381) |
+| 175–177 | 封闭真空解的全过程 | [`Berger.Ensemble.chain`](formal/SymmetryOrder/Directional/VacuumMeter.lean#L27) | [18](PATHS.txt#L2411) |
+| 178–179 | 标量预测没有统一倍数界 | [`Taub.no_factor`](formal/SymmetryOrder/Directional/Unbounded.lean#L31) | [8](PATHS.txt#L2455) |
+| 180 | 非平直真空中的零点与尖点 | [`Taub.crossing`](formal/SymmetryOrder/Directional/Crossing.lean#L52) | [10](PATHS.txt#L2571) |
+| 181–182 | 从物理分量方程到常微分方程 | [`Berger.Matter.Path.reduce`](formal/SymmetryOrder/Directional/Physical.lean#L41) | [9](PATHS.txt#L2472) |
+| 183 | 剪切、电磁场与总量变化 | [`Berger.Matter.Path.forecast`](formal/SymmetryOrder/Directional/MatterTransport.lean#L81) | [6](PATHS.txt#L2500) |
+| 184 | 含物质和引力的完整推导 | [`Berger.Matter.Laboratory.full`](formal/SymmetryOrder/Directional/Complete.lean#L30) | [21](PATHS.txt#L2515) |
+| 185–186 | 电磁场变化的静态闭宇宙 | [`Berger.Matter.Standing.realized`](formal/SymmetryOrder/Directional/Realization.lean#L38) | [16](PATHS.txt#L2553) |
+| 187 | 相同守恒参照与不同空间收敛性 | [`Outer.compare`](formal/SymmetryOrder/Directional/EndsPair.lean#L41) | [12](PATHS.txt#L2598) |
+| 189 | 直接检验仪器总量恒定 | [`Berger.Matter.Laboratory.power_test`](formal/SymmetryOrder/Directional/PowerMeter.lean#L38) | [13](PATHS.txt#L2628) |
+| 190–191 | 守恒参照与任意短时间内的总量变化 | [`Berger.Ensemble.drift`](formal/SymmetryOrder/Directional/VacuumDrift.lean#L52) | [10](PATHS.txt#L2668) |
+| 191 | 同一制备空间上的运动真空反例 | [`Taub.two_histories`](formal/SymmetryOrder/Directional/MovingPair.lean#L46) | [11](PATHS.txt#L2688) |
+| 192–194 | 单个标量时间记录恢复含引力总量 | [`Berger.Trace.timed`](formal/SymmetryOrder/Directional/TemporalMeter.lean#L28) | [14](PATHS.txt#L2728) |
+| 195–196 | 同一对真空解的精确时间阶数 | [`Taub.optimal`](formal/SymmetryOrder/Directional/TemporalLimit.lean#L30) | [18](PATHS.txt#L2762) |
 
 在本目录配置好依赖后，可以选择目标检查。每次调用都会先做完整的内核重验。若只需查看依赖，请打开[存档](PATHS.txt)或[交互导读](proof-map.html)。
 
@@ -177,37 +250,37 @@ python check_lean.py --trace Directional.Taub.optimal
 
 | 页码 | 复核对象 | Lean 声明 | 依赖条数 |
 | --- | --- | --- | --- |
-| 65–72 | 反射与残差的独立优化 | [`Experiment.characterize`](formal/SymmetryOrder/Rate/Readings.lean#L76) | [4](PATHS.txt#L1050) |
-| 73–80 | 面片混合、平直检验与归一化 | [`Directions.Tests.unique`](formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](PATHS.txt#L1158) |
-| 81–84 | 从正参照和各向固定到扫描总量 | [`whole`](formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](PATHS.txt#L1181) |
-| 88–93 | 同一解的两次访问，固定扫描 | [`Shape.counterexample`](formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](PATHS.txt#L1282) |
-| 97–102 | 量子方向读数与固定几何 | [`QShape.conservation`](formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](PATHS.txt#L1371) |
-| 103–107 | 全体历史态的可辨识性判据 | [`Tomography.cstar_iff`](formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](PATHS.txt#L1418) |
-| 103–107 | 逐层传播的充分条件 | [`Tomography.Propagation.conserve`](formal/SymmetryOrder/Rate/Propagation.lean#L59) | [5](PATHS.txt#L1430) |
-| 108 | 直接从可辨识性到静态总量 | [`Tomography.stationary`](formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](PATHS.txt#L1444) |
-| 108 | 一般形变的变化界 | [`Tomography.evolution`](formal/SymmetryOrder/Rate/Physical.lean#L56) | [11](PATHS.txt#L1469) |
-| 108 | 量子分支的静态总量 | [`Tomography.quantum_fixed`](formal/SymmetryOrder/Rate/Physical.lean#L75) | [12](PATHS.txt#L1482) |
-| 109–113 | 经典同比例伸缩 | [`Stretch.spatial`](formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](PATHS.txt#L1506) |
-| 109–113 | 量子同比例伸缩 | [`Stretch.quantum`](formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](PATHS.txt#L1522) |
-| 109–113 | 例外速率和无穷端 | [`Stretch.exceptional`](formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | [4](PATHS.txt#L1542) |
-| 114–116 | 随机弧线与分割面的面积界 | [`Ripple.sampled_bound`](formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](PATHS.txt#L1563) |
-| 117–121 | 扫描优化后仍有严格差距 | [`Shape.Lens.Scans.counterexample`](formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](PATHS.txt#L1608) |
-| 122 | 由方向和参照读出差距 | [`Shape.Lens.Scans.gap_from_gains`](formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](PATHS.txt#L1630) |
-| 123–125, 135 | 双速率定律 | [`Sharp.Family.two_speed`](formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](PATHS.txt#L1721) |
-| 126–127 | 高度矩 | [`Sharp.Sampling.even`](formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](PATHS.txt#L1651) |
-| 128–130 | 切平面比较 | [`Sharp.Rates.compare`](formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](PATHS.txt#L1680) |
-| 131–132 | 体积偏差 | [`Sharp.Sampling.bias_bound`](formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](PATHS.txt#L1663) |
-| 133 | 平分界 | [`Sharp.separator`](formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](PATHS.txt#L1687) |
-| 134–135 | 取等扫描 | [`Sharp.Family.Axes.costs`](formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](PATHS.txt#L1709) |
-| 136 | 优化差 | [`Sharp.optimized_gap`](formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](PATHS.txt#L1737) |
-| 137 | 体积历史的误差 | [`Sharp.minimax`](formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](PATHS.txt#L1748) |
-| 138–140 | 双标尺反演 | [`Sharp.physical`](formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](PATHS.txt#L1766) |
-| 141–142 | 最佳系数 | [`Sharp.Stability.optimal`](formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](PATHS.txt#L1833) |
-| 143 | 增益误差 | [`Sharp.Stability.normalized`](formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](PATHS.txt#L1843) |
-| 144–146 | 四次访问的解 | [`Sharp.Rod.fields`](formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](PATHS.txt#L1784) |
-| 147 | 信号和总量 | [`Sharp.Rod.table`](formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](PATHS.txt#L1797) |
-| 148 | 单标尺下界 | [`Sharp.Rod.obstruction`](formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](PATHS.txt#L1808) |
-| 149 | 最优方向 | [`Sharp.Rod.attains`](formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](PATHS.txt#L1825) |
+| 65–72 | 反射与残差的独立优化 | [`Experiment.characterize`](formal/SymmetryOrder/Rate/Readings.lean#L76) | [4](PATHS.txt#L1236) |
+| 73–80 | 面片混合、平直检验与归一化 | [`Directions.Tests.unique`](formal/SymmetryOrder/Rate/Directions.lean#L142) | [9](PATHS.txt#L1344) |
+| 81–84 | 从正参照和各向固定到扫描总量 | [`whole`](formal/SymmetryOrder/Rate/Bridge.lean#L53) | [28](PATHS.txt#L1367) |
+| 88–93 | 同一解的两次访问，固定扫描 | [`Shape.counterexample`](formal/SymmetryOrder/Rate/Solution.lean#L52) | [24](PATHS.txt#L1468) |
+| 97–102 | 量子方向读数与固定几何 | [`QShape.conservation`](formal/SymmetryOrder/Rate/QuantumHistory.lean#L75) | [14](PATHS.txt#L1557) |
+| 103–107 | 全体历史态的可辨识性判据 | [`Tomography.cstar_iff`](formal/SymmetryOrder/Rate/CStarScope.lean#L31) | [10](PATHS.txt#L1604) |
+| 103–107 | 逐层传播的充分条件 | [`Tomography.Propagation.conserve`](formal/SymmetryOrder/Rate/Propagation.lean#L59) | [5](PATHS.txt#L1616) |
+| 108 | 直接从可辨识性到静态总量 | [`Tomography.stationary`](formal/SymmetryOrder/Rate/Physical.lean#L46) | [23](PATHS.txt#L1630) |
+| 108 | 一般形变的变化界 | [`Tomography.evolution`](formal/SymmetryOrder/Rate/Physical.lean#L56) | [11](PATHS.txt#L1655) |
+| 108 | 量子分支的静态总量 | [`Tomography.quantum_fixed`](formal/SymmetryOrder/Rate/Physical.lean#L75) | [12](PATHS.txt#L1668) |
+| 109–113 | 经典同比例伸缩 | [`Stretch.spatial`](formal/SymmetryOrder/Rate/TwoScales.lean#L33) | [14](PATHS.txt#L1692) |
+| 109–113 | 量子同比例伸缩 | [`Stretch.quantum`](formal/SymmetryOrder/Rate/TwoScales.lean#L47) | [15](PATHS.txt#L1708) |
+| 109–113 | 例外速率和无穷端 | [`Stretch.exceptional`](formal/SymmetryOrder/Rate/FiniteSpeeds.lean#L78) | [4](PATHS.txt#L1728) |
+| 114–116 | 随机弧线与分割面的面积界 | [`Ripple.sampled_bound`](formal/SymmetryOrder/Rate/ArcTest.lean#L80) | [10](PATHS.txt#L1749) |
+| 117–121 | 扫描优化后仍有严格差距 | [`Shape.Lens.Scans.counterexample`](formal/SymmetryOrder/Rate/Separated.lean#L72) | [20](PATHS.txt#L1794) |
+| 122 | 由方向和参照读出差距 | [`Shape.Lens.Scans.gap_from_gains`](formal/SymmetryOrder/Rate/Minimized.lean#L65) | [19](PATHS.txt#L1816) |
+| 123–125, 135 | 双速率定律 | [`Sharp.Family.two_speed`](formal/SymmetryOrder/Rate/OptimalPair.lean#L65) | [14](PATHS.txt#L1907) |
+| 126–127 | 高度矩 | [`Sharp.Sampling.even`](formal/SymmetryOrder/Rate/Deficit.lean#L81) | [10](PATHS.txt#L1837) |
+| 128–130 | 切平面比较 | [`Sharp.Rates.compare`](formal/SymmetryOrder/Rate/FaceBound.lean#L76) | [5](PATHS.txt#L1866) |
+| 131–132 | 体积偏差 | [`Sharp.Sampling.bias_bound`](formal/SymmetryOrder/Rate/VolumeBias.lean#L52) | [8](PATHS.txt#L1849) |
+| 133 | 平分界 | [`Sharp.separator`](formal/SymmetryOrder/Rate/SharpLeaf.lean#L74) | [12](PATHS.txt#L1873) |
+| 134–135 | 取等扫描 | [`Sharp.Family.Axes.costs`](formal/SymmetryOrder/Rate/OptimalPair.lean#L47) | [10](PATHS.txt#L1895) |
+| 136 | 优化差 | [`Sharp.optimized_gap`](formal/SymmetryOrder/Rate/ExactVisits.lean#L68) | [9](PATHS.txt#L1923) |
+| 137 | 体积历史的误差 | [`Sharp.minimax`](formal/SymmetryOrder/Rate/ExactVisits.lean#L74) | [5](PATHS.txt#L1934) |
+| 138–140 | 双标尺反演 | [`Sharp.physical`](formal/SymmetryOrder/Rate/TwoRods.lean#L50) | [16](PATHS.txt#L1952) |
+| 141–142 | 最佳系数 | [`Sharp.Stability.optimal`](formal/SymmetryOrder/Rate/SharpConstant.lean#L35) | [8](PATHS.txt#L2019) |
+| 143 | 增益误差 | [`Sharp.Stability.normalized`](formal/SymmetryOrder/Rate/SharpConstant.lean#L77) | [7](PATHS.txt#L2029) |
+| 144–146 | 四次访问的解 | [`Sharp.Rod.fields`](formal/SymmetryOrder/Rate/SingleSignal.lean#L71) | [11](PATHS.txt#L1970) |
+| 147 | 信号和总量 | [`Sharp.Rod.table`](formal/SymmetryOrder/Rate/VisitTable.lean#L40) | [9](PATHS.txt#L1983) |
+| 148 | 单标尺下界 | [`Sharp.Rod.obstruction`](formal/SymmetryOrder/Rate/SingleSignal.lean#L80) | [15](PATHS.txt#L1994) |
+| 149 | 最优方向 | [`Sharp.Rod.attains`](formal/SymmetryOrder/Rate/SingleSignal.lean#L55) | [6](PATHS.txt#L2011) |
 
 在 `verification` 目录中逐条追查。前两条分别核对静态推导与优化后的反例，最后一条独立复算坐标恒等式。
 
@@ -232,19 +305,19 @@ python check_lean.py --trace Rate.Shape.Sharp.Rod.obstruction
 
 ## 第二部分的复验路线
 
-先看第 36 至 42 页的实验前提，再读第 48、56 和 59 页。附录 B.4、B.5 分别摘录静态和运动推导。证明核对使用固定的[源码版本](https://github.com/beiyu252/papers/commit/12e26e8b98e5ceb15418f4dfde16f443bb56b40f)和[本次运行记录版本](https://github.com/beiyu252/papers/commit/b78c0ee2faf9c17667928a05188833d28089fec1)。
+先看第 36 至 42 页的实验前提，再读第 48、56 和 59 页。附录 B.4、B.5 分别摘录静态和运动推导。证明核对使用固定的[源码版本](https://github.com/beiyu252/papers/commit/d39af03d54c07c7d1863c5fee811ed8c6d101dab)和[本次运行记录版本](https://github.com/beiyu252/papers/commit/7679352dd210395ced713d586c1d1c4ba0f6acf9)。
 
 | 问题 | 从哪一条声明开始 | 需要检查的输入 |
 | --- | --- | --- |
-| 两项是否独立定义 | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [跨尺度](PATHS.txt#L434) | 标签均值、二阶矩、交叉矩和对称读数子群。两个最优值均可不取到。 |
-| 封闭量子过程 | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [证明路径](PATHS.txt#L440) | 搬运两个制备的幺正算符。允许各时刻间的演化不同。固定迹参照的[三态判据](PATHS.txt#L460)另需同维的完全正保迹通道。 |
-| 引力与物质 | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [经典记录](PATHS.txt#L448) · [联合观测](PATHS.txt#L455) | 物理解空间上两种制备的测度及各时刻完整数据的可测等价。可逆性需要物理根据。这里没有形式化一般爱因斯坦方程的适定性。 |
-| 静态引力能量 | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 条路径](PATHS.txt#L477) | 星团输入、共同的固有径向坐标和半径平方固定。不要预填能量相等。 |
-| 外端和静态曲面 | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [有限性反例](PATHS.txt#L501) | 未加尺度权重的积分有界仍允许无穷能量。固定曲面族需要正则邻域、指定面积测度和合法导数。 |
-| 一般形变 | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [两种刻度](PATHS.txt#L516) · [非球形伸缩](PATHS.txt#L543) | 存储的参考几何、当前倍率和相应导数。给定一个有限外端后才能应用第二个极限的判据。 |
-| 无碰撞尺度界 | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 条路径](PATHS.txt#L559) | 粒子配对、权重、自由粒子的质量壳、测地线时间分量和两个时刻的法向约束。 |
-| 闭合反例 | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 条路径](PATHS.txt#L590) · [最优误差](PATHS.txt#L623) | 守恒标签可取任意类型。当前内禀距离和膨胀符号在两次事件中完全一致。 |
-| 标定的限制 | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [压力检验](PATHS.txt#L507) | 两种局部曲率读数在零径压类中重合。混合峰值只检验延拓歧义。 |
+| 两项是否独立定义 | [`best_residual`](formal/SymmetryOrder/Prediction/Risk.lean#L70) → [`decompose`](formal/SymmetryOrder/Prediction/Risk.lean#L113) · [跨尺度](PATHS.txt#L620) | 标签均值、二阶矩、交叉矩和对称读数子群。两个最优值均可不取到。 |
+| 封闭量子过程 | [`quantum`](formal/SymmetryOrder/Prediction/States.lean#L121) · [证明路径](PATHS.txt#L626) | 搬运两个制备的幺正算符。允许各时刻间的演化不同。固定迹参照的[三态判据](PATHS.txt#L646)另需同维的完全正保迹通道。 |
+| 引力与物质 | [`histories`](formal/SymmetryOrder/Prediction/Histories.lean#L22) · [经典记录](PATHS.txt#L634) · [联合观测](PATHS.txt#L641) | 物理解空间上两种制备的测度及各时刻完整数据的可测等价。可逆性需要物理根据。这里没有形式化一般爱因斯坦方程的适定性。 |
+| 静态引力能量 | [`fixed_prediction`](formal/SymmetryOrder/Gravity/PredictionEnergy.lean#L124) · [22 条路径](PATHS.txt#L663) | 星团输入、共同的固有径向坐标和半径平方固定。不要预填能量相等。 |
+| 外端和静态曲面 | [`infinite_prediction`](formal/SymmetryOrder/Gravity/PredictionExamples.lean#L40) · [`family`](formal/SymmetryOrder/Gravity/SurfaceScale.lean#L35) · [有限性反例](PATHS.txt#L687) | 未加尺度权重的积分有界仍允许无穷能量。固定曲面族需要正则邻域、指定面积测度和合法导数。 |
+| 一般形变 | [`measured_end`](formal/SymmetryOrder/Gravity/Deformation.lean#L115) · [两种刻度](PATHS.txt#L702) · [非球形伸缩](PATHS.txt#L729) | 存储的参考几何、当前倍率和相应导数。给定一个有限外端后才能应用第二个极限的判据。 |
+| 无碰撞尺度界 | [`particles_to_gravity`](formal/SymmetryOrder/Gravity/GasFromTracks.lean#L43) · [21 条路径](PATHS.txt#L745) | 粒子配对、权重、自由粒子的质量壳、测地线时间分量和两个时刻的法向约束。 |
+| 闭合反例 | [`counterexample`](formal/SymmetryOrder/Gravity/ObservedCycle.lean#L50) · [25 条路径](PATHS.txt#L776) · [最优误差](PATHS.txt#L809) | 守恒标签可取任意类型。当前内禀距离和膨胀符号在两次事件中完全一致。 |
+| 标定的限制 | [`static_choice`](formal/SymmetryOrder/Gravity/TidalChoice.lean#L140) · [压力检验](PATHS.txt#L693) | 两种局部曲率读数在零径压类中重合。混合峰值只检验延拓歧义。 |
 
 ### 定理 10 的推理顺序
 
@@ -347,9 +420,9 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 ### 跟踪一条证明
 
-下载并打开[双语证明导读](proof-map.html)。从定理 180 检查物质总量为何守恒，或在定理 125 比较静态读数。可选 70 个主题。页面可离线阅读与搜索。下划线链接打开 GitHub 上的固定版本。
+下载并打开[双语证明导读](proof-map.html)。从定理 180 检查物质总量为何守恒，或在定理 125 比较静态读数。可选 110 个主题。页面可离线阅读与搜索。下划线链接打开 GitHub 上的固定版本。
 
-“依赖路径”根据 [PATHS.txt](PATHS.txt) 展示 422 个入口与 5,068 条指定路径。“排除检查”根据 [Audit.lean](formal/Audit.lean) 展示本次审计通过的 430 组清单，共 2,009 项，含跨组重复。排除某个名称不能保证不会通过别的前提引入同一内容。页面中的物理解释仍需同论文和原始类型对照。
+“依赖路径”根据 [PATHS.txt](PATHS.txt) 展示 608 个入口与 8,412 条指定路径。“排除检查”根据 [Audit.lean](formal/Audit.lean) 展示本次审计通过的 660 组清单，共 3,312 项，含跨组重复。排除某个名称不能保证不会通过别的前提引入同一内容。页面中的物理解释仍需同论文和原始类型对照。
 
 使用 Python 3.10 或以上版本在本目录运行 `python proof_map.py --check` 可检查导读能否由存档重建。运行 `python proof_map.py` 可重新生成。这两项操作只处理记录。实际的内核重验和依赖遍历由上述 Lean 命令执行。
 
@@ -357,11 +430,11 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 下载 [explore.html](explore.html) 后用浏览器打开。前八组中英文实验依次展示量子交换、星团有限尺度估计、伸缩外层、闭合切片、四结果预测、粒子伸缩界、同一历史上的两个事件和静态压力标定。第七组可把两次事件的时刻对调，使质量差变号。第八组可固定测站，单独观察压力引起的潮汐响应。第九至十二组可检验有符号速率、剪切、无穷端的例外速率和滤波次序。第十三组对照双标尺反演与几何总量，第十四组比较固定方向的两对读数。剪切实验同时给出原轴差和允许两轴时的优化差。第十五至二十组检验物理隔离、响应阈值、两项增益、测量误差、量子歧义和非紧尾部。第二十一至二十六组比较两种扫描、静态空间内的场演化、真空尖点、相反剪切、半径反演和时间导数。第二十七至三十组在三轴真空中比较线性和非线性张量设置、两族环面、幂界和有限精度。第 31 至 42 组可检验历史分支、扫描权重、静态闭合空间、恒星、球帽和膨胀尘埃的读数。
 
-页面采用双精度和独立的对数半径辛普森积分。打开时按 10⁻¹⁰ 的绝对误差阈值核对附录 A.1 及所列特例，结果见“计算方法和适用条件”。这些数值演示单独运行，未计入形式化证明、主体 30 组复算或 99 项回归测试。误差阈值只用于所列检验值，不给出整条曲线的误差界。
+页面采用双精度和独立的对数半径辛普森积分。打开时按 10⁻¹⁰ 的绝对误差阈值核对附录 A.1 及所列特例，结果见“计算方法和适用条件”。这些数值演示单独运行，未计入形式化证明、主体 30 组复算或 116 项回归测试。误差阈值只用于所列检验值，不给出整条曲线的误差界。
 
 还可用 Node.js 运行 [`node check_explore.mjs`](check_explore.mjs)，复验第 27 至 30 组的浏览器计算模型。检查覆盖 76,000 组正设置、1,900 次普通设置拒绝反演、2,005 个时间样本和 4,550 对带误差读数。记录的最大差只针对该网格。 对新增实验还复查两组各 2,121 个参数组合和 12 项独立积分。
 
-### 用 151 个例子检验正式证明的用法
+### 用 221 个例子检验正式证明的用法
 
 [Applications.lean](Applications.lean) 从已构建的 `SymmetryOrder` 库导入定理。前三个例子共用同一个度规输入类型和同一种报告谓词。它们分别对应正文的第 15.3、15.5 和 17 节。
 
@@ -472,7 +545,22 @@ lake env lean -DwarningAsError=true ../Applications.lean
 - 物质外部的质量 · [`measured_outer`](Applications.lean#L1091) · [`some_source`](Applications.lean#L1096) · [`varies_inside`](Applications.lean#L1101)
 - 尘埃精确解 · [`dust_positive`](Applications.lean#L1107) · [`net_normalized`](Applications.lean#L1110) · [`rate_signs`](Applications.lean#L1115) · [`two_dust_times`](Applications.lean#L1120)
 
-运行 `python check_lean.py` 或 `python verify.py --check-files --lean` 时，程序会另行编译这份文件，检查 151 项声明的名称及各自的 `#print axioms` 输出。它们不计入库的 647 个模块和 13,093 条重验声明。[运行记录](RESULTS.txt)单列 151 项结果。
+**附录 G 的 70 项应用**
+
+- 自旋与应力 · [`reaction_jump`](Applications.lean#L1130) · [`moving_inside`](Applications.lean#L1135) · [`response_zero`](Applications.lean#L1141) · [`estimate_both`](Applications.lean#L1147) · [`change_stress_only`](Applications.lean#L1154)
+- 历史记录与预报 · [`axes_sufficient`](Applications.lean#L1161) · [`no_geometry_test`](Applications.lean#L1164) · [`zero_precession`](Applications.lean#L1169) · [`separated_slopes`](Applications.lean#L1174) · [`same_ensemble`](Applications.lean#L1180) · [`reference_does_not_fix_branch`](Applications.lean#L1185)
+- 算符关联与有限样本 · [`first_cost`](Applications.lean#L1193) · [`shift_slope`](Applications.lean#L1196) · [`entangled_change`](Applications.lean#L1201) · [`positive_jordan_record`](Applications.lean#L1207) · [`copies_needed`](Applications.lean#L1212) · [`attains_four`](Applications.lean#L1218)
+- 相干端口与能量 · [`invertible_amplitude`](Applications.lean#L1236) · [`restore_joint`](Applications.lean#L1240) · [`complete_access`](Applications.lean#L1244) · [`stress_present`](Applications.lean#L1248) · [`lack_of_commutation`](Applications.lean#L1254) · [`two_readings`](Applications.lean#L1259) · [`gravitational_units`](Applications.lean#L1272)
+- 闭宇宙中的尺度与速度 · [`two_ratios`](Applications.lean#L1278) · [`unit_reference`](Applications.lean#L1282) · [`model_positive`](Applications.lean#L1286) · [`at_rest_once`](Applications.lean#L1289) · [`noise_invariant`](Applications.lean#L1293) · [`round_work`](Applications.lean#L1298) · [`same_information`](Applications.lean#L1303) · [`different_backgrounds`](Applications.lean#L1309)
+- 固定空间与时变压力 · [`phase_at_start`](Applications.lean#L1320) · [`time_dependent`](Applications.lean#L1323) · [`invariant_slope`](Applications.lean#L1326) · [`restless`](Applications.lean#L1333) · [`fixed_volume`](Applications.lean#L1336)
+- 紧致物体和束缚 · [`small_body`](Applications.lean#L1340) · [`small_G`](Applications.lean#L1344) · [`weighed`](Applications.lean#L1346) · [`deficit_detected`](Applications.lean#L1351) · [`binding_amount`](Applications.lean#L1356) · [`spin_prepared`](Applications.lean#L1367)
+- 尘埃云与无穷远 · [`first_slice`](Applications.lean#L1369) · [`cloud_initial`](Applications.lean#L1371) · [`cloud_conservation`](Applications.lean#L1375) · [`external_reception`](Applications.lean#L1379) · [`thin_and_thick`](Applications.lean#L1388) · [`decay_only`](Applications.lean#L1393)
+- 非紧静态空间 · [`uniform_device`](Applications.lean#L1403) · [`measured_cylinder`](Applications.lean#L1408) · [`uniform_flat_read`](Applications.lean#L1412) · [`no_finite_cylinder`](Applications.lean#L1419) · [`additive_cylinder`](Applications.lean#L1426)
+- 受应变影响的能谱 · [`laboratory_law`](Applications.lean#L1436) · [`laboratory_cycle`](Applications.lean#L1442) · [`levels_visible`](Applications.lean#L1447) · [`levels_hidden`](Applications.lean#L1450) · [`gate_closed`](Applications.lean#L1453) · [`spin_removal`](Applications.lean#L1456)
+- 分辨率 · [`exact_gate`](Applications.lean#L1459) · [`gate_margin`](Applications.lean#L1463) · [`midpoint_ambiguity`](Applications.lean#L1467) · [`near_failure`](Applications.lean#L1471)
+- 可见记录与扇区标记 · [`same_high_order`](Applications.lean#L1476) · [`restricted_start`](Applications.lean#L1479) · [`joint_start`](Applications.lean#L1483) · [`restricted_later`](Applications.lean#L1487) · [`changed_total`](Applications.lean#L1491) · [`cannot_forecast`](Applications.lean#L1495)
+
+运行 `python check_lean.py` 或 `python verify.py --check-files --lean` 时，程序会另行编译这份文件，检查 221 项声明的名称及各自的 `#print axioms` 输出。它们不计入库的 757 个模块和 15,221 条重验声明。[运行记录](RESULTS.txt)单列 221 项结果。
 
 ### 内核和公理检查
 
@@ -482,15 +570,15 @@ lake env lean -DwarningAsError=true ../Applications.lean
 
 - 拒绝项目自加公理、`unsafe` 及 `partial` 声明。遍历全部证明及定义的传递公理依赖，只允许 `propext`、`Classical.choice` 与 `Quot.sound`。任何 `sorryAx` 都会导致失败。
 - Lean 有时在不同导入分支生成同名辅助引理。只接受类型、证明项等整条定理记录完全相同的情况。若上游已存在同一条记录，仍将本地证明用新名字送入内核。另查不同内部名称在去掉私有前缀后是否重名。发现冲突即拒绝重验。
-- 从 422 个主要声明的类型和证明项遍历项目依赖，核对 5,068 条依赖路径，另做 430 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。另查径向界和切向界不相互调用，并检查显式实例的证明不调用任一符号界。另核对双标尺公式没有调用目标总量、场方程证明不使用优化值、取等证明不依赖单标尺下界。
-- 本版共 647 个项目模块，重验 13,093 条声明，其中 9,212 个定理常量包含编译器生成的辅助引理。对照表有 1,744 项、2,846 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
-- [双语核对](editions.py)要求[中文索引](PROOFS.md)与[英文索引](PROOFS.en.md)逐行给出相同的证明引用。两版的 3,590 处行内公式和 815 处独立排版公式按原始数学源码比对。正文共 1,026 处引用，定位到 830 个不同的 Lean 源码位置。161 段 Lean 代码按行同原文件核对，附录 C 的统计表还要与实时计数一致。检查公式和链接有助于发现转录差异，译文语义仍需审阅。第 249 页表格还逐项核对质量与两个方向的收缩符号。另用有理数重算两个事件的速度、质量差、总变差之差和最优误差，避免两版同步转录错误。新增测试还核对速率平方判据、方向反演式、压缩系数以及精确差与下界的区分。另核对至式（586）的数学源码，并逐条比对 586 个编号公式的 Typst 转录摘要，测试通过故意改动系数、分支和符号来检查拒绝机制。
+- 从 608 个主要声明的类型和证明项遍历项目依赖，核对 8,412 条依赖路径，另做 660 组排除检查。例如，守恒条件不能引用总能量、局部仪器的共同极限或尾部有界条件。度规总定理不能引用从空间固定出发的证明。陀螺记录的定义不能调用已算出的自旋转速比或能量恢复公式。这样可以发现证明改动引入的特定依赖。审查概念定义和物理假设仍需阅读原文及声明的类型。另查径向界和切向界不相互调用，并检查显式实例的证明不调用任一符号界。另核对双标尺公式没有调用目标总量、场方程证明不使用优化值、取等证明不依赖单标尺下界。
+- 本版共 757 个项目模块，重验 15,221 条声明，其中 10,659 个定理常量包含编译器生成的辅助引理。对照表有 2,219 项、3,457 个不同的证明引用。每个链接都核对所属模块、声明名称与源文件行号。该数量不表示论文中有数千个独立定理。
+- [双语核对](editions.py)要求[中文索引](PROOFS.md)与[英文索引](PROOFS.en.md)逐行给出相同的证明引用。两版的 3,945 处行内公式和 937 处独立排版公式按原始数学源码比对。正文共 1,227 处引用，定位到 1,025 个不同的 Lean 源码位置。205 段 Lean 代码按行同原文件核对，附录 C 的统计表还要与实时计数一致。检查公式和链接有助于发现转录差异，译文语义仍需审阅。第 249 页表格还逐项核对质量与两个方向的收缩符号。另用有理数重算两个事件的速度、质量差、总变差之差和最优误差，避免两版同步转录错误。新增测试还核对速率平方判据、方向反演式、压缩系数以及精确差与下界的区分。另核对至式（708）的数学源码，并逐条比对 708 个编号公式的 Typst 转录摘要，测试通过故意改动系数、分支和符号来检查拒绝机制。
 
 ### 追查引力证明
 
-在 `verification` 目录中可以打印重验后的实际依赖路径。也可直接查看[完整记录](PATHS.txt)、[度规总定理](PATHS.txt#L711)、[陀螺实验](PATHS.txt#L657)和[稀疏采样](PATHS.txt#L628)。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
+在 `verification` 目录中可以打印重验后的实际依赖路径。也可直接查看[完整记录](PATHS.txt)、[度规总定理](PATHS.txt#L897)、[陀螺实验](PATHS.txt#L843)和[稀疏采样](PATHS.txt#L814)。默认显示度规总定理的 20 条路径。整圈陀螺实验和从曲率信号恢复质量各有 18 条路径，可按声明名选取。用 `--trace all` 查看全部路径。
 
-附录 D 的路径记录可直达[尺寸判据](PATHS.txt#L888)、[径向端平衡](PATHS.txt#L941)、[伸缩速度](PATHS.txt#L962)、[相反的符号界](PATHS.txt#L967)、[显式剖面](PATHS.txt#L985)、[真空](PATHS.txt#L1000)、[同半径比较](PATHS.txt#L1016)和[平直辐射](PATHS.txt#L1032)。
+附录 D 的路径记录可直达[尺寸判据](PATHS.txt#L1074)、[径向端平衡](PATHS.txt#L1127)、[伸缩速度](PATHS.txt#L1148)、[相反的符号界](PATHS.txt#L1153)、[显式剖面](PATHS.txt#L1171)、[真空](PATHS.txt#L1186)、[同半径比较](PATHS.txt#L1202)和[平直辐射](PATHS.txt#L1218)。
 
 ```sh
 python check_lean.py --trace
@@ -503,7 +591,7 @@ python check_lean.py --trace Radial.EinsteinInput.sampled_energy
 
 ### 反向测试
 
-在 `verification` 目录运行 `python -m unittest`，执行 95 项快速测试，另有 4 项需使用 Lean。可以检出遗漏条目、错行、缺失模块、异常公理、公式改动、印刷代码差异、表格数值或统计错误。完成构建后，在 `formal` 目录运行以下命令以执行全部 99 项测试。
+在 `verification` 目录运行 `python -m unittest`，执行 112 项快速测试，另有 4 项需使用 Lean。可以检出遗漏条目、错行、缺失模块、异常公理、公式改动、印刷代码差异、表格数值或统计错误。完成构建后，在 `formal` 目录运行以下命令以执行全部 116 项测试。
 
 ```sh
 lake env python ../test_check_lean.py --kernel
@@ -530,15 +618,15 @@ python readout.py --pair 1/4 1/4 kasner 0.301194 --setting 1 1 1 --target 1 --G 
 
 `tensor` 接受与 `hopf` 相同的七个增益，不用 `--geometry`。这时只返回局部张量、平均值和剪切范数平方。`hopf` 要求在中心环面的面积半径上测量，主轴依次为水平、水平、纤维。七项可以是精确分数或 `a,b` 形式的 $a+b\sqrt5$。十进制按精确分数解析，带舍入的七项未必通过等式检查。`kasner` 要求固定轴序、正时刻、正探测长度、正非线性系数及给定的引力单位。极端输入若在 2,048 次二分内达不到所选相对分辨率，程序会报告数值限制。
 
-**检验的边界。** [Readout.lean](Readout.lean) 是库外程序。它另查 20 个实数定理和公理依赖，10 项 [Python 测试](check_readout.py)包含非对角张量示例、符号、边界和第 265 页全部九个数。两组均独立于 647 个库模块、151 项库外应用和 99 项回归测试。Lean 未验证 Python 解释器、浮点实现或数值积分误差。
+**检验的边界。** [Readout.lean](Readout.lean) 是库外程序。它另查 20 个实数定理和公理依赖，10 项 [Python 测试](check_readout.py)包含非对角张量示例、符号、边界和第 265 页全部九个数。两组均独立于 757 个库模块、221 项库外应用和 116 项回归测试。Lean 未验证 Python 解释器、浮点实现或数值积分误差。
 
 [七个增益是否相容](Readout.lean#L53) · [霍普夫扫描](Readout.lean#L73) · [静态数值例](Readout.lean#L85) · [有序扇区的行列式值域](Readout.lean#L163) · [二分区间界](Readout.lean#L186) · [补测值域](Readout.lean#L251) · [从一次读数到实测变差](Readout.lean#L280) · [三轴数值例](Readout.lean#L297) · [相容中点与误差界](Readout.lean#L328)
 
 ## 复算代数和附录
 
-`python verify.py` 默认运行代数与数值复算。加 `--check-files` 会按[校验清单](paper.sha256)核对两版各三种格式及三十七幅共用图，共 43 个文件，读取两种语言中附录 A 与 E.13 各九个印刷值，并校验双语公式、声明链接和源码摘录。重复数值只计一次。加 `--lean` 才会启动 Lean。已有依赖时，单独运行代数及数值部分无需网络。文本校验基于 LF 换行。
+`python verify.py` 默认运行代数与数值复算。加 `--check-files` 会按[校验清单](paper.sha256)核对两版各三种格式及四十六幅共用图，共 52 个文件，读取两种语言中附录 A 与 E.13 各九个印刷值，并校验双语公式、声明链接和源码摘录。重复数值只计一次。加 `--lean` 才会启动 Lean。已有依赖时，单独运行代数及数值部分无需网络。文本校验基于 LF 换行。
 
-另有八项独立复算。程序每次在新进程中运行，核对分组编号和每组的标量数。加 `--check-files` 时还逐行比对记录与附录 C 的统计，按[图 6 至 8](prediction_plots.py)、[图 9 至 15](rate_plots.py)、[图 16 至 18](sharp_plots.py)、[图 19 至 27](directional_plots.py)、[图 28](size_plot.py)、[图 29 至 31](kasner_plots.py)和[图 32 至 37](intrinsic_plots.py)的公式重新生成矢量图并核对字节。
+另有九项独立复算。程序每次在新进程中运行，核对分组编号和每组的标量数。加 `--check-files` 时还逐行比对记录与附录 C 的统计，按[图 6 至 8](prediction_plots.py)、[图 9 至 15](rate_plots.py)、[图 16 至 18](sharp_plots.py)、[图 19 至 27](directional_plots.py)、[图 28](size_plot.py)、[图 29 至 31](kasner_plots.py)、[图 32 至 37](intrinsic_plots.py)和[图 38 至 46](reaction_plots.py)的公式重新生成矢量图并核对字节。
 
 | 核对对象 | 检验方法 |
 | --- | --- |
@@ -555,6 +643,7 @@ python readout.py --pair 1/4 1/4 kasner 0.301194 --setting 1 1 1 --target 1 --G 
 | [第四部分](directional_checks.py) | [36 组、341 项精确残差](DIRECTIONAL.txt)，含分叉、剪切、量子界、曲面收缩、耦合场方程和固有时间记录反演 |
 | [附录 E](kasner_checks.py) | [15 组、96 项精确残差](KASNER.txt)，含曲率、谱、端点、幂次和误差估计，另有 9 项积分比较 |
 | [附录 F](intrinsic_checks.py) | [39 组、520 项精确残差](INTRINSIC.txt)，另有 34 项数值比较，工作精度 70 位，缩放容差 10⁻⁴⁰ |
+| [附录 G](reaction_checks.py) | [37 组、481 项精确残差](REACTION.txt)，另有 57 项数值比较，工作精度 75 位，缩放容差 10⁻⁴⁰ |
 
 附录 E 使用 46 位十进制工作精度。对式（371）作面积积分，再按式（375）用完全椭圆积分独立求值。九项比较的相对误差阈值为 $10^{-34}$。另从记录读取第 265 页的九个数，检查印刷舍入。严格的极限、幂界和误差阶来自 Lean 证明。
 

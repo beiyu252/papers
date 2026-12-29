@@ -1,6 +1,83 @@
 # Reviewing symmetry–order conservation against the original questions
 
-28 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+29 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
+
+## Version 5.3 review
+
+**There are three questions.** A single loss defines symmetry and order separately, allowing both to respond to the gravitating apparatus. Comparing two times requires knowing which readings the joint system can transport. Expressing a total in energy units also requires a rule relating the rulers to stress, curvature and volume. Appendix G and the [short-step supplement](verification/CHANNEL.en.md) give proofs and failure tests for each step.
+
+### 1　What do the two gains measure?
+
+Compare preparations $p,q$ with equal priors in repeated trials. Allow self-adjoint scores $x$. Write $L(x)=(p(x)-q(x))/2$ and $C(x)=(p(x^2)+q(x^2))/2$. Use the joint state $\omega$ to read geometry $X$ and apparatus stress $T$. In common units set
+
+$$
+D=\omega((X+\alpha 1+\ell T)^2)+R,\qquad R\ge0,\qquad
+F(x,y)=L(x)-\tfrac12[C(x)+D C(y)] .
+$$
+
+$D$ includes stress variance and symmetrized covariance between geometry and stress. Changes in the mean source also modify the geometry through the field equations. Take $I=\sup_z F(z,0)$ and optimize separately over common scores and the cost-orthogonal scores. Rescaling gives
+
+$$
+S=\sup_z F(z,z)=\frac I{1+D},\qquad
+O=\sup_z F(Dz,-z)=\frac{D I}{1+D}.
+$$
+
+The [decomposition theorem](verification/formal/SymmetryOrder/Reaction/Gains.lean#L64) defines each part separately. At zero weight the second optimum vanishes. Six settings separate [operator correlations](verification/formal/SymmetryOrder/Reaction/Correlated.lean#L34). $I$ measures the best predictive gain for a pair under specified access. A context-free degree of symmetry and order for a single object remains unestablished.
+
+### 2　What must supplement physical isolation?
+
+**Semiclassical rulers.** Vanishing external input gives both trajectories the same internal equation. Local Lipschitz regularity makes solutions that meet agree throughout the connected interval. Three spatial Einstein equations recover directional pressures. In G.11 let $v_i$ denote the Pauli vectors of the directional responses and $k$ the precession vector. A geometric record including pressure derivatives distinguishes histories uniformly over the allowed initial rates and spins exactly when
+
+$$
+(\exists\,i,\ v_i\times k\ne 0)\quad\lor\quad \det(v_1,v_2,v_3)\ne 0 .
+$$
+
+See [uniqueness from a phase point](verification/formal/SymmetryOrder/Reaction/Flow.lean#L44), the [observability criterion](verification/formal/SymmetryOrder/Reaction/Rank.lean#L49) and the [derivation from history laws to a total](verification/formal/SymmetryOrder/Reaction/Pipeline.lean#L44). The criterion refers to this specific finite-order record.
+
+**Joint quantum readings.** We propose separate short-step tests. Maps on one joint algebra compose in time order, preserve adjoints and do not amplify probability. In the finite-branch example $Q(x)=\sum_j W_j^*xW_j$, impose the following uniform bounds as the step length $h$ goes to zero on each compact segment,
+
+$$
+\|1-Q(1)\|=o(h),\qquad
+\sup_{\|x\|\le1}\left\|\sum_j[x,W_j]^*[x,W_j]\right\|=o(h).
+$$
+
+The bounds control leakage and disturbance separately. A [branch-amplitude test](verification/ClosedChannel.lean#L1046) suffices. [Bisection](verification/ClosedChannel.lean#L1155) recovers the unit effect, then eliminates the [square defect](verification/ClosedChannel.lean#L1193). Polarization and local inversion give a multiplicative bijection. All terminal joint expectations determine the [earlier expectation records](verification/ClosedChannel.lean#L1311). The scores and their quadratic costs transfer in both directions, [preserving the sum](verification/ClosedChannel.lean#L1291). No time-translation symmetry, energy conservation or inverse evolution is assumed. This result gives no error-free single-copy discrimination.
+
+### 3　Where does the sum enter the energy proof?
+
+Store a positive reference $i=I_s$. On identically prepared copies at the present time use $\alpha,\ell=\pm1$. The decomposition directly gives
+
+$$
+\frac i8\left(S_{++}^{-1}-S_{-+}^{-1}+S_{+-}^{-1}-S_{--}^{-1}\right)
+=\frac{i}{I_t}\omega(X).
+$$
+
+Conservation cancels the bias factor. Changes of curvature already caused by the apparatus remain in $X$. An independent volume calibration uses $B=C_{\mathrm{geom}}+\operatorname{cof}H$ with proper strain-rate tensor $H$. Equations (24)–(26) of the supplement specify operator order, volume weighting and coupling. The [two-scan theorem](verification/ClosedChannel.lean#L1326) requires measurability, volume coverage and countably additive recordings. With all marked length operators fixed on an open interval, $H=0$ and both intrinsic curvature and volume weighting stay fixed. The two integrals agree. Real-valued conservation requires finiteness. Direct geometric measurements also give static equality. The testable role of gain conservation is to license the stored reference.
+
+**Directional scale law.** On a flat three-torus take proper periods $a_i>0$, $h_i=\dot a_i/a_i$, $b=(h_2h_3,h_3h_1,h_1h_2)$ and $Q=\sum_i b_i$. For specified $\kappa\ge0$ and $G>0$ the [result in (616)](verification/formal/SymmetryOrder/Reaction/Anisotropy.lean#L36) reads
+
+$$
+E_\kappa=\frac{\prod_i a_i}{8\pi G}
+\left(\sqrt{(\kappa+|Q|)^2+\tfrac65\sum_i(b_i-Q/3)^2}-\kappa\right).
+$$
+
+**Closed three-sphere.** Use $8\pi G=\hbar=1$, $V_*=2\pi^2$ and an independently calibrated level curve $0<g(a)\le a$, including the common offset. For mirror preparations, precession preserves $I$ and the squared Bloch length $\nu$. The normal constraint fixes the sign of the longitudinal polarization. Equations [(691)](verification/formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L33) and [(692)](verification/formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L47) give
+
+$$
+E_\kappa(t)=3V_*a_t(1+\dot a_t^2)=V_*g(a_t)\big(3+\sqrt{\nu_s-2I_s}\big),\qquad
+\frac{E_\kappa(t)}{E_\kappa(s)}=\frac{g(a_t)}{g(a_s)} .
+$$
+
+Here the source expectation and the geometric total coincide. Summing both would count twice. Constant radius gives $6\pi^2a$. The moving case has a [separate pressure check](verification/formal/SymmetryOrder/Reaction/SpectrumField.lean#L46). G.31–G.34 also give a solution with [rigid lengths and varying pressure](verification/formal/SymmetryOrder/Reaction/RigidGain.lean#L51) and [no timelike isometry flow](verification/formal/SymmetryOrder/Reaction/Rigid.lean#L39).
+
+### 4　Which obstructions survive?
+
+- **Dynamics.** [Theorem 209](verification/formal/SymmetryOrder/Reaction/Obstruction.lean#L29) gives smooth solutions with one internal law, the same entire past and strictly positive stress fluctuations. Their geometries later differ. No causal separation score vanishing on equal records and positive on distinct records can be constant. The interaction lacks local Lipschitz regularity.
+- **Access.** The [sector example in Theorem 243](verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60) has unique full dynamics. The joint, restricted and mirror tests give $1/2$, a change from $0$ to $1/2$, and $7/32$ respectively. Zero input cannot specify the accessible observables.
+- **Probability alone.** On the [same sourced geometry](verification/ClosedChannel.lean#L941), reduced dephasing lowers the mirror gain to $7d^2/32$ with unchanged density and pressure means and variances. This comparison tests an effective channel with its environment outside the readout. The [half-amplitude experiment](verification/channel.html) gives a fourfold reading and a separate bias of about 5.17%.
+- **Domain of energy.** Equal positive strip readings on an [infinite cylinder](verification/formal/SymmetryOrder/Reaction/Replication.lean#L42) exclude a finite, nonnegative, finitely additive total. A [rigid flat torus](verification/formal/SymmetryOrder/Reaction/Counterweight.lean#L68) can read zero. In anisotropy, changing $\kappa$ can change the result. Universal uniqueness, finiteness and a nonzero physical energy remain undetermined by the gain data.
+
+[Version 5.3 verification guide](verification/README.en.md) · [Main run](verification/RESULTS.txt) · [Appendix G checks](verification/REACTION.txt) · [Supplement replay](verification/CHANNEL.txt) · [English supplement PDF](verification/CHANNEL.en.pdf)
 
 ## Version 5.2 review
 
@@ -49,7 +126,7 @@ Integrate the local signals for a general field. With homogeneity, isotropy, the
 
 **Can the device be instantiated?** The [worked example](verification/LABORATORY.en.md) uses two orthogonal qubit states and explicitly time-dependent internal response to supply a reference of one half. At label 2 from time 4 to 60, the areal radius quadruples and the gain ratio falls by a factor of 4096. Each reading returns the same mass as the source integral. The device is a test probe. Its backreaction is omitted from the Einstein equations. See [24 proofs](verification/Laboratory.lean) and the [run log](verification/LABORATORY.txt).
 
-[Version 5.2 guide](verification/README.en.md) · [Appendix F checks](verification/INTRINSIC.txt) · [Two-sphere log](verification/TWO-SPHERE.txt) · [Article](paper.en.pdf)
+[Version 5.2 guide](https://github.com/beiyu252/papers/blob/7d837850411df66ee7de12ae3e678e7160cd10e0/symmetry-order/verification/README.en.md) · [Appendix F checks](verification/INTRINSIC.txt) · [Two-sphere log](verification/TWO-SPHERE.txt) · [Article](paper.en.pdf)
 
 ## Version 5.1 review
 
@@ -179,11 +256,11 @@ This review uses §§22–32 of the [current article](paper.en.md) and the [new 
 
 Specify two physical preparations, the symmetry action and accessible scores first. In a single experiment the gain is the reduction of mean squared error compared with always predicting zero. Across epochs the simulation conditions need justification through transport of the states or record maps. Keeping the entire solution available in an external archive would make this a bookkeeping convention. Section 24 asks what records are actually accessible.
 
-Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L477). The [collisionless calculation](verification/PATHS.txt#L559) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
+Energy comes separately from instruments and field equations. The static argument links [local totals, integrals and calibration](verification/PATHS.txt#L663). The [collisionless calculation](verification/PATHS.txt#L745) uses early occupations, redshift and the normal constraint. Particle matching supplies the preservation of weights. The dynamics of matter cannot be inferred from that record alone.
 
 ### A reproducible negative test
 
-The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L590) and [error bound](verification/PATHS.txt#L623).
+The closed universe of §30 has an internal scalar source. At $t=0,\pi$ both scales equal one and the speeds are $1/32$ and $3/32$. Equatorial mass $M=a(1+\dot a^2)/(2G)$ differs by $1/(256G)$, while two-cap variation differs by $1/(128G)$. Any estimate of equatorial mass using only conserved labels and intrinsic scale errs by at least $1/(512G)$ at one of these events. See the [one-history example](verification/PATHS.txt#L776) and [error bound](verification/PATHS.txt#L809).
 
 In the [offline experiments](verification/explore.html), select “One history” and reverse the two epochs. The gap changes sign. In “Static pressure”, leave the station fixed and vary the time to isolate pressure response. The examples use numerical evaluation. For exact proofs see the [index](verification/PROOFS.en.md).
 

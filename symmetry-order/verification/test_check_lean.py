@@ -36,7 +36,7 @@ class InventoryTests(unittest.TestCase):
                     f"Proof links: SymmetryOrder.{check.ENTRY[name]} ({count} required theorems)"
                     for name, count in check.PROOF_LINKS.items()
                 ),
-                "Separation checks passed: 430 dependency sets",
+                "Separation checks passed: 660 dependency sets",
                 "Kernel replay passed: 2 declarations (1 theorem constants)",
                 "Transitive axioms: #[Classical.choice, Quot.sound, propext]",
                 "AUDIT OK",
@@ -105,7 +105,7 @@ class InventoryTests(unittest.TestCase):
             ("propext]", "propext, sorryAx]", "axiom"),
             ("Transitive axioms:", "Deleted:", "axiom"),
             ("Proof links:", "Removed:", "dependency check"),
-            ("430 dependency sets", "8 dependency sets", "separation"),
+            ("660 dependency sets", "8 dependency sets", "separation"),
             ("AUDIT OK", "", "Incomplete kernel"),
         ]:
             with self.subTest(token=token):
@@ -182,8 +182,8 @@ class IndexTests(unittest.TestCase):
             "定理 49",
             "定理 50",
             "定理 51",
-            *(f"定理 {n}" for n in range(52, 188)),
-            *(f"式（{n}）" for n in range(1, 587)),
+            *(f"定理 {n}" for n in range(52, 245)),
+            *(f"式（{n}）" for n in range(1, 709)),
             "扫描下确界的两侧界",
             "由参照和方向增益读出优化差",
             "从态可辨识到静态总量",
@@ -251,9 +251,9 @@ class EditionTests(unittest.TestCase):
     def test_full_editions(self) -> None:
         stats = self.compare()
         self.assertEqual(
-            (stats.rows, stats.citations, stats.sources), (1744, 1026, 830)
+            (stats.rows, stats.citations, stats.sources), (2219, 1227, 1025)
         )
-        self.assertEqual((stats.displays, stats.inline), (815, 3590))
+        self.assertEqual((stats.displays, stats.inline), (937, 3945))
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -307,328 +307,514 @@ class EditionTests(unittest.TestCase):
 
         trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
         for line in (
-            711,
-            657,
-            628,
-            477,
-            559,
-            590,
-            1093,
-            1181,
-            1211,
-            1253,
-            1282,
-            1371,
-            1396,
-            1418,
-            1444,
-            1506,
-            1522,
-            1548,
-            1563,
+            897,
+            843,
+            814,
+            663,
+            745,
+            776,
+            1279,
+            1367,
+            1397,
+            1439,
+            1468,
+            1557,
             1582,
-            1594,
-            1608,
+            1604,
             1630,
-            1687,
-            1721,
-            1737,
-            1748,
-            1766,
-            1833,
-            1843,
-            1784,
-            1808,
-            1825,
-            1852,
-            1868,
-            1876,
-            1882,
-            1892,
-            1901,
-            1916,
+            1692,
+            1708,
+            1734,
+            1749,
+            1768,
+            1780,
+            1794,
+            1816,
+            1873,
+            1907,
             1923,
-            1930,
-            1937,
-            1949,
-            1956,
-            1967,
-            1973,
-            1979,
-            1985,
-            1990,
-            1994,
-            1999,
-            2005,
-            2010,
-            2018,
-            2024,
+            1934,
+            1952,
+            2019,
             2029,
-            2036,
-            2043,
-            2049,
+            1970,
+            1994,
+            2011,
+            2038,
             2054,
-            2071,
-            2081,
-            2091,
-            2097,
+            2062,
+            2068,
+            2078,
+            2087,
             2102,
-            2110,
-            2118,
-            2125,
-            2132,
-            2139,
-            2150,
-            2156,
-            2168,
-            2186,
-            2195,
-            2202,
-            2206,
-            2213,
-            2225,
-            2245,
-            2256,
-            2264,
-            2269,
-            2279,
-            2286,
-            2297,
-            2306,
-            2314,
-            2322,
-            2329,
-            2352,
-            2359,
-            2367,
-            2385,
-            2397,
-            2403,
-            2412,
-            2426,
-            2434,
+            2109,
+            2116,
+            2123,
+            2135,
+            2142,
+            2153,
+            2159,
+            2165,
+            2171,
+            2176,
+            2180,
+            2185,
+            2191,
+            2196,
+            2204,
+            2210,
+            2215,
+            2222,
+            2229,
+            2235,
+            2240,
+            2257,
+            2267,
+            2277,
+            2283,
+            2288,
+            2296,
+            2304,
+            2311,
+            2318,
+            2325,
+            2336,
+            2342,
+            2354,
+            2372,
+            2381,
+            2388,
+            2392,
+            2399,
+            2411,
+            2431,
             2442,
-            2457,
+            2450,
+            2455,
             2465,
             2472,
-            2482,
-            2494,
-            2502,
+            2483,
+            2492,
+            2500,
+            2508,
             2515,
-            2525,
-            2533,
-            2542,
-            2558,
-            2567,
-            2576,
-            2596,
-            2607,
-            2613,
+            2538,
+            2545,
+            2553,
+            2571,
+            2583,
+            2589,
+            2598,
+            2612,
             2620,
-            2626,
-            2631,
+            2628,
             2643,
-            2652,
-            2661,
-            2684,
-            2689,
-            2694,
-            2697,
-            2703,
-            2712,
-            2725,
-            2868,
-            2733,
-            2741,
+            2651,
+            2658,
+            2668,
+            2680,
+            2688,
+            2701,
+            2711,
+            2719,
+            2728,
+            2744,
             2753,
-            2761,
-            2771,
-            2780,
-            2792,
-            2801,
-            2808,
-            2818,
-            2826,
-            2837,
-            2671,
-            2846,
-            3080,
-            3097,
-            6343,
-            3122,
-            3129,
-            2878,
+            2762,
+            2782,
+            2793,
+            2799,
+            2806,
+            2812,
+            2817,
+            2829,
+            2838,
+            2847,
+            2870,
+            2875,
+            2880,
             2883,
-            2891,
-            2944,
-            2897,
-            2910,
-            2971,
-            2986,
-            3003,
-            3037,
-            3044,
-            3563,
-            3576,
-            3587,
-            3603,
-            3638,
-            3669,
-            3707,
-            4664,
-            4698,
-            3754,
-            3779,
-            3798,
-            3803,
-            3837,
-            3155,
-            3161,
-            3195,
-            3214,
-            3227,
-            3233,
-            3236,
-            4957,
-            4960,
-            3262,
-            3267,
-            3272,
-            3318,
-            3306,
-            4433,
-            4442,
-            4466,
-            4969,
-            4974,
-            5004,
-            5038,
-            5072,
-            5106,
-            5140,
-            3337,
-            3341,
-            3345,
-            3351,
-            4736,
-            3359,
-            4732,
-            3371,
-            3375,
-            3409,
-            3443,
-            3456,
-            4923,
-            3490,
-            3496,
-            6337,
-            4905,
-            4913,
-            4919,
-            6334,
-            3501,
-            3534,
-            3550,
-            3556,
-            3880,
-            3914,
-            3933,
-            3968,
-            3996,
-            4029,
-            4038,
-            4744,
-            4795,
-            4820,
-            4055,
-            4089,
-            4826,
-            6308,
-            4106,
-            4140,
-            4174,
-            4761,
-            4810,
-            5174,
-            5188,
-            5196,
-            5209,
-            6305,
-            5238,
-            5272,
-            5306,
-            5340,
-            4219,
-            4225,
-            4259,
-            4262,
-            4296,
-            4334,
-            4861,
-            4373,
-            4377,
-            4519,
-            4657,
-            4382,
-            4385,
-            4395,
+            2889,
+            2898,
+            2911,
+            3054,
+            2919,
+            2927,
+            2939,
+            2947,
+            2957,
+            2966,
+            2978,
+            2987,
+            2994,
+            3004,
+            3012,
+            3023,
+            2857,
+            3032,
+            3266,
+            3283,
+            6529,
+            3308,
+            3315,
+            3064,
+            3069,
+            3077,
+            3130,
+            3083,
+            3096,
+            3157,
+            3172,
+            3189,
+            3223,
+            3230,
+            3749,
+            3762,
+            3773,
+            3789,
+            3824,
+            3855,
+            3893,
+            4850,
             4884,
-            4887,
-            6331,
-            4403,
-            4407,
-            4410,
-            4891,
-            4417,
-            4873,
-            5501,
-            5505,
+            3940,
+            3965,
+            3984,
+            3989,
+            4023,
+            3341,
+            3347,
+            3381,
+            3400,
+            3413,
+            3419,
+            3422,
+            5143,
+            5146,
+            3448,
+            3453,
+            3458,
+            3504,
+            3492,
+            4619,
+            4628,
+            4652,
+            5155,
+            5160,
+            5190,
+            5224,
+            5258,
+            5292,
+            5326,
+            3523,
+            3527,
+            3531,
+            3537,
+            4922,
+            3545,
+            4918,
+            3557,
+            3561,
+            3595,
+            3629,
+            3642,
+            5109,
+            3676,
+            3682,
+            6523,
+            5091,
+            5099,
+            5105,
+            6520,
+            3687,
+            3720,
+            3736,
+            3742,
+            4066,
+            4100,
+            4119,
+            4154,
+            4182,
+            4215,
+            4224,
+            4930,
+            4981,
+            5006,
+            4241,
+            4275,
+            5012,
+            6494,
+            4292,
+            4326,
+            4360,
+            4947,
+            4996,
+            5360,
+            5374,
+            5382,
+            5395,
+            6491,
+            5424,
+            5458,
+            5492,
             5526,
-            4486,
-            4490,
-            4869,
-            4526,
-            4554,
+            4405,
+            4411,
+            4445,
+            4448,
+            4482,
+            4520,
+            5047,
+            4559,
+            4563,
+            4705,
+            4843,
+            4568,
+            4571,
+            4581,
+            5070,
+            5073,
+            6517,
             4589,
-            4623,
-            5540,
-            5547,
-            5569,
-            5595,
-            5388,
-            5391,
-            5402,
-            5414,
-            5448,
-            5462,
-            5624,
-            5632,
-            5640,
-            5644,
-            5682,
-            5697,
-            5713,
-            5747,
-            5767,
-            5786,
-            5807,
-            5829,
-            5884,
-            5930,
-            5964,
-            5998,
-            6003,
-            6014,
-            6026,
-            6321,
-            6039,
-            6068,
-            6111,
-            6327,
-            6125,
-            6214,
-            6248,
+            4593,
+            4596,
+            5077,
+            4603,
+            5059,
+            5687,
+            5691,
+            5712,
+            4672,
+            4676,
+            5055,
+            4712,
+            4740,
+            4775,
+            4809,
+            5726,
+            5733,
+            5755,
+            5781,
+            5574,
+            5577,
+            5588,
+            5600,
+            5634,
+            5648,
+            5810,
+            5818,
+            5826,
+            5830,
+            5868,
+            5883,
+            5899,
+            5933,
+            5953,
+            5972,
+            5993,
+            6015,
+            6070,
+            6116,
+            6150,
+            6184,
+            6189,
+            6200,
+            6212,
+            6507,
+            6225,
+            6254,
+            6297,
+            6513,
             6311,
+            6400,
+            6434,
+            6497,
+            6532,
+            6539,
+            6543,
+            6551,
+            6571,
+            6591,
+            6619,
+            6647,
+            6669,
+            9371,
+            6692,
+            6703,
+            6728,
+            9353,
+            6754,
+            6772,
+            6790,
+            6806,
+            6832,
+            6855,
+            6882,
+            6906,
+            6930,
+            6934,
+            6937,
+            6946,
+            6958,
+            6961,
+            6968,
+            6983,
+            7011,
+            7019,
+            7025,
+            7046,
+            7049,
+            7067,
+            7095,
+            7123,
+            7221,
+            7151,
+            7165,
+            7193,
+            7249,
+            9079,
+            7277,
+            7288,
+            7316,
+            9089,
+            7344,
+            7358,
+            9085,
+            7381,
+            7409,
+            7437,
+            7465,
+            7493,
+            7506,
+            7519,
+            7547,
+            9327,
+            7575,
+            7596,
+            7619,
+            7647,
+            9303,
+            7667,
+            7679,
+            7683,
+            7711,
+            7739,
+            7767,
+            7795,
+            9140,
+            7823,
+            7851,
+            7879,
+            9168,
+            7907,
+            7935,
+            7963,
+            7991,
+            8001,
+            8029,
+            8057,
+            9112,
+            8550,
+            8578,
+            8590,
+            9295,
+            9299,
+            8613,
+            8625,
+            8653,
+            8681,
+            8085,
+            8095,
+            8110,
+            8122,
+            9224,
+            8139,
+            8155,
+            8173,
+            9243,
+            8201,
+            8205,
+            8215,
+            8228,
+            8253,
+            8281,
+            8304,
+            8332,
+            8360,
+            8366,
+            9189,
+            8381,
+            8389,
+            8402,
+            8430,
+            9271,
+            9278,
+            8458,
+            8473,
+            8499,
+            8523,
+            9205,
+            8709,
+            8728,
+            8739,
+            9286,
+            8767,
+            8785,
+            9171,
+            9177,
+            9184,
+            8813,
+            8841,
+            8869,
+            8890,
+            8912,
+            8926,
+            8939,
+            9339,
+            8967,
+            8995,
+            9023,
+            9051,
+            9394,
+            9422,
+            9450,
+            9478,
+            9506,
+            9534,
+            9562,
+            9590,
+            9618,
+            9646,
+            9654,
+            9682,
+            9710,
+            9738,
+            9766,
+            9770,
+            9784,
+            9791,
+            9799,
+            9804,
+            9821,
+            9849,
+            9893,
+            9910,
+            9930,
+            9948,
+            9962,
+            9983,
+            10007,
+            10035,
+            10039,
+            10044,
+            9865,
+            10053,
+            10081,
+            10109,
+            10137,
+            10165,
+            10193,
+            10220,
         ):
             with self.subTest(path=line):
                 anchor = f"PATHS.txt#L{line}"
@@ -706,9 +892,9 @@ class EditionTests(unittest.TestCase):
 
     def test_published_counts(self) -> None:
         for number in [
-            "13,093",
-            "9,212",
-            "5,068 paths",
+            "15,221",
+            "10,659",
+            "8,412 paths",
             "181 exact",
             "/ 90",
             "/ 80",
@@ -718,6 +904,7 @@ class EditionTests(unittest.TestCase):
             "/ 341",
             "/ 96",
             "/ 520",
+            "/ 481",
         ]:
             with self.subTest(number=number):
                 self.assertIn(number, self.en)
@@ -727,7 +914,7 @@ class EditionTests(unittest.TestCase):
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
         self.assertIn("D.6　", pieces[245])
-        with self.assertRaisesRegex(ValueError, "361 aligned"):
+        with self.assertRaisesRegex(ValueError, "416 aligned"):
             self.compare(en="\n\n---\n\n".join(pieces[:245] + pieces[246:]))
 
     def test_motion_equation(self) -> None:
@@ -796,6 +983,7 @@ class EditionTests(unittest.TestCase):
             ("DIRECTIONAL.txt", (36, 341)),
             ("KASNER.txt", (15, 96)),
             ("INTRINSIC.txt", (39, 520)),
+            ("REACTION.txt", (37, 481)),
         ]:
             record = (check.ROOT / name).read_text("utf-8")
             self.assertEqual(supplement_counts(record), expected)
@@ -920,6 +1108,7 @@ class EditionTests(unittest.TestCase):
             "DIRECTIONAL.txt",
             "KASNER.txt",
             "INTRINSIC.txt",
+            "REACTION.txt",
             "RESULTS.txt",
             "TESTS.txt",
         ]:
@@ -2070,7 +2259,7 @@ class EditionTests(unittest.TestCase):
         }
         self.assertEqual(len(expected), 177)
         self.assertEqual(sum(expected.values()), 3114)
-        self.assertEqual(expected, dict(TRACE_ROOTS[145:]))
+        self.assertEqual(expected, dict(TRACE_ROOTS[145:322]))
         self.assertEqual(expected["Intrinsic.Spherical.Body.Model.whole"], 53)
         self.assertEqual(expected["Intrinsic.Spherical.Dust.observed"], 87)
         trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
@@ -2181,7 +2370,7 @@ class EditionTests(unittest.TestCase):
             "rate_signs",
             "two_dust_times",
         )
-        self.assertEqual(check.APPLICATIONS[92:], expected)
+        self.assertEqual(check.APPLICATIONS[92:151], expected)
         self.assertEqual(len(expected), 59)
         self.assertEqual(len(check.APPLICATIONS), len(set(check.APPLICATIONS)))
 
@@ -2359,10 +2548,387 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(plain, relabeled)
         self.assertNotEqual(plain, wrong)
 
+    def test_reaction_dependency_roots(self) -> None:
+        from editions import TRACE_ROOTS, check_run_links
+
+        expected = {
+            check.ENTRY[k]: n
+            for k, n in check.PROOF_LINKS.items()
+            if check.ENTRY[k].startswith("Reaction.")
+        }
+        self.assertEqual(len(expected), 186)
+        self.assertEqual(sum(expected.values()), 3344)
+        self.assertEqual(dict(TRACE_ROOTS[322:]), expected)
+        trace = (check.ROOT / "PATHS.txt").read_text("utf-8")
+        for title in (
+            "Cell.iff_test",
+            "Cell.Family.chain",
+            "Closed.Orbit.from_information",
+            "Coherent.Motion.stationary",
+            "Release.failure",
+            "Tail.comparison",
+        ):
+            self.assertEqual(expected["Reaction." + title], 26)
+        for doc, unit in ((self.zh, "条路径"), (self.en, "paths")):
+            pos = doc.index("### G.65　")
+            before = "26 " + unit
+            self.assertIn(before, doc[pos:])
+            changed = doc[:pos] + doc[pos:].replace(before, "25 " + unit, 1)
+            with self.assertRaisesRegex(ValueError, "printed path count"):
+                check_run_links(changed, trace, "Markdown")
+            with self.assertRaisesRegex(ValueError, "REACTION.txt"):
+                check_run_links(
+                    doc.replace("REACTION.txt", "other.txt"), trace, "Markdown"
+                )
+
+    def test_reaction_applications(self) -> None:
+        expected = (
+            "reaction_jump",
+            "moving_inside",
+            "response_zero",
+            "estimate_both",
+            "change_stress_only",
+            "axes_sufficient",
+            "no_geometry_test",
+            "zero_precession",
+            "separated_slopes",
+            "same_ensemble",
+            "reference_does_not_fix_branch",
+            "first_cost",
+            "shift_slope",
+            "entangled_change",
+            "positive_jordan_record",
+            "copies_needed",
+            "attains_four",
+            "invertible_amplitude",
+            "restore_joint",
+            "complete_access",
+            "stress_present",
+            "lack_of_commutation",
+            "two_readings",
+            "gravitational_units",
+            "two_ratios",
+            "unit_reference",
+            "model_positive",
+            "at_rest_once",
+            "noise_invariant",
+            "round_work",
+            "same_information",
+            "different_backgrounds",
+            "phase_at_start",
+            "time_dependent",
+            "invariant_slope",
+            "restless",
+            "fixed_volume",
+            "small_body",
+            "small_G",
+            "weighed",
+            "deficit_detected",
+            "binding_amount",
+            "spin_prepared",
+            "first_slice",
+            "cloud_initial",
+            "cloud_conservation",
+            "external_reception",
+            "thin_and_thick",
+            "decay_only",
+            "uniform_device",
+            "measured_cylinder",
+            "uniform_flat_read",
+            "no_finite_cylinder",
+            "additive_cylinder",
+            "laboratory_law",
+            "laboratory_cycle",
+            "levels_visible",
+            "levels_hidden",
+            "gate_closed",
+            "spin_removal",
+            "exact_gate",
+            "gate_margin",
+            "midpoint_ambiguity",
+            "near_failure",
+            "same_high_order",
+            "restricted_start",
+            "joint_start",
+            "restricted_later",
+            "changed_total",
+            "cannot_forecast",
+        )
+        self.assertEqual(len(expected), 70)
+        self.assertEqual(check.APPLICATIONS[151:], expected)
+        source = (check.ROOT / "Applications.lean").read_text("utf-8")
+        for name in expected:
+            self.assertEqual(source.count("#print axioms " + name + "\n"), 1)
+
+    def test_reaction_display_mutations(self) -> None:
+        from editions import check_rates, check_displays
+
+        for text in (self.en, self.zh):
+            for i in range(587, 709):
+                marker = rf"\tag{{{i}}}"
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"transcription in \({i}\)"):
+                    check_rates(text.replace(marker, "+1" + marker))
+        for text in self.typ:
+            for i in range(587, 709):
+                marker = f'#numberedeq("{i}")['
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"changed in \({i}\)"):
+                    check_displays(text.replace(marker, marker + "-"))
+
+    def test_reaction_numerical_mutations(self) -> None:
+        from editions import reaction_values
+
+        log = (check.ROOT / "REACTION.txt").read_text("utf-8")
+        for doc in (self.zh, self.en):
+            reaction_values(doc, log)
+            for before, after in [
+                ("0.00104683", "0.00104684"),
+                ("4.01757997", "4.01757996"),
+                ("0.136711", "0.136710"),
+                ("0.067424", "0.067425"),
+                ("Z_t>1", "Z_t>2"),
+            ]:
+                self.assertIn(before, doc)
+                with self.assertRaises(ValueError):
+                    reaction_values(doc.replace(before, after), log)
+            for old in ("57 numerical", "4.01600599948824", "0.084279835390", "axial-"):
+                self.assertIn(old, log)
+                with self.assertRaises(ValueError):
+                    reaction_values(doc, log.replace(old, "removed"))
+
+    def test_reaction_rk_against_independent_log(self) -> None:
+        from reaction_plots import trajectory, energy
+        from math import sqrt
+
+        log = (check.ROOT / "REACTION.txt").read_text("utf-8")
+        for tag, data in [
+            ("axial+", (0, 1)),
+            ("axial-", (0, -1)),
+            ("tilted+", (1 / sqrt(2), 0)),
+            ("tilted-", (-1 / sqrt(2), 0)),
+        ]:
+            row = next(s.split() for s in log.splitlines() if s.strip().startswith(tag))
+            xs = list(trajectory(*data, 0.00001, 100))
+            t, state = xs[-1]
+            val = energy(state)
+            event = ((val - 9 / sqrt(5)) / t + 4 * sqrt(5)) ** 2
+            self.assertAlmostEqual(val, float(row[2]), places=12)
+            self.assertAlmostEqual(event, float(row[-1]), places=9)
+            self.assertEqual(event > 1, tag.startswith("tilted"))
+
+    def test_reaction_ode_invariants(self) -> None:
+        from reaction_plots import trajectory
+        from math import sqrt
+
+        for d, z in [(0, 1), (0, -1), (0.25, sqrt(7 / 8)), (-0.25, -sqrt(7 / 8))]:
+            for t, state in trajectory(d, z, 0.00025, 640):
+                a, b, c, x, y, w, r, s, u = state
+                self.assertGreater(min(a, b, c), 0)
+                self.assertLess(abs(r * r + s * s + u * u - 1), 3e-10)
+                self.assertLess(
+                    abs(
+                        x * y
+                        + x * w
+                        + w * y
+                        - a * b * c * (a * (1 + r) + b * (1 + s) + c)
+                    ),
+                    3e-10,
+                )
+
+    def test_reaction_gain_decoder(self) -> None:
+        from fractions import Fraction as Q
+
+        for i in (Q(1, 2), Q(1, 40000)):
+            for m in (-7, 0, Q(2, 5)):
+                force, noise, shape = Q(11, 8), Q(1, 7), Q(44, 9)
+
+                def sample(a, gain, b):
+                    return i / (
+                        1
+                        + (a + m) ** 2
+                        + shape
+                        + gain * gain * (noise + (force - b) ** 2)
+                    )
+
+                base = sample(0, 1, 0)
+                ref = 2 / (1 / sample(1, 1, 0) + 1 / sample(-1, 1, 0) - 2 / base)
+                self.assertEqual(ref, i)
+                recovered = (1 + ref / base - ref / sample(0, 1, 1)) / 2
+                moment = (ref / sample(0, 2, 0) - ref / base) / 3
+                self.assertEqual(recovered, force)
+                self.assertEqual(moment - force**2, noise)
+                self.assertEqual(ref / base - 1 - moment - m * m, shape)
+                for k in (0, 1, 10):
+                    W = max(
+                        (4 / sample(a, 1, 2) - 1 / sample(a, 2, 2)) / 3 for a in (k, -k)
+                    )
+                    self.assertEqual(i * W, 1 + (k + abs(m)) ** 2 + shape)
+
+    def test_reaction_joint_covariance(self) -> None:
+        from fractions import Fraction as Q
+
+        for c in (Q(-1), Q(0), Q(1)):
+            x, force, i = Q(3, 2), Q(-2, 5), Q(7, 16)
+
+            def read(a, gain):
+                return i / (
+                    1 + (x + a + gain * force) ** 2 + 1 + gain * gain + 2 * gain * c
+                )
+
+            def price(a, gain):
+                return i / read(a, gain) - 1
+
+            recovered = (price(0, 1) - price(0, -1)) / 4 - x * force
+            self.assertEqual(recovered, c)
+            for stored in (i, 3 * i):
+                estimate = (
+                    stored
+                    * sum(1 / read(1, gain) - 1 / read(-1, gain) for gain in (-1, 1))
+                    / 8
+                )
+                self.assertEqual(estimate, x * stored / i)
+
+    def test_reaction_rank_and_purity(self) -> None:
+        # Equal transverse components, distinct admissible normal slopes.
+        from fractions import Fraction as Q
+
+        for v in (Q(0), Q(1, 4), Q(1, 2)):
+            z = 3 * v**2
+            purity = Q(1, 4) + z * z
+            self.assertLessEqual(purity, 1)
+            self.assertEqual((purity - z**2) / 2, Q(1, 8))
+            self.assertEqual(3 * (1 + v**2), 3 + z)
+
+        # Branch-dependent readings in the explicit torus example.
+        def response(d, z):
+            return (1 + d, 1 - d, 1, 2 * z, -2 * z, 0)
+
+        self.assertEqual(response(0, 1)[:3], response(0, -1)[:3])
+        self.assertNotEqual(response(0, 1), response(0, -1))
+
+    def test_reaction_static_readings(self) -> None:
+        from fractions import Fraction as Q
+
+        for N, expected in ((Q(1), Q(2, 65)), (Q(5, 4), Q(50, 1481))):
+            pressure = -3 + 2 / N
+            cost = 3**2 + (3 + pressure) ** 2 + Q(9, 4)
+            self.assertEqual(Q(1, 2) / (1 + cost), expected)
+            self.assertEqual((3 + pressure) * N, 2)
+        self.assertEqual(Q(1, 2) / (1 + 1 + Q(4, 5) + Q(5, 4)), Q(10, 81))
+
+    def test_reaction_falloff_constants(self) -> None:
+        from fractions import Fraction as Q
+
+        for z in (Q(-1), Q(-3, 4), Q(-1, 2), Q(0), Q(1)):
+            for d in (Q(0), Q(1, 11), Q(1, 2), Q(1)):
+                norm = (
+                    9 * d * d * (1 + (5 + 4 * z) / (2 + z) ** 2)
+                    + Q(9, 5) * (1 - d) ** 2
+                )
+                self.assertGreaterEqual(norm, Q(18, 11))
+                self.assertLessEqual(norm, 21)
+                self.assertEqual(norm == Q(18, 11), d == Q(1, 11) and z * z == 1)
+                self.assertEqual(norm == 21, d == 1 and z == Q(-1, 2))
+
+    def test_spectrum_sector_readings(self) -> None:
+        from editions import reaction_values
+
+        log = (check.ROOT / "REACTION.txt").read_text("utf-8")
+        for doc in (self.zh, self.en):
+            for before in ("0.00053141", "0.03794819", "a=1.12,1.24"):
+                self.assertIn(before, doc)
+                with self.assertRaisesRegex(ValueError, "G.64"):
+                    reaction_values(doc.replace(before, "changed"), log)
+            for before in ("0.9999519261047161", "0.03794819163", "0.0003174772936"):
+                self.assertIn(before, log)
+                with self.assertRaisesRegex(ValueError, "sector"):
+                    reaction_values(doc, log.replace(before, "0.0"))
+
+    def test_spectrum_sectors_against_decimal(self) -> None:
+        from decimal import Decimal as D, localcontext
+
+        # Independent inversion by summing the positive series for elapsed time.
+        # The exponential integral evaluates each term independently.
+        import mpmath as mp
+
+        log = (check.ROOT / "REACTION.txt").read_text("utf-8")
+        rows = [line.split() for line in log.splitlines() if line.startswith("   a ")]
+        self.assertEqual(len(rows), 5)
+        with localcontext() as ctx, mp.workdps(40):
+            ctx.prec = 40
+            for line in rows:
+                a, offset = map(D, (line[1], line[3]))
+                b = (-1 / (a - 1)).exp()
+                self.assertEqual(D(line[-1]) > D("0.001"), a >= D("1.24"))
+                self.assertLess(abs(D(line[-3]) - (1 - b / 5)), D("6e-16"))
+                z = mp.mpf(str(a - 1))
+                # Integral of exp(-n/(a-1)) from the threshold to this radius.
+                gap = z * sum(
+                    mp.binomial(2 * k, k) * mp.expint(2, k / z) / (4**k)
+                    for k in range(1, 26)
+                )
+                self.assertLess(abs(gap / mp.mpf(str(offset)) - 1), mp.mpf("1e-9"))
+
+    def test_spectrum_block_synthesis(self) -> None:
+        from fractions import Fraction as Q
+
+        # Linearity separates the real and imaginary parts of every entry.
+        for j, base in enumerate((4, 2)):
+            x0, x1 = 5, Q(21, 5)
+            for pair in ((7, 3), (-2, 3), (1, 0), (0, -1)):
+                target = (Q(pair[0]), Q(pair[1]))
+                inv = Q(1, base) / (x1 - x0)
+                for i, x in enumerate((x0, x1)):
+                    made = target[0] + (x - x0) * base * inv * (target[1] - target[0])
+                    self.assertEqual(made, target[i], (j, i))
+            self.assertEqual((x0 * base - x1 * base) / base, x0 - x1)
+
+    def test_spectrum_error_boundary(self) -> None:
+        from fractions import Fraction as Q
+
+        for delta in (Q(7, 12), Q(1, 10**58)):
+            center = Q(1)
+            for half in (delta / 3, delta / 2, delta):
+                low, high = center - delta / 2, center + delta / 2
+                if 2 * half < delta:
+                    self.assertLess(low + half, center)
+                    self.assertGreater(high - half, center)
+                else:
+                    self.assertLessEqual(max(center - low, high - center), half)
+
+    def test_spectrum_normal_power(self) -> None:
+        from fractions import Fraction as Q
+
+        for b in (Q(0), Q(1, 4), Q(3, 4), Q(24, 25)):
+            a = Q(7, 4)
+            f2 = (1 - b) / 4
+            g = a * (1 - b / 5)
+            self.assertEqual(3 * a * (1 + f2), g * (3 + Q(3, 4)))
+            for slope in (Q(0), Q(2, 7), Q(1)):
+                gp = 1 - (b + a * slope) / 5
+                acceleration = -slope / 8
+                pressure = -gp * (3 + Q(3, 4)) / (3 * a * a)
+                self.assertEqual(pressure, -(1 + f2 + 2 * a * acceleration) / a**2)
+                self.assertEqual(-pressure * 3 * a * a, Q(15, 4) * gp)
+                self.assertLess(pressure, 0)
+                self.assertGreaterEqual(pressure, -(1 + f2) / a**2)
+
+    def test_spectrum_information_ledger(self) -> None:
+        from fractions import Fraction as Q
+
+        # The two halves sum to their specified contrast, including a closed gate.
+        for gain in (Q(0), Q(7, 32), Q(1, 2)):
+            for cost in (Q(1, 4), Q(12), Q(10**30)):
+                sym = gain / (1 + cost)
+                ordered = cost * sym
+                self.assertEqual(sym + ordered, gain)
+                self.assertLessEqual(ordered, Q(1, 2))
+
     def test_typst_drift(self) -> None:
         for old, new in [
             ('numberedeq("24")', 'numberedeq("42")'),
-            ("PATHS.txt#L711", "PATHS.txt#L709"),
+            ("PATHS.txt#L897", "PATHS.txt#L895"),
             ("GravitationalEnergy.lean#L58", "GravitationalEnergy.lean#L57"),
             ("figures/closed.svg", "figures/tail.svg"),
         ]:

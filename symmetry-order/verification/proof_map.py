@@ -25,6 +25,366 @@ def ensure(ok: bool, message: str) -> None:
 
 TOPICS = [
     [
+        "Reaction.Pauli.contrast",
+        "Reaction.Pauli.all",
+        "最优预测",
+        "Optimal score",
+        "G.2 · 353",
+        "由密度矩阵出发，允许偏置，检查混合态和边界态。",
+        "Optimize over biased scores, including mixed states and the edge of the ball.",
+    ],
+    [
+        "Reaction.Pauli.local_drift",
+        "Reaction.Pauli.instant",
+        "自旋漂移",
+        "Spin drift",
+        "G.3 · 354",
+        "两支反作用不同时，局部称序和的变化率含两个生成元之差。",
+        "Different backreactions enter the local rate through the difference of two generators.",
+    ],
+    [
+        "Reaction.partition",
+        "Prediction.Trial.decompose",
+        "应力涨落",
+        "Stress noise",
+        "G.4 · 354",
+        "分别优化两个通道。装置的应力二阶矩和几何都改变分配。",
+        "Optimize the channels separately. The second stress moment and geometry change the split.",
+    ],
+    [
+        "Reaction.extract",
+        "Reaction.Sample.variance",
+        "五次发送",
+        "Five readings",
+        "G.5 · 355",
+        "从五个非零增益的实验恢复参照、几何及应力矩。",
+        "Five nonzero-coupling trials recover the reference, geometry and stress moments.",
+    ],
+    [
+        "Reaction.transport",
+        "Reaction.calibrated",
+        "沿用旧参照",
+        "Stored reference",
+        "G.6 · 355",
+        "先检验旧参照，再检查怎样消去仪表对应的代价。",
+        "Test the stored reference and follow elimination of the meter cost.",
+    ],
+    [
+        "Reaction.Flow.isolated",
+        "Reaction.Flow.near",
+        "隔离与解",
+        "Closed inputs",
+        "G.8 · 356",
+        "零外端口使同一内部方程适用。解的唯一性另用局部正则性。",
+        "Closing the port gives a common internal equation. Local regularity supplies uniqueness.",
+    ],
+    [
+        "Reaction.Cell.local_solution",
+        "Reaction.Cell.exists_local",
+        "约束传播",
+        "Constraint",
+        "G.10 · 357",
+        "检查初值的引力约束如何在带装置的演化下传播。",
+        "Follow propagation of the gravitational constraint in the presence of the apparatus.",
+    ],
+    [
+        "Reaction.Cell.iff_test",
+        "Reaction.Cell.realize_blind",
+        "辨识判据",
+        "Rank criterion",
+        "G.12 · 358",
+        "将必要性追到能实现的两条不同解。",
+        "Trace necessity to two distinct realizable solutions.",
+    ],
+    [
+        "Reaction.Cell.Family.law3",
+        "Reaction.Cell.Family.source_recovery",
+        "三向尺度律",
+        "Three scales",
+        "G.15 · 360",
+        "由实际装置、各方向伸缩和跨时参照恢复标定总量。",
+        "Recover a calibrated total from the apparatus, directional rates and an earlier reference.",
+    ],
+    [
+        "Reaction.Cell.Ensemble.minimax",
+        "Reaction.Cell.Ensemble.gap",
+        "制备歧义",
+        "Preparations",
+        "G.19 · 362",
+        "单份密度矩阵相同，分支引力的事件统计仍不同。",
+        "A single-copy density matrix can mask different event statistics under branch gravity.",
+    ],
+    [
+        "Reaction.Release.faithful",
+        "Reaction.Release.equal",
+        "历史分支",
+        "Branching",
+        "G.24 · 364",
+        "高阶导数相同仍可能有不止一个未来。检查忠实读数的限制。",
+        "Even agreement of derivatives can allow multiple futures. Check the limit on faithful records.",
+    ],
+    [
+        "Reaction.Release.failure",
+        "Reaction.Release.measured",
+        "反作用反例",
+        "Active source",
+        "G.24 · 364",
+        "验证两个时刻的实际最优预测和仍在进动的源。",
+        "Check the two optimal scores and the precessing source.",
+    ],
+    [
+        "Reaction.Closed.Orbit.longitudinal",
+        "Reaction.Closed.Orbit.so",
+        "纵向源",
+        "Polarization",
+        "G.26 · 365",
+        "由镜像实验与自旋模得到纵向平方，法向约束确定符号。",
+        "The spin norm and mirror score give the longitudinal square. Gravity fixes its sign.",
+    ],
+    [
+        "Reaction.Closed.Orbit.from_information",
+        "Reaction.Closed.Orbit.factor",
+        "圆球尺度律",
+        "Round law",
+        "G.27 · 366",
+        "检查几何体积、法向方程和称序参照如何在此相遇。",
+        "Locate the volume, normal equation and reference in the same derivation.",
+    ],
+    [
+        "Reaction.Closed.Orbit.static",
+        "Reaction.Closed.Orbit.affine",
+        "静止初值",
+        "Rest data",
+        "G.29 · 367",
+        "这个特定能谱的一个静止时刻已足够。",
+        "For this level curve a single instant of rest suffices.",
+    ],
+    [
+        "Reaction.Pulse.constant",
+        "Reaction.Pulse.filled",
+        "静态守恒",
+        "Fixed lengths",
+        "G.33 · 369",
+        "压力和称收益变化，配平总量仍保持不变。",
+        "Pressure and one gain change while the calibrated total stays fixed.",
+    ],
+    [
+        "Reaction.Pulse.obstruction",
+        "Reaction.Pulse.changing",
+        "类时对称",
+        "Timelike flow",
+        "G.33 · 369",
+        "沿时曲线求曲率导数，排除该处的类时等距流。",
+        "A curvature derivative obstructs timelike isometries at the event.",
+    ],
+    [
+        "Reaction.Material.binding",
+        "Intrinsic.Star.Body.overcounts",
+        "恒星束缚差",
+        "Binding gap",
+        "G.44 · 374",
+        "比较外部质量和内部固有体积积分。",
+        "Compare exterior mass with a proper interior integral.",
+    ],
+    [
+        "Reaction.Cloud.separation",
+        "Reaction.Cloud.energy",
+        "质量分离",
+        "Dust masses",
+        "G.46 · 375",
+        "相同读数设置可以检出不同极化导致的质量差。",
+        "A fixed readout protocol detects a mass difference across polarizations.",
+    ],
+    [
+        "Reaction.Tail.Profile.iff_weighted",
+        "Reaction.Tail.Profile.weighted",
+        "无穷远",
+        "Infinity",
+        "G.48 · 376",
+        "局部信息衰减需要加上半径权重才给出这里的收敛判据。",
+        "A power of radius turns local decay into a convergence test in these models.",
+    ],
+    [
+        "Reaction.Coherent.Motion.skew",
+        "Reaction.Coherent.trial",
+        "振幅导数",
+        "Local generator",
+        "G.38 · 371",
+        "由全部短时探测的概率缺额推得反自伴条件。",
+        "Use short-time probability deficits on all probes to get skew adjointness.",
+    ],
+    [
+        "Reaction.Coherent.Motion.onto",
+        "Reaction.Coherent.Motion.isometry",
+        "逆演化",
+        "Inverse motion",
+        "G.38 · 371",
+        "等距性还需要满射。投影的连续性补上这一步。",
+        "Continuity of the defect projection supplies surjectivity in addition to isometry.",
+    ],
+    [
+        "Reaction.Coherent.Motion.closed_system",
+        "Reaction.Coherent.detected",
+        "联合辨识",
+        "Joint access",
+        "G.39 · 372",
+        "允许全部联合评分时，逆搬运保证两个初始态可以区分。",
+        "With all joint scores available, inverse transport separates the initial states.",
+    ],
+    [
+        "Reaction.Coherent.Motion.stationary",
+        "Intrinsic.Operator.Geometry.static",
+        "刚性扫描",
+        "Rigid scans",
+        "G.40 · 372",
+        "比较两组扫描。要求空间长度算符固定，允许装置演化。",
+        "Compare scans with fixed spatial length operators and an evolving apparatus.",
+    ],
+    [
+        "Reaction.Kick.measured",
+        "Reaction.Kick.prices",
+        "量子关联",
+        "Correlations",
+        "G.42 · 373",
+        "在相互作用后用两档耦合符号测非对易关联。",
+        "Measure a joint correlation after interaction using two signs of the coupling.",
+    ],
+    [
+        "Reaction.Copies.density_bound",
+        "Reaction.Copies.Instrument.limit",
+        "有限样本",
+        "Sampling",
+        "G.43 · 374",
+        "追踪密度无偏估计的方差下界。",
+        "Trace the variance bound for an unbiased density estimate.",
+    ],
+    [
+        "Reaction.Joint.drift",
+        "Reaction.Joint.polynomial",
+        "联合功率",
+        "Operator power",
+        "G.41 · 373",
+        "检验联合测量中几何与应力的相关项。",
+        "Track correlations of geometry and stress in the joint reading.",
+    ],
+    [
+        "Reaction.Kick.invisible",
+        "Reaction.Kick.local_state",
+        "边缘态",
+        "Marginal",
+        "G.42 · 373",
+        "局部装置看不到的相位差仍在联合态中。",
+        "A phase hidden in the local state remains present in the joint state.",
+    ],
+    [
+        "Reaction.Support.cannot_extend",
+        "Reaction.Support.no_positive",
+        "有限性障碍",
+        "Finite total",
+        "G.51 · 378",
+        "平移等价和有限可加性限制非紧圆柱的总量。",
+        "Translation equivalence and finite additivity constrain the cylinder total.",
+    ],
+    [
+        "Reaction.Coherent.Motion.closed_system",
+        "",
+        "检查前提",
+        "Premises",
+        "G.39 · 372",
+        "复核联合称序定理没有引用哪些标定结论。",
+        "Inspect which calibration results are excluded from the joint conservation proof.",
+    ],
+    [
+        "Reaction.Spectrum.Path.transport",
+        "Reaction.Spectrum.Path.recover",
+        "能谱倍率",
+        "Level curve",
+        "G.54 · 379",
+        "从称序与纯度恢复极化，代入具有独立能谱的法向约束。",
+        "Use the measured contrast and purity to recover the source in a strain-dependent spectrum.",
+    ],
+    [
+        "Reaction.Spectrum.Path.ratio",
+        "Reaction.Spectrum.Path.transport",
+        "能量比",
+        "Energy ratio",
+        "G.54 · 379",
+        "两次能量比由实际的能级曲线决定。",
+        "The occupied level curve fixes the ratio of the two energies.",
+    ],
+    [
+        "Reaction.Spectrum.Path.power",
+        "Reaction.Spectrum.virtual",
+        "虚功",
+        "Virtual work",
+        "G.55 · 380",
+        "由固定态导数推得真实轨道上的做功率。",
+        "Pass from the derivative at fixed state to power along a trajectory.",
+    ],
+    [
+        "Reaction.Spectrum.Path.einstein",
+        "Reaction.Spectrum.Path.reduced",
+        "加速度",
+        "Acceleration",
+        "G.55 · 380",
+        "从法向约束恢复空间方程时，约去速度必须有理由。",
+        "Check the nonzero speed required to recover the spatial equation.",
+    ],
+    [
+        "Reaction.Spectrum.Radius.smooth_test",
+        "Reaction.Spectrum.Radius.sameDeriv",
+        "全阶记录",
+        "All orders",
+        "G.58 · 381",
+        "用所有过去的导数也看不到初态中的扇区标记。",
+        "Even all past derivatives can miss the initial sector.",
+    ],
+    [
+        "Reaction.Spectrum.available",
+        "Reaction.Spectrum.synthesize",
+        "合成观测量",
+        "Synthesis",
+        "G.61 · 383",
+        "从给定的装置仪表构造任意双块读数。",
+        "Synthesize an arbitrary two-block score from the available meters.",
+    ],
+    [
+        "Reaction.Spectrum.threshold_noise",
+        "Reaction.Spectrum.signed_gap",
+        "精度界",
+        "Resolution",
+        "G.63 · 384",
+        "只要两段容许读数有重叠，就无法保证判别。",
+        "Overlap of the two error intervals precludes a guaranteed decision.",
+    ],
+    [
+        "Reaction.Spectrum.Radius.contrasts",
+        "Reaction.Spectrum.Radius.indistinct",
+        "三种称序和",
+        "Three contrasts",
+        "G.62 · 383",
+        "同一装置上的三个实验有各自的最优值。",
+        "Three tests on one apparatus have different optima.",
+    ],
+    [
+        "Reaction.Spectrum.Radius.no_future_reader",
+        "Reaction.Spectrum.Radius.energy_gap",
+        "能量预报",
+        "Forecast",
+        "G.59 · 382",
+        "不同的未来总量可以匹配完全相同的可见过去。",
+        "Different future totals can match an identical visible past.",
+    ],
+    [
+        "Reaction.Spectrum.Radius.counterexample",
+        "Reaction.Spectrum.Radius.coupled",
+        "良定反例",
+        "Regular pair",
+        "G.62 · 383",
+        "把完整场方程、可见历史、能量排序和三种辨识放在一起。",
+        "Inspect field equations, visible records, energy ordering and three contrasts together.",
+    ],
+    [
         "Intrinsic.Spherical.Body.Model.whole",
         "Intrinsic.Spherical.Body.Model.conserved",
         "整体定理",
@@ -671,7 +1031,7 @@ def data() -> dict:
         descriptors.append(
             [int(absent), root, zh, en, section, cn_note, en_note, target]
         )
-    ensure(len(required) == 56 and len(descriptors) == 60, "topic coverage")
+    ensure(len(required) == 95 and len(descriptors) == 100, "topic coverage")
     return {
         "topics": descriptors,
         "proof": editions.PROOF_REVISION,
@@ -904,7 +1264,7 @@ const route=[...D.topics,
     '反演函数可使用增益、半径和单位。此组检查排除对目标总量和相关定理的依赖。即使检查通过，仍要判断模型是否有实验依据。',
     'The decoder may use gains, radius and units. This group excludes dependencies on the target total and selected theorems. Experimental support for the model is a separate question.']
 ];
-const glossary = new Map(D.paths.filter(([key])=>(key.startsWith('Directional.')||key.startsWith('Kasner.')||key.startsWith('Intrinsic.'))).map(([key,_,labels])=>[key,labels]));
+const glossary = new Map(D.paths.filter(([key])=>(key.startsWith('Directional.')||key.startsWith('Kasner.')||key.startsWith('Intrinsic.')||key.startsWith('Reaction.'))).map(([key,_,labels])=>[key,labels]));
 const table=()=>mode?D.exclusions:D.paths;
 const current=()=>table()[index];
 const items=()=>mode?current()[2]:current()[3];
@@ -982,20 +1342,24 @@ function render(){
   if(ref)group=Math.floor(route.indexOf(ref)/10);
   document.documentElement.lang=lang?'en':'zh-CN';
   document.title=tr('称序守恒 · Lean 证明导读','Symmetry and order · Lean proof guide');
-  write('series',tr('称序守恒　/　证明审查　5.2','SYMMETRY AND ORDER   /   PROOF AUDIT  5.2'));
+  write('series',tr('称序守恒　/　证明审查　5.3','SYMMETRY AND ORDER   /   PROOF AUDIT  5.3'));
   write('language',tr('English','中文'));
   write('title',tr('从称序守恒到引力总量，证明用了什么？','Which assumptions lead to the gravitational total?'));
   write('lead',tr('按主题阅读核查路径，或搜索声明名称。点击带下划线的名称可在 GitHub 查看源码。','Follow checked Lean paths by topic or search a root or path name. Underlined names open the pinned source on GitHub.'));
   get('guide').setAttribute('aria-label',tr('按主题阅读','Reading topics'));
   get('groups').setAttribute('aria-label',tr('证明主题组','Groups of topics'));
   const tabs=[
-    [tr('非线性读数与隔离','Gains and isolation'),0],
-    [tr('扫描与标定','Scans and calibration'),10],
-    [tr('物质球的整体质量','Mass of a body'),25],
-    [tr('方向测量','Directional tests'),35],
-    [tr('演化与时间反演','Evolution and inversion'),43],
-    [tr('三轴真空','Triaxial vacuum'),53],
-    [tr('早期证明','Prior results'),62]];
+    [tr('装置反作用','Backreaction'),8],
+    [tr('闭宇宙与物质','Closed space and matter'),15],
+    [tr('相干演化','Coherent motion'),22],
+    [tr('能谱与辨识','Spectra and access'),30],
+    [tr('非线性读数与隔离','Gains and isolation'),40],
+    [tr('扫描与标定','Scans and calibration'),50],
+    [tr('物质球的整体质量','Mass of a body'),65],
+    [tr('方向测量','Directional tests'),75],
+    [tr('演化与时间反演','Evolution and inversion'),83],
+    [tr('三轴真空','Triaxial vacuum'),93],
+    [tr('早期证明','Prior results'),102]];
   get('groups').replaceChildren(...tabs.map(([label,n],j)=>btn(label,()=>choose(n),j===group)));
   get('guide').replaceChildren(...route.slice(10*group,10*group+10).map((r,offset)=>{
     const j=10*group+offset;
@@ -1026,13 +1390,13 @@ function render(){
   },path===j)));
   branch(path);
   write('limits',tr('怎样理解这些记录','How to interpret the records'));
-  write('limits1',tr('这份离线导读展示 5.2 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.2 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
+  write('limits1',tr('这份离线导读展示 5.3 版存档。它读取 Lean 生成的指定路径和通过审计的排除清单。路径覆盖所列依赖，未列出所有可能的调用。无下划线的名称仍保留在路径中，双语索引没有为其指定源码行。','This offline guide presents the v5.3 archive. It uses requested paths from Lean and lists that passed the exclusion audit. The paths cover named dependencies, leaving other calls unlisted. Names without underlines lack a source line in the bilingual index.'));
   write('limits2',tr('排除某个名称不能证明两个物理命题逻辑独立，也不能排除把同一内容改写成别的假设。几何模型、标定和整体计数规则的物理依据请独立复核。重新运行须使用仓库中的 Lean 程序。','Excluding a name does not establish logical independence or rule out an equivalent premise under another name. Review the geometry, calibration and aggregation assumptions separately. Use the Lean programs in the repository for a new audit.'));
   write('totals',D.count+tr(' 条指定路径',' requested paths')+'  ·  '+D.pairs+tr(' 项排除目标（含重复）',' exclusion entries including repeats'));
   get('pins').replaceChildren(link('Audit.lean',proof+'Audit.lean'),link('PATHS.txt',archive+'PATHS.txt'),link('RESULTS.txt',archive+'RESULTS.txt'));
 }
 get('language').onclick=()=>{lang=1-lang;render()};
-get('yes').onclick=()=>choose(0);
+get('yes').onclick=()=>choose(8);
 get('no').onclick=()=>choose(29);
 get('search').oninput=()=>{get('list').scrollTop=0;list()};
 get('search').onkeydown=e=>{if(e.key==='Enter')get('list').querySelector('button')?.click()};
@@ -1044,7 +1408,7 @@ function fromHash(){
   const m=kind==='exclude'?1:0;
   const found=(m?D.exclusions:D.paths).findIndex(r=>r[0]===name);
   if(code==='en'||code==='zh')lang=Number(code==='en');
-  if(found<0){choose(0);return}
+  if(found<0){choose(8);return}
   const size=m?D.exclusions[found][2].length:D.paths[found][3].length;
   const j=Number(n)-1;
   go(m,found,Number.isInteger(j)&&j>=0&&j<size?j:0);
