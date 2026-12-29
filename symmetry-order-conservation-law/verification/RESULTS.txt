@@ -27,3 +27,4 @@ PASS  elliptic signal, time in radians: s_2''(0) = 1/2
 PASS  Example 7, every single-system coordinate
 PASS  correlated pair: s_5''(0) = -45/17179869184
 PASS  trace and input-type controls
+PASS  46230 cyclic orders of lengths 4 through 9, both indicators

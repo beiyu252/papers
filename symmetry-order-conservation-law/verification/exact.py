@@ -1,4 +1,4 @@
-"""Exact rational test for Section 17.7 of the bilingual paper.
+"""Exact rational tests for Sections 17.7–17.11 of the bilingual paper.
 
 Use NumPy for array operations only. All matrix and polynomial arithmetic here
 is over Python integers and fractions. The user supplies a Hermitian pencil
@@ -118,6 +118,75 @@ def obstruction(pencil, generator, initial=None):
     return None
 
 
+def order_indicators():
+    """Check cyclic weights from Theorem 20, including both orientations.
+
+    Labels are zero-indexed and the first is fixed to remove cyclic repeats.
+    All weights are rational. The two reference examples use an orthonormal
+    Hermitian basis I,X,Z divided by sqrt(2). Basis factors occur in pairs.
+    """
+    from itertools import pairwise, permutations
+    from math import factorial
+
+    total = 0
+    for m in range(4, 10):
+        r = m // 2
+        a, b = Q(1, 3), Q(2, 3)
+
+        def f(k, m=m, a=a, b=b):
+            # diag(a,b) as reference, two identical insertions summed over
+            # all three basis matrices. The diagonal terms contribute a
+            # constant, and the X term varies strictly with distance.
+            return (
+                a ** (m - 2)
+                + b ** (m - 2)
+                + (a ** (k - 1) * b ** (m - k - 1) + b ** (k - 1) * a ** (m - k - 1))
+                / 2
+            )
+
+        values = [f(j) for j in range(1, r + 1)]
+        if not all(x > y for x, y in pairwise(values)):
+            raise AssertionError("Distance values not strictly ordered")
+        flag = {
+            k: prod((f(k) - u) / (values[0] - u) for u in values[1:])
+            for k in range(1, r + 1)
+        }
+        if flag != {i: Q(int(i == 1)) for i in range(1, r + 1)}:
+            raise AssertionError(flag)
+        # For a commuting reference I/2 there are nine basis pairs.
+        # Two ordered pairs (X,Z) and (Z,X) change sign upon alternation.
+        C = Q(9, 2) * Q(1, 2) ** (m - 4)
+        D = Q(5, 2) * Q(1, 2) ** (m - 4)
+        alternation = {
+            (v, w, y): (C - (D if v < w < y or y < w < v else C)) / (C - D)
+            for v, w, y in permutations(range(1, m), 3)
+        }
+        target = {(0, *range(1, m)), (0, *reversed(range(1, m)))}
+        count = 0
+        for tail in permutations(range(1, m)):
+            seq = (0,) + tail
+            pos = [0] * m
+            for i, j in enumerate(seq):
+                pos[j] = i
+            keep1 = keep2 = 1
+            for j in range(m - 2):
+                k = abs(pos[j] - pos[j + 1])
+                if not flag[min(k, m - k)]:
+                    keep1 = 0
+                    break
+            for j in range(2, m - 1):
+                if not alternation[pos[1], pos[j], pos[j + 1]]:
+                    keep2 = 0
+                    break
+            if keep1 != keep2 or keep1 != int(seq in target):
+                raise AssertionError((seq, keep1, keep2))
+            count += 1
+        if count != factorial(m - 1):
+            raise AssertionError(count)
+        total += count
+    print(f"PASS  {total} cyclic orders of lengths 4 through 9, both indicators")
+
+
 def worked_examples():
     eye2 = np.eye(2, dtype=object)
     basis = [(eye2,), (eye2[::-1],), (np.diag([1, -1]),)]
@@ -167,3 +236,4 @@ def worked_examples():
 
 if __name__ == "__main__":
     worked_examples()
+    order_indicators()
