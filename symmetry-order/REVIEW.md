@@ -4,7 +4,7 @@
 
 ## 第 5.3 版复查结论
 
-**最初的问题有三个层次。** 可以用一个损失函数分别定义称与序，并使两项都响应装置引力。要比较两个时刻，必须知道哪些读数能随联合系统传递。要再得到以能量为单位的总量，还须说明标尺怎样响应应力、曲率和体积。附录 G 和[短时响应补论](verification/CHANNEL.md)给出这三步各自的证明与失效条件。
+**最初的问题有三个层次。** 可以用一个损失函数分别定义称与序，并使两项都响应装置引力。要比较两个时刻，必须知道哪些读数能随联合系统传递。要再得到以能量为单位的总量，还须说明标尺怎样响应应力、曲率和体积。附录 G 和[短时响应与空间极限补论](verification/CHANNEL.md)给出这三步各自的证明与失效条件。
 
 ### 1　两项收益共同测量什么？
 
@@ -43,6 +43,16 @@ $$
 
 两项分别限制概率漏失与扰动。[分支振幅检验](verification/ClosedChannel.lean#L1046)给出充分条件。[二分复合](verification/ClosedChannel.lean#L1155)先恢复单位效应，再使[平方读数的缺陷](verification/ClosedChannel.lean#L1193)为零。极化与短步求逆导出保乘法的双射。于是末端全部联合期望值决定[过去的期望值记录](verification/ClosedChannel.lean#L1311)。最优评分和二阶费用双向传递，[称序和守恒](verification/ClosedChannel.lean#L1291)。不需要预设时间平移对称性、能量守恒或逆演化。此处不保证单份未知态的零误差判别。
 
+**在无穷空间怎样检验？** 补论第 18–31 节先把有限截断的读数拉回同一制备时刻。若极限拉回为 $P$，初始自伴探针为 $y$，令 $\Delta(y)$ 为它到可读集合 $P(A)$ 的算符范数距离。终端完全相同的两个态对初始探针的[最大期望差](verification/SpatialLimit.lean#L314)恰为 $2\Delta(y)$。每个探针的距离都为零时，所有初始期望都能恢复。还可以[用远处操作检验](verification/SpatialLimit.lean#L711)，但反推须有足够丰富的外部操作。
+
+**如何从局部作用推出这个条件？** 补论第 32–43 节要求局部探针稠密、同层和不相邻接口按式（73）对易、角速度有界且总用时有限。由此推出[正逆两向的空间余项](verification/Propagation.lean#L342)。有限区域内的时间细分收敛就给出[换序](verification/Propagation.lean#L867)。对于范数为一的局部评分，在原半径外多读 $k$ 格，令速率与用时的上界为 $J,T$，任取 $0<r<1$，则
+
+$$
+\|P v-x\|\le\frac{2\exp(2JT/r)r^k}{1-r}.
+$$
+
+$v$ 为在有限截断上由逆操作取得的终端评分。由此得到[预测误差](verification/Propagation.lean#L1011)和[两次引力读数](verification/Propagation.lean#L686)。这条路径不要求严格的传播半径，也没有假设空间收敛。它约束单个局部评分恢复的精度，全空间能量还取决于源和体积。
+
 ### 3　称序和在总能量证明中用在哪里？
 
 取早期正参照 $i=I_s$，在当下同一制备的重复实验中取 $\alpha,\ell=\pm1$。由上面的分解直接得到
@@ -75,9 +85,10 @@ $$
 - **动力学。** [定理 209](verification/formal/SymmetryOrder/Reaction/Obstruction.lean#L29)给出同一内部作用律下具有共同完整过去的平滑解，装置应力涨落严格为正。后来几何不同。凡相同记录得零、不同记录得正的因果辨识量都无法守恒。此处的相互作用缺少局部 Lipschitz 正则性。
 - **可用读数。** [定理 243 的扇区算例](verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60)有唯一的完整演化。完整、受限、镜像三种实验分别给出 $1/2$、从 $0$ 变到 $1/2$、$7/32$。无外部输入不能规定可访问的观测量。
 - **仅保概率。** 在[同一有源几何](verification/ClosedChannel.lean#L941)上，约化退相位使镜像和降至 $7d^2/32$，源和压强的均值与方差不变。该比较只检验有效通道，未把环境计入整体测量。[幅度减半实验](verification/channel.html)给出四倍读数及约 5.17% 的另一种偏差。
+- **空间极限。** [完整交换](verification/SpatialLimit.lean#L1279)在各有限截断都保留 $1/2$，极限为零。[同一条链改用逐次减半的转角](verification/Propagation.lean#L1510)，极限仍为 $1/2$，指定的源矩相同。后者在[任意远处仍有响应](verification/Propagation.lean#L1728)。前者不能在相同局部条件下用一致有界的时间和速率实现。两者只比较已标定的源读数，未求出控制器的完整引力反作用。[交换实验](verification/chain.html) · [误差实验](verification/propagation.html)
 - **能量的定义域。** [无穷圆柱](verification/formal/SymmetryOrder/Reaction/Replication.lean#L42)上等价条带的正读数排除了非负、有限可加的有限总量。[刚性平直环面](verification/formal/SymmetryOrder/Reaction/Counterweight.lean#L68)上读数可为零。各向异性时改变 $\kappa$ 还可改变总量。唯一、有限、非零的普适物理总能量仍不能由这套称序数据确定。
 
-[第 5.3 版复验指南](verification/README.md) · [主库运行记录](verification/RESULTS.txt) · [附录 G 复算](verification/REACTION.txt) · [补论重验](verification/CHANNEL.txt) · [中文补论 PDF](verification/CHANNEL.pdf)
+[第 5.3 版复验指南](verification/README.md) · [主库运行记录](verification/RESULTS.txt) · [附录 G 复算](verification/REACTION.txt) · [短时重验](verification/CHANNEL.txt) · [空间极限](verification/LIMIT.txt) · [联合重验](verification/PROPAGATION.txt) · [中文补论 PDF](verification/CHANNEL.pdf)
 
 ## 第 5.2 版复查结论
 

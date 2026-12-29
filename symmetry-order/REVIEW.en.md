@@ -4,7 +4,7 @@
 
 ## Version 5.3 review
 
-**There are three questions.** A single loss defines symmetry and order separately, allowing both to respond to the gravitating apparatus. Comparing two times requires knowing which readings the joint system can transport. Expressing a total in energy units also requires a rule relating the rulers to stress, curvature and volume. Appendix G and the [short-step supplement](verification/CHANNEL.en.md) give proofs and failure tests for each step.
+**There are three questions.** A single loss defines symmetry and order separately, allowing both to respond to the gravitating apparatus. Comparing two times requires knowing which readings the joint system can transport. Expressing a total in energy units also requires a rule relating the rulers to stress, curvature and volume. Appendix G and the [supplement on short steps and spatial limits](verification/CHANNEL.en.md) give proofs and failure tests for each step.
 
 ### 1　What do the two gains measure?
 
@@ -43,6 +43,16 @@ $$
 
 The bounds control leakage and disturbance separately. A [branch-amplitude test](verification/ClosedChannel.lean#L1046) suffices. [Bisection](verification/ClosedChannel.lean#L1155) recovers the unit effect, then eliminates the [square defect](verification/ClosedChannel.lean#L1193). Polarization and local inversion give a multiplicative bijection. All terminal joint expectations determine the [earlier expectation records](verification/ClosedChannel.lean#L1311). The scores and their quadratic costs transfer in both directions, [preserving the sum](verification/ClosedChannel.lean#L1291). No time-translation symmetry, energy conservation or inverse evolution is assumed. This result gives no error-free single-copy discrimination.
 
+**How can we test infinite space?** Sections 18–31 of the supplement pull finite-cutoff readings back to the preparation event. For the limiting pullback $P$ and a self-adjoint probe $y$, let $\Delta(y)$ be its operator-norm distance to the readable set $P(A)$. Among pairs indistinguishable at the terminal event, the [largest initial expectation difference](verification/SpatialLimit.lean#L314) is exactly $2\Delta(y)$. Zero distance for every probe permits recovery of all initial expectations. A [test using distant operations](verification/SpatialLimit.lean#L711) also works if the exterior menu is rich enough.
+
+**Can local interactions imply this condition?** Sections 32–43 assume dense local probes, commutation within each layer and across non-neighboring bonds as in (73), bounded angular rates and finite duration. These imply [spatial tails in both directions](verification/Propagation.lean#L342). Convergent time refinement on finite regions then gives [interchange of limits](verification/Propagation.lean#L867). For a local score of unit norm, add $k$ cells to its radius. With rate and duration bounded by $J,T$, choose any $0<r<1$. Then
+
+$$
+\|P v-x\|\le\frac{2\exp(2JT/r)r^k}{1-r}.
+$$
+
+Here $v$ is the terminal score obtained by inverting the finite cutoff. This gives the [prediction error](verification/Propagation.lean#L1011) and leads to [two gravitational readings](verification/Propagation.lean#L686). The argument assumes neither a strict propagation radius nor spatial convergence. It controls recovery of one local score. Total energy still depends on the source and volume.
+
 ### 3　Where does the sum enter the energy proof?
 
 Store a positive reference $i=I_s$. On identically prepared copies at the present time use $\alpha,\ell=\pm1$. The decomposition directly gives
@@ -75,9 +85,10 @@ Here the source expectation and the geometric total coincide. Summing both would
 - **Dynamics.** [Theorem 209](verification/formal/SymmetryOrder/Reaction/Obstruction.lean#L29) gives smooth solutions with one internal law, the same entire past and strictly positive stress fluctuations. Their geometries later differ. No causal separation score vanishing on equal records and positive on distinct records can be constant. The interaction lacks local Lipschitz regularity.
 - **Access.** The [sector example in Theorem 243](verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60) has unique full dynamics. The joint, restricted and mirror tests give $1/2$, a change from $0$ to $1/2$, and $7/32$ respectively. Zero input cannot specify the accessible observables.
 - **Probability alone.** On the [same sourced geometry](verification/ClosedChannel.lean#L941), reduced dephasing lowers the mirror gain to $7d^2/32$ with unchanged density and pressure means and variances. This comparison tests an effective channel with its environment outside the readout. The [half-amplitude experiment](verification/channel.html) gives a fourfold reading and a separate bias of about 5.17%.
+- **Spatial limit.** [Complete swaps](verification/SpatialLimit.lean#L1279) preserve $1/2$ at every finite cutoff and give zero in the limit. [Halve each new angle on the same chain](verification/Propagation.lean#L1510) and the limit retains $1/2$ with the same selected source moments. The latter has [a response at every distance](verification/Propagation.lean#L1728). The former cannot run with uniformly bounded time and rate under the same local rules. The comparison fixes calibrated source readings and leaves the controller’s full gravitational response unresolved. [Swap test](verification/chain.html) · [Error test](verification/propagation.html)
 - **Domain of energy.** Equal positive strip readings on an [infinite cylinder](verification/formal/SymmetryOrder/Reaction/Replication.lean#L42) exclude a finite, nonnegative, finitely additive total. A [rigid flat torus](verification/formal/SymmetryOrder/Reaction/Counterweight.lean#L68) can read zero. In anisotropy, changing $\kappa$ can change the result. Universal uniqueness, finiteness and a nonzero physical energy remain undetermined by the gain data.
 
-[Version 5.3 verification guide](verification/README.en.md) · [Main run](verification/RESULTS.txt) · [Appendix G checks](verification/REACTION.txt) · [Supplement replay](verification/CHANNEL.txt) · [English supplement PDF](verification/CHANNEL.en.pdf)
+[Version 5.3 verification guide](verification/README.en.md) · [Main run](verification/RESULTS.txt) · [Appendix G checks](verification/REACTION.txt) · [Short steps](verification/CHANNEL.txt) · [Spatial limit](verification/LIMIT.txt) · [Combined replay](verification/PROPAGATION.txt) · [English supplement PDF](verification/CHANNEL.en.pdf)
 
 ## Version 5.2 review
 

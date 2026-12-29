@@ -17,9 +17,9 @@ Preprint 5.3, 29 December 2026. Two page-aligned editions of 416 pages each. Not
 
 ## 第 5.3 版的三个结论 · Three findings in version 5.3
 
-**量子装置也参与引力作用时，哪些结论仍然成立？** 附录 G 在第 353–384 页讨论装置应力、量子涨落和标尺的双向作用。第 385–406 页给出证明摘录及逐项复验入口。[短时响应补论](verification/CHANNEL.md)另用 18 页给出一条不需要可微生成元的证明。
+**量子装置也参与引力作用时，哪些结论仍然成立？** 附录 G 在第 353–384 页讨论装置应力、量子涨落和标尺的双向作用。第 385–406 页给出证明摘录及逐项复验入口。[46 页补论](verification/CHANNEL.md)从短时响应和局部脉冲两条途径研究历史能否辨识，给出空间极限的判据和反例。
 
-**What survives when the apparatus gravitates?** Pages 353–384 couple stress and fluctuations to the rulers. Pages 385–406 give proof extracts and dependency records. The [18-page supplement](verification/CHANNEL.en.md) proves a second result without assuming a differentiable generator.
+**What survives when the apparatus gravitates?** Pages 353–384 couple stress and fluctuations to the rulers. Pages 385–406 give proof extracts and dependency records. The [46-page supplement](verification/CHANNEL.en.md) tests history recovery using short steps and local pulses. It gives a criterion and a counterexample for the spatial limit.
 
 | 问题 · Question | 结论 · Finding | 直接检查 · Check |
 | --- | --- | --- |
@@ -27,11 +27,23 @@ Preprint 5.3, 29 December 2026. Two page-aligned editions of 416 pages each. Not
 | 物理隔离能否保证历史可辨？<br>Does isolation identify histories? | 无外部输入仍可容许历史分支，良定的演化也可能有观测不到的扇区。若可复合的联合仪器通过两项短时检验，并可用全部联合评分，历史可辨且称序和不变。<br>Zero drive still permits branching. Unique dynamics can hide a sector. Two short-step bounds, composition and full joint access give separation and conservation. | G.24, G.62 · [历史 · History](verification/ClosedChannel.lean#L1311) · [反例 · Counterexample](verification/formal/SymmetryOrder/Reaction/RegularPair.lean#L60) |
 | 能否推出总能量规律？<br>Does an energy law follow? | 旧称序和可作解码参照。再给出独立引力标定，可推导空间静止时的总量守恒和非静态方向尺度律。一般的唯一性、严格正性和有限性没有从称序和推出。<br>The conserved reference enables decoding. A separate gravitational calibration gives static equality and moving-scale laws. The sum alone supplies no universal uniqueness, strict positivity or finiteness. | G.15, G.27, G.33, G.40, G.54 · [两次扫描 · Two scans](verification/ClosedChannel.lean#L1326) · [尺度比 · Ratio](verification/formal/SymmetryOrder/Reaction/SpectrumLaw.lean#L47) |
 
-[补论中文 PDF](verification/CHANNEL.pdf) · [English PDF](verification/CHANNEL.en.pdf) · [离线实验 · Offline experiment](verification/channel.html) · [补论 Lean 源码 · Proofs](verification/ClosedChannel.lean) · [完整结果 · Supplement log](verification/CHANNEL.txt)
+[补论中文 PDF](verification/CHANNEL.pdf) · [English PDF](verification/CHANNEL.en.pdf) · [离线实验 · Offline experiment](verification/channel.html) · [短时证明 · Short steps](verification/ClosedChannel.lean) · [短时记录 · Short-step log](verification/CHANNEL.txt)
 
 **可直接检验的差别。** 保概率的有效退相位可以保持引力源不变，却使镜像实验的称序和下降。打开离线实验，试用“幅度减半”。使用初始称序和使四次解码高出三倍，初始纯度与当下称序和混用则高估约 5.17%。再切换至“当下同步参照”，两种误差都消失。
 
 **A reproducible distinction.** Effective dephasing can preserve probability and the gravitational source while reducing the mirror gain. Select “Half amplitude” in the offline experiment. The initial gain gives four times the true reading. Pairing initial purity with the current sum gives a 5.17% excess. Both errors vanish with “Current values”.
+
+### 无穷空间里的两种结果 · Two outcomes in infinite space
+
+**为什么每一步可逆仍然不够？** 补论第 19–32 页给出[最坏的期望误差](verification/SpatialLimit.lean#L314)。一条量子链把记录逐格移向远处。每个有限截断都保留称序和，极限却从 $1/2$ 降到零。[先固定探测范围，再增加交换次数](verification/chain.html)，可看到两种取极限的次序为何给出不同结果。
+
+**怎样恢复历史？** 第 33–46 页从局部对易、有限角速度与有限用时推出[双向衰减](verification/Propagation.lean#L196)。再结合局部探针稠密和各有限区域内的时间细分收敛，就能去掉空间截断，传递参照并[比较两次引力读数](verification/Propagation.lean#L686)。将同一链的转角逐次减半，即使任意远处都有响应，称序和仍为 $1/2$。[改变误差要求](verification/propagation.html)可估计要多读几格。这个估计不保证全空间能量可积。
+
+**Why can reversible steps fail?** Pages 19–32 give the [largest hidden expectation difference](verification/SpatialLimit.lean#L314). A chain moves a record outward. Every finite cutoff preserves the sum, but the limit sends it from $1/2$ to zero. [Fix the probe range and increase the swaps](verification/chain.html) to see why the order of limits matters.
+
+**How can a history survive?** Pages 33–46 derive [two-sided decay](verification/Propagation.lean#L196) from local commutation, bounded angular rates and finite time. With dense local probes and convergent time refinement at each finite cutoff, remove the spatial cutoff, transport the reference and [compare two gravitational surveys](verification/Propagation.lean#L686). Halving the angles at each step on the same chain preserves $1/2$ even with a response at every distance. [Change the tolerance](verification/propagation.html) to estimate the required reach. The estimate does not guarantee integrability of energy over all space.
+
+[空间极限 · Spatial limit](verification/SpatialLimit.lean) · [记录 · Log](verification/LIMIT.txt) · [局部作用 · Local pulses](verification/Propagation.lean) · [联合重放 · Combined replay](verification/PROPAGATION.txt)
 
 ### 选择证明 · Selected proofs
 
@@ -368,9 +380,15 @@ lake build Mathlib.Analysis.CStarAlgebra.Matrix
 cd ..
 python check_laboratory.py --lean
 python check_channel.py --lean
+python check_limit.py --lean
+python check_propagation.py --lean
 python check_channel_editions.py
 python channel_plot.py
 node check_channel.mjs
+python chain_plot.py
+node check_chain.mjs
+python propagation_plot.py
+node check_propagation.mjs
 node check_explore.mjs
 node check_spheres.mjs
 cd formal
@@ -379,9 +397,9 @@ lake env python ../test_check_lean.py --kernel
 
 ### 重新排版 · Typesetting
 
-在 `symmetry-order` 目录使用 Typst 0.15.2 和[四十六幅共用矢量图](figures/)。保留原版 PDF 供校验。
+在 `symmetry-order` 目录使用 Typst 0.15.2 和[四十六幅共用矢量图](figures/)。补论还使用验证目录中的三幅 SVG。保留原版 PDF 供校验。
 
-From `symmetry-order` use Typst 0.15.2 and the [forty-six local SVGs](figures/). Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
+From `symmetry-order` use Typst 0.15.2 and the [forty-six local SVGs](figures/). The supplement also uses three SVGs in the verification directory. Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
 
 ```sh
 typst compile paper.typ rebuilt.pdf

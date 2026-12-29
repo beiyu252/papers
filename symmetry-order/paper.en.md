@@ -13677,7 +13677,7 @@ $$
 
 **Proof.** Differentiate products for the first two identities. Initial data give $U^*U=1$. Surjectivity still needs proof in infinite dimensions. The defect $1-UU^*$ is a projection of norm zero or one. Norm continuity and connectedness propagate the initial zero.
 
-**Multiple branches.** The [short-step supplement](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.en.md) allows chronologically composable joint instruments without probability amplification. On each compact segment the loss of probability and mean square probe disturbance per unit time must vanish uniformly over short steps and unit probes. This route requires neither a differentiable generator nor a single amplitude.
+**Multiple branches.** The [short-step supplement](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.en.md) allows chronologically composable joint instruments without probability amplification. On each compact segment the loss of probability and mean square probe disturbance per unit time must vanish uniformly over short steps and unit probes. This route requires neither a differentiable generator nor a single amplitude.
 
 ---
 
@@ -13692,9 +13692,11 @@ $$
 
 **Proof.** Transport preserves first and second moments of each score and hence its gain. Transport back and take suprema. If two outputs agree, carrying back all self-adjoint operators gives equality of the initial states. Apply separate optimization. No constancy of $L(t)$ is needed.
 
-This proof includes infinite-dimensional algebras satisfying the assumptions. General strongly continuous motion with unbounded generators, local-only measurements and arbitrary quantum gravity dynamics need further arguments. The short-step requirement restricts dynamics. Absence of a spatial boundary cannot establish a single amplitude.
+This proof includes infinite-dimensional algebras satisfying the assumptions. General strongly continuous motion with unbounded generators, local-only measurements and arbitrary quantum gravity dynamics need further arguments. The short-step assumption restricts the dynamics. Even in a space without boundary, a single amplitude need not describe all inputs.
 
-**Proof in the supplement.** Bisect the interval. Contractivity lets the bounds add, first for the unit effect and then for the square defect. Polarization gives multiplicativity. Short steps are close enough to the identity to invert. The [Lean proofs](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/ClosedChannel.lean) and [replay log](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.txt) cover 117 named theorems including history recovery and the two scans below.
+**Proof in the supplement.** Bisect the interval. Contractivity lets the bounds add, first for the unit effect and then for the square defect. Polarization gives multiplicativity. Short steps are close enough to the identity to invert. The [Lean proofs](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/ClosedChannel.lean) and [replay log](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.txt) cover 117 named short-step results, including the two scans below.
+
+The supplement adds 260 named results on spatial limits in Sections 18–45. Complete swaps can move phase information to infinity despite reversible finite cutoffs. For the pulses in supplement equations (73)–(75), bounded rates and finite time imply decay in both directions. Dense local probes and convergent time refinement on finite regions then give history recovery and conservation of the sum. The decay bound does not imply integrability of energy.
 
 ### G.40　Joint gravitational operator and volume scans
 
@@ -14195,7 +14197,7 @@ $$
 
 Access changes as the generated algebra changes. The ideal joint experiment preserves the full sector distinction throughout. Isolation alone cannot specify the observables available to an experimenter.
 
-At half coherence the old reference multiplies the four-setting reading by four. Pairing initial purity with the current sum instead overestimates energy by about 5.17%. Two current readings recover the polarization exactly. See the [offline experiment](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/channel.html) and the [supplement PDF](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.en.pdf).
+At half coherence the old reference multiplies the four-setting reading by four. Pairing initial purity with the current sum instead overestimates energy by about 5.17%. Two current readings recover the polarization exactly. See the [offline experiment](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/channel.html) and the [supplement PDF](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.en.pdf).
 
 ---
 

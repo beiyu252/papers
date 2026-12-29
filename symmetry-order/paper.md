@@ -13677,7 +13677,7 @@ $$
 
 **证明。** 头两式由乘积求导。初值给出 $U^*U=1$。在无限维下还要证明满射性。缺陷 $1-UU^*$ 是投影，其范数只能为零或一。范数连续、初始为零，故连通区间上恒为零。
 
-**多分支推广。** [短时响应补论](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.md)给出另一组充分条件。要求联合仪器按时间次序复合，短步不放大概率。在每个紧时间段上，未返回概率和每个单位探针的均方扰动分别除以步长，都一致趋于零。无需预设可微生成元或单一振幅。
+**多分支推广。** [短时响应补论](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.md)给出另一组充分条件。要求联合仪器按时间次序复合，短步不放大概率。在每个紧时间段上，未返回概率和每个单位探针的均方扰动分别除以步长，都一致趋于零。无需预设可微生成元或单一振幅。
 
 ---
 
@@ -13692,9 +13692,11 @@ $$
 
 **证明。** 对每个评分，搬运保持一阶和二阶矩，因此保持收益。逆方向同理，取上确界即得等式。若两态的输出相同，回搬全部自伴算符使初始态也相同。再应用独立优化式。没有要求 $L(t)$ 为常数。
 
-这一证明涵盖满足假设的无限维代数。无界生成元的一般强连续演化、只准局部读数的实验、任意量子引力动力学，都不能直接援引此证明。短时条件也是一种动力学限制。仅从空间无外边界得不出单振幅。
+这一证明涵盖满足假设的无限维代数。无界生成元的一般强连续演化、只准局部读数的实验、任意量子引力动力学，都不能直接援引此证明。短时条件也是一种动力学限制。空间没有外边界，并不保证所有输入由同一个振幅传递。
 
-**补论的证明要点。** 二分时间段，收缩性使每步缺额的界可相加。先得单位效应守恒，再由同一估计推出平方读数精确传递。复极化给出保乘积，短步足够接近恒等映射，故可逐段取逆。[Lean 证明](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/ClosedChannel.lean)和[重放记录](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.txt)覆盖 117 条具名定理，含完整历史判据与下节的两次扫描。
+**补论的证明要点。** 二分时间段，收缩性使每步缺额的界可相加。先得单位效应守恒，再由同一估计推出平方读数精确传递。复极化给出保乘积，短步足够接近恒等映射，故可逐段取逆。[Lean 证明](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/ClosedChannel.lean)和[重放记录](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.txt)覆盖短时部分的 117 条具名定理，包括下节的两次扫描。
+
+补论第 18–45 节再用 260 条具名定理检验空间极限。完整交换可把相位移到无穷远，尽管每个有限截断都可逆。对补论式（73）至（75）的局部脉冲，角速度与用时有界就能推出双向空间衰减。再由局部探针稠密和有限区域内的时间细分收敛，得到历史可辨及称序守恒。这个衰减界不保证能量可积。
 
 ### G.40　联合引力算符与体积扫描
 
@@ -14195,7 +14197,7 @@ $$
 
 受限实验的变化来自可访问的代数改变。完整扇区信息始终可由理想联合实验保存。只告诉我们装置与外界隔离，无法判定实验者拥有哪一组观测量。
 
-相干幅度减半时，旧参照使四次解码变成真值的四倍。把初始纯度与新称序和混用则高估能量约 5.17%。当下的纯度与称序和配对，可精确恢复极化。见[中英离线实验](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/channel.html)和[补论 PDF](https://github.com/beiyu252/papers/blob/e5ead52eecf05a7381a99e198f33d9054bff53dc/symmetry-order/verification/CHANNEL.pdf)。
+相干幅度减半时，旧参照使四次解码变成真值的四倍。把初始纯度与新称序和混用则高估能量约 5.17%。当下的纯度与称序和配对，可精确恢复极化。见[中英离线实验](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/channel.html)和[补论 PDF](https://github.com/beiyu252/papers/blob/bdcf311a54927b7b14692ecd2b04443771701b72/symmetry-order/verification/CHANNEL.pdf)。
 
 ---
 
