@@ -86,16 +86,19 @@ ROUTES = """\
 def split_article(paper: str) -> tuple[str, list[str]]:
     """Keep all legacy obligations and independently bind the new named labels."""
     parts = paper.strip().split("\n\n---\n\n")
-    if len(parts) != 432:
-        raise ValueError("Expected 432 aligned sections")
+    if len(parts) != 480:
+        raise ValueError("Expected 480 aligned sections")
     tags = re.findall(r"\\tag\{(\d+)\}", paper)
     if tags != editions.TAGS:
         raise ValueError("Unexpected equation numbering in the paper")
+    from check_appendices_ij import check_labels as verify_ij
+
+    verify_ij(parts[422:470])
     pages = parts[406:422]
     for n, part in enumerate(pages, 1):
         if not re.search(rf"^### H\.{n}　", part, re.M):
             raise ValueError(f"Unexpected Appendix H section numbering in {n}")
-    return "\n\n".join(parts[:406] + parts[422:]), pages
+    return "\n\n".join(parts[:406] + parts[470:]), pages
 
 
 def references() -> dict[str, str]:

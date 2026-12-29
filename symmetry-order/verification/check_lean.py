@@ -1419,7 +1419,7 @@ def proof_index(index: str, paper: str, owners: dict[str, str]) -> tuple[int, in
     """Check the cross-reference as an index. Semantic review still requires a reader."""
     from check_appendix_h import check_labels, split_article
 
-    # The two indices have different kernel environments. Verify the full
+    # The indices use different kernel environments. Verify the full
     # numbering first, then match each statement in its own proof inventory.
     paper, controls = split_article(paper)
     check_labels(controls)
@@ -1731,7 +1731,10 @@ def check_lean(fetch: bool = False, trace: str | None = None) -> None:
     rows, cited = proof_index(index, PAPER.read_text("utf-8"), owners)
     from check_appendix_h import audit as audit_h
 
+    from check_appendices_ij import audit as audit_ij
+
     audit_h()
+    audit_ij()
     edition = check_editions()
     replayed = re.search(
         r"^Kernel replay passed: (\d+) declarations \((\d+) theorem constants\)$",

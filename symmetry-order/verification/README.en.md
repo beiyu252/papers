@@ -2,13 +2,46 @@
 
 [English text](../paper.en.md) · [PDF](../paper.en.pdf) · [Proof index](PROOFS.en.md) · [Run log](RESULTS.txt) · [Regression tests](TESTS.txt) · [中文说明](README.md) · [中文正文](../paper.md)
 
-Version 5.4, 29 December 2026. The Chinese and English editions have 432 aligned pages. Part I introduces scale probes and the Einstein cluster. Part II (pp. 36–63) tests prediction gains. Part III (pp. 64–150) adds directional rates, a test on history states and optimized totals. See pp. 199–240 for proof extracts and logs, pp. 241–252 for Appendix D, pp. 253–283 for Appendix E, pp. 284–352 for Appendix F, pp. 353–406 for Appendix G, pp. 407–422 for Appendix H, pp. 423–432 for references and [version 3.0](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier comparisons. The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
+Version 5.5, 29 December 2026. The Chinese and English editions have 480 aligned pages. Part I introduces scale probes and the Einstein cluster. Part II (pp. 36–63) tests prediction gains. Part III (pp. 64–150) adds directional rates, a test on history states and optimized totals. See pp. 199–240 for proof extracts and logs, pp. 241–252 for Appendix D, pp. 253–283 for Appendix E, pp. 284–352 for Appendix F, pp. 353–406 for Appendix G, pp. 407–422 for Appendix H, pp. 423–445 for Appendix I, pp. 446–470 for Appendix J, pp. 471–480 for references and [version 3.0](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier comparisons. The [first preprint](https://github.com/beiyu252/papers/tree/1423d65a78c8a25e9d61aac1372bbfe6c42c4f26/symmetry-order) and [earlier formalization](https://github.com/beiyu252/papers/tree/aa9e4b1cb4982b5a3d5333570e51bf24f15d5d26/symmetry-order/verification) remain available.
 
 Version 4.1 develops the two-rate law and the single-rod counterexample on pp. 123–150. [Version 4.0](https://github.com/beiyu252/papers/tree/5d8c63860b126d5043bd7091b249b24a64ce706d/symmetry-order) preserves the earlier bounds and proofs.
 
 **Part I.** In the spherical Einstein clusters of Section 12, conservation of the sum at every scale implies conservation of the calibrated energy including gravitational binding. The equality allows positive infinity. A separate necessary and sufficient condition decides when the common value is a real number. The proof has a specified class of local instruments and a specified extension from spheres to the whole system. The counterexamples delimit what follows outside these hypotheses.
 
 [Calculating a total from raw gains](#from-supplied-readings-to-a-prescribed-sweep) · [20 receiver proofs](Readout.lean)
+
+## Replaying Appendices I and J
+
+The [numbered guide](APPENDICES-IJ.md) covers 43 theorems, 11 counterexamples and 123 equations. D marks a setup or definition. M marks support that still involves algebra in the text or a physical identification. Each of the 223 additional citations in the paper has its own expected target. A simultaneous change to a different valid theorem in both languages must fail.
+
+| Check | Network and readout | Calibration and scales |
+|---|---|---|
+| Main sections and supplements | I.1–I.23 · [Network](NETWORK.en.md) | J.1–J.25 · [Calibration](CALIBRATION.en.md) |
+| Proof indices | [42 modules, 745 named theorems](NETWORK.proofs.md) | [39 further modules, 313 named theorems](CALIBRATION.proofs.md) |
+| Cumulative replay | [815 modules, 21,052 declarations](NETWORK.txt) | [854 modules, 22,148 declarations](CALIBRATION.txt) |
+| Dependency checks | 143 roots, 10,611 paths, 4,949 exclusions | 97 roots, 3,104 paths, 4,671 exclusions |
+| Fault injection | [41 rejected](check_network.py) | [370 rejected](check_calibration.py) |
+| Independent calculations | [5,374 positive, 460 negative](network_cases.py) | [1,969 positive, 292 negative](calibration_cases.py) |
+
+Run these commands in `verification` after building the main library. Install SymPy and PyMuPDF. Open [network.html](network.html) and [calibration.html](calibration.html) locally for the offline demonstrations. The Node scripts check their calculations. Only the final two commands below run Lean. Each compiles the supplements in a fresh temporary directory and replays the declarations. The replays overlap and their totals cannot be added.
+
+```text
+python check_appendices_ij.py
+python check_network.py
+python check_calibration.py
+python check_network_editions.py --pdf
+python check_calibration_editions.py --pdf
+python network_plot.py --check
+python calibration_plot.py --check
+node check_network.mjs
+node check_calibration.mjs
+python check_network.py --lean
+python check_calibration.py --lean
+```
+
+**Dependencies worth inspecting.** Compare [causal coverage](ClockNetwork.lean#L160), [local strength](ClockNetwork.lean#L581) and [recovery](ClockNetwork.lean#L658). Moving geometry also requires [identification from current](Carriers.lean#L98). The calibration chain covers [reference directions](ReferenceMotion.lean#L78), [conservation across times](ClockCode.lean#L96), [source readout](ClockEnergy.lean#L60), [equivalence for work](ClockEnergy.lean#L77) and the [static integral](BulkLaw.lean#L87). There are 83 mandatory links checked by cuts and bypass injection, plus 10 direct citations. The [geometric control](ClockBulk.lean#L115) omits the reference readings.
+
+**Scope.** The checks cover the exact mathematical claims and the lemmas actually used in their proofs. Operational interpretation, material choice, the frame used in applying Einstein’s equations and experimental uncertainty require independent scrutiny. The following sections retain the earlier reproduction instructions.
 
 ## Start with Appendix H and the clock supplement
 
@@ -483,7 +516,7 @@ In this directory with Python 3.10 or later run `python proof_map.py --check` to
 
 Download [explore.html](explore.html) and open it locally. The first eight bilingual experiments cover a qubit swap, finite-scale cluster estimates, moving ends, closed slices, the four-outcome experiment, particle bounds, two events on one history and the pressure calibration test. In “One history”, reverse the epochs to reverse the mass gap. In “Static pressure”, vary the clock at a fixed station. Experiments 9–12 show the signed rate, shear, the exceptional speed at an unbounded end and filter order. Experiment 13 compares two-rod inversion with the geometric total. Experiment 14 compares two pairs of visits with a single fixed rod. The shear experiment now gives exact gaps for the original axis and optimization with both axes. Experiments 15–20 test isolation, the response threshold, gains, noise, quantum ambiguity and noncompact tails. Experiments 21–26 cover two sweeps, static geometry with evolving fields, a vacuum cusp, opposite shears, radius recovery and time derivatives. Experiments 27–30 compare linear and nonlinear tensor settings, two families of tori, power bounds and finite precision in triaxial vacuum. Cases 31–42 cover branching histories, survey weights, a static closed space, stars, caps and expanding dust.
 
-The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 122 regression tests. The tolerance applies to the selected values only. It provides no error bound for an entire plot.
+The page uses double precision and its own Simpson rule on log radius. It checks against Appendix A.1 and simple exact cases at an absolute tolerance of 10⁻¹⁰ when opened. The result appears under *Methods and assumptions*. These numerical illustrations are separate from the proofs, the 30 main check groups and the 126 regression tests. The tolerance applies to the selected values only. It provides no error bound for an entire plot.
 
 Optionally use Node.js to run [`node check_explore.mjs`](check_explore.mjs) on the numerical model for cases 27–30. This checks 76,000 positive settings, 1,900 rejected inversions at the ordinary setting, 2,005 time samples and 4,550 pairs under noise. Maximum discrepancies refer to this grid only. The new cases add two sets of 2,121 parameter combinations and 12 independent quadratures.
 
@@ -625,7 +658,7 @@ The [entry module](formal/SymmetryOrder.lean) imports all branches. The [driver]
 - Generated auxiliary theorems can share a name across imports. The auditor requires identical theorem records, including type and proof. When the same record already exists upstream, the local proof is replayed under a fresh name. A separate check rejects distinct internal names that collide after private names are converted to their public spelling.
 - The audit follows types and proof terms from 608 principal declarations, checks 8,412 required paths and runs 660 separation checks. For example, the conservation premise must be independent of total energy, the common instrument limit and the tail bound. The metric theorem must be independent of the fixed-space proof. Gyroscope records cannot invoke the derived spin ratio or energy formula. These tests detect specific dependencies. Assessing the definitions and physical assumptions still requires reading the statements. The audit also checks that each sign proof omits the other sign proof and that the examples use neither as a premise. The audit also checks that the decoding formula omits the target total, the field equations omit the optimum and attainment omits the single-rod lower bound.
 - The main library run covers 757 project modules and 15,221 declarations. The 10,659 theorem constants include compiler-generated auxiliary lemmas. The index has 2,219 entries citing 3,457 distinct declarations. The owner, name and line of every cited declaration are checked. These counts are not a count of independent scientific results.
-- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 4,137 inline and 983 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 1,297 citations to 1,095 distinct Lean locations. All 205 code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 249. The event speeds, mass gap, two-cap difference and sharp error are recomputed with rational arithmetic to detect identical transcription mistakes in both languages. Additional tests check the squared-speed criterion, directional decoder, compression coefficients and distinction between an exact difference and a lower bound. The checker covers the mathematical source through (754) and compares the Typst digests for all 754 numbered equations. Negative tests change coefficients, branches and signs.
+- The [edition checker](editions.py) compares the [Chinese](PROOFS.md) and [English](PROOFS.en.md) proof indices row by row. It compares 4,477 inline and 1,106 displayed mathematical expressions in the two Markdown manuscripts. Each paper has 1,520 citations to 1,310 distinct Lean locations. All 205 code extracts must match their source lines. Counts in Appendix C are checked against live output. These checks cannot establish equivalence of translations. The checker separately verifies the signs in the table on page 249. The event speeds, mass gap, two-cap difference and sharp error are recomputed with rational arithmetic to detect identical transcription mistakes in both languages. Additional tests check the squared-speed criterion, directional decoder, compression coefficients and distinction between an exact difference and a lower bound. The checker covers the mathematical source through (877) and compares the Typst digests for all 877 numbered equations. Negative tests change coefficients, branches and signs.
 
 ### Inspecting dependencies
 
@@ -643,7 +676,7 @@ An arrow leads from a declaration to a project declaration that it uses. The aud
 
 ### Regression tests
 
-Run `python -m unittest` in `verification` for 118 regular tests. The four kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 122 tests from `formal`.
+Run `python -m unittest` in `verification` for 122 regular tests. The four kernel tests are opt-in. The suite detects missing modules, omitted entries, wrong lines, unexpected axioms, changed formulas, misquoted Lean code and mismatched appendix values or statistics. After building the project, run all 126 tests from `formal`.
 
 ```sh
 lake env python ../test_check_lean.py --kernel
@@ -670,13 +703,13 @@ The earlier sum supplies the positive reference $i$. In the examples the prepara
 
 `tensor` takes the same seven gains as `hopf` without `--geometry` and returns only local tensor data, mean and squared shear norm. For `hopf` use the central torus area radius and the horizontal, horizontal, fibre principal frame. Each of the seven inputs may be a fraction or `a,b` for $a+b\sqrt5$. Decimals are exact fractions here. Seven rounded readings can fail the equality test. The `kasner` mode requires ordered axes, positive times, positive probe length, a positive nonlinear coefficient and a specified gravitational calibration. Extremely close to a boundary the receiver reports a numerical limitation if 2,048 bisections do not reach its relative resolution.
 
-**Scope.** [Readout.lean](Readout.lean) is a separate client with 20 real-arithmetic theorems and axiom checks. Its 10 [Python tests](check_readout.py) include an off-diagonal tensor, signs, endpoints and all nine values on p. 265. Both groups are separate from the 757 library modules, 221 external applications and 122 regression tests. The Lean results do not certify the Python interpreter, floating-point implementation or numerical quadrature error.
+**Scope.** [Readout.lean](Readout.lean) is a separate client with 20 real-arithmetic theorems and axiom checks. Its 10 [Python tests](check_readout.py) include an off-diagonal tensor, signs, endpoints and all nine values on p. 265. Both groups are separate from the 757 library modules, 221 external applications and 126 regression tests. The Lean results do not certify the Python interpreter, floating-point implementation or numerical quadrature error.
 
 [Consistency of seven gains](Readout.lean#L53) · [Hopf sweep](Readout.lean#L73) · [Static example](Readout.lean#L85) · [Determinant range on the ordered sector](Readout.lean#L163) · [Bisection enclosure](Readout.lean#L186) · [Range of the added measurement](Readout.lean#L251) · [From a reading to calibrated variation](Readout.lean#L280) · [Triaxial example](Readout.lean#L297) · [Feasible midpoint and error](Readout.lean#L328)
 
 ## Independent algebra and numerical checks
 
-By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 57 files covering three formats per language and 51 shared figures, reads nine printed values in Appendix A and nine more in E.13 in each language and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
+By default `python verify.py` runs algebra and numerical checks. With `--check-files` it also verifies the [hashes](paper.sha256) of 68 files covering three formats per language and 62 shared figures, reads nine printed values in Appendix A and nine more in E.13 in each language and checks formulas, proof links and code extracts. Duplicate values count once. Use `--lean` to invoke Lean. Once Python dependencies are installed, the algebra and numerical checks can run offline. Text files use LF line endings.
 
 Nine supplements run in separate processes with independent group and scalar counts. With `--check-files`, the driver compares the reports line by line, checks Appendix C and rebuilds [Figures 6–8](prediction_plots.py), [Figures 9–15](rate_plots.py), [Figures 16–18](sharp_plots.py), [Figures 19–27](directional_plots.py), [Figure 28](size_plot.py), [Figures 29–31](kasner_plots.py), [Figures 32–37](intrinsic_plots.py) and [Figures 38–46](reaction_plots.py) from the formulas for a bytewise comparison.
 

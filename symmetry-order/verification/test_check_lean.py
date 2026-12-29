@@ -251,9 +251,9 @@ class EditionTests(unittest.TestCase):
     def test_full_editions(self) -> None:
         stats = self.compare()
         self.assertEqual(
-            (stats.rows, stats.citations, stats.sources), (2219, 1297, 1095)
+            (stats.rows, stats.citations, stats.sources), (2219, 1520, 1310)
         )
-        self.assertEqual((stats.displays, stats.inline), (983, 4137))
+        self.assertEqual((stats.displays, stats.inline), (1106, 4477))
 
     def test_controller_label_coverage(self) -> None:
         from check_appendix_h import audit, check_labels, split_article
@@ -355,6 +355,86 @@ class EditionTests(unittest.TestCase):
                 mutated = doc.replace(CONTROL_REVISION + file, "main" + file)
                 with self.assertRaisesRegex(ValueError, "controller"):
                     check_run_links(mutated, trace, kind)
+
+    def test_circuit_display_mutations(self) -> None:
+        from editions import check_rates, check_displays
+
+        for text in (self.zh, self.en):
+            for number in range(755, 878):
+                marker = rf"\tag{{{number}}}"
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"transcription in \({number}\)"):
+                    check_rates(text.replace(marker, "+1" + marker))
+        for text in self.typ:
+            for number in range(755, 878):
+                marker = f'#numberedeq("{number}")['
+                self.assertEqual(text.count(marker), 1)
+                with self.assertRaisesRegex(ValueError, rf"changed in \({number}\)"):
+                    check_displays(text.replace(marker, marker + "-"))
+
+    def test_circuit_targets_and_totals(self) -> None:
+        from editions import circuit_targets, check_circuit_page, CIRCUIT_THEOREMS
+
+        targets = circuit_targets()
+        self.assertEqual(len(targets), 1058)
+        self.assertEqual(sum(map(len, CIRCUIT_THEOREMS)), 223)
+        for doc in (self.zh, self.en):
+            pages = doc.strip().split("\n\n---\n\n")[422:470]
+            for i, (page, keys) in enumerate(zip(pages, CIRCUIT_THEOREMS, strict=True), 1):
+                urls = [targets[key] for key in keys]
+                check_circuit_page(i, page, urls, targets)
+                for k, target in enumerate(urls):
+                    bad = urls.copy()
+                    bad[k] = next(t for t in targets.values() if t != target)
+                    with self.assertRaisesRegex(ValueError, "Misdirected"):
+                        check_circuit_page(i, page, bad, targets)
+
+    def test_circuit_counts_and_revision_pins(self) -> None:
+        from editions import (
+            check_run_links, CIRCUIT_REVISION, NETWORK_PROOF_REVISION, CALIBRATION_PROOF_REVISION
+        )
+
+        for old, new, message in [
+            (NETWORK_PROOF_REVISION, "main", "Unindexed or unpinned"),
+            (CALIBRATION_PROOF_REVISION, "main", "Unindexed or unpinned"),
+            ("21,052", "21,053", "verification count"),
+            ("15,143", "15,144", "verification count"),
+            ("network-tails.svg", "network-noise.svg", "circuit figure"),
+            ("calibration-power.svg", "network-noise.svg", "circuit figure"),
+        ]:
+            self.assertIn(old, self.zh)
+            self.assertIn(old, self.en)
+            with self.assertRaisesRegex(ValueError, message):
+                compare(self.zh.replace(old, new), self.en.replace(old, new), self.idx, self.eng)
+        for article, kind in zip((self.zh, self.en, *self.typ), ("Markdown", "Markdown", "Typst", "Typst")):
+            self.assertEqual(article.count(CIRCUIT_REVISION), 12)
+            for part in article.split(CIRCUIT_REVISION)[1:]:
+                name = re.match(r"/symmetry-order/verification/[\w.]+", part)[0]
+                mutated = article.replace(CIRCUIT_REVISION + name, "main" + name)
+                with self.assertRaisesRegex(ValueError, "circuit"):
+                    check_run_links(mutated, (check.ROOT / "PATHS.txt").read_text("utf-8"), kind)
+
+    def test_circuit_claims(self) -> None:
+        from check_appendices_ij import check_labels, labels
+
+        for text in (self.zh, self.en):
+            pages = text.strip().split("\n\n---\n\n")[422:470]
+            check_labels(pages)
+            count = 0
+            for i, page in enumerate(pages):
+                for key in labels(page):
+                    if key.startswith("X"):
+                        code = r"((?:反例|Counterexample) )" + re.escape(key[1:]) + r"\b"
+                    elif key.startswith("T"):
+                        code = r"((?:定理|Theorem) )" + key[1:] + r"\b"
+                    else:
+                        code = r"(\\tag\{)" + key + r"\}"
+                    bad = pages.copy()
+                    bad[i] = re.sub(code, r"\g<1>BAD", page)
+                    with self.assertRaisesRegex(ValueError, "numbered claims"):
+                        check_labels(bad)
+                    count += 1
+            self.assertEqual(count, 177)
 
     def test_formula_drift(self) -> None:
         # Exercise display and inline math separately without touching the labels.
@@ -1015,7 +1095,7 @@ class EditionTests(unittest.TestCase):
     def test_missing_size_section(self) -> None:
         pieces = self.en.strip().split("\n\n---\n\n")
         self.assertIn("D.6　", pieces[245])
-        with self.assertRaisesRegex(ValueError, "432 aligned"):
+        with self.assertRaisesRegex(ValueError, "480 aligned"):
             self.compare(en="\n\n---\n\n".join(pieces[:245] + pieces[246:]))
 
     def test_motion_equation(self) -> None:

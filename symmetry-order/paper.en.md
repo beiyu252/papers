@@ -1,22 +1,22 @@
 # Symmetry–order conservation, gravitational mass and spatial scale
 
-**How apparatus, controllers and clocks affect spacetime and records**
+**Isolation, quantum controls and the prediction of gravitational work**
 
-Preprint · Version 5.4 · 29 December 2026 · Not peer reviewed
+Preprint · Version 5.5 · 29 December 2026 · Not peer reviewed
 
 ### Abstract
 
-Reversible exchanges can send a record to infinity. Starting from squared prediction loss for two preparations, we optimize on a common direction and its orthogonal complement to obtain symmetry information $S$ and order information $O$. The cost $D$ includes strain rate cofactors, intrinsic curvature and joint source fluctuations of apparatus, controller and clock. The total gain $I$ satisfies
+Reversible gates can carry a record to infinity in finite time. We measure two kinds of information with one observable. Symmetry information $S$ is the optimal prediction gain under a symmetry restriction. Order information $O$ is the additional improvement available on lifting it. With unrestricted baseline scores, joint cost $D$ and optimum gain $I$ give
 
 $$
 S=\frac{I}{1+D},\qquad O=\frac{DI}{1+D},\qquad S+O=I .
 $$
 
-Under testable response laws, closing the bias port bounds local rotation by the measured gravitational source. For a serial nearest-neighbor chain, optical distances and bounds on sources and clocks give an exact test for preserving distinguishability for every compatible protocol. Initial coverage of incoming radial paths implies a finite region of influence for each local experiment.
+The cost retains interference and fluctuations of the apparatus, controller and clock together with spatial strain. Pointer or shear wave tests bound local strength. Excluding finite-time signals from infinity then gives reversible limits for a class of infinite arrays. Rod feedback and reference clocks distinguish specified histories of moving gravitational fields.
 
-A quantum marker converts the conserved sum into a normalized source. Gravitational constraints and directional calibration give totals and powers on a closed sphere and a triaxial torus, and conservation for fields at rest in every direction. We assume neither time translation symmetry nor energy conservation.
+Earlier markers, material spectra and independent balance tests yield conserved total work at rest in every direction and a law for changing lengths, rates and shear. We assume neither time translation symmetry nor energy conservation. Closed solutions with matching directional data can have opposite powers.
 
-Isolation alone is insufficient. Histories can merge in a closed universe. Recoverable records on noncompact space can coexist with a divergent total. Appendix H and its supplement give derivations, counterexamples and Lean checks.
+Isolation alone is insufficient. Smooth fields can merge, finite clock count can coexist with infinite work, and a change of simultaneity can change the integral. Appendices I and J give new results, counterexamples and Lean checks.
 
 **Keywords**　symmetry and order　backreaction　quantum clocks　gravity　Lean
 
@@ -15775,6 +15775,1466 @@ Lean  [Survey.scan](https://github.com/beiyu252/papers/blob/43e792b250b6a40b0dc0
 The [new index](https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.proofs.md) links 595 named results in 13 modules to source and axiom reports. The [checker](https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/check_control.py) replays local declarations and tests dependencies. The [log](https://github.com/beiyu252/papers/blob/af5beea725934cdda8311df99bdec18af747220e/symmetry-order/verification/CONTROL.txt) covers 773 project modules and 18,533 declarations including 12,781 theorem constants. The audit checks 105 roots, 3,909 dependency paths and 1,630 exclusions. It rejected all 16 dependency and axiom alterations.
 
 Independent symbolic calculations check 6,282 scalar or matrix entries and detect 105 altered predictions. The kernel checks deductions. Physical response and calibration require experiments. The counterexamples limit any unconditional assertion for all isolated gravitating systems.
+
+---
+
+## Appendix I　Spatial limits, backreaction and conservation
+
+### I.1　Two independently optimized observables
+
+Closing the external port in Appendix H leaves internal cancellation and the limit of infinitely many simultaneous exchanges open. We start with two experiments on one prediction problem. One restricts scores to respect a physical reflection. The other measures how much further prediction error can be reduced by lifting the restriction. Both measure the reduction in mean square loss for equiprobable binary labels with the factor $1/2$ retained.
+
+For preparations $\rho,\sigma$ and self-adjoint scores write
+
+$$
+\ell(b)=(\rho-\sigma)(b)/2,\quad Q(b)=(\rho+\sigma)(b^2)/2,\quad I=\sup_b[\ell(b)-Q(b)/2].
+\tag{755}
+$$
+
+Let $V$ be the reflection-invariant score space. For example require equal scores on lapse profiles indexed by opposite displacements $a,-a$. For an independently measured cost $m\ge0$ put
+
+$$
+F_m(b,d)=\ell(b)-[Q(b)+mQ(d)]/2 .
+\tag{756}
+$$
+
+Use the optimum common-arm gain and the residual improvement from arbitrary corrections,
+
+$$
+\begin{aligned}
+ S&=\sup_{b\in V} F_m(b,b),\\
+ O&=\inf_{b\in V}\sup_{x,y}\big[F_m(b+x,b+y)-F_m(b,b)\big].
+\end{aligned}
+\tag{757}
+$$
+
+**Theorem 258 (Joint decomposition).** With $S_0$ the restricted optimum at zero cost,
+
+$$
+S=S_0/(1+m),\quad O=I-S_0+mS_0/(1+m),\quad 0\le S+O=I\le1/2 .
+\tag{758}
+$$
+
+**Proof.** Rescale the common arm bijectively by using $(1+m)b$. From any baseline the corrected arms range over all scores. A zero second arm suffices to approach the global supremum. Take the infimum over baselines. Zero scores and nonnegative loss give the bounds. This argument concerns one instant. Transmission needs a separate proof.
+
+Lean  [Hybrid.sum](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridHistory.lean#L43) · [Hybrid.gain](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/JointMirror.lean#L47) · [Hybrid.split](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/JointMirror.lean#L81) · [Family.weighted](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/JointMirror.lean#L114)
+
+---
+
+### I.2　One circuit for apparatus, controller and clock
+
+Write $[a]=a^*a$. Use apparatus, controller and clock amplitudes $d,c,k$ and a working reflection $B=B^*=B^{-1}$. Brackets denote expectation in one contact state. With reserve $u\ge0$ and geometric reading $X=X^*$, set in laboratory units
+
+$$
+T=[d]+[c+Bk]+u(u+2)[k],\qquad m=\langle(X+\lambda T+\alpha\mathbf1)^2\rangle+R .
+\tag{759}
+$$
+
+Take $R\ge0$ to include directional dispersion if appropriate. Measure $M=\langle T\rangle$ for the normal matter source. The joint second moment enters (756) without assuming commutation. Denote the individual mean squares by $D,C,K$ and interference by $J_c$. The working circuit and the closed-port control give
+
+$$
+M=D+C+(1+u)^2K+J_c,\quad
+f=-\langle c^*k+k^*c\rangle .
+\tag{760}
+$$
+
+**Theorem 259 (Resolution bound).** Read the same complete pointer separately on $c,Bk$ with normalized laws $p,q$. Set $A=\sum_i\sqrt{p_iq_i}$. The proper frequency satisfies
+
+$$
+D+(u+1-A)|f|\le M .
+\tag{761}
+$$
+
+**Proof.** Cauchy applied outcome by outcome to the combined arms gives $|J_c|\le2\sqrt{CK}A$. Applying it directly to the control gives $|f|\le2\sqrt{CK}$. Thus
+
+$$
+M-D\ge2(1+u)\sqrt{CK}-2A\sqrt{CK} .
+\tag{762}
+$$
+
+A silent arm gives zero frequency, so any distribution for it works without division by zero.
+
+Lean  [Meter.coherent](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PointerMeter.lean#L74) · [Meter.normal](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PointerMeter.lean#L206) · [Trials.visibility](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PointerMeter.lean#L158) · [Trials.residual](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PointerMeter.lean#L164) · [Trials.bound](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PointerMeter.lean#L176)
+
+---
+
+### I.3　Replacing a resolution floor with a shear wave
+
+**Proposal 1. Opposed strain.** In the rest frame impose a small shear $r$. Test for the response $(c,k)\mapsto((1+r)c,(1-r)k)$ at fixed apparatus and reflection. Direct expansion of (759) gives
+
+$$
+\begin{aligned}
+M(r)&=M+2[C-(1+u)^2K]r+\mu r^2/2,\\
+\mu&=2[C+(1+u)^2K-J_c]\ge0.
+\end{aligned}
+\tag{763}
+$$
+
+Reversing the clock sign gives a load whose excess over $D$ equals $\mu/2$. A centered second difference under strain tests it independently.
+
+**Proposal 2. Local momentum.** For samples with vanishing linear term take integrated transverse pressure $\Pi\le M$ and $M+\Pi>0$. Require the local displacement to satisfy
+
+$$
+(M+\Pi)\xi_{tt}=\partial_z M'(\partial_z\xi).
+\tag{764}
+$$
+
+**Theorem 260 (Shear wave bound).** If every plane cosine mode travels at most at light speed, closing the port gives
+
+$$
+D/2+(1+u)|f|\le M .
+\tag{765}
+$$
+
+**Proof.** Substitute $\xi=A\cos(z-vt)$ to obtain $\mu=(M+\Pi)v^2\le2M$. By (763),
+
+$$
+M+\mu/2=D+2C+2(1+u)^2 K\ge D+2(1+u)|f| .
+\tag{766}
+$$
+
+This proves (765) even for $u=0$ and identical pointers. With a bit flip, first basis state and $k=\mathbf1,\ c=-(1+u)\mathbf1,\ d=0,\ \Pi=M$, the speed is one and the frequency bound is attained. Both proposals can be tested without knowing the bound.
+
+Lean  [Elastic.series](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ElasticClock.lean#L46) · [Elastic.reverse](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ElasticClock.lean#L52) · [Elastic.dispersion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ElasticClock.lean#L139) · [Elastic.local_rate](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ElasticClock.lean#L183) · [Edge.sharp](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrainClosure.lean#L45)
+
+---
+
+### I.4　Counterexample I.1　A closed port with no endpoint
+
+For a finite alphabet, continuous arm distributions differing everywhere on a closed interval give a positive minimum for $1-A$. Theorem 259 then bounds frequency link by link. Distinguishability only at pulse times is insufficient.
+
+Take one qubit with zero external input, reserve and direct cost. Use a bit flip for the working reflection. Index pulses in proper time by
+
+$$
+t_n=\tfrac\pi2(1-2^{-n}),\quad \delta_n=2^{-n-1},\quad r_n=\sqrt{\delta_n(2-\delta_n)}.
+\tag{767}
+$$
+
+Calibrate with the coordinatewise square root of $(1+r_n,1-r_n)/2$, take $k=-c=\mathbf1/\sqrt{2\delta_n}$ and read the two coordinates. Equation (759) gives
+
+$$
+1-A_n=\delta_n,\quad M_n=1,\quad f_n=1/\delta_n,\quad f_n(t_{n+1}-t_n)=\pi/2 .
+\tag{768}
+$$
+
+![Figure 52　Cancellation hides a growing frequency. The half modulus reveals it on the left. Pulses accumulate in finite time on the right.](verification/network-pointer.svg)
+
+The first coordinate projection alternates between orthogonal projections on successive pullbacks. It has no norm limit. Equation (763) gives $\mu_n/2=2/\delta_n-1>1$, so the wave test rejects each pulse. This example permits fresh calibration states and tests a sequence of gates on the same input.
+
+Lean  [Endpoint.calibration](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/BlindClock.lean#L180) · [Endpoint.angle](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/BlindClock.lean#L232) · [Endpoint.jump](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/BlindClock.lean#L266) · [Endpoint.failure](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/BlindClock.lean#L283) · [Edge.failure](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrainClosure.lean#L67)
+
+---
+
+### I.5　Excluding finite-time arrivals from infinity
+
+Number sites and links separately by natural numbers. Each link joins a finite set $F_e$ and each site touches finitely many links. Assign each link a positive delay $d_e$ on one reference clock. Tracing possible causes of an observation backwards, allow
+
+$$
+(v,r)\to(w,r-d_e),\qquad v,w\in F_e,\quad d_e\le r.
+\tag{769}
+$$
+
+Write $S$ for the initial sites, $r$ for the budget and $B(S,r)$ for the sites reachable within it. **Causal coverage** excludes infinite backward paths on a finite budget. This isolation condition on signal origins must be checked against spacetime and wiring.
+
+**Theorem 261 (Spatial limit criterion).** Coverage is equivalent to finiteness of every ball with finitely many initial sites and finite budget. Both are equivalent to the existence of a site function $b$ satisfying
+
+$$
+\#\{v:b(v)\le r\}<\infty,\qquad |b(v)-b(w)|\le d_e\quad(v,w\in F_e).
+\tag{770}
+$$
+
+**Proof.** Without infinite paths use well-founded induction, taking only finite unions at each step. Conversely a finite ball touches finitely many links, whose positive delays have a positive minimum. Infinitely many steps exceed the budget.
+
+In dimensionless time set
+
+$$
+b(z)=\inf\{v+t:t\ge0,\ z\in B(\{v\},t)\}.
+\tag{771}
+$$
+
+Append a step for the difference bound. If $b(z)\le r$ choose a path costing less than $r+1$. This leaves finitely many starts and bounded time. Conversely, summing along paths puts each ball inside a finite sublevel set.
+
+Lean  [Layout.wellFounded](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L48) · [Layout.coverage_iff](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L160) · [Layout.bound](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L195) · [Layout.witnessed](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L212)
+
+---
+
+### I.6　One finite region controls both directions
+
+Use local algebras increasing with support in a global $C^*$ algebra. Disjoint supports commute and the union over finite supports is dense. Countably many links may operate in one step, with disjoint actual supports in that step. Regrouping is allowed. Put
+
+$$
+R=\cos\theta\,\mathbf1+i\sin\theta\,B,\qquad Ux=RxR^*,\qquad B^*=B=B^{-1}.
+\tag{772}
+$$
+
+**Proposal 3. Propagation.** In a step of duration $\Delta_i<d_e$ a single gate cannot take a local score outside its algebra. This forward test allows internal changes.
+
+**Theorem 262 (Two-sided truncation).** Given coverage, finite probe support $S$ and a total duration bound $T$, retain in each step only
+
+$$
+K(S,T)=\{e:F_e\cap B(S,T)\ne\varnothing\} .
+\tag{773}
+$$
+
+This finite set suffices in either direction for any finite number of steps. Order within a layer and additional links make no difference.
+
+**Proof.** From $R^2=2\cos\theta\,R-\mathbf1$,
+
+$$
+U^{-1}x=U^2x-(4\cos^2\theta-1)(Ux-x).
+\tag{774}
+$$
+
+Thus short inverse gates preserve locality too. Gates in a layer commute. Apply those missing the old ball first. They fix the probe. Each remaining gate that can enlarge support adds at most one affordable delay. Add the budgets in either order and apply Theorem 261.
+
+Lean  [Array.reverse](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L500) · [Layer.pass](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L464) · [Array.two_scans](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L510) · [Array.stable_cut](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L625)
+
+---
+
+### I.7　From local strength to full quantum histories
+
+**Theorem 263 (Infinite array).** Under Theorem 262 take a bounded nondecreasing sequence of times. The closed-port angles are $\theta_{ie}=f_{ie}N_{ie}\Delta_i$. On each link the source and lapse have continuous temporal envelopes and either the closed-interval pointer test or the shear test passes. All exhaustions give the same limit, with both directions defined. Preparation histories remain distinguishable and the sum is conserved.
+
+**Proof.** On each link enlarge each envelope maximum on the window to at least one and denote these bounds by $\bar M_e,\bar N_e$. Take $a_e=\min_t(u+1-A_t)>0$ or $1+u$. By Theorems 259 and 260,
+
+$$
+\max(|f_{ie}|,N_{ie}|f_{ie}|)\le C_e=\bar M_e\bar N_e/a_e .
+\tag{775}
+$$
+
+Conjugation is isometric. Bound a single change by a commutator and $|\sin\theta|\le|\theta|$. Summing over gates on a fixed cut $K$ gives
+
+$$
+\|U_{K,m}^{\pm1}x-U_{K,n}^{\pm1}x\|
+\le2\|x\|\sum_{e\in K}C_e\sum_{i=n}^{m-1}\Delta_i .
+\tag{776}
+$$
+
+Tail duration tends to zero. Every layer in an exhaustion eventually contains the finite set (773) for a local probe. Density extends both limits to the full algebra. Write $U,V$ for them and use matching truncations $U_n$,
+
+$$
+\|UVx-x\|\le\|(U-U_n)Vx\|+\|Vx-U_n^{-1}x\|\to0 .
+\tag{777}
+$$
+
+Likewise in reverse. Every score and its square can be recovered. The suprema in (755) agree. Apply Theorem 258.
+
+Lean  [Array.strength](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L581) · [Array.direct](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L633) · [Array.bijective](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L649) · [Array.interchange](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L792) · [Array.conservation](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockNetwork.lean#L712)
+
+---
+
+### I.8　Making one contact determine the metric response
+
+Use $8\pi G=1,\ \Lambda=0$ and a half-line times a unit sphere. Let
+
+$$
+ds^2=-N(t,x)^2dt^2+dx^2+d\Omega^2,\quad N(t,0)=1,\quad N_x(t,0)=s(t)\ge0 .
+\tag{778}
+$$
+
+Use continuous central slope and material exponent $q\ge0$. Freeze the lapse at contact. Probe virtual logarithmic strains $(a,b,c)$ in radial and tangential directions. For a sample of volume $V$ take
+
+$$
+W(\tau)=e^{[a-N^{-q}(b+c)]\tau}M((b-c)\tau)/V .
+\tag{779}
+$$
+
+**Theorem 264 (Medium test).** Use the negative first variation for principal stresses, with zero momentum flux and off-diagonal stress. The Einstein equations are equivalent to
+
+$$
+M=V,\quad C=(1+u)^2K,\quad N_{xx}=N^{1-q} .
+\tag{780}
+$$
+
+On the half-line every outward backward radial causal graph reaches the initial surface or earlier exactly for $q\ge2$.
+
+**Proof.** The frame Einstein tensor is $\operatorname{diag}(1,-1,N_{xx}/N,N_{xx}/N)$. Use its normal entry, tangential difference and mean for (780). For $q\ge2$, on compact time windows $NN_{xx}\le1$. Integration yields
+
+$$
+N_x^2\le \max s^2+2\log N,\qquad N\le A(1+x)[1+\log(1+x)].
+\tag{781}
+$$
+
+Thus inverse lapse has divergent integral. For $q<2$ let $\beta=1-q/2$. Then $N$ grows at least as fast as $x^{1+\beta}$ at large radius, admitting a positive time graph tending to zero only at infinity. See §§35–41 of the network supplement for the comparison estimates.
+
+Lean  [Response.equivalence](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StressField.lean#L74) · [Medium.control](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StressField.lean#L134) · [Timeline.gravitational](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/MaterialLaw.lean#L159) · [Wiring.use](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ClockRouting.lean#L126) · [Machine.history](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/Unmarked.lean#L118)
+
+---
+
+### I.9　An infinite array supplied by two quantum states
+
+Take $q=4,\ s=0$. Equation (780) gives $N=\sqrt{1+x^2}$. Use cells of volume $4\pi$ with mean lapse $\bar N_j$. In step $\Delta_n=\pi2^{-n}$ activate all bonds with $j\ge\max(2,2^n)$ of the same parity as $n$. Each bond $(j,j+1)$ satisfies
+
+$$
+\bar N_j\Delta_n\ge\pi,\qquad f=\pi/(2\bar N_j\Delta_n)\le1/2.
+\tag{782}
+$$
+
+In the unitization of the compact operators let $P_j$ project onto coordinate $j$. Set
+
+$$
+\begin{aligned}
+Z&=\tfrac{\sqrt3}{2}\sum_{\ell\ge0}2^{-\ell}e_{\ell+2},\qquad x_i=(Z+e_i)/\sqrt2,\\
+B_j&=\mathbf1-\tfrac25(e_j-2e_{j+1})(e_j-2e_{j+1})^* .
+\end{aligned}
+\tag{783}
+$$
+
+**Theorem 265 (Consistent supply).** For $i=0,1$ let $p_j=\langle x_i,P_jx_i\rangle$. With zero reserve take
+
+$$
+k=-c=\sqrt{f/(2p_j)}P_j,\qquad d=\sqrt{4\pi-2f/5}\,\mathbf1 .
+\tag{784}
+$$
+
+Both states always supply the same normal load $4\pi$ and pass both strength tests. Every expectation is preserved by actual evolution. Set frequency to zero on inactive bonds.
+
+**Proof.** Since $B_jx_i=x_i$, each rotor adds only a phase to the supply. With $p_j=3\cdot4^{2-j}/8$ we get $C=K=f/2$ and interference $-3f/5$. Resolution $2/5$ and modulus $16f/5$ give the tests (761) and (764).
+
+Lean  [Lattice.fixed](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/LatticePair.lean#L248) · [Lattice.portion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/LatticePair.lean#L268) · [Lattice.saturated](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/LatticePulse.lean#L207) · [Lattice.sonic](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrainClosure.lean#L173) · [Lattice.prepared](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/CylinderArray.lean#L116)
+
+---
+
+### I.10　Counterexample I.2　Local rest and distant flashes
+
+The supplies in (784) need no repeated replacement. A probe at $j$ can nonetheless change. Straight passage across the unit cell in one step has coordinate speed at most $j$, within the light cone. Equation (781) with physical delays excludes an infinite incoming path in finite time. Theorem 263 gives a unique reversible limit.
+
+Choose the offset to remove the mean load. Set $m=\langle(T-4\pi\mathbf1)^2\rangle$. The same-geometry preparations have $I=3/8$ as evaluated in I.16. From (759) and (784),
+
+$$
+m p_j=(2f/5)^2(1-p_j),\quad S_{nj}=\frac{3}{8(1+m)},\qquad O_{nj}=mS_{nj}.
+\tag{785}
+$$
+
+**Theorem 266 (Nonuniformity).** Every fixed bond eventually switches off with zero cost. Yet along $n=2l+2,\ j=2^n$,
+
+$$
+\bar N_j f=2^{n-1},\quad f\ge1/4,\quad m\longrightarrow\infty,\quad (S_{nj},O_{nj})\longrightarrow(0,3/8).
+\tag{786}
+$$
+
+![Figure 53　Even active bonds in the first step. Log cost on the left and both information shares on the right.](verification/network-noise.svg)
+
+**Proof.** Use $j\le\bar N_j\le j+2$ and $p_j\to0$. Nonuniformity concerns the local costs and shares sampled across sites. The reversible transfer result persists.
+
+Lean  [Lattice.explosion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FarNoise.lean#L169) · [Lattice.each_cell](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FarNoise.lean#L233) · [Lattice.flash_limit](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FarNoise.lean#L240) · [Lattice.nonuniform](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FarNoise.lean#L254) · [Tube.combined](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/TubeExperiment.lean#L191)
+
+---
+
+### I.11　Recovering a two-ended cylinder from one station
+
+Extend the space in (778) to the whole line times a unit sphere with $q=4$ and keep the spatial rulers. Let the positive lapse attain minimum one at $a(t)$. On differentiable histories take the clock density equal to the transverse pressure $n=N^{-4}$. In reference time and axial coordinate require the current to obey
+
+$$
+\partial_t n+\partial_x j=0,\qquad |j|<Nn .
+\tag{787}
+$$
+
+**Theorem 267 (Reduction of the field).** Equations (780) and (787) imply
+
+$$
+N^2=1+(x-a(t))^2,\quad j=a'n,\quad |a'|<1 .
+\tag{788}
+$$
+
+Both position and velocity have local expressions at any calibrated material rod,
+
+$$
+\zeta=x+\frac{n_x}{4 n^{3/2}}=a(t),\qquad a'=j/n .
+\tag{789}
+$$
+
+**Proof.** Multiply $N_{xx}=N^{-3}$ by $2N_x$ and integrate. At the minimum the first integral gives $(N_x)^2+N^{-2}=1$. Hence $(NN_x)_x=1$ and two integrations give the lapse. Differentiate density and use continuity to obtain $j=a'n+c(t)$. The cone bound forces the current to zero at both ends, killing the constant. Apply the same bound at the minimum.
+
+On compact time windows $|a|\le A$. Every causal path satisfies $|d(\operatorname{arsinh}x)/dt|\le1+A$. Neither end can supply a signal in finite time.
+
+Lean  [Meridian.explicit](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/LineField.lean#L70) · [LineField.local_phase](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/LineField.lean#L167) · [Carriers.velocity](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/Carriers.lean#L78) · [Carriers.speed](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/Carriers.lean#L88) · [Carriers.no_entry](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/Carriers.lean#L112)
+
+---
+
+### I.12　Counterexample I.3　Smooth histories that merge
+
+Retain all tests in I.11. Compare the zero position with
+
+$$
+a(t)=\begin{cases}
+\tfrac14\exp(1/(t+1)),&t<-1,\\
+0,&t\ge-1 .
+\end{cases}
+\tag{790}
+$$
+
+All derivatives vanish at the join. With $y=-1/(t+1)>0$ the early speed is $y^2e^{-y}/4<1$. Admissible quantum samples can supply the same normal density and the appropriate transverse stresses.
+
+**Theorem 268 (Obstruction for instantaneous fields).** No comparison based only on the current listed fields vanishes on equal data, is positive on different data and stays constant for every pair of these histories without inflow.
+
+**Proof.** The transverse curvature reading $n$ and its gradient detect the early difference. The following scalar vanishes everywhere in the first history. In the second at $x=a(t)+1$ it gives
+
+$$
+16 n^{5/2}(1-\sqrt n)-\nabla_\mu n\,\nabla^\mu n=(a')^2/8 .
+\tag{791}
+$$
+
+From time minus one on, both sets of fields coincide throughout space. Comparing minus two and zero gives a contradiction. Without feedback the current conditions leave a free function. Further material degrees of freedom could still record the past.
+
+![Figure 54　The fields coincide on a whole time interval. Curvature gradients distinguish the earlier motion.](verification/network-merger.svg)
+
+Lean  [Moving.smooth_pair](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SmoothLoss.lean#L189) · [Moving.germ](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SmoothLoss.lean#L141) · [Moving.geometric](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SmoothLoss.lean#L155) · [Moving.loss](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SmoothLoss.lean#L165) · [Matter.coupled](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/MovingTube.lean#L226)
+
+---
+
+### I.13　Recovering history through the response of one rod
+
+**Proposal 4. Local two-port response.** Divide position in (789) by a reference length set to one and retain whole turns. At a specified rod require the two port probabilities to be strictly positive and sum to one for every test phase. Let
+
+$$
+I_\pm=p_\pm(t)\cos^2(z/2)+q_\pm(t)\sin^2(z/2)+r_\pm(t)\sin z .
+\tag{792}
+$$
+
+Require the current response $j/n=F(t,\zeta)$ only there, with $F=I_+-I_-$. The input, outputs and actual current can all be measured without the past geometry.
+
+**Theorem 269 (Single-rod discrimination).** For any two realized histories with the same port law,
+
+$$
+|a(t)-b(t)|\le e^{|t-s|}|a(s)-b(s)| .
+\tag{793}
+$$
+
+**Proof.** The constant and first harmonic give the phase-shift identity
+
+$$
+F_z(t,z)=\tfrac12[F(t,z+\pi/2)-F(t,z-\pi/2)],\qquad |F_z|\le1 .
+\tag{794}
+$$
+
+By Theorem 267, the actual position satisfies $a'=F(t,a)$. Apply the Gronwall estimate to differences in both directions. Equal positions once give identical position functions, and (788) restores all the fields.
+
+Drive may vary with time. The common response and its slope bound in position matter. A single lapse value loses the sign of displacement. Equation (789) retains it.
+
+Lean  [Drive.shift](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HarmonicServo.lean#L59) · [Drive.bound](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HarmonicServo.lean#L80) · [Carriers.identifies](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/Carriers.lean#L98) · [Drive.compare](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HarmonicServo.lean#L99) · [Drive.same](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HarmonicServo.lean#L136)
+
+---
+
+### I.14　Combining history recovery and quantum transport
+
+Use a family of realized histories $r$ with the same port law and material wiring. Impose the contact tests of Theorem 263 on each. Equation (788) and the field equations bound lapse on each fixed finite link and give $|f|\le V/(1+u)$. Use rulers without finite accumulation of sites and infinite signal time from both ends.
+
+Let $X_t$ be the realized range of local readings $\alpha_t(r)=\zeta_r(t,0)$. On $\mathcal B_t=\prod_{x\in X_t}\mathcal A$ admit real additive states defined on every table and satisfying
+
+$$
+\omega(1)=1,\qquad \omega(b^*b)\ge0.
+\tag{795}
+$$
+
+These include finite probability mixtures. No integration of arbitrary unbounded tables against continuous distributions is presumed.
+
+**Theorem 270 (Joint conservation).** For every such pair of preparations, at the respective measured costs,
+
+$$
+S_s+O_s=S_t+O_t .
+\tag{796}
+$$
+
+**Proof.** Theorem 269 puts position readings in bijection with histories. By Theorem 263 every history has an invertible pullback $U_r$. Define
+
+$$
+(Ub)(\alpha_s(r))=U_r(b(\alpha_t(r))) .
+\tag{797}
+$$
+
+Inverting row by row gives a bijection preserving unit, adjoint and squares. Output measurements recover every input score, so distinct initial states remain distinct. Apply (755) and (758). Rowwise limits require no uniform convergence over histories.
+
+Lean  [Rig.strength](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/DriftingArray.lean#L203) · [Family.track](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridHistory.lean#L89) · [Family.inversion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridHistory.lean#L118) · [Family.determines](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridHistory.lean#L141) · [Family.conservation](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridHistory.lean#L149)
+
+---
+
+### I.15　The same amplitudes and different proper times
+
+**Theorem 271 (Feedback array).** For a realized path of Theorem 269 on $[0,2\pi]$ set $L=|a(0)|+2\pi$. Move the stations of I.9 to $L+j$. Retain amplitudes and reference steps. With lapse sampled at contact and held for the pulse, obtain
+
+$$
+h_{nj}=N_a(t_n,L+j)\Delta_n,\qquad
+\theta_{nj}=\frac{\pi N_a(t_n,L+j)}{2\bar N_j}
+\tag{798}
+$$
+
+on each active bond. The angle may vary across histories. Both supplies keep their respective expectations and the array still satisfies Theorem 270.
+
+**Proof.** Since $|a'|<1$, the whole window has $a(t)\le L$. Straight passage across cell $j$ has $N_a\ge j$ throughout. The frequency in (782) permits causal transmission. Both supply vectors have reflection eigenvalue one, so every rotation adds only a phase. The stress and pointer tests of I.9 persist with the local transverse pressure. Every layer, finite cut and norm limit preserves the supply expectations.
+
+Across distinct position labels, opposite unit scores give $I=1/2$. Using the same label isolates the quantum marker distinction. Both comparisons can obey exact conservation.
+
+Lean  [Instrument.actual](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/PhaseField.lean#L116) · [Instrument.passage](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/TwoHistories.lean#L54) · [Instrument.distinct](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SelfConsistent.lean#L93) · [Instrument.held](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SelfConsistent.lean#L49) · [Instrument.complete](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/SelfConsistent.lean#L84)
+
+---
+
+### I.16　Two vectors decide sufficiency of the interface
+
+At one geometry label compare unit vectors $x,y$. Write $r=|\langle x,y\rangle|$ and denote the rank-one projections by $P_x,P_y$. The full experiment admits all bounded self-adjoint scores. The interface can use only the image of a representation $j$. Define
+
+$$
+X_*=P_x-P_y,\qquad
+\epsilon=\inf_{b=b^*}\big(\|(jb-X_*)x\|^2+\|(jb-X_*)y\|^2\big).
+\tag{799}
+$$
+
+**Theorem 272 (Readout deficit).** For full and interface sums $I_*,I_j$,
+
+$$
+I_*=(1-r^2)/2,\qquad I_j=I_*-\epsilon/4 .
+\tag{800}
+$$
+
+**Proof.** Set $u=(1-B)x,\ v=(1+B)y$. For every self-adjoint score $B$,
+
+$$
+2\langle x,y\rangle=\langle u,y\rangle+\langle x,v\rangle .
+\tag{801}
+$$
+
+Cauchy bounds mean square error below by $r^2$. The score $X_*$ attains it. Perturb in any self-adjoint direction. The linear term must vanish. The remaining sum of two squared norms carries a divisor four under (755). Take the infimum for (800).
+
+In (783) overlap is $1/2$ and both projections are compact. This realizes the $3/8$ used in I.10. Only simultaneous approximation on the two vectors is required.
+
+Lean  [Resolution.best](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L48) · [Resolution.pythagoras](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L34) · [Port.exact](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L104) · [Port.iff_value](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L155) · [Meter.two](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridEnergy.lean#L76)
+
+---
+
+### I.17　Predicting the matter source from a common label
+
+**Independent marking condition.** Use a measured projection $P$ and preparations with $Px=Py$ and mutually orthogonal residuals. The overlap is the squared common norm $r$ with its sign fixed. On a separate spectral bench with $b\ge0,\ g>0$ choose apparatus, controller and clock amplitudes on $P,1-P$ with reflection signs plus and minus and reserve one,
+
+$$
+d=(\sqrt{b+16g},\sqrt{b+g}),\quad c=(-3\sqrt g,-6\sqrt g),\quad k=(2\sqrt g,\sqrt g).
+\tag{802}
+$$
+
+**Theorem 273 (Source reading).** The load has values $b+29g,\ b+53g$. Predict from a same-label terminal sum $I_j$ to obtain
+
+$$
+M=b+(53-24r)g,\qquad \widehat M=b+(53-24\sqrt{1-2I_j})g ,
+\tag{803}
+$$
+
+$$
+0\le M-\widehat M\le24g\sqrt{\epsilon/2} .
+\tag{804}
+$$
+
+**Proof.** Square (759) on each block and average with weights $r,1-r$. By Theorems 270 and 272, $1-2I_j=r^2+\epsilon/2$. Subtract the square roots.
+
+In I.15 prediction of the actual contact mean also requires an independent check that $b+41g=4\pi$. Comparing different labels overestimates by $12g$. Equal means on two instruments do not ensure equal virtual-strain responses.
+
+Lean  [Decoder.transmit](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L208) · [Decoder.exact_source](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L273) · [Decoder.identity](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L243) · [Meter.error](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridEnergy.lean#L85) · [Instrument.excess](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridTest.lean#L120)
+
+---
+
+### I.18　Counterexample I.4　Intact transfer and incomplete readout
+
+In two dimensions take $x=e_0$ and $y=r e_0+\sqrt{1-r^2}\,e_1$ for $0<r<1$. Let transfer be the identity and restrict readout to diagonal scores in these coordinates. For the marker in (802) one may embed the pair isometrically in three dimensions with a common component and two orthogonal residuals. Transport the interface along the embedding.
+
+For diagonal entries $a,b$ equation (755) gives
+
+$$
+2\ell-Q=(1-r^2)(a-b)-\tfrac12[(1+r^2)a^2+(1-r^2)b^2].
+\tag{805}
+$$
+
+Complete both squares. The maximum occurs at $a=(1-r^2)/(1+r^2),\ b=-1$. Hence
+
+$$
+I_j=\frac{1-r^2}{2(1+r^2)}<\frac{1-r^2}{2}=I_* .
+\tag{806}
+$$
+
+![Figure 55　Complete and diagonal scores on the left. The right compares the source deficit with its bound in spectral units.](verification/network-decoder.svg)
+
+The accessible sum is exactly conserved, yet substitution in (803) underestimates the source. Completing the square and an independent symbolic calculation check the example. Theorems 272 and 273 give the formal general criterion and bound.
+
+Lean  [Port.smaller](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L125) · [Decoder.any](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L257) · [Decoder.sharp](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L262) · [Decoder.source_interval](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/NetworkEnergy.lean#L281)
+
+---
+
+### I.19　Restricting balances by falsifiable tests
+
+**Proposal 5. Force needle.** Apply nonnegative normal and shear loads $x$ and $s$ in one local curvature unit. Measure dimensionless force components $X,Y\ge0$ and test
+
+$$
+X^2+Y^2=1,\quad H(x)Y(x,s)=sX(x,s),\quad H(x)=\frac{X(x,1)}{Y(x,1)}.
+\tag{807}
+$$
+
+At unit shear require $Y>0$ and for $x>0$ require $X>0$. Test right continuity of the ratio at zero. With $A=X(x,1),\ B=Y(x,1)$ and a positive normal load, scan along the needle through
+
+$$
+(x_z,s_z)=(x+zA,1+zB).
+\tag{808}
+$$
+
+Both force derivatives in $z$ should vanish at zero. This constrains only one perturbation.
+
+**Theorem 274 (Classification).** Let $\kappa=H(1)-1$. Passing balances obey
+
+$$
+\kappa=H(0)\ge0,\qquad
+\sqrt{(\kappa+x)^2+s^2}\,(X,Y)=(\kappa+x,s).
+\tag{809}
+$$
+
+**Proof.** Equation (807) gives $H(x_z)=s_z X(x_z,s_z)/Y(x_z,s_z)$. The derivative of the right side at zero is $A$. Invert the parameter using $A>0$ to get $H'(x)=1$. The mean value theorem and right continuity give the constant. The moment condition aligns the nonnegative vectors and unit length fixes the factor.
+
+Every nonnegative parameter passes on using (809) for direction and the first axis at zero denominator.
+
+Lean  [Needle.slope](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceStandard.lean#L78) · [Needle.offset](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceStandard.lean#L92) · [Needle.vector](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceStandard.lean#L149) · [Standard.test](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceStandard.lean#L219) · [Standard.calibration](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceStandard.lean#L256)
+
+---
+
+### I.20　Counterexample I.5　Normal tests admit many work laws
+
+Take normal trace $q$ and nonnegative dispersion $v$. Move from zero loads to $(|q|,\sqrt v)$ with nonnegative continuously differentiable coordinates that never vanish together in the interior. Measure work per unit volume along the stroke,
+
+$$
+w=\int_0^1 (Xx'+Ys')\,du.
+\tag{810}
+$$
+
+**Theorem 275 (Stroke independence).** Under Theorem 274 all allowed strokes give
+
+$$
+w_\kappa(q,v)=\sqrt{(\kappa+|q|)^2+v}-\kappa .
+\tag{811}
+$$
+
+**Proof.** By (809) the integrand differentiates the radius along the stroke. Unit length bounds its absolute value by $|x'|+|s'|$. Integrate first in the interior and pass to the endpoints. A fixed-endpoint variation also measures each force component. Adding any endpoint function difference leaves these derivatives unchanged.
+
+![Figure 56　Different parameters pass the same normal calibration. Nonzero dispersion separates their readings.](verification/network-work.svg)
+
+Every parameter gives $w_\kappa(q,0)=|q|$. For $v>0$ rationalization shows a strictly decreasing reading with the parameter. Appendix J removes this freedom by two independent direction measurements.
+
+Lean  [Stroke.difference](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrokeWork.lean#L105) · [Stroke.independent](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrokeWork.lean#L109) · [Needle.absolute](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrokeWork.lean#L151) · [Needle.reference_matters](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/StrokeWork.lean#L193) · [Assay.unchanged](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/ForceReading.lean#L40)
+
+---
+
+### I.21　Replacing a present geometric trace with earlier information
+
+Fix rulers and normal. Write $\mathcal C$ for the spatial sectional curvature matrix in a dual frame and $H$ for strain rate. Set
+
+$$
+J=\mathcal C+\operatorname{cof}H,\qquad q=\operatorname{tr}J,\qquad v=\tfrac65\|J-q\mathbf1/3\|_F^2.
+\tag{812}
+$$
+
+An independent quantum reading supplies the loads too. With positive reference sum $i$ use (759) with geometric scalar $q$, residual $v$ and source arm disconnected. Offsets $a$ give
+
+$$
+A(a)=i/S(a)-1=(q+a)^2+v,\qquad q=[A(1)-A(-1)]/4 .
+\tag{813}
+$$
+
+**Theorem 276 (Three-axis report).** On a flat three-torus take a positive marked material source, normal equation $Vq=M$, sufficient interface, fixed label and common initial sum $I$. Then
+
+$$
+\begin{aligned}
+M&=b+(53-24\sqrt{1-2I})g,\\
+E_\kappa&=\sqrt{(\kappa V+M)^2+V^2v}-\kappa V\ge M .
+\end{aligned}
+\tag{814}
+$$
+
+**Proof.** Theorems 270 and 273 give the current band source. With unit periods, $V=a_1a_2a_3$ and principal rates $h_i=\dot a_i/a_i$, the diagonal of $J$ is $w=(h_2h_3,h_3h_1,h_1h_2)$ and $v=2\sum_{i<j}(w_i-w_j)^2/5$. Use the normal equation in Theorem 275 and multiply by volume.
+
+The initial sum replaces only the trace. Power prediction still needs material derivatives and strain dynamics.
+
+Lean  [Optics.read](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FieldWork.lean#L63) · [Plate.value](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FieldWork.lean#L84) · [Meter.actual](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridEnergy.lean#L107) · [Survey.static](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridEnergy.lean#L153) · [Survey.motion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridEnergy.lean#L160)
+
+---
+
+### I.22　Counterexample I.6　Finite clock count and infinite work
+
+**Theorem 277 (Spatial threshold).** On a fixed slice with balance (811) take measurable $q,v$. Write $A=|q|,\ B=v/(\kappa+\sqrt v)$ with $B=0$ when the numerator vanishes. Then
+
+$$
+\tfrac12(A+B)\le w_\kappa(q,v)\le A+B .
+\tag{815}
+$$
+
+Finiteness is equivalent to integrability of both terms against proper volume. Volume calibration, additivity on disjoint sets and preservation of increasing limits give the same answer for all scans realizing that measure.
+
+**Proof.** Rationalize for the upper bound. Use $v\ge\kappa B+B^2$ and compare squares after adding $\kappa$ for the lower bound. Integrate simple functions first and pass to increasing limits.
+
+On the feedback cylinder of I.11, $J=\operatorname{diag}(1,0,0)$. Use a window of axial radius $R$ about the moving center. Substitution $y=x-a(t)$ gives
+
+$$
+\int_{-R}^R\frac{dy}{(1+y^2)^2}=\arctan R+\frac{R}{1+R^2},\qquad
+E_\kappa(R)=8\pi R w_\kappa(1,4/5).
+\tag{816}
+$$
+
+![Figure 57　Clock count per angular factor approaches a finite value. Total work on the right grows linearly with the window.](verification/network-tails.svg)
+
+The clock count is $2\pi^2$ while work is at least $8\pi R$. Decay of one density does not imply decay of the other.
+
+Lean  [Plate.convergence](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FieldWork.lean#L115) · [Reading.scan](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridWork.lean#L99) · [Instrument.conclusion](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/HybridWork.lean#L152) · [Population.exact_count](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FiniteClock.lean#L61) · [Population.coexist](https://github.com/beiyu252/papers/blob/3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63/symmetry-order/verification/FiniteClock.lean#L94)
+
+---
+
+### I.23　How to test a spatial limit and inspect the proof
+
+**From measurements to strength.** First measure relative amplitudes, ports and the normal source at internal contacts. Obtain local bounds by the arm probabilities or causal shear waves. Port closure alone still permits Counterexample I.1. Bounds on the reference clock also need the geometric lapse.
+
+**From local to global.** Causal coverage gives finite regions in both directions. Local strength then gives a reversible limit. A moving cylinder also requires feedback from ports to current to recover histories from instantaneous fields. Counterexamples I.2 and I.3 separate this argument from uniform spatial error bounds and recovery without feedback.
+
+**From information to gravity.** Interface access, marker spectrum, simultaneous field equations and actual strokes enter (814) in turn. Counterexamples I.4–I.6 test readout, calibration and integration. Appendix J develops a calibration test and exact field solutions.
+
+The [network supplement](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/NETWORK.en.md) and its [typeset edition](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/NETWORK.en.pdf) give 72 results and six counterexamples. The [index](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/NETWORK.proofs.md) covers 745 named theorems in 42 modules. The [checker](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/check_network.py) and [log](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/NETWORK.txt) cover 815 project modules, 21,052 declarations, 143 roots, 10,611 paths and 4,949 exclusions. All 41 injected faults were rejected. See also the [six offline experiments](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/network.html).
+
+---
+
+## Appendix J　Calibrating gravitational energy and directional power
+
+### J.1　Three reference clocks under common feedback
+
+Theorem 269 prevents different histories from meeting at finite times. It leaves open how to construct a conserved distinction from current readings, especially when measured distances shrink. The construction below uses no stored past trajectory.
+
+**Proposal 6. Common drive.** Test the same response under (792) on two target trajectories and three references. Repeated calibration trajectories are allowed. Installing five physical devices together would also require a joint stress test. Write
+
+$$
+\dot x=F(t,x),\qquad h(x,y)=\sin((x-y)/2),\qquad k_t(x)=F_z(t,x)/2.
+\tag{817}
+$$
+
+**Theorem 278 (Half-chord transfer).** Under common drive,
+
+$$
+\dot h=[k_t(x)+k_t(y)]h,\qquad
+e^{-|t-s|}|h_s|\le|h_t|\le e^{|t-s|}|h_s| .
+\tag{818}
+$$
+
+**Proof.** The response $F$ has only a constant and a first harmonic. Addition formulas for each term give the first identity. Equation (794) bounds the multiplier by one in absolute value. Apply the Gronwall estimate both ways.
+
+Nonzero pairwise half chords of references $a,b,c$ persist from one check. Real positions preserve strict order. Adding $2\pi$ to a trajectory still gives a solution. Comparing both whole-turn shifts gives
+
+$$
+|x(s)-y(s)|<2\pi\ \Longleftrightarrow\ |x(t)-y(t)|<2\pi .
+\tag{819}
+$$
+
+Lean  [identity](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhaseChord.lean#L51) · [change](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhaseChord.lean#L70) · [persistent](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhaseChord.lean#L109) · [turns](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhaseChord.lean#L135) · [Reference.area](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ChordDetector.lean#L51)
+
+---
+
+### J.2　A conserved contrast without a record of the past
+
+Use three simultaneous reference readings to form
+
+$$
+v(x)=(h(x,a)h(b,c),\ h(x,b)h(a,c)),\qquad u(x)=v(x)/\|v(x)\| .
+\tag{820}
+$$
+
+Measure the difference port for these unit vectors and supplement it by a whole-turn test,
+
+$$
+d(x,y)=\begin{cases}
+\|u(x)-u(y)\|^2/4,& |x-y|<2\pi,\\
+1,& |x-y|\ge2\pi .
+\end{cases}
+\tag{821}
+$$
+
+**Theorem 279 (History comparison).** For nondegenerate references $d$ is continuous, symmetric, between zero and one and conserved along every co-driven pair. On the fields of I.11–I.13, zero is equivalent to agreement of $(N,N_x,N_{xx},n,j)$ at all events.
+
+**Proof.** Trigonometric expansion gives
+
+$$
+\det(v(x),v(y))=h(x,y)h(a,b)h(b,c)h(a,c).
+\tag{822}
+$$
+
+Take $y=x+\pi$ to prove positivity of the denominator. By Theorem 278 each component differentiates to itself times $k_t(x)+k_t(a)+k_t(b)+k_t(c)$. Normalization cancels the multiplier and (819) fixes the branch. Opposite unit vectors at the boundary join the branches continuously.
+
+Zero contrast kills the determinant. Within a whole turn this forces equal real positions. Apply Theorem 269 and (788). The converse follows from (789).
+
+Lean  [Reference.positive](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ChordDetector.lean#L57) · [Reference.stable](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ChordDetector.lean#L149) · [Standards.outputs](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ReferenceMotion.lean#L78) · [Standards.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ReferenceMotion.lean#L92) · [Standards.physical](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ReferenceMotion.lean#L132)
+
+---
+
+### J.3　Counterexample J.1　Two clocks that never meet
+
+Use port probabilities $1/2\pm\sin z/4$ so that $\dot z=\sin z/2$. Set
+
+$$
+z_k(t)=2\arctan(k e^{t/2}),\qquad k=1,2 .
+\tag{823}
+$$
+
+**Theorem 280 (Use and limits of references).** With just two positions, a time-independent function continuous and zero at $(\pi,\pi)$ and conserved along the pair cannot distinguish the trajectories. With references $0,\pi,z_1$, (821) gives the fixed positive value
+
+$$
+d(z_1,z_2)=\tfrac12(1-3/\sqrt{10}).
+\tag{824}
+$$
+
+![Figure 58　Both clocks approach the same position. The right compares their shrinking gap with ten times the reference reading.](verification/calibration-phase.svg)
+
+**Proof.** Differentiation verifies the equation. Both approach $\pi$, proving the first claim by continuity. Substitution in (820) gives $u(z_k)=(k,1)/\sqrt{1+k^2}$. Compute the squared difference. The references also approach degeneracy. No one positive position tolerance makes contrast small at every time.
+
+Lean  [Closing.approaching](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosingClocks.lean#L87) · [Closing.obstruction](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosingClocks.lean#L100) · [Closing.comparison](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosingClocks.lean#L127) · [Closing.instability](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosingClocks.lean#L137)
+
+---
+
+### J.4　Sending a historical distinction to a quantum terminal
+
+Prepare with common phase on the fixed vector of (783) and two orthogonal local modes. For current contrast $d$ put
+
+$$
+\psi_i=\sqrt{1-d/2}\,Z+\sqrt{d/2}\,e_i,\qquad i=0,1.
+\tag{825}
+$$
+
+**Theorem 281 (Information marker).** On the same realized channel of I.15 every qualifying terminal for the pair gives
+
+$$
+S+O=I=F_*(d)=d/2-d^2/8,\qquad M_t=b_t+(29+12d)g_t .
+\tag{826}
+$$
+
+The first expression is conserved for co-driven pairs and vanishes exactly when all five fields in Theorem 279 agree. The second is the source on the specified band of (802).
+
+**Proof.** Common projection weight equals nonnegative overlap $1-d/2$. The lattice algebra contains the required rank-one operators, hence $\epsilon=0$. Apply Theorems 270 and 272. Use Theorem 279 to compare preparations, then Theorem 273 and the positive square root.
+
+There are two roles. The supplies in I.9 determine pulses and stress. Equation (825) tests a given channel. Using the markers as supplies changes the common weight and requires a new source and spacetime calculation. These pairs coincide in the stated construction only for $d=1$.
+
+Lean  [PairSource.information](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/WeightedMarker.lean#L82) · [Trial.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockCode.lean#L96) · [Trial.universal](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockEnergy.lean#L65) · [Standards.complete](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L33) · [Trial.transports](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockEnergy.lean#L60)
+
+---
+
+### J.5　When a pointwise limit reaches a detector
+
+Give the stations nonnegative probability weights $P(j)$ summing to one. Write $P[f]$ for the received mean. For a detector that may vary between steps define
+
+$$
+T_P(k)=\sum_{j\ge k}P(j),\qquad
+\lim_{k\to\infty}\sup_n T_{P_n}(k)=0 .
+\tag{827}
+$$
+
+The second condition is uniform tightness. One finite region must control the tails of all sampling strategies at a given tolerance.
+
+**Theorem 282 (Necessary and sufficient reception test).** Uniform tightness in (827) is equivalent to the following rule for every sequence of signals with values in $[0,1]$,
+
+$$
+(\forall j,\ f_n(j)\to0)\quad\Longrightarrow\quad P_n[f_n]\to0 .
+\tag{828}
+$$
+
+**Sufficiency.** If the first $k$ stations have signals at most $\eta$, the received mean is at most $\eta+T_{P_n}(k)$. First bound the tails, then choose a common late step on the finite set.
+
+**Necessity.** If tightness fails choose $\epsilon>0$ and indices $u(k)$ with $T_{P_{u(k)}}(k)\ge\epsilon$. Put
+
+$$
+f_n(j)=\mathbf1_{\{\exists r\le j,\ u(r)=n\}} .
+\tag{829}
+$$
+
+Each fixed station lights finitely often. At $u(k)$ all stations of index at least $k$ light up. Finite families have vanishing tails, so the chosen indices are unbounded. This contradicts (828).
+
+Lean  [Detector.truncate](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DetectorTails.lean#L64) · [Sampling.stable](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DetectorTest.lean#L36) · [Sampling.necessary](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DetectorTest.lean#L51) · [Sampling.criterion](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DetectorTest.lean#L86)
+
+---
+
+### J.6　Deriving tightness from signal origins
+
+In the network of I.5 detectors must also pay travel time. Pair weights over countably many $(a_i,b_i)$ with marginals $P,Q$. When each positive pair can travel from $a_i$ within budget $T$ to $b_i$, write $P\to_T Q$. Infinite supports are allowed on both sides.
+
+**Theorem 283 (Causal sampling).** Causal coverage in Theorem 261 is equivalent to the following reception property. For every fixed finite budget, every uniformly tight initial sequence and all transfers $P_n\to_T Q_n$, (828) holds at the output.
+
+**Forward.** For $k,T$ choose $m$ above every site reachable from the first $k$ stations within budget. Each positive pair with $b_i\ge m$ has $a_i\ge k$. Summation gives
+
+$$
+T_{Q_n}(m)\le T_{P_n}(k).
+\tag{830}
+$$
+
+The outputs are uniformly tight. Apply Theorem 282.
+
+**Converse.** If coverage fails, Theorem 261 gives one site $v$ from which a finite budget reaches infinitely many sites. Choose $w_n>n$. Then
+
+$$
+\delta_v\to_T\delta_{w_n} .
+\tag{831}
+$$
+
+The outputs escape. A signal lit only at $w_n$ violates (828) directly. This makes reception a test of the network geometry.
+
+Lean  [Sampling.atomic](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CausalScan.lean#L32) · [Sampling.uniform](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CausalScan.lean#L37) · [Sampling.transport](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CausalScan.lean#L56) · [Sampling.lost](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CausalScan.lean#L63) · [Sampling.equivalent](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CausalScan.lean#L72)
+
+---
+
+### J.7　The time cost of following a distant flash
+
+**Theorem 284 (Spatial limit of received shares).** In the array of Theorem 271 fix the marker pair and allow detector transfers within one fixed budget. For uniformly tight initial weights,
+
+$$
+Q_n[S_n]\to I,\qquad Q_n[O_n]\to0.
+\tag{832}
+$$
+
+**Proof.** Within one label the sum always equals $I$. At $j<2^n$ the bond is off. With the centered cost of I.10 the order share vanishes there. Everywhere $0\le O_n(j)\le I$. Under (830), once $2^n\ge m$,
+
+$$
+0\le Q_n[O_n]\le I T_{P_n}(k).
+\tag{833}
+$$
+
+First control the tail and then take sufficiently late steps. There is no conflict with (786). Point masses following the flash lack uniform tightness.
+
+![Figure 59　Fixed detectors may have infinite support. The two geometric tails on the right shrink as the first active bond moves farther away.](verification/calibration-scan.svg)
+
+Reception averages separately optimized scores. Requiring one common score need not commute with this averaging. The example in Theorem 277 shows why its convergence cannot replace proper volume integration.
+
+Lean  [Trial.off](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockScanner.lean#L68) · [Trial.retained](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhysicalReception.lean#L32) · [Trial.from_one](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhysicalReception.lean#L42) · [Trial.precision](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhysicalReception.lean#L48) · [Trial.impossible_flash](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/PhysicalReception.lean#L59)
+
+---
+
+### J.8　Selecting one parameter with two load pairs
+
+The freedom in Counterexample I.5 can be tested locally. Keep the same curvature units, preparation and wiring.
+
+**Proposal 7. Doubling test.** Apply positive normal and shear loads together. Measure the force ratio and require equal direction in two trials,
+
+$$
+R(r)=X(r,r)/Y(r,r),\qquad R(1)=R(2).
+\tag{834}
+$$
+
+This assumption concerns two equilibrated needle angles. It specifies neither the work along a complete stroke nor energy at different times.
+
+**Theorem 285 (Absolute calibration within the family).** Every balance of Theorem 274 passing the doubling test gives
+
+$$
+w_0(q,v)=\sqrt{q^2+v} .
+\tag{835}
+$$
+
+**Proof.** A positive diagonal load gives $Y>0$. By (809),
+
+$$
+R(r)=1+\kappa/r,\qquad \kappa=2[R(1)-R(2)] .
+\tag{836}
+$$
+
+Proposal 7 thus selects exactly $\kappa=0$. Apply Theorem 275. Equation (809) supplies an explicit passing model. With $\kappa=1$ the same test fails while Proposal 5 still holds.
+
+The empty origin fixes zero and physical standards set units. The dimensionless sum has not supplied units. Other definitions of gravitational energy need not satisfy these tests.
+
+Lean  [Scale.measured](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoublingTest.lean#L33) · [Scale.offset](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoublingTest.lean#L44) · [Scale.selects](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoublingTest.lean#L48) · [Scale.absolute](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoublingTest.lean#L60) · [Scale.independent](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoublingTest.lean#L95)
+
+---
+
+### J.9　Testing doubling within the information experiment
+
+A distinct pair in Theorem 281 gives a positive reference sum $I_*$. Check the transduction from needle to qubit by independent polarimetry. Give the test state Bloch vector $(Y(r,r),0,X(r,r))$. It is pure by (807).
+
+For $T=\sigma_z,\sigma_x$ use the four settings $m=\langle(X_0+lT+a\mathbf1)^2\rangle+R$ of (759). Hold the pilot problem fixed while changing the two signs $a,l$. Measure symmetry gain $S_T(a,l)$.
+
+**Theorem 286 (Operational test).** Within one geometry label put
+
+$$
+\overline T_r=\tfrac18\sum_{a,l=\pm1} al\,[I_*/S_T(a,l)-1].
+\tag{837}
+$$
+
+Then $R_{\mathrm{obs}}(r)=\overline{\sigma_z}_r/\overline{\sigma_x}_r=R(r)$. Even when doubling fails,
+
+$$
+0\le w_0-w_\kappa\le2[R_{\mathrm{obs}}(1)-R_{\mathrm{obs}}(2)] .
+\tag{838}
+$$
+
+**Proof.** Equation (758) makes the denominators positive and the bracket equal to cost. Signed summation removes constant, linear and square terms, leaving $\langle T\rangle$. Use the polarization and (836). Equation (811) and the triangle inequality give the bound.
+
+If the sum vanishes use a different pilot pair known to differ. Endpoint functions drop out of the polarization ratio.
+
+Lean  [Pilot.actual](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoubleQubit.lean#L46) · [Pilot.live](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoubleQubit.lean#L49) · [Pilot.read](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoubleQubit.lean#L70) · [Pilot.test](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/DoubleQubit.lean#L78) · [Pilot.residual](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CalibratedWork.lean#L28)
+
+---
+
+### J.10　How the balance reading includes gravity
+
+Take a homogeneous cell of volume $V>0$. Construct $J,q,v$ from intrinsic sectional curvature and strain rate in the normal frame as in (812). Retain the sign convention and units of (778). Put
+
+$$
+L=Vq,\qquad A=V^2v,\qquad E=Vw .
+\tag{839}
+$$
+
+**Theorem 287 (Unique cell reading and zero).** A balance passing Proposals 5 and 7 gives
+
+$$
+\begin{aligned}
+E&=\sqrt{L^2+A},\qquad E=0\ \Longleftrightarrow\ J=0,\\
+\max(|L|,\sqrt A)&\le E\le |L|+\sqrt A.
+\end{aligned}
+\tag{840}
+$$
+
+**Proof.** Use Theorem 285 for the value and square to verify the bounds. Zero forces both trace and trace-free part to vanish, giving $J=0$. Substitute for the converse.
+
+For $A>0$ even a fixed normal matter source leaves the reading sensitive to volume and sectional dispersion. Its gravitational content comes from spatial curvature and a nonlinear combination of extrinsic curvature. Other spacetime curvature components may be invisible.
+
+We use measured total work as a candidate energy. Its zero is fixed within the stated units and balance family. Identification with other gravitational masses requires another comparison or equivalence theorem.
+
+Lean  [Patch.value](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/SectionWork.lean#L55) · [Patch.unique](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/SectionWork.lean#L63) · [Patch.dominates](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/SectionWork.lean#L66) · [Patch.silent](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/SectionWork.lean#L73) · [Patch.bounds](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L31)
+
+---
+
+### J.11　From an earlier reading to current work
+
+**Matter condition.** Let the marked band supply the entire normal source of the target cell and check $V_t q_t=M_t$ by the field equation. This compares different simultaneous data. Whether the band accounts for the whole apparatus and background must be measured. Unaccounted matter can invalidate it.
+
+**Theorem 288 (Necessary and sufficient prediction).** For a balance passing doubling take one earlier same-label terminal reading $I_s$ of Theorem 281 and put
+
+$$
+B_t(I_s)=b_t+(53-24\sqrt{1-2I_s})g_t.
+\tag{841}
+$$
+
+Under the matter condition $E_t$ is an admissible report precisely when
+
+$$
+E_t=\sqrt{B_t(I_s)^2+V_t^2 v_t}\ge B_t(I_s)>0 .
+\tag{842}
+$$
+
+**Proof.** By (826), $1-2I_s=(1-d_s/2)^2$. Use the positive square root and Theorem 279 for $B_t(I_s)=M_t$. The matter condition replaces $L_t$ in Theorem 287. Existence of a stroke there gives the converse.
+
+Use the same reading at two events, square and subtract,
+
+$$
+E_t^2-E_s^2=B_t(I_s)^2-B_s(I_s)^2+V_t^2v_t-V_s^2v_s.
+\tag{843}
+$$
+
+Neither band nor geometry has to agree across events. A pilot passing J.9 permits arbitrary action endpoint functions.
+
+Lean  [Trial.transports](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockEnergy.lean#L60) · [Trial.law](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockEnergy.lean#L77) · [Trial.change_sq](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockEnergy.lean#L94) · [Pilot.calibrated](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CalibratedWork.lean#L38) · [Pilot.source](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CalibratedWork.lean#L51)
+
+---
+
+### J.12　From directional lengths to strain rate
+
+Let $i$ label material rulers with positive differentiable lengths on an interval. Differentiate at fixed label. Take volume, spatial curvature and band as fixed functions of the whole length configuration,
+
+$$
+\dot\ell_i=h_i\ell_i,\qquad
+\ell\mapsto(V,\mathcal C,b,g).
+\tag{844}
+$$
+
+Curvature may use neighborhood data. At each event select six directions in the local rest frame measuring $n^\top H n$. Take both lines and their cyclic permutations,
+
+$$
+n_\pm=(\sqrt p,\pm\sqrt{1-p},0),\qquad p=(1-1/\sqrt5)/2 .
+\tag{845}
+$$
+
+**Theorem 289 (Directional law and static conservation).** Under Theorem 288 the configuration and six rates determine
+
+$$
+E_t^2=B_t(I_s)^2+\tfrac65 V_t^2
+\|\operatorname{dev}(\mathcal C_t+\operatorname{cof}H_t)\|_F^2 .
+\tag{846}
+$$
+
+With no expansion or contraction in any direction throughout the interval, any two reports agree.
+
+**Proof.** Each difference gives $4\sqrt{p(1-p)}$ times one off-diagonal entry. The circulant matrix of pair means has determinant $p^3+(1-p)^3>0$. Recover the tensor and apply (812) to (842), with $\operatorname{dev}$ the trace-free part.
+
+At rest the mean value theorem fixes every length and $H=0$. With the same $I_s$ all terms on the right of (846) agree. Use the positive root.
+
+Lean  [Frame.correct](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockRulers.lean#L40) · [Frame.fixed](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockRulers.lean#L52) · [Frame.rest](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockRulers.lean#L62) · [Frame.directional](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockRulers.lean#L82) · [Frame.static](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockRulers.lean#L92)
+
+---
+
+### J.13　From material labels to global conservation
+
+Use material labels on a fixed measure space $(\Omega,\mu)$. In the continuum $V_t(x)d\mu$ must be the proper volume element. Discrete cells may use counting measure. Use consistent normal conventions and units throughout.
+
+**Theorem 290 (Conditional result for static isolated systems).** Apply Theorem 289 at each label, with $I_s(x)$ the corresponding earlier reading. Then
+
+$$
+\mathcal E_t=\int_\Omega\sqrt{B_t(I_s(x),x)^2+V_t(x)^2v_t(x)}\,d\mu(x).
+\tag{847}
+$$
+
+At rest in every direction over a common interval, even with different passing balances at each measurement,
+
+$$
+\mathcal E_s=\mathcal E_t .
+\tag{848}
+$$
+
+**Proof.** Take each actual local report and apply (842) for (847). At rest Theorem 289 gives equality of the integrands. Integrate against the same measure.
+
+For measurable inputs this is conservation of a finite real value exactly when at one time
+
+$$
+\int_\Omega V|q|\,d\mu<\infty,\qquad
+\int_\Omega V\sqrt v\,d\mu<\infty .
+\tag{849}
+$$
+
+Integrate both bounds in (840). A set $\{x:J(x)\ne0\}$ of positive measure gives strict positivity. Otherwise the total vanishes. Equality of infinities would not give a finite conserved quantity.
+
+Lean  [Patch.charged](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L56) · [Patch.finite](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L67) · [Patch.zero](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L87) · [Frame.predict](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L69) · [Frame.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L87)
+
+---
+
+### J.14　What survives without information transfer
+
+**Theorem 291 (Independent geometric check).** Keep the geometric part of (844) and the balance tests. The static equality (848) survives removal of the band, marker transmission and matter condition.
+
+**Proof.** Ruler lengths are constant on the interval and all six rates zero. Volume, spatial curvature and strain therefore agree pointwise. Equation (840) gives
+
+$$
+V_s\sqrt{q_s^2+v_s}=V_t\sqrt{q_t^2+v_t}.
+\tag{850}
+$$
+
+Integrate. Both proofs keep the same observer and material measure conventions.
+
+**Logical distinction.** The proof of Theorem 290 passes through Theorem 281. It uses earlier information in place of the present geometric trace and predicts (847) also in motion. Theorem 291 directly uses the full geometry at both events. The two sets of inputs allow a cross-check.
+
+This limits the interpretation of the derivation. A proof using the conserved sum does not establish its necessity for static equality. Even with constant spatial rulers, Counterexample I.3 permits a loss of historical distinction in the absence of Proposal 4.
+
+Lean  [Frame.geometric](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L104) · [Frame.control](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L115) · [Frame.predict](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L69) · [Frame.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L87) · [Pilot.static](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/CalibratedWork.lean#L61)
+
+---
+
+### J.15　Why virtual compression predicts actual power
+
+In a homogeneous isotropic space use relative length $a>0$, proper rate $H=\dot a/a$ and reference spatial curvature $K$. Measure contrast initially and set
+
+$$
+c_t=29+12d_t,\quad b=0,\quad g(a)=\mu a^k/c_0,\quad V(a)=V_0 a^3 .
+\tag{851}
+$$
+
+Here $V_0,\mu>0$ and the material exponent $k$ is real. Compress virtually at a fixed time. Test the pressure and field equations,
+
+$$
+\begin{aligned}
+\rho&=M/V=3(H^2+K/a^2),\\
+p&=-\partial_a M/(3V_0 a^2)=-2\dot H-3H^2-K/a^2 .
+\end{aligned}
+\tag{852}
+$$
+
+**Theorem 292 (Actual power).** On an open time interval passing these tests and Theorem 288,
+
+$$
+E=\mu a^k,\qquad p=-k\rho/3,\qquad \dot E=-p\dot V=kHE .
+\tag{853}
+$$
+
+**Proof.** Transfer the source on a common zero-baseline unit-gain test strip at zero and $t$. This gives $c_t=c_0$. At all virtual scales $M(t,a)=c_tg(a)=\mu a^k$. Isotropy kills the dispersion in (812), so work equals the positive source.
+
+In a neighborhood of $t$ it follows that
+
+$$
+E(s)=M(s,a(s))=M(t,a(s)).
+\tag{854}
+$$
+
+Use the chain rule and (852) for (853). Pressure uses only a virtual derivative. The time law follows through transfer.
+
+Lean  [Trial.standardizes](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/VirtualPressure.lean#L30) · [Trial.pressure_value](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/VirtualPressure.lean#L60) · [Round.energy](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/RoundCell.lean#L102) · [Round.mechanical](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionWork.lean#L43) · [Round.growth](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionWork.lean#L49)
+
+---
+
+### J.16　A closed three-sphere and a vacuum torus
+
+**Theorem 293 (Positive boundaryless example).** Use a unit round three-sphere as reference with constant physical radius $r>0$. Prepare (851) with
+
+$$
+K=1,\quad a=r,\quad V_0=2\pi^2,\quad k=1,\quad \mu=6\pi^2 .
+\tag{855}
+$$
+
+Then throughout,
+
+$$
+G_{\hat\alpha\hat\beta}=\operatorname{diag}(3,-1,-1,-1)/r^2,\quad
+\rho=3/r^2,\quad p=-1/r^2,\quad E=6\pi^2r .
+\tag{856}
+$$
+
+**Proof.** The orthogonal product has spatial Ricci tensor $2/r^2$ times the identity with zero temporal component. Trace reversal agrees with (852) at $H=\dot H=0$. Virtual compression gives the pressure. Theorem 292 evaluates the work. Theorem 289 also checks static equality.
+
+**Counterexample J.2 (Universal positivity).** Quotient flat spacetime by unit translations in the three spatial directions. This also gives compact space without boundary. In vacuum,
+
+$$
+ds^2=-dt^2+dx^2+dy^2+dz^2,\qquad J=0,\quad E=0.
+\tag{857}
+$$
+
+All curvatures and strain rates vanish. Theorem 287 forces zero. A positive marker obeying the normal constraint on this solution would give $0=Vq=M>0$. Installing a gravitating marker would change the solution.
+
+Lean  [Closed.energy](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosedStandards.lean#L59) · [Closed.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosedStandards.lean#L66) · [Closed.vacuum](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosedStandards.lean#L85) · [Closed.unmarked](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClosedStandards.lean#L90) · [Tensor.fixed_radius](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/TensorReading.lean#L71)
+
+---
+
+### J.17　Counterexample J.3　Matched expansion and opposite power
+
+On a flat three-torus use $V_0=1,\ \mu=12$ and the same clock trial. For $-1\le k\le1$ on the common time interval $t>-1/4$ put
+
+$$
+u=1+(3-k)t,\qquad a=u^{2/(3-k)},\qquad H=2/u .
+\tag{858}
+$$
+
+**Theorem 294 (Missing material derivative).** The field equations hold component by component and $3|p|\le\rho$. At zero,
+
+$$
+a=1,\quad H=2,\quad E=12,\qquad \dot E=24k .
+\tag{859}
+$$
+
+Hence no function of $I,a,H,E,b,g$ gives initial power for every member.
+
+![Figure 60　The initial scale and expansion rate agree. On the right normalized totals rise, remain fixed or fall for the three materials.](verification/calibration-power.svg)
+
+**Proof.** Equation (858) gives $a^{3-k}=u^2,\ \dot H=-(3-k)H^2/2$ and thus $\rho=3H^2,\ p=-kH^2$. Substitute in the flat isotropic frame tensor. Apply Theorem 292. Equation (851) gives identical bands at $a=1$. The two endpoint exponents now contradict a common power law.
+
+Lean  [Index.field](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionWork.lean#L84) · [Tensor.expanding](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/FrameTensor.lean#L63) · [Index.common_band](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionSigns.lean#L46) · [Expansion.three](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionSigns.lean#L75) · [Expansion.impossible](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ExpansionSigns.lean#L80)
+
+---
+
+### J.18　Preparing a closed biaxial solution
+
+Isotropy suppresses the second load of (812). Keep three coordinates of unit period. Use $u>0$ with proper time $\tau=u^3$ and put $D=(3u^2)^{-1}d/du$. For $0\le\lambda\le1$ take
+
+$$
+\begin{aligned}
+ds^2&=-9u^4du^2+a^2dx^2+b^2dy^2+c^2dz^2,\\
+a=b&=u^2,\qquad c=(1-\lambda)u+\lambda(3+u^4)/4 .
+\end{aligned}
+\tag{860}
+$$
+
+Here $a,b,c$ denote only lengths. Use a virtual transverse scale $r=(ab)^{1/4}$. Take zero baseline and gain equal to the following source function divided by $c_0$ in (851),
+
+$$
+M_\lambda(r)=\frac{8(1-\lambda)}{9r}+\frac{\lambda}{3r^2}+\frac{5\lambda r^2}{9}.
+\tag{861}
+$$
+
+**Theorem 295 (Biaxial matter).** Take pressure as the negative partial derivative in each log length divided by volume. Along the solution $V=u^4c,\ M=M_\lambda(u)$ and
+
+$$
+\rho=M/V,\quad p_x=p_y=P=-uM'/(4V),\qquad p_z=0.
+\tag{862}
+$$
+
+**Proof.** Theorem 281 transfers the initial calibration. Each transverse log derivative applied to $r$ gives $r/4$. Primes denote ordinary derivatives. The nonnegative coefficients and exponents of magnitude at most two give $|uM'|\le2M$ and hence $2|P|\le\rho$. Differentiation also yields
+
+$$
+DM=-2UPV,\qquad U=Da/a=2/(3u^3).
+\tag{863}
+$$
+
+Lean  [Biaxial.proper](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialMetric.lean#L32) · [Mix.longitudinal](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialMetric.lean#L93) · [Mix.loaded](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialBand.lean#L62) · [Mix.dominant](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialBand.lean#L87) · [Mix.pressure_work](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialWork.lean#L41)
+
+---
+
+### J.19　From the full Einstein tensor to calibrated work
+
+Write $B=Dc/c=c'/(3u^2c)$. Weight the two spatial sectionals by volume,
+
+$$
+X=VUB=2c'/(9u),\qquad Z=VU^2=4c/(9u^2),\qquad \Delta=X-Z.
+\tag{864}
+$$
+
+**Theorem 296 (Exact biaxial solution).** At each $u>0$ all sixteen orthonormal tensor components satisfy
+
+$$
+G=\operatorname{diag}(\rho,P,P,0),\qquad
+VJ=\operatorname{diag}(X,X,Z).
+\tag{865}
+$$
+
+For any earlier qualifying terminal reading $I_s$ with the specified local band,
+
+$$
+VG_{00}=2X+Z=B_u(I_s)=M,\qquad E^2=M^2+\tfrac45\Delta^2 .
+\tag{866}
+$$
+
+**Proof.** Ricci contraction and trace reversal in the flat biaxial frame give normal entry $U^2+2UB$, longitudinal entry $-2DU-3U^2=0$ and two equal transverse entries
+
+$$
+-(DU+DB+U^2+B^2+UB)=-\frac{uM'}{4V}.
+\tag{867}
+$$
+
+The last step uses $c'=1-\lambda+\lambda u^3,\ c''=3\lambda u^2$. All off-diagonal terms vanish. Add (864) with multiplicities to check the source. The cofactor gives two equal sectionals, making the dispersion in (812) times squared volume $4\Delta^2/5$. Finally apply Theorem 288.
+
+This check uses the pressure and full geometric equations. The normal constraint alone would not give (867).
+
+Lean  [Mix.einstein](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialField.lean#L64) · [Tensor.gravity](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/FrameTensor.lean#L76) · [Tensor.shearing](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/FrameTensor.lean#L70) · [Mix.actual](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialWork.lean#L35) · [Tensor.calibrated](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/TensorReading.lean#L50)
+
+---
+
+### J.20　Counterexample J.4　Matching every direction
+
+**Theorem 297 (Limit of directional data).** At $u=1$ all members agree on lengths, proper rates, volume, spatial curvature, current band, information sum and total. Also,
+
+$$
+V=1,\quad J=\operatorname{diag}(2,2,4)/9,\quad M=8/9,\quad E^2=112/135 .
+\tag{868}
+$$
+
+Nevertheless the derivatives of source, dispersion and total vary with the material parameter,
+
+$$
+\begin{aligned}
+DM&=4(3\lambda-2)/27,\qquad D\Delta=2(3\lambda+1)/27,\\
+D(E^2)&=2M\,DM+\tfrac85\Delta D\Delta=32(9\lambda-7)/405 .
+\end{aligned}
+\tag{869}
+$$
+
+**Proof.** From (860) $c=c'=1$ while $c''=3\lambda$. Thus $U=2/3,\ B=1/3$. Equation (861) gives a common source and band. Equation (864) gives $\Delta=-2/9$. Differentiate, divide by lapse three and use (866) with its positive root to obtain (869).
+
+Any function of the stated instantaneous data must agree at the two endpoints. Actual power is negative for $\lambda=0$ and positive for $\lambda=1$. Both materials satisfy the pressure bound of J.18 and the full field equations.
+
+The scale relation (846) remains intact. The missing material response is needed to infer derivatives from present values.
+
+Lean  [Mix.matched](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialSigns.lean#L40) · [Mix.faithful](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialSigns.lean#L47) · [Mix.slope_work](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialWork.lean#L77) · [Tensor.realized](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/TensorReading.lean#L39) · [Tensor.fails](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/TensorReading.lean#L45)
+
+---
+
+### J.21　Two cancellations between pressure work and geometry
+
+In Counterexample J.4 sectional dispersion accounts for the difference between energy and source. Equations (863) and (869) at the same matched event give
+
+$$
+DE=-\frac{2M}{E}\,UPV+\frac{4\Delta}{5E}\,D\Delta .
+\tag{870}
+$$
+
+**Theorem 298 (Two critical materials).** At two distinct parameter values one finds
+
+$$
+\begin{aligned}
+\lambda=2/3\quad&\Longrightarrow\quad DM=0,\quad DE<0,\\
+\lambda=7/9\quad&\Longrightarrow\quad DM>0,\quad DE=0 .
+\end{aligned}
+\tag{871}
+$$
+
+![Figure 61　Total work is solid and the source dashed. The centers give the same input data but the horizontal tangents occur on different curves.](verification/calibration-shear.svg)
+
+**Proof.** Equation (869) gives $D(E^2)=-32/405$ in the first case. In the second $DM=4/81$ and the squared total has zero derivative. Since $E>0$, the sign of each work derivative follows directly from that of the squared total.
+
+Both zero derivatives are instantaneous. Conservation on an interval needs rest throughout or another dynamical argument.
+
+Lean  [Mix.response](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialSigns.lean#L56) · [Mix.rate](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialWork.lean#L65) · [Biaxial.independent](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialSigns.lean#L74) · [Biaxial.speeds](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BiaxialSigns.lean#L67)
+
+---
+
+### J.22　Counterexample J.5　Different slices in one spacetime
+
+On $S^1\times S^2$ take the circle coordinate $x$ of period $2\pi$ and a unit sphere. Use the four-metric and a second synchronization
+
+$$
+ds^2=-dt^2+dx^2+d\Omega^2,\qquad t=s+\tfrac12\sin s\sin x.
+\tag{872}
+$$
+
+**Theorem 299 (Unchanged local data).** The smooth spacelike leaves are disjoint and cover every event. Write $v=\sin s\cos x/2,\ L=\sqrt{1-v^2}$. In the unit frame along the circle and the two sphere directions,
+
+$$
+H=\operatorname{diag}(v_x/L^3,0,0),\qquad
+J=J_0=\operatorname{diag}(1,0,0),\qquad G(n,n)=1 .
+\tag{873}
+$$
+
+**Proof.** At fixed $x$ the derivative with respect to $s$ is at least $1/2$ with bounded offset. The circle length element is $L\,dx$. For original unit basis $T_0,X$ take the normal and unit tangent
+
+$$
+n=(T_0+vX)/L,\qquad e=(vT_0+X)/L .
+\tag{874}
+$$
+
+Differentiate the normal along the unit tangent and contract. Orthogonality removes the normalization term. Strain rate has rank at most one, so all cofactors vanish. The sphere provides the sole nonzero sectional entry. Product contraction gives $G=\operatorname{diag}(1,-1,0,0)$. Substitute $n$.
+
+The tilted slices do not stay at rest. This tests changes of observer and is consistent with the fixed conditions of Theorem 290.
+
+Lean  [Tilt.global](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/GraphClock.lean#L49) · [Tilt.projection](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ProductGravity.lean#L65) · [Tilt.bending](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/GraphStrain.lean#L30) · [Tilt.gauss](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/GraphStrain.lean#L57) · [Tensor.projection](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ProductConnection.lean#L50)
+
+---
+
+### J.23　Changing slices goes beyond rearranging scans
+
+**Theorem 300 (Obstruction for local matrix densities).** Use any fixed real function of $J$ as density $w$ and integrate against proper volume on each leaf. Then
+
+$$
+E_w(0)=E_w(\pi/2)\quad\Longleftrightarrow\quad w(J_0)=0 .
+\tag{875}
+$$
+
+**Proof.** By Theorem 299,
+
+$$
+E_w(s)=4\pi w(J_0)\ell(s),\qquad \ell(s)=\int_0^{2\pi}L\,dx .
+\tag{876}
+$$
+
+Integrate $1-v^2\le L\le1-v^2/2$ to find
+
+$$
+\ell(0)=2\pi,\quad 7/8\le\ell(\pi/2)/\ell(0)\le15/16 .
+\tag{877}
+$$
+
+The circumferences differ, proving (875). The positive density in Theorem 287 necessarily changes its integral here.
+
+![Figure 62　Different leaves of the same spacetime. Work using each leaf normal varies while the reference integral using the original time direction stays fixed.](verification/calibration-slice.svg)
+
+For comparison retain the original time unit vector. Then $G(n,T_0)=1/L$ cancels $L$ in the volume factor, keeping the integral at $8\pi^2$. General use would require an independent physical choice of reference direction.
+
+Lean  [Tilt.range](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/GraphLength.lean#L56) · [Tilt.obstruction](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/LeafTotals.lean#L34) · [Tilt.discrepancy](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/LeafTotals.lean#L69) · [Tilt.compensated](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/LeafTotals.lean#L81) · [Tensor.separated](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ProductConnection.lean#L60)
+
+---
+
+### J.24　What follows for each original question
+
+**Can a common observable quantify symmetry and order?** Yes. Equation (757) defines separately optimized gains from the same binary prediction loss. A mirror restriction gives symmetry an operational meaning. Equation (759) retains interference and second moments of apparatus, controller and clock. The values depend on preparations, operations and rulers.
+
+**Does isolation suffice?** Port closure and exclusion of finite-time arrivals are distinct. With local response, propagation and feedback tests, Theorem 270 proves conservation in a joint class. Counterexamples I.1 and I.3 rule out deriving all reversible limits and history tests from the weaker conditions. A new marker affecting the metric requires recomputation of its source.
+
+**Can energy relations follow?** Equation (847) gives a scale law for the specified balance. Theorem 290 gives static conservation. Theorems 292 and 296 treat closed models with characterized matter. Counterexamples J.3 and J.4 rule out a universal instantaneous power function without material response.
+
+Counterexamples I.6, J.2 and J.5 constrain finiteness, strict positivity and slicing independence. These results leave a unique finite nonzero absolute energy for arbitrary quantum and gravitational systems unestablished.
+
+Lean  [Standards.physical](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ReferenceMotion.lean#L132) · [Frame.conserved](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/BulkLaw.lean#L87) · [Frame.control](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/ClockBulk.lean#L115) · [Tensor.fails](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/TensorReading.lean#L45) · [Tilt.obstruction](https://github.com/beiyu252/papers/blob/00c7c9b6960d556d098c427d9c902399dddd6325/symmetry-order/verification/LeafTotals.lean#L34)
+
+---
+
+### J.25　Machine checks from readout to energy
+
+The [calibration supplement](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/CALIBRATION.en.md) and its [typeset edition](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/CALIBRATION.en.pdf) give 71 results, five counterexamples and 16 references. [Six experiments](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/calibration.html) compare pointwise and received limits, power across materials and integrals across slices. The [index](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/CALIBRATION.proofs.md) connects 313 named theorems in 39 modules to declarations and axiom reports.
+
+**Checking the argument.** Start with reference directions, markers and transmission in J.1–J.4. Calibrate the instrument independently and test the normal source in J.8–J.11. Recover the tensor from six rates and integrate over material labels in J.12–J.13. The J.14 control omits the marker.
+
+The [checker](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/check_calibration.py) replays 22,148 declarations in 854 project modules, including 15,143 theorem constants. Only propositional extensionality, classical choice and quotient soundness occur transitively. The [log](https://github.com/beiyu252/papers/blob/f421157212c6493b19e8b10eeeb98a89cec8ceff/symmetry-order/verification/CALIBRATION.txt) covers 97 roots, 3,104 dependency paths, 4,671 exclusions, 83 graph cuts and 10 direct citations. All 370 injected faults were rejected.
+
+The two new supplements contain 1,058 named theorems in all. Separate symbolic calculations check tensors and examples. The formal proofs concern exact mathematical models. Needle response, apparatus stresses and choices of reference still need physical tests.
 
 ---
 

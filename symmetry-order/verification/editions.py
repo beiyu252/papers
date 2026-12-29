@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parent
 PROOF_REVISION = "d39af03d54c07c7d1863c5fee811ed8c6d101dab"
 RUN_REVISION = "7679352dd210395ced713d586c1d1c4ba0f6acf9"
 CHANNEL_REVISION = "bdcf311a54927b7b14692ecd2b04443771701b72"
+CIRCUIT_REVISION = "f421157212c6493b19e8b10eeeb98a89cec8ceff"
+NETWORK_PROOF_REVISION = "3b1bc07b8855cb9528d44c8cf3bbf3dbae24da63"
+CALIBRATION_PROOF_REVISION = "00c7c9b6960d556d098c427d9c902399dddd6325"
 CONTROL_REVISION = "af5beea725934cdda8311df99bdec18af747220e"
 CONTROL_PROOF_REVISION = "43e792b250b6a40b0dc092dc4326bd4ea5122b41"
 SCALE_REVISION = "d9fe34820a34199f1e04584670c262df17245504"
@@ -536,7 +539,7 @@ INDEX_LINK = re.compile(
 )
 SOURCE = re.compile(r"formal/SymmetryOrder(?:/[\w]+)*\.lean#L\d+")
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|\$[^$\n]+\$")
-TAGS = [str(i) for i in range(1, 755)]
+TAGS = [str(i) for i in range(1, 878)]
 FIGURES = (
     "split",
     "threshold",
@@ -720,11 +723,376 @@ def check_control_page(
                 raise ValueError(f"Missing Appendix H verification count {count}")
 
 
+CIRCUIT_FIGURES = (
+    "network-pointer", "network-noise", "network-merger", "network-decoder",
+    "network-work", "network-tails", "calibration-phase", "calibration-scan",
+    "calibration-power", "calibration-shear", "calibration-slice",
+)
+CIRCUIT_THEOREMS = (
+    (  # I.1
+        "Moving.Hybrid.sum",
+        "Moving.Hybrid.gain",
+        "Moving.Hybrid.split",
+        "Moving.Hybrid.Family.weighted",
+    ),
+    (  # I.2
+        "Pointer.Meter.coherent",
+        "Pointer.Meter.normal",
+        "Pointer.Trials.visibility",
+        "Pointer.Trials.residual",
+        "Pointer.Trials.bound",
+    ),
+    (  # I.3
+        "Elastic.series",
+        "Elastic.reverse",
+        "Elastic.dispersion",
+        "Elastic.local_rate",
+        "Elastic.Edge.sharp",
+    ),
+    (  # I.4
+        "Pointer.Endpoint.calibration",
+        "Pointer.Endpoint.angle",
+        "Pointer.Endpoint.jump",
+        "Pointer.Endpoint.failure",
+        "Elastic.Edge.failure",
+    ),
+    (  # I.5
+        "Network.Layout.wellFounded",
+        "Network.Layout.coverage_iff",
+        "Network.Layout.bound",
+        "Network.Layout.witnessed",
+    ),
+    (  # I.6
+        "Network.Array.reverse",
+        "Network.Layer.pass",
+        "Network.Array.two_scans",
+        "Network.Array.stable_cut",
+    ),
+    (  # I.7
+        "Network.Array.strength",
+        "Network.Array.direct",
+        "Network.Array.bijective",
+        "Network.Array.interchange",
+        "Network.Array.conservation",
+    ),
+    (  # I.8
+        "Elastic.Response.equivalence",
+        "Elastic.Medium.control",
+        "Material.Timeline.gravitational",
+        "Material.Wiring.use",
+        "Elastic.Machine.history",
+    ),
+    (  # I.9
+        "Lattice.fixed",
+        "Lattice.portion",
+        "Lattice.saturated",
+        "Lattice.sonic",
+        "Lattice.prepared",
+    ),
+    (  # I.10
+        "Lattice.explosion",
+        "Lattice.each_cell",
+        "Lattice.flash_limit",
+        "Lattice.nonuniform",
+        "Lattice.Tube.combined",
+    ),
+    (  # I.11
+        "Moving.Meridian.explicit",
+        "Moving.LineField.local_phase",
+        "Moving.Carriers.velocity",
+        "Moving.Carriers.speed",
+        "Moving.Carriers.no_entry",
+    ),
+    (  # I.12
+        "Moving.smooth_pair",
+        "Moving.germ",
+        "Moving.geometric",
+        "Moving.loss",
+        "Moving.Matter.coupled",
+    ),
+    (  # I.13
+        "Moving.Drive.shift",
+        "Moving.Drive.bound",
+        "Moving.Carriers.identifies",
+        "Moving.Drive.compare",
+        "Moving.Drive.same",
+    ),
+    (  # I.14
+        "Moving.Rig.strength",
+        "Moving.Hybrid.Family.track",
+        "Moving.Hybrid.Family.inversion",
+        "Moving.Hybrid.Family.determines",
+        "Moving.Hybrid.Family.conservation",
+    ),
+    (  # I.15
+        "Moving.Instrument.actual",
+        "Moving.Instrument.passage",
+        "Moving.Instrument.distinct",
+        "Moving.Instrument.held",
+        "Moving.Instrument.complete",
+    ),
+    (  # I.16
+        "Network.Resolution.best",
+        "Network.Resolution.pythagoras",
+        "Network.Port.exact",
+        "Network.Port.iff_value",
+        "Moving.Hybrid.Meter.two",
+    ),
+    (  # I.17
+        "Network.Decoder.transmit",
+        "Network.Decoder.exact_source",
+        "Network.Decoder.identity",
+        "Moving.Hybrid.Meter.error",
+        "Moving.Instrument.excess",
+    ),
+    (  # I.18
+        "Network.Port.smaller",
+        "Network.Decoder.any",
+        "Network.Decoder.sharp",
+        "Network.Decoder.source_interval",
+    ),
+    (  # I.19
+        "Force.Needle.slope",
+        "Force.Needle.offset",
+        "Force.Needle.vector",
+        "Force.Standard.test",
+        "Force.Standard.calibration",
+    ),
+    (  # I.20
+        "Force.Stroke.difference",
+        "Force.Stroke.independent",
+        "Force.Needle.absolute",
+        "Force.Needle.reference_matters",
+        "Force.Assay.unchanged",
+    ),
+    (  # I.21
+        "Force.Optics.read",
+        "Force.Plate.value",
+        "Moving.Hybrid.Meter.actual",
+        "Moving.Hybrid.Survey.static",
+        "Moving.Hybrid.Survey.motion",
+    ),
+    (  # I.22
+        "Force.Plate.convergence",
+        "Moving.Reading.scan",
+        "Moving.Instrument.conclusion",
+        "Moving.Population.exact_count",
+        "Moving.Population.coexist",
+    ),
+    (  # I.23
+    ),
+    (  # J.1
+        "Calibration.identity",
+        "Calibration.change",
+        "Calibration.persistent",
+        "Calibration.turns",
+        "Calibration.Reference.area",
+    ),
+    (  # J.2
+        "Calibration.Reference.positive",
+        "Calibration.Reference.stable",
+        "Calibration.Standards.outputs",
+        "Calibration.Standards.conserved",
+        "Calibration.Standards.physical",
+    ),
+    (  # J.3
+        "Calibration.Closing.approaching",
+        "Calibration.Closing.obstruction",
+        "Calibration.Closing.comparison",
+        "Calibration.Closing.instability",
+    ),
+    (  # J.4
+        "Calibration.PairSource.information",
+        "Calibration.Trial.conserved",
+        "Calibration.Trial.universal",
+        "Calibration.Standards.complete",
+        "Calibration.Trial.transports",
+    ),
+    (  # J.5
+        "Calibration.Sampling.Detector.truncate",
+        "Calibration.Sampling.stable",
+        "Calibration.Sampling.necessary",
+        "Calibration.Sampling.criterion",
+    ),
+    (  # J.6
+        "Calibration.Sampling.atomic",
+        "Calibration.Sampling.uniform",
+        "Calibration.Sampling.transport",
+        "Calibration.Sampling.lost",
+        "Calibration.Sampling.equivalent",
+    ),
+    (  # J.7
+        "Calibration.Trial.off",
+        "Calibration.Trial.retained",
+        "Calibration.Trial.from_one",
+        "Calibration.Trial.precision",
+        "Calibration.Trial.impossible_flash",
+    ),
+    (  # J.8
+        "Calibration.Scale.measured",
+        "Calibration.Scale.offset",
+        "Calibration.Scale.selects",
+        "Calibration.Scale.absolute",
+        "Calibration.Scale.independent",
+    ),
+    (  # J.9
+        "Calibration.Pilot.actual",
+        "Calibration.Pilot.live",
+        "Calibration.Pilot.read",
+        "Calibration.Pilot.test",
+        "Calibration.Pilot.residual",
+    ),
+    (  # J.10
+        "Calibration.Patch.value",
+        "Calibration.Patch.unique",
+        "Calibration.Patch.dominates",
+        "Calibration.Patch.silent",
+        "Calibration.Patch.bounds",
+    ),
+    (  # J.11
+        "Calibration.Trial.transports",
+        "Calibration.Trial.law",
+        "Calibration.Trial.change_sq",
+        "Calibration.Pilot.calibrated",
+        "Calibration.Pilot.source",
+    ),
+    (  # J.12
+        "Calibration.Frame.correct",
+        "Calibration.Frame.fixed",
+        "Calibration.Frame.rest",
+        "Calibration.Frame.directional",
+        "Calibration.Frame.static",
+    ),
+    (  # J.13
+        "Calibration.Patch.charged",
+        "Calibration.Patch.finite",
+        "Calibration.Patch.zero",
+        "Calibration.Frame.predict",
+        "Calibration.Frame.conserved",
+    ),
+    (  # J.14
+        "Calibration.Frame.geometric",
+        "Calibration.Frame.control",
+        "Calibration.Frame.predict",
+        "Calibration.Frame.conserved",
+        "Calibration.Pilot.static",
+    ),
+    (  # J.15
+        "Calibration.Trial.standardizes",
+        "Calibration.Trial.pressure_value",
+        "Calibration.Round.energy",
+        "Calibration.Round.mechanical",
+        "Calibration.Round.growth",
+    ),
+    (  # J.16
+        "Calibration.Closed.energy",
+        "Calibration.Closed.conserved",
+        "Calibration.Closed.vacuum",
+        "Calibration.Closed.unmarked",
+        "Calibration.Tensor.fixed_radius",
+    ),
+    (  # J.17
+        "Calibration.Expansion.Index.field",
+        "Calibration.Tensor.expanding",
+        "Calibration.Expansion.Index.common_band",
+        "Calibration.Expansion.three",
+        "Calibration.Expansion.impossible",
+    ),
+    (  # J.18
+        "Calibration.Biaxial.proper",
+        "Calibration.Biaxial.Mix.longitudinal",
+        "Calibration.Biaxial.Mix.loaded",
+        "Calibration.Biaxial.Mix.dominant",
+        "Calibration.Biaxial.Mix.pressure_work",
+    ),
+    (  # J.19
+        "Calibration.Biaxial.Mix.einstein",
+        "Calibration.Tensor.gravity",
+        "Calibration.Tensor.shearing",
+        "Calibration.Biaxial.Mix.actual",
+        "Calibration.Tensor.calibrated",
+    ),
+    (  # J.20
+        "Calibration.Biaxial.Mix.matched",
+        "Calibration.Biaxial.Mix.faithful",
+        "Calibration.Biaxial.Mix.slope_work",
+        "Calibration.Tensor.realized",
+        "Calibration.Tensor.fails",
+    ),
+    (  # J.21
+        "Calibration.Biaxial.Mix.response",
+        "Calibration.Biaxial.Mix.rate",
+        "Calibration.Biaxial.independent",
+        "Calibration.Biaxial.speeds",
+    ),
+    (  # J.22
+        "Calibration.Tilt.global",
+        "Calibration.Tilt.projection",
+        "Calibration.Tilt.bending",
+        "Calibration.Tilt.gauss",
+        "Calibration.Tensor.projection",
+    ),
+    (  # J.23
+        "Calibration.Tilt.range",
+        "Calibration.Tilt.obstruction",
+        "Calibration.Tilt.discrepancy",
+        "Calibration.Tilt.compensated",
+        "Calibration.Tensor.separated",
+    ),
+    (  # J.24
+        "Calibration.Standards.physical",
+        "Calibration.Frame.conserved",
+        "Calibration.Frame.control",
+        "Calibration.Tensor.fails",
+        "Calibration.Tilt.obstruction",
+    ),
+    (  # J.25
+    ),
+)
+
+
+def circuit_targets() -> dict[str, str]:
+    """Resolve I and J against disjoint proof snapshots and both theorem indices."""
+    out = {}
+    for book, revision, size in (
+        ("NETWORK", NETWORK_PROOF_REVISION, 745),
+        ("CALIBRATION", CALIBRATION_PROOF_REVISION, 313),
+    ):
+        index = (ROOT / (book + ".proofs.md")).read_text(encoding="utf-8")
+        pairs = re.findall(r"\[\x60([^\x60\]]+)\x60\]\((\w+\.lean#L\d+)\)", index)
+        if len(pairs) != size or len(dict(pairs)) != size or len({p for _, p in pairs}) != size:
+            raise ValueError(f"Incomplete {book} theorem index")
+        for key, target in pairs:
+            if key in out or key.startswith("Calibration.") != (book == "CALIBRATION"):
+                raise ValueError("Overlapping proof indices")
+            out[key] = BLOB.replace(PROOF_REVISION, revision) + target
+    return out
+
+
+def check_circuit_page(n: int, page: str, urls: list[str], targets: dict[str, str]) -> None:
+    """Test every reference even if the two languages use identical wrong links."""
+    label = "I." + str(n) if n <= 23 else "J." + str(n - 23)
+    if not 1 <= n <= len(CIRCUIT_THEOREMS) or not re.search(
+        rf"^### {re.escape(label)}　", page, re.M
+    ):
+        raise ValueError("Incorrect appendix heading " + label)
+    if urls != [targets.get(k) for k in CIRCUIT_THEOREMS[n - 1]]:
+        raise ValueError("Misdirected theorem reference in " + label)
+    numbers = {
+        23: (72, 745, 42, 815, 21052, 143, 10611, 4949, 41),
+        48: (71, 313, 39, 854, 22148, 15143, 97, 3104, 4671, 83, 10, 370, 1058),
+    }
+    prose = re.sub(r"\]\([^)]*\)", "]", page).replace(",", "")
+    for k in numbers.get(n, ()):
+        if not re.search(rf"(?<!\d){k}(?!\d)", prose):
+            raise ValueError(f"Missing verification count {k} in {label}")
+
+
 FILES = {
     f"paper{lang}.{ext}" for lang in ("", ".en") for ext in ("md", "pdf", "typ")
 } | {f"figures/{name}.svg" for name in FIGURES} | {
     f"verification/control-{name}.svg" for name in CONTROL_FIGURES
-}
+} | {f"verification/{name}.svg" for name in CIRCUIT_FIGURES}
 CLAIMS = [
     "Theorem 1",
     "Theorem 2",
@@ -764,7 +1132,7 @@ CLAIMS = [
     "Theorem 49",
     "Theorem 50",
     "Theorem 51",
-    *(f"Theorem {i}" for i in range(52, 258)),
+    *(f"Theorem {i}" for i in range(52, 301)),
 ]
 
 
@@ -968,6 +1336,16 @@ def check_run_links(article: str, trace: str, source: str) -> None:
             raise ValueError(f"{source} missing or duplicated controller reference {name}")
     if article.count(control) != 6:
         raise ValueError(f"{source} unexpected controller link")
+    instruments = f"{root}{CIRCUIT_REVISION}/symmetry-order/verification/"
+    for book in ("NETWORK", "CALIBRATION"):
+        for name in (
+            f"{book}{suffix}.md", f"{book}{suffix}.pdf", book + ".proofs.md",
+            book + ".txt", "check_" + book.lower() + ".py", book.lower() + ".html",
+        ):
+            if article.count(instruments + name) != 1:
+                raise ValueError(f"{source} missing or duplicated circuit reference {name}")
+    if article.count(instruments) != 12:
+        raise ValueError(f"{source} unexpected circuit link")
     if BLOB + "Applications.lean" not in article:
         raise ValueError(f"{source} missing archived external examples")
 
@@ -1729,6 +2107,129 @@ d39c7675e8bd15e8d77cbebef89f12b3d2fbc5f8e248e1c0ea0421e8644ada17
 59a5310d8d6365ca6251aabbb44c92034c199e57aeedecd4803412fa3b359a68
 6e3d2bde6de40dff3ec0b9a4c142ff40c23883afed4383f3894d190b7c460b46
 e369f1dcd48d608d189a00109adecd10409328e668dec4465760d1e85ea4bafa
+09f5c79baab958f6ea1ec5b3a5ce7c7b1b57c37a3ca31e36139cf9b608676c5e
+555213fab8a6abbdca85a1de017e81911612c6d20045a6fd3f966bcc4ffab336
+796cd9c5882d9ff2b7c41414af1beb80385a5e9a2cf9af6da97a95a65ba72ab7
+8e75b922d20a1a9585916932c9767a843f21f6efe1bce336de4ea4811aaa5158
+56ceca2d191e4749b69123cdbf0d8058776f0ffe697faf5f4a0a313faa9ae1a8
+72cc1e004ec369a428ccd68ad726bcdc46a51bcf111bae3098b63cf1c6d49850
+647216db5847494a9bdca749c91259bc3852c50d04f1e769fdb325c882c74f2f
+6a2a8f511543454fcdedccb564609fc422722d3ed4d18c7478905e5737db059b
+f88595c9aa4ea71b7d6098debc8614d854ddd2c6d133119c7507de0e44952169
+dac56408fec0d2add3bc111900051a70f22284ca716ec297e247ba874bbf4d37
+2b8d6d1ebfb5f1f75fd8792766efd6cec23215c0f2c673122eba061c2ebe59d8
+7a2e7ff6ab927cb79e5d8f308e7416c96d12745506cf8dd7f3521c0f7dea45b7
+e2d39db6a4413a8ae9f146b36cdbc51e040af231e40a32a5d4522fcd85a74efe
+7a8cd98d9ef6810297fb12ea3a65abb0e6c0809e5eef76dc9c273d0d49b94f9d
+31ffed5568495f6f69f2a47396e8f21c913448ffcaf2eb13dadc39932cd1d668
+2665867f6f1a4184e80aae677f322cdcd7967356fb40822f5ca467c569869da4
+c73764b9448565da760c4e5551e729b15890607ef2496aba3d5e301aea9f9611
+044ab6d047fa85dd7d048bb71c3aed0e7d82814bd4d085af82af04e7e4aa9a15
+79379790099b99ef1b889eafd8e3e0bceb7deee092dfaf4be643e132701d0a48
+b3d531dc50cc1ea68e9160a1bd1450068b278ba078fb68e838f7a3118a329872
+5eb177a6864e66f6f04197bf8229eaa1a2b26b5e644e5f7656cc742bb50a1077
+58b38ac7f6fa449c24963c900b245b9572b8a8484007da5b27f1185037c13dc3
+394a16730fe037969b99ebb9691b42483d296875d9d72a19acf2532566748171
+1add32177b033bf54d48584d1029cbb15057287cea1486595cf4022a9cad4d78
+d11e3576ddc39da98566970f2a6832f0bdf7f1e96355d7e73da1fc4cb8fe57f5
+34e50460002660eda185e90d517139d057517245520ad80d6cdf44fe3b523df6
+e7837af43363c800d2b0eb199e6895a622c4f7601a9674b20d252042004cf104
+6a7f937876af6cb2cf9525502304b6cfd4504ed69950b3fabf233a8d2c860ec7
+fe97299f44027684d17cdae94dc0742494c9ead7d420a7a198014dcfe102e551
+a8b27445c6c03f83b97fac70e81c32f60815664ec6af4ae73f402295325a0fc4
+7e4d8baeefeae5bae9b432dd1f7ddc94ca7a63909af11501b2d62a1d73226aa6
+549b5bf2eee9d7a5f72bddb558b42652087a0a2f735954e26ee44817836b728f
+53aa912e7fad7eb74326b8b2acd6012006e4a685590781ce7376f98547cdfe35
+8f6e979deb17ee93ffb96afd142489682d915fcf23b704fcc7773a779fb95add
+563810f251fb75f31ef1e548d87a08417c3cfcdf89cfdbd5394413b185d62bfc
+aa26cb20bf7289da5527cd2586f654c4ef4ae3d6edca309ac05ebaf5d8403177
+967870d040f3b11e9e5ca700649bf8496ae8df83379c2d2f88f93cf55cc0fa4c
+0d5ceef97c4384f55c84ac20ea39354adb208a651834d9a34834cef1e5c1313a
+10fa120998d57b76381de0dcaf3dd4014c3de42bc729a907139b2192c1137c4d
+0575b3d4f3d1a1f54fdc96938f8f7fe9bbd9f42468e2bd0229d223423eca2954
+0bfea240435e6a581747878646e03efcca1573651210021f2db8d563a450b87a
+6a1f5b64f004021ee156baee404ce20d687b5c211145c2411c1d287ab2341cd8
+7c05c804f8bdf0a4b204c1bf9250b8ceeb446452bf83d75f1167dbcdeaa38d4c
+ecee016d5e8a3bbd27354ff87d9bae62ec52f2be81c53b40c14e0d594af1f8b4
+b281b5c5fcfe4eeb97edf7aaec26ab8f0f896c9c46e23b205da8ba568eab6a16
+4421dae6d5d768bf35b79a2ac25b84b81236ad73bbbaff64cd6bbf634acbf2aa
+32babbb4246b1fa275b86d5e41575d40e6b0eda4bf43c881bb0effaac8a9afaa
+a0b30b8e1e089065c7bfc36588008d07281ac6537cb419e360ccd057fa8bbd25
+86415581fd1da8b6cd2d1681d8a8dea46e11668350a86ceea3ab151472485ce2
+a34c89cdeccbf6915d189746c8e91e4cd077b5f09f18c1d46e1764d712ea917b
+e6c0f0ec03760afbc32308039b8cb5e9c663833c360e9d8d2cd803c34bf7e79a
+46ae189ba19ea8f2f2d025ec7605261eca33e0940c0f8b7e61b7688d69b30c14
+fbcc8c071369dbf13b62b37ad99fa9275074433532670a72d8356c2a1828fad3
+c22b1e2e04e4f132efb80c2f31b4ac582b06648717470db5dc5619292be8d879
+4336de6a92a899d6c419d8aec1aa02efe6915da795c23321f62ba2e137a4f6ec
+1f762a4dc49fdc9c5e7faa0d381d432cba60cb7043ed2cf96ffde8430a2ca6b0
+ebdee8f66989b03f00220581cf9b908f039c1caa236fe57af6b1ee90c535b8a6
+f7315a334b434e328a85b876074359d64420d2bda69694f42970e3614ef753f1
+49f993c3026784f15bed0bd81541b2f3fdc24176c9f53827eec824fdea765ebd
+60b5551c1eb85d5656c3b29d0d2bb9a3c49f98f08b585c167ff98f43f4b68fb2
+198623bc0d887e5c57cb56f7ed2fc5e8745d81e27a872361b923def87db48b4a
+f4687708e10d09afe87bc027616d525482ca8ac20c58bbd2611a70279a3baad9
+d51f8c961560aa908ab5eeb02107454f55a64fdcb9b77e7d94fa9a9672e943a3
+cb427e5150ef015c72d94a07707af80a21cc3c83817b8c3a4cabeefe254fd860
+b6ec7247686415ad395ef5e7a8c44604103d8803f40267a9d13110d9e2ffd829
+8f958b5160ac4df7d44f1964f267cd4448c1039a57839290ad74bfd3eff3b177
+c659d16cc83df7458b65af12cccc960cbecc9a66cf6002c282ebdf747b8d63b6
+48c62817693979e2037a1b63b7551916df974994a7686285f96ead947f016c34
+1a9f031fa548d0e56dfceda52067c2599be318c2d239e8a0107ad1a339999a43
+ea39620fce9ca2d9126e6bb04966cf11e9637506db08186541dd4e6222cc7f73
+49e032aafd3fdaccbe405097ca9008ad2e9af9997ca2aaffa1984f101ed446a6
+21dceacf321f2c36666bc9caf77480673fccceff7bbeb6ec64ae8eaf1be0a608
+7cbeaff223b7cf7501dfea52885fb9cbd5fec375968daf15276265a8262d0401
+8e6ec60e22259da2c3bcd8afb01ed078edaa5d6d0f3bf06d056a489cd2279dde
+81451723aae95ec2f45877fde8f417d2a242d06ba57cecdc9090b4db059e1337
+df50307e4ea9ec9c100fe65a15cb413be48b9c0f0b5c3a8cc15b225770c1d9e1
+f8f94c397ce81d36bf1747ce1cfc1693528171779a8c64951f8ea96e646bcc10
+f948cb8810090c1d0c3ca42b8e3d96c7388f4a0d59adfcc8bd6b74ed1ca1aaa5
+5546448a4292bb01b3593ab5afb08908d9239b093b8be553a7737ff33db500db
+2ab8773511f3df03c78841a2dd2468c5d1b4f6687c0b563c58e97b15ccaca994
+cd83a25bc84b7def2981e9712e3929390c69d67d4c95bc4f9e2a9dbaf2b918d6
+76f88f2687007845471607925d5135bb90e14a33769ef79695257cfcc49a783e
+049bf5a2ddf25896c9e924cc6f2196197a3204fdcaf02b1394044071fb82a9d8
+b6d789f75837259efac4be34aa815688074e6002a2177b6c081031380d1234bd
+515d18cee518f2fb827773b14a90b13e7b547370349c685b28f44bb15f997cf5
+bd92e1fa1ad0affd3dd08ceec3786264d08de09a2891afb20cbe50da39052223
+0ec0d3222c1a7af2a149cd37b844e1118666583a2083c2e28ab0e2ba035c505c
+bd0f521a7767c61a4cb9ef061818caa5d2a692aa30bf272bd193d06b5ed5fe16
+fe37e3bcbb8438ee2a32a190643b419cf1010d827934023ddd6caf6ae847b1cb
+6b226c47ab9ebf69e13735ed611fa47105a00a864501ea849a9f6736f98338e3
+99ad0c82f1b0738a9b39174ad1feec7c5f36f1b0709fd45d451a961dabaebee8
+b788fbdf6f50662de40dddfa4b286a1512b48d80fee4e1eb9e575daf7688d3fc
+6686146d714c26bdbfaeb4e3722af2d2ba6c0e1207d02529b4a3494a75d893fd
+2d13774b66affa7b327ef41c237b35ff9025e3cfc4cd23bd5e6a7de74f571919
+91b6816253ab5570d24e6879c25821ff08c79d3f6f47e99e1e06d98f28bde7e8
+fbf7ab535ea3467e53509aac1e3312fd0469e4b3306d92f47900a9d61a690f70
+8bbeaca79fb5b1f88f8db23f1b281bd3bb27eeb56e997cd5ed73f65029abb3e9
+535332d5ce99a0837a80869200cbad905eb787f8c93497effa8af8066e4786bd
+f600ed5c33872ad15b4e1be3d166c855d6842696c7a411459882409ff922702c
+1729db7fbec3efc367d9ff588b2d19be45e9e74662010e825646396815b0afbb
+3cf491cdbdcfef785119fac196e57462b2e70ba9b80609a75db958b6d30b0006
+e77570e59cb2d53ac5981e062cbc7e7812b33942bf93760257a2b12e2d76da88
+7e64730fa6659d0c92306fbfeb6139869b1427d7b4360ee1126d4a0e224e5c32
+64c612ad0129de2da5ce9daa9cb24c849c691cc73a1df8b26498527d33f063da
+ec70b905b15703c016b95d16b56b3f3102db6e421411b9248d4aa36a60afe9e7
+1efc47b81c3c9409ad15816060e44826a86e1570b3ef6f47c63aa3a8001083a0
+660069dfe5789b0c191718461ef3394f2adf019f2d65a42d43a1baf3ba1c8ef7
+55d9f587e28f47b73c0c4f8e557db47d7fe160801508b326a14684eb9ccb77d9
+d25f5af57a5c7a7ceaf4c609dd20c1be3f80c764107322fcb90890452b395cf4
+0e4d7fcff33af028f98ab963e372684e84df6c1ad8a4c986d3b3e0759977d9c6
+66c54485d5f70638b985b2814ed137542cbf9f88abfb2abac8cb72546625259f
+280852c82a92f9de303379323032eda728363f5a39d723a40adff75c262d1228
+02a543e8fe6dbdf1fee2019be4aa44b9ca429c11587d4f003b239eb11bfaa4e8
+07968ec845ad7e79548c6c56421f85298d43cdb03d0235004f7a75d73fff3e35
+4b2668c5a6e4690cc32c8a331e34d88556897fe22b657030360b6f470d48be89
+cd9ff4f04889c30c04746ad3675675958ff50e1b75d1b8faee5c1b6e1ac04917
+6ea4d481c3a7f2cd02aff07c894da2f7167aa261d3e6e610391340ece83450d4
+bf2ca41a5d80e554d44e73c1431d235a7a620c3815856119c7e2e4381148676a
+89e8e1229736de93f12116a7c62fe1925f60a800d5741f404fce761009541cd4
+c7a88f60d0edf099f67238b6ad37dbd50b8a3121ea778aacb8b00d17da7470b1
+7e45014982bf74cba87c8d2a5470655df7059c06232da10ecd2d755b4b92b177
+970d886ae67e7475fa89f12ecbfa708bf5f120f38b2b3c2b4e2b1ab9d02a93f9
+4351020c0cf1ec4a9fae6f8e49baeb8f2076dc55de84d940c40513c15e225310
 """.splitlines()
 
 
@@ -1754,6 +2255,8 @@ def typst_check(typ: str, locations: list[str]) -> None:
         raise ValueError("Missing or reordered Typst figure")
     if re.findall(r'#graphic\("verification/control-([\w-]+)\.svg"\)', typ) != list(CONTROL_FIGURES):
         raise ValueError("Missing or reordered Typst controller figure")
+    if re.findall(r'#graphic\("verification/((?:network|calibration)-[\w-]+)\.svg"\)', typ) != list(CIRCUIT_FIGURES):
+        raise ValueError("Missing or reordered Typst circuit figure")
     if any(marker in typ for marker in (r"\$\$", "FIGURETOKEN", "VBAR")):
         raise ValueError("Unconverted Typst content")
 
@@ -2097,7 +2600,7 @@ def check_rates(article: str) -> None:
     """Check high-impact transcriptions even when both editions share a typo.
 
     The comparisons bind selected earlier formulas and every equation from
-    (169) through (754) to this edition. Lean handles
+    (169) through (877) to this edition. Lean handles
     the implications. Recompute the two visit gaps here using rational arithmetic.
     """
     from fractions import Fraction
@@ -2776,6 +3279,129 @@ def check_rates(article: str) -> None:
         752: r"E_\kappa(s)=\mathcalE_s(i)=\mathcalE_t(i)=E_\kappa(t).",
         753: r"(A+B)/2\le\gamma\varepsilon_\kappa\leA+B.",
         754: r"4\pi(\sqrt{(\kappa+1)^2+4/5}-\kappa)>0.",
+        755: r"\ell(b)=(\rho-\sigma)(b)/2,\quadQ(b)=(\rho+\sigma)(b^2)/2,\quadI=\sup_b[\ell(b)-Q(b)/2].",
+        756: r"F_m(b,d)=\ell(b)-[Q(b)+mQ(d)]/2.",
+        757: r"\begin{aligned}S&=\sup_{b\inV}F_m(b,b),\\O&=\inf_{b\inV}\sup_{x,y}\big[F_m(b+x,b+y)-F_m(b,b)\big].\end{aligned}",
+        758: r"S=S_0/(1+m),\quadO=I-S_0+mS_0/(1+m),\quad0\leS+O=I\le1/2.",
+        759: r"T=[d]+[c+Bk]+u(u+2)[k],\qquadm=\langle(X+\lambdaT+\alpha\mathbf1)^2\rangle+R.",
+        760: r"M=D+C+(1+u)^2K+J_c,\quadf=-\langlec^*k+k^*c\rangle.",
+        761: r"D+(u+1-A)|f|\leM.",
+        762: r"M-D\ge2(1+u)\sqrt{CK}-2A\sqrt{CK}.",
+        763: r"\begin{aligned}M(r)&=M+2[C-(1+u)^2K]r+\mur^2/2,\\\mu&=2[C+(1+u)^2K-J_c]\ge0.\end{aligned}",
+        764: r"(M+\Pi)\xi_{tt}=\partial_zM'(\partial_z\xi).",
+        765: r"D/2+(1+u)|f|\leM.",
+        766: r"M+\mu/2=D+2C+2(1+u)^2K\geD+2(1+u)|f|.",
+        767: r"t_n=\tfrac\pi2(1-2^{-n}),\quad\delta_n=2^{-n-1},\quadr_n=\sqrt{\delta_n(2-\delta_n)}.",
+        768: r"1-A_n=\delta_n,\quadM_n=1,\quadf_n=1/\delta_n,\quadf_n(t_{n+1}-t_n)=\pi/2.",
+        769: r"(v,r)\to(w,r-d_e),\qquadv,w\inF_e,\quadd_e\ler.",
+        770: r"\#\{v:b(v)\ler\}<\infty,\qquad|b(v)-b(w)|\led_e\quad(v,w\inF_e).",
+        771: r"b(z)=\inf\{v+t:t\ge0,\z\inB(\{v\},t)\}.",
+        772: r"R=\cos\theta\,\mathbf1+i\sin\theta\,B,\qquadUx=RxR^*,\qquadB^*=B=B^{-1}.",
+        773: r"K(S,T)=\{e:F_e\capB(S,T)\ne\varnothing\}.",
+        774: r"U^{-1}x=U^2x-(4\cos^2\theta-1)(Ux-x).",
+        775: r"\max(|f_{ie}|,N_{ie}|f_{ie}|)\leC_e=\barM_e\barN_e/a_e.",
+        776: r"\|U_{K,m}^{\pm1}x-U_{K,n}^{\pm1}x\|\le2\|x\|\sum_{e\inK}C_e\sum_{i=n}^{m-1}\Delta_i.",
+        777: r"\|UVx-x\|\le\|(U-U_n)Vx\|+\|Vx-U_n^{-1}x\|\to0.",
+        778: r"ds^2=-N(t,x)^2dt^2+dx^2+d\Omega^2,\quadN(t,0)=1,\quadN_x(t,0)=s(t)\ge0.",
+        779: r"W(\tau)=e^{[a-N^{-q}(b+c)]\tau}M((b-c)\tau)/V.",
+        780: r"M=V,\quadC=(1+u)^2K,\quadN_{xx}=N^{1-q}.",
+        781: r"N_x^2\le\maxs^2+2\logN,\qquadN\leA(1+x)[1+\log(1+x)].",
+        782: r"\barN_j\Delta_n\ge\pi,\qquadf=\pi/(2\barN_j\Delta_n)\le1/2.",
+        783: r"\begin{aligned}Z&=\tfrac{\sqrt3}{2}\sum_{\ell\ge0}2^{-\ell}e_{\ell+2},\qquadx_i=(Z+e_i)/\sqrt2,\\B_j&=\mathbf1-\tfrac25(e_j-2e_{j+1})(e_j-2e_{j+1})^*.\end{aligned}",
+        784: r"k=-c=\sqrt{f/(2p_j)}P_j,\qquadd=\sqrt{4\pi-2f/5}\,\mathbf1.",
+        785: r"mp_j=(2f/5)^2(1-p_j),\quadS_{nj}=\frac{3}{8(1+m)},\qquadO_{nj}=mS_{nj}.",
+        786: r"\barN_jf=2^{n-1},\quadf\ge1/4,\quadm\longrightarrow\infty,\quad(S_{nj},O_{nj})\longrightarrow(0,3/8).",
+        787: r"\partial_tn+\partial_xj=0,\qquad|j|<Nn.",
+        788: r"N^2=1+(x-a(t))^2,\quadj=a'n,\quad|a'|<1.",
+        789: r"\zeta=x+\frac{n_x}{4n^{3/2}}=a(t),\qquada'=j/n.",
+        790: r"a(t)=\begin{cases}\tfrac14\exp(1/(t+1)),&t<-1,\\0,&t\ge-1.\end{cases}",
+        791: r"16n^{5/2}(1-\sqrtn)-\nabla_\mun\,\nabla^\mun=(a')^2/8.",
+        792: r"I_\pm=p_\pm(t)\cos^2(z/2)+q_\pm(t)\sin^2(z/2)+r_\pm(t)\sinz.",
+        793: r"|a(t)-b(t)|\lee^{|t-s|}|a(s)-b(s)|.",
+        794: r"F_z(t,z)=\tfrac12[F(t,z+\pi/2)-F(t,z-\pi/2)],\qquad|F_z|\le1.",
+        795: r"\omega(1)=1,\qquad\omega(b^*b)\ge0.",
+        796: r"S_s+O_s=S_t+O_t.",
+        797: r"(Ub)(\alpha_s(r))=U_r(b(\alpha_t(r))).",
+        798: r"h_{nj}=N_a(t_n,L+j)\Delta_n,\qquad\theta_{nj}=\frac{\piN_a(t_n,L+j)}{2\barN_j}",
+        799: r"X_*=P_x-P_y,\qquad\epsilon=\inf_{b=b^*}\big(\|(jb-X_*)x\|^2+\|(jb-X_*)y\|^2\big).",
+        800: r"I_*=(1-r^2)/2,\qquadI_j=I_*-\epsilon/4.",
+        801: r"2\langlex,y\rangle=\langleu,y\rangle+\langlex,v\rangle.",
+        802: r"d=(\sqrt{b+16g},\sqrt{b+g}),\quadc=(-3\sqrtg,-6\sqrtg),\quadk=(2\sqrtg,\sqrtg).",
+        803: r"M=b+(53-24r)g,\qquad\widehatM=b+(53-24\sqrt{1-2I_j})g,",
+        804: r"0\leM-\widehatM\le24g\sqrt{\epsilon/2}.",
+        805: r"2\ell-Q=(1-r^2)(a-b)-\tfrac12[(1+r^2)a^2+(1-r^2)b^2].",
+        806: r"I_j=\frac{1-r^2}{2(1+r^2)}<\frac{1-r^2}{2}=I_*.",
+        807: r"X^2+Y^2=1,\quadH(x)Y(x,s)=sX(x,s),\quadH(x)=\frac{X(x,1)}{Y(x,1)}.",
+        808: r"(x_z,s_z)=(x+zA,1+zB).",
+        809: r"\kappa=H(0)\ge0,\qquad\sqrt{(\kappa+x)^2+s^2}\,(X,Y)=(\kappa+x,s).",
+        810: r"w=\int_0^1(Xx'+Ys')\,du.",
+        811: r"w_\kappa(q,v)=\sqrt{(\kappa+|q|)^2+v}-\kappa.",
+        812: r"J=\mathcalC+\operatorname{cof}H,\qquadq=\operatorname{tr}J,\qquadv=\tfrac65\|J-q\mathbf1/3\|_F^2.",
+        813: r"A(a)=i/S(a)-1=(q+a)^2+v,\qquadq=[A(1)-A(-1)]/4.",
+        814: r"\begin{aligned}M&=b+(53-24\sqrt{1-2I})g,\\E_\kappa&=\sqrt{(\kappaV+M)^2+V^2v}-\kappaV\geM.\end{aligned}",
+        815: r"\tfrac12(A+B)\lew_\kappa(q,v)\leA+B.",
+        816: r"\int_{-R}^R\frac{dy}{(1+y^2)^2}=\arctanR+\frac{R}{1+R^2},\qquadE_\kappa(R)=8\piRw_\kappa(1,4/5).",
+        817: r"\dotx=F(t,x),\qquadh(x,y)=\sin((x-y)/2),\qquadk_t(x)=F_z(t,x)/2.",
+        818: r"\doth=[k_t(x)+k_t(y)]h,\qquade^{-|t-s|}|h_s|\le|h_t|\lee^{|t-s|}|h_s|.",
+        819: r"|x(s)-y(s)|<2\pi\\Longleftrightarrow\|x(t)-y(t)|<2\pi.",
+        820: r"v(x)=(h(x,a)h(b,c),\h(x,b)h(a,c)),\qquadu(x)=v(x)/\|v(x)\|.",
+        821: r"d(x,y)=\begin{cases}\|u(x)-u(y)\|^2/4,&|x-y|<2\pi,\\1,&|x-y|\ge2\pi.\end{cases}",
+        822: r"\det(v(x),v(y))=h(x,y)h(a,b)h(b,c)h(a,c).",
+        823: r"z_k(t)=2\arctan(ke^{t/2}),\qquadk=1,2.",
+        824: r"d(z_1,z_2)=\tfrac12(1-3/\sqrt{10}).",
+        825: r"\psi_i=\sqrt{1-d/2}\,Z+\sqrt{d/2}\,e_i,\qquadi=0,1.",
+        826: r"S+O=I=F_*(d)=d/2-d^2/8,\qquadM_t=b_t+(29+12d)g_t.",
+        827: r"T_P(k)=\sum_{j\gek}P(j),\qquad\lim_{k\to\infty}\sup_nT_{P_n}(k)=0.",
+        828: r"(\forallj,\f_n(j)\to0)\quad\Longrightarrow\quadP_n[f_n]\to0.",
+        829: r"f_n(j)=\mathbf1_{\{\existsr\lej,\u(r)=n\}}.",
+        830: r"T_{Q_n}(m)\leT_{P_n}(k).",
+        831: r"\delta_v\to_T\delta_{w_n}.",
+        832: r"Q_n[S_n]\toI,\qquadQ_n[O_n]\to0.",
+        833: r"0\leQ_n[O_n]\leIT_{P_n}(k).",
+        834: r"R(r)=X(r,r)/Y(r,r),\qquadR(1)=R(2).",
+        835: r"w_0(q,v)=\sqrt{q^2+v}.",
+        836: r"R(r)=1+\kappa/r,\qquad\kappa=2[R(1)-R(2)].",
+        837: r"\overlineT_r=\tfrac18\sum_{a,l=\pm1}al\,[I_*/S_T(a,l)-1].",
+        838: r"0\lew_0-w_\kappa\le2[R_{\mathrm{obs}}(1)-R_{\mathrm{obs}}(2)].",
+        839: r"L=Vq,\qquadA=V^2v,\qquadE=Vw.",
+        840: r"\begin{aligned}E&=\sqrt{L^2+A},\qquadE=0\\Longleftrightarrow\J=0,\\\max(|L|,\sqrtA)&\leE\le|L|+\sqrtA.\end{aligned}",
+        841: r"B_t(I_s)=b_t+(53-24\sqrt{1-2I_s})g_t.",
+        842: r"E_t=\sqrt{B_t(I_s)^2+V_t^2v_t}\geB_t(I_s)>0.",
+        843: r"E_t^2-E_s^2=B_t(I_s)^2-B_s(I_s)^2+V_t^2v_t-V_s^2v_s.",
+        844: r"\dot\ell_i=h_i\ell_i,\qquad\ell\mapsto(V,\mathcalC,b,g).",
+        845: r"n_\pm=(\sqrtp,\pm\sqrt{1-p},0),\qquadp=(1-1/\sqrt5)/2.",
+        846: r"E_t^2=B_t(I_s)^2+\tfrac65V_t^2\|\operatorname{dev}(\mathcalC_t+\operatorname{cof}H_t)\|_F^2.",
+        847: r"\mathcalE_t=\int_\Omega\sqrt{B_t(I_s(x),x)^2+V_t(x)^2v_t(x)}\,d\mu(x).",
+        848: r"\mathcalE_s=\mathcalE_t.",
+        849: r"\int_\OmegaV|q|\,d\mu<\infty,\qquad\int_\OmegaV\sqrtv\,d\mu<\infty.",
+        850: r"V_s\sqrt{q_s^2+v_s}=V_t\sqrt{q_t^2+v_t}.",
+        851: r"c_t=29+12d_t,\quadb=0,\quadg(a)=\mua^k/c_0,\quadV(a)=V_0a^3.",
+        852: r"\begin{aligned}\rho&=M/V=3(H^2+K/a^2),\\p&=-\partial_aM/(3V_0a^2)=-2\dotH-3H^2-K/a^2.\end{aligned}",
+        853: r"E=\mua^k,\qquadp=-k\rho/3,\qquad\dotE=-p\dotV=kHE.",
+        854: r"E(s)=M(s,a(s))=M(t,a(s)).",
+        855: r"K=1,\quada=r,\quadV_0=2\pi^2,\quadk=1,\quad\mu=6\pi^2.",
+        856: r"G_{\hat\alpha\hat\beta}=\operatorname{diag}(3,-1,-1,-1)/r^2,\quad\rho=3/r^2,\quadp=-1/r^2,\quadE=6\pi^2r.",
+        857: r"ds^2=-dt^2+dx^2+dy^2+dz^2,\qquadJ=0,\quadE=0.",
+        858: r"u=1+(3-k)t,\qquada=u^{2/(3-k)},\qquadH=2/u.",
+        859: r"a=1,\quadH=2,\quadE=12,\qquad\dotE=24k.",
+        860: r"\begin{aligned}ds^2&=-9u^4du^2+a^2dx^2+b^2dy^2+c^2dz^2,\\a=b&=u^2,\qquadc=(1-\lambda)u+\lambda(3+u^4)/4.\end{aligned}",
+        861: r"M_\lambda(r)=\frac{8(1-\lambda)}{9r}+\frac{\lambda}{3r^2}+\frac{5\lambdar^2}{9}.",
+        862: r"\rho=M/V,\quadp_x=p_y=P=-uM'/(4V),\qquadp_z=0.",
+        863: r"DM=-2UPV,\qquadU=Da/a=2/(3u^3).",
+        864: r"X=VUB=2c'/(9u),\qquadZ=VU^2=4c/(9u^2),\qquad\Delta=X-Z.",
+        865: r"G=\operatorname{diag}(\rho,P,P,0),\qquadVJ=\operatorname{diag}(X,X,Z).",
+        866: r"VG_{00}=2X+Z=B_u(I_s)=M,\qquadE^2=M^2+\tfrac45\Delta^2.",
+        867: r"-(DU+DB+U^2+B^2+UB)=-\frac{uM'}{4V}.",
+        868: r"V=1,\quadJ=\operatorname{diag}(2,2,4)/9,\quadM=8/9,\quadE^2=112/135.",
+        869: r"\begin{aligned}DM&=4(3\lambda-2)/27,\qquadD\Delta=2(3\lambda+1)/27,\\D(E^2)&=2M\,DM+\tfrac85\DeltaD\Delta=32(9\lambda-7)/405.\end{aligned}",
+        870: r"DE=-\frac{2M}{E}\,UPV+\frac{4\Delta}{5E}\,D\Delta.",
+        871: r"\begin{aligned}\lambda=2/3\quad&\Longrightarrow\quadDM=0,\quadDE<0,\\\lambda=7/9\quad&\Longrightarrow\quadDM>0,\quadDE=0.\end{aligned}",
+        872: r"ds^2=-dt^2+dx^2+d\Omega^2,\qquadt=s+\tfrac12\sins\sinx.",
+        873: r"H=\operatorname{diag}(v_x/L^3,0,0),\qquadJ=J_0=\operatorname{diag}(1,0,0),\qquadG(n,n)=1.",
+        874: r"n=(T_0+vX)/L,\qquade=(vT_0+X)/L.",
+        875: r"E_w(0)=E_w(\pi/2)\quad\Longleftrightarrow\quadw(J_0)=0.",
+        876: r"E_w(s)=4\piw(J_0)\ell(s),\qquad\ell(s)=\int_0^{2\pi}L\,dx.",
+        877: r"\ell(0)=2\pi,\quad7/8\le\ell(\pi/2)/\ell(0)\le15/16.",
     }
     for n, target in expected.items():
         if (
@@ -2969,20 +3595,24 @@ def compare(
             raise ValueError("Missing or reordered figure")
         if re.findall(r"!\[.*?\]\(verification/control-([\w-]+)\.svg\)", doc) != list(CONTROL_FIGURES):
             raise ValueError("Missing or reordered controller figure")
+        if re.findall(r"!\[.*?\]\(verification/((?:network|calibration)-[\w-]+)\.svg\)", doc) != list(CIRCUIT_FIGURES):
+            raise ValueError("Missing or reordered circuit figure")
     if printed_counts(zh) != printed_counts(en):
         raise ValueError("Different verification counts in Appendix C")
     if appendix(zh) != appendix(en):
         raise ValueError("Different appendix values")
     pages = [d.strip().split("\n\n---\n\n") for d in (zh, en)]
-    if len(pages[0]) != 432 or len(pages[1]) != 432:
-        raise ValueError("Expected 432 aligned text sections in each edition")
+    if len(pages[0]) != 480 or len(pages[1]) != 480:
+        raise ValueError("Expected 480 aligned text sections in each edition")
     destinations = controller_targets()
     controller_urls = set(destinations.values())
+    additions = circuit_targets()
+    circuit_urls = set(additions.values())
     inline = displays = 0
     urls = []
     for at, (left, right) in enumerate(zip(*pages), 1):
         headings = [
-            re.findall(r"^#{2,3} ((?:[A-H]|\d+)(?:\.\d+)*)　", s, re.M)
+            re.findall(r"^#{2,3} ((?:[A-J]|\d+)(?:\.\d+)*)　", s, re.M)
             for s in (left, right)
         ]
         if headings[0] != headings[1]:
@@ -2996,15 +3626,20 @@ def compare(
         displays += d
         inline += len(a) - d
         extra = controller_urls if 407 <= at <= 422 else None
+        if 423 <= at <= 470:
+            extra = circuit_urls
         paths = [source_locations(s, allowed, extra) for s in (left, right)]
-        if extra is not None:
+        if extra is circuit_urls:
+            for page, links in zip((left, right), paths, strict=True):
+                check_circuit_page(at - 422, page, links, additions)
+        if extra is controller_urls:
             for page, links in zip((left, right), paths, strict=True):
                 check_control_page(at - 406, page, links, destinations)
         if paths[0] != paths[1]:
             raise ValueError(f"Different paper proof references in section {at}")
         urls.extend(paths[0])
-    if (inline, displays, len(urls), len(set(urls))) != (4137, 983, 1297, 1095):
-        raise ValueError("Unexpected v5.4 formula or proof-reference inventory")
+    if (inline, displays, len(urls), len(set(urls))) != (4477, 1106, 1520, 1310):
+        raise ValueError("Unexpected v5.5 formula or proof-reference inventory")
     check_cycle(zh)
     check_cycle(en)
     check_rates(zh)

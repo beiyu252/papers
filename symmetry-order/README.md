@@ -2,9 +2,9 @@
 
 *Symmetry–order conservation, gravitational mass and spatial scale*
 
-第 5.4 版预印本，2026 年 12 月 29 日。中英文各 432 页，页码对应，未经同行评议。
+第 5.5 版预印本，2026 年 12 月 29 日。中英文各 480 页，页码对应，未经同行评议。
 
-Preprint 5.4, 29 December 2026. Two page-aligned editions of 432 pages each. Not peer reviewed.
+Preprint 5.5, 29 December 2026. Two page-aligned editions of 480 pages each. Not peer reviewed.
 
 | 版本 · Edition | 正文 · Article | 排版源文件 · Source | 复查 · Review | 证明索引 · Proofs | 复验指南 · Guide |
 | --- | --- | --- | --- | --- | --- |
@@ -14,6 +14,27 @@ Preprint 5.4, 29 December 2026. Two page-aligned editions of 432 pages each. Not
 [双语证明导读 · Bilingual proof guide](verification/proof-map.html)　下载后在浏览器中打开，按 110 个主题逐步检查前提与依赖。Follow 110 topics in a downloaded copy to inspect the assumptions behind each proof.
 
 [42 组离线实验 · 42 offline experiments](verification/explore.html)　用第 31 至 42 组比较分支历史、扫描校正、球帽误差、尘埃球和旧参照偏差。Cases 31–42 explore branching, corrected weights, the cap error, dust and reference drift. Keep the directory structure for links to local PDFs.
+
+## 第 5.5 版　空间极限和引力做功 · Spatial limits and gravitational work
+
+**读数能否保留？** 在测得局部响应、信号没有有限时的无穷来路、载流服从受检反馈律时，有限区域有可计算的强度界，可以恢复历史。远处的探测器仍可能收到固定站看不见的信号。两制备的称序和与可逆传输相容。
+
+**Can the record survive?** A measured local response, exclusion of infinite causal paths in finite time and a tested current law give local bounds and history recovery. Moving probes can still detect signals invisible to fixed sites. The symmetry and order gains sum to a quantity preserved by reversible transport.
+
+**能量如何确定？** 由标记读数、引力约束和独立标定，可在指定材料与测度下预报静态守恒量和非静态尺度关系。相同的瞬时几何与信息可对应相反功率。封闭真空、非紧空间和不同同时面分别检验正性、可积性与切片选择。
+
+**What determines the energy?** The marker, gravitational constraint and independent calibration give a static conservation law and a dynamical scale relation for specified materials and measures. Equal instantaneous geometry and information can coexist with opposite powers. Closed vacuum, noncompact space and different simultaneity surfaces test positivity, integrability and slicing.
+
+| 补论 · Supplement | 中文 | English | 检查 · Checks |
+|---|---|---|---|
+| I · 423–445 | [网络与历史](verification/NETWORK.md) · [141 页](verification/NETWORK.pdf) · [排版](verification/NETWORK.typ) | [Network and history](verification/NETWORK.en.md) · [141 pp.](verification/NETWORK.en.pdf) · [Source](verification/NETWORK.en.typ) | [745 proofs](verification/NETWORK.proofs.md) · [Lean log](verification/NETWORK.txt) · [实验 · Lab](verification/network.html) |
+| J · 446–470 | [标定与尺度](verification/CALIBRATION.md) · [104 页](verification/CALIBRATION.pdf) · [排版](verification/CALIBRATION.typ) | [Calibration and scale](verification/CALIBRATION.en.md) · [104 pp.](verification/CALIBRATION.en.pdf) · [Source](verification/CALIBRATION.en.typ) | [313 proofs](verification/CALIBRATION.proofs.md) · [Lean log](verification/CALIBRATION.txt) · [实验 · Lab](verification/calibration.html) |
+
+[177 项逐式对照 · 177 numbered claims](verification/APPENDICES-IJ.md) · [网络程序 · Network checks](verification/check_network.py) · [标定程序 · Calibration checks](verification/check_calibration.py)
+
+两份补论新增 1,058 条命名定理。最终重放覆盖 854 个项目模块、22,148 个声明，含 15,143 个定理常量。两次重放有重叠，不相加。下载 HTML 后即可离线操作。
+
+The two supplements add 1,058 named theorems. The final replay covers 22,148 declarations in 854 project modules, including 15,143 theorem constants. Replay counts overlap. Download the HTML files for offline use.
 
 ## 第 5.4 版　隔离能推出什么？ · How far does isolation take us?
 
@@ -374,11 +395,11 @@ For each preset single rod Theorem 51 constructs a closed history. Even with the
 
 [Lean 4.24.0](verification/formal/) · [证明版本 · Proof revision](https://github.com/beiyu252/papers/commit/d39af03d54c07c7d1863c5fee811ed8c6d101dab) · [运行记录 · Run log](verification/RESULTS.txt) · [预测复算 · Prediction](verification/PREDICTION.txt) · [回归测试 · Tests](verification/TESTS.txt) · [文件清单 · Checksums](verification/paper.sha256) · [速率与曲率复算 · Rate checks](verification/RATE.txt) · [双速率复算 · Two-rate checks](verification/SHARP.txt) · [方向与引力复算 · Directional checks](verification/DIRECTIONAL.txt) · [三轴真空 · Triaxial vacuum](verification/KASNER.txt) · [非线性与引力 · Nonlinear and gravitational checks](verification/INTRINSIC.txt) · [量子反作用 · Backreaction](verification/REACTION.txt) · [短步检验 · Short steps](verification/CHANNEL.txt)
 
-主库单独重验了 757 个项目模块、15,221 条声明。10,659 个定理常量含生成的辅助项。审计核对 608 个入口、8,412 条路径、660 组共 3,312 条依赖排除条件和 221 个库外调用。另有 122 项回归测试。路径数表示被检查的依赖关系，物理前提须单独审查。
+主库单独重验了 757 个项目模块、15,221 条声明。10,659 个定理常量含生成的辅助项。审计核对 608 个入口、8,412 条路径、660 组共 3,312 条依赖排除条件和 221 个库外调用。另有 126 项回归测试。路径数表示被检查的依赖关系，物理前提须单独审查。
 
-The main library replay covers 15,221 declarations in 757 project modules. Its 10,659 theorem constants include generated lemmas. The audit checks 8,412 paths from 608 roots, 3,312 exclusions in 660 groups and 221 external applications. The suite includes 122 regression tests. These checks certify the stated implications under their hypotheses. See the [version 3.0 snapshot](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier questions and definitions.
+The main library replay covers 15,221 declarations in 757 project modules. Its 10,659 theorem constants include generated lemmas. The audit checks 8,412 paths from 608 roots, 3,312 exclusions in 660 groups and 221 external applications. The suite includes 126 regression tests. These checks certify the stated implications under their hypotheses. See the [version 3.0 snapshot](https://github.com/beiyu252/papers/tree/4a7457f9bbc7e803c9730c376422728715bbca8c/symmetry-order) for the earlier questions and definitions.
 
-[上一版 · Previous edition 5.3](https://github.com/beiyu252/papers/tree/030f4582b2bbb55032a441e56a1af8e90ab354ca/symmetry-order) · [第 5.2 版 · Edition 5.2](https://github.com/beiyu252/papers/tree/7d837850411df66ee7de12ae3e678e7160cd10e0/symmetry-order) · [第 5.1 版 · Edition 5.1](https://github.com/beiyu252/papers/tree/e052af043cffc7b56fd4df3a21cf361b3dbb41de/symmetry-order) · [第 5.0 版 · Edition 5.0](https://github.com/beiyu252/papers/tree/af4c750458d3de8745ced7d02d23d6bdcac7e9fb/symmetry-order) · [第 4.1 版 · Edition 4.1](https://github.com/beiyu252/papers/tree/8c87353e070e00673acd89ac069f5db4dab44b67/symmetry-order) · [附录 G 的主库记录 · Archived Appendix G run](https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/RESULTS.txt)
+[上一版 · Previous edition 5.4](https://github.com/beiyu252/papers/tree/ba47a930966ff209b9bc9f33b2a6aaaeed544cc2/symmetry-order) · [第 5.3 版 · Edition 5.3](https://github.com/beiyu252/papers/tree/030f4582b2bbb55032a441e56a1af8e90ab354ca/symmetry-order) · [第 5.2 版 · Edition 5.2](https://github.com/beiyu252/papers/tree/7d837850411df66ee7de12ae3e678e7160cd10e0/symmetry-order) · [第 5.1 版 · Edition 5.1](https://github.com/beiyu252/papers/tree/e052af043cffc7b56fd4df3a21cf361b3dbb41de/symmetry-order) · [第 5.0 版 · Edition 5.0](https://github.com/beiyu252/papers/tree/af4c750458d3de8745ced7d02d23d6bdcac7e9fb/symmetry-order) · [第 4.1 版 · Edition 4.1](https://github.com/beiyu252/papers/tree/8c87353e070e00673acd89ac069f5db4dab44b67/symmetry-order) · [附录 G 的主库记录 · Archived Appendix G run](https://github.com/beiyu252/papers/blob/7679352dd210395ced713d586c1d1c4ba0f6acf9/symmetry-order/verification/RESULTS.txt)
 
 安装 Git、elan 与 Python 3.10 或以上版本，在仓库根目录运行。首次运行需要下载工具链与锁定的依赖。 离线图表检查命令使用 Node.js。
 
@@ -419,6 +440,17 @@ python check_appendix_h.py
 python check_control_editions.py
 python control_plot.py --check
 node check_control.mjs
+python check_appendices_ij.py
+python check_network.py
+python check_calibration.py
+python check_network_editions.py --pdf
+python check_calibration_editions.py --pdf
+python network_plot.py --check
+python calibration_plot.py --check
+node check_network.mjs
+node check_calibration.mjs
+python check_network.py --lean
+python check_calibration.py --lean
 python channel_plot.py
 node check_channel.mjs
 python chain_plot.py
@@ -433,9 +465,9 @@ lake env python ../test_check_lean.py --kernel
 
 ### 重新排版 · Typesetting
 
-在 `symmetry-order` 目录使用 Typst 0.15.2。主文使用[原有四十六幅图](figures/)及验证目录中的五幅新图。两份补论合用验证目录中的九幅 SVG。保留原版 PDF 供校验。
+在 `symmetry-order` 目录使用 Typst 0.15.2。主文使用[原有四十六幅图](figures/)及验证目录中的十六幅新图。四份补论合用验证目录中的二十九幅 SVG。保留原版 PDF 供校验。
 
-From `symmetry-order` use Typst 0.15.2 with [46 original SVGs](figures/) and five new figures from the verification directory. The two supplements use nine SVGs in that directory. Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
+From `symmetry-order` use Typst 0.15.2 with [46 original SVGs](figures/) and 16 new figures from the verification directory. The four supplements use 29 SVGs in that directory. Fonts include Libertinus Serif, Segoe UI, Consolas, SimSun and Microsoft YaHei. Font substitution can change pagination. Keep the submitted PDFs for checksum verification.
 
 ```sh
 typst compile paper.typ rebuilt.pdf
@@ -444,4 +476,8 @@ typst compile verification/CHANNEL.typ rebuilt-supplement.pdf
 typst compile verification/CHANNEL.en.typ rebuilt-supplement-en.pdf
 typst compile verification/CONTROL.typ rebuilt-clocks.pdf
 typst compile verification/CONTROL.en.typ rebuilt-clocks-en.pdf
+typst compile verification/NETWORK.typ rebuilt-network.pdf
+typst compile verification/NETWORK.en.typ rebuilt-network-en.pdf
+typst compile verification/CALIBRATION.typ rebuilt-calibration.pdf
+typst compile verification/CALIBRATION.en.typ rebuilt-calibration-en.pdf
 ```

@@ -2,6 +2,8 @@
 
 [中文正文](../paper.md) · [英文正文](../paper.en.md) · [英文证明索引](PROOFS.en.md) · [运行结果](RESULTS.txt)
 
+附录 I、J 的定理 258–300、反例 I.1–I.6、J.1–J.5 和式（755）至（877）见[逐项对照](APPENDICES-IJ.md)、[网络索引](NETWORK.proofs.md)与[标定索引](CALIBRATION.proofs.md)。
+
 附录 H 的定理 245–257、反例 H.1–H.5 及式（709）至（754）另见[逐项对照](APPENDIX-H.md)与[时钟补论索引](CONTROL.proofs.md)。下表保留主库的 2,219 个条目。
 
 第一部分使用式（1）至（32），有四个定理、一条引理和两个编号命题。下表还列出正文各节的反例、辅助结论和附录中的解析结果。点击声明可定位到源文件的行号。名称均省略最外层的 `SymmetryOrder.`。
