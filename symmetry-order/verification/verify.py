@@ -800,7 +800,16 @@ def check_files():
         svg = ROOT / ("control-" + name + ".svg")
         if svg.read_bytes() != controller_draw[name]().encode("utf-8"):
             raise ArithmeticError(f"Controller figure {name} differs from its formulas")
-    print("  Rebuilt Figures 6–51, exact SVG matches.")
+    from network_plot import FIGURES as network_draw
+    from calibration_plot import FIGURES as calibration_draw
+    from editions import CIRCUIT_FIGURES
+
+    for name in CIRCUIT_FIGURES:
+        collection, stem = name.split("-", 1)
+        draw = {"network": network_draw, "calibration": calibration_draw}[collection]
+        if (ROOT / (name + ".svg")).read_bytes() != draw[stem]().encode("utf-8"):
+            raise ArithmeticError(f"Figure {name} differs from its formulas")
+    print("  Rebuilt Figures 6–62, exact SVG matches.")
     print(
         "  All 205 printed Lean extracts match the original source in both languages and formats."
     )

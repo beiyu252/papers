@@ -2,6 +2,62 @@
 
 2026 年 12 月 29 日 · [初次复查所据版本](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [English](REVIEW.en.md) · [精确复算程序](verification/review_checks.py) · [运行记录](verification/REVIEW.txt)
 
+## 第 5.5 版复查结论
+
+[两项新附录的 177 个编号结果](verification/APPENDICES-IJ.md) · [网络与极限](verification/NETWORK.md) · [标定与做功](verification/CALIBRATION.md)
+
+### 两份信息能否用同一个物理单位测量？
+
+**在规定的制备和操作下可以。** 比较两种等先验制备的均方预测误差，先把评分限制在镜像不变子空间，再允许全部修正。前一步获得的改善和后一步能再取得的改善分别定义称、序。两者都以均方损失的降幅计。设 $S_0$ 为无代价时的受限收益，$I$ 为完整实验的最优值。实际代价由同时接入的仪器给出，
+
+$$
+T=[d]+[c+Bk]+u(u+2)[k],\quad
+m=\langle(X+\ell T+a\mathbf1)^2\rangle+\nu,\qquad [r]=r^*r.
+$$
+
+装置 $d$、控制器 $c$ 和时钟 $k$ 的接线保留了干涉。$X$ 及余量 $\nu$ 可记录伸缩率及剪切的几何响应。两次优化给出
+
+$$
+S=S_0/(1+m),\qquad O=I-S_0+mS_0/(1+m).
+$$
+
+[分解证明](verification/JointMirror.lean#L81)只给出单次实验的和。若两个独立的制备随时间变得无法区分，最优值也能改变。故另需证明传输保留可辨性。镜像是实验规定的对称操作，变更评分空间或参考组时须重新核对。
+
+### 关闭外部通道能否推出局部作用强度界和历史恢复？
+
+**仅关外口仍不充分。** 反例 I.1 中，瞬时指针一直有微小差异，法向源为一，作用频率仍能无界增长，有限时间内的无限脉冲没有极限。[指针检验](verification/PointerMeter.lean#L176)给出 $D+(u+1-A)|f|\le M$。另一项独立的[波动检验](verification/ElasticClock.lean#L179)给出 $D/2+(1+u)|f|\le M$。前者需要持续的分辨度，后者依赖相反形变和因果的横波响应。
+
+[因果覆盖](verification/ClockNetwork.lean#L160)把每个有限实验还原到有限多个接触。结合局部控制，可以[交换空间与时间极限](verification/ClockNetwork.lean#L792)。带可变几何的历史还须检验载流律。平滑圆柱可以[失去一段过去](verification/SmoothLoss.lean#L165)。一根杆上的谐波反馈足以[识别全部路径](verification/HarmonicServo.lean#L136)。两项机制合起来才有[联合实验的传输](verification/HybridHistory.lean#L149)。这里的可辨性涉及全部允许的观测，并不保证一次测量能完美区分非正交态。
+
+反例 I.2 让所有固定站最终安静，移动站仍能读到闪光。对所有有界非负、逐点趋零的测试序列，平均读数都趋零，当且仅当[接收权重一致紧](verification/DetectorTest.lean#L86)。对一切有固定时间预算的转移都保留这项性质，又恰好刻画[因果覆盖](verification/CausalScan.lean#L72)。两者都不规定能量密度的远场衰减。
+
+### 从守恒的称序和到能量，究竟用了哪些前提？
+
+取同一材料标签，依次核查以下四步。
+
+1. 三个参考钟与两个待比较的相位受同一反馈。由[参考方向的传递](verification/ReferenceMotion.lean#L78)得到守恒的对比度 $d_t$。通过含公共分量与正交标签的[量子制备](verification/WeightedMarker.lean#L82)，完整读数为 $I_t=d_t/2-d_t^2/8$。时间间的[相等](verification/ClockCode.lean#L96)在能量读数出现以前已证。
+2. 两条谱线分别在 $b_t+29g_t$ 和 $b_t+53g_t$。[标记的反演](verification/ClockEnergy.lean#L60)把早先的读数转成现在的物质源。源与引力场的联系由同时刻法向方程核验。
+3. 力计先做[倍增检验](verification/DoublingTest.lean#L48)。它在已分类的力计族中排除非零偏移。给定材料体积 $V_t$、截面曲率 $\mathcal C_t$ 和方向伸缩率 $H_t$，令
+
+$$
+J_t=\mathcal C_t+\operatorname{cof}H_t,\qquad
+v_t=\tfrac65\|\operatorname{dev}J_t\|_F^2.
+$$
+
+4. 由[读数等价式](verification/ClockEnergy.lean#L77)和[六方向恢复](verification/ClockRulers.lean#L82)得到
+
+$$
+E_t^2=\big[b_t+(53-24\sqrt{1-2I_s})g_t\big]^2+V_t^2v_t.
+$$
+
+材料函数由当前各杆长度决定。若所有方向均无伸缩，长度在连通时间区间固定。两时刻可使用同一早期实验，右边相同。取非负根并在固定材料测度上积分，得到[条件性总量守恒](verification/BulkLaw.lean#L87)。[几何对照](verification/ClockBulk.lean#L115)表明同一标定与全部几何资料也足以单独证明静态等式。称序和提供了以早期实验替换当下几何迹的途径，未证明它是唯一理由。
+
+### 能否普遍外推？
+
+在封闭球面解中，$8\pi G=1$ 下读数为 $6\pi^2r$。[真空三环面](verification/ClosedStandards.lean#L85)给出零值。[有限钟数的圆柱](verification/FiniteClock.lean#L94)给出无限总功。有限性有[两项独立的可积性检验](verification/ClockBulk.lean#L67)。还应区分同一测度上的重排和改换同时面。[图像切片](verification/LeafTotals.lean#L34)保持局部矩阵，却能改变全局积分。
+
+非静态情形有尺度关系，但瞬时功率还取决于响应。在[匹配的双轴解](verification/TensorReading.lean#L45)里，当前全部方向、曲率、信息及总能量都相同，$D(E^2)=32(9\lambda-7)/405$ 可正可负。在已知材料指数的圆对称解里才有[相应功率律](verification/ExpansionWork.lean#L49) $\dot E=kHE$。把新加的谱线标记当作实际供给时，须重新检验应力及场方程。现有推导没有覆盖任意量子与引力系统，没有推出普适、唯一、有限且非零的绝对能量。
+
 ## 第 5.4 版复查结论
 
 **原问题现在能证明到哪一步？** 量子装置、控制器和时钟可以进入同一个可测的称序实验。给定仪器响应，还能从几何隔离条件推出有限时间内的局部作用强度界和可逆读出。把这两项结论推广到任意含引力孤立系统，还会遇到一个封闭宇宙反例。即使保存全部未来，过去也不一定唯一。

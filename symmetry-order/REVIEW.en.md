@@ -2,6 +2,62 @@
 
 29 December 2026 · [Earlier edition reviewed](https://github.com/beiyu252/papers/blob/b408e9bb9b26456a26d52e7b8004526383d62084/symmetry-order/paper.md) · [中文版](REVIEW.md) · [Exact checks](verification/review_checks.py) · [Run log](verification/REVIEW.txt)
 
+## Version 5.5 review
+
+[177 numbered claims in the two new appendices](verification/APPENDICES-IJ.md) · [Network and limits](verification/NETWORK.en.md) · [Calibration and work](verification/CALIBRATION.en.md)
+
+### Can symmetry and order be measured in a common unit?
+
+**Yes, for a specified preparation and set of operations.** Compare two equally likely preparations by squared prediction loss. First restrict the scores to a mirror-invariant subspace, then allow arbitrary corrections. The first improvement measures symmetry and the additional improvement measures order. Both use the reduction in mean squared loss as their unit. Let $S_0$ be the best restricted gain without a price and $I$ the full optimum. Measure the price using the apparatus connected at that event,
+
+$$
+T=[d]+[c+Bk]+u(u+2)[k],\quad
+m=\langle(X+\ell T+a\mathbf1)^2\rangle+\nu,\qquad [r]=r^*r.
+$$
+
+The wiring retains interference between the device $d$, controller $c$ and clock $k$. The field $X$ and the residual $\nu$ can encode the geometric response to directional strain rates and shear. The two optimizations give
+
+$$
+S=S_0/(1+m),\qquad O=I-S_0+mS_0/(1+m).
+$$
+
+The [decomposition](verification/JointMirror.lean#L81) gives a sum for one experiment. If initially distinct preparations become indistinguishable, their optimum can change. Preservation of distinguishability therefore needs a separate dynamical proof. The experiment specifies its mirror operation. A new scoring space or reference calls for a new check.
+
+### Does closing the external port bound local action and recover history?
+
+**Closing the port alone is insufficient.** In counterexample I.1 the instantaneous pointer distributions always differ slightly. The normal source equals one while the frequency grows without bound. An infinite sequence of pulses in finite time has no limit. The [pointer test](verification/PointerMeter.lean#L176) gives $D+(u+1-A)|f|\le M$. The independent [wave test](verification/ElasticClock.lean#L179) gives $D/2+(1+u)|f|\le M$. The first needs sustained resolution. The second depends on opposite strains and a causal response to transverse waves.
+
+[Causal coverage](verification/ClockNetwork.lean#L160) reduces each finite experiment to finitely many contacts. Local control then allows [interchange of spatial and temporal limits](verification/ClockNetwork.lean#L792). When the geometry moves, the current law also requires a test. A smooth cylinder can [lose part of its past](verification/SmoothLoss.lean#L165). Harmonic feedback on one rod suffices to [identify the whole path](verification/HarmonicServo.lean#L136). Together these mechanisms give [transport of the joint experiment](verification/HybridHistory.lean#L149). Distinguishability here refers to all permitted observations. It cannot ensure perfect single-shot discrimination of nonorthogonal states.
+
+In counterexample I.2 every fixed site eventually becomes quiet while a moving detector can still see a flash. Averages of every bounded nonnegative test sequence tending pointwise to zero vanish precisely for [uniformly tight receivers](verification/DetectorTest.lean#L86). Preserving this property for all transfers under a fixed time budget characterizes [causal coverage](verification/CausalScan.lean#L72). Neither statement prescribes spatial decay of energy density.
+
+### What enters the argument from the conserved sum to energy?
+
+For a single material label the derivation has four steps.
+
+1. Three reference clocks and two phases under comparison follow the same feedback. The [transport of the reference directions](verification/ReferenceMotion.lean#L78) gives the conserved contrast $d_t$. A [quantum preparation](verification/WeightedMarker.lean#L82) with a common component and orthogonal labels gives $I_t=d_t/2-d_t^2/8$. [Equality across time](verification/ClockCode.lean#L96) is proved before introducing a work reading.
+2. The two lines lie at $b_t+29g_t$ and $b_t+53g_t$. [Marker inversion](verification/ClockEnergy.lean#L60) converts an earlier reading to the present material source. The instantaneous normal equation tests the connection between that source and gravity.
+3. Apply the [doubling test](verification/DoublingTest.lean#L48) to the force meter. It eliminates nonzero offsets within the classified family. Given material volume $V_t$, sectional curvature $\mathcal C_t$ and directional strain rate $H_t$, write
+
+$$
+J_t=\mathcal C_t+\operatorname{cof}H_t,\qquad
+v_t=\tfrac65\|\operatorname{dev}J_t\|_F^2.
+$$
+
+4. The [reading equivalence](verification/ClockEnergy.lean#L77) and [six-direction reconstruction](verification/ClockRulers.lean#L82) yield
+
+$$
+E_t^2=\big[b_t+(53-24\sqrt{1-2I_s})g_t\big]^2+V_t^2v_t.
+$$
+
+Material functions depend on current rod lengths. If all directional rates vanish, the lengths stay fixed on a connected time interval. Using the same earlier experiment at both events gives equal right sides. Take the nonnegative root and integrate with a fixed material measure to obtain [conditional conservation of the total](verification/BulkLaw.lean#L87). The [geometric control](verification/ClockBulk.lean#L115) shows that the same standard and complete geometric data suffice independently for the static equality. The information sum lets us replace a current geometric trace by an earlier experiment. Its logical necessity has not been established.
+
+### How far does the result extend?
+
+On a closed sphere, in units $8\pi G=1$, the reading is $6\pi^2r$. The [vacuum three-torus](verification/ClosedStandards.lean#L85) gives zero. A [cylinder with a finite clock count](verification/FiniteClock.lean#L94) gives infinite total work. Finiteness requires [two independent integrability checks](verification/ClockBulk.lean#L67). Reordering samples of a fixed measure and changing the simultaneity surface also have different effects. A [family of graph slices](verification/LeafTotals.lean#L34) preserves the local matrix while changing its integral.
+
+The dynamical scale relation leaves instantaneous power sensitive to material response. In [matched biaxial solutions](verification/TensorReading.lean#L45) every current direction, curvature, information sum and total agree, yet $D(E^2)=32(9\lambda-7)/405$ can have either sign. Round solutions with a known material index obey the [corresponding power law](verification/ExpansionWork.lean#L49) $\dot E=kHE$. Any added spectral marker used as an actual supply needs a new stress and field check. The derivation does not cover arbitrary quantum and gravitational systems or establish a universal, unique, finite and nonzero absolute energy.
+
 ## Version 5.4 review
 
 **How far can the original proposal be proved?** The apparatus, controller and clock can enter one measurable symmetry–order experiment. With specified instrument responses, geometric isolation implies a local interaction bound and reversible readout in finite time. Extending those results to arbitrary isolated gravitating systems encounters a closed-universe counterexample. Even the entire future may fail to identify the past.

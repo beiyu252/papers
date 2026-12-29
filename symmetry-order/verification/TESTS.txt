@@ -2,6 +2,10 @@ test_branch_force_at_delay (__main__.EditionTests.test_branch_force_at_delay) ..
 test_calibration_and_sharp_noise (__main__.EditionTests.test_calibration_and_sharp_noise) ... ok
 test_changed_physical_value (__main__.EditionTests.test_changed_physical_value) ... ok
 test_circle_and_signed_inverse (__main__.EditionTests.test_circle_and_signed_inverse) ... ok
+test_circuit_claims (__main__.EditionTests.test_circuit_claims) ... ok
+test_circuit_counts_and_revision_pins (__main__.EditionTests.test_circuit_counts_and_revision_pins) ... ok
+test_circuit_display_mutations (__main__.EditionTests.test_circuit_display_mutations) ... ok
+test_circuit_targets_and_totals (__main__.EditionTests.test_circuit_targets_and_totals) ... ok
 test_compression_rational_grid (__main__.EditionTests.test_compression_rational_grid) ... ok
 test_controller_archived_guides (__main__.EditionTests.test_controller_archived_guides) ... ok
 test_controller_correspondence (__main__.EditionTests.test_controller_correspondence) ... ok
@@ -133,6 +137,6 @@ test_unproven_lemma_in_project (__main__.KernelTests.test_unproven_lemma_in_proj
 test_unsafe_definition (__main__.KernelTests.test_unsafe_definition) ... ok
 
 ----------------------------------------------------------------------
-Ran 122 tests in 827.027s
+Ran 126 tests in 703.126s
 
 OK
