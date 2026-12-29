@@ -9,7 +9,7 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import reduce
 from itertools import product
-from math import cos, log2, pi, sin, sqrt
+from math import cos, exp, log, log2, pi, sin, sqrt
 
 import numpy as np
 
@@ -498,6 +498,197 @@ def diagonal_rotation():
         close(p.sum(), 1)
         close(np.sum(p**2), 1 / 3 + b * b / 6)
         close(np.sum(p**3), 1 / 9 + b * b / 6 + b**3 * cos(3 * t) / 36)
+
+
+def func(A, f):
+    vals, U = np.linalg.eigh(A)
+    return conj(U, np.diag(f(vals)))
+
+
+def comm(A, B):
+    return A @ B - B @ A
+
+
+def gen(theta, H):
+    return func(H, lambda v: np.exp(-1j * theta * v))
+
+
+def mixed(d):
+    x = rng.standard_normal((d, d)) + 1j * rng.standard_normal((d, d))
+    A = x @ adj(x)
+    return A / tr(A).real
+
+
+@test
+def twirl_and_corner_zeros():
+    # Dephase two blocks, including empty support, with a two-element group.
+    for weights in ([1.0, 0.0, 0.0, 0.0], [0.5, 0.5, 0.0, 0.0], [0.2, 0.2, 0.2, 0.4]):
+        a = conj(unitary(4), np.diag(weights))
+        u = np.diag([1, 1, -1, -1])
+        sig = (a + conj(u, a)) / 2
+        for k in range(5):
+            power = np.linalg.matrix_power(sig, k)
+            close(hs(power, a), hs(power, sig))
+        kernel = func(sig, lambda v: (v < 1e-11).astype(float))
+        close(hs(a, kernel), 0.0)
+        H = -func(sig, lambda v: np.log2(np.where(v > 1e-11, v, 1.0)))
+        sym = 2 - entropy(sig)
+        ordered = hs(a, H) - entropy(a)
+        assert min(sym, ordered) > -1e-9
+        close(sym + ordered, 2 - entropy(a))
+
+
+def hermitian_basis(d):
+    for j in range(d):
+        yield dyad(eye(d)[:, j])
+        for k in range(j):
+            A = np.outer(eye(d)[:, j], eye(d)[:, k])
+            yield (A + adj(A)) / sqrt(2)
+            yield 1j * (A - adj(A)) / sqrt(2)
+
+
+def observed_columns(A):
+    return np.concatenate((A.real.ravel(), A.imag.ravel()))
+
+
+def fit_hamiltonian(pairs):
+    # Return one least-squares solution, with its worst Frobenius error.
+    bs = list(hermitian_basis(len(pairs[0][0])))
+    rhs = np.concatenate([observed_columns(V) for A, V in pairs])
+    cols = np.column_stack(
+        [
+            np.concatenate([observed_columns(-1j * comm(H, A)) for A, V in pairs])
+            for H in bs
+        ]
+    )
+    x = np.linalg.lstsq(cols, rhs, rcond=1e-11)[0]
+    H = sum(c * u for c, u in zip(x, bs))
+    return H, max(np.linalg.norm(-1j * comm(H, A) - V) for A, V in pairs)
+
+
+@test
+def jordan_and_common_hamiltonian():
+    for d in (2, 3, 4):
+        states = [mixed(d) for _ in range(d * d)]
+        a, b0, c = states[:3]
+
+        def mult(x, y):
+            return (x @ y + y @ x) / 2
+
+        H = (1j / 4) * comm(a, b0)
+        close(mult(a, mult(b0, c)) - mult(b0, mult(a, c)), -1j * comm(H, c))
+        recovered, err = fit_hamiltonian([(y, -1j * comm(H, y)) for y in states])
+        close(recovered, H)
+        assert err < 1e-10
+        for y in states:
+            for val, V in layers(y):
+                close(hs(proj(V), -1j * comm(H, y)), 0.0)
+            close(eig(conj(gen(0.7, H), y)), eig(y))
+    # An overdetermined fit fails for the true ellipse generator.
+    D = (X + Z) / sqrt(2)
+    basis = [(I + a / 3) / 2 for a in (D, -D, Y, Z)]
+
+    def true_L(A):
+        return pi / 4 * (3 * hs(A, Z) * X - hs(A, X) * Z / 3)
+
+    assert fit_hamiltonian([(a, true_L(a)) for a in basis])[1] > 0.1
+    skew = 5 * pi * Y / 12
+    slope = max(tnorm(true_L(a) + 1j * comm(skew, a)) / 2 for a in basis)
+    close(slope, pi / 9)
+    h = 1e-6
+    lower = (tnorm(T(h, basis[0] - basis[1])) - tnorm(basis[0] - basis[1])) / (4 * h)
+    upper = max(tnorm(T(h, a) - conj(gen(h, skew), a)) / (2 * h) for a in basis)
+    assert lower <= upper + 1e-8
+    close([lower, upper], [pi / 9, pi / 9], 2e-6)
+
+
+@test
+def biased_comparisons_and_parity():
+    p = np.array([4, 2, 2, 1], float) / 9
+    q = np.array([1, 2, 2, 4], float) / 9
+    for g in range(1, 7):
+        rows = [np.zeros(4**g), np.zeros(4**g)]
+        for label in product((0, 1), repeat=g):
+            rows[sum(label) % 2] += kron(*[(p, q)[j] for j in label]) / (2 ** (g - 1))
+        close(rows[0] - rows[1], tp(p - q, g) * 2 ** (1 - g))
+        close(np.sum(abs(rows[0] - rows[1])) / 2, 3.0 ** (-g))
+    weights = (p + q) / 2
+    z = (p - q) / (p + q)
+    w = weights @ (z * z)
+    close(w, 1 / 5)
+    for k in range(1, 6):
+        zk = tp(z, k)
+        pk = tp(weights, k)
+        overlap = pk @ np.sqrt(1 - zk**2)
+        assert 0 < overlap <= 1 - w**k / 2
+    for g in range(1, 11):
+        close(np.abs(tp(np.array([3.0, -3.0]), g)).sum() / 2**g, 3.0**g)
+        assert log(2 / (1 + 3.0**g)) <= log(2) - g * log(3) + 1e-12
+
+
+@test
+def two_slope_scales():
+    f = lambda t: hs(fixed(t), step_derivative(t))
+    close(f(1 / 3), pi / 8)
+    close([f(t) for t in range(-4, 5)], 0.0)
+    for t in np.linspace(0, 1, 301):
+        v = sqrt((1 + 8 * sin(pi * t / 2) ** 2) / 9)
+        close(f(t), pi * sin(pi * t) / (12 * v))
+        assert f(t) < pi / 8 + 1e-10
+    close((1 - ellipsoid(0.5)) / 2, (1 - sqrt(41 / 45)) / 2)
+
+
+@test
+def common_delay_tensor_bound():
+    # The local witnesses are T_t^*(E)/M at two genuinely different times.
+    # Rank-two P keeps the +Z signal and both levels of a reference qubit.
+    # The signal mixtures sit strictly inside the invariant ellipsoid.
+    P = kron(bit(0), I)
+    sigma = [(I + v * Z / 4 + u * X / 5) / 2 for v, u in ((1, 1), (-1, -1))]
+    g = 3
+    reference = mixed(2**g)
+
+    def state(t):
+        base = sum(kron(tp(T(t, q), g), reference) / 2 for q in sigma)
+        order = [v for i in range(g) for v in (i, i + g)]
+        order = order + [v + 2 * g for v in order]
+        return base.reshape([2] * (4 * g)).transpose(order).reshape(base.shape)
+
+    gamma = state(0)
+    witnesses = []
+    obs = [(I - X) / 2, (I - (X + Y) / sqrt(2)) / 2]
+    times = (1.0, 0.8)
+    pairs = []
+    for t, E in zip(times, obs):
+        check_state(state(t))
+        W = sum(hs(E, T(t, A)) * A / 2 for A in (I, X, Y, Z))
+        M = max(1, np.linalg.norm(W, ord=2))
+        witnesses.append(kron(W / M, I))
+        pairs.append((t, kron(E / M, I)))
+    assert np.linalg.norm(comm(*witnesses)) > 0.1
+    A = sum(witnesses) / 2
+    a = -eig(A[:2, :2])[-1]
+    assert 0 < a <= 1
+    r = a / 8
+    s0 = a * a / 256
+    for st in (0.0, s0 / 3, s0):
+        U = func(A, lambda x, st=st: np.exp(-st * x / 2))
+        y = conj(tp(U, g), gamma)
+        part = tr(y).real
+        tilted = y / part
+        check_state(tilted)
+        for W, (t, E) in zip(witnesses, pairs):
+            B = eye(4) - r * W
+            moment = hs(tp(B, g), gamma)
+            close(moment, hs(tp(eye(4) - r * E, g), state(t)))
+            assert moment <= 1 + 1e-11
+            assert hs(tp(B, g), tilted) <= exp(3 * g * st) + 1e-10
+        H = sum(kron(*[A if k == j else eye(4) for k in range(g)]) for j in range(g))
+        assert -hs(tilted, H) / g <= a / 4 + 1e-10
+        assert part <= exp(g * a * st / 4) + 1e-10
+    matrix = exp(-3 * a * s0 / 4) * func(A, lambda x: np.exp(-s0 * x)) - P
+    assert eig(matrix).min() > -1e-11
+    assert 0 < hs(tp(P, g), gamma) < exp(-g * a**3 / 512) < 1
 
 
 if __name__ == "__main__":
