@@ -38,3 +38,19 @@ The [opposite witness](formal/SymmetryOrderLaw/Witness.lean) proves `minimum_una
 内核证明有前提。局域装置组装、实际干预的物理范围、有限与无限嵌入和实验解释需要阅读正文。核验通过没有把四项物理要求变成普遍守恒的证明。
 
 The proofs have hypotheses. The device construction, interpretation of physical interventions and finite–infinite embeddings require the article. Kernel acceptance does not imply unconditional conservation from the four physical requirements.
+
+## 计算检验 · Computational tests
+
+在 `verification/` 运行。需要 Python 3.10 或以上和 NumPy 1.24 或以上。已在 Python 3.12.16 与 NumPy 2.6.0 上复验。测试不访问网络，不写文件。
+
+From `verification/`, use Python 3.10+ and NumPy 1.24+. Tested with Python 3.12.16 and NumPy 2.6.0. These two programs run offline and do not write to disk.
+
+```sh
+python -B -W error experiments.py
+python -B -W error exact.py
+```
+
+- [experiments.py](experiments.py) 执行 20 组检验。内容包括最低谱层的询问次数、信号和时钟、共同等待、局域跃迁、六个方向、两张实配对和相关副本。固定随机种子 271228。浮点检验使用显式容差。These checks illustrate the formulas and test the examples at stated tolerances. They cannot replace a general proof.
+- [exact.py](exact.py) 实现推论 7。将厄米矩阵实化为两倍维数，用整数与有理数精确计算谱矩的导数多项式。输入为一组厄米系数矩阵、生成元及可选的起始坐标。程序不判断全实轴上轨道是否为密度矩阵。It works in rational coordinates and returns the first nonzero derivative in order of moment and derivative degree, or `None` on success. Completeness of each trajectory is an independent hypothesis. The ellipse uses its phase angle as time.
+- [RESULTS.txt](RESULTS.txt) 为两项程序的逐行预期输出。Expected output, including the fifth moment of the correlated pair.
+- [figures.py](figures.py) 用 Python 标准库重新生成三幅 SVG。运行它会改写本论文目录的 `figures/` 中的三幅图。This separate script regenerates the three SVG files in place using the Python standard library.

@@ -691,6 +691,216 @@ def common_delay_tensor_bound():
     assert 0 < hs(tp(P, g), gamma) < exp(-g * a**3 / 512) < 1
 
 
+@test
+def dissipative_calibration():
+    for r in (0.0, 0.125, 0.31, 0.5, 0.7, 0.98, 1.0):
+        p = np.array([r, 1 - r])
+        # Column j to row i has transition weight p[i].
+        J = [sqrt(p[i]) * np.outer(I[:, i], I[:, 1 - i]) for i in (0, 1)]
+        rho = np.diag(p)
+        root = np.diag(np.sqrt(p))
+        C = sum(comm(j, adj(j)) for j in J)
+        close(
+            sum(conj(j, rho) - (adj(j) @ j @ rho + rho @ adj(j) @ j) / 2 for j in J), 0
+        )
+        cost = sum(np.linalg.norm(comm(j, root)) ** 2 for j in J)
+        q = hs(C, rho)
+        close(q, (2 * r - 1) ** 2)
+        assert -1e-12 <= cost <= q + 1e-12
+        for j in J:
+            assert tnorm(comm(j, rho)) <= 2 * np.linalg.norm(comm(j, root)) + 1e-11
+
+
+@test
+def unbiased_bound_and_commutator_gap():
+    for n in range(2, 9):
+        z = eye(n)
+        x = np.exp(2j * pi * np.outer(np.arange(n), np.arange(n)) / n) / sqrt(n)
+        close(adj(x) @ x, z)
+        ps = [dyad(v) for v in np.vstack([z, x])]
+        u = z[0] if n >= 4 else (z[0] + x[0]) / np.linalg.norm(z[0] + x[0])
+        P = dyad(u)
+        err = 0.0
+        for p in ps:
+            B = P if hs(p, P) > 0.5 else z - P
+            projected = B @ p @ B
+            projected /= tr(projected)
+            close(comm(P, projected), 0)
+            err += 1 - hs(p, projected)
+        close(err, min(1.0, 2 - 2 / sqrt(n)))
+        close(sum(ps) / (2 * n), z / n)
+        # Row-vectorization of [p,B] is (p tensor I - I tensor p.T) vec(B).
+        maps = [kron(p, z) - kron(z, p.T) for p in ps]
+        G = sum(adj(A) @ A for A in maps) / (2 * n)
+        vals = eig(G)
+        close(vals[0], 0.0)
+        close(vals[1 : 2 * n - 1], 1 / n)
+        close(vals[2 * n - 1 :], 2 / n)
+    assert 1 / (2 * 2**15) > 1e-5 > 1 / (2 * 2**16)
+
+
+def axes():
+    for p in (X, Y, Z):
+        w, v = np.linalg.eigh(p)
+        close(w, [-1.0, 1.0])
+        yield v[:, 0], v[:, 1]
+        yield v[:, 1], v[:, 0]
+
+
+@test
+def six_axis_linear_readouts():
+    # For c_ab P_a R P_b^*, one-sided compression annihilates exactly a=0.
+    rows = []
+    pauli = [I, X, Y, Z]
+    for v, z in axes():
+        for w in I:
+            left = [np.vdot(z, u @ v) for u in pauli]
+            right = [np.vdot(w, u @ v) for u in pauli]
+            rows.append(np.outer(left, np.conjugate(right)).ravel())
+    mtx = np.array(rows)
+    close(mtx[:, :4], 0)
+    assert np.linalg.matrix_rank(mtx[:, 4:], tol=1e-9) == 12
+    # Verify the mixed second derivative entry with the actual complex sign.
+    H = herm(rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4)))
+    A = np.array([[0, 2, 1], [2, 0, -3], [1, -3, 0.0]])
+
+    def S(m):
+        return sum(
+            tr(m @ p) * A[j, k] * q / 2
+            for j, q in enumerate(pauli[1:])
+            for k, p in enumerate(pauli[1:])
+        )
+
+    def local(m):
+        R = m.reshape(2, 2, 2, 2)
+        out = np.empty_like(R)
+        for i, j in product(range(2), repeat=2):
+            out[:, i, :, j] = S(R[:, i, :, j])
+        return out.reshape(4, 4)
+
+    def h(m):
+        return -1j * comm(H, m)
+
+    for (v, u), (w, z) in product(axes(), repeat=2):
+        a = kron(v, w)
+        b0 = kron(u, w)
+        c = kron(u, z)
+        R = dyad(a)
+        Q = local(local(R)) + local(h(R)) - h(local(R))
+        d = np.vdot(u, S(dyad(v)) @ v)
+        expected = 2j * np.conj(d) * np.vdot(c, H @ a)
+        close(np.vdot(c, Q @ c), 0)
+        close(np.vdot(c, Q @ b0), expected)
+
+
+@test
+def real_pair_kernel_compression():
+    for n in (2, 3, 4):
+        I0 = np.eye(n)
+        A = I0.copy()
+        t = 2 * pi / 5
+        A[:2, :2] = [[cos(t), -sin(t)], [sin(t), cos(t)]]
+        C = np.roll(I0, 1, axis=0)
+        C[0, -1] = -1
+        # Orthonormal columns covering traceless real matrices.
+        B = np.linalg.qr(I0.reshape(-1, 1), mode="complete")[0][:, 1:]
+        J = (
+            np.eye(n * n)
+            .reshape(n, n, n, n)
+            .transpose(1, 0, 2, 3)
+            .reshape(n * n, n * n)
+        )
+        j = B.T @ J @ B
+        constraints = []
+        for R in (A, C):
+            D = B.T @ kron(R, R) @ B
+            close(D @ j, j @ D)
+            constraints.append(kron(D.T, D.T) + kron(j, j))
+        M = np.vstack(constraints)
+        assert np.linalg.svd(M, compute_uv=False).min() > 1e-6
+        # Right and left station contributions for a non-Hamiltonian test map.
+        T = mixed(n) + 1j * mixed(n)
+        W = dyad(T.ravel())
+        for R in (A, C):
+            D = kron(R, R)
+            phi = R.ravel() / sqrt(n)
+            chi = dyad(phi)
+            actual = n * conj(
+                kron(R.T, I0), conj(kron(T, I0), chi) + conj(kron(I0, T), chi)
+            )
+            close(actual, D.T @ W @ D + J @ W @ J)
+
+
+@test
+def four_level_isospectral_plane():
+    A = np.array([[0, 1, 2, 0], [0, 0, 1, -1], [0, 0, 0, 2], [0, 0, 0, 0]], dtype=int)
+    B = A.T
+    assert tr(A @ A @ B) == 0 and tr(A @ A @ A @ B) == 0
+    assert tr(A @ A @ B @ B) == 14 and tr(A @ B @ A @ B) == 61
+    assert tr(A @ A @ A @ B @ B) == 6 and tr(A @ A @ B @ A @ B) == -6
+    assert not (A @ A @ A @ A).any()
+
+    def harmonic(t, A=A):
+        V = np.exp(1j * t) * A
+        return V + adj(V)
+
+    def rr(t):
+        return eye(4) / 4 + harmonic(t) / 16
+
+    def joint(t):
+        return sum(kron(rr(t + k * pi / 2), rr(t - k * pi / 2)) for k in range(4)) / 4
+
+    bound = 1 / (4 * sqrt((11 + sqrt(57)) / 2))
+    assert bound > 1 / 16
+    # The first nonzero obstruction for the shared mixture is its fifth power.
+    trace5 = []
+    for t in np.linspace(0, 2 * pi, 23):
+        R = harmonic(t)
+        close([tr(np.linalg.matrix_power(R, j)) for j in range(1, 5)], [0, 22, 0, 178])
+        close(eig(R), eig(harmonic(0)))
+        close(eig(eye(4) / 4 + bound * R)[0], 0.0)
+        check_state(rr(t))
+        E = joint(t)
+        F = harmonic(2 * t, kron(A, A))
+        close(E, eye(16) / 16 + F / 256)
+        check_state(E)
+        close(E.reshape(4, 4, 4, 4).trace(axis1=0, axis2=2), eye(4) / 4)
+        close(E.reshape(4, 4, 4, 4).trace(axis1=1, axis2=3), eye(4) / 4)
+        close(tr(np.linalg.matrix_power(F, 5)), 720 * cos(2 * t), tol=1e-9)
+        trace5.append(tr(np.linalg.matrix_power(E, 5)).real)
+    assert max(trace5) - min(trace5) > 1e-9
+    close(
+        [4 - entropy(joint(t)) for t in [0, pi / 2]],
+        [0.04361965116, 0.04362764651],
+        tol=1e-10,
+    )
+    inputs = [(harmonic(t), harmonic(t + pi / 2)) for t in (0, pi / 2)]
+    _, residual = fit_hamiltonian(inputs)
+    assert residual > 1e-2
+
+
+@test
+def finite_jet_and_words():
+    # Compare projected derivatives and cyclic power sums on a genuine orbit.
+    H = herm(rng.normal(size=(3, 3)) + 1j * rng.normal(size=(3, 3)))
+    states = [mixed(3) for _ in range(3)]
+    power = []
+    for t in [0.0, 0.12, 1.4]:
+        a, b0, c = [conj(gen(t, H), s) for s in states]
+        vals = [tr(a @ b0 @ c), tr(a @ c @ b0)]
+        close(vals[1], np.conjugate(vals[0]))
+        power.append([sum(v**j for v in vals) for j in (1, 2)])
+        for g in (1, 2):
+            xs = [tp(q, g) for q in (a, b0, c)]
+            # Extract the x1*x2*x3 coefficient by exact inclusion and exclusion.
+            coeff = 0j
+            for mask in product((0, 1), repeat=3):
+                L = sum(x * m for x, m in zip(xs, mask))
+                coeff += (-1) ** (3 - sum(mask)) * tr(L @ L @ L)
+            close(coeff, 3 * power[-1][g - 1])
+    close(power, [power[0]] * 3)
+
+
 if __name__ == "__main__":
     for j, check in enumerate(tests, 1):
         check()

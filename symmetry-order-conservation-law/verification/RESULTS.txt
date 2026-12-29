@@ -1,0 +1,29 @@
+experiments.py
+01  PASS  exact_budget_instance
+02  PASS  finite_reconstruction
+03  PASS  all_layers_and_kernel
+04  PASS  analytic_signal
+05  PASS  clock_records_and_labels
+06  PASS  complete_spectrum
+07  PASS  static_sector_and_nonselective_error
+08  PASS  proper_reductions
+09  PASS  diagonal_rotation
+10  PASS  twirl_and_corner_zeros
+11  PASS  jordan_and_common_hamiltonian
+12  PASS  biased_comparisons_and_parity
+13  PASS  two_slope_scales
+14  PASS  common_delay_tensor_bound
+15  PASS  dissipative_calibration
+16  PASS  unbiased_bound_and_commutator_gap
+17  PASS  six_axis_linear_readouts
+18  PASS  real_pair_kernel_compression
+19  PASS  four_level_isospectral_plane
+20  PASS  finite_jet_and_words
+PASS  20 checks
+
+exact.py
+PASS  circular rotation, stationary center, elliptic polynomial
+PASS  elliptic signal, time in radians: s_2''(0) = 1/2
+PASS  Example 7, every single-system coordinate
+PASS  correlated pair: s_5''(0) = -45/17179869184
+PASS  trace and input-type controls
