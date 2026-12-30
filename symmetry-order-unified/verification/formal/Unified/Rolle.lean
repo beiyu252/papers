@@ -66,22 +66,24 @@ theorem step_deriv (P Q : ℝ[X]) (x : ℝ) (h : 0 < Q.derivative.eval x) :
   field_simp
   ring
 
-/-- A polynomial of degree < |s| cannot have all the sampled logarithmic
-derivative coincidences against a positive-coefficient denominator. -/
-theorem wr_zero {n : ℕ} (s : Finset ℝ) (hc : s.card = n)
+/-- Version used in the paper. A nonzero polynomial of degree below n
+cannot have n distinct positive Wronskian zeros against a polynomial
+with nonnegative coefficients and a positive coefficient of order at least n. -/
+theorem wr_zero_above {n k : ℕ} (s : Finset ℝ) (hc : s.card = n)
     (pos : ∀ x ∈ s, 0 < x) (P Q : ℝ[X])
     (deg : ∀ j, n ≤ j → P.coeff j = 0)
-    (hq : ∀ j, 0 ≤ Q.coeff j) (top : 0 < Q.coeff (n+1))
+    (hq : ∀ j, 0 ≤ Q.coeff j) (hk : n ≤ k) (top : 0 < Q.coeff k)
     (hz : ∀ x ∈ s, wr P Q x = 0) : P = 0 := by
-  induction n generalizing s P Q with
+  induction n generalizing s P Q k with
   | zero =>
     ext j
     rw [deg j (Nat.zero_le _), coeff_zero]
   | succ n ih =>
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
     have ne := card_pos.mp (show 0 < s.card by omega)
     have dn (j : ℕ) : 0 ≤ Q.derivative.coeff j := by
       rw [coeff_derivative]; exact mul_nonneg (hq _) (by positivity)
-    have dt : 0 < Q.derivative.coeff (n+1) := by
+    have dt : 0 < Q.derivative.coeff k := by
       rw [coeff_derivative]; exact mul_pos top (by positivity)
     have dp (x : ℝ) (hx : 0 < x) := positive_eval dn dt hx
     let f := fun y => P.derivative.eval y / Q.derivative.eval y * Q.eval y - P.eval y
@@ -91,7 +93,7 @@ theorem wr_zero {n : ℕ} (s : Finset ℝ) (hc : s.card = n)
       exact sub_eq_zero.mp (hz x hx)
     obtain ⟨r,hr,rp,rz⟩ := between ne pos hf (fun x hx => step_deriv P Q x (dp x hx))
     have hder : P.derivative = 0 := by
-      apply ih r (by omega) rp _ Q.derivative _ dn dt
+      apply ih r (by omega) rp _ Q.derivative _ dn (by omega) dt
       · intro x hx
         exact (div_eq_zero_iff.mp ((mul_eq_zero.mp (rz x hx)).resolve_right
           (positive_eval hq top (rp x hx)).ne')).resolve_right (pow_ne_zero _ (dp x (rp x hx)).ne')
@@ -104,5 +106,13 @@ theorem wr_zero {n : ℕ} (s : Finset ℝ) (hc : s.card = n)
     have pe := eq_C_of_derivative_eq_zero hder
     rw [pe, eval_C] at ze
     exact pe.trans (by rw [ze, map_zero])
+
+/-- The specialization used for the monic polynomial with one factor per eigenvalue. -/
+theorem wr_zero {n : ℕ} (s : Finset ℝ) (hc : s.card = n)
+    (pos : ∀ x ∈ s, 0 < x) (P Q : ℝ[X])
+    (deg : ∀ j, n ≤ j → P.coeff j = 0)
+    (hq : ∀ j, 0 ≤ Q.coeff j) (top : 0 < Q.coeff (n+1))
+    (hz : ∀ x ∈ s, wr P Q x = 0) : P = 0 :=
+  wr_zero_above s hc pos P Q deg hq (Nat.le_succ n) top hz
 
 end Unified.Sampling

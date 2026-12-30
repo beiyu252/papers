@@ -88,4 +88,39 @@ for(const spectrum of [sample,p,q,x,y,[1,0],[.5,.5],[1],[.1,.2,.3,.4]]) {
   for(let j=0;j<=n;j++) acc+=(j===0||j===n?1:j%2===1?4:2)*density(spectrum,j/n);
   near(acc/(3*n*Math.LN2),Math.log2(spectrum.length)-entropy(spectrum),1e-10);
 }
-console.log("PASS  two figures, exact integer comparisons, sample reconstruction and numerical integrals");
+// Independent regression checks for the endpoints and analytic identities.
+// Use c = exp(2s) for (32). The transformed integrand is smooth at s=0.
+const scale = (v,c) => v.reduce((t,x)=>t+x*x/(1+c*x*x),0);
+const gain = (v,t) => {
+  const a=1/v.length;
+  return v.reduce((sum,x)=>sum+t*(1-t)*(x-a)**2/(t*x+(1-t)*a),0);
+};
+for(const v of [sample,p,q,x,y,[1,0],[.5,.5],[1],[.1,.2,.3,.4],[0,0,0,1]]) {
+  const d=v.length, a=1/d, uniform=Array(d).fill(a);
+  near(density(v,0),d*v.reduce((s,t)=>s+t*t,0)-1);
+  near(density(v,1),v.filter(t=>t===0).length/d);
+  for(const r of [...Array.from({length:d-1},(_,i)=>(i+1)/d),1]) {
+    const mixed=v.map(x=>r*x+(1-r)*a);
+    near(gain(mixed,.5),r/(2-r)*gain(v,r/2));
+    if(r===1) continue;
+    near(gain(v,r),r*density(v,r));
+    const chi=v.reduce((s,x,i)=>s+(x-mixed[i])**2/mixed[i],0);
+    near(chi,(1-r)*density(v,r));
+    const second=v.reduce((s,x,i)=>s+(x-a)**2/mixed[i],0)/Math.LN2;
+    near(gain(v,r),r*(1-r)*Math.LN2*second);
+  }
+  const N=16000,L=40,h=2*L/N;
+  let val=0;
+  for(let i=0;i<=N;i++) {
+    const s=i*h-L, c=Math.exp(2*s);
+    val+=(i===0||i===N?1:i%2===1?4:2)*(4*s*Math.exp(s))*(scale(v,c)-scale(uniform,c));
+  }
+  near(-val*h/(6*Math.PI*Math.LN2),Math.log2(d)-entropy(v),1e-10);
+}
+near(scale([.5,.5],1),2/5);
+near(scale([.5,.5],0)/2,1/4);
+const crossing = Math.acos(2/Math.sqrt(7))/Math.PI;
+near(symGain(crossing),1/6);
+assert(orderBits(crossing)>.5);
+near(density(y,1),1/3);
+console.log("PASS  two figures, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals");

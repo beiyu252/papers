@@ -34,7 +34,7 @@ module SymmetryOrder.Prediction.Spectrum   declarations 29
 module Unified.Bridge   declarations 12
 module Unified.Measurement   declarations 10
 module Unified.Twirl   declarations 32
-module Unified.Rolle   declarations 9
+module Unified.Rolle   declarations 12
 module Unified.Polynomial   declarations 23
 module Unified.Sampling   declarations 16
 module Unified.Law   declarations 14
@@ -77,8 +77,21 @@ module Unified.Probes   declarations 2
 module Unified.Master   declarations 4
 module Unified.Mixture   declarations 8
 module Unified.Family   declarations 14
+module Unified.Support   declarations 10
+module Unified.Quadratic   declarations 10
+module Unified.RelativeEntropy   declarations 21
+module Unified.OneInput   declarations 12
+module Unified.Correspondence   declarations 10
+module Unified.MinimumOverlap   declarations 11
 shared Unified.atom.eq_1   same statement and proof
 module Unified.Examples   declarations 20
+module Unified.Reconstruction   declarations 21
+module Unified.Qubit   declarations 39
+module Unified.Endpoints   declarations 21
+module Unified.ScaleSplit   declarations 10
+module Unified.Contrast   declarations 3
+module Unified.ExactExamples   declarations 5
+module Unified.Paper   declarations 16
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -98,6 +111,53 @@ checked SymmetryOrderLaw.minimum_layer
 checked SymmetryOrderLaw.all_layers
 checked SymmetryOrderLaw.pairs_from_minimum
 checked SymmetryOrderLaw.law_from_histories
+checked SymmetryOrderLaw.HistoryData.convex
+checked SymmetryOrderLaw.HistoryData.flow
+checked SymmetryOrderLaw.solution_eq_linearFlow
+checked SymmetryOrderLaw.full_rank_dense
+checked SymmetryOrderLaw.low_trials_of_eigenvalues
+checked SymmetryOrderLaw.closure_trials
+checked SymmetryOrderLaw.beats_of_dense
+checked SymmetryOrderLaw.beat_on_face
+checked SymmetryOrderLaw.raised_ray
+checked SymmetryOrderLaw.raised_score
+checked SymmetryOrderLaw.lift_layer
+checked SymmetryOrderLaw.branch_rate_zero
+checked SymmetryOrderLaw.power_rate
+checked SymmetryOrderLaw.spectral_mixture
+checked SymmetryOrderLaw.block_expansion
+checked SymmetryOrderLaw.cross_entropy_identity
+checked SymmetryOrderLaw.trace_moment
+checked SymmetryOrderLaw.interpolate_on
+checked SymmetryOrderLaw.same_multiplicity
+checked SymmetryOrderLaw.interpolate_zero
+checked SymmetryOrderLaw.compact_closure_of_states
+checked SymmetryOrderLaw.recover_face
+checked SymmetryOrderLaw.block_weight
+checked SymmetryOrderLaw.binary_pair
+checked SymmetryOrderLaw.branch_test_of_pair
+checked SymmetryOrderLaw.pairs_suffice
+checked SymmetryOrderLaw.linear_graph
+checked SymmetryOrderLaw.toHS_reading
+checked SymmetryOrder.Kraus.representation
+checked SymmetryOrder.Kraus.align
+checked SymmetryOrder.Kraus.spectral
+checked SymmetryOrder.Kraus.spectrum_diagonal
+checked SymmetryOrder.Kraus.transition_doubly
+checked SymmetryOrder.Kraus.spectrum_map
+checked SymmetryOrder.Kraus.three_probe
+checked SymmetryOrder.Kraus.normalized_three_probe
+checked SymmetryOrder.Kraus.mixed_spectrum
+checked SymmetryOrder.Kraus.plus_state
+checked SymmetryOrder.Prediction.Trial.range
+checked SymmetryOrder.Prediction.Trial.residual_gain
+checked SymmetryOrder.Prediction.Trial.best_residual
+checked SymmetryOrderLaw.raised_flat
+checked SymmetryOrderLaw.closure_complete
+checked SymmetryOrderLaw.level_mean
+checked SymmetryOrderLaw.powers_of_multiplicity
+checked SymmetryOrderLaw.binary_complement
+checked SymmetryOrder.Kraus.detector_spectrum
 checked Unified.standardized
 checked Unified.loss_expand
 checked Unified.loss_nonnegative
@@ -124,6 +184,14 @@ checked Unified.entropy_white
 checked Unified.states_convex
 checked Unified.compact_average
 checked Unified.compact_conservation
+checked Unified.Qubit.identical_total
+checked Unified.Qubit.orthogonal_total
+checked Unified.point_information
+checked Unified.gain_zero_iff
+checked Unified.total_as_experiment
+checked Unified.total_as_bits
+checked Unified.family_total_iff
+checked Unified.drift_iff_every_total
 checked Unified.rolle_anchored
 checked Unified.along_continuous
 checked Unified.dilute_positive
@@ -132,9 +200,20 @@ checked Unified.slope_entropy
 checked Unified.curvature_entropy
 checked Unified.gain_curvature
 checked Unified.slope_zero
+checked Unified.density_continuous
+checked Unified.density_at_zero
+checked Unified.density_at_one
+checked Unified.chi_square_identity
+checked Unified.purity_zero_scale
+checked Unified.uniform_scale
 checked Unified.entropy_samples
 checked Unified.equal_prior_samples
 checked Unified.diluted_equivalence
+checked Unified.Examples.common_third
+checked Unified.Examples.integer_checks
+checked Unified.Examples.diagonal_state
+checked Unified.Examples.diagonal_readouts
+checked Unified.Examples.matrix_separations
 checked Unified.Examples.valid
 checked Unified.Examples.same_bits_different_gain
 checked Unified.Examples.same_gain_different_bits
@@ -186,11 +265,21 @@ checked Unified.complete_square
 checked Unified.diagonal_bound
 checked Unified.experiment_le
 checked Unified.measurement_optimum
+checked Unified.bottom_le
+checked Unified.nonscalar_iff
+checked Unified.minimum_iff
+checked Unified.minimum_glb
+checked Unified.block_power_rate
+checked Unified.conservation_from_overlap
 checked Unified.blend_state
 checked Unified.blend_spectrum
 checked Unified.spectrum_deficit
 checked Unified.mixed_readouts
 checked Unified.mixed_tests
+checked Unified.atom_hasDerivAt
+checked Unified.transfer_remainder
+checked Unified.transition_equality
+checked Unified.unital_spectrum
 checked Unified.white_state
 checked Unified.white_reading
 checked Unified.trial_value
@@ -198,6 +287,20 @@ checked Unified.trial_total
 checked Unified.trial_half
 checked Unified.trial_parts
 checked Unified.operational_integrals
+checked Unified.Paper.D1
+checked Unified.Paper.D2
+checked Unified.Paper.D3
+checked Unified.Paper.T1
+checked Unified.Paper.T2
+checked Unified.Paper.T3
+checked Unified.Paper.T4
+checked Unified.Paper.T5
+checked Unified.Paper.T6
+checked Unified.Paper.T7
+checked Unified.Paper.T8
+checked Unified.Paper.T9
+checked Unified.Paper.T10
+checked Unified.Paper.T11
 checked Unified.Sampling.poly_insert
 checked Unified.Sampling.coeffs
 checked Unified.Sampling.coeff_nonneg
@@ -207,6 +310,46 @@ checked Unified.Sampling.roots_card
 checked Unified.Sampling.enough_shifts
 checked Unified.unchanged_iff_entropy
 checked Unified.entropy_criterion
+checked Unified.label_formulas
+checked Unified.constant_risk
+checked Unified.state_trace
+checked Unified.hermitian_pair_real
+checked Unified.risk_by_levels
+checked Unified.square_diagonal
+checked Unified.experiment_gap
+checked Unified.unique_experiment_optimum
+checked Unified.unique_value_optimum
+checked Unified.Qubit.pure_spectrum
+checked Unified.Qubit.dephased_spectrum
+checked Unified.Qubit.average
+checked Unified.Qubit.read_pure
+checked Unified.Qubit.population_gain
+checked Unified.Qubit.population_bits
+checked Unified.Qubit.binary_entropy_floor
+checked Unified.Qubit.distinct_crossings
+checked Unified.Qubit.rotation_coordinates
+checked Unified.Qubit.pure_state
+checked Unified.Qubit.dephased_state
+checked Unified.Qubit.rotation_gain
+checked Unified.Qubit.rotation_entropy
+checked Unified.gain_resolvent
+checked Unified.observedR_eq
+checked Unified.polynomial_fits
+checked Unified.unique_reconstruction
+checked Unified.cubic_equation_iff
+checked Unified.cubic_solution
+checked Unified.cubic_data
+checked Unified.cubic_recovery
+checked Unified.supportLog_hermitian
+checked Unified.relative_infinite_iff
+checked Unified.cross_trace
+checked Unified.relative_finite
+checked Unified.relative_twirl
+checked Unified.white_eigenvalues
+checked Unified.white_support
+checked Unified.relative_uniform
+checked Unified.information_relative
+checked Unified.compact_relative
 checked Unified.best_increment
 checked Unified.minimax_order
 checked Unified.gain_nonneg
@@ -215,6 +358,7 @@ checked Unified.components_nonnegative
 checked Unified.Sampling.between
 checked Unified.Sampling.positive_eval
 checked Unified.Sampling.step_deriv
+checked Unified.Sampling.wr_zero_above
 checked Unified.Sampling.wr_zero
 checked Unified.shift_pos
 checked Unified.shift_inj
@@ -234,11 +378,22 @@ checked Unified.scale_prior_identity
 checked Unified.scale_resolvent
 checked Unified.scale_test
 checked Unified.scales_iff_priors
+checked Unified.Qubit.pure_projection
+checked Unified.Qubit.projection_scale
+checked Unified.Qubit.scale_mean
+checked Unified.Qubit.scale_symmetry
+checked Unified.Qubit.scale_counterexample
 checked Unified.slope_le
 checked Unified.remainder
 checked Unified.strict_gain
 checked Unified.strict_bits
 checked Unified.majorization_iff
+checked Unified.spectral_reading
+checked Unified.spectral_diagonal
+checked Unified.zero_block_weight
+checked Unified.zero_block_fixes_kernel
+checked Unified.zero_block_sqrt
+checked Unified.supported_of_moments
 checked Unified.diagonal_read
 checked Unified.diagonal_value
 checked Unified.rot_prod
@@ -254,4 +409,4 @@ checked Unified.Average.read
 checked Unified.Average.same_value
 checked Unified.restricted_optimum
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 78   kernel declarations 1550   roots 173
+PASS   modules 91   kernel declarations 1742   roots 315

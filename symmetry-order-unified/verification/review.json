@@ -1,0 +1,2685 @@
+{
+  "edition": "1.1",
+  "baseline": "09a3ef140704608257896d3db63350aab4475c88",
+  "entries": [
+    {
+      "id": "D1",
+      "section": "2",
+      "page": 4,
+      "target": "def-1",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.D1",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L28",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.squareLoss",
+          "kind": "def",
+          "source": "verification/formal/Unified/Binary.lean#L30",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.pairValue",
+          "kind": "def",
+          "source": "verification/formal/Unified/Binary.lean#L49",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.binaryTrial",
+          "kind": "def",
+          "source": "verification/formal/Unified/Binary.lean#L61",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.pair_risk",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L53",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.binary_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L84",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.constant_risk",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.risk_by_levels",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L47",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "section": "3",
+      "page": 6,
+      "target": "def-2",
+      "status": "same",
+      "sources": [
+        {
+          "name": "Unified.Paper.D2",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L38",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.invariantScores",
+          "kind": "def",
+          "source": "verification/formal/Unified/Operational.lean#L49",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.increments",
+          "kind": "def",
+          "source": "verification/formal/Unified/Residual.lean#L13",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.residuals",
+          "kind": "def",
+          "source": "verification/formal/Unified/Residual.lean#L16",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.best_increment",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Residual.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Prediction.Trial.residual_gain",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Prediction/Risk.lean#L65",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "section": "4",
+      "page": 8,
+      "target": "def-3",
+      "status": "scope",
+      "sources": [
+        {
+          "name": "Unified.Paper.D3",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L49",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.readPrior",
+          "kind": "def",
+          "source": "verification/formal/Unified/Information.lean#L12",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.information",
+          "kind": "def",
+          "source": "verification/formal/Unified/Information.lean#L34",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.totalInfo",
+          "kind": "def",
+          "source": "verification/formal/Unified/Information.lean#L39",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.information_integrable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L79",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "section": "2.1",
+      "page": 5,
+      "target": "thm-1",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.T1",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L55",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.measurement_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Measurement.lean#L60",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.experiment_gap",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L80",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unique_value_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L131",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.gain_zero_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L30",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "section": "3",
+      "page": 6,
+      "target": "thm-2",
+      "status": "same",
+      "sources": [
+        {
+          "name": "Unified.Paper.T2",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L81",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.compact_average",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Compact.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.haar_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L68",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.haar_minimax",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L82",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.haar_nonnegative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L112",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.trial_parts",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Operational.lean#L83",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "section": "4",
+      "page": 8,
+      "target": "thm-3",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.T3",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L96",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.point_information",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.prediction_case",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L42",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropy_case",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L61",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.compact_relative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L122",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "section": "5",
+      "page": 11,
+      "target": "thm-4",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.T4",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L116",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.finite_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Sampling.lean#L55",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.universal_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Master.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.wr_zero_above",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L72",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unique_reconstruction",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L70",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "section": "6",
+      "page": 13,
+      "target": "thm-5",
+      "status": "scope",
+      "sources": [
+        {
+          "name": "Unified.Paper.T5",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L133",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropy_samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropySamples.lean#L11",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.equal_prior_samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropySamples.lean#L52",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.mixed_tests",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Mixture.lean#L72",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "section": "6.1",
+      "page": 14,
+      "target": "thm-6",
+      "status": "revise",
+      "sources": [
+        {
+          "name": "Unified.Paper.T6",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L147",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.sampling_grid",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L15",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.convex_family_equivalence",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L88",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.family_total_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L74",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "section": "7",
+      "page": 15,
+      "target": "thm-7",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.T7",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L159",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.minimum_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L49",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.minimum_glb",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.law_from_full_rank",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/FullRank.lean#L69",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.conservation_from_overlap",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L84",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.HistoryData",
+          "kind": "structure",
+          "source": "verification/formal/SymmetryOrderLaw/Mixing.lean#L96",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "section": "8",
+      "page": 18,
+      "target": "thm-8",
+      "status": "revise",
+      "sources": [
+        {
+          "name": "Unified.Paper.T8",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L179",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.purity_zero_scale",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L51",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Scales.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scales_iff_priors",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Scales.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.wr_zero_above",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L72",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "section": "8.1",
+      "page": 19,
+      "target": "thm-9",
+      "status": "scope",
+      "sources": [
+        {
+          "name": "Unified.Paper.T9",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L197",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_transform",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L118",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_prior_identity",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L146",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.scale_counterexample",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L89",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "section": "9",
+      "page": 20,
+      "target": "thm-10",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Paper.T10",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L208",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.transition_equality",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L50",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.majorization_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Strict.lean#L72",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unital_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L86",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.CPTP",
+          "kind": "def",
+          "source": "verification/formal/SymmetryOrder/Quantum/Choi.lean#L23",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "section": "9.1",
+      "page": 21,
+      "target": "thm-11",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "Unified.Paper.T11",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Paper.lean#L224",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.representation",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Choi.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Prediction.MatrixStates.criterion",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Prediction/ThreeStates.lean#L28",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropy_criterion",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Probes.lean#L30",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.three_iff",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Exact.lean#L109",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.three_tests",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Master.lean#L86",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.detector_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Exact.lean#L75",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "section": "front",
+      "page": 1,
+      "target": "eq-u1",
+      "status": "same",
+      "tex": "\\log_2 d-S_{\\mathrm{vN}}(\\rho)=\\frac{1}{\\ln 2}\\int_0^1\\frac{G_t(\\rho)}{t}\\,dt.",
+      "typst": "$ log_2 d - S_(\"vN\") \\( rho \\) = frac(1, ln 2) integral_0^1 frac(G_t \\( rho \\), t) thin dif t . $",
+      "sources": [
+        {
+          "name": "Unified.prior_integral",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Law.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.bits_deficit",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Bridge.lean#L16",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "section": "2",
+      "page": 4,
+      "target": "eq-1",
+      "status": "extend",
+      "tex": "z_+=\\sqrt{\\frac{1-t}{t}},\\qquad z_-=-\\sqrt{\\frac{t}{1-t}}.",
+      "typst": "#numbered(\"1\", [$ z_(+) = sqrt(frac(1 - t, t)) \\, #h(1.4em) z_(-) = - sqrt(frac(t, 1 - t)) . $]) <eq-1>",
+      "sources": [
+        {
+          "name": "Unified.label_formulas",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L10",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.standardized",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L14",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.constant_risk",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L26",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "section": "2",
+      "page": 4,
+      "target": "eq-u2",
+      "status": "extend",
+      "tex": "L(X,z;Y)=\\sum_j(z-y_j)^2\\operatorname{Tr}(XP_j)=\\operatorname{Tr}[X(zI-Y)^2].",
+      "typst": "$ L \\( X \\, z \\; Y \\) = sum_j \\( z - y_j \\)^2 \"Tr\" \\( X P_j \\) = \"Tr\" \\[ X \\( z I - Y \\)^2 \\] . $",
+      "sources": [
+        {
+          "name": "Unified.risk_by_levels",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.loss_nonnegative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L40",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.state_trace",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L34",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.hermitian_pair_real",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L38",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "section": "2",
+      "page": 4,
+      "target": "eq-2",
+      "status": "same",
+      "tex": "J_t(\\rho,\\eta;Y)=2\\sqrt{t(1-t)}\\operatorname{Tr}[(\\rho-\\eta)Y]-\\operatorname{Tr}(M_tY^2).",
+      "typst": "#numbered(\"2\", [$ J_t \\( rho \\, eta \\; Y \\) = 2 sqrt(t \\( 1 - t \\)) \"Tr\" \\[ \\( rho - eta \\) Y \\] - \"Tr\" \\( M_t Y^2 \\) . $]) <eq-2>",
+      "sources": [
+        {
+          "name": "Unified.loss_expand",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.pair_risk",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L53",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.binary_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L84",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Prediction.Trial.range",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Prediction/Risk.lean#L57",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "section": "2.1",
+      "page": 5,
+      "target": "eq-3",
+      "status": "compose",
+      "tex": "G_t(\\rho)=\\sum_{i=1}^d\\frac{t(1-t)(p_i-a)^2}{t p_i+(1-t)a}.",
+      "typst": "#numbered(\"3\", [$ G_t \\( rho \\) = sum_(i = 1)^d frac(t \\( 1 - t \\) \\( p_i - a \\)^2, t p_i + \\( 1 - t \\) a) . $]) <eq-3>",
+      "sources": [
+        {
+          "name": "Unified.mix_pos",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.measurement_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Measurement.lean#L60",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.value_bound",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Twirl.lean#L82",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.value_witness",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Twirl.lean#L94",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "section": "2.1",
+      "page": 5,
+      "target": "eq-u3",
+      "status": "extend",
+      "tex": "J_t(\\rho,Y)=2\\sum_i b_i Y_{ii}-\\sum_i m_i\\sum_j|Y_{ij}|^2.",
+      "typst": "$ J_t \\( rho \\, Y \\) = 2 sum_i b_i Y_(i i) - sum_i m_i sum_j \\| Y_(i j) \\|^2 . $",
+      "sources": [
+        {
+          "name": "Unified.diagonal_value",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Twirl.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.square_diagonal",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L66",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.value_rot",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Twirl.lean#L51",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "section": "2.1",
+      "page": 5,
+      "target": "eq-4",
+      "status": "revise",
+      "tex": "\\sum_i\\frac{b_i^2}{m_i}-J_t(\\rho,Y)=\\sum_i m_i\\left(Y_{ii}-\\frac{b_i}{m_i}\\right)^2+\\sum_i m_i\\sum_{j\\ne i}|Y_{ij}|^2.",
+      "typst": "#numbered(\"4\", [$ sum_i b_i^2 / m_i - J_t \\( rho \\, Y \\) = sum_i m_i (Y_(i i) - b_i / m_i)^2 + sum_i m_i sum_(j eq.not i) \\| Y_(i j) \\|^2 . $]) <eq-4>",
+      "sources": [
+        {
+          "name": "Unified.experiment_gap",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L80",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unique_experiment_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L91",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unique_value_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Quadratic.lean#L131",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "section": "2.1",
+      "page": 5,
+      "target": "eq-5",
+      "status": "same",
+      "tex": "G_{1/2}(\\rho)=\\frac12\\sum_i\\frac{(p_i-a)^2}{p_i+a}.",
+      "typst": "#numbered(\"5\", [$ G_(1 \\/ 2) \\( rho \\) = 1 / 2 sum_i frac(\\( p_i - a \\)^2, p_i + a) . $]) <eq-5>",
+      "sources": [
+        {
+          "name": "Unified.half_atom",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Bridge.lean#L38",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.first_paper",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Bridge.lean#L58",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.trial_half",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Operational.lean#L57",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "section": "3",
+      "page": 6,
+      "target": "eq-6",
+      "status": "same",
+      "tex": "\\sigma=\\int_K U_g\\rho U_g^\\dagger\\,d\\mu(g),\\qquad V=\\{C=C^\\dagger:\\ CU_g=U_g C\\ \\forall g\\}.",
+      "typst": "#numbered(\"6\", [$ sigma = integral_K U_g rho U_g^dagger thin dif mu \\( g \\) \\, #h(1.4em) V = { C = C^dagger : med C U_g = U_g C med forall g } . $]) <eq-6>",
+      "sources": [
+        {
+          "name": "Unified.normalizedHaar",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/Compact.lean#L36",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.compactTwirl",
+          "kind": "def",
+          "source": "verification/formal/Unified/Compact.lean#L43",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.invariantScores",
+          "kind": "def",
+          "source": "verification/formal/Unified/Operational.lean#L49",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.compact_average",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Compact.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.WeakAverage.invariant",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L27",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "section": "3",
+      "page": 6,
+      "target": "eq-u4",
+      "status": "same",
+      "tex": "\\operatorname{Tr}(\\rho C^j)=\\operatorname{Tr}(\\sigma C^j),\\qquad j=1,2.",
+      "typst": "$ \"Tr\" \\( rho C^j \\) = \"Tr\" \\( sigma C^j \\) \\, #h(1.4em) j = 1 \\, 2 . $",
+      "sources": [
+        {
+          "name": "Unified.WeakAverage.pair",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L46",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.WeakAverage.same_value",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L54",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "section": "3",
+      "page": 6,
+      "target": "eq-7",
+      "status": "compose",
+      "tex": "S_t=\\max_{C\\in V} J_t(\\rho,C),\\qquad O_t=\\min_{C\\in V}\\max_{Y=Y^\\dagger}\\left[J_t(\\rho,C+Y)-J_t(\\rho,C)\\right].",
+      "typst": "#numbered(\"7\", [$ S_t = max_(C in V) J_t \\( rho \\, C \\) \\, #h(1.4em) O_t = min_(C in V) max_(Y = Y^dagger) [J_t \\( rho \\, C + Y \\) - J_t \\( rho \\, C \\)] . $]) <eq-7>",
+      "sources": [
+        {
+          "name": "Unified.best_increment",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Residual.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.haar_optimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L68",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.haar_minimax",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L82",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.trial_parts",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Operational.lean#L83",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "section": "3.1",
+      "page": 7,
+      "target": "eq-u5",
+      "status": "extend",
+      "tex": "|\\psi_\\theta\\rangle=\\cos(\\theta/2)|0\\rangle+\\sin(\\theta/2)|1\\rangle,\\qquad 0\\le\\theta\\le\\pi.",
+      "typst": "$ \\| psi_theta chevron.r = cos \\( theta \\/ 2 \\) \\| 0 chevron.r + sin \\( theta \\/ 2 \\) \\| 1 chevron.r \\, #h(1.4em) 0 lt.eq theta lt.eq pi . $",
+      "sources": [
+        {
+          "name": "Unified.Qubit.rotation_coordinates",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L181",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.pure_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.dephased_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L52",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.average",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L61",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "section": "3.1",
+      "page": 7,
+      "target": "eq-8",
+      "status": "extend",
+      "tex": "S_{1/2}=\\frac{z^2}{4-z^2},\\qquad O_{1/2}=\\frac13-S_{1/2}.",
+      "typst": "#numbered(\"8\", [$ S_(1 \\/ 2) = frac(z^2, 4 - z^2) \\, #h(1.4em) O_(1 \\/ 2) = 1 / 3 - S_(1 \\/ 2) . $]) <eq-8>",
+      "sources": [
+        {
+          "name": "Unified.Qubit.rotation_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L196",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.rotation_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L215",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.distinct_crossings",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Qubit.lean#L167",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "section": "4",
+      "page": 8,
+      "target": "eq-9",
+      "status": "scope",
+      "tex": "\\mathcal I_\\nu(\\rho,U)=\\left(\\int_{(0,1)}\\frac{S_t}{t}\\,d\\nu(t),\\quad\\int_{(0,1)}\\frac{O_t}{t}\\,d\\nu(t)\\right).",
+      "typst": "#numbered(\"9\", [$ cal(I)_nu \\( rho \\, U \\) = (integral_(\\( 0 \\, 1 \\)) S_t / t thin dif nu \\( t \\) \\, quad integral_(\\( 0 \\, 1 \\)) O_t / t thin dif nu \\( t \\)) . $]) <eq-9>",
+      "sources": [
+        {
+          "name": "Unified.readPrior",
+          "kind": "def",
+          "source": "verification/formal/Unified/Information.lean#L12",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.information",
+          "kind": "def",
+          "source": "verification/formal/Unified/Information.lean#L34",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.pointPrior",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/Information.lean#L15",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.entropyPrior",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/Information.lean#L16",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.information_nonnegative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L49",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "section": "4",
+      "page": 8,
+      "target": "eq-10",
+      "status": "same",
+      "tex": "C_\\nu(\\rho,U)=\\int_{(0,1)}\\frac{G_t(\\rho)}{t}\\,d\\nu(t).",
+      "typst": "#numbered(\"10\", [$ C_nu \\( rho \\, U \\) = integral_(\\( 0 \\, 1 \\)) frac(G_t \\( rho \\), t) thin dif nu \\( t \\) . $]) <eq-10>",
+      "sources": [
+        {
+          "name": "Unified.information_integrable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L79",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.information_total",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L95",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.trial_total",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Operational.lean#L38",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "section": "4",
+      "page": 8,
+      "target": "eq-11",
+      "status": "extend",
+      "tex": "\\mathcal I_{dt/\\ln 2}(\\rho,U)=\\big(D_2(\\sigma\\Vert u),D_2(\\rho\\Vert\\sigma)\\big).",
+      "typst": "#numbered(\"11\", [$ cal(I)_(d t \\/ ln 2) \\( rho \\, U \\) = \\( D_2 \\( sigma parallel u \\) \\, D_2 \\( rho parallel sigma \\) \\) . $]) <eq-11>",
+      "sources": [
+        {
+          "name": "Unified.entropy_case",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L61",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.relativeBits",
+          "kind": "def",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L29",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.relative_infinite_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L36",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.compact_relative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L122",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "section": "4.1",
+      "page": 9,
+      "target": "eq-12",
+      "status": "scope",
+      "tex": "K(a,x,t)=\\frac{(1-t)(x-a)^2}{a+t(x-a)}.",
+      "typst": "#numbered(\"12\", [$ K \\( a \\, x \\, t \\) = frac(\\( 1 - t \\) \\( x - a \\)^2, a + t \\( x - a \\)) . $]) <eq-12>",
+      "sources": [
+        {
+          "name": "Unified.kernel",
+          "kind": "def",
+          "source": "verification/formal/Unified/Integral.lean#L19",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.kernel_eq",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.density_eq",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L87",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.density_continuous",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L11",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "section": "4.1",
+      "page": 9,
+      "target": "eq-u6",
+      "status": "same",
+      "tex": "K(a,x,t)=\\frac{d}{dt}\\left[x\\ln(a+t(x-a))-t(x-a)\\right].",
+      "typst": "$ K \\( a \\, x \\, t \\) = frac(d, d t) [x ln \\( a + t \\( x - a \\) \\) - t \\( x - a \\)] . $",
+      "sources": [
+        {
+          "name": "Unified.denom_pos",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L38",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.integrate_atom",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L55",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "section": "4.1",
+      "page": 9,
+      "target": "eq-13",
+      "status": "same",
+      "tex": "\\int_0^1 K(a,x,t)\\,dt=x\\ln x-x\\ln a-(x-a).",
+      "typst": "#numbered(\"13\", [$ integral_0^1 K \\( a \\, x \\, t \\) thin dif t = x ln x - x ln a - \\( x - a \\) . $]) <eq-13>",
+      "sources": [
+        {
+          "name": "Unified.kernel_continuous",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L46",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.integrate_atom",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L55",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "section": "4.1",
+      "page": 9,
+      "target": "eq-14",
+      "status": "extend",
+      "tex": "E(\\rho):=\\log_2 d-S_{\\mathrm{vN}}(\\rho)=\\frac{1}{\\ln 2}\\int_0^1\\frac{G_t(\\rho)}{t}\\,dt.",
+      "typst": "#numbered(\"14\", [$ E \\( rho \\) := log_2 d - S_(\"vN\") \\( rho \\) = frac(1, ln 2) integral_0^1 frac(G_t \\( rho \\), t) thin dif t . $]) <eq-14>",
+      "sources": [
+        {
+          "name": "Unified.integrate_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Integral.lean#L97",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.prior_integral",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Law.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.bits_deficit",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Bridge.lean#L16",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.chi_square_identity",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L39",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "section": "4.2",
+      "page": 10,
+      "target": "eq-15",
+      "status": "same",
+      "tex": "\\operatorname{Tr}(\\rho\\sigma^n)=\\operatorname{Tr}(\\sigma^{n+1}).",
+      "typst": "#numbered(\"15\", [$ \"Tr\" \\( rho sigma^n \\) = \"Tr\" \\( sigma^(n + 1) \\) . $]) <eq-15>",
+      "sources": [
+        {
+          "name": "Unified.WeakAverage.matching",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Haar.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.averaging_identity",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Twirl.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.spectral_reading",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Support.lean#L24",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.MomentMatch",
+          "kind": "def",
+          "source": "verification/formal/SymmetryOrderLaw/Twirl.lean#L21",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "U7",
+      "section": "4.2",
+      "page": 10,
+      "target": "eq-u7",
+      "status": "extend",
+      "tex": "0=\\operatorname{Tr}(\\sigma P_0)=\\operatorname{Tr}(\\rho P_0)=\\operatorname{Tr}\\big[(P_0\\sqrt{\\rho})^\\dagger(P_0\\sqrt{\\rho})\\big].",
+      "typst": "$ 0 = \"Tr\" \\( sigma P_0 \\) = \"Tr\" \\( rho P_0 \\) = \"Tr\" \\[ \\( P_0 sqrt(rho) \\)^dagger \\( P_0 sqrt(rho) \\) \\] . $",
+      "sources": [
+        {
+          "name": "Unified.zero_block_weight",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Support.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.zero_block_sqrt",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Support.lean#L82",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.zero_block_fixes_kernel",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Support.lean#L53",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.supported_of_moments",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Support.lean#L97",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "section": "4.2",
+      "page": 10,
+      "target": "eq-16",
+      "status": "extend",
+      "tex": "D_2(\\sigma\\Vert u)=E(\\sigma),\\qquad D_2(\\rho\\Vert\\sigma)=E(\\rho)-E(\\sigma).",
+      "typst": "#numbered(\"16\", [$ D_2 \\( sigma parallel u \\) = E \\( sigma \\) \\, #h(1.4em) D_2 \\( rho parallel sigma \\) = E \\( rho \\) - E \\( sigma \\) . $]) <eq-16>",
+      "sources": [
+        {
+          "name": "Unified.supportLog",
+          "kind": "def",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L14",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.cross_trace",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L41",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.relative_finite",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L48",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.relative_uniform",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L90",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.relative_twirl",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L59",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U8",
+      "section": "4.2",
+      "page": 10,
+      "target": "eq-u8",
+      "status": "compose",
+      "tex": "D_2(\\sigma\\Vert u)=\\frac{1}{\\ln 2}\\int_0^1\\frac{S_t}{t}\\,dt,\\qquad D_2(\\rho\\Vert\\sigma)=\\frac{1}{\\ln 2}\\int_0^1\\frac{O_t}{t}\\,dt.",
+      "typst": "$ D_2 \\( sigma parallel u \\) = frac(1, ln 2) integral_0^1 S_t / t thin dif t \\, #h(1.4em) D_2 \\( rho parallel sigma \\) = frac(1, ln 2) integral_0^1 O_t / t thin dif t . $",
+      "sources": [
+        {
+          "name": "Unified.read_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Information.lean#L24",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.operational_integrals",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Operational.lean#L103",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.information_relative",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RelativeEntropy.lean#L110",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "section": "5",
+      "page": 11,
+      "target": "eq-17",
+      "status": "extend",
+      "tex": "G_t(p)=(1-t)\\left(-1-dz+(z+a)^2\\frac{P'(z)}{P(z)}\\right).",
+      "typst": "#numbered(\"17\", [$ G_t \\( p \\) = \\( 1 - t \\) (- 1 - d z + \\( z + a \\)^2 frac(P' \\( z \\), P \\( z \\))) . $]) <eq-17>",
+      "sources": [
+        {
+          "name": "Unified.shift_inj",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Sampling.lean#L14",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.gain_resolvent",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L13",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.observedR_eq",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L39",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "section": "5",
+      "page": 11,
+      "target": "eq-18",
+      "status": "extend",
+      "tex": "W=Q\\frac{H'}{Q'}-H,\\qquad W'=\\frac{Q}{(Q')^2}(H''Q'-H'Q'').",
+      "typst": "#numbered(\"18\", [$ W = Q H' / Q' - H \\, #h(1.4em) W' = frac(Q, \\( Q' \\)^2) \\( H'' Q' - H' Q'' \\) . $]) <eq-18>",
+      "sources": [
+        {
+          "name": "Unified.Sampling.step_deriv",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L58",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.between",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L13",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.wr_zero_above",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L72",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.wr_zero",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Rolle.lean#L111",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U9",
+      "section": "5.1",
+      "page": 12,
+      "target": "eq-u9",
+      "status": "extend",
+      "tex": "P(z)=z^d+z^{d-1}+\\sum_{j=2}^d e_j z^{d-j}.",
+      "typst": "$ P \\( z \\) = z^d + z^(d - 1) + sum_(j = 2)^d e_j z^(d - j) . $",
+      "sources": [
+        {
+          "name": "Unified.Sampling.coeffs",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Polynomial.lean#L18",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Fits",
+          "kind": "def",
+          "source": "verification/formal/Unified/Reconstruction.lean#L54",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.polynomial_fits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L59",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unique_reconstruction",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L70",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U10",
+      "section": "5.1",
+      "page": 12,
+      "target": "eq-u10",
+      "status": "extend",
+      "tex": "(z_1,R_1)=\\left(\\frac23,\\frac{107}{35}\\right),\\qquad (z_2,R_2)=\\left(\\frac16,\\frac{13}{2}\\right).",
+      "typst": "$ \\( z_1 \\, R_1 \\) = (2 / 3 \\, 107 / 35) \\, #h(1.4em) \\( z_2 \\, R_2 \\) = (1 / 6 \\, 13 / 2) . $",
+      "sources": [
+        {
+          "name": "Unified.observedR",
+          "kind": "def",
+          "source": "verification/formal/Unified/Reconstruction.lean#L34",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.cubic_data",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L127",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "section": "5.1",
+      "page": 12,
+      "target": "eq-19",
+      "status": "extend",
+      "tex": "(zR-1)e_2+R e_3=3z^2+2z-R(z^3+z^2).",
+      "typst": "#numbered(\"19\", [$ \\( z R - 1 \\) e_2 + R e_3 = 3 z^2 + 2 z - R \\( z^3 + z^2 \\) . $]) <eq-19>",
+      "sources": [
+        {
+          "name": "Unified.cubic_equation_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L109",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.cubic_solution",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L115",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U11",
+      "section": "5.1",
+      "page": 12,
+      "target": "eq-u11",
+      "status": "extend",
+      "tex": "P(z)=\\left(z+\\frac12\\right)\\left(z+\\frac13\\right)\\left(z+\\frac16\\right).",
+      "typst": "$ P \\( z \\) = (z + 1 / 2) (z + 1 / 3) (z + 1 / 6) . $",
+      "sources": [
+        {
+          "name": "Unified.cubic_data",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L127",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.cubic_recovery",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Reconstruction.lean#L137",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "section": "6",
+      "page": 13,
+      "target": "eq-20",
+      "status": "same",
+      "tex": "\\rho_r=r\\rho+(1-r)u,\\qquad m_i(r)=a+r\\Delta_i,\\qquad B_p(r)=E(\\rho_r).",
+      "typst": "#numbered(\"20\", [$ rho_r = r rho + \\( 1 - r \\) u \\, #h(1.4em) m_i \\( r \\) = a + r Delta_i \\, #h(1.4em) B_p \\( r \\) = E \\( rho_r \\) . $]) <eq-20>",
+      "sources": [
+        {
+          "name": "Unified.blend",
+          "kind": "def",
+          "source": "verification/formal/Unified/Mixture.lean#L15",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.blend_state",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Mixture.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.blend_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Mixture.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.mixed_readouts",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Mixture.lean#L64",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U12",
+      "section": "6",
+      "page": 13,
+      "target": "eq-u12",
+      "status": "scope",
+      "tex": "(\\ln 2) B'_p(r)=\\sum_i\\Delta_i(\\ln m_i(r)+1).",
+      "typst": "$ \\( ln 2 \\) B'_p \\( r \\) = sum_i Delta_i \\( ln m_i \\( r \\) + 1 \\) . $",
+      "sources": [
+        {
+          "name": "Unified.dilute_positive",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L61",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.slope_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L73",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.slope_zero",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L105",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "section": "6",
+      "page": 13,
+      "target": "eq-21",
+      "status": "scope",
+      "tex": "(\\ln 2) B''_p(r)=\\sum_i\\frac{\\Delta_i^2}{m_i(r)},\\qquad G_r(\\rho)=r(1-r)(\\ln 2)B''_p(r).",
+      "typst": "#numbered(\"21\", [$ \\( ln 2 \\) B''_p \\( r \\) = sum_i frac(Delta_i^2, m_i \\( r \\)) \\, #h(1.4em) G_r \\( rho \\) = r \\( 1 - r \\) \\( ln 2 \\) B''_p \\( r \\) . $]) <eq-21>",
+      "sources": [
+        {
+          "name": "Unified.curvature_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L85",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.gain_curvature",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L97",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.rolle_anchored",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Dilution.lean#L12",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropy_samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropySamples.lean#L11",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "section": "6",
+      "page": 13,
+      "target": "eq-22",
+      "status": "same",
+      "tex": "G_{1/2}(\\rho_r)=\\frac{r}{2-r}\\,G_{r/2}(\\rho).",
+      "typst": "#numbered(\"22\", [$ G_(1 \\/ 2) \\( rho_r \\) = frac(r, 2 - r) thin G_(r \\/ 2) \\( rho \\) . $]) <eq-22>",
+      "sources": [
+        {
+          "name": "Unified.dilution",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Law.lean#L30",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.equal_prior_samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropySamples.lean#L52",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "section": "6.1",
+      "page": 14,
+      "target": "eq-23",
+      "status": "revise",
+      "tex": "T(r\\rho(s_1)+(1-r)u)=T(r\\rho(s_2)+(1-r)u).",
+      "typst": "#numbered(\"23\", [$ T \\( r rho \\( s_1 \\) + \\( 1 - r \\) u \\) = T \\( r rho \\( s_2 \\) + \\( 1 - r \\) u \\) . $]) <eq-23>",
+      "sources": [
+        {
+          "name": "Unified.white_path",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L69",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.sampling_grid",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L15",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.convex_family_equivalence",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L88",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.family_total_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L74",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "section": "7",
+      "page": 15,
+      "target": "eq-24",
+      "status": "extend",
+      "tex": "\\operatorname{Tr}(AW)\\le\\lambda_{\\min}(A)+\\varepsilon.",
+      "typst": "#numbered(\"24\", [$ \"Tr\" \\( A W \\) lt.eq lambda_(\"min\") \\( A \\) + epsilon . $]) <eq-24>",
+      "sources": [
+        {
+          "name": "Unified.bottomValue",
+          "kind": "def",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L14",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.MinimumOverlap",
+          "kind": "def",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L45",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.bottom_le",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.nonscalar_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.minimum_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L49",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.minimum_glb",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.MinimumApprox",
+          "kind": "def",
+          "source": "verification/formal/SymmetryOrderLaw/FullRank.lean#L22",
+          "namedTheorem": false
+        },
+        {
+          "name": "SymmetryOrderLaw.level_mean",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Density.lean#L133",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "section": "7",
+      "page": 15,
+      "target": "eq-25",
+      "status": "extend",
+      "tex": "C_\\nu(\\rho(s_1),U)=C_\\nu(\\rho(s_2),U).",
+      "typst": "#numbered(\"25\", [$ C_nu \\( rho \\( s_1 \\) \\, U \\) = C_nu \\( rho \\( s_2 \\) \\, U \\) . $]) <eq-25>",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.law_from_full_rank",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/FullRank.lean#L69",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.master_conservation",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Master.lean#L64",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.conservation_from_overlap",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L84",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "section": "7.1",
+      "page": 16,
+      "target": "eq-26",
+      "status": "compose",
+      "tex": "\\exists W\\in K_0,\\qquad \\langle B,W-Y\\rangle\\le0.",
+      "typst": "#numbered(\"26\", [$ exists W in K_0 \\, #h(1.4em) chevron.l B \\, W - Y chevron.r lt.eq 0 . $]) <eq-26>",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.full_rank_dense",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/FullRank.lean#L27",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.low_trials_of_eigenvalues",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/FullRank.lean#L45",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.closure_trials",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Approximation.lean#L28",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.beats_of_dense",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Minimum.lean#L97",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.recover_face",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Density.lean#L144",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "section": "7.2",
+      "page": 17,
+      "target": "eq-27",
+      "status": "same",
+      "tex": "A'=A+\\sum_{b<\\lambda}(\\lambda+1-b)P_b.",
+      "typst": "#numbered(\"27\", [$ A' = A + sum_(b < lambda) \\( lambda + 1 - b \\) P_b . $]) <eq-27>",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.raised_ray",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Lowest.lean#L41",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.raised_score",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Lowest.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.lift_layer",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Lowest.lean#L117",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.all_layers",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Lowest.lean#L142",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "section": "7.2",
+      "page": 17,
+      "target": "eq-28",
+      "status": "revise",
+      "tex": "\\operatorname{Tr}(P_\\lambda(s_0)\\dot\\rho(s_0))=0\\quad\\forall s_0\\in\\mathbb R,\\ \\forall\\lambda\\in\\operatorname{spec}\\rho(s_0).",
+      "typst": "#numbered(\"28\", [$ \"Tr\" \\( P_lambda \\( s_0 \\) dot(rho) \\( s_0 \\) \\) = 0 quad forall s_0 in bb(R) \\, med forall lambda in \"spec\" rho \\( s_0 \\) . $]) <eq-28>",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.binary_pair",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L89",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.pairs_from_minimum",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L106",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.branch_test_of_pair",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Mechanism.lean#L40",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.branch_rate_zero",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Branches.lean#L41",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.drift_iff_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L91",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.DriftFree",
+          "kind": "def",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L88",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "section": "7.2",
+      "page": 17,
+      "target": "eq-29",
+      "status": "extend",
+      "tex": "\\frac{d}{ds}\\operatorname{Tr}(\\rho^k)=k\\sum_\\lambda\\lambda^{k-1}\\operatorname{Tr}(P_\\lambda\\dot\\rho).",
+      "typst": "#numbered(\"29\", [$ frac(d, d s) \"Tr\" \\( rho^k \\) = k sum_lambda lambda^(k - 1) \"Tr\" \\( P_lambda dot(rho) \\) . $]) <eq-29>",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.power_rate",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.block_expansion",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Spectral.lean#L84",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.block_power_rate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/MinimumOverlap.lean#L76",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.interpolate_zero",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L40",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.same_multiplicity",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Moments.lean#L58",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.powers_of_multiplicity",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L64",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "section": "8",
+      "page": 18,
+      "target": "eq-30",
+      "status": "extend",
+      "tex": "F_c(p)=\\sum_{i=1}^d\\frac{p_i^2}{1+c p_i^2},\\qquad F_0(p)=\\operatorname{Tr}(\\rho^2).",
+      "typst": "#numbered(\"30\", [$ F_c \\( p \\) = sum_(i = 1)^d frac(p_i^2, 1 + c p_i^2) \\, #h(1.4em) F_0 \\( p \\) = \"Tr\" \\( rho^2 \\) . $]) <eq-30>",
+      "sources": [
+        {
+          "name": "Unified.purity_zero_scale",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L51",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.trace_moment",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Spectral.lean#L89",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Scales.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Probe.score",
+          "kind": "def",
+          "source": "verification/formal/SymmetryOrder/Core.lean#L498",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "section": "8",
+      "page": 18,
+      "target": "eq-31",
+      "status": "same",
+      "tex": "\\frac{1}{p_i^2+c^{-1}}=c-c^2\\frac{p_i^2}{1+c p_i^2}.",
+      "typst": "#numbered(\"31\", [$ frac(1, p_i^2 + c^(- 1)) = c - c^2 frac(p_i^2, 1 + c p_i^2) . $]) <eq-31>",
+      "sources": [
+        {
+          "name": "Unified.scale_resolvent",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Scales.lean#L9",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Sampling.log_deriv",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Polynomial.lean#L58",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Scales.lean#L21",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "section": "8.1",
+      "page": 19,
+      "target": "eq-32",
+      "status": "same",
+      "tex": "E(\\rho)=-\\frac{1}{2\\pi\\ln 2}\\int_0^\\infty\\frac{\\ln c}{\\sqrt c}\\big[F_c(\\rho)-F_c(u)\\big]\\,dc.",
+      "typst": "#numbered(\"32\", [$ E \\( rho \\) = - frac(1, 2 pi ln 2) integral_0^oo frac(ln c, sqrt(c)) \\[ F_c \\( rho \\) - F_c \\( u \\) \\] thin dif c . $]) <eq-32>",
+      "sources": [
+        {
+          "name": "Unified.scaleKernel",
+          "kind": "def",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L115",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.scale_transform",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L118",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_prior_identity",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L146",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "section": "8.1",
+      "page": 19,
+      "target": "eq-33",
+      "status": "same",
+      "tex": "\\int_0^\\infty\\frac{x^2\\ln v}{1+v^2 x^2}\\,dv=x\\int_0^\\infty\\frac{\\ln y-\\ln x}{1+y^2}\\,dy=-\\frac{\\pi}{2}x\\ln x.",
+      "typst": "#numbered(\"33\", [$ integral_0^oo frac(x^2 ln v, 1 + v^2 x^2) thin dif v = x integral_0^oo frac(ln y - ln x, 1 + y^2) thin dif y = - pi / 2 x ln x . $]) <eq-33>",
+      "sources": [
+        {
+          "name": "Unified.inverse_moment",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L12",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.logMoment_integrable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.logMoment_zero",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L46",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_atom_integral",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L55",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "U13",
+      "section": "8.1",
+      "page": 19,
+      "target": "eq-u13",
+      "status": "compose",
+      "tex": "\\int_0^\\infty \\ln v\\,[F_{v^2}(\\rho)-F_{v^2}(u)]\\,dv=-\\frac{\\pi}{2}(\\ln 2)E(\\rho).",
+      "typst": "$ integral_0^oo ln v thin \\[ F_(v^2) \\( rho \\) - F_(v^2) \\( u \\) \\] thin dif v = - pi / 2 \\( ln 2 \\) E \\( rho \\) . $",
+      "sources": [
+        {
+          "name": "Unified.scale_log_sum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L84",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.scale_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleIntegral.lean#L96",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.uniform_scale",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L57",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "section": "9",
+      "page": 20,
+      "target": "eq-34",
+      "status": "extend",
+      "tex": "G_t(q)=G_t(p)\\ \\Longleftrightarrow\\ E(q)=E(p)\\ \\Longleftrightarrow\\ q\\sim p.",
+      "typst": "#numbered(\"34\", [$ G_t \\( q \\) = G_t \\( p \\) med arrow.l.r.double med E \\( q \\) = E \\( p \\) med arrow.l.r.double med q tilde.op p . $]) <eq-34>",
+      "sources": [
+        {
+          "name": "SymmetryOrder.Kraus.representation",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Choi.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.spectrum_map",
+          "kind": "lemma",
+          "source": "verification/formal/SymmetryOrder/Core.lean#L691",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.transition_doubly",
+          "kind": "lemma",
+          "source": "verification/formal/SymmetryOrder/Core.lean#L656",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unital_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L86",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "section": "9",
+      "page": 20,
+      "target": "eq-35",
+      "status": "extend",
+      "tex": "g(x)-g(y)-g'(y)(x-y)=\\frac{t(1-t)a^2(x-y)^2}{m(x)m(y)^2}.",
+      "typst": "#numbered(\"35\", [$ g \\( x \\) - g \\( y \\) - g' \\( y \\) \\( x - y \\) = frac(t \\( 1 - t \\) a^2 \\( x - y \\)^2, m \\( x \\) m \\( y \\)^2) . $]) <eq-35>",
+      "sources": [
+        {
+          "name": "Unified.atom_hasDerivAt",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L11",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.remainder",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Strict.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.transfer_remainder",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.transition_equality",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L50",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "section": "9.1",
+      "page": 21,
+      "target": "eq-36",
+      "status": "compose",
+      "tex": "u,\\qquad D=\\operatorname{diag}(p),\\qquad |+\\rangle\\langle+|,\\quad |+\\rangle=d^{-1/2}\\sum_j|j\\rangle.",
+      "typst": "#numbered(\"36\", [$ u \\, #h(1.4em) D = \"diag\" \\( p \\) \\, #h(1.4em) \\| + chevron.r chevron.l + \\| \\, quad \\| + chevron.r = d^(- 1 \\/ 2) sum_j \\| j chevron.r . $]) <eq-36>",
+      "sources": [
+        {
+          "name": "SymmetryOrder.Kraus.mixed_spectrum",
+          "kind": "lemma",
+          "source": "verification/formal/SymmetryOrder/Quantum/Spectral.lean#L100",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.spectrum_diagonal",
+          "kind": "lemma",
+          "source": "verification/formal/SymmetryOrder/Quantum/Spectral.lean#L97",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.plus_state",
+          "kind": "lemma",
+          "source": "verification/formal/SymmetryOrder/Quantum/Spectral.lean#L113",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropyProbes",
+          "kind": "def",
+          "source": "verification/formal/Unified/Channels.lean#L18",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.three_tests",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Master.lean#L86",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "section": "10",
+      "page": 22,
+      "target": "eq-37",
+      "status": "extend",
+      "tex": "E(p)=E(q)=\\frac13,\\qquad G_{1/2}(p)=\\frac19,\\qquad G_{1/2}(q)=\\frac{13}{105}.",
+      "typst": "#numbered(\"37\", [$ E \\( p \\) = E \\( q \\) = 1 / 3 \\, #h(1.4em) G_(1 \\/ 2) \\( p \\) = 1 / 9 \\, #h(1.4em) G_(1 \\/ 2) \\( q \\) = 13 / 105 . $]) <eq-37>",
+      "sources": [
+        {
+          "name": "Unified.Examples.integer_checks",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.common_third",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L11",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.same_bits_different_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Examples.lean#L23",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.matrix_separations",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L40",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "section": "10",
+      "page": 22,
+      "target": "eq-38",
+      "status": "extend",
+      "tex": "G_{1/2}(x)=G_{1/2}(y)=\\frac15,\\qquad E(y)<E(x).",
+      "typst": "#numbered(\"38\", [$ G_(1 \\/ 2) \\( x \\) = G_(1 \\/ 2) \\( y \\) = 1 / 5 \\, #h(1.4em) E \\( y \\) < E \\( x \\) . $]) <eq-38>",
+      "sources": [
+        {
+          "name": "Unified.Examples.integer_checks",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L26",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.same_gain_different_bits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Examples.lean#L48",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.matrix_separations",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L40",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "section": "2",
+      "page": 4,
+      "target": "sec-2",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "Unified.pair_rotate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L92",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.pair_conservation",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L97",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Prediction.Trial.decompose",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Prediction/Risk.lean#L113",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "section": "4.1",
+      "page": 9,
+      "target": "sec-4-1",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.density_continuous",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L11",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.density_at_zero",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L16",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.density_at_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L33",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "section": "6.1",
+      "page": 14,
+      "target": "sec-6-1",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "Unified.gain_zero_iff",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L30",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.bits_zero_uniform",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Channels.lean#L39",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.white_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L61",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.total_as_experiment",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.total_as_bits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L69",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "section": "7.1",
+      "page": 16,
+      "target": "sec-7-1",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.HistoryData.convex",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Mixing.lean#L107",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.linear_graph",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Mixing.lean#L62",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.HistoryData.generator",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Mixing.lean#L113",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.solution_eq_linearFlow",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Histories.lean#L46",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.HistoryData.flow",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Histories.lean#L56",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.compact_closure_of_states",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/StateSpace.lean#L56",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.closure_complete",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Approximation.lean#L52",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "section": "7.1",
+      "page": 16,
+      "target": "sec-7-1",
+      "status": "revise",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.beat_on_face",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Minimum.lean#L46",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.minimum_layer",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Minimum.lean#L77",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.recover_face",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Density.lean#L144",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.raised_flat",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Lowest.lean#L100",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "section": "7.2",
+      "page": 17,
+      "target": "sec-7-2",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.spectral_mixture",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L45",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.binary_pair",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L89",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.pairs_from_minimum",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L106",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.branch_rate_zero",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Branches.lean#L41",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrderLaw.binary_complement",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Recovery.lean#L50",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "section": "7.2",
+      "page": 17,
+      "target": "sec-7-2",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "SymmetryOrderLaw.drift_iff_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrderLaw/Equivalence.lean#L91",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.drift_iff_samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Law.lean#L79",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.drift_iff_every_total",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Correspondence.lean#L98",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "section": "8.1",
+      "page": 19,
+      "target": "sec-8-1",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Qubit.scaleImage",
+          "kind": "def",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L16",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.Qubit.projection_scale",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.scale_mean",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L65",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.scale_symmetry",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L75",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.scale_counterexample",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScaleSplit.lean#L89",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "section": "9",
+      "page": 20,
+      "target": "sec-9",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "SymmetryOrder.Kraus.align",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Spectral.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.transition_equality",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L50",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.strict_gain",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Strict.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.strict_bits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Strict.lean#L59",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.unital_spectrum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L86",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "section": "9.1",
+      "page": 21,
+      "target": "sec-9-1",
+      "status": "revise",
+      "sources": [
+        {
+          "name": "Unified.entropy_white",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Channels.lean#L82",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.transition_equality",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/OneInput.lean#L50",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.normalized_three_probe",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Core.lean#L262",
+          "namedTheorem": true
+        },
+        {
+          "name": "SymmetryOrder.Kraus.three_iff",
+          "kind": "theorem",
+          "source": "verification/formal/SymmetryOrder/Quantum/Exact.lean#L109",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.entropy_criterion",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Probes.lean#L30",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "section": "10",
+      "page": 22,
+      "target": "sec-10",
+      "status": "compose",
+      "sources": [
+        {
+          "name": "Unified.Examples.diagonal_state",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L29",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Examples.diagonal_readouts",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ExactExamples.lean#L34",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.density_at_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Endpoints.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.mixed_tests",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Mixture.lean#L72",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "section": "12",
+      "page": 24,
+      "target": "sec-12",
+      "status": "extend",
+      "sources": [
+        {
+          "name": "Unified.Qubit.identical_total",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Contrast.lean#L10",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Qubit.orthogonal_total",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Contrast.lean#L23",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.pair_conservation",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Binary.lean#L97",
+          "namedTheorem": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,16 @@
-import Unified.Family
-import Unified.Examples
+import Unified.Paper
 
 /-!
 # Unified symmetry and order information
 
-* Unified.information, prediction_case, entropy_case: one measure-indexed
-  pair recovers the two original pairs component by component.
+* Unified.Paper.D1–D3, T1–T11: a direct checklist in manuscript order.
+* Unified.experiment_gap and unique_value_optimum: exact variational identity.
+* Unified.point_information, compact_relative: the two experimental
+  components and ordinary quantum relative entropies with explicit support.
 * Unified.all_formulas: the prior integral and the scale integral.
-* Unified.master_conservation: conservation for every locally finite prior
-  from actual histories and a compact group representation.
-* Unified.universal_iff, mixed_tests: two-snapshot spectral criteria.
-* Unified.convex_family_equivalence: the two scalar laws have identical
-  force on a convex family of histories visiting the uniform state.
-* Unified.three_tests: equivalent predictions, scales and entropy probes.
-* Unified.Examples: two exact three-dimensional separations.
+* Unified.conservation_from_overlap: complete histories and actual preparations.
+* Unified.universal_iff, mixed_tests, unique_reconstruction: finite tests.
+* Unified.family_total_iff, drift_iff_every_total: family and path converses.
+* Unified.unital_spectrum, three_tests: one or three channel inputs.
+* Unified.Qubit, Unified.cubic_recovery, Unified.Examples: exact worked cases.
 -/
