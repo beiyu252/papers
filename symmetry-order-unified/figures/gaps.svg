@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img">
+<title>Signed positive-part gaps on the common spectral grids in equations (37) and (38).</title>
+<rect width="1280" height="400" fill="white"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="96.00" y="39.00" fill="#122f46" font-size="28" text-anchor="start" font-weight="700">A    D (p, q)</text>
+<text x="604.00" y="39.00" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">threshold</text>
+<line x1="98.00" y1="325.59" x2="604.00" y2="325.59" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="87.00" y="333.59" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">−1/9</text>
+<line x1="98.00" y1="258.68" x2="604.00" y2="258.68" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="87.00" y="266.68" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">0</text>
+<line x1="98.00" y1="158.32" x2="604.00" y2="158.32" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="87.00" y="166.32" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">1/6</text>
+<line x1="98.00" y1="91.40" x2="604.00" y2="91.40" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="87.00" y="99.40" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">5/18</text>
+<line x1="98.00" y1="72.00" x2="98.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="98.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">0</text>
+<line x1="224.50" y1="72.00" x2="224.50" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="224.50" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1/4</text>
+<line x1="351.00" y1="72.00" x2="351.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="351.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1/2</text>
+<line x1="477.50" y1="72.00" x2="477.50" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="477.50" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">3/4</text>
+<line x1="604.00" y1="72.00" x2="604.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="604.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1</text>
+<line x1="98.00" y1="72.00" x2="98.00" y2="346.00" stroke="#425d70" stroke-width="2" />
+<line x1="98.00" y1="258.68" x2="604.00" y2="258.68" stroke="#425d70" stroke-width="2.2" />
+<polygon points="98.00,258.68 98.00,258.68 126.11,258.68 126.11,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="98.00" y1="258.68" x2="126.11" y2="258.68" stroke="#00766c" stroke-width="5" />
+<polygon points="126.11,258.68 126.11,258.68 182.33,325.59 182.33,258.68" fill="#b64b20" fill-opacity="0.10"/>
+<line x1="126.11" y1="258.68" x2="182.33" y2="325.59" stroke="#b64b20" stroke-width="5" />
+<polygon points="182.33,258.68 182.33,325.59 238.56,258.68 238.56,258.68" fill="#b64b20" fill-opacity="0.10"/>
+<line x1="182.33" y1="325.59" x2="238.56" y2="258.68" stroke="#b64b20" stroke-width="5" />
+<polygon points="238.56,258.68 238.56,258.68 322.89,158.32 322.89,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="238.56" y1="258.68" x2="322.89" y2="158.32" stroke="#00766c" stroke-width="5" />
+<polygon points="322.89,258.68 322.89,158.32 351.00,158.32 351.00,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="322.89" y1="158.32" x2="351.00" y2="158.32" stroke="#00766c" stroke-width="5" />
+<polygon points="351.00,258.68 351.00,158.32 435.33,258.68 435.33,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="351.00" y1="158.32" x2="435.33" y2="258.68" stroke="#00766c" stroke-width="5" />
+<polygon points="435.33,258.68 435.33,258.68 604.00,258.68 604.00,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="435.33" y1="258.68" x2="604.00" y2="258.68" stroke="#00766c" stroke-width="5" />
+<circle cx="98.00" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="126.11" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="182.33" cy="325.59" r="6.5" fill="#b64b20" stroke="white" stroke-width="2.5"/>
+<circle cx="322.89" cy="158.32" r="6.5" fill="#00766c" stroke="white" stroke-width="2.5"/>
+<circle cx="351.00" cy="158.32" r="6.5" fill="#00766c" stroke="white" stroke-width="2.5"/>
+<circle cx="435.33" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="604.00" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<text x="736.00" y="39.00" fill="#122f46" font-size="28" text-anchor="start" font-weight="700">B    D (x, y)</text>
+<text x="1244.00" y="39.00" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">threshold</text>
+<line x1="738.00" y1="325.59" x2="1244.00" y2="325.59" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="727.00" y="333.59" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">−1/9</text>
+<line x1="738.00" y1="258.68" x2="1244.00" y2="258.68" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="727.00" y="266.68" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">0</text>
+<line x1="738.00" y1="158.32" x2="1244.00" y2="158.32" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="727.00" y="166.32" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">1/6</text>
+<line x1="738.00" y1="91.40" x2="1244.00" y2="91.40" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="727.00" y="99.40" fill="#425d70" font-size="23" text-anchor="end" font-weight="400">5/18</text>
+<line x1="738.00" y1="72.00" x2="738.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="738.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">0</text>
+<line x1="864.50" y1="72.00" x2="864.50" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="864.50" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1/4</text>
+<line x1="991.00" y1="72.00" x2="991.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="991.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1/2</text>
+<line x1="1117.50" y1="72.00" x2="1117.50" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="1117.50" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">3/4</text>
+<line x1="1244.00" y1="72.00" x2="1244.00" y2="346.00" stroke="#d3dfe2" stroke-width="1.5" />
+<text x="1244.00" y="380.00" fill="#425d70" font-size="23" text-anchor="middle" font-weight="400">1</text>
+<line x1="738.00" y1="72.00" x2="738.00" y2="346.00" stroke="#425d70" stroke-width="2" />
+<line x1="738.00" y1="258.68" x2="1244.00" y2="258.68" stroke="#425d70" stroke-width="2.2" />
+<polygon points="738.00,258.68 738.00,258.68 794.22,325.59 794.22,258.68" fill="#b64b20" fill-opacity="0.10"/>
+<line x1="738.00" y1="258.68" x2="794.22" y2="325.59" stroke="#b64b20" stroke-width="5" />
+<polygon points="794.22,258.68 794.22,325.59 850.44,258.68 850.44,258.68" fill="#b64b20" fill-opacity="0.10"/>
+<line x1="794.22" y1="325.59" x2="850.44" y2="258.68" stroke="#b64b20" stroke-width="5" />
+<polygon points="850.44,258.68 850.44,258.68 991.00,91.40 991.00,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="850.44" y1="258.68" x2="991.00" y2="91.40" stroke="#00766c" stroke-width="5" />
+<polygon points="991.00,258.68 991.00,91.40 1131.56,258.68 1131.56,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="991.00" y1="91.40" x2="1131.56" y2="258.68" stroke="#00766c" stroke-width="5" />
+<polygon points="1131.56,258.68 1131.56,258.68 1244.00,258.68 1244.00,258.68" fill="#00766c" fill-opacity="0.10"/>
+<line x1="1131.56" y1="258.68" x2="1244.00" y2="258.68" stroke="#00766c" stroke-width="5" />
+<circle cx="738.00" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="794.22" cy="325.59" r="6.5" fill="#b64b20" stroke="white" stroke-width="2.5"/>
+<circle cx="991.00" cy="91.40" r="6.5" fill="#00766c" stroke="white" stroke-width="2.5"/>
+<circle cx="1131.56" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="1244.00" cy="258.68" r="6.5" fill="#122f46" stroke="white" stroke-width="2.5"/>
+</g>
+</svg>

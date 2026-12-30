@@ -1,6 +1,6 @@
-/** Rebuild the two vector figures using Node.js 20+ without packages.
+/** Rebuild the four vector figures using Node.js 20+ without packages.
  *  Run with --check to compare the generated SVGs with the published ones.
- *  All abscissas are unit fractions. Axis endpoints are continuous limits. */
+ *  All plots are generated from the formulas. The plot markers for Figure 4 are numerical. */
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 const dir = new URL("../figures/",import.meta.url);
@@ -123,4 +123,99 @@ const crossing = Math.acos(2/Math.sqrt(7))/Math.PI;
 near(symGain(crossing),1/6);
 assert(orderBits(crossing)>.5);
 near(density(y,1),1/3);
-console.log("PASS  two figures, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals");
+// Figures 3 and 4. All curves are calculated from the spectra, never fitted.
+function line(x,y,u,v,c=grid,w=1.5,attr=""){
+  return '<line x1="'+fmt(x)+'" y1="'+fmt(y)+'" x2="'+fmt(u)+'" y2="'+fmt(v)+'" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>';
+}
+function label(s,x,y,c=muted,size=23,anchor="middle",w=400) {
+  return '<text x="'+fmt(x)+'" y="'+fmt(y)+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+s+'</text>';
+}
+function dot(x,y,c=teal,r=6.5) {
+  return '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="2.5"/>';
+}
+function axes(x0,title,unit,xmax,ymin,ymax,xTicks,yTicks) {
+  const l=x0+98,w=506,t=72,h=274, X=s=>l+w*s/xmax, Y=v=>t+h*(ymax-v)/(ymax-ymin);
+  let parts=[label(title,l-2,39,navy,28,"start",700),label(unit,l+w,39,muted,23,"end")];
+  for(const [val,txt] of yTicks) parts.push(line(l,Y(val),l+w,Y(val)),label(txt,l-11,Y(val)+8,muted,23,"end"));
+  for(const [val,txt] of xTicks) parts.push(line(X(val),t,X(val),t+h),label(txt,X(val),t+h+34));
+  parts.push(line(l,t,l,t+h,muted,2),line(l,Y(0),l+w,Y(0),muted,2.2));
+  return {l,w,t,h,X,Y,parts};
+}
+function emitPair(name,description,fn){
+  const s=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img">',
+  '<title>'+description+'</title>','<rect width="1280" height="400" fill="white"/>',
+  '<g font-family="Arial, DejaVu Sans, sans-serif">',fn(0),fn(1),'</g>','</svg>',''].join("\n");
+  const file=new URL(name+".svg",dir);
+  if(check)assert.equal(s,readFileSync(file,"utf8"),name);
+  else writeFileSync(file,s);
+}
+const hinge=(a,t)=>a.reduce((s,b)=>s+Math.max(b-t,0),0);
+const phiG=v=>(v-1/3)**2/(2*(v+1/3)),phiE=v=>v===0?0:v*Math.log(v);
+const part=(f,a,b)=>(f(b)-f(a))/(b-a);
+emitPair("gaps","Signed positive-part gaps on the common spectral grids in equations (37) and (38).",i=>{
+  const [a,b]=i?[x,y]:[p,q],knots=[...new Set([0,...a,...b,1])].sort((u,v)=>u-v);
+  const gap=t=>hinge(a,t)-hinge(b,t);
+  const {X,Y,parts}=axes(640*i,i?"B    D (x, y)":"A    D (p, q)","threshold",1,-.145,.31,
+     [[0,"0"],[.25,"1/4"],[.5,"1/2"],[.75,"3/4"],[1,"1"]],
+     [[-1/9,"−1/9"],[0,"0"],[1/6,"1/6"],[5/18,"5/18"]]);
+  const pts=knots.map(t=>[t,gap(t)]);
+  for(let j=1;j<pts.length;j++){
+    const [a,A]=pts[j-1],[b,B]=pts[j];let edges=[[a,A],[b,B]];
+    if(A*B < -1e-18)edges.splice(1,0,[a-(b-a)*A/(B-A),0]);
+    for(let k=1;k<edges.length;k++){
+      const [m,M]=edges[k-1],[n,N]=edges[k],col=M+N<-1e-10?amber:teal;
+      parts.push('<polygon points="'+[[X(m),Y(0)],[X(m),Y(M)],[X(n),Y(N)],[X(n),Y(0)]].map(p=>p.map(fmt).join(",")).join(" ")+'" fill="'+col+'" fill-opacity="0.10"/>',line(X(m),Y(M),X(n),Y(N),col,5));
+    }
+  }
+  for(const [t,k] of pts)parts.push(dot(X(t),Y(k),k< -1e-10?amber:(k>1e-10?teal:navy)));
+  for(const fun of [phiG,phiE]){
+    let delta=0;
+    for(let j=1;j<knots.length-1;j++){
+      const [a,v,b]=knots.slice(j-1,j+2),w=part(fun,v,b)-part(fun,a,v);
+      assert(w>0);delta+=w*gap(v);
+      if(i&&fun===phiG)near(w,[.9,.36,.09][j-1]);
+    }
+    const sum=a=>a.reduce((v,x)=>v+fun(x),0);
+    near(delta,sum(a)-sum(b));
+    if(!i&&fun===phiG)near(delta,-4/315);
+    if((!i&&fun===phiE)||(i&&fun===phiG))near(delta,0);
+  }
+  return parts.join("\n");
+});
+const arc=t=>{
+  const root=Math.sqrt(t*(27*t*t-66*t+35)/(27*t+4));
+  return [t,(1-t-root)/2,(1-t+root)/2];
+};
+const offsetE=t=>arc(t).reduce((v,k)=>v+(k===0?0:k*Math.log2(2*k)),0);
+const delta=2**(-21),mid=offsetE(delta)/2;
+assert(mid<0&&offsetE(1/9)>0);
+function bracket(l,h){
+  let f=x=>offsetE(x)-mid;
+  assert(f(l)*f(h)<0);
+  for(let i=0;i<70;i++){
+    const m=(l+h)/2;
+    if(f(l)*f(m)<=0) h=m;else l=m;
+  }
+  const v=(l+h)/2; near(f(v),0,1e-13);return v;
+}
+const hits=[bracket(0,delta),bracket(delta,1/9)];
+assert(hits[0]>0&&hits[0]<delta&&hits[1]>delta&&hits[1]<1/9);
+for(let i=0;i<=1024;i++) {
+  const t=i/(9*1024),p=arc(t);
+  near(p.reduce((s,x)=>s+x,0),1);
+  assert(p.every(x=>x>=t-1e-13));
+  near(gain(p,.5),.2);
+}
+emitPair("doublet","Entropy deficit difference in bits at gain 1/5, over the whole arc and magnified near zero.",i=>{
+  const {X,Y,parts,l,w}=i?
+    axes(640,"B    10⁶ ΔE   (bit)","x / δ",1,-8,0,[[0,"0"],[.25,"0.25"],[.5,"0.5"],[.75,"0.75"],[1,"1"]],[[-8,"−8"],[-6,"−6"],[-4,"−4"],[-2,"−2"],[0,"0"]]):
+    axes(0,"A    ΔE   (bit)","x",1/9,-.013,.015,[[0,"0"],[1/36,"1/36"],[1/18,"1/18"],[1/12,"1/12"],[1/9,"1/9"]],[[-.01,"−0.01"],[0,"0"],[.01,"0.01"]]);
+  const h=i?delta:1,n=i?1:1/9,c=i?1e6:1;
+  parts.push(line(l,Y(mid*c),l+w,Y(mid*c),amber,3,'stroke-dasharray="10 7"'));
+  const data=Array.from({length:321},(_,j)=>n*(j/320)**1.6);
+  parts.push('<polyline fill="none" stroke="'+teal+'" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round" points="'+data.map(t=>fmt(X(t))+","+fmt(Y(offsetE(t*h)*c))).join(" ")+'"/>');
+  const xx=X(hits[1-i]/h),yy=Y(mid*c);
+  parts.push(dot(xx,yy,amber,9),label(i?"x₁":"x₂",xx+(i?24:22),yy-20,amber,25,"start",700));
+  return parts.join("\n");
+});
+console.log("PASS  four figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals");

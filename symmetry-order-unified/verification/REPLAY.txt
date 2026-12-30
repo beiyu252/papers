@@ -92,6 +92,58 @@ module Unified.ScaleSplit   declarations 10
 module Unified.Contrast   declarations 3
 module Unified.ExactExamples   declarations 5
 module Unified.Paper   declarations 16
+module Unified.Comparison   declarations 29
+module Unified.Interpolation   declarations 51
+module Unified.Balance   declarations 31
+module Unified.LocalChart   declarations 35
+module Unified.Padding   declarations 20
+module Unified.AnalyticPaths   declarations 7
+module Unified.Threshold   declarations 18
+module Unified.Sharp   declarations 23
+module Unified.Continuity   declarations 7
+module Unified.Components   declarations 4
+module Unified.Greatest   declarations 11
+module Unified.LogEdge   declarations 2
+module Unified.Evaluation   declarations 11
+module Unified.Normalize   declarations 7
+module Unified.Poles   declarations 9
+module Unified.Sensors   declarations 70
+module Unified.Control   declarations 7
+module Unified.Labels   declarations 24
+module Unified.Encode   declarations 8
+module Unified.Selective   declarations 6
+module Unified.Realize   declarations 13
+module Unified.LowerBound   declarations 9
+module Unified.Cost   declarations 6
+module Unified.AnyList   declarations 8
+module Unified.FiniteOrder   declarations 15
+shared Unified.shift.eq_1   same statement and proof
+module Unified.Orbit   declarations 18
+module Unified.Autonomous   declarations 27
+module Unified.NearWhite   declarations 9
+module Unified.Connections   declarations 9
+module Unified.Adaptive   declarations 11
+shared Unified.blend.congr_simp   same statement and proof
+module Unified.LimitingPairs   declarations 9
+module Unified.Approximate   declarations 9
+module Unified.Rays   declarations 10
+module Unified.DenseFamily   declarations 13
+module Unified.Rotation   declarations 16
+module Unified.StrictExample   declarations 3
+module Unified.Exceptions   declarations 9
+shared Unified.shift.eq_1   same statement and proof
+module Unified.Arc   declarations 22
+module Unified.Dip   declarations 11
+module Unified.LogGap   declarations 2
+module Unified.Profile   declarations 6
+module Unified.StrictPolynomial   declarations 1
+module Unified.Between   declarations 4
+module Unified.TwoSpectra   declarations 18
+module Unified.HybridLaw   declarations 7
+module Unified.Both   declarations 4
+module Unified.Joint   declarations 9
+module Unified.HybridCost   declarations 5
+module Unified.PaperExtension   declarations 20
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -408,5 +460,273 @@ checked Unified.Average.matching
 checked Unified.Average.read
 checked Unified.Average.same_value
 checked Unified.restricted_optimum
+checked Unified.Orbit.herm
+checked Unified.Orbit.trace_one
+checked Unified.Orbit.shifted
+checked Unified.Orbit.pos_poly
+checked Unified.Orbit.state
+checked Unified.Orbit.resolvent
+checked Unified.Orbit.prediction
+checked Unified.Orbit.entropy_endpoints
+checked Unified.Orbit.circle
+checked Unified.Orbit.osc_expansion
+checked Unified.Orbit.generator_on
+checked Unified.Orbit.autonomous
+checked Unified.Orbit.periodic
+checked Unified.Orbit.osc_state
+checked Unified.Orbit.exact_failure
+checked Unified.Chart.nonsingular
+checked Unified.Chart.direct
+checked Unified.Chart.regular
+checked Unified.Chart.log_ratios
+checked Unified.Chart.derivative
+checked Unified.Chart.interior_law
+checked Unified.Chart.independent
+checked Unified.Chart.factor_pos
+checked Unified.Chart.positive
+checked Unified.Chart.pad_prob
+checked Unified.Chart.scale_kernel
+checked Unified.Chart.pad_density
+checked Unified.Chart.pad_read
+checked Unified.Chart.matrix_state
+checked Unified.Chart.matrix_positive
+checked Unified.Chart.matrix_reads
+checked Unified.Chart.matrix_affine
+checked Unified.Chart.matrix_analytic
+checked Unified.Chart.trace_bound
+checked Unified.Chart.trace_smooth
+checked Unified.Chart.trace_periodic
+checked Unified.Chart.analytic_paths
+checked Unified.values
+checked Unified.levels_prob
+checked Unified.same_values
+checked Unified.depolarize_one
+checked Unified.depolarize_mul
+checked Unified.family_spectra
+checked Unified.conserved_iff_pairs
+checked Unified.iso_conserves
+checked Unified.low_dimension
+checked Unified.all_measures
+checked Unified.singleton_conserved
+checked Unified.small_family
+checked Unified.low_implication
+checked Unified.analytic_counter
+checked Unified.full_hypotheses
+checked Unified.insert_constant
+checked Unified.white_regular
+checked Unified.separate_failures
+checked Unified.dimension_iff
+checked Unified.Cuts.exists_grid
+checked Unified.Cuts.chord
+checked Unified.Cuts.prefix_line
+checked Unified.Cuts.interpolation
+checked Unified.Cuts.interpolate_sum
+checked Unified.Cuts.difference
+checked Unified.Cuts.log_bend
+checked Unified.Cuts.gain_secant
+checked Unified.Cuts.gain_bend
+checked Unified.Cuts.cancel_iff
+checked Unified.Cuts.unsigned
+checked Unified.Cuts.common_grid
+checked Unified.Cuts.deltas
+checked Unified.Cuts.balances
+checked Unified.Cuts.all_cuts
+checked Unified.Cuts.ordered_test
+checked Unified.Cuts.translate
+checked Unified.Cuts.direction
+checked Unified.Cuts.family_witness
+checked Unified.Cuts.family_iff
+checked Unified.Cuts.family_both
+checked Unified.Cuts.by_members
+checked Unified.Cuts.every_subfamily
+checked Unified.Cuts.allowed_iff
+checked Unified.Cuts.allowed_refl
+checked Unified.Cuts.allowed_symm
+checked Unified.Cuts.jump_valid
+checked Unified.Cuts.jump_cases
+checked Unified.Cuts.jump_rel
+checked Unified.Cuts.jump_read
+checked Unified.Cuts.largest
+checked Unified.linked_value
+checked Unified.connected_tests
+checked Unified.spectral_sum
+checked Unified.scaled_cut
+checked Unified.dominates_reflect
+checked Unified.descending
+checked Unified.adaptive_complete
+checked Unified.one_step_adaptive
+checked Unified.one_step_iff
+checked Unified.original_implies
+checked Unified.stationary_iff
+checked Unified.Settings.log_obstruction
+checked Unified.Settings.coords
+checked Unified.Settings.replace_row
+checked Unified.Settings.initial_matrix
+checked Unified.Settings.small_nodes
+checked Unified.Settings.det_analytic
+checked Unified.Settings.sum_update
+checked Unified.Settings.analytic_update
+checked Unified.Settings.eval_update
+checked Unified.Settings.log_continuation
+checked Unified.Settings.probability_nodes
+checked Unified.Settings.inverse_powers
+checked Unified.Settings.tangent_analytic
+checked Unified.Settings.responses_analytic
+checked Unified.Settings.vector_analytic
+checked Unified.Settings.derivative
+checked Unified.Settings.curvature
+checked Unified.Settings.separating
+checked Unified.Settings.clearing_analytic
+checked Unified.Settings.clearing_positive
+checked Unified.Settings.boundary_analytic
+checked Unified.Settings.singular_split
+checked Unified.Settings.nonsingular_nodes
+checked Unified.Settings.record_regular
+checked Unified.Settings.record_derivative
+checked Unified.Settings.local_control
+checked Unified.Settings.prescribe
+checked Unified.Settings.half
+checked Unified.Settings.shift_nonneg
+checked Unified.Settings.shift_decreases
+checked Unified.Settings.offset_inj
+checked Unified.Settings.dilute_mass
+checked Unified.Settings.log_sample
+checked Unified.Settings.sample_iff
+checked Unified.Settings.first_exists
+checked Unified.Settings.axis_ne
+checked Unified.Settings.axis_inj
+checked Unified.Settings.make_plan
+checked Unified.Settings.extend_list
+checked Unified.Settings.selective
+checked Unified.Settings.diag_state
+checked Unified.Settings.diag_sample
+checked Unified.Settings.diag_regular
+checked Unified.Settings.fixed_iff
+checked Unified.Settings.selective_matrix
+checked Unified.Settings.fixed_one
+checked Unified.Settings.few_nonempty
+checked Unified.Settings.few_settings
+checked Unified.Settings.batch_iff
+checked Unified.Settings.iso_batch
+checked Unified.Settings.enough
+checked Unified.Settings.fixed_cost
+checked Unified.Settings.both_without_iso
+checked Unified.Limits.compact_snapshots
+checked Unified.Limits.spectral_cube
+checked Unified.Limits.closed_moments
+checked Unified.Limits.continuous_reading
+checked Unified.Limits.level_continuous
+checked Unified.Limits.visits_near
+checked Unified.Limits.level_at_white
+checked Unified.Limits.pair_equal
+checked Unified.Limits.simultaneous
+checked Unified.Limits.jumps_adaptive
+checked Unified.Limits.jumps_iso
+checked Unified.Limits.closure_equivalence
+checked Unified.Limits.near_equivalence
+checked Unified.Limits.join_continuous
+checked Unified.Limits.convex_implies
+checked Unified.Limits.local_suffices
+checked Unified.Limits.approximate
+checked Unified.Rays.interior
+checked Unified.Rays.dense
+checked Unified.Rays.forbidden
+checked Unified.Rays.contains
+checked Unified.Rays.blend_inj
+checked Unified.Rays.no_step
+checked Unified.Rays.not_convex
+checked Unified.Rays.avoids
+checked Unified.Rays.endpoint_continuous
+checked Unified.Rays.ray_limit
+checked Unified.Rays.near
+checked Unified.Rays.two_time
+checked Unified.Rays.rotation_unitary
+checked Unified.Rays.rotation_spectrum
+checked Unified.Rays.rotation_regular
+checked Unified.Rays.rotation_gain
+checked Unified.Rays.nonwhite
+checked Unified.Rays.changes
+checked Unified.Rays.rays_regular
+checked Unified.Rays.rays_conserve
+checked Unified.Rays.strict_example
+checked Unified.Settings.exceptional
+checked Unified.Settings.prescribed_exceptions
+checked Unified.Settings.almost_every
+checked Unified.Settings.countable_tests
+checked Unified.Hybrid.log_gap
+checked Unified.Hybrid.quotient_rigidity
+checked Unified.Hybrid.product_pos
+checked Unified.Hybrid.product_eval
+checked Unified.Hybrid.product_unique
+checked Unified.Hybrid.entropy_product
+checked Unified.Hybrid.strict_polynomial
+checked Unified.Hybrid.barycenter
+checked Unified.Hybrid.observed_increases
+checked Unified.Hybrid.polynomial_between
+checked Unified.Hybrid.no_middle
+checked Unified.Hybrid.separates
+checked Unified.Hybrid.not_between
+checked Unified.Hybrid.at_most_two
+checked Unified.Hybrid.gain_continuous
+checked Unified.Hybrid.connected
+checked Unified.Hybrid.matrix_data
+checked Unified.Hybrid.hybrid_suffices
+checked Unified.Hybrid.three_continuous
+checked Unified.Hybrid.hybrid_lower
+checked Unified.Hybrid.hybrid_cost
+checked Unified.Doublet.bounds
+checked Unified.Doublet.least
+checked Unified.Doublet.valid
+checked Unified.Doublet.symmetric
+checked Unified.Doublet.inverse_sum
+checked Unified.Doublet.constant_gain
+checked Unified.Doublet.left
+checked Unified.Doublet.right
+checked Unified.Doublet.middle
+checked Unified.Doublet.log_small
+checked Unified.Doublet.scaled
+checked Unified.Doublet.falls
+checked Unified.Doublet.entropy_continuous
+checked Unified.Doublet.two_hits
+checked Unified.Doublet.distinct
+checked Unified.Doublet.point_positive
+checked Unified.Doublet.three_jump
+checked Unified.Doublet.joint_threshold
+checked Unified.Arcs.curves_iff
+checked Unified.Arcs.components_iff
+checked Unified.Arcs.edge_pair
+checked Unified.Arcs.edge_three
+checked Unified.Arcs.edge_protects
+checked Unified.Arcs.greatest_full
+checked Unified.Arcs.greatest_iff
+checked Unified.Settings.omitted_label
+checked Unified.Settings.short_list
+checked Unified.Settings.optimal_list
+checked Unified.Cuts.convex_hinge
+checked Unified.Cuts.convex_sum
+checked Unified.Cuts.finite_order
+checked Unified.Cuts.convex_order
+checked Unified.Cuts.plotted_cuts
+checked Unified.Cuts.plotted_weights
+checked Unified.Paper.T12
+checked Unified.Paper.D4
+checked Unified.Paper.T13
+checked Unified.Paper.T14
+checked Unified.Paper.D5
+checked Unified.Paper.T15
+checked Unified.Paper.D6
+checked Unified.Paper.T16
+checked Unified.Paper.T17
+checked Unified.Paper.T18
+checked Unified.Paper.D7
+checked Unified.Paper.T19
+checked Unified.Paper.T20
+checked Unified.Paper.T21
+checked Unified.Paper.T22
+checked Unified.Paper.T23
+checked Unified.Paper.T24
+checked Unified.Paper.T25
+checked Unified.Paper.T26
+checked Unified.Paper.T27
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 91   kernel declarations 1742   roots 315
+PASS   modules 140   kernel declarations 2422   roots 583

@@ -26,7 +26,7 @@
       #set text(size:8.4pt, font:sans, fill:steel)
       #line(length:100%,stroke:0.48pt+rule)
       #v(4pt)
-      #link(repo)[#if zh [预印本 1.1　·　2026 年 12 月 30 日] else [Preprint 1.1  ·  30 December 2026]]
+      #link(repo)[#if zh [预印本 1.2　·　2026 年 12 月 31 日] else [Preprint 1.2  ·  31 December 2026]]
       #h(1fr)
       #text(fill:teal,weight:"bold")[#counter(page).display("1")#h(4pt)/#h(4pt)#counter(page).final().first()]
     ])
@@ -87,7 +87,7 @@
   block(width:100%, above:5.6pt, below:5.6pt)[
     #set text(size:size,weight:weight,fill:f)
     #set par(leading:0.24em)
-    #link(where)[#box(width:30pt,num)#title#h(1fr)#context counter(page).at(where).first()]
+    #link(where)[#box(width:34pt,num)#title#h(1fr)#context counter(page).at(where).first()]
   ]
 }
 #let bib(n,authors,title,journal,url) = block(width:100%,above:15pt,below:15pt)[

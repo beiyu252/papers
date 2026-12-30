@@ -1,8 +1,8 @@
 # A Unified Definition and Conservation Law for Symmetry–Order Information
 
-**From binary prediction gain to quantum relative entropy**
+**Binary prediction, relative entropy and the weakest conditions for mutual implication**
 
-Preprint 1.1 · 30 December 2026 · Not peer reviewed
+Preprint 1.2 · 31 December 2026 · Not peer reviewed
 
 [PDF](paper.en.pdf) · [中文版](paper.md) · [Typst](paper.en.typ) · [Formal proofs and verification](verification/) · [Proof index](verification/PROOFS.md) · [Review tables](REVIEW.en.md)
 
@@ -10,9 +10,9 @@ Preprint 1.1 · 30 December 2026 · Not peer reviewed
 
 ## Abstract
 
-We compare two measures of symmetry and order in a finite quantum system. One uses binary prediction against the maximally mixed reference. The other uses relative entropies before and after group averaging. With the same invariant scores, a family of binary experiments recovers both components of each definition.
+With a maximally mixed reference and fixed invariant scores, varying the prior of one binary experiment recovers symmetry and order for both definitions. The equal-prior gain $G$ is a point value. The entropy deficit $E$ is a weighted integral.
 
-Let $G_t$ be the optimal gain at preparation prior $t$. Evaluation at equal priors gives the predictive sum. Integration gives the entropy deficit in bits. The identity holds even for singular density matrices.
+For optimal gain $G_t$ at prior $t$, including states with zero eigenvalues,
 
 <a id="eq-u1"></a>
 
@@ -20,9 +20,9 @@ $$
 \log_2 d-S_{\mathrm{vN}}(\rho)=\frac{1}{\ln 2}\int_0^1\frac{G_t(\rho)}{t}\,dt.
 $$
 
-In dimension $d$, exact gains at any $d-1$ distinct interior priors determine whether two spectra agree. So do entropies at $d-1$ distinct positive fractions of the input mixed with the maximally mixed state. On a convex family of histories visiting that state, conservation of either the equal-prior gain or the entropy deficit on every history is equivalent to isospectrality on each. Under separate preparation and evolution hypotheses, approximation of the minimum overlap implies conservation for every admissible prior measure.
+For arbitrary history families, either conservation law implies the other exactly when $d\le2$. We give necessary and sufficient spectral tests in higher dimensions. Finite chains or two-time limits can replace convexity and an actual visit to the maximally mixed state. Retaining either hypothesis alone admits full-rank analytic counterexamples in both directions. A largest admissible pair relation exists with jumps. For continuous paths it ceases to exist in dimension three and above.
 
-Lean 4 proofs cover the main theorems, channel tests, reconstruction and three-dimensional counterexamples.
+The sharp uniform cost is $d-1$ fixed fractions of one type. For a fixed nonisospectral family each reading has at most $d-2$ exceptional fractions. On continuous histories joint conservation forces isospectrality exactly for $d\le3$. We formalize these results in Lean 4.
 
 **Keywords**　symmetry–order conservation, quantum relative entropy, binary prediction, group averaging, isospectral evolution, Lean 4
 
@@ -50,8 +50,35 @@ Lean 4 proofs cover the main theorems, channel tests, reconstruction and three-d
 - [9  One input through a unital channel](#sec-9)
   - [9.1  Three inputs for a single channel](#sec-9-1)
 - [10  Two exact counterexamples in dimension three](#sec-10)
-- [11  Formalization and verification](#sec-11)
-- [12  Discussion and conclusions](#sec-12)
+- [11  What survives without preparation assumptions?](#sec-11)
+  - [11.1  Conservation as a finite balance of spectral gaps](#sec-11-1)
+  - [11.2  Exact decomposition and comparable spectra](#sec-11-2)
+  - [11.3  Weakest conditions for three quantifiers](#sec-11-3)
+  - [11.4  Finite comparisons across histories](#sec-11-4)
+  - [11.5  When one contraction rule suffices](#sec-11-5)
+  - [11.6  Approximation at two times](#sec-11-6)
+  - [11.7  Continuity and a strict weakening](#sec-11-7)
+  - [11.8  Why neither original hypothesis suffices alone](#sec-11-8)
+  - [11.9  Lifting the paths to every higher dimension](#sec-11-9)
+  - [11.10  Asymmetry on an autonomous linear orbit](#sec-11-10)
+  - [11.11  Checking two failures knot by knot](#sec-11-11)
+- [12  How many fractions are necessary?](#sec-12)
+  - [12.1  Independence of the derivatives](#sec-12-1)
+  - [12.2  Enforcing the trace constraint](#sec-12-2)
+  - [12.3  Changing a single reading](#sec-12-3)
+  - [12.4  A sharp bound for both directions](#sec-12-4)
+  - [12.5  Exceptional fractions for a fixed family](#sec-12-5)
+- [13  Entropy equality on a polynomial segment](#sec-13)
+  - [13.1  At most two spectra for mixed readings](#sec-13-1)
+  - [13.2  One entropy setting and several gain settings](#sec-13-2)
+  - [13.3  Joint conservation of the original readings](#sec-13-3)
+  - [13.4  Two points on a three-dimensional level curve](#sec-13-4)
+  - [13.5  Reading the three thresholds](#sec-13-5)
+  - [13.6  Minimum total size across all allocations](#sec-13-6)
+  - [13.7  The weakest pair condition for continuous paths](#sec-13-7)
+  - [13.8  Why there need not be a largest relation](#sec-13-8)
+- [14  Formalization and verification](#sec-14)
+- [15  Discussion and conclusions](#sec-15)
 - [References](#sec-refs)
 
 #### Conventions
@@ -62,7 +89,7 @@ We use natural logarithms for $\ln$. The von Neumann entropy and ordinary quantu
 
 #### Reading guide
 
-For the components see Theorem 3. Compare states with Theorems 4, 5, 8 and 10, and histories with Theorem 6. Theorem 7 uses preparation hypotheses. Lean links D1–D3 and T1–T11 follow the definitions and theorems.
+See Theorem 3 for definitions and Theorems 6–7 for preparation and evolution. Start with §11 for implications, §12 for sampling and §13 for joint conservation and continuity. Footer links lead to Lean. D1–D7 and T1–T27 check the statements.
 
 <a id="sec-1"></a>
 
@@ -78,7 +105,7 @@ Quantum estimation under quadratic loss goes back to Personick [\[3\]](#ref-3). 
 
 #### Three questions
 
-Can one experiment recover the two components separately? Sections 2–4 construct the two optimizations and their prior integrals. Which finite data determine the spectrum? Sections 5–6 use resolvents and two applications of Rolle’s theorem, distinguishing two snapshots from a family of histories. What forces conservation? Section 7 treats physical preparations. Sections 8–10 cover scales, channels and counterexamples.
+How can one experiment recover both pairs of components? Sections 2–4 give the conversion. What forces isospectrality? Sections 5–10 treat finite measurements, preparations, scales, channels and counterexamples. What suffices for each implication? Section 11 distinguishes three quantifiers and gives exact tests and weaker preparation hypotheses. Sections 12–13 determine optimal setting counts and the joint threshold, then return to continuous paths.
 
 The object throughout is a whole density matrix of fixed dimension. Observing a subsystem, changing the dimension or allowing an arbitrary second preparation requires specifying the reference and the available scores anew.
 
@@ -246,7 +273,7 @@ At $\theta=\pi/2$ the average is $u$ and all information lies in order. At both 
 
 A left crossing gives $z^2=4/7$, hence $|z|<7/9$. By symmetry and concavity, $h_2((1+z)/2)\ge h_2(8/9)=\log_2 9-8/3>1/2$, since $9^6>2^{19}$. Thus no crossing is shared.
 
-**[Lean 4](verification/PROOFS.md#sec-3-1)**　[`rotation_coordinates`](verification/formal/Unified/Qubit.lean#L181) · [`Qubit.average`](verification/formal/Unified/Qubit.lean#L61) · [`rotation_gain`](verification/formal/Unified/Qubit.lean#L196) · [`rotation_entropy`](verification/formal/Unified/Qubit.lean#L215) · [`distinct_crossings`](verification/formal/Unified/Qubit.lean#L167)
+**[Lean 4](verification/PROOFS.md#sec-3-1)**　[`rotation_coordinates`](verification/formal/Unified/Qubit.lean#L181) · [`Qubit.average`](verification/formal/Unified/Qubit.lean#L61) · [`Qubit.rotation_gain`](verification/formal/Unified/Qubit.lean#L196) · [`rotation_entropy`](verification/formal/Unified/Qubit.lean#L215) · [`distinct_crossings`](verification/formal/Unified/Qubit.lean#L167)
 
 <a id="sec-4"></a>
 
@@ -538,7 +565,7 @@ Take $r_j=j/d$ for $1\le j\le d-1$. These distinct interior points work for eith
 
 #### The role of the quantifier
 
-No differentiability is needed. Conservation must cover the mixed histories. Clause (iv) quantifies over all measures. An arbitrary fixed measure need not suffice, since the zero measure gives zero on every input. Section 10 treats isolated pairs.
+Differentiability is unnecessary. Here conservation covers the mixed histories too. The fourth clause quantifies over all measures. A single fixed measure can fail, as the zero measure shows. Section 11 separates necessary comparisons from sufficient preparation hypotheses.
 
 **[Lean 4](verification/PROOFS.md#sec-6-1)**　[`Paper.T6`](verification/formal/Unified/Paper.lean#L147) · [`sampling_grid`](verification/formal/Unified/Family.lean#L15) · [`white_prediction`](verification/formal/Unified/Family.lean#L46) · [`white_entropy`](verification/formal/Unified/Family.lean#L61) · [`white_path`](verification/formal/Unified/Family.lean#L69) · [`convex_family_equivalence`](verification/formal/Unified/Family.lean#L88) · [`family_total_iff`](verification/formal/Unified/Correspondence.lean#L74)
 
@@ -816,31 +843,929 @@ These are comparisons of two states. They do not supply the family hypotheses of
 
 <a id="sec-11"></a>
 
-## 11  Formalization and verification
+## 11  What survives without preparation assumptions?
+
+Throughout the next sections a history is any map $\rho:\mathbb R\to\mathcal D_d$ into the density matrices of a fixed dimension. Write $G=G_{1/2}$, $E=\log_2d-S_{\mathrm{vN}}$, and $X\sim Y$ for equality of spectra. Let $I(\Gamma)$ mean that each history is isospectral. Set
+
+<a id="eq-39"></a>
+
+$$
+K_F(\Gamma)\iff\forall\rho\in\Gamma\ \forall s,t,\quad F(\rho(s))=F(\rho(t)). \tag{39}
+$$
+
+<a id="thm-12"></a>
+
+> **Theorem 12. Universal implications.** Fix either direction $F\to H$, with $(F,H)=(G,E)$ or $(E,G)$. The implication $K_F(\Gamma)\Rightarrow K_H(\Gamma)$ holds for every $\Gamma$ exactly when $d\le2$. Both predicates then coincide with $I(\Gamma)$.
+
+**Proof.** In dimension one there is a single state. In dimension two use $r=1$ in Theorem 5. In dimension three a jump between the states in (37) or (38) suffices. Sections 11.8–11.9 give full-rank analytic examples for every $d\ge3$, ruling out a remedy by smoothness alone.
+
+#### Equivalence and isospectrality
+
+In any dimension $I(\Gamma)$ is equivalent to $K_{C_\nu}(\Gamma)$ for every admissible $\nu$, by Theorem 4 at each pair of times. The logical equivalence $K_G\Leftrightarrow K_E$ also holds when both predicates fail. Even joint truth need not imply $I(\Gamma)$, as Theorem 24 shows.
+
+A weakest hypothesis depends on the scope of the guarantee. We distinguish a fixed family, all its subfamilies and all families subject to a restriction on pairs.
+
+**[Lean 4](verification/PROOFS.md#sec-11)**　[`Paper.T12`](verification/formal/Unified/PaperExtension.lean#L24) · [`dimension_iff`](verification/formal/Unified/Threshold.lean#L134) · [`small_family`](verification/formal/Unified/Threshold.lean#L38) · [`all_measures`](verification/formal/Unified/Comparison.lean#L113) · [`separate_failures`](verification/formal/Unified/Threshold.lean#L108)
+
+<a id="sec-11-1"></a>
+
+### 11.1  Conservation as a finite balance of spectral gaps
+
+<a id="def-4"></a>
+
+#### Definition 4. A common grid and balance
+
+For states $X,Y$ with spectra $p,q$, sort the distinct entries of both spectra together with $0,1$ as $x_0<\cdots<x_{n+1}$. Any strictly increasing nonnegative grid containing both spectra also works. Write $v_+=\max(v,0)$ and set
+
+<a id="eq-40"></a>
+
+$$
+H_p(x)=\sum_i(p_i-x)_+,\qquad D_j=H_p(x_j)-H_q(x_j). \tag{40}
+$$
+
+For a scalar function $f$ take secant slopes and their differences, with $0\le i\le n$ and $1\le j\le n$.
+
+<a id="eq-41"></a>
+
+$$
+m_i^f=\frac{f(x_{i+1})-f(x_i)}{x_{i+1}-x_i},\qquad w_j^f=m_j^f-m_{j-1}^f. \tag{41}
+$$
+
+Use $f_G(x)=(x-a)^2/[2(x+a)]$ and $f_E(x)=x\ln x$ with $f_E(0)=0$. For $F=G,E$, write $B_F(X,Y)$ when
+
+<a id="eq-42"></a>
+
+$$
+\sum_{j=1}^n w_j^{f_F}(D_j)_+=\sum_{j=1}^n w_j^{f_F}(-D_j)_+. \tag{42}
+$$
+
+#### Both weights are positive
+
+The secant of $f_G$ on $[x,y]$ has slope $1/2-2a^2/[(x+a)(y+a)]$, strictly increasing on successive intervals. The function $f_E$ is strictly convex on the positive axis. When $x_0=0$, the first slope is $\ln x_1$, still below the next slope. No derivative at zero is needed.
+
+Equation (42) balances the two signs of the same gaps. Theorem 13 makes its truth independent of the grid.
+
+**[Lean 4](verification/PROOFS.md#sec-11-1)**　[`Paper.D4`](verification/formal/Unified/PaperExtension.lean#L28) · [`exists_grid`](verification/formal/Unified/Interpolation.lean#L22) · [`gain_secant`](verification/formal/Unified/Balance.lean#L20) · [`gain_bend`](verification/formal/Unified/Balance.lean#L31) · [`log_bend`](verification/formal/Unified/Balance.lean#L13) · [`interpolation`](verification/formal/Unified/Interpolation.lean#L78)
+
+<a id="sec-11-2"></a>
+
+### 11.2  Exact decomposition and comparable spectra
+
+<a id="thm-13"></a>
+
+> **Theorem 13. Balance criterion.** Write $\Delta F=F(X)-F(Y)$. On every common grid of Definition 4,
+
+<a id="eq-43"></a>
+
+$$
+\Delta G=\sum_j w_j^{f_G}D_j,\qquad (\ln 2)\Delta E=\sum_j w_j^{f_E}D_j. \tag{43}
+$$
+
+Thus $B_F(X,Y)\iff F(X)=F(Y)$. All interior gaps vanish exactly when $X\sim Y$. If the gaps are all nonnegative or all nonpositive, either balance is equivalent to equality of spectra.
+
+#### Proof
+
+For arbitrary nodal data $f$, the polygonal line below starts at the correct value. Its slope on interval $i$ telescopes to $m_i^f$. Thus at every knot $x$,
+
+<a id="eq-44"></a>
+
+$$
+f(x)=f(x_0)+m_0^f(x-x_0)+\sum_{j=1}^n w_j^f(x-x_j)_+. \tag{44}
+$$
+
+Sum over each spectrum and subtract. The first two terms cancel by equal dimension and trace. The two choices of $f$ give (43). If all gaps vanish, the sums agree for every $f$. Node indicators recover all multiplicities. Permutation invariance gives the converse. Strict positivity of each weight proves the last assertion.
+
+#### A sufficient condition without mixtures
+
+Write $X\succeq Y$ if $H_p(x)\ge H_q(x)$ for all real $x$. Both functions are affine between knots and agree outside the grid. Comparability therefore takes finitely many checks. Equivalently $\sum_i f(p_i)\ge\sum_i f(q_i)$ for every real convex $f$. Use $w_j^f\ge0$ in (44) for one direction and $f(z)=(z-x)_+$ for the other. If every pair on each history is comparable, either conservation law is equivalent to isospectrality. For incomparable pairs, cancellation matters.
+
+**[Lean 4](verification/PROOFS.md#sec-11-2)**　[`Paper.T13`](verification/formal/Unified/PaperExtension.lean#L33) · [`deltas`](verification/formal/Unified/Balance.lean#L77) · [`cancel_iff`](verification/formal/Unified/Balance.lean#L50) · [`balances`](verification/formal/Unified/Balance.lean#L88) · [`all_cuts`](verification/formal/Unified/Balance.lean#L96) · [`ordered_test`](verification/formal/Unified/Balance.lean#L114) · [`finite_order`](verification/formal/Unified/FiniteOrder.lean#L30) · [`convex_order`](verification/formal/Unified/FiniteOrder.lean#L34)
+
+<a id="sec-11-3"></a>
+
+### 11.3  Weakest conditions for three quantifiers
+
+Fix $F\to H$. Let $W_F(\Gamma)$ assert that some two times on some history in $\Gamma$ fail $B_F$. Write $J(\Gamma)$ for $K_F(\Gamma)\Rightarrow K_H(\Gamma)$.
+
+<a id="thm-14"></a>
+
+> **Theorem 14. Necessary and sufficient tests.** For one family and for its subfamilies, respectively,
+
+<a id="eq-45"></a>
+
+$$
+J(\Gamma)\iff\big(W_H(\Gamma)\Rightarrow W_F(\Gamma)\big), \tag{45}
+$$
+
+<a id="eq-46"></a>
+
+$$
+(\forall\Lambda\subseteq\Gamma,\ J(\Lambda))\iff\forall\rho\in\Gamma,\ J(\{\rho\}). \tag{46}
+$$
+
+If the only restriction is that every pair along a history belongs to a reflexive symmetric relation $R$, the largest relation guaranteeing $J$ for all such families is
+
+<a id="eq-47"></a>
+
+$$
+R_{F\to H}=\{(X,Y):B_F(X,Y)\Rightarrow B_H(X,Y)\}. \tag{47}
+$$
+
+**Proof.** Theorem 13 gives $W_F=\neg K_F$, so (45) is contraposition. In (46) take singletons for necessity and apply the hypothesis history by history for sufficiency. Inclusion in (47) suffices. For any additional pair $X,Y$, use $X$ at time zero and $Y$ elsewhere. Reflexivity and symmetry admit every pair on this jump. The source is constant and the target varies. This argument permits discontinuities.
+
+For both directions intersect the two relations. In (45) the witnesses can come from different histories. Combining the two jumps of §10 makes both conservation predicates false and their equivalence true. This logical boundary alone gives no preparation procedure. The next tests use structure instead. For continuous histories see §§13.7–13.8.
+
+**[Lean 4](verification/PROOFS.md#sec-11-3)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`family_both`](verification/formal/Unified/Sharp.lean#L49) · [`every_subfamily`](verification/formal/Unified/Sharp.lean#L63) · [`allowed_iff`](verification/formal/Unified/Sharp.lean#L77) · [`jump_read`](verification/formal/Unified/Sharp.lean#L123) · [`largest`](verification/formal/Unified/Sharp.lean#L134)
+
+<a id="sec-11-4"></a>
+
+### 11.4  Finite comparisons across histories
+
+Write $D_rX=rX+(1-r)u$ for $0<r\le1$. Take all density matrices as vertices. Join two if they occur on one allowed history or if they have the same spectrum. Finite chains, including paths of length zero, define an equivalence relation $\simeq_\Gamma$.
+
+<a id="def-5"></a>
+
+#### Definition 5. Available comparisons
+
+For states $X,Y$ on one history put
+
+<a id="eq-48"></a>
+
+$$
+A_\Gamma(X,Y)=\{r\in(0,1]:D_rX\simeq_\Gamma D_rY\}. \tag{48}
+$$
+
+Call the test complete if every such pair is comparable or $A_\Gamma(X,Y)$ contains at least $d-1$ distinct numbers. Each pair may use its own fractions and chains. The fraction 1 is always available.
+
+<a id="thm-15"></a>
+
+> **Theorem 15. Finite comparisons.** Completeness gives $K_G(\Gamma)\Leftrightarrow I(\Gamma)\Leftrightarrow K_E(\Gamma)$. It suffices to require completeness conditionally, whenever every history meeting $u$ stays at $u$ for all times.
+
+**Proof.** Assume $K_F$. Both types of edge preserve $F$, hence so does each chain. For comparable endpoints apply Theorem 13. Otherwise use equality at the fractions in (48) and Theorem 5 to recover the original spectra. Isospectrality implies both laws. The conditional form follows because $F(X)=0\iff X=u$.
+
+Only endpoints enter the test. Neither a full mixed history nor the preparation of $u$ is required.
+
+**[Lean 4](verification/PROOFS.md#sec-11-4)**　[`Paper.D5`](verification/formal/Unified/PaperExtension.lean#L48) · [`Paper.T15`](verification/formal/Unified/PaperExtension.lean#L54) · [`linked_value`](verification/formal/Unified/Connections.lean#L18) · [`connected_tests`](verification/formal/Unified/Connections.lean#L39) · [`mixed_tests`](verification/formal/Unified/Mixture.lean#L72)
+
+<a id="sec-11-5"></a>
+
+### 11.5  When one contraction rule suffices
+
+#### Choosing a fraction for each pair
+
+Let $L$ contain all pairs on one history and be contained in $\simeq_\Gamma$. For each incomparable pair in $L$ require some $0<s<1$ such that
+
+<a id="eq-49"></a>
+
+$$
+(X,Y)\in L\quad\Longrightarrow\quad (D_sX,D_sY)\in L. \tag{49}
+$$
+
+This suffices for completeness in Theorem 15. Indeed the diluted spectrum satisfies
+
+<a id="eq-50"></a>
+
+$$
+H_{D_r p}(rx+(1-r)a)=rH_p(x),\qquad D_sD_r=D_{sr}. \tag{50}
+$$
+
+Each positive part scales by $r$, preserving incomparability. Iterating (49) yields $1,s_1,s_1s_2,\ldots$ in strictly decreasing order. Finite induction gives the required $d-1$ fractions with the resulting pairs still in $L$. Neither infinitely many preparations nor convergence of the products to zero is needed.
+
+#### Relation to the original hypotheses
+
+If $D_s\rho\in\Gamma$ for every $\rho\in\Gamma$ at one fixed $0<s<1$, take $L$ to be co-occurrence on a history. One repeatable operation suffices. Arbitrary histories need not be mixable and no history has to visit $u$.
+
+Under Theorem 6, if every history meeting $u$ stays there, the constant history $u$ belongs to the family. Midpoints with it give the operation above. This proves the conditional test of Theorem 15 from the original hypotheses. A visit alone would not justify using a constant history.
+
+**[Lean 4](verification/PROOFS.md#sec-11-5)**　[`scaled_cut`](verification/formal/Unified/Connections.lean#L79) · [`dominates_reflect`](verification/formal/Unified/Connections.lean#L88) · [`descending`](verification/formal/Unified/Adaptive.lean#L26) · [`adaptive_complete`](verification/formal/Unified/Adaptive.lean#L61) · [`one_step_iff`](verification/formal/Unified/Adaptive.lean#L82) · [`original_implies`](verification/formal/Unified/Adaptive.lean#L92) · [`stationary_iff`](verification/formal/Unified/Adaptive.lean#L102)
+
+<a id="sec-11-6"></a>
+
+### 11.6  Approximation at two times
+
+<a id="def-6"></a>
+
+#### Definition 6. Two-time mixing and limiting visits
+
+Use the ordinary matrix topology for closures. Let $P_{st}$ be the pairs observed at prescribed times $s,t$ on one history and $V$ the set of all visited states,
+
+<a id="eq-51"></a>
+
+$$
+P_{st}=\{(\rho(s),\rho(t)):\rho\in\Gamma\},\quad V=\bigcup_{\rho\in\Gamma}\rho(\mathbb R). \tag{51}
+$$
+
+For each $s,t$ require just one $r=r(s,t)\in(0,1)$ such that for all $P,Q\in P_{st}$, using the same fraction in both components,
+
+<a id="eq-52"></a>
+
+$$
+rP+(1-r)Q\in\overline{P_{st}}. \tag{52}
+$$
+
+<a id="thm-16"></a>
+
+> **Theorem 16. Limiting comparisons.** If $u\in\overline V$ and (52) holds, either conservation law is equivalent to isospectrality on each history. A separate sufficient condition is that every pair $P$ in every $\overline{P_{st}}$ admit some $0<b<1$ with $D_bP\in\overline{P_{st}}$. This condition needs no limiting visit.
+
+**Proof.** Start with the second condition. Under $K_F$, continuity of $F$ extends equality to every pair in the closure. Iterate the contraction finitely as in (50) and apply Theorem 5. Lean encodes these pairs as auxiliary jumps so that the adaptive comparison applies.
+
+Now take $\gamma_n(t_n)\to u$. For fixed $s,t$ compactness gives a convergent subsequence of $(\gamma_n(s),\gamma_n(t))$. Conservation forces both limiting readings to be $F(u)=0$, hence the limit is $(u,u)$. Continuity extends (52) to two closure points. Taking $Q=(u,u)$ gives the second condition.
+
+**[Lean 4](verification/PROOFS.md#sec-11-6)**　[`Paper.D6`](verification/formal/Unified/PaperExtension.lean#L65) · [`Paper.T16`](verification/formal/Unified/PaperExtension.lean#L69) · [`pair_equal`](verification/formal/Unified/NearWhite.lean#L38) · [`simultaneous`](verification/formal/Unified/NearWhite.lean#L47) · [`local_suffices`](verification/formal/Unified/Approximate.lean#L39) · [`approximate`](verification/formal/Unified/Approximate.lean#L50)
+
+<a id="sec-11-7"></a>
+
+### 11.7  Continuity and a strict weakening
+
+#### Why the limit is valid
+
+The state space is compact. In its product with $[0,1]^d$ the equations $\operatorname{Tr}X^k=\sum_i p_i^k$ for $k\ge0$ define a closed set. Interpolation recovers multiplicities from power sums. For a continuous symmetric sum, impose membership in a closed set and project to states. The projection is compact and equals the inverse image in question. This works for $x\ln x$ at zero and for $f_G$.
+
+#### A three-dimensional rotation
+
+Rotate in the first coordinate plane, leaving the third coordinate fixed. Put
+
+<a id="eq-u14"></a>
+
+$$
+U_s=\begin{pmatrix}\cos s&-\sin s&0\\ \sin s&\cos s&0\\ 0&0&1\end{pmatrix},\qquad p=(1/2,1/6,1/3).
+$$
+
+Set $\gamma(s)=U_s\operatorname{diag}(p)U_s^*$ and take the family
+
+<a id="eq-53"></a>
+
+$$
+A=\{1\}\cup\big((0,1)\setminus\mathbb Q\big),\qquad\Gamma=\{D_r\gamma:r\in A\}. \tag{53}
+$$
+
+Every history is full rank, analytic and periodic. The first two diagonal entries switch between $s=0$ and $s=\pi/2$, so the original path varies. Equation (3) gives $G(\gamma)=1/60+1/36=2/45$. Density of $A$ gives limiting visits and approximate midpoints at any two times, proving (52). Each path is isospectral and positive fractions exclude $u$. A matrix at one time determines the fraction. Convexity fails at $1/2$, which lies between 1 and any irrational fraction below $1/2$.
+
+No fixed $\lambda\in(0,1)$ preserves the family. Rational $\lambda$ sends 1 outside $A$. For irrational $\lambda$ take rational $0<q<\lambda$. Then $q/\lambda\in A$ but $q\notin A$.
+
+**[Lean 4](verification/PROOFS.md#sec-11-7)**　[`continuous_reading`](verification/formal/Unified/Continuity.lean#L37) · [`level_continuous`](verification/formal/Unified/Continuity.lean#L60) · [`Rays.dense`](verification/formal/Unified/Rays.lean#L22) · [`Rays.no_step`](verification/formal/Unified/Rays.lean#L72) · [`Rays.not_convex`](verification/formal/Unified/DenseFamily.lean#L14) · [`Rays.two_time`](verification/formal/Unified/DenseFamily.lean#L68) · [`Rays.strict_example`](verification/formal/Unified/StrictExample.lean#L30) · [`Rays.rotation_unitary`](verification/formal/Unified/Rotation.lean#L18) · [`Rays.changes`](verification/formal/Unified/Rotation.lean#L65) · [`Rays.rotation_gain`](verification/formal/Unified/Rotation.lean#L54)
+
+<a id="sec-11-8"></a>
+
+### 11.8  Why neither original hypothesis suffices alone
+
+<a id="thm-17"></a>
+
+> **Theorem 17. Separate failures.** In every $d\ge3$ and for either direction $F\to H$, there are two counterfamilies. One is convex and misses $u$. The other visits $u$ and fails convexity. All histories are real analytic, periodic and everywhere positive definite.
+
+#### Two independent readings on the open simplex
+
+Start in $d=3$, write $p=(x,y,z)$ with $z=1-x-y$, and set $\Phi(x,y)=(E(p),G(p))$ near $p_*=(4,2,1)/7$. For $\xi=x,y$ the chain rule gives
+
+<a id="eq-u15"></a>
+
+$$
+\partial_\xi E=\frac{\ln(\xi/z)}{\ln 2},\qquad \partial_\xi G=2a^2\left(\frac1{(z+a)^2}-\frac1{(\xi+a)^2}\right).
+$$
+
+Here $\partial_\xi z=-1$. At the centre the ratios $x/z$ and $y/z$ are 4 and 2. Thus
+
+<a id="eq-54"></a>
+
+$$
+D\Phi_*=\begin{pmatrix}2&1\\ b&c\end{pmatrix},\qquad 2c-b>0, \tag{54}
+$$
+
+<a id="eq-55"></a>
+
+$$
+b=98\left(\frac1{100}-\frac1{361}\right),\quad c=98\left(\frac1{100}-\frac1{169}\right). \tag{55}
+$$
+
+Both components are real analytic in the interior. By the analytic inverse function theorem a ball around the central reading has a real analytic local inverse $\psi$ with image still in the open simplex. Take a positive $\varepsilon$ smaller than the radius. With $e_H$ the coordinate of the target reading, set
+
+<a id="eq-56"></a>
+
+$$
+(x(s),y(s))=\psi\big(\Phi_*+\varepsilon\sin(s)e_H\big). \tag{56}
+$$
+
+This diagonal history exists for all real times. Its source coordinate stays fixed and its target increases strictly from $0$ to $\pi/2$. The two directions use different curves. Equality is exact. Linearization only certifies existence of the inverse.
+
+**[Lean 4](verification/PROOFS.md#sec-11-8)**　[`Paper.T17`](verification/formal/Unified/PaperExtension.lean#L78) · [`Chart.nonsingular`](verification/formal/Unified/LocalChart.lean#L22) · [`Chart.log_ratios`](verification/formal/Unified/LocalChart.lean#L54) · [`Chart.derivative`](verification/formal/Unified/LocalChart.lean#L67) · [`Chart.independent`](verification/formal/Unified/LocalChart.lean#L115) · [`trace_bound`](verification/formal/Unified/AnalyticPaths.lean#L15)
+
+<a id="sec-11-9"></a>
+
+### 11.9  Lifting the paths to every higher dimension
+
+#### Keeping the reference consistent
+
+For $d\ge3$ put $\eta=3/d$. Send a three-point probability vector $p$ to
+
+<a id="eq-57"></a>
+
+$$
+\widehat p=(\eta p_1,\eta p_2,\eta p_3,1/d,\ldots,1/d). \tag{57}
+$$
+
+The first three terms sum to $\eta$ and the other $d-3$ terms supply the missing mass. The new reference has entries $1/d=\eta/3$. Scaling both the eigenvalue and the reference in (3) multiplies the term by $\eta$. The new entries contribute zero. Thus for each $0<t<1$,
+
+<a id="eq-58"></a>
+
+$$
+G_t^{(d)}(\widehat p)=\eta G_t^{(3)}(p),\qquad E^{(d)}(\widehat p)=\eta E^{(3)}(p). \tag{58}
+$$
+
+The second equality follows by integration or from $E(p)=\sum_i p_i\log_2(dp_i)$. Positivity and analyticity persist. Once a dimension has been chosen for the example, it stays fixed along the trajectory.
+
+#### Conclusion of Theorem 17
+
+Let $\rho$ be the resulting diagonal history. The singleton $\Gamma_1=\{\rho\}$ is convex. The source is conserved and the target varies. A visit to $u$ would force the entire path to equal $u$ by the unique-zero property. Add the constant history $u$ to obtain $\Gamma_2$. Since conservation is tested separately on each history, failure persists. Convexity of $\Gamma_2$ would contradict Theorem 6.
+
+Thus for $d\ge3$, removing either assumption from the universal guarantee requires some other restriction on the admissible histories.
+
+**[Lean 4](verification/PROOFS.md#sec-11-9)**　[`pad_density`](verification/formal/Unified/Padding.lean#L58) · [`pad_read`](verification/formal/Unified/Padding.lean#L72) · [`analytic_paths`](verification/formal/Unified/AnalyticPaths.lean#L36) · [`analytic_counter`](verification/formal/Unified/Threshold.lean#L53) · [`insert_constant`](verification/formal/Unified/Threshold.lean#L84) · [`separate_failures`](verification/formal/Unified/Threshold.lean#L108)
+
+<a id="sec-11-10"></a>
+
+### 11.10  Asymmetry on an autonomous linear orbit
+
+<a id="thm-18"></a>
+
+> **Theorem 18. A single orbit.** Even if $X(s)$ is a density matrix for every real $s$ and solves a fixed real-linear equation $\dot X=LX$, conservation of $G$ need not imply conservation of $E$.
+
+Put $c=\cos s$, $h=\sin s$. Define the constant matrices $A,B,C$ by
+
+<a id="eq-59"></a>
+
+$$
+X(s)=\frac1{18}\begin{pmatrix}7&\sqrt{35}c&\sqrt{14}h\\\sqrt{35}c&9&0\\\sqrt{14}h&0&2\end{pmatrix}=A+cB+hC. \tag{59}
+$$
+
+With indices starting at one, the following map gives $LX=cC-hB=\dot X$,
+
+<a id="eq-60"></a>
+
+$$
+L(M)=\frac{18\,\mathrm{Re}\,M_{12}}{\sqrt{35}}C-\frac{18\,\mathrm{Re}\,M_{13}}{\sqrt{14}}B. \tag{60}
+$$
+
+The matrix is Hermitian, has trace one and is $2\pi$-periodic. With $x,y$ from (38), determinant expansion and $c^2+h^2=1$ give
+
+<a id="eq-61"></a>
+
+$$
+P_s(z)=\det(zI+X(s))=c^2P_x(z)+h^2P_y(z). \tag{61}
+$$
+
+The right side is positive for $z>0$, excluding negative eigenvalues. Both endpoint polynomials satisfy $P'=(27/5)P$ at $z=1/3$, so the combination does too. Equation (17) yields $G(X(s))=1/5$, whereas (38) gives $E(X(\pi/2))<E(X(0))$.
+
+Only this orbit is required to be physical. Positivity of the flow on arbitrary inputs is not assumed. For the reverse direction, the entropy rigidity argument of [\[2\]](#ref-2), §17, Theorem 18 gives isospectrality and hence constant $G$. Its analytic continuation step is outside the Lean proofs here.
+
+**[Lean 4](verification/PROOFS.md#sec-11-10)**　[`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Orbit.shifted`](verification/formal/Unified/Orbit.lean#L28) · [`Orbit.state`](verification/formal/Unified/Orbit.lean#L55) · [`Orbit.resolvent`](verification/formal/Unified/Orbit.lean#L74) · [`Orbit.autonomous`](verification/formal/Unified/Autonomous.lean#L52) · [`exact_failure`](verification/formal/Unified/Autonomous.lean#L66)
+
+<a id="sec-11-11"></a>
+
+### 11.11  Checking two failures knot by knot
+
+Return to the two pairs in §10 and plot their gaps from (40). Both polygonal lines change sign, so neither comparison follows from one-sided ordering. The rational spectra determine all knots and crossings.
+
+![Positive-part differences and spectral knots](figures/gaps.svg)
+
+*Figure 3. Spectral threshold on the horizontal axis and $H_p-H_q$ or $H_x-H_y$ on the vertical axis. Dots mark spectral knots. Entropy weights balance on the left and prediction weights on the right.*
+
+#### Entropy balance on the left
+
+The nonzero gaps in (37) occur at $1/6,4/9,1/2$ and equal $-1/9,1/6,1/6$. By (43) and the integer identity behind (37), the signed entropy sum vanishes. The prediction sum is $1/9-13/105=-4/315$.
+
+#### Prediction balance on the right
+
+In (38) the only nonzero gaps are $D(1/9)=-1/9$ and $D(1/2)=5/18$. Equation (41) gives prediction weights $9/10,9/25$. Each side contributes $1/10$, while $\Delta E>0$. Positive weights alone do not guarantee the same cancellations.
+
+**[Lean 4](verification/PROOFS.md#sec-11-11)**　[`Examples.common_third`](verification/formal/Unified/ExactExamples.lean#L11) · [`Examples.same_gain_different_bits`](verification/formal/Unified/Examples.lean#L48) · [`gain_secant`](verification/formal/Unified/Balance.lean#L20) · [`Paper.T13`](verification/formal/Unified/PaperExtension.lean#L33) · [`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`plotted_cuts`](verification/formal/Unified/FiniteOrder.lean#L45) · [`plotted_weights`](verification/formal/Unified/FiniteOrder.lean#L55)
+
+<a id="sec-12"></a>
+
+## 12  How many fractions are necessary?
+
+<a id="def-7"></a>
+
+#### Definition 7. Fixed lists
+
+A label $(F,r)$ measures $F(D_rX)$, with $F=G$ or $E$ and $0<r\le1$. A list contains distinct labels. For one type of reading write $R$ for the fractions and use the family
+
+<a id="eq-62"></a>
+
+$$
+D_R\Gamma=\{s\mapsto D_r\rho(s):\rho\in\Gamma,\ r\in R\}. \tag{62}
+$$
+
+The predicate $K_F(D_R\Gamma)$ requires constancy separately for each original history and fraction. Choose the list before the family to be tested. We count distinct settings, not repetitions of an experiment.
+
+<a id="thm-19"></a>
+
+> **Theorem 19. Varying one reading.** Given any list of length at most $d-1$ containing at least one entropy reading, designate any entry. There exists a full-rank diagonal real analytic $2\pi$-periodic history on which exactly that entry of the list varies.
+
+#### Reduction to spectral sums
+
+Put $z_r=a(2-r)/r$ and $b_r=a(1-r)/r$. For positive probability vectors, equality of the two readings is equivalent, respectively, to equality of
+
+<a id="eq-63"></a>
+
+$$
+\sum_i\frac1{p_i+z_r},\qquad\sum_i(p_i+b_r)\ln(p_i+b_r). \tag{63}
+$$
+
+For the first use (22) and (17), whose resolvent coefficient is positive. For the second use $m_i(r)=r(p_i+b_r)$ and $\sum_i m_i(r)=1$ to obtain
+
+<a id="eq-64"></a>
+
+$$
+(\ln2) B_p(r)=\ln d+\ln r+r\sum_i(p_i+b_r)\ln(p_i+b_r). \tag{64}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-12)**　[`Paper.D7`](verification/formal/Unified/PaperExtension.lean#L93) · [`Paper.T19`](verification/formal/Unified/PaperExtension.lean#L97) · [`Settings.sample_iff`](verification/formal/Unified/Labels.lean#L73) · [`Settings.log_sample`](verification/formal/Unified/Labels.lean#L53) · [`gain_shift`](verification/formal/Unified/Sampling.lean#L34) · [`selective_matrix`](verification/formal/Unified/Realize.lean#L75)
+
+<a id="sec-12-1"></a>
+
+### 12.1  Independence of the derivatives
+
+Pad a shorter list to $d-1$ entries with fresh prediction labels. Let $b$ be the least entropy shift $b_r$, possibly positive since the original state need not be listed. Adjoin the trace as a further coordinate. On $x>0$ collect the $d$ scalar summands in a vector $f(x)$. Write $V(x)=f'(x)$ and let $e$ index the least-shift entropy entry. The components are
+
+<a id="eq-65"></a>
+
+$$
+1,\quad 1+\ln(x+b),\quad 1+\ln(x+c),\quad -(x+z)^{-2}, \tag{65}
+$$
+
+Here $c>b$ runs through the remaining entropy shifts and $z>0$ through the prediction shifts. Distinctness holds within each type. Different types may share a shift.
+
+#### Independence after omitting coordinate $e$
+
+Differentiate a vanishing linear combination of the remaining components on $(0,\delta)$ to get
+
+<a id="eq-66"></a>
+
+$$
+\sum_c\frac{A_c}{x+c}+\sum_z\frac{2B_z}{(x+z)^3}=0. \tag{66}
+$$
+
+Among nonzero coefficients take the smallest shift $s$, then the highest pole order $m$ there. Multiply by $(x+s)^m$ and cancel the denominators at that point. The real analytic identity extends to $-s$, where just one nonzero coefficient survives, a contradiction. The constant coefficient in (65) must also vanish.
+
+Keep the unit row $\mathbf e$ and choose the other $d-1$ rows as $V(p_i)$ with $0<p_i<1/d$ to obtain an invertible matrix. Replace identity rows one by one. Failure at a row would give a nonzero cofactor vector vanishing at $e$ and orthogonal to every $V(x)$, contrary to independence.
+
+**[Lean 4](verification/PROOFS.md#sec-12-1)**　[`extend_list`](verification/formal/Unified/Selective.lean#L12) · [`first_exists`](verification/formal/Unified/Encode.lean#L15) · [`make_plan`](verification/formal/Unified/Encode.lean#L40) · [`Settings.curvature`](verification/formal/Unified/Sensors.lean#L86) · [`inverse_powers`](verification/formal/Unified/Poles.lean#L11) · [`separating`](verification/formal/Unified/Sensors.lean#L104) · [`replace_row`](verification/formal/Unified/Evaluation.lean#L31) · [`small_nodes`](verification/formal/Unified/Evaluation.lean#L71)
+
+<a id="sec-12-2"></a>
+
+### 12.2  Enforcing the trace constraint
+
+The nodes so far are free. Replacing the unit row by a genuine sample must also enforce trace one. Choose another sampled row $j$, keep all others fixed and put $C=1-\sum_{i\ne e,j}p_i$. Then $C>p_j>0$. Set the two free nodes to
+
+<a id="eq-67"></a>
+
+$$
+p_e=t-b,\qquad p_j=C+b-t,\qquad b<t<C+b. \tag{67}
+$$
+
+Multiply row $e$ by $g(x)=\prod_s(x+s)^2$, using all labelled shifts in (65) other than the distinguished entry, with repetitions. On the physical interval $g(t-b)>0$. Expanding in this row gives the scaled determinant
+
+<a id="eq-68"></a>
+
+$$
+A(t)\ln t+B(t). \tag{68}
+$$
+
+Here $A$ is $g(t-b)$ times the determinant with row $\mathbf e$, analytic for $t<C+b$. Let $p_j^0$ be the old node in row $j$. Then
+
+<a id="eq-u16"></a>
+
+$$
+t_0=C+b-p_j^0\in(b,C+b),\qquad A(t_0)=g(C-p_j^0)\det V_0\ne0.
+$$
+
+Here $V_0$ is the original matrix with a unit row. The multiplier clears all rational poles. Other logarithms have arguments $t+c-b>0$. Thus $B$ is analytic near every point of $0\le t<C+b$.
+
+Vanishing throughout the physical interval would imply vanishing on $0<t<C+b$. At zero $A$ has finite order $n$. If $B$ has order $m\ge n$, then $-B/A$ is bounded, unlike $\ln t$. If $m<n$, then $t^{n-m}\ln t\to0$, contradicting the nonzero leading term of $B$. Local vanishing of $B$ is impossible too.
+
+A nonsingular point exists inside (67). Only the determinant is continued. Every constructed state is strictly positive.
+
+**[Lean 4](verification/PROOFS.md#sec-12-2)**　[`Settings.log_obstruction`](verification/formal/Unified/LogEdge.lean#L10) · [`Settings.log_continuation`](verification/formal/Unified/Normalize.lean#L43) · [`probability_nodes`](verification/formal/Unified/Normalize.lean#L66) · [`clearing_analytic`](verification/formal/Unified/Sensors.lean#L141) · [`boundary_analytic`](verification/formal/Unified/Sensors.lean#L148) · [`singular_split`](verification/formal/Unified/Sensors.lean#L164) · [`nonsingular_nodes`](verification/formal/Unified/Sensors.lean#L178)
+
+<a id="sec-12-3"></a>
+
+### 12.3  Changing a single reading
+
+#### Analytic local inverse
+
+Take a strictly positive probability vector $p^*$ from §12.2. Work on the open positive orthant before fixing the trace coordinate in the image. Define
+
+<a id="eq-69"></a>
+
+$$
+\Psi(p)=\sum_{i=1}^d f(p_i),\qquad (D\Psi(p))_{ki}=V_k(p_i). \tag{69}
+$$
+
+The derivative is the transpose of the evaluation matrix in §12.2. Hence $\Psi$ has a real analytic local inverse $\psi$ near $\Psi(p^*)$. Shrink the ball in the image so that all coordinates of its inverse image are positive. For the designated entry $k$ take $\varepsilon>0$ smaller than the radius and set
+
+<a id="eq-70"></a>
+
+$$
+p(s)=\psi\big(\Psi(p^*)+\varepsilon\sin(s)\mathbf e_k\big). \tag{70}
+$$
+
+Since $k$ is distinct from the trace coordinate, $\sum_i p_i(s)=1$. At two times the designated sum agrees exactly when the sines agree. Every other sum is constant. Equations (63) and (64) transfer the equalities and inequalities to the physical readings.
+
+#### Matrix realization and scope
+
+Set $\rho(s)=\operatorname{diag}p(s)$. This linear embedding in a fixed basis preserves analyticity and periodicity. The diluted eigenvalues are exactly $m_i(r)$. This proves Theorem 19. All states on the path commute, so the mechanism needs no eigenbasis variation.
+
+The proof uses the singularity of one logarithmic derivative. The theorem requires an entropy entry. In the next section a prediction-only test acquires this entry by adjoining its entropy target.
+
+**[Lean 4](verification/PROOFS.md#sec-12-3)**　[`record_derivative`](verification/formal/Unified/Control.lean#L28) · [`local_control`](verification/formal/Unified/Control.lean#L48) · [`prescribe`](verification/formal/Unified/Control.lean#L74) · [`selective`](verification/formal/Unified/Selective.lean#L33) · [`diag_regular`](verification/formal/Unified/Realize.lean#L58) · [`fixed_iff`](verification/formal/Unified/Realize.lean#L67) · [`selective_matrix`](verification/formal/Unified/Realize.lean#L75)
+
+<a id="sec-12-4"></a>
+
+### 12.4  A sharp bound for both directions
+
+<a id="thm-20"></a>
+
+> **Theorem 20. Optimal fixed settings.** Fix a finite $R\subset(0,1]$ and either direction $F\to H$. The list may be empty and need not contain 1.
+
+<a id="eq-71"></a>
+
+$$
+\big[\forall\Gamma,\ K_F(D_R\Gamma)\Rightarrow K_H(\Gamma)\big]\iff |R|\ge d-1. \tag{71}
+$$
+
+#### Sufficiency
+
+Choose $d-1$ fractions. For any pair of times on any original history, Theorem 5 gives isospectrality, hence $K_H$. In fact $K_F(D_R\Gamma)\Leftrightarrow I(\Gamma)$ because isospectrality preserves all diluted readings.
+
+#### Necessity
+
+If $1\le |R|\le d-2$, adjoin the target $(H,1)$ to the source list $\{(F,r):r\in R\}$. The result has an entropy entry and length at most $d-1$. Apply Theorem 19 to vary only the target. For $d\ge3$ and empty $R$, first add a source entry.
+
+In dimension two with empty $R$, apply Theorem 19 to the single entry $(E,1)$. Theorem 12 then forces $G$ to vary too. In dimension one no measurements are necessary.
+
+#### Counting the original reading
+
+For $d\ge2$, count 1 if the source is already conserved. The worst case still requires $d-2$ additional fractions. A single operation in (49) may generate them by repetition. Equation (71) requires neither iteration on the transformed histories nor their membership in the original family.
+
+**[Lean 4](verification/PROOFS.md#sec-12-4)**　[`Paper.T20`](verification/formal/Unified/PaperExtension.lean#L105) · [`batch_iff`](verification/formal/Unified/Cost.lean#L15) · [`enough`](verification/formal/Unified/Cost.lean#L46) · [`few_nonempty`](verification/formal/Unified/LowerBound.lean#L18) · [`few_settings`](verification/formal/Unified/LowerBound.lean#L47) · [`fixed_cost`](verification/formal/Unified/Cost.lean#L65)
+
+<a id="sec-12-5"></a>
+
+### 12.5  Exceptional fractions for a fixed family
+
+Reverse the quantifiers. Fix a family independently of the fraction to be chosen. It may contain uncountably many histories. For each reading put
+
+<a id="eq-72"></a>
+
+$$
+Z_F(\Gamma)=\{r\in(0,1]:K_F(D_{\{r\}}\Gamma)\}. \tag{72}
+$$
+
+<a id="thm-21"></a>
+
+> **Theorem 21. Sharp exceptional sets.** If $I(\Gamma)$ holds, both sets equal $(0,1]$. Otherwise $d\ge2$ and each set has at most $d-2$ elements. For either direction, any prescribed set of $d-2$ fractions occurs as the exact $Z_F$ of a full-rank analytic periodic diagonal history on which the original target $H$ varies.
+
+**Proof.** Passing $d-1$ fractions would force isospectrality on each history by Theorem 5. Conversely apply the necessity construction of Theorem 20. All prescribed fractions pass and the original target varies. The family is therefore not isospectral, and the bound leaves room for no further fractions.
+
+#### Almost everywhere and uniformly
+
+Finite sets have measure zero for any atomless law. Taking the union of the exceptional sets for the two readings gives, for almost every $r\in(0,1]$,
+
+<a id="eq-73"></a>
+
+$$
+K_G(D_{\{r\}}\Gamma)\iff I(\Gamma)\iff K_E(D_{\{r\}}\Gamma). \tag{73}
+$$
+
+One random fraction also works simultaneously for any countable collection of families fixed in advance. For $d\ge3$ no single deterministic fraction works for all families. The test assumes exact constancy over a history. Finite time sampling, statistical noise and adaptive identification lie outside this model.
+
+**[Lean 4](verification/PROOFS.md#sec-12-5)**　[`Paper.T21`](verification/formal/Unified/PaperExtension.lean#L110) · [`exceptional`](verification/formal/Unified/Exceptions.lean#L16) · [`prescribed_exceptions`](verification/formal/Unified/Exceptions.lean#L31) · [`almost_every`](verification/formal/Unified/Exceptions.lean#L57) · [`countable_tests`](verification/formal/Unified/Exceptions.lean#L77)
+
+<a id="sec-13"></a>
+
+## 13  Entropy equality on a polynomial segment
+
+<a id="thm-22"></a>
+
+> **Theorem 22. Strict equality criterion.** Let $p,q,w$ be probability spectra and $P_w=\lambda P_p+\mu P_q$ with $\lambda,\mu>0$ and $\lambda+\mu=1$. If $B_p(v)=B_q(v)=B_w(v)$ for some $0<v\le1$, then $P_p=P_q$.
+
+**Proof.** With the notation of (20), for $0<r<1$ set
+
+<a id="eq-74"></a>
+
+$$
+M_p(r)=\prod_i m_i(r)=r^d P_p\big(a(1-r)/r\big)>0. \tag{74}
+$$
+
+Since $m_i-rm_i'=a$ and $\sum_i m_i'=0$,
+
+<a id="eq-75"></a>
+
+$$
+(\ln 2)(B_p(r)-rB_p'(r))=\ln d+a\ln M_p(r). \tag{75}
+$$
+
+Write $W=B_w-\lambda B_p-\mu B_q$. Then $M_w=\lambda M_p+\mu M_q$ by (74). Strict concavity of the logarithm gives, on $0<r<v$,
+
+<a id="eq-76"></a>
+
+$$
+W-rW'=\frac{a}{\ln2}(\ln M_w-\lambda\ln M_p-\mu\ln M_q)\ge0. \tag{76}
+$$
+
+Equality holds exactly when $M_p=M_q$. Equivalently, apply $\ln x\le x-1$ to the two ratios with denominator $M_w$ and take the weighted sum. Section 6 gives $W(0)=W'(0)=0$, so $W(r)/r$ extends continuously by zero.  In the interior, (76) yields
+
+<a id="eq-u17"></a>
+
+$$
+\frac{d}{dr}\left(\frac{W(r)}r\right)=-\frac{W(r)-rW'(r)}{r^2}\le0.
+$$
+
+Since $W(v)=0$, the nonincreasing quotient has value zero at both ends. It vanishes throughout, forcing equality everywhere in (76).
+
+Equation (74) now gives agreement at infinitely many distinct positive arguments, hence equality of polynomials. At $v=1$ only continuity at the endpoint is used.
+
+**[Lean 4](verification/PROOFS.md#sec-13)**　[`Paper.T22`](verification/formal/Unified/PaperExtension.lean#L120) · [`entropy_product`](verification/formal/Unified/Profile.lean#L41) · [`log_gap`](verification/formal/Unified/LogGap.lean#L10) · [`quotient_rigidity`](verification/formal/Unified/LogGap.lean#L37) · [`product_unique`](verification/formal/Unified/Profile.lean#L30) · [`strict_polynomial`](verification/formal/Unified/StrictPolynomial.lean#L12)
+
+<a id="sec-13-1"></a>
+
+### 13.1  At most two spectra for mixed readings
+
+<a id="thm-23"></a>
+
+> **Theorem 23. Two-spectrum bound.** Let $d\ge2$. If a collection of states has common gains at $d-2$ distinct interior priors and a common value of $B(v)$ for one $0<v\le1$, it has at most two spectra. A nonempty collection continuously parametrized by a connected space has just one.
+
+**Proof.** Choose one additional prior $t_*\in(0,1)$. By Theorem 4 different spectra have different gains there. If three occur, label them $p,w,q$ in increasing order of that gain. Put $z=a(1-t_*)/t_*$ and $R_i=P_i'(z)/P_i(z)$. The positive coefficient in (17) gives $R_p<R_w<R_q$. Set
+
+<a id="eq-77"></a>
+
+$$
+m=(R_q-R_w)P_q(z),\qquad n=(R_w-R_p)P_p(z). \tag{77}
+$$
+
+Both weights $\lambda=m/(m+n)$ and $\mu=n/(m+n)$ are positive. At the new point the polynomial $Q=\lambda P_p+\mu P_q$ satisfies
+
+<a id="eq-78"></a>
+
+$$
+Q'(z)-R_w Q(z)=\lambda(R_p-R_w)P_p(z)+\mu(R_q-R_w)P_q(z)=0. \tag{78}
+$$
+
+At the other $d-2$ points both polynomials already satisfy the equations for $P_w$. Their combination has the same two leading terms $z^d+z^{d-1}$ since every spectrum has unit mass. Together with the $d-1$ equations, these are precisely the data used in the reconstruction proof of Theorem 4. Uniqueness in the linear system of §5.1 gives $Q=P_w$. This step needs no assumption that arbitrary polynomial mixtures are spectra. Theorem 22 gives a contradiction.
+
+Finally $G_{t_*}$ is continuous. Two distinct values on a connected domain would give a third by the intermediate value property.
+
+**[Lean 4](verification/PROOFS.md#sec-13-1)**　[`Paper.T23`](verification/formal/Unified/PaperExtension.lean#L127) · [`barycenter`](verification/formal/Unified/Between.lean#L10) · [`observed_increases`](verification/formal/Unified/Between.lean#L23) · [`polynomial_between`](verification/formal/Unified/Between.lean#L34) · [`no_middle`](verification/formal/Unified/Between.lean#L70) · [`at_most_two`](verification/formal/Unified/TwoSpectra.lean#L46)
+
+<a id="sec-13-2"></a>
+
+### 13.2  One entropy setting and several gain settings
+
+Apply Theorem 23 to actual dilutions. Fix $d\ge2$, $v\in(0,1]$ and a finite $R\subset(0,1]$. On a continuous history $\rho$ require constancy of $E(D_v\rho)$ and of $G(D_r\rho)$ separately for all $r\in R$. The fraction $v$ may equal a member of $R$. Two different readings at that fraction still count as two labels.
+
+#### Corollary of Theorem 23
+
+Under this protocol, constancy of the readings forces isospectrality on every continuous history exactly when
+
+<a id="eq-79"></a>
+
+$$
+|R|+2\ge d. \tag{79}
+$$
+
+**Sufficiency.** Select $d-2$ prediction fractions. By (22) they give $d-2$ distinct priors $r/2$. Apply Theorem 23 on the connected time axis. Conversely, an isospectral history keeps every labelled reading constant.
+
+**Necessity.** If $|R|+2<d$, choose $x\in(0,1)\setminus R$ and adjoin $(G,x)$. The enlarged list contains entropy and has at most $d-1$ entries. Theorem 19 varies just the extra reading. All original tests pass but the changing extra reading excludes isospectrality.
+
+#### Where continuity matters
+
+The single-type protocol in Theorem 20 needs no continuity. The linear equations and entropy equality test in Theorem 23 exclude a third spectrum. Continuity rules out switching between two solutions. The distinction already appears in dimension three.
+
+In dimension four, for instance, taking the original $G,E$ together with $G(D_{1/2}\rho)$ attains (79). If the last test is omitted, the construction on the next page varies just that reading.
+
+**[Lean 4](verification/PROOFS.md#sec-13-2)**　[`Hybrid.matrix_data`](verification/formal/Unified/HybridLaw.lean#L15) · [`Hybrid.connected`](verification/formal/Unified/TwoSpectra.lean#L77) · [`Hybrid.hybrid_suffices`](verification/formal/Unified/HybridLaw.lean#L41) · [`Hybrid.hybrid_lower`](verification/formal/Unified/HybridCost.lean#L13) · [`Hybrid.hybrid_cost`](verification/formal/Unified/HybridCost.lean#L48)
+
+<a id="sec-13-3"></a>
+
+### 13.3  Joint conservation of the original readings
+
+<a id="thm-24"></a>
+
+> **Theorem 24. Joint threshold.** Joint conservation of $G,E$ forces isospectrality for every continuous density-matrix history exactly in dimensions $d\le3$. In dimension three the implication fails for jumps, even between full-rank commuting states.
+
+#### Proof and higher-dimensional examples
+
+Use Theorem 12 for $d\le2$. For $d=3$ take $v=1$ and $R=\{1\}$ in (79). If $d\ge4$, take the three labels
+
+<a id="eq-80"></a>
+
+$$
+(E,1),\qquad(G,1),\qquad(G,1/2). \tag{80}
+$$
+
+Theorem 19 gives a full-rank diagonal analytic periodic history on which only the third reading varies. An isospectral history stays isospectral after dilution, a contradiction. Both conservation predicates are true on this singleton, yet the test in Theorem 15 is incomplete. Completeness is therefore sufficient and not necessary for mutual implication.
+
+#### Preparing a three-dimensional jump
+
+For $0\le x\le1/9$ put $p(x)=(x,l,h)$, where
+
+<a id="eq-81"></a>
+
+$$
+D(x)=\frac{x(27x^2-66x+35)}{27x+4},\quad l,h=\frac{1-x\mp\sqrt{D(x)}}2. \tag{81}
+$$
+
+Here $0\le D\le9x$ and $D\le(1-3x)^2$. Clearing the denominator in the last inequality gives $4(1-9x)(1+x-6x^2)\ge0$. Thus $h\ge l\ge x$, the entries sum to one and $x$ is the minimum. The endpoints give the second and first spectra of (38), respectively.
+
+**[Lean 4](verification/PROOFS.md#sec-13-3)**　[`Paper.T24`](verification/formal/Unified/PaperExtension.lean#L134) · [`three_continuous`](verification/formal/Unified/HybridLaw.lean#L51) · [`both_without_iso`](verification/formal/Unified/Both.lean#L12) · [`Doublet.three_jump`](verification/formal/Unified/Joint.lean#L37) · [`joint_threshold`](verification/formal/Unified/Joint.lean#L53)
+
+<a id="sec-13-4"></a>
+
+### 13.4  Two points on a three-dimensional level curve
+
+By (81), $l+h=1-x$ and $(27x+4)lh=(2x-1)^2$. Combining fractions gives
+
+<a id="eq-82"></a>
+
+$$
+\sum_{i=1}^3\frac1{p_i(x)+1/3}=\frac{27}{5},\qquad G(p(x))=\frac15. \tag{82}
+$$
+
+Write $e(x)=E(p(x))$ and take $\delta=2^{-21}$. Equation (38) gives $e(1/9)>e(0)$. For the opposite inequality apply $\ln z\le z-1$ to the last two terms. At $x>0$,
+
+<a id="eq-83"></a>
+
+$$
+(\ln2)(e(x)-e(0))=\sum_i p_i\ln(2p_i)\le x\ln(2x)+x^2-x+D(x). \tag{83}
+$$
+
+Indeed $2(l^2+h^2)-l-h=x^2-x+D(x)$. Also $\ln2\ge1/2$, so $\ln(2\delta)=-20\ln 2\le-10$. Since $D(\delta)\le9\delta$, the upper bound is strictly negative. For any level strictly between $e(\delta)$ and $e(0)$, continuity gives
+
+<a id="eq-84"></a>
+
+$$
+0<x_1<\delta<x_2<1/9,\qquad e(x_1)=e(x_2). \tag{84}
+$$
+
+The diagonal states are both full rank and differ in their least eigenvalue. Use the first at time zero and the second at every other time. Equations (82) and (84) preserve both original readings. This completes Theorem 24.
+
+#### Logical distinction
+
+Both conservation predicates hold on this jump. Its role is to disprove the inference to isospectrality from their conjunction. The pairs in §10 each disprove a single direction instead.
+
+**[Lean 4](verification/PROOFS.md#sec-13-4)**　[`Doublet.bounds`](verification/formal/Unified/Arc.lean#L17) · [`Doublet.least`](verification/formal/Unified/Arc.lean#L29) · [`Doublet.inverse_sum`](verification/formal/Unified/Arc.lean#L48) · [`constant_gain`](verification/formal/Unified/Arc.lean#L59) · [`log_small`](verification/formal/Unified/Dip.lean#L15) · [`Doublet.falls`](verification/formal/Unified/Dip.lean#L28) · [`two_hits`](verification/formal/Unified/Dip.lean#L59)
+
+<a id="sec-13-5"></a>
+
+### 13.5  Reading the three thresholds
+
+Figure 4 plots $e(x)-e(0)$ along (81) at constant gain. The second panel enlarges the left endpoint. At height $[e(\delta)-e(0)]/2$ the markers locate the two occurrences in (84).
+
+![Entropy deficit on the arc and a close-up near zero](figures/doublet.svg)
+
+*Figure 4. Full arc and detail, with the latter in units of $\delta=2^{-21}$ horizontally and millionths of a bit vertically. Bisection approximates the markers. Existence follows from (83) and continuity.*
+
+#### Three distinct questions
+
+**One original reading.** For all history families, either law forces the other exactly for $d\le2$. Analyticity and full rank leave this threshold unchanged.
+
+**Both original readings.** Joint conservation on continuous histories determines isospectrality for $d\le3$. The two isolated solutions in dimension three explain the role of continuity.
+
+**Fixed measurements.** A single-type list needs $d-1$ fractions to guarantee the other law universally. For continuous histories with $d\ge2$, one entropy reading plus $d-2$ gains also attains that total for isospectrality.
+
+**[Lean 4](verification/PROOFS.md#sec-13-5)**　[`Doublet.entropy_continuous`](verification/formal/Unified/Dip.lean#L51) · [`Doublet.two_hits`](verification/formal/Unified/Dip.lean#L59) · [`Doublet.distinct`](verification/formal/Unified/Joint.lean#L16) · [`Paper.T12`](verification/formal/Unified/PaperExtension.lean#L24) · [`Paper.T20`](verification/formal/Unified/PaperExtension.lean#L105) · [`Paper.T24`](verification/formal/Unified/PaperExtension.lean#L134)
+
+<a id="sec-13-6"></a>
+
+### 13.6  Minimum total size across all allocations
+
+Choose a fixed list $T$ with any allocation between the two types of reading. One label specifies a type and a fraction. Say that $T$ detects isospectrality if, on every continuous history, constancy of every listed reading forces a constant spectrum.
+
+<a id="thm-25"></a>
+
+> **Theorem 25. Minimum total size.** The shortest detecting list has length $d-1$. The lower bound persists even if detection is required only for full-rank, analytic, periodic paths diagonal in one fixed basis.
+
+#### A stronger failure statement
+
+Let $|T|\le d-2$ and choose any omitted label $k$. Whenever $T\cup\{k\}$ contains an entropy entry, Theorem 19 keeps all listed readings fixed while varying $k$. Write $K_l$ for conservation of label $l$. Choosing an unused entropy fraction $v$ always gives a path satisfying
+
+<a id="eq-85"></a>
+
+$$
+(\forall l\in T,\ K_l)\ \land\ \neg K_{(E,v)}. \tag{85}
+$$
+
+Isospectrality would preserve every diluted reading. This path therefore changes spectrum. If the list includes the source and omits the original target of the other type, the same argument works with $k=(H,1)$.
+
+#### Existence of an optimal list
+
+In the other direction, take $d-1$ settings of a single type. The sufficiency proof of Theorem 20 even dispenses with continuity. For the collection $\mathcal T$ of detecting lists and every nonnegative integer $n$,
+
+<a id="eq-86"></a>
+
+$$
+(\exists T\in\mathcal T,\ |T|\le n)\iff d\le n+1. \tag{86}
+$$
+
+This is an existence statement. It does not assert that every allocation at this size succeeds.
+
+**[Lean 4](verification/PROOFS.md#sec-13-6)**　[`Paper.T25`](verification/formal/Unified/PaperExtension.lean#L139) · [`omitted_label`](verification/formal/Unified/AnyList.lean#L13) · [`short_list`](verification/formal/Unified/AnyList.lean#L42) · [`optimal_list`](verification/formal/Unified/AnyList.lean#L55)
+
+<a id="sec-13-7"></a>
+
+### 13.7  The weakest pair condition for continuous paths
+
+The proof of the largest relation in §11.3 used a jump. If a model permits only continuous paths, one must ask whether the endpoints can be joined within a single level set. Fix a direction $F\to H$.
+
+For a relation $R$ on states, call a set $S$ compatible if $R(X,Y)$ holds for all $X,Y\in S$, including $X=Y$. For every such set and real $c$, put
+
+<a id="eq-87"></a>
+
+$$
+S_c=\{X\in S:F(X)=c\}. \tag{87}
+$$
+
+Write $X\sim_{S_c}Y$ when some continuous path $[0,1]\to S_c$ joins the two states. The subscript distinguishes this from spectral equality.
+
+<a id="thm-26"></a>
+
+> **Theorem 26. Path component criterion.** The implication $K_F\Rightarrow K_H$ holds for all families of continuous paths respecting $R$ at every pair of times if and only if for every compatible $S$ and every $c$,
+
+<a id="eq-88"></a>
+
+$$
+X\sim_{S_c}Y\quad\Longrightarrow\quad H(X)=H(Y). \tag{88}
+$$
+
+**Necessity.** Extend a joining path constantly to the left of zero and to the right of one. The resulting real-time history is continuous, every pair is compatible, and the source stays at $c$. Apply the implication to its singleton family.
+
+**Sufficiency.** Take the range of one history for $S$. Under source conservation the range lies in one $S_c$. Any two points are joined by the intervening trajectory segment. Hence the target is constant on that history. For an unrestricted choice of paths in a given state domain, it suffices to test the path components of each source level in that domain.
+
+**[Lean 4](verification/PROOFS.md#sec-13-7)**　[`Paper.T26`](verification/formal/Unified/PaperExtension.lean#L143) · [`Arcs.curves_iff`](verification/formal/Unified/Components.lean#L23) · [`Arcs.components_iff`](verification/formal/Unified/Components.lean#L55)
+
+<a id="sec-13-8"></a>
+
+### 13.8  Why there need not be a largest relation
+
+Require either one of the two directions, or both. A reflexive symmetric relation is safe if it guarantees the chosen implications for every family of continuous paths subject to it. A largest safe relation must contain every safe relation under inclusion.
+
+<a id="thm-27"></a>
+
+> **Theorem 27. Existence of a largest relation.** For continuous histories a largest safe relation exists exactly when $d\le2$. In higher dimensions (88) remains exact, but no single safe relation contains all the others.
+
+#### Proof
+
+For any states $X,Y$ let $\Delta$ be the diagonal relation and put
+
+<a id="eq-89"></a>
+
+$$
+R_{XY}=\Delta\cup\{(X,Y),(Y,X)\}. \tag{89}
+$$
+
+Such a path takes at most two values. Any two distinct values would have to be $X,Y$. A continuous image of the real line is connected, whereas two distinct states form a disconnected set. Every such path is therefore constant. Both directions are safe. Lean uses the intermediate value property of the continuous target reading directly.
+
+Any largest safe relation $R_*$ would contain each $R_{XY}$. Thus
+
+<a id="eq-90"></a>
+
+$$
+R_*=\bigcup_{X,Y}R_{XY}=\mathcal D_d\times\mathcal D_d. \tag{90}
+$$
+
+In dimension at least three, Theorem 17 supplies an analytic counterexample to safety of the full relation in either prescribed direction. Through dimension two, Theorem 12 makes the full relation safe.
+
+An exact test for a given restriction and the existence of one weakest restriction are separate questions. The latter depends on whether jumps are allowed.
+
+**[Lean 4](verification/PROOFS.md#sec-13-8)**　[`Paper.T27`](verification/formal/Unified/PaperExtension.lean#L146) · [`Arcs.edge_pair`](verification/formal/Unified/Greatest.lean#L16) · [`Arcs.edge_three`](verification/formal/Unified/Greatest.lean#L24) · [`Arcs.edge_protects`](verification/formal/Unified/Greatest.lean#L29) · [`Arcs.greatest_full`](verification/formal/Unified/Greatest.lean#L51) · [`Arcs.greatest_iff`](verification/formal/Unified/Greatest.lean#L57)
+
+<a id="sec-14"></a>
+
+## 14  Formalization and verification
 
 #### Mathematical objects and Lean declarations
 
 The proofs use Lean 4.24.0 [\[10\]](#ref-10) and a pinned version of mathlib [\[11\]](#ref-11). On a nonempty finite index type, a state is a complex matrix with proofs of positivity and unit trace. Spectral equality counts the indices for each real eigenvalue, retaining zeros and degeneracies.
 
-The project includes 36 modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2) unchanged, plus 38 proof modules for this paper and one import module. Spectral witnesses and real trace pairings connect the preparation and score model in [\[1\]](#ref-1) to the spectral statistics and minimum-layer argument in [\[2\]](#ref-2).
+The project preserves 36 source modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2). It adds 87 proof modules and a top-level import. The mathlib revision matches both originals.
 
 #### What was checked
 
-Paper.lean restates the definitions and main theorems as D1–D3 and T1–T11 and derives them from the library. The review tables map every display to its sources. New proofs cover the gap and uniqueness in (4), support and relative entropy for singular inputs, unique linear reconstruction, the minimum-overlap condition and the analytic results behind both figures.
+Paper.lean and PaperExtension.lean check D1–D7 and T1–T27 in order. The bilingual audit links every displayed equation, key intermediate arguments and hypotheses to their declarations. It checks parameter ranges, quantifier order and equality conditions.
 
-Starting with only external dependencies, the Lean kernel replayed 1,742 distinct declarations from 91 project modules. The audit also checked 315 distinct names as theorems, 250 in the unified theory and 65 from the source papers. Transitive axioms are limited to propositional extensionality, classical choice and quotient soundness.
+Starting with only external dependencies, the kernel replays 2,422 declarations from 140 project modules. The audit also checks 583 distinct theorems, 518 in the unified theory and 65 from the two original works. The only transitive axioms are propositional extensionality, classical choice and quotient soundness.
 
 #### Scope of verification
 
-The kernel checks the Lean propositions and proofs. Matching the text to those propositions is a separate review. Rendering, historical claims, statistical feasibility under noise and the physical truth of preparation hypotheses lie outside the proofs. The verification guide gives versions, commands, signatures and the replay record.
+The kernel checks formal statements and proofs. Their correspondence to the prose is audited separately. The external analytic continuation argument cited in §11.10, figure rendering and numerical markers, finite-precision inference and physical realizability remain outside the kernel checks.
 
 [Review tables](REVIEW.en.md) · [Rebuild guide](verification/README.md) · [Statements](verification/SIGNATURES.txt) · [Kernel replay](verification/REPLAY.txt)
 
-**[Lean 4](verification/PROOFS.md#sec-11)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T1`](verification/formal/Unified/Paper.lean#L55) · [`Paper.T3`](verification/formal/Unified/Paper.lean#L96) · [`Paper.T6`](verification/formal/Unified/Paper.lean#L147) · [`Paper.T7`](verification/formal/Unified/Paper.lean#L159) · [`Paper.T11`](verification/formal/Unified/Paper.lean#L224)
+**[Lean 4](verification/PROOFS.md#sec-14)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.D7`](verification/formal/Unified/PaperExtension.lean#L93) · [`Paper.T1`](verification/formal/Unified/Paper.lean#L55) · [`Paper.T12`](verification/formal/Unified/PaperExtension.lean#L24) · [`Paper.T19`](verification/formal/Unified/PaperExtension.lean#L97) · [`Paper.T24`](verification/formal/Unified/PaperExtension.lean#L134) · [`Paper.T27`](verification/formal/Unified/PaperExtension.lean#L146)
 
-<a id="sec-12"></a>
+<a id="sec-15"></a>
 
-## 12  Discussion and conclusions
+## 15  Discussion and conclusions
 
 #### What is unified
 
@@ -850,15 +1775,15 @@ With a free second preparation, the individual spectra leave the relative eigenb
 
 #### Levels of conservation
 
-For arbitrary pairs of states, equality of the totals for every measure is equivalent to isospectrality. A single fixed measure can be insufficient. For a mixture-closed family reaching $u$, or for a pair connected by a unital channel, the extra structure makes the two scalar conservation statements equivalent. The preparation theorem derives isospectrality directly and hence all the conservation laws for totals.
+Use (45), (46) or (47) for a fixed family, its subfamilies or all histories obeying a pair constraint. For continuous paths use (88). No largest relation then exists from dimension three on. Theorems 15 and 16 supply operational conditions for equivalence with isospectrality without requiring exact mixing and an actual visit. Theorem 7 derives conservation directly from its own dynamical and preparation hypotheses.
 
-Theorem 18 of [\[2\]](#ref-2) gives a separate analytic argument for a single complete trajectory of a constant linear generator. Theorem 6 uses mixtures of histories. The single-trajectory analytic argument is outside this formalization. Restricting to a common support changes the reference if the dimension is changed and can alter the prediction readings.
+For a family yet to be chosen, Theorem 20 gives the worst-case cost of a fixed single-type protocol. For a given family, Theorem 21 identifies the exceptional-set bound. Assuming both original readings constant changes the question. In three dimensions the answer then depends on continuity.
 
 #### Conclusion
 
 The common object identified by these tests is the whole finite-dimensional spectrum with its multiplicities. Symmetry and order may still be redistributed for a fixed group. Conservation of the sum alone establishes no law for subsystems, gravitational mass or spatial scale. The latter applications require the physical constraints and independent calibrations in [\[1\]](#ref-1).
 
-**[Lean 4](verification/PROOFS.md#sec-12)**　[`identical_total`](verification/formal/Unified/Contrast.lean#L10) · [`orthogonal_total`](verification/formal/Unified/Contrast.lean#L23) · [`pair_conservation`](verification/formal/Unified/Binary.lean#L97) · [`universal_iff`](verification/formal/Unified/Master.lean#L31) · [`family_total_iff`](verification/formal/Unified/Correspondence.lean#L74) · [`drift_iff_every_total`](verification/formal/Unified/Correspondence.lean#L98)
+**[Lean 4](verification/PROOFS.md#sec-15)**　[`identical_total`](verification/formal/Unified/Contrast.lean#L10) · [`orthogonal_total`](verification/formal/Unified/Contrast.lean#L23) · [`pair_conservation`](verification/formal/Unified/Binary.lean#L97) · [`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T20`](verification/formal/Unified/PaperExtension.lean#L105) · [`Paper.T24`](verification/formal/Unified/PaperExtension.lean#L134) · [`Paper.T27`](verification/formal/Unified/PaperExtension.lean#L146)
 
 <a id="sec-refs"></a>
 
