@@ -1,0 +1,135 @@
+def Unified.readPrior : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
+fun ν f => ∫ (t : ℝ) in Set.Ioo 0 1, f t / t ∂ν
+def Unified.information : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      [Nonempty ι] →
+        {A : SymmetryOrderLaw.Mat ι} →
+          SymmetryOrderLaw.State A →
+            AddSubgroup ↥(selfAdjoint (SymmetryOrderLaw.Mat ι)) → MeasureTheory.Measure ℝ → ℝ × ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A} ha V ν =>
+  (Unified.readPrior ν fun t => (Unified.priorTrial ha t).sym V,
+    Unified.readPrior ν fun t => (Unified.priorTrial ha t).ord V)
+def Unified.totalInfo : {ι : Type} →
+  [inst : Fintype ι] →
+    [DecidableEq ι] →
+      [Nonempty ι] →
+        {A : SymmetryOrderLaw.Mat ι} →
+          SymmetryOrderLaw.State A →
+            AddSubgroup ↥(selfAdjoint (SymmetryOrderLaw.Mat ι)) → MeasureTheory.Measure ℝ → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A} ha V ν =>
+  (Unified.information ha V ν).1 + (Unified.information ha V ν).2
+@[reducible] def Unified.pointPrior : ℝ → MeasureTheory.Measure ℝ :=
+fun t => t.toNNReal • MeasureTheory.Measure.dirac t
+@[reducible] def Unified.entropyPrior : MeasureTheory.Measure ℝ :=
+(Real.log 2)⁻¹.toNNReal • MeasureTheory.volume
+Unified.prediction_case {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A : SymmetryOrderLaw.Mat ι}
+  (ha : SymmetryOrderLaw.State A) (V : AddSubgroup ↥(selfAdjoint (SymmetryOrderLaw.Mat ι))) :
+  have P := SymmetryOrder.Prediction.MatrixStates.single (SymmetryOrder.Prediction.MatrixStates.prepare ⋯);
+  Unified.information ha V (Unified.pointPrior (1 / 2)) = (P.sym V, P.ord V)
+Unified.entropy_case {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A B : SymmetryOrderLaw.Mat ι} {G : Type}
+  [Group G] [MeasurableSpace G] [MeasurableMul G] {μ : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure μ]
+  [μ.IsMulLeftInvariant] {U : G → SymmetryOrderLaw.Mat ι} (ha : SymmetryOrderLaw.State A)
+  (hb : SymmetryOrderLaw.State B) (avg : Unified.WeakAverage A B U μ) :
+  Unified.information ha (Unified.invariantScores U) Unified.entropyPrior =
+    (SymmetryOrderLaw.symmetricInfo ⋯, SymmetryOrderLaw.orderedInfo ⋯ ⋯)
+Unified.compact_average {ι : Type} [Fintype ι] [DecidableEq ι] {G : Type} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {U : G → SymmetryOrderLaw.Mat ι}
+  {A : SymmetryOrderLaw.Mat ι} [T2Space G] (hu : ∀ (g : G), Matrix.conjTranspose (U g) * U g = 1)
+  (hm : ∀ (g h : G), U (g * h) = U g * U h) (hc : Continuous U) (ha : SymmetryOrderLaw.State A) :
+  SymmetryOrderLaw.State (Unified.compactTwirl U A) ∧
+    Unified.WeakAverage A (Unified.compactTwirl U A) U (Unified.normalizedHaar G)
+Unified.information_integrable {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A B : SymmetryOrderLaw.Mat ι}
+  {G : Type} [Group G] [MeasurableSpace G] [MeasurableMul G] {μ : MeasureTheory.Measure G}
+  [MeasureTheory.IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] {U : G → SymmetryOrderLaw.Mat ι}
+  (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasureOnCompacts ν] (ha : SymmetryOrderLaw.State A)
+  (hb : SymmetryOrderLaw.State B) (avg : Unified.WeakAverage A B U μ) :
+  MeasureTheory.IntegrableOn (fun t => (Unified.priorTrial ha t).sym (Unified.invariantScores U) / t) (Set.Ioo 0 1) ν ∧
+    MeasureTheory.IntegrableOn (fun t => (Unified.priorTrial ha t).ord (Unified.invariantScores U) / t) (Set.Ioo 0 1) ν
+Unified.all_formulas {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A B : SymmetryOrderLaw.Mat ι} {G : Type}
+  [Group G] [MeasurableSpace G] [MeasurableMul G] {μ : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure μ]
+  [μ.IsMulLeftInvariant] {U : G → SymmetryOrderLaw.Mat ι} (ha : SymmetryOrderLaw.State A)
+  (hb : SymmetryOrderLaw.State B) (avg : Unified.WeakAverage A B U μ) :
+  have p := ⋯.eigenvalues;
+  have E := Unified.totalInfo ha (Unified.invariantScores U) Unified.entropyPrior;
+  E = SymmetryOrderLaw.deficit p ∧
+    E = (∫ (t : ℝ) in 0..1, Unified.gain p t / t) / Real.log 2 ∧
+      E = (-∫ (c : ℝ) in Set.Ioi 0, Unified.scaleKernel p c) / (2 * Real.pi * Real.log 2)
+Unified.scale_transform {ι : Type} [Fintype ι] [Nonempty ι] {p : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i) :
+  MeasureTheory.IntegrableOn (Unified.scaleKernel p) (Set.Ioi 0) MeasureTheory.volume ∧
+    (-∫ (c : ℝ) in Set.Ioi 0, Unified.scaleKernel p c) / (2 * Real.pi * Real.log 2) = SymmetryOrderLaw.deficit p
+Unified.information_total {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A B : SymmetryOrderLaw.Mat ι} {G : Type}
+  [Group G] [MeasurableSpace G] [MeasurableMul G] {μ : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure μ]
+  [μ.IsMulLeftInvariant] {U : G → SymmetryOrderLaw.Mat ι} (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsFiniteMeasureOnCompacts ν] (ha : SymmetryOrderLaw.State A) (hb : SymmetryOrderLaw.State B)
+  (avg : Unified.WeakAverage A B U μ) :
+  Unified.totalInfo ha (Unified.invariantScores U) ν = Unified.readPrior ν (Unified.gain ⋯.eigenvalues)
+Unified.universal_iff {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {G H : Type} [Group G] [Group H]
+  [MeasurableSpace G] [MeasurableSpace H] [MeasurableMul G] [MeasurableMul H] {μ : MeasureTheory.Measure G}
+  [MeasureTheory.IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] {κ : MeasureTheory.Measure H}
+  [MeasureTheory.IsProbabilityMeasure κ] [κ.IsMulLeftInvariant] {U : G → SymmetryOrderLaw.Mat ι}
+  {W : H → SymmetryOrderLaw.Mat ι} {A B C D : SymmetryOrderLaw.Mat ι} (ha : SymmetryOrderLaw.State A)
+  (hb : SymmetryOrderLaw.State B) (avg : Unified.WeakAverage A B U μ) (hc : SymmetryOrderLaw.State C)
+  (hd : SymmetryOrderLaw.State D) (avg' : Unified.WeakAverage C D W κ) (T : Finset ℝ)
+  (size : T.card + 1 = Fintype.card ι) (inside : ∀ t ∈ T, t ∈ Set.Ioo 0 1) :
+  have left := Unified.totalInfo ha (Unified.invariantScores U);
+  have right := Unified.totalInfo hc (Unified.invariantScores W);
+  have iso := ∀ (a : ℝ), {i | ⋯.eigenvalues i = a}.card = {i | ⋯.eigenvalues i = a}.card;
+  ((∀ t ∈ T, left (Unified.pointPrior t) = right (Unified.pointPrior t)) ↔ iso) ∧
+    ((∀ (ν : MeasureTheory.Measure ℝ), MeasureTheory.IsFiniteMeasureOnCompacts ν → left ν = right ν) ↔ iso)
+Unified.mixed_tests {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {A B : SymmetryOrderLaw.Mat ι}
+  (ha : SymmetryOrderLaw.State A) (hb : SymmetryOrderLaw.State B) (R : Finset ℝ) (size : R.card + 1 = Fintype.card ι)
+  (inside : ∀ r ∈ R, r ∈ Set.Ioc 0 1) :
+  have iso := ∀ (a : ℝ), {i | ⋯.eigenvalues i = a}.card = {i | ⋯.eigenvalues i = a}.card;
+  ((∀ (r : ℝ) (hr : r ∈ R),
+        SymmetryOrder.Prediction.MatrixStates.statistic ⋯ = SymmetryOrder.Prediction.MatrixStates.statistic ⋯) ↔
+      iso) ∧
+    ((∀ (r : ℝ) (hr : r ∈ R), SymmetryOrderLaw.deficit ⋯.eigenvalues = SymmetryOrderLaw.deficit ⋯.eigenvalues) ↔ iso)
+Unified.convex_family_equivalence {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  {Γ : Set (ℝ → SymmetryOrderLaw.Mat ι)} (valid : ∀ γ ∈ Γ, ∀ (s : ℝ), SymmetryOrderLaw.State (γ s)) (cv : Convex ℝ Γ)
+  (visit : ∃ γ ∈ Γ, ∃ t, γ t = SymmetryOrder.Kraus.mixed ι) :
+  have iso := ∀ (γ : ℝ → SymmetryOrderLaw.Mat ι) (hγ : γ ∈ Γ), SymmetryOrderLaw.SpectrallyConstant γ ⋯;
+  (Unified.Conserved Γ Unified.predictionRead ↔ iso) ∧ (Unified.Conserved Γ Unified.entropyRead ↔ iso)
+Unified.master_conservation {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {G : Type} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [T2Space G]
+  {U : G → SymmetryOrderLaw.Mat ι} {Γ : Set (ℝ → SymmetryOrderLaw.Mat ι)} {K : Set (SymmetryOrderLaw.Mat ι)}
+  {ρ : ℝ → SymmetryOrderLaw.Mat ι} (h : SymmetryOrderLaw.HistoryData Γ K) (mem : ρ ∈ Γ)
+  (rich : ∃ A ∈ K, Matrix.PosDef A) (low : SymmetryOrderLaw.MinimumApprox K)
+  (hu : ∀ (g : G), Matrix.conjTranspose (U g) * U g = 1) (hm : ∀ (g g' : G), U (g * g') = U g * U g')
+  (hc : Continuous U) :
+  have state := ⋯;
+  SymmetryOrderLaw.SpectrallyConstant ρ ⋯ ∧
+    ∀ (u v : ℝ) (ν : MeasureTheory.Measure ℝ),
+      MeasureTheory.IsFiniteMeasureOnCompacts ν →
+        Unified.totalInfo ⋯ (Unified.invariantScores U) ν = Unified.totalInfo ⋯ (Unified.invariantScores U) ν
+Unified.drift_iff_samples {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {ρ : ℝ → SymmetryOrderLaw.Mat ι}
+  (h : ∀ (t : ℝ), SymmetryOrderLaw.State (ρ t)) (hd : Differentiable ℝ ρ) (T : Finset ℝ)
+  (size : T.card + 1 = Fintype.card ι) (inside : ∀ t ∈ T, t ∈ Set.Ioo 0 1) :
+  have a := ⋯;
+  SymmetryOrderLaw.DriftFree ρ a ↔ ∀ (u v t : ℝ), t ∈ T → Unified.gain ⋯.eigenvalues t = Unified.gain ⋯.eigenvalues t
+Unified.unital_equivalence {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {α : Type} [Fintype α]
+  (K : α → SymmetryOrder.Kraus.Mat ι) (tp : SymmetryOrder.Kraus.TP K) (hu : SymmetryOrder.Kraus.channel K 1 = 1)
+  {X : SymmetryOrder.Kraus.Mat ι} {p q : ι → ℝ} (hp : SymmetryOrder.Kraus.Spectrum X p)
+  (hq : SymmetryOrder.Kraus.Spectrum (SymmetryOrder.Kraus.channel K X) q) {t : ℝ} (ht : t ∈ Set.Ioo 0 1) :
+  Unified.gain q t = Unified.gain p t ↔ Unified.bits q = Unified.bits p
+Unified.three_tests {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  {E : SymmetryOrderLaw.Mat ι → SymmetryOrderLaw.Mat ι} (hc : SymmetryOrder.Kraus.CPTP E) {p : ι → ℝ}
+  (hp : SymmetryOrder.Probe.Prob p) (hi : Function.Injective p) {c : ℝ} (h0 : 0 ≤ c) (h1 : c ≤ 4 / 3) :
+  (SymmetryOrder.Kraus.three p c E ↔ SymmetryOrder.Prediction.MatrixStates.probes p E) ∧
+    (SymmetryOrder.Kraus.three p c E ↔ Unified.entropyProbes p E) ∧
+      (SymmetryOrder.Kraus.three p c E ↔ SymmetryOrder.Kraus.conjugation E) ∧
+        (SymmetryOrder.Kraus.three p c E ↔ SymmetryOrder.Kraus.allScales E)
+Unified.pair_conservation {ι : Type} [Fintype ι] [DecidableEq ι] {A B : SymmetryOrderLaw.Mat ι} {t : ℝ}
+  {V : SymmetryOrderLaw.Mat ι} (hv : Matrix.conjTranspose V * V = 1) (hw : V * Matrix.conjTranspose V = 1)
+  (ha : SymmetryOrderLaw.State A) (hb : SymmetryOrderLaw.State B) (hx : SymmetryOrderLaw.State (Unified.rot V A))
+  (hz : SymmetryOrderLaw.State (Unified.rot V B)) (ht : t ∈ Set.Ioo 0 1)
+  (P Q : AddSubgroup ↥(selfAdjoint (SymmetryOrderLaw.Mat ι))) :
+  have T := Unified.binaryTrial ha hb ht;
+  have R := Unified.binaryTrial hx hz ht;
+  T.sym P + T.ord P = R.sym Q + R.ord Q
+Unified.Examples.same_bits_different_gain :
+  Unified.bits Unified.Examples.a = Unified.bits Unified.Examples.b ∧
+    Unified.gain Unified.Examples.a (1 / 2) = 1 / 9 ∧ Unified.gain Unified.Examples.b (1 / 2) = 13 / 105
+Unified.Examples.same_gain_different_bits :
+  Unified.gain Unified.Examples.c (1 / 2) = 1 / 5 ∧
+    Unified.gain Unified.Examples.d (1 / 2) = 1 / 5 ∧ Unified.bits Unified.Examples.d < Unified.bits Unified.Examples.c

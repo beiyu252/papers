@@ -1,0 +1,257 @@
+module Unified.Integral   declarations 34
+module SymmetryOrderLaw.Branches   declarations 8
+module SymmetryOrderLaw.Moments   declarations 6
+module SymmetryOrderLaw.Spectral   declarations 15
+module SymmetryOrderLaw.Conservation   declarations 27
+module SymmetryOrderLaw.Twirl   declarations 14
+module SymmetryOrderLaw.Mechanism   declarations 9
+module SymmetryOrderLaw.Minimum   declarations 7
+module SymmetryOrderLaw.Density   declarations 28
+module SymmetryOrderLaw.Lowest   declarations 14
+module SymmetryOrderLaw.Recovery   declarations 9
+module SymmetryOrderLaw.Approximation   declarations 5
+module SymmetryOrderLaw.Mixing   declarations 19
+module SymmetryOrderLaw.StateSpace   declarations 4
+module SymmetryOrderLaw.Equivalence   declarations 9
+module SymmetryOrderLaw.Histories   declarations 17
+module SymmetryOrderLaw.FullRank   declarations 6
+module SymmetryOrder.Prediction.Risk   declarations 49
+module SymmetryOrder.Prediction.States   declarations 43
+module SymmetryOrder.Core   declarations 109
+module SymmetryOrder.Prediction.MatrixStates   declarations 18
+module SymmetryOrder.Prediction.Optimum   declarations 3
+module SymmetryOrder.Quantum.Spectral   declarations 15
+module SymmetryOrder.Gravity.Model   declarations 66
+module SymmetryOrder.Gravity.Signals   declarations 67
+module SymmetryOrder.Gravity.Finite   declarations 36
+module SymmetryOrder.Gravity.Unbounded   declarations 19
+module SymmetryOrder.Gravity.Recovery   declarations 31
+module SymmetryOrder.Gravity.Moments   declarations 27
+module SymmetryOrder.Gravity.Tonelli   declarations 32
+module SymmetryOrder.Quantum.Countable   declarations 69
+module SymmetryOrder.Quantum.Exact   declarations 16
+module SymmetryOrder.Prediction.Spectrum   declarations 29
+module Unified.Bridge   declarations 12
+module Unified.Measurement   declarations 10
+module Unified.Twirl   declarations 32
+module Unified.Rolle   declarations 9
+module Unified.Polynomial   declarations 23
+module Unified.Sampling   declarations 16
+module Unified.Law   declarations 14
+module Unified.Dilution   declarations 15
+module Unified.EntropySamples   declarations 5
+module Unified.Binary   declarations 20
+module Unified.Residual   declarations 7
+module Unified.Haar   declarations 20
+module Unified.Compact   declarations 21
+module Unified.Operational   declarations 15
+module Unified.Scales   declarations 7
+shared Unified.bits.eq_1   same statement and proof
+module Unified.ScaleIntegral   declarations 32
+module Unified.Information   declarations 19
+module Unified.Strict   declarations 13
+module SymmetryOrder.Prediction.Rigidity   declarations 8
+shared Unified.bits.eq_1   same statement and proof
+module Unified.Channels   declarations 10
+shared SymmetryOrder.Probe.score.eq_1   same statement and proof
+module SymmetryOrder.Quantum.Majorization   declarations 34
+module SymmetryOrder.Quantum.Order   declarations 13
+module SymmetryOrder.Quantum.PairBounds   declarations 30
+module SymmetryOrder.Quantum.Uniform   declarations 28
+module SymmetryOrder.Quantum.Errors   declarations 15
+module SymmetryOrder.Quantum.Repair   declarations 25
+module SymmetryOrder.Quantum.HilbertSchmidt   declarations 28
+module SymmetryOrder.Quantum.Commutators   declarations 16
+module SymmetryOrder.Quantum.CommutatorGap   declarations 10
+module SymmetryOrder.Quantum.Variance   declarations 27
+module SymmetryOrder.Quantum.Gram   declarations 21
+module SymmetryOrder.Quantum.Vectors   declarations 23
+module SymmetryOrder.Quantum.Polar   declarations 6
+module SymmetryOrder.Quantum.Ancilla   declarations 24
+module SymmetryOrder.Quantum.TraceDuality   declarations 10
+module SymmetryOrder.Quantum.Diamond   declarations 9
+module SymmetryOrder.Quantum.SingularValues   declarations 5
+module SymmetryOrder.Quantum.Choi   declarations 10
+module SymmetryOrder.Prediction.ThreeStates   declarations 4
+module Unified.Probes   declarations 2
+module Unified.Master   declarations 4
+module Unified.Mixture   declarations 8
+module Unified.Family   declarations 14
+shared Unified.atom.eq_1   same statement and proof
+module Unified.Examples   declarations 20
+module Unified   declarations 0
+checked SymmetryOrder.Prediction.MatrixStates.physical_readings
+checked SymmetryOrder.Prediction.MatrixStates.criterion
+checked SymmetryOrderLaw.law_from_full_rank
+checked SymmetryOrderLaw.twirl_sum
+checked SymmetryOrderLaw.drift_iff_spectrum
+checked SymmetryOrder.Prediction.Trial.decompose
+checked SymmetryOrder.Prediction.Trial.unit
+checked SymmetryOrder.Prediction.State.quantum
+checked SymmetryOrder.Kraus.three_iff
+checked SymmetryOrderLaw.HistoryData.generator
+checked SymmetryOrderLaw.all_statistics
+checked SymmetryOrderLaw.averaging_identity
+checked SymmetryOrderLaw.kernel_weight_zero
+checked SymmetryOrderLaw.isospectral
+checked SymmetryOrderLaw.minimum_layer
+checked SymmetryOrderLaw.all_layers
+checked SymmetryOrderLaw.pairs_from_minimum
+checked SymmetryOrderLaw.law_from_histories
+checked Unified.standardized
+checked Unified.loss_expand
+checked Unified.loss_nonnegative
+checked Unified.pair_risk
+checked Unified.binary_gain
+checked Unified.pair_rotate
+checked Unified.pair_conservation
+checked Unified.bits_deficit
+checked Unified.split_sum
+checked Unified.split_transport
+checked Unified.half_atom
+checked Unified.spectral_witness
+checked Unified.first_paper
+checked Unified.second_paper
+checked Unified.components
+checked Unified.unified_law
+checked Unified.perm_bits
+checked Unified.perm_gain
+checked Unified.gain_stat
+checked Unified.bits_zero_uniform
+checked Unified.uniform_bits
+checked Unified.unital_equivalence
+checked Unified.entropy_white
+checked Unified.states_convex
+checked Unified.compact_average
+checked Unified.compact_conservation
+checked Unified.rolle_anchored
+checked Unified.along_continuous
+checked Unified.dilute_positive
+checked Unified.dilute_deriv
+checked Unified.slope_entropy
+checked Unified.curvature_entropy
+checked Unified.gain_curvature
+checked Unified.slope_zero
+checked Unified.entropy_samples
+checked Unified.equal_prior_samples
+checked Unified.diluted_equivalence
+checked Unified.Examples.valid
+checked Unified.Examples.same_bits_different_gain
+checked Unified.Examples.same_gain_different_bits
+checked Unified.sampling_grid
+checked Unified.uniform_state
+checked Unified.white_prediction
+checked Unified.white_entropy
+checked Unified.white_path
+checked Unified.convex_family_equivalence
+checked Unified.trace_rotation
+checked Unified.WeakAverage.invariant
+checked Unified.WeakAverage.pair
+checked Unified.WeakAverage.same_value
+checked Unified.WeakAverage.matching
+checked Unified.haar_optimum
+checked Unified.haar_minimax
+checked Unified.haar_components
+checked Unified.haar_nonnegative
+checked Unified.haar_conservation
+checked Unified.read_point
+checked Unified.read_entropy
+checked Unified.prediction_case
+checked Unified.information_nonnegative
+checked Unified.entropy_case
+checked Unified.density_integrable
+checked Unified.information_integrable
+checked Unified.information_total
+checked Unified.all_formulas
+checked Unified.mix_pos
+checked Unified.kernel_eq
+checked Unified.denom_pos
+checked Unified.kernel_continuous
+checked Unified.integrate_atom
+checked Unified.weight_pos
+checked Unified.density_eq
+checked Unified.integrable_density
+checked Unified.integrate_gain
+checked Unified.integral_open
+checked Unified.prior_integral
+checked Unified.dilution
+checked Unified.integrated_components
+checked Unified.snapshot_iff
+checked Unified.drift_iff_samples
+checked Unified.transfer_all
+checked Unified.universal_iff
+checked Unified.master_conservation
+checked Unified.three_tests
+checked Unified.complete_square
+checked Unified.diagonal_bound
+checked Unified.experiment_le
+checked Unified.measurement_optimum
+checked Unified.blend_state
+checked Unified.blend_spectrum
+checked Unified.spectrum_deficit
+checked Unified.mixed_readouts
+checked Unified.mixed_tests
+checked Unified.white_state
+checked Unified.white_reading
+checked Unified.trial_value
+checked Unified.trial_total
+checked Unified.trial_half
+checked Unified.trial_parts
+checked Unified.operational_integrals
+checked Unified.Sampling.poly_insert
+checked Unified.Sampling.coeffs
+checked Unified.Sampling.coeff_nonneg
+checked Unified.Sampling.log_deriv
+checked Unified.Sampling.poly_roots
+checked Unified.Sampling.roots_card
+checked Unified.Sampling.enough_shifts
+checked Unified.unchanged_iff_entropy
+checked Unified.entropy_criterion
+checked Unified.best_increment
+checked Unified.minimax_order
+checked Unified.gain_nonneg
+checked Unified.integral_nonnegative
+checked Unified.components_nonnegative
+checked Unified.Sampling.between
+checked Unified.Sampling.positive_eval
+checked Unified.Sampling.step_deriv
+checked Unified.Sampling.wr_zero
+checked Unified.shift_pos
+checked Unified.shift_inj
+checked Unified.atom_shift
+checked Unified.gain_shift
+checked Unified.recover_shift
+checked Unified.finite_test
+checked Unified.finite_test_bits
+checked Unified.inverse_moment
+checked Unified.logMoment_integrable
+checked Unified.logMoment_zero
+checked Unified.scale_atom_integral
+checked Unified.scale_log_sum
+checked Unified.scale_entropy
+checked Unified.scale_transform
+checked Unified.scale_prior_identity
+checked Unified.scale_resolvent
+checked Unified.scale_test
+checked Unified.scales_iff_priors
+checked Unified.slope_le
+checked Unified.remainder
+checked Unified.strict_gain
+checked Unified.strict_bits
+checked Unified.majorization_iff
+checked Unified.diagonal_read
+checked Unified.diagonal_value
+checked Unified.rot_prod
+checked Unified.rot_back
+checked Unified.rot_hermitian
+checked Unified.value_rot
+checked Unified.diag_comm
+checked Unified.spectral_comm
+checked Unified.value_bound
+checked Unified.value_witness
+checked Unified.Average.matching
+checked Unified.Average.read
+checked Unified.Average.same_value
+checked Unified.restricted_optimum
+axioms #[Classical.choice, Quot.sound, propext]
+PASS   modules 78   kernel declarations 1550   roots 173
