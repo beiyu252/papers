@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="318" viewBox="0 0 1280 318" role="img">
+<title>Two logarithmic lifts and the return formed by translation and reversal.</title>
+<rect width="1280" height="318" fill="#f8fbfb"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="30.00" y="43.00" fill="#122f46" font-size="31" text-anchor="start" font-weight="700">A</text>
+<text x="674.00" y="43.00" fill="#122f46" font-size="31" text-anchor="start" font-weight="700">B</text>
+<line x1="638.00" y1="14.00" x2="638.00" y2="304.00" stroke="#d3dfe2" stroke-width="2.4" />
+<line x1="142.48" y1="154.66" x2="403.47" y2="71.42" stroke="#00766c" stroke-width="4.3" /><polygon points="421.57,65.65 405.90,79.04 401.03,63.80" fill="#00766c"/>
+<line x1="142.48" y1="161.34" x2="403.47" y2="244.58" stroke="#b64b20" stroke-width="4.3" /><polygon points="421.57,250.35 401.03,252.20 405.90,236.96" fill="#b64b20"/>
+<line x1="433.00" y1="243.00" x2="433.00" y2="93.00" stroke="#425d70" stroke-width="4.3" stroke-dasharray="10 7"/><polygon points="433.00,74.00 441.00,93.00 425.00,93.00" fill="#425d70"/>
+<circle cx="132.00" cy="158.00" r="10" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="433.00" cy="62.00" r="10" fill="#00766c" stroke="white" stroke-width="2.5"/>
+<circle cx="433.00" cy="254.00" r="10" fill="#b64b20" stroke="white" stroke-width="2.5"/>
+<text x="123.00" y="208.00" fill="#122f46" font-size="34" text-anchor="middle" font-weight="400">(z₀, ℓ⁰)</text>
+<text x="461.00" y="73.00" fill="#00766c" font-size="34" text-anchor="start" font-weight="400">(z, ℓ)</text>
+<text x="461.00" y="265.00" fill="#b64b20" font-size="34" text-anchor="start" font-weight="400">(z, m)</text>
+<text x="455.00" y="169.00" fill="#425d70" font-size="32" text-anchor="start" font-weight="400">+ τn</text>
+<text x="271.00" y="83.00" fill="#00766c" font-size="33" text-anchor="middle" font-weight="400">γ₁</text>
+<text x="271.00" y="259.00" fill="#b64b20" font-size="33" text-anchor="middle" font-weight="400">γ₂</text>
+<line x1="793.50" y1="250.72" x2="1060.41" y2="167.25" stroke="#00766c" stroke-width="4.3" /><polygon points="1078.55,161.58 1062.80,174.89 1058.03,159.62" fill="#00766c"/>
+<line x1="1079.50" y1="154.72" x2="812.59" y2="71.25" stroke="#b64b20" stroke-width="4.3" /><polygon points="794.45,65.58 814.97,63.62 810.20,78.89" fill="#b64b20"/>
+<line x1="783.00" y1="243.00" x2="783.00" y2="93.00" stroke="#425d70" stroke-width="4.3" stroke-dasharray="10 7"/><polygon points="783.00,74.00 791.00,93.00 775.00,93.00" fill="#425d70"/>
+<circle cx="783.00" cy="254.00" r="10" fill="#122f46" stroke="white" stroke-width="2.5"/>
+<circle cx="1090.00" cy="158.00" r="10" fill="#00766c" stroke="white" stroke-width="2.5"/>
+<circle cx="783.00" cy="62.00" r="10" fill="#b64b20" stroke="white" stroke-width="2.5"/>
+<text x="792.00" y="301.00" fill="#122f46" font-size="34" text-anchor="middle" font-weight="400">(z₀, ℓ⁰)</text>
+<text x="1113.00" y="169.00" fill="#00766c" font-size="34" text-anchor="start" font-weight="400">(z, ℓ)</text>
+<text x="847.00" y="36.00" fill="#b64b20" font-size="32" text-anchor="middle" font-weight="400">(z₀, ℓ⁰ + τn)</text>
+<text x="763.00" y="169.00" fill="#425d70" font-size="32" text-anchor="end" font-weight="400">+ τn</text>
+<text x="947.00" y="256.00" fill="#00766c" font-size="33" text-anchor="middle" font-weight="400">γ₁</text>
+<text x="1031.00" y="94.00" fill="#b64b20" font-size="32" text-anchor="middle" font-weight="400">(γ₂ + τn)⁻¹</text>
+</g>
+</svg>

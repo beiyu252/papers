@@ -1,6 +1,6 @@
-/** Rebuild the four vector figures using Node.js 20+ without packages.
+/** Rebuild the six vector figures using Node.js 20+ without packages.
  *  Run with --check to compare the generated SVGs with the published ones.
- *  All plots are generated from the formulas. The plot markers for Figure 4 are numerical. */
+ *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figure 6 are numerical. */
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 const dir = new URL("../figures/",import.meta.url);
@@ -218,4 +218,87 @@ emitPair("doublet","Entropy deficit difference in bits at gain 1/5, over the who
   parts.push(dot(xx,yy,amber,9),label(i?"x₁":"x₂",xx+(i?24:22),yy-20,amber,25,"start",700));
   return parts.join("\n");
 });
-console.log("PASS  four figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals");
+
+// Figure 5. Two lifts with equal exponential values and the translated return.
+// Straight arrows encode the chain relation, with no assertion on path geometry.
+function arrow(x,y,u,v,color,pattern=""){
+  const hyp=Math.hypot(v-y,u-x),a=(u-x)/hyp,b=(v-y)/hyp;
+  const tip=[u-12*a,v-12*b],back=[tip[0]-19*a,tip[1]-19*b];
+  const pts=[tip,[back[0]-8*b,back[1]+8*a],[back[0]+8*b,back[1]-8*a]];
+  return line(x+11*a,y+11*b,back[0],back[1],color,4.3,pattern)+
+    '<polygon points="'+pts.map(p=>p.map(fmt).join(",")).join(" ")+'" fill="'+color+'"/>';
+}
+function liftedDiagram(){
+ const parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="318" viewBox="0 0 1280 318" role="img">',
+  '<title>Two logarithmic lifts and the return formed by translation and reversal.</title>',
+  '<rect width="1280" height="318" fill="#f8fbfb"/>','<g font-family="Arial, DejaVu Sans, sans-serif">',
+  label("A",30,43,navy,31,"start",700),label("B",674,43,navy,31,"start",700),line(638,14,638,304,grid,2.4),
+  arrow(132,158,433,62,teal),arrow(132,158,433,254,amber),
+  arrow(433,254,433,62,muted,'stroke-dasharray="10 7"'),
+  dot(132,158,navy,10),dot(433,62,teal,10),dot(433,254,amber,10),
+  label("(z₀, ℓ⁰)",123,208,navy,34),label("(z, ℓ)",461,73,teal,34,"start"),
+  label("(z, m)",461,265,amber,34,"start"),label("+ τn",455,169,muted,32,"start"),
+  label("γ₁",271,83,teal,33),label("γ₂",271,259,amber,33),
+  arrow(783,254,1090,158,teal),arrow(1090,158,783,62,amber),
+  arrow(783,254,783,62,muted,'stroke-dasharray="10 7"'),
+  dot(783,254,navy,10),dot(1090,158,teal,10),dot(783,62,amber,10),
+  label("(z₀, ℓ⁰)",792,301,navy,34),label("(z, ℓ)",1113,169,teal,34,"start"),
+  label("(z₀, ℓ⁰ + τn)",847,36,amber,32),label("+ τn",763,169,muted,32,"end"),
+  label("γ₁",947,256,teal,33),label("(γ₂ + τn)⁻¹",1031,94,amber,32),
+  '</g>','</svg>',''];
+ const file=new URL("returns.svg",dir),svg=parts.join("\n");
+ if(check)assert.equal(svg,readFileSync(file,"utf8"),"returns");
+ else writeFileSync(file,svg);
+}
+liftedDiagram();
+
+// Figure 6. Jacobi rotations on the real symmetric matrix in (59).
+const orbitSpectrum = u=>{
+ const a=Math.sqrt(35)*Math.cos(Math.PI*u), b=Math.sqrt(14)*Math.sin(Math.PI*u)
+ const m=[[7,a,b],[a,9,0],[b,0,2]]
+ for(let step=0;step<40;step++){
+  let [p,q]=[[0,1],[0,2],[1,2]].sort(([i,j],[k,l])=>Math.abs(m[k][l])-Math.abs(m[i][j]))[0]
+  let s=m[p][q];if(Math.abs(s)<1e-15)break
+  let z=(m[q][q]-m[p][p])/(2*s),t=(z<0?-1:1)/(Math.abs(z)+Math.hypot(1,z)),c=1/Math.hypot(1,t),d=c*t
+  const j=3-p-q,lo=m[p][j],hi=m[q][j]
+  m[p][j]=m[j][p]=c*lo-d*hi
+  m[q][j]=m[j][q]=d*lo+c*hi
+  m[q][q]+=t*s;m[p][p]-=t*s;m[p][q]=m[q][p]=0
+ }
+ return m.map((r,i)=>Math.abs(r[i])<1e-13?0:r[i]/18).sort((a,b)=>a-b)
+};
+const plotTimes=Array.from({length:513},(_,j)=>j/256);
+const orbitData=plotTimes.map(t=>{
+ const s=orbitSpectrum(t),c=Math.cos(Math.PI*t),h=Math.sin(Math.PI*t);
+ assert(s.every(u=>u>=0));
+ near(s.reduce((x,y)=>x+y,0),1);
+ for(const b of [0,1/3,1,2]){
+   const det=p=>p.reduce((v,u)=>v*(b+u),1);
+   near(det(s),c*c*det(x)+h*h*det(y),1e-11);
+ }
+ const G=gain(s,0.5),E=Math.log2(3)-entropy(s);
+ near(G,1/5);
+ assert(.57<E&&E<.60);
+ return {t,G,E};
+});
+for(let j=0;j<257;j++) near(orbitData[j].E,orbitData[j+256].E);
+near(orbitData[0].E,Math.log2(3)-entropy(x));
+near(orbitData[128].E,Math.log2(3)-entropy(y));
+assert(orbitData[0].E>orbitData[128].E);
+emitPair("orbit","Constant gain G and varying entropy deficit E on the periodic orbit in equation (59).",i=>{
+  const ticks=[[0,"0"],[.5,"1/2"],[1,"1"],[1.5,"3/2"],[2,"2"]];
+  const {X,Y,parts}=i?
+    axes(640,"B    E   (bit)","s / π",2,.57,.60,ticks,[[.57,"0.57"],[.58,"0.58"],[.59,"0.59"],[.60,"0.60"]]):
+    axes(0,"A    G","s / π",2,.17,.23,ticks,[[.17,"0.17"],[.19,"0.19"],[.21,"0.21"],[.23,"0.23"]]);
+  // The horizontal axis is the lower endpoint of the plotted range.
+  parts.pop();
+  parts.push(line(X(0),Y(i ? .57 : .17),X(2),Y(i ? .57 : .17),muted,2.2));
+  if(!i)parts.push(label("1/5",X(1),Y(.2)-22,teal,27,"middle",700));
+  const col=i?amber:teal,coord=d=>i?d.E:d.G;
+  parts.push('<polyline fill="none" stroke="'+col+'" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" points="'+orbitData.map(d=>fmt(X(d.t))+","+fmt(Y(coord(d)))).join(" ")+'"/>');
+  for(const j of [0,128,256,384,512]){
+    const d=orbitData[j];parts.push(dot(X(d.t),Y(coord(d)),col,8.4));
+  }
+  return parts.join("\n");
+});
+console.log("PASS  six figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples");

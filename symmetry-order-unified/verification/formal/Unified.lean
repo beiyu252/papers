@@ -1,9 +1,9 @@
-import Unified.PaperExtension
+import Unified.PaperPeriods
 
 /-!
 # Unified symmetry and order information
 
-* Unified.Paper.D1–D7, T1–T27: a direct checklist in manuscript order.
+* Unified.Paper.D1–D7, T1–T38: a direct checklist in manuscript order.
 * Unified.experiment_gap and unique_value_optimum: exact variational identity.
 * Unified.point_information, compact_relative: the two experimental
   components and ordinary quantum relative entropies with explicit support.
@@ -17,4 +17,9 @@ import Unified.PaperExtension
 * Unified.Settings: optimal fixed tests, prescribed failures and almost-everywhere results.
 * Unified.Arcs: continuous paths and existence of a greatest relation.
 * Unified.Hybrid, Unified.Doublet: mixed measurements and the joint threshold.
+* Unified.Phases.monodromy_rigidity: labelled loops and meromorphic extension.
+* Unified.Phases.loop_rigidity: the product as the new parameter.
+* Unified.EntropyOrbit.uncountable: rigidity from one uncountable level set.
+* Unified.EntropyOrbit.accumulating: rigidity even at a singular accumulation point.
+* Unified.Monodromy.positive_connected: one positive tuple per lifted path component.
 -/

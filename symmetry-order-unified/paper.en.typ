@@ -1,7 +1,7 @@
 #import "layout.typ": *
 #show: frame.with(false, "A Unified Definition and Conservation Law for Symmetry–Order Information", "Conservation of symmetry–order information")
 
-#opener(false, [A Unified Definition and Conservation Law for Symmetry–Order Information], [Binary prediction, relative entropy and the weakest conditions for mutual implication])
+#opener(false, [A Unified Definition and Conservation Law for Symmetry–Order Information], [Binary prediction, relative entropy and rigidity on one orbit])
 
 #sub[Abstract] <sec-front>
 
@@ -11,13 +11,13 @@ For optimal gain $G_t$ at prior $t$, including states with zero eigenvalues,
 
 $ log_2 d - S_("vN") \( rho \) = frac(1, ln 2) integral_0^1 frac(G_t \( rho \), t) thin dif t . $
 
-For arbitrary history families, either conservation law implies the other exactly when $d lt.eq 2$. We give necessary and sufficient spectral tests in higher dimensions. Finite chains or two-time limits can replace convexity and an actual visit to the maximally mixed state. Retaining either hypothesis alone admits full-rank analytic counterexamples in both directions. A largest admissible pair relation exists with jumps. For continuous paths it ceases to exist in dimension three and above.
+Universal equivalence for arbitrary histories holds exactly in dimensions $d lt.eq 2$. We give sharp tests for fixed families and endpoint constraints. Finite or limiting comparisons can replace closure under mixing and access to the maximally mixed state. The sharp cost of prespecified fractions of one type is $d - 1$.
 
-The sharp uniform cost is $d - 1$ fixed fractions of one type. For a fixed nonisospectral family each reading has at most $d - 2$ exceptional fractions. On continuous histories joint conservation forces isospectrality exactly for $d lt.eq 3$. We formalize these results in Lean 4.
+On a complete density matrix orbit of a fixed real-linear equation, constant entropy is equivalent to constant spectrum with multiplicities and implies conservation of $G$. The converse fails in dimension three. We prove a continuation and period criterion for logarithms and give a differential algebra proof. A finite accumulation point of one entropy level suffices, even at a possible rank drop. Lean 4 verifies the main theorems.
 
 #v(1fr)
 #block(width:100%, inset:(top:9pt), stroke:(top:0.58pt+rule))[
-  #labeltext[Keywords] #h(6pt)#text(size:10.4pt,fill:steel)[symmetry–order conservation, quantum relative entropy, binary prediction, group averaging, isospectral evolution, Lean 4]
+  #labeltext[Keywords] #h(6pt)#text(size:10.4pt,fill:steel)[symmetry–order conservation, quantum relative entropy, binary prediction, entropy rigidity, analytic continuation, Lean 4]
 ]
 
 #pagebreak()
@@ -30,33 +30,33 @@ The sharp uniform cost is $d - 1$ fixed fractions of one type. For a fixed nonis
 #tocrow("4", [One definition indexed by a prior measure], <sec-4>, sub: false)
 #tocrow("5", [A finite test for the full spectrum], <sec-5>, sub: false)
 #tocrow("6", [Finite entropy tests by mixing], <sec-6>, sub: false)
-#tocrow("6.1", [When the two laws imply each other], <sec-6-1>, sub: true)
 #tocrow("7", [Conservation from preparation hypotheses], <sec-7>, sub: false)
 #tocrow("8", [Finite tests for the scale family], <sec-8>, sub: false)
 #tocrow("9", [One input through a unital channel], <sec-9>, sub: false)
 #tocrow("10", [Two exact counterexamples in dimension three], <sec-10>, sub: false)
 #tocrow("11", [What survives without preparation assumptions?], <sec-11>, sub: false)
-#tocrow("11.3", [Weakest conditions for three quantifiers], <sec-11-3>, sub: true)
-#tocrow("11.6", [Approximation at two times], <sec-11-6>, sub: true)
 #tocrow("12", [How many fractions are necessary?], <sec-12>, sub: false)
-#tocrow("12.4", [A sharp bound for both directions], <sec-12-4>, sub: true)
-#tocrow("12.5", [Exceptional fractions for a fixed family], <sec-12-5>, sub: true)
 #tocrow("13", [Entropy equality on a polynomial segment], <sec-13>, sub: false)
-#tocrow("13.3", [Joint conservation of the original readings], <sec-13-3>, sub: true)
-#tocrow("13.7", [The weakest pair condition for continuous paths], <sec-13-7>, sub: true)
-#tocrow("14", [Formalization and verification], <sec-14>, sub: false)
-#tocrow("15", [Discussion and conclusions], <sec-15>, sub: false)
+#tocrow("14", [Entropy rigidity on one complete orbit], <sec-14>, sub: false)
+#tocrow("15", [Continuing algebraic roots and logarithms], <sec-15>, sub: false)
+#tocrow("16", [Punctured disks and finite returns], <sec-16>, sub: false)
+#tocrow("17", [A second proof using the product as parameter], <sec-17>, sub: false)
+#tocrow("18", [Differential algebra in the original time], <sec-18>, sub: false)
+#tocrow("19", [Local analytic labels from power sums], <sec-19>, sub: false)
+#tocrow("20", [Exactly which monomials are constant], <sec-20>, sub: false)
+#tocrow("21", [Formalization and verification], <sec-21>, sub: false)
+#tocrow("22", [Discussion and conclusions], <sec-22>, sub: false)
 #tocrow("", [References], <sec-refs>, sub: false)
 
 #sub[Conventions]
 
-Physical time is $s$. The prior $t$ is the probability of preparing $rho$. The mixing fraction $r$ specifies how much of $rho$ is retained in a test input. These variables are independent. We fix the physical dimension $d gt.eq 1$, write $a = 1 \/ d$ and $u = a I$, and count eigenvalues with all multiplicities, including zeros.
+Time $s$, preparation prior $t$ and retained fraction $r$ are independent. Fix $d gt.eq 1$, $a = 1 \/ d$ and $u = a I$. Spectra include multiplicity and zeros. Sections 14--20 reuse letters locally, including $a$ for a limit point and $t$ for time.
 
-We use natural logarithms for $ln$. The von Neumann entropy and ordinary quantum relative entropy $D_2$ are in bits. The subscript 2 indicates the logarithm base only. The group has probability measure $mu$. The measure on priors is $nu$.
+We write $ln$ for the natural logarithm. Von Neumann entropy and relative entropy $D_2$ use bits. The subscript is the base. The group has probability measure $mu$ and the weight on priors is $nu$.
 
 #sub[Reading guide]
 
-See Theorem 3 for definitions and Theorems 6--7 for preparation and evolution. Start with §11 for implications, §12 for sampling and §13 for joint conservation and continuity. Footer links lead to Lean. D1--D7 and T1--T27 check the statements.
+For implications see §§11--13. For single orbits read §11.10 and §§14--20. Footer links lead to Lean. D1--D7 and T1--T38 check definitions and theorems.
 
 #pagebreak()
 
@@ -70,13 +70,13 @@ Sections 23--25 of #basecite("1") define symmetry and order by restricted predic
 
 Quantum estimation under quadratic loss goes back to Personick #basecite("3"). Risk and divergence in binary experiments have a general theory #basecite("4"). Integral relations between relative entropy and chi-squared divergence appear in #basecite("5"). The entropy increase under twirling is the relative entropy of asymmetry #basecite("6"). These results provide the background for our integral representation.
 
-#sub[Three questions]
+#sub[From definitions to conservation]
 
-How can one experiment recover both pairs of components? Sections 2--4 give the conversion. What forces isospectrality? Sections 5--10 treat finite measurements, preparations, scales, channels and counterexamples. What suffices for each implication? Section 11 distinguishes three quantifiers and gives exact tests and weaker preparation hypotheses. Sections 12--13 determine optimal setting counts and the joint threshold, then return to continuous paths.
+Sections 2--4 derive both definitions from one experiment. Sections 5--10 study measurements and preparations forcing isospectrality. Sections 11--13 separate the quantifiers in the implications and give exact tests, optimal counts and dimension thresholds for continuous paths.
 
-The object throughout is a whole density matrix of fixed dimension. Observing a subsystem, changing the dimension or allowing an arbitrary second preparation requires specifying the reference and the available scores anew.
+Section 11.10 asks which implication holds on a complete linear orbit. Sections 14--20 derive the entropy rigidity result in §17 of #basecite("2"), justify its continuation steps and weaken constant entropy to accumulation of one level at a finite time. We consider whole density matrices of fixed dimension.
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Bridge.lean#L58")[first\_paper] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Information.lean#L42")[prediction\_case] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RelativeEntropy.lean#L122")[compact\_relative] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MinimumOverlap.lean#L84")[conservation\_from\_overlap]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Bridge.lean#L58")[first\_paper] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Information.lean#L42")[prediction\_case] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RelativeEntropy.lean#L122")[compact\_relative] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MinimumOverlap.lean#L84")[conservation\_from\_overlap] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35]]
 
 #pagebreak()
 
@@ -834,9 +834,9 @@ The matrix is Hermitian, has trace one and is $2 pi$-periodic. With $x \, y$ fro
 
 The right side is positive for $z > 0$, excluding negative eigenvalues. Both endpoint polynomials satisfy $P' = \( 27 \/ 5 \) P$ at $z = 1 \/ 3$, so the combination does too. Equation (17) yields $G \( X \( s \) \) = 1 \/ 5$, whereas (38) gives $E \( X \( pi \/ 2 \) \) < E \( X \( 0 \) \)$.
 
-Only this orbit is required to be physical. Positivity of the flow on arbitrary inputs is not assumed. For the reverse direction, the entropy rigidity argument of #basecite("2"), §17, Theorem 18 gives isospectrality and hence constant $G$. Its analytic continuation step is outside the Lean proofs here.
+Only this orbit must be physical. Theorem 28 proves the reverse implication in every dimension via isospectrality. Sections 15--16 supply the continuation argument of #basecite("2"), §17. Section 19 needs only one level with a finite accumulation point.
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L28")[Orbit.shifted] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L55")[Orbit.state] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L74")[Orbit.resolvent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L66")[exact\_failure]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L28")[Orbit.shifted] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L55")[Orbit.state] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L74")[Orbit.resolvent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L66")[exact\_failure] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35]]
 
 #pagebreak()
 
@@ -1216,31 +1216,1101 @@ An exact test for a given restriction and the existence of one weakest restricti
 
 #pagebreak()
 
-#head("14")[Formalization and verification] <sec-14>
+#head("14")[Entropy rigidity on one complete orbit] <sec-14>
+
+#claim[#strong[Theorem 28. Complete orbit.] Let $A \( s \)$ be a density matrix in fixed finite dimension for every real time, with $dot(A) \( s \) = L \( A \( s \) \)$ for one fixed real-linear operator $L$. The following are equivalent. Each implies constant $G$.]
+
+#numbered("91", [$ E \( A \( s \) \) = upright(c o n s t) med arrow.l.r.double med upright(s p e c) thin A \( s \) = upright(c o n s t) $]) <eq-91>
+
+#numbered("92", [$ arrow.l.r.double quad "Tr" \( P_lambda \( s \) dot(A) \( s \) \) = 0 quad \( forall s \, med lambda in upright(s p e c) thin A \( s \) \) . $]) <eq-92>
+
+Here $P_lambda \( s \)$ projects onto the whole eigenspace. By §7.2 the remaining step is entropy to spectrum. Constant $G$ is insufficient by Theorem 18. Positivity for other initial data is unnecessary.
+
+#sub[The sum and the complex trace]
+
+By §4.2, $D_2 \( sigma parallel u \) + D_2 \( A parallel sigma \) = E \( A \)$ for any fixed compact group action, with finite terms even for singular states. Real differentiation of $A^(*) = A$ gives $dot(A)^(*) = dot(A)$. Conjugation and cyclicity give $overline("Tr" \( P_lambda dot(A) \)) = "Tr" \( dot(A) P_lambda \) = "Tr" \( P_lambda dot(A) \)$. Vanishing of the real part is thus equivalent to (92).
+
+#sub[Plan of proof]
+
+Sections 14--16 prove Theorem 18 of #basecite("2"), §17, including logarithm branches, finite covers and infinity. Section 17 gives a second proof using the product itself as parameter. Section 18 uses differential algebra without complex loops. Section 19 reduces the data to a sequence of equal readings with a finite accumulation point.
+
+#numbered("93", [$ H_(*) \( A \) = sum_j lambda_j ln lambda_j = \( ln 2 \) E \( A \) - ln d . $]) <eq-93>
+
+We use the natural-log sum (93), with $0 ln 0 = 0$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L111")[Paper.T28\_source] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L127")[Paper.T28\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L104")[Paper.full\_trace\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L18")[monodromy\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L23")[loop\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L38")[EntropyOrbit.equivalence]]
+
+#pagebreak()
+
+#head("14.1")[Implications for families of orbits] <sec-14-1>
+
+#claim[#strong[Theorem 29. Orbitwise consequence.] Suppose each history in $Gamma$ meets the hypotheses of Theorem 28. The operator $L$ may depend on the history. Conservation of $E$ is equivalent to isospectrality along every history and implies conservation of $G$.]
+
+#numbered("94", [$ \( forall A in Gamma \) \( exists L_A \) \( forall s in bb(R) \) quad dot(A) \( s \) = L_A \( A \( s \) \) . $]) <eq-94>
+
+#strong[Proof.] Fix $A$, apply Theorem 28 and quantify over $A$. Conversely the spectral sums in (3) and (93) depend only on the spectrum with multiplicities. The argument never compares two different histories at a given time.
+
+#sub[Relation to §11]
+
+Section 11 allows arbitrary histories. Preparation conditions turn one equality into equalities at several mixing fractions. Here a single operator constrains the time curve. The implication from $E$ to $G$ needs neither convexity of the family nor an actual visit to the maximally mixed state.
+
+For the converse take just the orbit (59). Its singleton family is convex and $G = 1 \/ 5$ throughout, yet $E$ varies. Even orbitwise isospectrality supplies no construction here of one unitary group implementing all histories at once.
+
+With a compact group average $sigma$, the same conversion applies at each time in (94). Even if the eigenprojections rotate, the sum still depends only on the spectrum. Separate conservation of the two terms is not assumed.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L34")[Paper.T29] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L48")[EntropyOrbit.family] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L59")[EntropyOrbit.prediction] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L78")[Paper.T17] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18]]
+
+#pagebreak()
+
+#head("14.2")[Differentiating scalar observations] <sec-14-2>
+
+Let $V$ be the real vector space of complex matrices. The solution $A \( s \) = exp \( s L \) A \( 0 \)$ is real analytic. Consider the following complex space of functions, where complex scalars act on the output of an observation.
+
+#numbered("95", [$ cal(V) = { s mapsto b \( A \( s \) \) : b in "Hom"_(bb(R)) \( V \, bb(C) \) } . $]) <eq-95>
+
+It has finite dimension. Compactness of the state set bounds every function in it. Differentiation $T$ replaces $b$ by $b compose L$. Uniqueness of derivatives makes this independent of the representative and makes $T$ complex linear.
+
+#sub[Excluding Jordan chains of length two]
+
+Suppose $f' = w f + g$ and $g' = w g$. Fix any $a in bb(R)$ and set $r = 2 a - s$. The product rule cancels $w$, giving
+
+#numbered("96", [$ g \( s \) g \( r \) = g \( a \)^2 \, #h(1.4em) frac(d, d s) \[ f \( s \) g \( r \) \] = g \( a \)^2 . $]) <eq-96>
+
+The second product is bounded, so its constant slope is zero and $g \( a \) = 0$. This holds at every $a$. For $D = T - w I$ we have $ker D^2 = ker D$. Applying this to $D^(m - 2) f$ repeatedly reduces all higher kernels to the first.
+
+The square of $g \( a \)$ is an ordinary complex square. In fact the second product equals $f \( a \) g \( a \) + \( s - a \) g \( a \)^2$. A nonzero slope would give unbounded modulus as $s$ tends to positive infinity. The argument decomposes only scalar functions seen on this orbit. It places no restriction on Jordan blocks of $L$ in other subspaces.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L37")[Observations.time\_operator] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L52")[Observations.bounded] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L61")[orbit\_analytic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedChain.lean#L35")[BoundedChain.reflection] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedModes.lean#L16")[BoundedChain.no\_chain]]
+
+#pagebreak()
+
+#head("14.3")[Frequencies and the phase closure] <sec-14-3>
+
+Over the complex numbers the generalized eigenspaces span $cal(V)$. Each equals its ordinary eigenspace by the preceding argument. Take a finite spanning family of eigenfunctions. For $f' = w f$, multiplying by $exp \( - w s \)$ gives zero derivative. Hence
+
+#numbered("97", [$ f \( s \) = f \( 0 \) e^(w s) \, #h(1.4em) f eq.not 0 med arrow.r.double med "Re" w = 0 . $]) <eq-97>
+
+The final step uses boundedness in both time directions. Since every matrix entry is an observation, there are common real frequencies $omega_j$ and constant matrices $B_j$ such that
+
+#numbered("98", [$ u \( s \)_j = e^(i omega_j s) \, #h(1.4em) A \( s \) = R \( u \( s \) \) \, quad R \( z \) = sum_j z_j B_j . $]) <eq-98>
+
+#sub[Where constant entropy extends]
+
+Let $K$ be the closure of $u \( bb(R) \)$ in the unit torus. It is compact, contains the identity and is closed under coordinatewise multiplication. If $H_(*) = c$ on the orbit, then
+
+#numbered("99", [$ z in K quad arrow.r.double quad R \( z \) gt.eq 0 \, quad "Tr" R \( z \) = 1 \, quad H_(*) \( R \( z \) \) = c . $]) <eq-99>
+
+Indeed the state set is compact and the spectral sum is continuous there, using the extension of $x ln x$ at zero. Its level set stays compact in matrix space. Take the preimage under the continuous map $R$.
+
+The closure can be a proper subset of the torus. For example, a zero frequency fixes one coordinate at $1$. We vary only directions realized in the closure. Sections 14.4--14.5 construct the directions and justify this approximation.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedModes.lean#L43")[finite\_modes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Oscillations.lean#L15")[Phases.solution] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Oscillations.lean#L27")[pure\_frequency] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MatrixPhases.lean#L29")[Phases.expansion] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseClosure.lean#L44")[joint\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MatrixPhases.lean#L64")[extend\_level]]
+
+#pagebreak()
+
+#head("14.4")[Admissible integer directions] <sec-14-4>
+
+Frequencies may satisfy integer relations. For an integer vector $k$ put $v_k \( theta \)_j = e^(i k_j theta)$. Call the direction admissible when
+
+#numbered("100", [$ n in bb(Z)^m \, quad n dot.op omega = 0 quad arrow.r.double quad n dot.op k = 0 . $]) <eq-100>
+
+The additive group generated by the frequencies is finitely generated and torsion free. Take an integral basis $r_1 \, dots.h \, r_ell$. Expanding the frequencies in this basis, uniqueness makes every row $k_alpha$ admissible and gives
+
+#numbered("101", [$ omega_j = sum_alpha k_(alpha j) r_alpha \, #h(1.4em) u \( s \) = product_alpha v_(k_alpha) \( r_alpha s \) . $]) <eq-101>
+
+#sub[A bounded primitive for a translation difference]
+
+Fix an admissible direction. Take a finite complex linear combination $F \( s \, theta \)$ of the following functions. Products add the indices $n$, so this class is closed under multiplication.
+
+#numbered("102", [$ exp #h(-1em) \( i \[ \( n dot.op omega \) s + \( n dot.op k \) theta \] \) \, #h(1.4em) n in bb(Z)^m . $]) <eq-102>
+
+For any real $a \, b$, the difference $F \( s - a \, 0 \) - F \( s \, b \)$ has a bounded primitive. Terms with $n dot.op omega = 0$ cancel by (100). For every other term divide by $i \( n dot.op omega \)$ to obtain a bounded primitive, then sum.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralCoordinates.lean#L22")[ProductParameter.decompose] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L33")[Phases.product\_form] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseClosure.lean#L50")[Phases.joint\_mul] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Resonance.lean#L51")[Phases.translated] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Waves.lean#L56")[Phases.wave\_primitive]]
+
+#pagebreak()
+
+#head("14.5")[Why each whole circle lies in the closure] <sec-14-5>
+
+Use a positive function $P$ on the torus with a unique maximum at the identity. The function $P \( u \( s \) v_k \( theta \) \)$ and all its natural powers are sums of the preceding kind, since the real part of a unit complex number is half the sum of that number and its inverse.
+
+#numbered("103", [$ P \( z \) = 1 + sum_(j = 1)^m \( 1 + "Re" z_j \) \, #h(1.4em) P \( 1 \) = 1 + 2 m . $]) <eq-103>
+
+If $v_k \( b \) in.not K$, the maximum $r$ of $P \( z v_k \( - b \) \)$ on $K$ is below $P \( 1 \)$. Choose $r < q < P \( 1 \)$. For each $z in K$, take $u \( a \)$ close enough to $z$ that $P \( z u \( - a \) \) > q$. Compactness gives a finite cover by these open sets. Write $T$ for its times.
+
+#numbered("104", [$ sum_(a in T) P \( u \( s - a \) \)^N - \# T thin P \( u \( s \) v_k \( - b \) \)^N gt.eq q^N - \# T thin r^N . $]) <eq-104>
+
+Choose $N$ with $\( q \/ r \)^N > \# T$. The left side has a bounded primitive, but the right side is a positive constant. The mean value theorem on the real part gives a contradiction. Thus every admissible $v_k \( b \)$ lies in $K$. This proves precisely the phase approximation needed.
+
+The left side of (104) sums translated differences, each covered by (102). At least one term from the finite cover exceeds $q^N$ and the others remain nonnegative. This is why the lower bound holds uniformly in $s$. Strict separation at a single time would not suffice.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhasePeak.lean#L52")[Phases.cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeakCombination.lean#L35")[Phases.peak\_mem] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteTranslates.lean#L14")[Phases.translate\_nonpos] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteTranslates.lean#L28")[Phases.impossible] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L15")[Phases.reaches]]
+
+#pagebreak()
+
+#head("14.6")[Reduction to a single circle] <sec-14-6>
+
+Fix $z in K$ and an admissible direction $k$. Then $z v_k \( theta \) in K$ for every real $theta$. With $zeta = e^(i theta)$ as complex variable, the restriction to this circle is a matrix Laurent polynomial.
+
+#numbered("105", [$ C \( theta \) = R \( z v_k \( theta \) \) = sum_j z_j zeta^(k_j) B_j . $]) <eq-105>
+
+Equation (99) gives the state condition and constant $H_(*)$ for $C \( theta \)$. If every such circle is isospectral, set $F_n \( z \) = "Re" "Tr" \( R \( z \)^n \)$. Then
+
+#numbered("106", [$ F_n \( z v_k \( theta \) \) = F_n \( z \) \, #h(1.4em) F_n \( u \( s \) \) = F_n \( 1 \) . $]) <eq-106>
+
+For the second identity apply the first to successive factors in (101). With no nonzero frequency we have $u \( s \) = 1$ directly. Finite interpolation recovers the spectrum with multiplicity from all power sums.
+
+#sub[Local target on a circle]
+
+The next three pages treat real analytic density matrix curves. They reduce the circle to a local question. For positive real analytic germs algebraic over $bb(C) \( e^(i theta) \)$, does constant $sum f_j ln f_j$ force each germ to be constant? Sections 15--16 prove that it does.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L46")[Phases.transfer] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L30")[Phases.arc\_field] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L55")[Phases.circle\_of] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyCircles.lean#L31")[Phases.phase\_moments] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyCircles.lean#L43")[Phases.from\_criterion]]
+
+#pagebreak()
+
+#head("14.7")[Accumulation with fixed multiplicities] <sec-14-7>
+
+For a real analytic density matrix curve $C \( s \)$ take any labelling $p_i \( s \)$ of its eigenvalues. For each natural $n$ the following function is analytic. This needs only Hermiticity and analytic entries. Nonnegativity will be used for entropy.
+
+#numbered("107", [$ m_n \( s \) = sum_i p_i \( s \)^n = "Re" "Tr" \( C \( s \)^n \) . $]) <eq-107>
+
+#sub[Recording zeros and coincidences]
+
+Let $S$ be an uncountable set of equal-entropy times, for example the entire real line. Attach a finite discrete label and take the graph
+
+#numbered("108", [$ s mapsto \( s \, p \( s \) \, { i : p_i \( s \) = 0 } \, { \( i \, j \) : p_i \( s \) = p_j \( s \) } \) . $]) <eq-108>
+
+The graph is second countable. If every point were isolated, distinct points would require distinct isolating basic opens, making it countable. Thus at some $a in S$ other samples approach $a$ with $p \( s \) arrow.r x = p \( a \)$ and both discrete markers unchanged.
+
+We check identities on these samples before using analytic uniqueness. The chosen point may have repeated roots. The markers need not agree at an arbitrary prescribed accumulation point. Section 19 treats that case separately.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L17")[TimeContinuation.moments] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L15")[Recurring.graph] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L50")[Recurring.recurring] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L65")[Recurring.same\_zero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L49")[SpectralChart.polynomials]]
+
+#pagebreak()
+
+#head("14.8")[Analytic coordinates at a repeated root] <sec-14-8>
+
+For $x = p \( a \)$ put $B_i = { j : x_j = x_i }$. Interpolate at the distinct values $x_j$ and integrate the polynomial term by term to find $P_i$ satisfying
+
+#numbered("109", [$ P'_i \( x_j \) = frac(upright(bold(1))_({ j in B_i }), \# B_i) . $]) <eq-109>
+
+For every vector $y$ define
+
+#numbered("110", [$ Phi_i \( y \) = y_i + sum_j \( P_i \( y_j \) - P'_i \( x_j \) y_j \) \, #h(1.4em) D Phi \( x \) = I . $]) <eq-110>
+
+Each parenthesis has zero derivative at the relevant component of $x$. For $y$ constant on each block, the subtracted terms sum to $y_i$. Thus $Phi_i \( y \) = sum_j P_i \( y_j \)$. Let $Psi$ be the local analytic inverse at $x$ and put
+
+#numbered("111", [$ f \( s \) = Psi #h(-1em) ((sum_j P_i \( p_j \( s \) \))_i) . $]) <eq-111>
+
+By (107) this is analytic near $a$. The inverse gives $f \( a \) = x$ and $f \( s \) = p \( s \)$ on the samples of §14.7 sufficiently close to the graph point. This avoids inverting the ordinary power-sum map at a repeated root.
+
+Indeed $\( D Phi \( x \) h \)_i = h_i + sum_j \( P'_i \( x_j \) - P'_i \( x_j \) \) h_j = h_i$ for any direction $h$. On the samples preserving equality within each block, the correction cancels because $sum_(j in B_i) y_j \/ \# B_i = y_i$. Invertibility holds on the full coordinate space. Recovery from the power sums is used only on selected samples.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L49")[SpectralChart.polynomials] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L85")[SpectralChart.identity\_jacobian] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LocalBranches.lean#L29")[SpectralChart.chart\_inverse] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LocalBranches.lean#L38")[SpectralChart.select]]
+
+#pagebreak()
+
+#head("14.9")[From local positive roots to the entire spectrum] <sec-14-9>
+
+Identify analytic functions agreeing near $a$ as one germ. Use the fraction field of complex-valued real analytic germs. If a subfield $B$ contains all matrix entry germs, each $f_i$ is algebraic over $B$. The following identity holds on the samples and its left side is real analytic, so it holds near $a$.
+
+#numbered("112", [$ det \( f_i \( s \) I - C \( s \) \) = 0 . $]) <eq-112>
+
+If $f_i \( a \) = 0$, the zero marker supplies accumulating zeros, so this germ vanishes. Temporarily replace each such entry by $1$, obtaining $g_i$. Both contributions are zero. This auxiliary list need not have unit trace. Every other entry is strictly positive nearby. Thus
+
+#numbered("113", [$ sum_i g_i \( s \) ln g_i \( s \) = c \, #h(1.4em) g_i \( a \) > 0 . $]) <eq-113>
+
+This follows by analytic uniqueness on the samples. For (105) use $B = bb(C) \( e^(i s) \)$. Once the positive germs are constant, restore the zero slots. Every power sum is constant on the samples and therefore on the real axis by analyticity of $m_n$. Interpolation recovers the whole spectrum, including collisions away from the samples.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DeterminantGerm.lean#L40")[DeterminantGerm.continues] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DeterminantGerm.lean#L63")[DeterminantGerm.algebraic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ZeroBranches.lean#L46")[SpectralChart.via\_positive] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L38")[TimeContinuation.via\_criterion] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L23")[TimeContinuation.continue\_spectrum]]
+
+#pagebreak()
+
+#head("15")[Continuing algebraic roots and logarithms] <sec-15>
+
+Write $z \( s \) = e^(i s)$ and relabel the positive germs in (113) as $f_i$. Assume each is algebraic over $bb(C) \( z \)$. Since $z' \( s \) = i z \( s \) eq.not 0$, the germ of $z$ is transcendental over the constants. Otherwise its values on an interval belong to the finite root set of a nonzero polynomial and continuity makes it constant.
+
+#sub[One equation per label]
+
+In $bb(C) \( z \) \[ w \]$ take the minimal polynomial $m$ of $f_i$. Its constant coefficient is nonzero. Characteristic zero implies separability, so $u m + v partial_w m = 1$ for some $u \, v$. Clear denominators separately in $m \, u \, v$, writing $P_i = b m$, $U = d u$, $V = e v$. Then
+
+#numbered("114", [$ \( e U \) P_i + \( d V \) partial_w P_i = b d e eq.not 0 \, #h(1.4em) P_i \( z \, 0 \) equiv.not 0 . $]) <eq-114>
+
+#numbered("115", [$ P_i in bb(C) \[ z \, w \] \, #h(1.4em) P_i \( z \( s \) \, f_i \( s \) \) = 0 . $]) <eq-115>
+
+This implements the square-free step of #basecite("2") one root at a time. Repeated factors keep all their entropy slots. Roots of different equations may meet. Simplicity is required within each individual equation.
+
+Here $b \, d \, e$ are nonzero polynomials in $z$. Clearing denominators first produces an identity of germs, hence an equality on a short right interval. Both sides are analytic, so it extends to a neighborhood of $a$ on both sides. Intersect the resulting neighborhoods for the finitely many labels.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L30")[Monodromy.angle\_trans] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchModel.lean#L14")[BranchModel.parameter\_model] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClearBranches.lean#L51")[ClearBranches.model] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClearBranches.lean#L27")[ClearBranches.bezout] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchModel.lean#L72")[BranchModel.local\_equation]]
+
+#pagebreak()
+
+#head("15.1")[Regular points and local logarithms] <sec-15-1>
+
+Call $z$ regular when each $P_i \( z \, dot.op \)$ retains its degree, has nonzero constant coefficient and is separable. Write $Omega$ for the regular locus. Excluding the zeros of the leading and constant coefficients and of the right side of (114) suffices. Thus $bb(C) \\ Omega$ is finite and $Omega$ is open. Infinity will be handled separately.
+
+Choose $b$ near $a$ with $z_0 = e^(i b) in Omega$, keeping all root equations, positivity and (113) valid near $b$. Finitely many bad values cannot cover a nonconstant arc.
+
+#sub[Solving for the logarithm itself]
+
+#numbered("116", [$ cal(F) \( z \, ell \) = \( z \, P_i \( z \, e^ell \) \) \, #h(1.4em) det D cal(F) = e^ell partial_w P_i \( z \, e^ell \) . $]) <eq-116>
+
+At any $P_i \( z_0 \, e^(ell_0) \) = 0$ this derivative is invertible. Apply the local holomorphic inverse to $\( z \, 0 \)$ and take its second component. This gives the unique local solution $L_i$ with any specified initial logarithm $ell_0$.
+
+#numbered("117", [$ P_i \( z \, exp L_i \( z \) \) = 0 \, #h(1.4em) L_i \( z_0 \) = ell_0 . $]) <eq-117>
+
+Local uniqueness holds even for continuous solutions. If $z$ and $ell$ are close enough to the initial data and satisfy the equation, $\( z \, ell \)$ lies in the region where the inverse is unique. Thus $ell = L_i \( z \)$. This is the pointwise uniqueness used for paths in §15.2.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularFiber.lean#L19")[regular\_cofinite] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularFiber.lean#L49")[BranchModel.simple] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HolomorphicRoot.lean#L38")[BranchModel.invertible] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HolomorphicRoot.lean#L64")[BranchModel.log\_chart] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L24")[Monodromy.angle\_avoid]]
+
+#pagebreak()
+
+#head("15.2")[Uniform charts and lifts of continuous paths] <sec-15-2>
+
+#claim[#strong[Theorem 30. Path lifting.] For this finite system let $gamma : \[ 0 \, 1 \] arrow.r Omega$ be continuous and prescribe logarithms $ell$ of roots at the start. A unique continuous lift $F$ satisfies the equations below. Locally along the path it is a holomorphic solution in the base coordinate composed with $gamma$.]
+
+#numbered("118", [$ F \( 0 \) = ell \, #h(1.4em) P_i \( gamma \( t \) \, exp F_i \( t \) \) = 0 . $]) <eq-118>
+
+#strong[Uniform chart.] Choose an initial log for every root of each equation at one point and apply (117). Shrink to one disk so that exponentials remain distinct within each equation. Their number still equals the degree, so every root at every point is covered. Any prescribed logarithm inside this disk is obtained by adding a constant integral period to the appropriate branch.
+
+#strong[Lift.] Consider parameters reachable by a lift from zero. Between nearby parameters the path stays in one disk. Extend by gluing forward or restrict backward. Reachability is locally constant and holds at zero, hence everywhere. Two lifts agree on an open set by local uniqueness and on a closed set by continuity. They agree throughout. The same local uniqueness supplies the holomorphic representation.
+
+At each parameter $t$, choose the disk first, then a relatively open interval about $t$ mapping entirely into that disk. Given a lift up to an earlier parameter, paste on the next closed interval at the common value. The pasting lemma gives continuity, including at the two endpoints. No derivative of the path is required.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L42")[Paper.T30] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RootNeighborhood.lean#L50")[BranchModel.neighborhood] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularDisks.lean#L32")[Monodromy.Good.disk] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathLifting.lean#L56")[Monodromy.path\_lift] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/UniquePathLift.lean#L21")[Monodromy.FollowsLog.unique] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/UniquePathLift.lean#L37")[Monodromy.FollowsLog.germs]]
+
+#pagebreak()
+
+#head("15.3")[Continuation chains and labelled returns] <sec-15-3>
+
+Keep the root labels fixed, write $e^ell$ for coordinatewise exponentiation, and put $tau = 2 pi i$. The space of regular logarithm values is
+
+#numbered("119", [$ cal(X) = { \( z \, ell \) : z in Omega \, med P_j \( z \, e^(ell_j) \) = 0 med \( forall j \) } . $]) <eq-119>
+
+A step joins two points on the graph of one tuple of holomorphic solutions over a connected open set. Allow zero steps and finite concatenations, writing $tilde.op$ for the resulting relation. Each step can be reversed or translated at both ends by the same $tau n$.
+
+This is exactly path connectivity in $cal(X)$. A connected open subset of the plane is path connected, so each step has a graph path. Conversely a lifted path lies locally on a single chart, making its class locally constant. Connectedness of the parameter interval places its endpoints in the same class.
+
+#sub[Fixing a base point and initial values]
+
+#numbered("120", [$ cal(N) = { n in bb(Z)^r : \( z_0 \, ell^0 \) tilde.op \( z_0 \, ell^0 + tau n \) } . $]) <eq-120>
+
+Here $r$ is the list length. Loops may permute roots. Formula (120) keeps precisely the returns restoring each label, with every logarithmic increment recorded.
+
+The increment in (120) is unambiguous. For a loop restoring the labels, the exponential of each difference between final and initial logarithms is $1$, so the difference is some $tau n_i$. Conversely a path in the definition projects to just such a loop, whose lift is fixed by Theorem 30.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ContinuationChain.lean#L42")[Monodromy.Chain.shift] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachableTuples.lean#L15")[Monodromy.along] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L52")[Monodromy.chain\_iff\_joined] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L56")[Monodromy.returns\_iff]]
+
+#pagebreak()
+
+#head("15.4")[From real entropy to a holomorphic identity] <sec-15-4>
+
+Choose $ell_j^0 = ln f_j \( b \)$ and apply (117) at $z_0 = e^(i b)$. On the nearby real arc, $ln f_j \( s \)$ and $L_j \( z \( s \) \)$ solve the same logarithmic equation continuously with the same initial value. They agree. The chosen logs there are real logs of positive roots.
+
+#numbered("121", [$ lambda_j \( z \) = e^(L_j \( z \)) \, #h(1.4em) cal(H)_L \( z \) = sum_j e^(L_j \( z \)) L_j \( z \) . $]) <eq-121>
+
+The function $cal(H)_L$ is holomorphic and equals $c$ on the arc by (113). Since $z' \( b \) eq.not 0$, distinct arc points accumulate at the base point. The complex identity theorem gives
+
+#numbered("122", [$ cal(H)_L \( z \) equiv c quad \( z upright(" near ") z_0 \) . $]) <eq-122>
+
+#sub[Why the constant travels along a chain]
+
+At a junction, solutions with the same logarithm values have identical germs by local uniqueness. The identity holds first on a small part of the next chart, then throughout it by connectedness and analytic uniqueness. Induction along a finite chain gives the same constant germ at every reachable endpoint.
+
+The identity theorem for the real arc needs an accumulation point interior to the holomorphic domain. The arc itself need have no complex interior. The logarithms in the identity are carried along with the solution. Resetting them to principal values in another chart would discard the increments recorded by (120).
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealSheet.lean#L14")[ProductParameter.enter] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L15")[Monodromy.angle\_separate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L58")[ProductParameter.extend] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleProducts.lean#L16")[Monodromy.positive\_arc] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyPeriod.lean#L44")[Monodromy.Chain.entropic]]
+
+#pagebreak()
+
+#head("15.5")[Constraints from return periods] <sec-15-5>
+
+#claim[#strong[Theorem 31. Returns and products.] Given logarithm germs at a regular base point, (122) implies (123) for every $n in cal(N)$. For each integer vector $k$ orthogonal to all returns, the product (124) is constant at all reachable points. The product conclusion needs only the regular algebraic system and orthogonality.]
+
+#numbered("123", [$ sum_j n_j lambda_j \( z \) = 0 quad \( n in cal(N) \, med z upright(" near ") z_0 \) . $]) <eq-123>
+
+The returned germs equal $L + tau n$ by their values at the base point. Subtract (122) and divide by $tau$. All relations hold on one disk. First choose a common disk of holomorphy for the $L_j$, then apply the identity theorem for each $n$.
+
+#numbered("124", [$ H_k \( ell \) = sum_j k_j ell_j \, #h(1.4em) M_k \( w \) = product_j w_j^(k_j) \, quad M_k \( e^ell \) = e^(H_k \( ell \)) . $]) <eq-124>
+
+If reachable $ell \, m$ over the same $z$ have equal exponentials, write $ell = m + tau n$. Follow the first chain and reverse the second after shifting it by $tau n$. Thus $n in cal(N)$ and $H_k \( ell \) - H_k \( m \) = tau thin k dot.op n = 0$. Section 16 completes the product argument.
+
+#fig("figures/returns.svg", alt:"Two logarithmic lifts combined by translation and reversal to form a labelled return")
+
+#cap[Figure 5. Chains $gamma_1 \, gamma_2$ start at the same value (A). Translate the second chain, then follow it backwards (B). The resulting log increment is $tau n$. Dashed arrows show translation.]
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L51")[Paper.T31] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyPeriod.lean#L56")[Monodromy.period\_relation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ContinuationChain.lean#L65")[Monodromy.agree\_height] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L42")[Monodromy.on\_chain] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L31")[Monodromy.simultaneous\_relations]]
+
+#pagebreak()
+
+#head("15.6")[Single-valued continuation on convex domains] <sec-15-6>
+
+For a punctured disk we will lift an entire domain along a holomorphic map $Z : U arrow.r Omega$. Let $U subset bb(C)$ be open and convex, with $s_0 in U$. Fix one equation $P$ and one allowed logarithm $ell$. We prove the existence of a single-valued holomorphic function satisfying
+
+#numbered("125", [$ P \( Z \( s \) \, e^(L \( s \)) \) = 0 quad \( s in U \) \, #h(1.4em) L \( s_0 \) = ell . $]) <eq-125>
+
+#sub[Gluing along a segment]
+
+For $x in U$ and $t in \[ 0 \, 1 \]$ put $F \( t \) = \( 1 - t \) s_0 + t x$. Let $Q \( t \)$ mean that a solution exists on some open convex subset containing $s_0 \, F \( t \)$. Uniform charts give $Q \( 0 \)$. Around $F \( t \)$ choose a small convex open $W$ whose image under $Z$ lies in a uniform chart.
+
+Given a solution on $V$ for $Q \( t \)$, extend it to $W$ from $F \( t \)$ whenever $F \( t' \) in W$. The solutions agree on the convex intersection. For $t' lt.eq t$ the new segment lies in $V$ by convexity. For $t' > t$ the extra portion $F \( \[ t \, t' \] \)$ lies in $W$ by convexity. Thus the segment lies in $V union W$ and has a convex open thickening there by compactness. This proves $Q \( t' \)$. Interchanging the points gives the converse, hence $Q \( 1 \)$ by connectedness.
+
+For the thickening take the Minkowski sum of the compact segment and an open ball of radius smaller than its distance to the closed complement. If the complement is empty any positive radius works. Convexity keeps intersections connected when comparing solutions at the initial point.
+
+Solutions for different endpoints agree on overlaps because each starts at $s_0$ with the prescribed value. They glue to (125).
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSection.lean#L26")[Monodromy.uniform] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L18")[Monodromy.thicken] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L37")[Monodromy.slide] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L50")[Monodromy.radial] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexLift.lean#L16")[Monodromy.lift\_convex]]
+
+#pagebreak()
+
+#head("15.7")[Enumerating reachable root tuples] <sec-15-7>
+
+At a regular point $z$ count only ordered exponential tuples reachable from the initial lift. Put
+
+#numbered("126", [$ cal(A)_z = { e^ell : \( z_0 \, ell^0 \) tilde.op \( z \, ell \) } \, #h(1.4em) \# cal(A)_z lt.eq product_i deg_w P_i . $]) <eq-126>
+
+For $Z$ in (125) take $J = cal(A)_(Z \( s_0 \))$. Choose reachable logarithms above each $j in J$ and lift each coordinate over all of $U$, obtaining $L_(j i) \( s \)$. Define
+
+#numbered("127", [$ j mapsto \( exp L_(j i) \( s \) \)_i in cal(A)_(Z \( s \)) . $]) <eq-127>
+
+To see that the image in (127) is reachable, take the segment from $s_0$ to $s$ in $U$. Its image under $Z$ and the chosen logarithms is a continuous path in $cal(X)$. Concatenate it with the path witnessing the initial reachability.
+
+#sub[Why this map is bijective]
+
+If two images coincide, their logarithms at $s$ differ coordinatewise by integral periods. Shift one tuple to agree there. Local uniqueness and the identity theorem give equal exponentials throughout $U$, in particular at $s_0$. Thus (127) is injective.
+
+Repeat the construction starting at $s$ to obtain an injection in reverse. The finite sets have equal cardinality, so the original injection is onto. This excludes lost branches without a single-valued enumeration over the entire regular locus.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachableTuples.lean#L43")[Monodromy.accessible\_finite] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L37")[Monodromy.Region.frame] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L45")[Monodromy.Frame.reached] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L56")[Monodromy.Frame.inj] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L65")[Monodromy.Frame.bij]]
+
+#pagebreak()
+
+#head("15.8")[A monic polynomial independent of labelling] <sec-15-8>
+
+Fix an integer vector $k$. Form a monic polynomial at each regular point. Its factors are indexed by reachable ordered tuples. Different tuples giving the same product still contribute separate factors.
+
+#numbered("128", [$ Q_z \( X \) = product_(w in cal(A)_z) \( X - M_k \( w \) \) . $]) <eq-128>
+
+For arbitrary $xi in bb(C)$ first study the scalar function $N_xi \( z \) = Q_z \( xi \)$. In any convex parameter domain put $H_j \( s \) = sum_i k_i L_(j i) \( s \)$. The bijection (127) gives
+
+#numbered("129", [$ N_xi \( Z \( s \) \) = product_(j in J) \( xi - exp H_j \( s \) \) . $]) <eq-129>
+
+Each factor is holomorphic. Taking $Z$ to be the identity on a small disk proves that $N_xi$ is single valued and holomorphic on $Omega$. No global ordering and no division by a potentially zero $xi - M_k \( w \)$ is needed.
+
+#sub[The remaining step]
+
+Now require $k dot.op n = 0$ for every $n in cal(N)$. We will show that $N_xi$ has finite limits at every excluded point and at infinity, and hence is constant. Varying $xi$ will give constancy of the whole polynomial.
+
+If no label is reachable at a given point, (128) still makes sense as the empty product $1$. The base point contains at least the initial tuple. Extension works for an empty product as well, avoiding an extra global connectivity hypothesis.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L27")[Monodromy.monic\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L34")[Monodromy.vanishes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L44")[Monodromy.Frame.formula] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L52")[Monodromy.analytic\_value]]
+
+#pagebreak()
+
+#head("16")[Punctured disks and finite returns] <sec-16>
+
+Use a punctured coordinate $u$. Take $alpha \( u \) = z_(*) + u$ at a finite point $z_(*)$ and $alpha \( u \) = 1 \/ u$ at infinity. Both are meromorphic at zero. As there are finitely many exceptions, for some real $R$ the following map is holomorphic with regular values.
+
+#numbered("130", [$ Z \( s \) = alpha \( e^s \) \, #h(1.4em) s in D_R = { s in bb(C) : "Re" s < R } . $]) <eq-130>
+
+Here $s$ is complex. In (129) on $D_R$ fix one label and suppress it. Write $w_i \( s \) = exp L_i \( s \)$ and $H \( s \) = sum_i k_i L_i \( s \)$. All $s_(*) + m tau$ for $m = 0 \, 1 \, dots.h$ have the same base value. By (126) two exponential tuples coincide with a positive separation of $q$ turns.
+
+#numbered("131", [$ w_i \( s + q tau \) = w_i \( s \) \, #h(1.4em) H \( s + q tau \) = H \( s \) . $]) <eq-131>
+
+The first equality holds at one point. Align the logs there by a period and use uniqueness on the half-plane. For the second, both endpoints are reachable, so §15.5 applies. The integer $q$ may depend on the tuple. We handle each separately.
+
+Explicitly, let the two occurrences be $m_1 < m_2$ and put $q = m_2 - m_1$. The solutions $L_i \( s \)$ and $L_i \( s + q tau \)$ obey the same equation and have equal exponentials at $s_(*) + m_1 tau$. After a constant period shift, local uniqueness gives equality on an open set, then holomorphic uniqueness extends it.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L15")[Monodromy.small\_exp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteReturn.lean#L55")[Monodromy.first\_return] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteReturn.lean#L74")[Monodromy.height\_repeats] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L41")[Monodromy.finite\_center] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L56")[Monodromy.infinite\_center]]
+
+#pagebreak()
+
+#head("16.1")[Removing branching by a power map] <sec-16-1>
+
+Set $u = v^q$ locally, with $0 < \| v \| < exp \( R \/ q \)$. For a holomorphic $F$ on $D_R$ with period $q tau$, choose any logarithm of each $v$ and put
+
+#numbered("132", [$ hat(F) \( v \) = F \( q log v \) \, #h(1.4em) hat(F) \( e^s \) = F \( q s \) . $]) <eq-132>
+
+Two logs differ by an integral multiple of $tau$, so the value is independent of the choice. Near each $v_0 eq.not 0$ use $log \( v \/ v_0 \) + log v_0$, evaluating the first term only near $1$. This is a local holomorphic representation, even when $v_0$ lies on the cut of a principal logarithm.
+
+#sub[Roots and product on the cover]
+
+#numbered("133", [$ P_i \( alpha \( v^q \) \, hat(w)_i \( v \) \) = 0 \, #h(1.4em) F_k \( v \) = product_i hat(w)_i \( v \)^(k_i) = exp hat(H) \( v \) . $]) <eq-133>
+
+Equation (131) applies to $w_i$ and $H$. Each root in (133) is single valued, holomorphic and nonzero on the punctured disk. The product has a single-valued holomorphic logarithm. Removability at the center still requires a growth estimate.
+
+The functions descending to the punctured disk are the $w_i$ and their weighted logarithm $H$. Individual $L_i$ may still pick up nonzero periods after $q$ turns. We need a single valued logarithm of the product alone.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L15")[Monodromy.local\_log] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L34")[Monodromy.Repeats.on\_exp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L64")[Monodromy.Repeats.holomorphic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L16")[Monodromy.root\_after\_power]]
+
+#pagebreak()
+
+#head("16.2")[A root bound excludes essential singularities] <sec-16-2>
+
+Fix $p_v \( w \) = P_i \( alpha \( v^q \) \, w \) = sum_(j = 0)^d a_j \( v \) w^j$, where $d$ on this page denotes the polynomial degree. Its coefficients are meromorphic at $0$, and regularity keeps $a_d \( v \)$ nonzero on the punctured disk. Put $b_j = a_j \/ a_d$. The Cauchy root bound gives
+
+#numbered("134", [$ \| hat(w)_i \( v \) \| lt.eq 1 + max_(0 lt.eq j < d) \| b_j \( v \) \| . $]) <eq-134>
+
+For instance, if a root has modulus $r > 1$, summing the lower terms gives $r^d lt.eq B \( r^d - 1 \) \/ \( r - 1 \)$ with $B$ the maximum over those terms. Each $b_j$ extends analytically after multiplication by some nonnegative power. Choose $M$ strictly greater than all these powers and zero.
+
+#numbered("135", [$ v^M b_j \( v \) arrow.r 0 quad \( j < d \) \, #h(1.4em) v^M hat(w)_i \( v \) arrow.r 0 . $]) <eq-135>
+
+The second limit follows from (134). Assign zero to the scaled root at the center. Continuity there and holomorphy off it give a removable singularity. Each $hat(w)_i$ is therefore meromorphic at zero. Integer powers and finite products preserve meromorphy, so $F_k$ is meromorphic and has no zeros off the center.
+
+For a direct estimate fix $epsilon > 0$ and make $\| v^M \|$ and all $\| v^M b_j \( v \) \|$ smaller than $epsilon \/ 3$ simultaneously. Equation (134) gives $\| v^M hat(w)_i \( v \) \| lt.eq 2 epsilon \/ 3$. Constancy of the polynomial degree is needed only for $v eq.not 0$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScaledCauchy.lean#L43")[Monodromy.common\_exponent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScaledCauchy.lean#L16")[Monodromy.scaled\_cauchy] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L14")[Monodromy.root\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L39")[Monodromy.meromorphic\_root] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L64")[Monodromy.algebraic\_pole]]
+
+#pagebreak()
+
+#head("16.3")[How one turn determines the order] <sec-16-3>
+
+A nonzero meromorphic germ has an integer order $m$. Write $F_k \( v \) = v^m g \( v \)$ with $g$ holomorphic at zero and $g \( 0 \) eq.not 0$. Positive order means a zero and negative order a pole. Choose a holomorphic log $h$ of $g$ on a small disk by taking a log of $g \( v \) \/ g \( 0 \)$ near $1$ and adding a log of $g \( 0 \)$.
+
+#numbered("136", [$ exp H \( q s \) = F_k \( e^s \) = exp \( m s + h \( e^s \) \) . $]) <eq-136>
+
+Equation (136) holds in a sufficiently far left half-plane. The difference of the exponents $D \( s \) = H \( q s \) - m s - h \( e^s \)$ is continuous with values in the discrete set $tau bb(Z)$, so it is constant. Compare $s$ with $s + tau$.
+
+#numbered("137", [$ 0 = D \( s + tau \) - D \( s \) = - m tau \, #h(1.4em) m = 0 . $]) <eq-137>
+
+This uses periodicity of $H$ itself in (131). Periodicity of $exp H$ alone would allow a nonzero $m$. Since $tau eq.not 0$, the extension of $F_k$ at the center of the cover is holomorphic with finite nonzero value.
+
+This also explains cancellation along the outward and return paths. Section 15.5 turns two paths to the same ordered tuple into a labelled return. Their weighted logarithms agree exactly at the endpoints, leaving only the local integer order in (137).
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L22")[Monodromy.exp\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L50")[Monodromy.order\_zero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L34")[Monodromy.unit\_after\_power] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L52")[Monodromy.covered\_unit]]
+
+#pagebreak()
+
+#head("16.4")[Returning to the original coordinate] <sec-16-4>
+
+Each label $j$ may have its own $q_j$ and extended function $g_j$. To compare them at the same $u$, choose one logarithm of $u$ pointwise and put
+
+#numbered("138", [$ v_j \( u \) = exp #h(-1em) \( \( log u \) \/ q_j \) \, #h(1.4em) \| v_j \( u \) \| = \| u \|^(1 \/ q_j) . $]) <eq-138>
+
+Each $v_j \( u \)$ is nonzero and tends to zero as $u arrow.r 0$. In (132) take $s = \( log u \) \/ q_j$ to obtain
+
+#numbered("139", [$ exp H_j \( log u \) = g_j \( v_j \( u \) \) med arrow.r med g_j \( 0 \) eq.not 0 . $]) <eq-139>
+
+This uses convergence in modulus alone. The selected root need not be a global holomorphic branch. Substituting (139) into (129) and taking the finite product of the limits gives
+
+#numbered("140", [$ N_xi \( alpha \( u \) \) med arrow.r med product_(j in J) \( xi - g_j \( 0 \) \) . $]) <eq-140>
+
+The left side is independent of the enumeration. Taking $alpha \( u \) = z_(*) + u$ gives every finite punctured limit. Taking $alpha \( u \) = u^(- 1)$ gives the limit at infinity.
+
+Use the same choice of $log u$ for all $j$ in this enumeration to apply (129) directly. A different choice can permute the factors but leaves the product unchanged. Even for different $q_j$, all limits use the same $u arrow.r 0$ and can be controlled on the intersection of finitely many neighborhoods.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L16")[Monodromy.pickRoot\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L34")[Monodromy.from\_cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L51")[Monodromy.puncture\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L56")[Monodromy.infinite\_center]]
+
+#pagebreak()
+
+#head("16.5")[Extension to the sphere and constant products] <sec-16-5>
+
+Assign the punctured limit (140) at each finite point to define $tilde(N)_xi$. At regular points this agrees with the original value. Near any exceptional point all other points are regular. Thus the extension is continuous there and holomorphic off the point, making the singularity removable. This gives an entire function.
+
+It has a finite limit at infinity, so it is bounded outside a large disk and bounded inside it by compactness. Liouville's theorem makes it constant. Apply this to every $xi$. Since the complex field is infinite,
+
+#numbered("141", [$ N_xi \( z \) = N_xi \( z_0 \) quad \( forall xi \) \, #h(1.4em) Q_z = Q_(z_0) quad \( z in Omega \) . $]) <eq-141>
+
+#sub[Recovering each product]
+
+The fixed polynomial $Q_(z_0)$ is monic and nonzero, so its root set is finite. On each chart of any reachable continuation chain, $M_k$ is continuous and takes values in that set. Connectedness makes the product constant there. Each junction fixes the value on the next chart. It follows that
+
+#numbered("142", [$ \( z_0 \, ell^0 \) tilde.op \( z \, ell \) med arrow.r.double med M_k \( e^ell \) = M_k \( e^(ell^0) \) . $]) <eq-142>
+
+This proves Theorem 31 without assuming a holomorphic root at any excluded point.
+
+This recovers the coefficient formulation of #basecite("2") as well. For each regular $z$ the difference $Q_z - Q_(z_0)$ vanishes at every $xi$. A nonzero polynomial has only finitely many roots. The corresponding coefficients therefore agree.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L14")[Monodromy.sphere] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L69")[Monodromy.value\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L17")[Monodromy.branchPoly\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L21")[Monodromy.finite\_choices] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L42")[Monodromy.on\_chain]]
+
+#pagebreak()
+
+#head("16.6")[Integer coordinates in the orthogonal complement] <sec-16-6>
+
+Let $W = "span"_(bb(R)) cal(N)$ with the ordinary real dot product. Write $K_(bb(Z))$ for the integral exponents allowed in (124). We need the second equality below.
+
+#numbered("143", [$ K_(bb(Z)) = bb(Z)^r inter W^perp \, #h(1.4em) W^perp = "span"_(bb(R)) K_(bb(Z)) . $]) <eq-143>
+
+Take $x in W^perp$. Choose an integral basis $r_j$ of the additive subgroup of the reals generated by the $x_i$. Insert $x_i = sum_j k_(j i) r_j$ into each return relation to obtain
+
+#numbered("144", [$ 0 = n dot.op x = sum_j \( n dot.op k_j \) r_j quad \( n in cal(N) \) . $]) <eq-144>
+
+Every coefficient $n dot.op k_j$ is an integer and must vanish. Thus $x$ is a real combination of elements of $K_(bb(Z))$. The other inclusion is immediate. A maximal independent subset gives a finite real basis with integer coordinates. No claim that it generates the full integer lattice is needed.
+
+Also $\( W^perp \)^perp = W$. If $v in.not W$, choose a linear functional vanishing on $W$ but nonzero on $v$. Its values on the standard basis form a vector in $W^perp$ with nonzero dot product against $v$, proving the nontrivial inclusion.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L39")[IntegralSpace.orthogonality] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L58")[IntegralSpace.lattice] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L68")[IntegralSpace.integral\_span] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L86")[IntegralSpace.finite\_basis] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L16")[IntegralSpace.twice]]
+
+#pagebreak()
+
+#head("16.7")[Strict monotonicity fixes each positive root] <sec-16-7>
+
+Compare two positive real root tuples $x \, y$ on one chart at the base. By (123), $x \, y in W^perp$. For each integer vector in the real basis from §16.6 the products agree by (142). Taking real logarithms gives
+
+#numbered("145", [$ sum_i k_i \( ln x_i - ln y_i \) = 0 quad \( k in K_(bb(Z)) \) . $]) <eq-145>
+
+In fact (145) holds for all admissible integral exponents. By (143) and double orthogonality, $ln x - ln y in W$ whereas $x - y in W^perp$. Therefore
+
+#numbered("146", [$ sum_i \( x_i - y_i \) \( ln x_i - ln y_i \) = 0 . $]) <eq-146>
+
+Strict increase of the logarithm on the positive half-line makes every summand nonnegative and forces equality term by term. This two-point proof needs neither eigenvalue derivatives nor a prescribed lower bound on spectral gaps.
+
+#sub[Role of multiplicity]
+
+Permanently equal slots still occur separately in (146). A constant $1$ used for a zero slot in (113) contributes zero.
+
+The two orthogonality statements have different sources. The entropy identity gives the linear constraints on roots in (123). Behavior of algebraic branches at punctures gives the constraints on log differences in (145). Applying both to the same two positive tuples yields (146).
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L41")[Monodromy.simultaneous\_products] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L51")[Monodromy.real\_perp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L35")[IntegralSpace.log\_difference] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/StrictLogPairing.lean#L22")[Monodromy.strict\_pairing] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L60")[Monodromy.positive\_points]]
+
+#pagebreak()
+
+#head("16.8")[From an arc back to physical time] <sec-16-8>
+
+Near $b$ from §15.1 we have $f_i \( s \) = exp L_i \( e^(i s) \) > 0$. In (146) keep one tuple at the base and move the other along the real arc. Thus $f_i \( s \) = f_i \( b \)$. Each $f_i$ is analytic on the original connected real interval containing $a \, b$, so
+
+#numbered("147", [$ f_i \( s \) = f_i \( a \) quad \( s upright(" near ") a \) . $]) <eq-147>
+
+#sub[Three distinct continuations]
+
+First, continue labelled logs only over regular complex values and use the increments. Second, control the product on a power cover at each puncture and extend the evaluations of (128) in the original coordinate. Third, continue trace moments of the original matrix in real time. Each step concerns a different object and domain.
+
+Section 14.9 recovers the spectrum on the entire circle from (147). Section 14.6 combines all circles to make every original moment $m_n$ constant. This fixes the spectrum with multiplicities. Equations (5), (93) and §7.2 finish Theorems 28 and 29.
+
+Both proofs below start from the same dynamics. Section 17 retains the circle reduction. Section 18 uses the finite frequencies directly.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MonodromyRigidity.lean#L16")[Monodromy.rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleProducts.lean#L16")[Monodromy.positive\_arc] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L39")[ProductParameter.travel] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L55")[Phases.circle\_of] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L18")[Phases.monodromy\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28]]
+
+#pagebreak()
+
+#head("17")[A second proof using the product as parameter] <sec-17>
+
+#claim[#strong[Theorem 32. One-parameter algebraic germs.] Let $f_i$ be real analytic near $a$ with $f_i \( a \) > 0$. Suppose their germs $x_i$ are algebraic over one field $bb(C) \( z \)$, where $z$ is any fraction of complex-valued real analytic germs. If $sum_i f_i ln f_i$ has one value at distinct times approaching $a$, every $f_i$ is constant near $a$.]
+
+Let $D$ differentiate in real time. Analytic uniqueness first gives a local entropy identity. Choose an integer vector $k$ satisfying the following condition on germs.
+
+#numbered("148", [$ sum_i n_i x_i = 0 med arrow.r.double med k dot.op n = 0 quad \( n in bb(Z)^r \) \, #h(1.4em) h = product_i x_i^(k_i) . $]) <eq-148>
+
+If $D h eq.not 0$, then $h$ is transcendental over $bb(C)$, since a derivation killing constants kills their algebraic extensions. Yet $h$ is algebraic over $bb(C) \( z \)$. Clearing denominators gives a nonzero bivariate relation. Transcendence of $h$ keeps the equation in $z$ nonzero after exchanging variables.
+
+#numbered("149", [$ z upright(" algebraic over ") bb(C) \( h \) quad arrow.r.double quad x_i upright(" algebraic over ") bb(C) \( h \) . $]) <eq-149>
+
+If $z$ is already algebraic over $bb(C)$, each $x_i$ is algebraic over the constant field. Separability as in §18.2 immediately gives $D x_i = 0$. This is why Theorem 32 has no separate hypothesis of nonconstancy for $z$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L60")[Paper.T32] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantProducts.lean#L65")[ProductParameter.constant\_product] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProductParameter.lean#L16")[ProductParameter.exchange] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopFisher.lean#L51")[ProductParameter.rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L23")[Phases.loop\_rigidity]]
+
+#pagebreak()
+
+#head("17.1")[Choosing a regular circle] <sec-17-1>
+
+Rebuild the equations of §15 with $h$ in place of the angle parameter and $w$ as base variable. By (114) only finitely many values, hence only finitely many radii, are bad. The real function $h \( s \) = product f_i \( s \)^(k_i)$ is positive, analytic and nonconstant on the interval. Choose $b$ near $a$ so the equations hold and
+
+#numbered("150", [$ w_0 = h \( b \) > 0 \, #h(1.4em) { w : \| w \| = w_0 } subset Omega . $]) <eq-150>
+
+At $w_0$ choose $L_i$ agreeing with the real logs. The zeros of the nonconstant analytic function $h \( s \) - h \( b \)$ are isolated. Thus identities along $h \( s \)$ extend to a complex neighborhood without requiring $h' \( b \) eq.not 0$.
+
+#numbered("151", [$ sum_i e^(L_i) L_i = c \, #h(1.4em) exp (sum_i k_i L_i \( w \)) = w . $]) <eq-151>
+
+Pull any germ relation $sum n_i e^(L_i) = 0$ back along $w = h \( s \)$ near $b$ and continue on the real interval to $a$. By (148), $k dot.op n = 0$. Retain this condition on all integral relations together with (151) on each chart.
+
+Only finitely many radii are forbidden for the real values $h \( s \) > 0$. If no such $b$ existed, the continuous image of an interval would be finite and connected, forcing $h$ to be constant there, contrary to $D h eq.not 0$. Equation (149) uses only algebraic dependence. The change of parameter requires no single-valued expression for the old $z$ in terms of $w$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L26")[ProductParameter.avoid] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L33")[ProductParameter.ordinary] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L46")[ProductParameter.accumulate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealSheet.lean#L35")[ProductParameter.from\_real] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L31")[LogPeriods.circles]]
+
+#pagebreak()
+
+#head("17.2")[Finitely many weighted log values at one point] <sec-17-2>
+
+Call a local solution admissible here if it satisfies the root equations, (151) and the preceding condition on integral relations. Along a connected chart the equations and (151) continue forward. Each relation at the endpoint continues back to the start by analytic uniqueness, so $k$ kills it too. This reverse step transports the full condition.
+
+#numbered("152", [$ cal(V)_w = { sum_i k_i L_i \( w \) : L upright(" admissible at ") w } . $]) <eq-152>
+
+At a regular point, solutions with identical exponentials differ as log germs by $tau n$. Subtracting the entropy identities gives $sum_i n_i e^(L_i) = 0$, so their weighted logs agree. Distinct members of $cal(V)_w$ thus require distinct ordered root tuples. The set is finite.
+
+#sub[Transport in the logarithm plane]
+
+If $v in cal(V)_(exp v)$, take a solution attaining it. Near $v$, the functions $sum k_i L_i \( exp u \)$ and $u$ have equal exponentials and agree initially, so they agree. Uniform local charts allow transport in both directions. Thus $u in cal(V)_(exp u)$ is locally constant as a proposition over regular points.
+
+Choose a chart about $exp v$ valid for every initial logarithm, then a disk about $v$ mapping into it under the exponential. Transport works backwards in the same disk. Thus local constancy covers both membership and nonmembership.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L45")[LogPeriods.periods] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L72")[LogPeriods.return\_value] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L81")[LogPeriods.finite\_heights] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SheetContinuation.lean#L46")[LogPeriods.propagate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HeightTransport.lean#L58")[LogPeriods.local\_transport]]
+
+#pagebreak()
+
+#head("17.3")[Repeated turns and a sum of squares] <sec-17-3>
+
+Take $v in cal(V)_(w_0)$ from (151). Then $e^v = w_0$. The exponential of $u \( t \) = v + t tau$ stays on the regular circle (150). Local constancy and connectedness of the real line give $u \( t \) in cal(V)_(exp u \( t \))$ for every real $t$, so
+
+#numbered("153", [$ { v + m tau : m in bb(Z) } subset.eq cal(V)_(w_0) . $]) <eq-153>
+
+The left side is infinite, a contradiction. Hence $D h = 0$ for every $k$ in (148). Take an integral basis $r_j$ of the additive group generated by the $x_i$ and write $x_i = sum_j k_(j i) r_j$. Every row satisfies (148). Logarithmic differentiation of the products gives
+
+#numbered("154", [$ sum_i k_(j i) frac(D x_i, x_i) = 0 \, #h(1.4em) sum_i frac(\( D x_i \)^2, x_i) = 0 . $]) <eq-154>
+
+For the second identity multiply by $D r_j$ and sum over $j$. On positive real representatives all terms are nonnegative, forcing every derivative to vanish on a small open interval. Analytic uniqueness gives constant germs, proving Theorem 32. Substitution into §14.9 proves Theorem 28 again.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L16")[LogPeriods.path] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L44")[LogPeriods.loop] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantProducts.lean#L65")[ProductParameter.constant\_product] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopFisher.lean#L32")[ProductParameter.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L36")[Germs.positive\_rigidity]]
+
+#pagebreak()
+
+#head("18")[Differential algebra in the original time] <sec-18>
+
+#claim[#strong[Theorem 33. Uncountable samples.] Under the hypotheses of Theorem 28, one common value of $E \( A \( s \) \)$ on an uncountable set of times forces the entire orbit to be isospectral. Equivalently, every entropy level set of a nonisospectral orbit is at most countable.]
+
+First choose $a$ in that set by §14.7, keeping the collision and zero patterns fixed along an accumulating sequence. Return to the observation space of §14.2. Choose an eigenbasis for differentiation and let $S_0$ be the finite set of its germs at $a$. Write $D$ for the time derivative. All matrix entries as germs lie in the following field, with one rate per mode.
+
+#numbered("155", [$ B = bb(C) \( S_0 \) \, #h(1.4em) D z = w_z z \, quad w_z in bb(C) quad \( z in S_0 \) . $]) <eq-155>
+
+Apply §§14.8--14.9 directly to $C = A$. Let $x_i$ be the germs of the positive functions in (113), with real logarithm germs $ell_i$. We have
+
+#numbered("156", [$ \[ B \( x_1 \, dots.h \, x_d \) : B \] < oo \, #h(1.4em) sum_i x_i ell_i = c . $]) <eq-156>
+
+We derive the sum of squares in (154) from these facts. Arbitrary integral relations between frequencies are allowed. This argument needs neither phase approximation nor complex loops.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L65")[Paper.T33] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L16")[EntropyOrbit.uncountable] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L32")[EntropyOrbit.fibers] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitModes.lean#L59")[Observations.matrix\_modes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L51")[Germs.rigidity]]
+
+#pagebreak()
+
+#head("18.1")[Analytic fractions and the constant field] <sec-18-1>
+
+For (156), let $F$ consist of right germs of quotients of complex valued functions real analytic at $a$. The denominator must be nonzero throughout some $\( a \, a + epsilon \)$. Representatives agree if they agree pointwise after shrinking that interval.
+
+#numbered("157", [$ F = { \[ p \/ q \]_(a +) : p \, q upright(" analytic at ") a \, med \[ q \]_(a +) eq.not 0 } . $]) <eq-157>
+
+A nonzero numerator germ also has isolated zeros, so exchange numerator and denominator to invert. Sums, products and derivatives are analytic fractions. Equality on an open interval entails equality of derivatives there, making $D$ well defined. If the derivative germ vanishes, the representative is constant on a right interval by the mean value theorem. Hence
+
+#numbered("158", [$ ker \( D : F arrow.r F \) = bb(C) \, #h(1.4em) D ell_i = D x_i \/ x_i . $]) <eq-158>
+
+For representatives analytic at $a$, agreement of right germs extends to a full neighborhood by analytic uniqueness. This returns the two-sided conclusion for the original curve.
+
+A denominator may vanish at $a$. For example, $1 \/ \( t - a \)$ is a valid element with no finite value there. When two fractions agree on the right, cross multiplication gives an analytic difference with zeros accumulating at $a$, hence a zero germ. In particular the map from two-sided analytic germs to this field is injective.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticFractions.lean#L51")[Germs.nonzero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermValues.lean#L22")[Germs.rep\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermDerivative.lean#L36")[Germs.rate\_exists] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermLogarithm.lean#L33")[Germs.constants] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermLogarithm.lean#L65")[Germs.log\_rate]]
+
+#pagebreak()
+
+#head("18.2")[Restricting differentiation to the extension] <sec-18-2>
+
+Set $K = B \( x_1 \, dots.h \, x_d \) subset F$. Equation (155) and the quotient rule give $D B subset.eq B$. For $y in K$, write $P in B \[ X \]$ for its monic minimal polynomial and $P^D$ for the result of differentiating the coefficients.
+
+#numbered("159", [$ 0 = P^D \( y \) + P' \( y \) D y \, #h(1.4em) D y = - P^D \( y \) \/ P' \( y \) . $]) <eq-159>
+
+In characteristic zero $P' \( y \) eq.not 0$, whence $D y in B \( y \)$. Thus $D$ restricts to $K$, whose constant field remains $bb(C)$. The same formula shows that derivations agreeing on the base field agree throughout an algebraic extension.
+
+#sub[Existence of the extension]
+
+Conversely, in a simple algebraic extension prescribe $D y$ by (159). Send $Q \( y \)$ to $Q^D \( y \) + Q' \( y \) D y$. By the product rule the expression vanishes on multiples of $P$, so it descends to the field $B \[ X \] \/ \( P \)$. Iterate for finite extensions.
+
+Indeed, if $Q = P R$, all terms containing $P \( y \)$ vanish upon evaluation and the remaining term is $R \( y \) \( P^D \( y \) + P' \( y \) D y \) = 0$. This proves independence of representatives in the quotient. Irreducibility makes that quotient a field and the quotient rule then follows from the product rule.
+
+We use $ell_i$ in $F$. By (158) their derivatives already belong to $K$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L21")[DiffField.stable\_generated] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L58")[DiffField.simple\_root] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L70")[DiffField.algebraic\_rate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AlgebraicModes.lean#L57")[AlgebraicModes.stable\_cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AlgebraicModes.lean#L64")[AlgebraicModes.cover\_constants]]
+
+#pagebreak()
+
+#head("18.3")[Eliminating logarithmic relations] <sec-18-3>
+
+Write $q_i = D x_i \/ x_i$. Consider the following $K$ vector space, with the dot denoting a bilinear pairing without conjugation.
+
+#numbered("160", [$ R = { b in K^d : b dot.op ell in K } \, quad x in R . $]) <eq-160>
+
+Differentiate term by term and use $q_i in K$ to get
+
+#numbered("161", [$ \( D b \) dot.op ell = D \( b dot.op ell \) - b dot.op q in K quad \( b in R \) . $]) <eq-161>
+
+#sub[Reduction to constant rows]
+
+Suppose every constant row in $R$ annihilates $q$. Induct on the size of the support. The zero row is immediate. Divide a nonzero row by a nonzero entry to make $b_j = 1$. If $D b = 0$, use (158) and the hypothesis. Otherwise choose $k$ with $v_k eq.not 0$ for $v = D b$.
+
+#numbered("162", [$ v \, quad b - \( b_k \/ v_k \) v med in R . $]) <eq-162>
+
+Both rows vanish off the original support and lose entries $j$ and $k$, respectively. By induction both annihilate $q$. A linear combination recovers $b$, and scaling back finishes the induction.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L19")[LogRows.scale] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L23")[LogRows.sub] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L17")[LogRows.differentiate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L27")[LogRows.closed] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L28")[LogRows.eliminate]]
+
+#pagebreak()
+
+#head("18.4")[Independent modes and Euler derivations] <sec-18-4>
+
+For a constant row $b in R inter bb(C)^d$, put $h = b dot.op ell in K$. Our goal is $D h = b dot.op q = 0$. Take a subset $S$ of $S_0$ of smallest size for which $K$ is finite over $bb(C) \( S \)$. For $z in S$ put
+
+#numbered("163", [$ U = bb(C) \( S \\ { z } \) \, #h(1.4em) \[ K : U \( z \) \] < oo . $]) <eq-163>
+
+If $z$ were algebraic over $U$, transitivity of finiteness would contradict minimality. Thus $z$ is transcendental. Differentiate rational functions in $U \( z \)$ formally by the quotient rule, multiply by $z$ and extend to $K$ as in §18.2. This gives
+
+#numbered("164", [$ delta_z z = z \, #h(1.4em) delta_z \|_U = 0 \, #h(1.4em) \[ D \, delta_z \] = 0 . $]) <eq-164>
+
+Independence of presentation follows by differentiating the polynomial identity obtained by cross multiplication. The commutator kills $U$ since $D U subset.eq U$, and kills $z$ by (155). Being a derivation, it vanishes on $K$ by (159).
+
+The set $S_0$ itself satisfies the finiteness condition, so a smallest cardinality exists. For $p \, q in U \[ X \]$ with $q eq.not 0$, the rule is $delta_z \( p \( z \) \/ q \( z \) \) = z \( p' q - p q' \) \( z \) \/ q \( z \)^2$. The denominator is nonzero by transcendence of $z$ over $U$.
+
+On the generator, $D \( delta_z z \) = w_z z = delta_z \( D z \)$ since $w_z in bb(C) subset U$. Expanding the two product rules cancels the mixed terms in the commutator, proving it is again a derivation.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L51")[DirectionBasis.minimal] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L43")[DirectionBasis.remove\_one] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RationalDirection.lean#L33")[RationalDirection.unique] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RationalDirection.lean#L79")[RationalDirection.euler\_exists] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L42")[Directions.commutes]]
+
+#pagebreak()
+
+#head("18.5")[Absorbing a constant and exchanging parameters] <sec-18-5>
+
+Fix $z$ and write $delta = delta_z$. From $D h = sum_i b_i D x_i \/ x_i$ and commutation, using $y eq.not 0$ in the first formula, we obtain
+
+#numbered("165", [$ D (frac(delta y, y)) = delta (frac(D y, y)) \, quad D (delta h - sum_i b_i frac(delta x_i, x_i)) = 0 . $]) <eq-165>
+
+The difference in parentheses is a complex number $b_(*)$. Since $delta z \/ z = 1$, put $y_(*) = z \, med y_i = x_i$ and include the difference in the sum. We never apply $delta$ to the $ell_i$.
+
+#numbered("166", [$ delta h = sum_(j in I union { * }) b_j thin frac(delta y_j, y_j) . $]) <eq-166>
+
+If $delta h eq.not 0$, then $h$ is transcendental over $U$ by (159). Yet $h$ is algebraic over $U \( z \)$. If $z$ were transcendental over $U \( h \)$ the pair would be algebraically independent over $U$, a contradiction. Hence $z$ is algebraic over $U \( h \)$ and the tower law gives
+
+#numbered("167", [$ \[ K : U \( h \) \] < oo \, quad T = \( delta h \)^(- 1) delta \, quad T h = 1 . $]) <eq-167>
+
+To see the exchange explicitly, clear denominators in a relation for $h$ to get a nonzero $P in U \[ X \, Y \]$ with $P \( z \, h \) = 0$. Viewed as a polynomial in $X$, it retains a nonzero coefficient upon setting $Y = h$, by transcendence of $h$. Thus $U \( z \, h \) \/ U \( h \)$ is finite and the degree of $K \/ U \( z \, h \)$ is bounded by the degree in (163).
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L20")[Directions.mixed] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L26")[Directions.discrepancy] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L63")[DiffField.kills\_algebraic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L15")[DirectionBasis.exchange] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L33")[DirectionBasis.change\_parameter]]
+
+#pagebreak()
+
+#head("18.6")[Descent to rational functions by conjugation] <sec-18-6>
+
+Put $H = U \( h \)$. On $H$, $T$ is differentiation with respect to $h$. Embed $K$ in a finite normal closure $N$ over $H$. Characteristic zero makes $N \/ H$ Galois. By §18.2 the extension of $T$ to $N$ is unique, so it commutes with each $H$ automorphism.
+
+Write $Gamma = "Gal" \( N \/ H \)$ and $n = \| Gamma \|$. Take the field norm of $y in N^times$. Differentiating the product and dividing by it gives
+
+#numbered("168", [$ u = product_(sigma in Gamma) sigma y in H^times \, #h(1.4em) frac(T u, u) = sum_(sigma in Gamma) sigma #h(-1em) (frac(T y, y)) . $]) <eq-168>
+
+Divide (166) by $delta h$ and sum over the conjugates. The coefficients $b_j$ and the left side $1$ lie in $H$. Taking $u_j$ to be the norm above of $y_j$ gives
+
+#numbered("169", [$ n = sum_j b_j thin frac(T u_j, u_j) \, #h(1.4em) 0 eq.not n in U . $]) <eq-169>
+
+The essential point is that every $u_j$ is now rational in $h$ and every $b_j$ belongs to $U$.
+
+Fix an embedding $iota : K arrow.r N$. Transporting the derivation along $iota$ or restricting the derivation on $N$ gives the same extension on $iota \( K \)$ by uniqueness over $H$. Likewise $sigma^(- 1) T sigma$ extends the given derivation on $H$ and equals $T$ for each $sigma in Gamma$. We can therefore use (168) for every $iota \( y_j \)$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L18")[BranchNorm.sum\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L28")[BranchNorm.galois\_descent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L42")[BranchNorm.descent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogObstruction.lean#L17")[LogObstruction.normalized]]
+
+#pagebreak()
+
+#head("18.7")[The degree obstruction at infinity] <sec-18-7>
+
+Take $u = p \( h \) \/ q \( h \)$ with nonzero $p \, q in U \[ X \]$. The quotient rule gives
+
+#numbered("170", [$ frac(T u, u) = frac(p' \( h \), p \( h \)) - frac(q' \( h \), q \( h \)) . $]) <eq-170>
+
+Each fraction has smaller numerator degree than denominator degree, with degree $- oo$ for zero. Addition over a common denominator and scaling by $U$ preserve this property. As $h$ is transcendental, such a proper fraction cannot be a nonzero constant. This contradicts (169), proving $delta_z h = 0$.
+
+#sub[Reconstructing time differentiation]
+
+Repeat for each $z in S$. The two derivations below agree on $bb(C)$ and on each generator, hence on $K$ by the quotient rule and (159).
+
+#numbered("171", [$ D = sum_(z in S) w_z delta_z \, #h(1.4em) D h = 0 . $]) <eq-171>
+
+If $S$ is empty, $K$ is algebraic over the constants and (159) directly gives $D = 0$. This proves the constant row case required in §18.3.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L84")[AtInfinity.rat\_log] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L47")[AtInfinity.sum\_terms] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L54")[AtInfinity.excludes\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogObstruction.lean#L45")[LogObstruction.no\_primitive] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ModeRigidity.lean#L66")[Directions.primitive]]
+
+#pagebreak()
+
+#head("18.8")[From a sum of squares to the global spectrum] <sec-18-8>
+
+Elimination in §18.3 gives $b dot.op q = 0$ for every $b in R$. Since $x in R$, equation (161) permits the choice $b = D x$. Thus
+
+#numbered("172", [$ 0 = \( D x \) dot.op q = sum_i frac(\( D x_i \)^2, x_i) . $]) <eq-172>
+
+The squares in the field are ordinary squares. Take the positive real analytic representatives $g_i$. On a common short right interval this yields
+
+#numbered("173", [$ 0 = sum_i frac(g'_i \( s \)^2, g_i \( s \)) \, #h(1.4em) g'_i \( s \) = 0 quad \( forall i \) . $]) <eq-173>
+
+Each summand is nonnegative, forcing each derivative to vanish pointwise. Connectedness and analytic uniqueness make every $g_i$ constant near $a$. Restore the zero terms and extend the power sums along the real line as in §14.9. This proves Theorem 33.
+
+Taking the whole line in Theorem 33 gives the key implication of Theorem 28. This argument retains all multiplicities but chooses a cluster point with recurring zero labels. We next handle any prescribed finite accumulation point.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L35")[LogRows.annihilate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L50")[LogRows.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FisherIdentity.lean#L34")[AlgebraicModes.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L36")[Germs.positive\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L23")[TimeContinuation.continue\_spectrum]]
+
+#pagebreak()
+
+#head("19")[Local analytic labels from power sums] <sec-19>
+
+#claim[#strong[Theorem 34. Local analytic splitting.] Let $p : bb(R) arrow.r bb(R)^I$ with $I$ finite. Assume each power sum $m_n \( t \) = sum_i p_i \( t \)^n$ is real analytic on the line. For any $a$ there are real analytic functions $f_i$ near $a$ such that, for every $t$ in one common neighborhood and every real $y$,]
+
+#numbered("174", [$ \# { i : f_i \( t \) = y } = \# { i : p_i \( t \) = y } . $]) <eq-174>
+
+The original labels may be discontinuous. Applying §14.8 at a prescribed $a$ is difficult because distinct branches may coalesce at the limit. We first separate them using meromorphic coefficients.
+
+An expression $q$ applies a common polynomial to each entry of $p$, with coefficients real meromorphic at $a$, that is, locally quotients of real analytic functions. Work on punctured neighborhoods.
+
+#numbered("175", [$ q_i = sum_k c_k p_i^k \, #h(1.4em) chevron.l q \, r chevron.r = sum_i q_i r_i . $]) <eq-175>
+
+Pairings are meromorphic scalars since expansion gives meromorphic linear combinations of finitely many $m_n$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L16")[Paper.T34] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentPolynomials.lean#L93")[Splitting.Expr.pairing] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L45")[Splitting.split\_samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L32")[Splitting.local\_spectrum]]
+
+#pagebreak()
+
+#head("19.1")[Normalization by two-sided nonnegativity] <sec-19-1>
+
+If an expression $q$ vanishes identically on no punctured neighborhood, $chevron.l q \, q chevron.r$ is a nonzero meromorphic germ. Factor out its integer order. Nonnegativity on the right forces a positive analytic unit at $a$. On the left it forces even order, including for poles. Thus for some $k in bb(Z)$,
+
+#numbered("176", [$ chevron.l q \, q chevron.r = \( t - a \)^(2 k) g \( t \) \, #h(1.4em) g \( a \) > 0 . $]) <eq-176>
+
+Put $v = \( t - a \)^(- k) q$. Its squared norm tends to a strictly positive finite number. Only integer powers are needed, so $v$ remains an expression.
+
+#sub[Choosing a largest orthogonal family]
+
+Choose a finite family $cal(V)$ of maximum size satisfying (177). Limits are taken as $t arrow.r a$, and orthogonality is required on a punctured neighborhood.
+
+#numbered("177", [$ chevron.l v \, v chevron.r arrow.r L_v > 0 \, quad chevron.l v \, w chevron.r = 0 quad \( v eq.not w \) . $]) <eq-177>
+
+The empty family qualifies. Evaluating a finite candidate at one common nearby point gives nonzero orthogonal vectors, so its size is at most $\| I \|$. A nonzero expression orthogonal to the family could be normalized by (176) and added, a contradiction.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealNormOrder.lean#L15")[Splitting.even\_order] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealNormOrder.lean#L48")[Splitting.normalize] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L29")[Splitting.Frame.bound] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L50")[Splitting.Frame.enlarge] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L74")[Splitting.maximal]]
+
+#pagebreak()
+
+#head("19.2")[The projection commutes with multiplication] <sec-19-2>
+
+Subtract from an expression $q$ its orthogonal projection onto $cal(V)$. Equation (175) makes the projection coefficients meromorphic. The residual is an expression orthogonal to the family, hence vanishes on a punctured neighborhood by maximality. Thus
+
+#numbered("178", [$ q = P q \, #h(1.4em) P_(i j) = sum_(v in cal(V)) frac(v_i v_j, chevron.l v \, v chevron.r) . $]) <eq-178>
+
+The neighborhood may depend on $q$. We use (178) simultaneously only for the vector of ones and the finitely many products $p v$ taken entrywise. Set $M = "diag" \( p \)$. Substituting $M v = P M v$ into $M P$ gives
+
+#numbered("179", [$ \( M P \)_(i j) = sum_(v \, w in cal(V)) frac(chevron.l M v \, w chevron.r w_i v_j, chevron.l v \, v chevron.r chevron.l w \, w chevron.r) . $]) <eq-179>
+
+Since $chevron.l M v \, w chevron.r = chevron.l M w \, v chevron.r$, the expression is symmetric in $i \, j$. Hence $M P = P M$ and entrywise
+
+#numbered("180", [$ \( p_i - p_j \) P_(i j) = 0 . $]) <eq-180>
+
+All these matrices depend on the real parameter. At a fixed parameter value $P$ is symmetric and $M$ is real diagonal, so $\( M P \)^(upright(T)) = P M$. Equation (180) says that wherever $p_i$ and $p_j$ differ, the projection entry joining the two slots is zero.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L19")[Splitting.Frame.project\_expr] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L26")[Splitting.Frame.projects] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L50")[Splitting.weighted\_symm] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L65")[Splitting.Frame.commutes]]
+
+#pagebreak()
+
+#head("19.3")[Selecting limits and identifying collisions] <sec-19-3>
+
+Choose an ultrafilter $cal(U)$ containing every punctured neighborhood of $a$. A statement holds along the samples if its truth set belongs to $cal(U)$. Finitely many such conditions hold simultaneously at points arbitrarily close to $a$ other than $a$ itself.
+
+By (177) and continuity of $m_2$, the tuples $v$ and $p$ are locally bounded. In compact finite dimensional balls they have limits $X_v$ and $x$ along $cal(U)$. Then $parallel X_v parallel^2 = L_v$ and
+
+#numbered("181", [$ P_(i j) arrow.r Q_(i j) = sum_(v in cal(V)) frac(X_(v \, i) X_(v \, j), L_v) . $]) <eq-181>
+
+Since $P upright(bold(1)) = upright(bold(1))$, also $Q upright(bold(1)) = upright(bold(1))$. Each row has some $X_(v \, i) eq.not 0$. If all limiting coordinates agree at $i \, j$, then $Q_(i j) = Q_(i i) > 0$. By (180), along the samples
+
+#numbered("182", [$ \( forall v \, med X_(v \, i) = X_(v \, j) \) quad arrow.r.double quad p_i \( t \) = p_j \( t \) . $]) <eq-182>
+
+Indeed, if all $X_(v \, i)$ vanished, row $i$ would sum to zero. Otherwise its diagonal entry is a sum of squares with at least one positive term. When $Q_(i j) = Q_(i i) > 0$, the inequality $\| P_(i j) - Q_(i j) \| < Q_(i i) \/ 2$ holds along the samples, allowing cancellation of $P_(i j)$ in (180).
+
+This rules out a separation of arbitrarily high order hidden in the limiting coordinates.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L23")[Splitting.tuple\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L45")[Splitting.base\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L53")[Splitting.Frame.limits] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProjectionBlocks.lean#L16")[Splitting.Frame.support] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProjectionBlocks.lean#L39")[Splitting.Frame.blocks]]
+
+#pagebreak()
+
+#head("19.4")[Separating limit blocks with one expression] <sec-19-4>
+
+One real linear combination can retain the joint equality pattern of a finite list of vectors. Indeed, given $u \, v in bb(R)^I$, take a sufficiently small nonzero real $c$. Every pair with $u_i eq.not u_j$ stays distinct upon adding $c v$. Hence
+
+#numbered("183", [$ u_i + c v_i = u_j + c v_j med arrow.r.double med \( u_i \, v_i \) = \( u_j \, v_j \) . $]) <eq-183>
+
+Iterate for all $X_v$ and combine the original expressions with the same coefficients, obtaining $q arrow.r y$. By (182), equal limits give $p_i = p_j$ along the samples and hence $q_i = q_j$. Distinct limits stay distinct along the samples. Consequently
+
+#numbered("184", [$ y_i = y_j med arrow.l.r.double med q_i \( t \) = q_j \( t \) med arrow.l.r.double med p_i \( t \) = p_j \( t \) . $]) <eq-184>
+
+The reverse implication uses the definition of an expression. At a point where $p_i = p_j$, the vector of ones agrees in those slots. Addition, scalar multiplication and entrywise multiplication by $p$ preserve the agreement. Thus all expressions have equal values there.
+
+Apply (183) again to $y \, x$ to choose $c eq.not 0$. The tuple $r = q + c p$ has the same separation property. Subtract from each of $q \, r$ a constant avoiding its finite set of limit values. Now both zero flags are empty and the equality patterns are unchanged.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L14")[Splitting.combine] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L29")[Splitting.compress] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L51")[Splitting.separator] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentPolynomials.lean#L49")[Splitting.Expr.same] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L15")[Splitting.separated\_branches]]
+
+#pagebreak()
+
+#head("19.5")[Removing poles of symmetric statistics] <sec-19-5>
+
+For now let $q \, y$ denote the shifted expression and its limit. Use $y$ in place of $x$ in §14.8 to construct $P_i \, Phi \, Psi$. By (184) we have along the samples
+
+#numbered("185", [$ Y_i \( t \) = sum_j P_i \( q_j \( t \) \) = Phi_i \( q \( t \) \) arrow.r Phi_i \( y \) . $]) <eq-185>
+
+Each $Y_i$ is meromorphic at $a$. A pole would force its absolute value to diverge on every approach, contradicting (185). Filling in the limit gives an analytic vector $tilde(Y)$. The local inverse $Psi \( tilde(Y) \)$ agrees entrywise with $q$ along the samples.
+
+Two facts enter separately. Expanding $P_i$ into monomials and using (175) proves meromorphicity of each $Y_i$ even before analytic labels for the $q_j$ are known. As $q arrow.r y$ along the samples, $q$ eventually lies in the neighborhood where $Psi \( Phi \( q \) \) = q$.
+
+Repeat for both expressions and undo the shifts, giving analytic vectors $F \, G$ agreeing with the original $q \, r$ respectively. Then
+
+#numbered("186", [$ f_i = \( G_i - F_i \) \/ c \, #h(1.4em) f_i \( t \) = p_i \( t \) quad \( cal(U) \) . $]) <eq-186>
+
+This recovers the given labels only on the selected samples. Power sums will extend the label independent conclusion to an entire neighborhood.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L15")[Splitting.remove\_pole] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L35")[Splitting.inverse\_chart] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L15")[Splitting.separated\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L45")[Splitting.split\_samples]]
+
+#pagebreak()
+
+#head("19.6")[All power sums on one neighborhood] <sec-19-6>
+
+Choose $r > 0$ so that all $f_i$ are analytic on $J = \( a - r \, a + r \)$. This uses only finiteness of $I$. Now fix any $n in bb(N)$ and form
+
+#numbered("187", [$ H_n \( t \) = sum_i f_i \( t \)^n - m_n \( t \) $]) <eq-187>
+
+This analytic function vanishes on samples accumulating at $a$, hence on all of $J$. The interval is independent of $n$. No countable intersection of neighborhoods is needed. Thus at every $t in J$ all power sums agree.
+
+#sub[Recovering each multiplicity]
+
+Fix $t$. Let $Z$ be the set of distinct real values in the two lists. For each $y in Z$ take the interpolation polynomial
+
+#numbered("188", [$ P_y \( X \) = product_(z in Z \\ { y }) frac(X - z, y - z) . $]) <eq-188>
+
+By (187) the sums of $P_y$ over the two lists coincide and each counts the multiplicity of $y$. Values outside $Z$ occur in neither list. This proves (174), including at $t = a$, and completes Theorem 34.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L15")[Splitting.analytic\_splitting] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L32")[Splitting.local\_spectrum] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L39")[Splitting.locate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L16")[Paper.T34]]
+
+#pagebreak()
+
+#head("19.7")[One finite accumulation point suffices] <sec-19-7>
+
+#claim[#strong[Theorem 35. Entropy levels.] Under the hypotheses of Theorem 28, if an entropy level set has a real accumulation point $a$, the orbit is isospectral. Consequently every entropy level of a nonisospectral orbit meets every compact set in only finitely many points.]
+
+Apply Theorem 34 to the spectrum with any labels. The local analytic branches $f_i$ are nonnegative and preserve the entropy sum and all multiplicities. By (93), $sum_i f_i ln f_i = c$ at distinct times approaching $a$ for some $c$.
+
+#sub[The logarithmic term at a rank drop]
+
+For a nonzero germ write $f_i = \( t - a \)^(n_i) g_i$ with integer $n_i gt.eq 0$ and analytic $g_i$ satisfying $g_i \( a \) eq.not 0$. On a punctured neighborhood
+
+#numbered("189", [$ f_i ln f_i = f_i ln \| g_i \| + n_i f_i ln \| t - a \| . $]) <eq-189>
+
+A zero germ contributes zero to both terms. Put $U = sum_i f_i ln \| g_i \|$ and $V = sum_i n_i f_i$, omitting the zero germs. Both are analytic at $a$ and on the samples
+
+#numbered("190", [$ c - U \( t \) = V \( t \) ln \| t - a \| . $]) <eq-190>
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L58")[EntropyOrbit.accumulating] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L16")[Splitting.log\_term] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L43")[Splitting.fixed\_zeros]]
+
+#pagebreak()
+
+#head("19.8")[Analytic terms cannot cancel the logarithm] <sec-19-8>
+
+Suppose $V$ is a nonzero germ. Shrink the punctured neighborhood so that $V$ has no zeros there. Then $R = \( c - U \) \/ V$ is real meromorphic. Equation (190) gives $R \( t \) = ln \| t - a \|$ only on the samples. Consider
+
+#numbered("191", [$ w \( t \) = \( t - a \) R \( t \) \, #h(1.4em) lim_(t arrow.r a) \( t - a \) ln \| t - a \| = 0 . $]) <eq-191>
+
+Since $w$ tends to zero on the samples, it has no pole. Filling in $w \( a \) = 0$ makes it analytic. Its difference quotient must tend to a finite derivative $w' \( a \)$, yet on the same samples
+
+#numbered("192", [$ frac(w \( t \) - w \( a \), t - a) = ln \| t - a \| arrow.r - oo . $]) <eq-192>
+
+Thus $V$ is a zero germ, and so is $c - U$ by (190) and uniqueness. Every term of $V$ is nonnegative on the samples. A nonzero germ with $f_i \( a \) = 0$ would have $n_i > 0$, forcing zeros on accumulating samples and hence identical vanishing, a contradiction. Therefore
+
+#numbered("193", [$ f_i \( a \) = 0 quad arrow.r.double quad f_i = 0 upright(" near ") a . $]) <eq-193>
+
+We assume no analyticity of entropy at a rank drop. The analytic functions are the separated coefficients $U \, V$. Testing the difference quotient only on the equal-entropy samples suffices. They can lie on one side of $a$ and may have measure zero.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L16")[Splitting.refine\_samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L15")[Splitting.remove\_pole] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSingularGerm.lean#L18")[Splitting.log\_obstruction] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSingularGerm.lean#L46")[Splitting.log\_coefficients] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L43")[Splitting.fixed\_zeros]]
+
+#pagebreak()
+
+#head("19.9")[Global continuation and local finiteness] <sec-19-9>
+
+By (174), every $f_i \( t \)$ is an eigenvalue of $A \( t \)$. The mode field $B$ of §18 contains the matrix entry germs, so every $f_i$ is algebraic over $B$. By (193) replace zero germs by $1$. The remaining germs are positive at $a$.
+
+Equal entropy samples and analytic uniqueness give (156). Section 18 makes all positive branches constant. Restoring the zero branches shows that every original power sum is locally constant at $a$. Analytic uniqueness on the line now gives
+
+#numbered("194", [$ m_n \( t \) = m_n \( a \) #h(1.4em) \( t in bb(R) \, med n in bb(N) \) . $]) <eq-194>
+
+Finite interpolation recovers every multiplicity. If a nonisospectral orbit met a fixed level infinitely often in a compact set $K$, compactness would supply a real accumulation point, contradicting the result just proved. Thus
+
+#numbered("195", [$ \# { t in K : E \( A \( t \) \) = c } < oo . $]) <eq-195>
+
+This proves Theorem 35. Covering the line by $\[ - m \, m \]$ recovers the countability conclusion of Theorem 33.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L18")[EntropyOrbit.accumulating\_natural] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L58")[EntropyOrbit.accumulating] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L69")[EntropyOrbit.finite\_on\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ZeroBranches.lean#L81")[SpectralChart.nonnegative\_rigidity]]
+
+#pagebreak()
+
+#head("19.10")[Infinite recurrence can coexist with spectral change] <sec-19-10>
+
+#claim[#strong[Theorem 36. A limit of infinite sampling.] A nonisospectral orbit satisfying the dynamical hypotheses of Theorem 28 can have an entropy level set unbounded above.]
+
+Take the orbit and generator of (59) and (60). Theorem 18 verifies the state condition at every time and gives
+
+#numbered("196", [$ E \( X \( pi \/ 2 \) \) < E \( X \( 0 \) \) \, #h(1.4em) X \( t + 2 pi \) = X \( t \) . $]) <eq-196>
+
+If the spectrum were constant, (93) would make the entropy constant, contrary to the strict inequality. On the other hand, for any proposed upper bound $b$ choose a natural number $n > b \/ \( 2 pi \)$. Then
+
+#numbered("197", [$ 2 pi n > b \, #h(1.4em) E \( X \( 2 pi n \) \) = E \( X \( 0 \) \) . $]) <eq-197>
+
+Thus an infinite sample alone cannot force isospectrality. Theorem 35 uses a finite accumulation point. The displayed sampling times escape to infinity, and each bounded interval contains only finitely many of them.
+
+This example also has constant $G$. Even conservation of $G$ at every time together with these equal entropy samples does not suffice.
+
+#fig("figures/orbit.svg", alt:"Constant prediction gain and varying entropy deficit along a periodic unitary orbit")
+
+#cap[Figure 6. Numerical plot of (59). The gain stays at $1 \/ 5$ (A) while the deficit varies (B). Markers are spaced by $pi \/ 2$. Theorem 18 gives the exact comparison.]
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L31")[Paper.T36] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L60")[Orbit.periodic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L38")[EntropyOrbit.equivalence]]
+
+#pagebreak()
+
+#head("20")[Exactly which monomials are constant] <sec-20>
+
+#claim[#strong[Theorem 37. Exact period criterion.] Take the regular algebraic setting, base point and local logarithms of §15. Let $W$ be the real span of the returns $cal(N)$ in (120). Let $cal(K)$ consist of the integer exponents $k$ for which $M_k \( e^L \)$ is constant near the base point. Then]
+
+#numbered("198", [$ cal(K) = bb(Z)^r inter W^perp \, #h(1.4em) W^perp = "span"_(bb(R)) cal(K) . $]) <eq-198>
+
+Moreover $W^perp$ has a finite real basis in $cal(K)$. No entropy hypothesis is needed. Section 16 proves constancy from orthogonality. In the reverse direction, a constant product gives on a small disk
+
+#numbered("199", [$ H_k \( L \( z \) \) - H_k \( ell^0 \) in tau bb(Z) . $]) <eq-199>
+
+The difference is continuous and zero at the base, hence identically zero. Continue the identity for $H_k$ itself along any returning chain to get
+
+#numbered("200", [$ 0 = H_k \( ell^0 + tau n \) - H_k \( ell^0 \) = tau \( k dot.op n \) . $]) <eq-200>
+
+Thus $k in W^perp$. Sections 15.3 and 16.6 give the remaining assertions.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L16")[Paper.T37] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L56")[Monodromy.returns\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantExponent.lean#L71")[Monodromy.constant\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L27")[Monodromy.spaces\_exact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L86")[IntegralSpace.finite\_basis]]
+
+#pagebreak()
+
+#head("20.1")[Positive tuples in one path component] <sec-20-1>
+
+#claim[#strong[Theorem 38. Global uniqueness of a positive tuple.] In Theorem 37 assume also (122). Suppose $\( z \, ell \) \, \( w \, m \)$ lie in the path component of the base point in (119). If $x = e^ell$ and $y = e^m$ are entrywise positive real tuples, then $x_i = y_i$ for each label.]
+
+For each $n in cal(N)$, continue the holomorphic identity (123) along both chains. Evaluate at the endpoints and use injectivity of the inclusion of the reals to get
+
+#numbered("201", [$ n dot.op x = n dot.op y = 0 \, #h(1.4em) x - y in W^perp . $]) <eq-201>
+
+By §16 each exponent in $cal(K)$ gives a constant product along the accessible component. Positivity allows fresh real logarithms at the endpoints, so
+
+#numbered("202", [$ M_k \( x \) = M_k \( y \) med \( k in cal(K) \) \, #h(1.4em) ln x - ln y in W . $]) <eq-202>
+
+Equation (146) again gives entrywise equality. Intermediate roots can be complex and the endpoint logarithms can differ by periods. The result concerns exponential values. It requires no equality of $z \, w$ and asserts no equality of $ell \, m$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L29")[Paper.T38] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L19")[Monodromy.Chain.relation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L35")[Monodromy.endpoint\_perp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L48")[Monodromy.positive\_connected] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L45")[IntegralSpace.separate]]
+
+#pagebreak()
+
+#head("21")[Formalization and verification] <sec-21>
 
 #sub[Mathematical objects and Lean declarations]
 
 The proofs use Lean 4.24.0 #basecite("10") and a pinned version of mathlib #basecite("11"). On a nonempty finite index type, a state is a complex matrix with proofs of positivity and unit trace. Spectral equality counts the indices for each real eigenvalue, retaining zeros and degeneracies.
 
-The project preserves 36 source modules from #basecite("1") and 16 from #basecite("2"). It adds 87 proof modules and a top-level import. The mathlib revision matches both originals.
+We retain 36 source modules from #basecite("1") and 16 from #basecite("2"), with 189 unified modules and one aggregate import. All three parts use the same mathlib revision.
 
 #sub[What was checked]
 
-Paper.lean and PaperExtension.lean check D1--D7 and T1--T27 in order. The bilingual audit links every displayed equation, key intermediate arguments and hypotheses to their declarations. It checks parameter ranges, quantifier order and equality conditions.
+Five Paper modules check D1--D7 and T1--T38. Bilingual tables link the displays and key steps to Lean. Fourteen dependency checks trace actual proof terms and types to test inclusion and exclusion of specified lemmas on the different routes.
 
-Starting with only external dependencies, the kernel replays 2,422 declarations from 140 project modules. The audit also checks 583 distinct theorems, 518 in the unified theory and 65 from the two original works. The only transitive axioms are propositional extensionality, classical choice and quotient soundness.
+Starting with external dependencies alone, the kernel replays 3,235 declarations from 242 project modules. The audit checks 1,033 theorem names, 968 unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
 
 #sub[Scope of verification]
 
-The kernel checks formal statements and proofs. Their correspondence to the prose is audited separately. The external analytic continuation argument cited in §11.10, figure rendering and numerical markers, finite-precision inference and physical realizability remain outside the kernel checks.
+The continuation argument, punctures and orbit results are formalized. Prose alignment is audited separately. Graphics, numerical markers, finite precision inference and physical realizability lie outside kernel verification.
 
 #block(width:100%,above:8pt)[#text(size:10pt,fill:teal)[#link(repo.replace("/tree/","/blob/")+"/REVIEW.en.md")[Review tables]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/README.md")[Rebuild guide]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/SIGNATURES.txt")[Statements]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/REPLAY.txt")[Kernel replay]]]
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L93")[Paper.D7] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L55")[Paper.T1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L24")[Paper.T12] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L97")[Paper.T19] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L42")[Paper.T30] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L65")[Paper.T33] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L29")[Paper.T38]]
 
 #pagebreak()
 
-#head("15")[Discussion and conclusions] <sec-15>
+#head("22")[Discussion and conclusions] <sec-22>
 
 #sub[What is unified]
 
@@ -1250,15 +2320,15 @@ With a free second preparation, the individual spectra leave the relative eigenb
 
 #sub[Levels of conservation]
 
-Use (45), (46) or (47) for a fixed family, its subfamilies or all histories obeying a pair constraint. For continuous paths use (88). No largest relation then exists from dimension three on. Theorems 15 and 16 supply operational conditions for equivalence with isospectrality without requiring exact mixing and an actual visit. Theorem 7 derives conservation directly from its own dynamical and preparation hypotheses.
+Equations (45), (46) and (47) treat a fixed family, subfamilies and endpoint constraints. For continuous paths use (88). No largest safe relation exists from dimension three on. Theorems 15 and 16 recover equivalence with isospectrality under weaker preparation rules. Theorems 20 and 21 distinguish costs of preselection from exceptional sets for fixed families.
 
-For a family yet to be chosen, Theorem 20 gives the worst-case cost of a fixed single-type protocol. For a given family, Theorem 21 identifies the exceptional-set bound. Assuming both original readings constant changes the question. In three dimensions the answer then depends on continuity.
+A fixed real-linear equation on a complete orbit changes the result. Constant $E$ is equivalent to isospectrality and implies constant $G$. Theorem 18 refutes the converse. A finite accumulation point of one entropy level fixes the spectrum. Infinitely many unbounded sample times alone do not.
 
 #sub[Conclusion]
 
 The common object identified by these tests is the whole finite-dimensional spectrum with its multiplicities. Symmetry and order may still be redistributed for a fixed group. Conservation of the sum alone establishes no law for subsystems, gravitational mass or spatial scale. The latter applications require the physical constraints and independent calibrations in #basecite("1").
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Contrast.lean#L10")[identical\_total] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Contrast.lean#L23")[orthogonal\_total] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Binary.lean#L97")[pair\_conservation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L105")[Paper.T20] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L105")[Paper.T20] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L31")[Paper.T36]]
 
 #pagebreak()
 

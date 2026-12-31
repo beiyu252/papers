@@ -1,7 +1,7 @@
 #import "layout.typ": *
 #show: frame.with(true, "称序信息的统一定义与守恒定理", "称序信息的统一定义与守恒定理")
 
-#opener(true, [称序信息的统一定义与守恒定理], [二元预测、相对熵与守恒律互推的最弱条件])
+#opener(true, [称序信息的统一定义与守恒定理], [二元预测、相对熵与单轨道熵刚性])
 
 #sub[摘要] <sec-front>
 
@@ -11,13 +11,13 @@
 
 $ log_2 d - S_("vN") \( rho \) = frac(1, ln 2) integral_0^1 frac(G_t \( rho \), t) thin dif t . $
 
-两种守恒对任意历史族可互推，当且仅当 $d lt.eq 2$。更高维中，我们给出共同谱网格上的充要条件，证明跨历史的有限比较或两时刻的极限比较可取代全族混合封闭与最大混合态可达。只保留任一原假设，两方向均有满秩解析反例。允许跳变时有最大允许态对关系。只许连续历史时，三维起不再存在这样的最大关系。
+任意历史族上，两种守恒普遍等价的维数界为 $d lt.eq 2$。我们给出固定族和端点约束下的精确判据，并证明有限比较或极限比较可以替代混合封闭与最大混合态可达。预选同类混合比例的最坏代价为 $d - 1$。
 
-预选同类读数时，统一保证另一种守恒所需的混合比例数恰为 $d - 1$。先固定非等谱族后，每类至多有 $d - 2$ 个例外比例。连续历史上，两项同时守恒必推等谱的界为 $d lt.eq 3$。本文用 Lean 4 形式化证明这些结论。
+若一条完整密度矩阵轨道满足固定实线性方程，熵恒定等价于带重数的谱恒定，进而推出 $G$ 守恒。逆向有三维反例。我们证明对数分支的解析延拓与返回周期判据，另给出微分代数证明。单个熵水平集有有限聚点就已足够，即使聚点处可能降秩。主要定理均用 Lean 4 证明。
 
 #v(1fr)
 #block(width:100%, inset:(top:9pt), stroke:(top:0.58pt+rule))[
-  #labeltext[关键词] #h(6pt)#text(size:10.4pt,fill:steel)[称序守恒、量子相对熵、二元预测、群平均、等谱演化、Lean 4]
+  #labeltext[关键词] #h(6pt)#text(size:10.4pt,fill:steel)[称序守恒、量子相对熵、二元预测、熵刚性、解析延拓、Lean 4]
 ]
 
 #pagebreak()
@@ -30,33 +30,33 @@ $ log_2 d - S_("vN") \( rho \) = frac(1, ln 2) integral_0^1 frac(G_t \( rho \), 
 #tocrow("4", [按先验测度统一两种定义], <sec-4>, sub: false)
 #tocrow("5", [有限个先验判定完整谱], <sec-5>, sub: false)
 #tocrow("6", [有限次混合熵测量], <sec-6>, sub: false)
-#tocrow("6.1", [两种守恒何时可以互推], <sec-6-1>, sub: true)
 #tocrow("7", [从实际准备条件推出统一守恒], <sec-7>, sub: false)
 #tocrow("8", [尺度称序和的有限判据], <sec-8>, sub: false)
 #tocrow("9", [保单位通道下的单输入判据], <sec-9>, sub: false)
 #tocrow("10", [三维中的两个精确反例], <sec-10>, sub: false)
 #tocrow("11", [去掉制备假设后，什么仍然成立], <sec-11>, sub: false)
-#tocrow("11.3", [三种量词下的最弱条件], <sec-11-3>, sub: true)
-#tocrow("11.6", [只在两个时刻逼近], <sec-11-6>, sub: true)
 #tocrow("12", [混合比例最少需要几个], <sec-12>, sub: false)
-#tocrow("12.4", [两个方向共用的精确下界], <sec-12-4>, sub: true)
-#tocrow("12.5", [固定历史族后的例外集合], <sec-12-5>, sub: true)
 #tocrow("13", [多项式线段上的熵等号条件], <sec-13>, sub: false)
-#tocrow("13.3", [两种原始读数同时守恒], <sec-13-3>, sub: true)
-#tocrow("13.7", [连续历史的最弱端点条件], <sec-13-7>, sub: true)
-#tocrow("14", [形式化范围与复验], <sec-14>, sub: false)
-#tocrow("15", [讨论与结论], <sec-15>, sub: false)
+#tocrow("14", [一条完整轨道上的熵刚性], <sec-14>, sub: false)
+#tocrow("15", [代数根与对数的解析延拓], <sec-15>, sub: false)
+#tocrow("16", [穿孔圆盘与有限次绕行], <sec-16>, sub: false)
+#tocrow("17", [以乘积为参数的第二种证明], <sec-17>, sub: false)
+#tocrow("18", [原时间上的微分代数证明], <sec-18>, sub: false)
+#tocrow("19", [从幂和恢复局部解析标号], <sec-19>, sub: false)
+#tocrow("20", [哪些整数乘积恰好恒定], <sec-20>, sub: false)
+#tocrow("21", [形式化范围与复验], <sec-21>, sub: false)
+#tocrow("22", [讨论与结论], <sec-22>, sub: false)
 #tocrow("", [参考文献], <sec-refs>, sub: false)
 
 #sub[记号约定]
 
-物理时间记为 $s$，先验 $t$ 是制备 $rho$ 的概率，混合比例 $r$ 是在待测输入中保留 $rho$ 的份额。三者相互独立。物理维数固定为 $d gt.eq 1$，$a = 1 \/ d$，$u = a I$。谱一律包括重数和零值。
+物理时间 $s$、先验 $t$ 与保留输入的混合比例 $r$ 相互独立。固定 $d gt.eq 1$，$a = 1 \/ d$，$u = a I$。谱包含重数和零值。第 14--20 节局部重用字母，特别是 $a$ 也用于聚点，$t$ 也用于时间。
 
-$ln$ 表示自然对数。冯·诺依曼熵和通常的量子相对熵 $D_2$ 以比特计，角标 2 仅指对数底。群上的概率测度为 $mu$，先验上的加权测度为 $nu$。
+$ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角标指对数底。群上的概率测度为 $mu$，先验上的权重为 $nu$。
 
 #sub[阅读路径]
 
-两项定义见定理 3，制备和演化见定理 6--7。互推见第 11 节，固定和随机比例见第 12 节，同时守恒与连续条件见第 13 节。页底链接直达 Lean 源码，D1--D7、T1--T27 对应定义和定理。
+第 11--13 节比较守恒条件。单轨道问题从第 11.10 节转入第 14--20 节。页底链接直达 Lean 源码，D1--D7、T1--T38 核对定义和定理。
 
 #pagebreak()
 
@@ -70,13 +70,13 @@ $ln$ 表示自然对数。冯·诺依曼熵和通常的量子相对熵 $D_2$ 以
 
 量子平方损失估计可追溯至 Personick #basecite("3")。二元实验中的风险与散度已有系统理论 #basecite("4")。相对熵与卡方散度的积分关系见 #basecite("5")。群平均带来的熵增量正是相对熵不对称度 #basecite("6")。这些结果为下面的换算提供背景。
 
-#sub[本文的三个问题]
+#sub[从定义到守恒]
 
-第一，如何从同一实验分别得到两种定义下的称与序？第 2 至 4 节解决这一换算。第二，哪些条件迫使整条历史等谱？第 5 至 10 节讨论有限测量、制备条件、尺度、通道与反例。第三，互推究竟需要什么？第 11 节区分三种量词，给出精确检验及不依赖全族混合的充分条件。第 12 至 13 节求出测量设置数和同时守恒的维数门槛，并处理连续历史的最弱条件。
+第 2--4 节从同一个实验导出两种定义。第 5--10 节研究迫使等谱的测量与制备条件。第 11--13 节区分互推命题的量词，给出精确判据、最少读数和连续历史的维数门槛。
 
-全文比较固定维数的完整密度矩阵。只观察子系统、改变物理维数或改用任意第二种制备时，都须重新说明参照和可选读数。
+第 11.10 节提出完整线性轨道上的方向问题。第 14--20 节推导 #basecite("2") 第 17 节中的熵刚性，证明解析延拓的各步骤，并把整条轨道等熵的假设削弱到单一水平集存在有限聚点。全文考察固定维数的完整密度矩阵。
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Bridge.lean#L58")[first\_paper] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Information.lean#L42")[prediction\_case] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RelativeEntropy.lean#L122")[compact\_relative] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MinimumOverlap.lean#L84")[conservation\_from\_overlap]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Bridge.lean#L58")[first\_paper] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Information.lean#L42")[prediction\_case] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RelativeEntropy.lean#L122")[compact\_relative] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MinimumOverlap.lean#L84")[conservation\_from\_overlap] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35]]
 
 #pagebreak()
 
@@ -834,9 +834,9 @@ $ partial_xi E = frac(ln \( xi \/ z \), ln 2) \, #h(1.4em) partial_xi G = 2 a^2 
 
 对 $z > 0$ 右端严格为正，排除了负本征值。两端多项式在 $z = 1 \/ 3$ 处均有 $P' = \( 27 \/ 5 \) P$，线性组合仍满足。由式（17）得 $G \( X \( s \) \) = 1 \/ 5$。但式（38）给出 $E \( X \( pi \/ 2 \) \) < E \( X \( 0 \) \)$。
 
-此处只要求指定轨道合法。未假设流对任意输入为正或为量子通道。反方向可引用 #basecite("2") 第 17 节定理 18 的完整轨道熵刚性论证，再用等谱推出 $G$ 守恒。该外部论证中的解析延拓未计入本文的 Lean 证明。
+这里只要求指定轨道合法。反方向在任意维数成立。定理 28 证明 $E$ 守恒推出等谱，因而 $G$ 守恒。第 15--16 节补全 #basecite("2") 第 17 节的解析延拓，第 19 节将前提削弱到一个水平集有有限聚点。
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L28")[Orbit.shifted] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L55")[Orbit.state] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L74")[Orbit.resolvent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L66")[exact\_failure]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L28")[Orbit.shifted] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L55")[Orbit.state] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Orbit.lean#L74")[Orbit.resolvent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L66")[exact\_failure] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35]]
 
 #pagebreak()
 
@@ -1216,31 +1216,1101 @@ $d lt.eq 2$ 用定理 12，$d = 3$ 在式（79）取 $v = 1$，$R = { 1 }$。若
 
 #pagebreak()
 
-#head("14")[形式化范围与复验] <sec-14>
+#head("14")[一条完整轨道上的熵刚性] <sec-14>
+
+#claim[#strong[定理 28　完整轨道。] 设 $A \( s \)$ 在每个实时间都是同一有限维空间上的密度矩阵，且 $dot(A) \( s \) = L \( A \( s \) \)$，其中 $L$ 是一个固定的实线性算子。下列三项等价，并且任一项均推出 $G$ 恒定。]
+
+#numbered("91", [$ E \( A \( s \) \) = upright(c o n s t) med arrow.l.r.double med upright(s p e c) thin A \( s \) = upright(c o n s t) $]) <eq-91>
+
+#numbered("92", [$ arrow.l.r.double quad "Tr" \( P_lambda \( s \) dot(A) \( s \) \) = 0 quad \( forall s \, med lambda in upright(s p e c) thin A \( s \) \) . $]) <eq-92>
+
+这里 $P_lambda \( s \)$ 投影到整个谱层。由第 7.2 节，尚需从熵推出谱。本文定理 18 表明 $G$ 恒定不足以反推。无须流在其他初值上保持正性。
+
+#sub[原稿中的两种写法]
+
+由第 4.2 节，对任一固定紧群作用，$D_2 \( sigma parallel u \) + D_2 \( A parallel sigma \) = E \( A \)$，两项均有限，包括奇异态。又 $A^(*) = A$ 对实时间求导给出 $dot(A)^(*) = dot(A)$。取共轭并循环迹得 $overline("Tr" \( P_lambda dot(A) \)) = "Tr" \( dot(A) P_lambda \) = "Tr" \( P_lambda dot(A) \)$。故检查实部为零等价于式（92）。
+
+#sub[证明的安排]
+
+本节和第 15--16 节证明文献 #basecite("2") 第 17 节的定理 18，补足对数分支、有限覆盖和无穷远点的细节。第 17 节让待证恒定的乘积充当参数，给出第二证。第 18 节用微分代数避开复闭路，第 19 节再把等熵时刻缩减到有有限聚点的一列。
+
+#numbered("93", [$ H_(*) \( A \) = sum_j lambda_j ln lambda_j = \( ln 2 \) E \( A \) - ln d . $]) <eq-93>
+
+以下使用式（93）的自然对数和，约定 $0 ln 0 = 0$。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L111")[Paper.T28\_source] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L127")[Paper.T28\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L104")[Paper.full\_trace\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L18")[monodromy\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L23")[loop\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L38")[EntropyOrbit.equivalence]]
+
+#pagebreak()
+
+#head("14.1")[守恒的方向与适用范围] <sec-14-1>
+
+#claim[#strong[定理 29　逐轨道的推论。] 设历史族 $Gamma$ 的每条历史都满足定理 28 的条件，允许不同历史使用不同的 $L$。则 $E$ 守恒当且仅当每条历史等谱，且 $E$ 守恒推出 $G$ 守恒。]
+
+#numbered("94", [$ \( forall A in Gamma \) \( exists L_A \) \( forall s in bb(R) \) quad dot(A) \( s \) = L_A \( A \( s \) \) . $]) <eq-94>
+
+#strong[证明。] 固定 $A$ 后使用定理 28，再对 $A$ 全称量化。反方向只需注意，式（3）及（93）中用到的谱和只依赖带重数的谱。整个论证没有比较两条历史在同一时刻的谱。
+
+#sub[为什么这与第 11 节相容]
+
+第 11 节允许任意历史，制备条件能够把一次读数的等式变成多个混合比例的等式。这里约束来自同一算子控制的整条时间曲线。对 $E$ 推出 $G$，不必再要求历史族混合封闭或最大混合态可达。
+
+相反方向可取只含式（59）的单元素族。它自动混合封闭，始终有 $G = 1 \/ 5$，但 $E$ 变化。即使逐条等谱，也没有从中构造出对所有历史同时有效的共同幺正群。
+
+用紧群平均 $sigma$ 写出原来的两项时，式（94）中每个时刻都可先做同一换算。即使本征投影随时间转动，和仍只依赖谱。本文没有要求两项各自保持不变。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L34")[Paper.T29] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L48")[EntropyOrbit.family] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L59")[EntropyOrbit.prediction] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L78")[Paper.T17] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18]]
+
+#pagebreak()
+
+#head("14.2")[对标量观测求导] <sec-14-2>
+
+令 $V$ 为复矩阵的实向量空间。常系数方程的解为 $A \( s \) = exp \( s L \) A \( 0 \)$，故在实轴上解析。考虑下列复函数空间，复标量只作用于观测的输出。
+
+#numbered("95", [$ cal(V) = { s mapsto b \( A \( s \) \) : b in "Hom"_(bb(R)) \( V \, bb(C) \) } . $]) <eq-95>
+
+它有限维，其中每个函数因态集紧而有界。微分算子 $T$ 把 $b$ 对应的函数送到 $b compose L$ 对应的函数。导数的唯一性保证这个定义与 $b$ 的选择无关，且 $T$ 为复线性。
+
+#sub[排除二阶若尔当链]
+
+若 $f' = w f + g$ 且 $g' = w g$，固定任意 $a in bb(R)$，置 $r = 2 a - s$。乘积求导消去 $w$，得到
+
+#numbered("96", [$ g \( s \) g \( r \) = g \( a \)^2 \, #h(1.4em) frac(d, d s) \[ f \( s \) g \( r \) \] = g \( a \)^2 . $]) <eq-96>
+
+第二个乘积有界，常斜率只能为零，故 $g \( a \) = 0$。这对每个 $a$ 成立。令 $D = T - w I$，则 $ker D^2 = ker D$。对 $D^(m - 2) f$ 重复此结论，所有高阶核都等于一次核。
+
+这里 $g \( a \)^2$ 是复数的普通平方。更具体地，第二个乘积等于 $f \( a \) g \( a \) + \( s - a \) g \( a \)^2$。若斜率非零，其模随 $s$ 趋于正无穷而无界。这一论证只对沿轨道实际出现的标量函数作分解，不限制 $L$ 在其他子空间上的若尔当形。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L37")[Observations.time\_operator] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L52")[Observations.bounded] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitObservations.lean#L61")[orbit\_analytic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedChain.lean#L35")[BoundedChain.reflection] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedModes.lean#L16")[BoundedChain.no\_chain]]
+
+#pagebreak()
+
+#head("14.3")[频率与相位闭包] <sec-14-3>
+
+复数域上，广义特征空间张成 $cal(V)$。上一页证明每个广义特征空间都是普通特征空间。取有限个张成该空间的本征函数。若 $f' = w f$，把 $f \( s \)$ 乘以 $exp \( - w s \)$，得到导数为零的函数。因此
+
+#numbered("97", [$ f \( s \) = f \( 0 \) e^(w s) \, #h(1.4em) f eq.not 0 med arrow.r.double med "Re" w = 0 . $]) <eq-97>
+
+最后一步用了正、负两个时间方向的有界性。矩阵元都是观测，故存在同一有限频率表 $omega_j in bb(R)$ 和常矩阵 $B_j$，使得
+
+#numbered("98", [$ u \( s \)_j = e^(i omega_j s) \, #h(1.4em) A \( s \) = R \( u \( s \) \) \, quad R \( z \) = sum_j z_j B_j . $]) <eq-98>
+
+#sub[等熵条件延伸到哪些相位]
+
+记 $K$ 为 $u \( bb(R) \)$ 在单位环面内的闭包。它紧致，含单位元，且对逐项乘法封闭。若原轨道有 $H_(*) = c$，则
+
+#numbered("99", [$ z in K quad arrow.r.double quad R \( z \) gt.eq 0 \, quad "Tr" R \( z \) = 1 \, quad H_(*) \( R \( z \) \) = c . $]) <eq-99>
+
+事实上态集紧，$x ln x$ 在零处按连续性取值，谱和在态集上连续。该等值集在矩阵空间仍紧，取连续映射 $R$ 的原像即可。
+
+闭包不必是整个环面。例如零频率的坐标永远为 $1$。我们只沿能在闭包内实现的方向移动。第 14.4--14.5 节给出这些方向的构造和逼近证明。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BoundedModes.lean#L43")[finite\_modes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Oscillations.lean#L15")[Phases.solution] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Oscillations.lean#L27")[pure\_frequency] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MatrixPhases.lean#L29")[Phases.expansion] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseClosure.lean#L44")[joint\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MatrixPhases.lean#L64")[extend\_level]]
+
+#pagebreak()
+
+#head("14.4")[允许的整数方向] <sec-14-4>
+
+频率间可能存在整数关系。对整数向量 $k$，令 $v_k \( theta \)_j = e^(i k_j theta)$。称方向 $k$ 允许，当且仅当
+
+#numbered("100", [$ n in bb(Z)^m \, quad n dot.op omega = 0 quad arrow.r.double quad n dot.op k = 0 . $]) <eq-100>
+
+频率生成的加法群有限生成且无挠，取其整数基 $r_1 \, dots.h \, r_ell$。在这组基下展开每个 $omega_j$，由坐标唯一性，各行 $k_alpha$ 都满足式（100），且
+
+#numbered("101", [$ omega_j = sum_alpha k_(alpha j) r_alpha \, #h(1.4em) u \( s \) = product_alpha v_(k_alpha) \( r_alpha s \) . $]) <eq-101>
+
+#sub[平移差有有界原函数]
+
+给定允许方向，令 $F \( s \, theta \)$ 是有限个下列函数的复线性组合。它们相乘时向量 $n$ 相加，所以这类组合对乘法封闭。
+
+#numbered("102", [$ exp #h(-1em) \( i \[ \( n dot.op omega \) s + \( n dot.op k \) theta \] \) \, #h(1.4em) n in bb(Z)^m . $]) <eq-102>
+
+任取 $a \, b in bb(R)$，差 $F \( s - a \, 0 \) - F \( s \, b \)$ 有有界原函数。每一项若 $n dot.op omega = 0$ 则完全抵消，否则该项除以 $i \( n dot.op omega \)$ 就给出有界原函数。有限求和保持此性质。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralCoordinates.lean#L22")[ProductParameter.decompose] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L33")[Phases.product\_form] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseClosure.lean#L50")[Phases.joint\_mul] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Resonance.lean#L51")[Phases.translated] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Waves.lean#L56")[Phases.wave\_primitive]]
+
+#pagebreak()
+
+#head("14.5")[为何整条圆周都在闭包中] <sec-14-5>
+
+在环面上定义正函数 $P$。它只在单位元达到最大值，且 $P \( u \( s \) v_k \( theta \) \)$ 及其整数次幂都属于上一页的有限谐波和，因为实部为一个单位复数与其逆元之和的一半。
+
+#numbered("103", [$ P \( z \) = 1 + sum_(j = 1)^m \( 1 + "Re" z_j \) \, #h(1.4em) P \( 1 \) = 1 + 2 m . $]) <eq-103>
+
+若 $v_k \( b \) in.not K$，则 $z mapsto P \( z v_k \( - b \) \)$ 在 $K$ 上的最大值 $r < P \( 1 \)$。取 $r < q < P \( 1 \)$。对每个 $z in K$ 可取 $u \( a \)$ 足够接近 $z$，使 $P \( z u \( - a \) \) > q$。这些开集有限覆盖 $K$，记相应时间集为 $T$。
+
+#numbered("104", [$ sum_(a in T) P \( u \( s - a \) \)^N - \# T thin P \( u \( s \) v_k \( - b \) \)^N gt.eq q^N - \# T thin r^N . $]) <eq-104>
+
+取 $N$ 使 $\( q \/ r \)^N > \# T$。左边有有界原函数，右边是严格正常数。对原函数实部用中值定理即矛盾。因此所有允许的 $v_k \( b \)$ 都在 $K$ 中。此论证直接证明所需的相位逼近。
+
+式（104）左端是按 $a$ 求和的平移差，每项都适用式（102）。在一个有限覆盖中若某一项超过 $q^N$，其余项仍非负。这样得到对全部 $s$ 一致的下界，避免把某个时刻的严格不等式误当成全轴下界。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhasePeak.lean#L52")[Phases.cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeakCombination.lean#L35")[Phases.peak\_mem] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteTranslates.lean#L14")[Phases.translate\_nonpos] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteTranslates.lean#L28")[Phases.impossible] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L15")[Phases.reaches]]
+
+#pagebreak()
+
+#head("14.6")[只需证明一个圆周命题] <sec-14-6>
+
+固定 $z in K$ 和允许方向 $k$。对所有实 $theta$，$z v_k \( theta \) in K$。把 $zeta = e^(i theta)$ 作为复变量。轨道在该圆周上的限制是矩阵值洛朗多项式。
+
+#numbered("105", [$ C \( theta \) = R \( z v_k \( theta \) \) = sum_j z_j zeta^(k_j) B_j . $]) <eq-105>
+
+式（99）给出 $C \( theta \)$ 的态条件与恒定的 $H_(*)$。若这样的每条圆周都等谱，取 $F_n \( z \) = "Re" "Tr" \( R \( z \)^n \)$，则
+
+#numbered("106", [$ F_n \( z v_k \( theta \) \) = F_n \( z \) \, #h(1.4em) F_n \( u \( s \) \) = F_n \( 1 \) . $]) <eq-106>
+
+第二式由式（101）逐因子应用第一式得到。若没有非零频率，$u \( s \) = 1$，结论相同。由有限插值，全部幂和确定带重数的谱。
+
+#sub[圆周上的局部目标]
+
+下三页对实解析密度矩阵曲线工作。我们将圆周问题化成一个局部问题。若若干正实解析函数芽在 $bb(C) \( e^(i theta) \)$ 上代数，且 $sum f_j ln f_j$ 恒定，是否每个芽都恒定？第 15--16 节给出肯定答案。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PhaseReduction.lean#L46")[Phases.transfer] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L30")[Phases.arc\_field] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L55")[Phases.circle\_of] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyCircles.lean#L31")[Phases.phase\_moments] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyCircles.lean#L43")[Phases.from\_criterion]]
+
+#pagebreak()
+
+#head("14.7")[在同一重数类型上取聚点] <sec-14-7>
+
+设 $C \( s \)$ 是实解析密度矩阵曲线，任意标号本征值为 $p_i \( s \)$。对每个自然数 $n$，下式是实解析函数。幂和的解析性只需厄米性和矩阵元解析，非负性在处理熵时使用。
+
+#numbered("107", [$ m_n \( s \) = sum_i p_i \( s \)^n = "Re" "Tr" \( C \( s \)^n \) . $]) <eq-107>
+
+#sub[同时固定零值与重合关系]
+
+设 $S$ 是一个不可数的等熵时间集，例如整条实轴。附加有限离散标记，再把 $S$ 映到下列图像中。
+
+#numbered("108", [$ s mapsto \( s \, p \( s \) \, { i : p_i \( s \) = 0 } \, { \( i \, j \) : p_i \( s \) = p_j \( s \) } \) . $]) <eq-108>
+
+此图像是第二可数空间的子空间。若各点孤立，可为每个点选择只包含它的基开集，则图像至多可数，矛盾。因此存在 $a in S$ 和趋于 $a$ 的其他样本，使 $p \( s \) arrow.r x = p \( a \)$，且两个离散标记与 $a$ 的相同。
+
+此后在这些样本上验证等式，再用解析恒等定理。聚点可以是重根点。这里没有声称任意给定聚点都有相同标记。第 19 节将另行证明任意聚点的结论。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L17")[TimeContinuation.moments] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L15")[Recurring.graph] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L50")[Recurring.recurring] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RecurringPattern.lean#L65")[Recurring.same\_zero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L49")[SpectralChart.polynomials]]
+
+#pagebreak()
+
+#head("14.8")[重根处的解析坐标] <sec-14-8>
+
+对 $x = p \( a \)$ 令 $B_i = { j : x_j = x_i }$。在有限个不同的 $x_j$ 上插值，再逐项积分，得到多项式 $P_i$，满足
+
+#numbered("109", [$ P'_i \( x_j \) = frac(upright(bold(1))_({ j in B_i }), \# B_i) . $]) <eq-109>
+
+对任意向量 $y$ 设
+
+#numbered("110", [$ Phi_i \( y \) = y_i + sum_j \( P_i \( y_j \) - P'_i \( x_j \) y_j \) \, #h(1.4em) D Phi \( x \) = I . $]) <eq-110>
+
+每个括号对自身变量的导数在 $x$ 消失。若 $y$ 在各块内相等，线性校正之和恰为 $y_i$，故 $Phi_i \( y \) = sum_j P_i \( y_j \)$。记 $Psi$ 为 $Phi$ 在 $x$ 附近的解析逆，令
+
+#numbered("111", [$ f \( s \) = Psi #h(-1em) ((sum_j P_i \( p_j \( s \) \))_i) . $]) <eq-111>
+
+式（107）使右端在 $a$ 附近解析。由局部逆的定义，$f \( a \) = x$，且第 14.7 节的样本在充分接近图像点时满足 $f \( s \) = p \( s \)$。这避免了在重根处直接反演通常的幂和映射。
+
+具体地，对方向 $h$ 有 $\( D Phi \( x \) h \)_i = h_i + sum_j \( P'_i \( x_j \) - P'_i \( x_j \) \) h_j = h_i$。在块内维持重合的样本上，消去校正项用的是 $sum_(j in B_i) y_j \/ \# B_i = y_i$。因此可逆性在整个坐标空间成立，而由幂和读出坐标只在选定样本上使用。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L49")[SpectralChart.polynomials] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SpectralCoordinates.lean#L85")[SpectralChart.identity\_jacobian] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LocalBranches.lean#L29")[SpectralChart.chart\_inverse] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LocalBranches.lean#L38")[SpectralChart.select]]
+
+#pagebreak()
+
+#head("14.9")[从局部正根回到全部谱] <sec-14-9>
+
+把在 $a$ 附近相等的解析函数认作同一个芽。使用复值实解析芽的分式域。若子域 $B$ 包含所有矩阵元芽，则 $f_i$ 的芽在 $B$ 上代数。事实上，下式在选定样本上成立，其左端实解析，故在邻域上恒为零。
+
+#numbered("112", [$ det \( f_i \( s \) I - C \( s \) \) = 0 . $]) <eq-112>
+
+若 $f_i \( a \) = 0$，相同零标记给出聚集的零点，故该芽恒零。计算熵时暂把每个这样的分量换成 $1$，记所得函数为 $g_i$。两项贡献同为零，不要求这份辅助列表迹一。其余分量在一个共同邻域内严格为正。因此
+
+#numbered("113", [$ sum_i g_i \( s \) ln g_i \( s \) = c \, #h(1.4em) g_i \( a \) > 0 . $]) <eq-113>
+
+等式由样本和解析唯一性得到。对式（105）取 $B = bb(C) \( e^(i s) \)$。若正芽都恒定，恢复原来的零值，则样本上所有幂和恒定。每个 $m_n$ 在整条实轴解析，故在全轴恒定。有限插值恢复全部谱，包括样本外的碰撞点。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DeterminantGerm.lean#L40")[DeterminantGerm.continues] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DeterminantGerm.lean#L63")[DeterminantGerm.algebraic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ZeroBranches.lean#L46")[SpectralChart.via\_positive] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L38")[TimeContinuation.via\_criterion] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L23")[TimeContinuation.continue\_spectrum]]
+
+#pagebreak()
+
+#head("15")[代数根与对数的解析延拓] <sec-15>
+
+写 $z \( s \) = e^(i s)$，把式（113）的正芽重新记为 $f_i$。设每个 $f_i$ 在 $bb(C) \( z \)$ 上代数。因为 $z' \( s \) = i z \( s \) eq.not 0$，$z$ 的芽在常数域上超越。否则它在某个区间只取非零多项式的有限个根，由连续性必为常数。
+
+#sub[每个标号一个方程]
+
+在 $bb(C) \( z \) \[ w \]$ 中取 $f_i$ 的最小多项式 $m$。因 $f_i$ 非零，$m \( 0 \) eq.not 0$。特征零保证可分，故存在 $u \, v$ 使 $u m + v partial_w m = 1$。分别清去 $m \, u \, v$ 的分母，设 $P_i = b m$、$U = d u$、$V = e v$。于是
+
+#numbered("114", [$ \( e U \) P_i + \( d V \) partial_w P_i = b d e eq.not 0 \, #h(1.4em) P_i \( z \, 0 \) equiv.not 0 . $]) <eq-114>
+
+#numbered("115", [$ P_i in bb(C) \[ z \, w \] \, #h(1.4em) P_i \( z \( s \) \, f_i \( s \) \) = 0 . $]) <eq-115>
+
+这是对 #basecite("2") 中无平方因子分解的逐根实现。相同因子可重复出现，熵和中的每个位置仍然保留。不同方程的根可以相遇，只需每个方程内部的根简单。
+
+清分母时 $b \, d \, e$ 都是非零的 $z$ 多项式。因为分式域中的等式按芽理解，得到的无分母等式先在一个右区间成立。两边均解析，故可缩小到包含 $a$ 的双侧区间。有限多个标号取这些区间的交。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L30")[Monodromy.angle\_trans] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchModel.lean#L14")[BranchModel.parameter\_model] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClearBranches.lean#L51")[ClearBranches.model] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClearBranches.lean#L27")[ClearBranches.bezout] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchModel.lean#L72")[BranchModel.local\_equation]]
+
+#pagebreak()
+
+#head("15.1")[正则基点与局部对数] <sec-15-1>
+
+称 $z$ 正则，若每个 $P_i \( z \, dot.op \)$ 保持次数、常数项非零且可分。记正则域为 $Omega$。从每个方程删去首项系数、常数项及式（114）右侧的零点，剩下的点都正则。因此 $bb(C) \\ Omega$ 有限，$Omega$ 开。无穷远点另行处理。
+
+在 $a$ 附近的实区间内选 $b$，使 $z_0 = e^(i b) in Omega$，且各根方程、正性和式（113）在 $b$ 附近同时成立。有限个坏值无法覆盖一段非恒定圆弧。
+
+#sub[把对数本身作为未知量]
+
+#numbered("116", [$ cal(F) \( z \, ell \) = \( z \, P_i \( z \, e^ell \) \) \, #h(1.4em) det D cal(F) = e^ell partial_w P_i \( z \, e^ell \) . $]) <eq-116>
+
+若 $P_i \( z_0 \, e^(ell_0) \) = 0$，该导数可逆。把局部全纯逆作用在 $\( z \, 0 \)$ 上，取第二分量，得到以任意指定 $ell_0$ 起始的唯一局部解 $L_i$。
+
+#numbered("117", [$ P_i \( z \, exp L_i \( z \) \) = 0 \, #h(1.4em) L_i \( z_0 \) = ell_0 . $]) <eq-117>
+
+局部唯一性也适用于连续解。若 $z$ 与 $ell$ 同时接近初值且满足方程，则 $\( z \, ell \)$ 落在局部逆唯一的区域，必有 $ell = L_i \( z \)$。第 15.2 节将沿路径逐点使用这一点。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularFiber.lean#L19")[regular\_cofinite] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularFiber.lean#L49")[BranchModel.simple] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HolomorphicRoot.lean#L38")[BranchModel.invertible] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HolomorphicRoot.lean#L64")[BranchModel.log\_chart] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L24")[Monodromy.angle\_avoid]]
+
+#pagebreak()
+
+#head("15.2")[统一邻域与任意路径的提升] <sec-15-2>
+
+#claim[#strong[定理 30　路径提升。] 对上述有限方程族，给定连续路径 $gamma : \[ 0 \, 1 \] arrow.r Omega$ 和起点的一组根对数 $ell$。存在唯一的连续提升 $F$ 满足下式。沿途每一点附近，$F$ 由基变量的局部全纯解与 $gamma$ 复合而得。]
+
+#numbered("118", [$ F \( 0 \) = ell \, #h(1.4em) P_i \( gamma \( t \) \, exp F_i \( t \) \) = 0 . $]) <eq-118>
+
+#strong[统一邻域。] 在一点为每个方程的每个根选一个初始对数，使用式（117）。缩小到共同圆盘，使各方程内的指数值保持互异。根数始终等于次数，故这些分支在盘内每一点都穷尽所有根。从盘中任何点给定的对数出发，只需对相应分支加一个常整数周期。
+
+#strong[提升。] 考虑可以从 $0$ 提升到的参数。邻近两参数间的路径落在同一圆盘，可向前拼接、向后截短。可达性局部不变，区间连通且起点可达，故终点可达。两个提升相同的参数集由局部唯一性为开，由连续性为闭，故为整个区间。同一局部唯一性给出全纯表示。
+
+具体地，对给定参数 $t$ 先取圆盘，再取 $t$ 的一个相对开区间，使整段路径的像都留在盘内。若从较早参数已有提升，拼接处两段取值相同，闭区间上的粘贴引理给出连续性。这也涵盖两个端点，不需要路径可微。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L42")[Paper.T30] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RootNeighborhood.lean#L50")[BranchModel.neighborhood] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularDisks.lean#L32")[Monodromy.Good.disk] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathLifting.lean#L56")[Monodromy.path\_lift] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/UniquePathLift.lean#L21")[Monodromy.FollowsLog.unique] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/UniquePathLift.lean#L37")[Monodromy.FollowsLog.germs]]
+
+#pagebreak()
+
+#head("15.3")[延拓链与带标号的返回] <sec-15-3>
+
+把根的顺序固定，令 $e^ell$ 表示逐项指数，$tau = 2 pi i$。全部正则对数值组成的空间是
+
+#numbered("119", [$ cal(X) = { \( z \, ell \) : z in Omega \, med P_j \( z \, e^(ell_j) \) = 0 med \( forall j \) } . $]) <eq-119>
+
+若两点位于同一连通开集上的同一组全纯解图像中，就允许一步相连。允许零步和有限拼接，记所得关系为 $tilde.op$。每一步都能反向走，也能同时在两端加上同一 $tau n$。
+
+此关系恰是 $cal(X)$ 中的道路连通关系。一方面，复平面中的连通开集道路连通，逐步取图像路径即可。另一方面，任一提升路径在每一点附近都由同一张局部图给出，故沿路径的等价类局部不变。参数区间连通，两个端点就在同一类。
+
+#sub[固定基点与一组初值]
+
+#numbered("120", [$ cal(N) = { n in bb(Z)^r : \( z_0 \, ell^0 \) tilde.op \( z_0 \, ell^0 + tau n \) } . $]) <eq-120>
+
+$r$ 是列表长度。闭路可能置换根。式（120）只收录逐标号复原的返回，并保留全部对数增量。
+
+式（120）中的增量没有选择歧义。对恢复原标号的闭路，每个终点对数与起始对数之差的指数恰为 $1$，故差为某个 $tau n_i$。反过来，定义中的道路投影到底空间就是这样的闭路，且它的提升由定理 30 唯一确定。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ContinuationChain.lean#L42")[Monodromy.Chain.shift] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachableTuples.lean#L15")[Monodromy.along] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L52")[Monodromy.chain\_iff\_joined] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L56")[Monodromy.returns\_iff]]
+
+#pagebreak()
+
+#head("15.4")[把实熵等式变成全纯恒等式] <sec-15-4>
+
+取 $ell_j^0 = ln f_j \( b \)$，在 $z_0 = e^(i b)$ 处使用式（117）。沿邻近实圆弧，$ln f_j \( s \)$ 和 $L_j \( z \( s \) \)$ 是相同初值的连续对数解，故相等。这里选择的是与正实根一致的实对数。
+
+#numbered("121", [$ lambda_j \( z \) = e^(L_j \( z \)) \, #h(1.4em) cal(H)_L \( z \) = sum_j e^(L_j \( z \)) L_j \( z \) . $]) <eq-121>
+
+$cal(H)_L$ 全纯，在圆弧上由式（113）等于 $c$。由于 $z' \( b \) eq.not 0$，弧上异于基点的点向基点聚集。复恒等定理给出邻域恒等式
+
+#numbered("122", [$ cal(H)_L \( z \) equiv c quad \( z upright(" near ") z_0 \) . $]) <eq-122>
+
+#sub[为何常数可沿链传递]
+
+在交接点，两组具有相同对数值的解由局部唯一性具有相同的芽。因此等式先在下一张图的一小块上成立，再由连通性和恒等定理扩展到整张图。对有限链归纳，$c$ 在每个可达的终点都是局部恒等式的值。
+
+实圆弧上使用的恒等定理只要求聚点在全纯域内部。它并不要求弧本身有复内点。延拓后等式中的对数始终随解移动，在其他图上重新取主值会丢掉式（120）记录的信息。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealSheet.lean#L14")[ProductParameter.enter] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleElement.lean#L15")[Monodromy.angle\_separate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L58")[ProductParameter.extend] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleProducts.lean#L16")[Monodromy.positive\_arc] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyPeriod.lean#L44")[Monodromy.Chain.entropic]]
+
+#pagebreak()
+
+#head("15.5")[返回周期给出的约束] <sec-15-5>
+
+#claim[#strong[定理 31　返回与乘积。] 在正则基点给定对数解芽。若式（122）成立，则每个 $n in cal(N)$ 都给出式（123）。对任意与全部返回周期正交的整数向量 $k$，式（124）的乘积在所有可达点取同一值。后一结论只需上述正则代数方程族和正交条件。]
+
+#numbered("123", [$ sum_j n_j lambda_j \( z \) = 0 quad \( n in cal(N) \, med z upright(" near ") z_0 \) . $]) <eq-123>
+
+返回的解芽等于 $L + tau n$，因为两者在基点具有相同对数值。式（122）相减后除以 $tau$ 即得式（123）。所有关系在同一小圆盘成立。先选各 $L_j$ 全纯的共同圆盘，再对每个 $n$ 用恒等定理。
+
+#numbered("124", [$ H_k \( ell \) = sum_j k_j ell_j \, #h(1.4em) M_k \( w \) = product_j w_j^(k_j) \, quad M_k \( e^ell \) = e^(H_k \( ell \)) . $]) <eq-124>
+
+若同一 $z$ 上两个可达对数 $ell \, m$ 的指数值相同，写 $ell = m + tau n$。沿第一条链去，再沿平移了 $tau n$ 的第二条链反向返回，得到 $n in cal(N)$。所以 $H_k \( ell \) - H_k \( m \) = tau thin k dot.op n = 0$。乘积恒定还需第 16 节的论证。
+
+#fig("figures/returns.svg", alt:"两条对数提升经平移和反向构成带标号的返回")
+
+#cap[图 5　两条链 $gamma_1 \, gamma_2$ 从同一初值出发（A）。将第二条链平移后反向拼接（B），终点的对数增量为 $tau n$。虚线表示平移。]
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L51")[Paper.T31] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyPeriod.lean#L56")[Monodromy.period\_relation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ContinuationChain.lean#L65")[Monodromy.agree\_height] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L42")[Monodromy.on\_chain] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L31")[Monodromy.simultaneous\_relations]]
+
+#pagebreak()
+
+#head("15.6")[凸参数域上的单值延拓] <sec-15-6>
+
+为处理穿孔圆盘，还要沿全纯映射 $Z : U arrow.r Omega$ 同时提升一片参数域。设 $U subset bb(C)$ 开且凸，$s_0 in U$。固定一个方程 $P$ 和一个合法初值 $ell$。我们证明存在单值全纯函数满足
+
+#numbered("125", [$ P \( Z \( s \) \, e^(L \( s \)) \) = 0 quad \( s in U \) \, #h(1.4em) L \( s_0 \) = ell . $]) <eq-125>
+
+#sub[沿线段拼接]
+
+对 $x in U$ 和 $t in \[ 0 \, 1 \]$ 记 $F \( t \) = \( 1 - t \) s_0 + t x$。令 $Q \( t \)$ 表示在同时含 $s_0 \, F \( t \)$ 的某个凸开子域上已有解。由统一局部图，$Q \( 0 \)$ 成立。在 $F \( t \)$ 周围取小凸开集 $W$，使 $Z \( W \)$ 落入一张统一图。
+
+若 $Q \( t \)$ 的解定义在 $V$ 上，对 $F \( t' \) in W$，从 $F \( t \)$ 延伸到 $W$。两解在凸交集上一致。若 $t' lt.eq t$，新线段在凸集 $V$ 内。若 $t' > t$，则新增的 $F \( \[ t \, t' \] \)$ 在凸集 $W$ 内。故整条线段在 $V union W$ 内，由紧性可在并集内取线段的凸开加厚。因此 $Q \( t' \)$ 成立。交换两点得反向，连通性给出 $Q \( 1 \)$。
+
+其中凸开加厚可以这样取。紧线段到开集补集的距离有正下界，取更小半径的开球与线段作闵可夫斯基和。若补集为空，可用任意正半径。这样保证返回起点比较两解时交集仍连通。
+
+不同终点的解在交集上都以同一初值起步，故相合，拼成式（125）。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSection.lean#L26")[Monodromy.uniform] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L18")[Monodromy.thicken] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L37")[Monodromy.slide] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexTubes.lean#L50")[Monodromy.radial] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConvexLift.lean#L16")[Monodromy.lift\_convex]]
+
+#pagebreak()
+
+#head("15.7")[可达根组的有限枚举] <sec-15-7>
+
+对正则点 $z$，只计从初值能到达的有序指数值组，记
+
+#numbered("126", [$ cal(A)_z = { e^ell : \( z_0 \, ell^0 \) tilde.op \( z \, ell \) } \, #h(1.4em) \# cal(A)_z lt.eq product_i deg_w P_i . $]) <eq-126>
+
+对式（125）的 $Z$，取 $J = cal(A)_(Z \( s_0 \))$。对每个 $j in J$ 选一组可达对数作初值，再逐项提升到整个 $U$，得 $L_(j i) \( s \)$。定义
+
+#numbered("127", [$ j mapsto \( exp L_(j i) \( s \) \)_i in cal(A)_(Z \( s \)) . $]) <eq-127>
+
+式（127）的像确实可达。连接 $s_0$ 与 $s$ 的线段在 $U$ 内，它在 $Z$ 和这组对数下的像是 $cal(X)$ 中一条连续道路。与原来的可达道路拼接即可。
+
+#sub[这是双射]
+
+若两个像相同，在 $s$ 处的对数逐项相差整数周期。平移其中一组对数后，解在该点吻合。局部唯一性及恒等定理给出全域指数值吻合，特别在 $s_0$ 处相同。故式（127）单射。
+
+从 $s$ 反向构造同样的单射。两有限集等势，原单射必满。这一步排除了沿参数域继续时遗漏分支的可能，并不要求在整个 $Omega$ 上预设单值枚举。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachableTuples.lean#L43")[Monodromy.accessible\_finite] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L37")[Monodromy.Region.frame] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L45")[Monodromy.Frame.reached] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L56")[Monodromy.Frame.inj] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TupleEnumeration.lean#L65")[Monodromy.Frame.bij]]
+
+#pagebreak()
+
+#head("15.8")[消去分支标号的首一多项式] <sec-15-8>
+
+固定整数向量 $k$，对每个正则点构造首一多项式。乘积索引是可达的有序根组。不同根组若给出相同的乘积，多项式中的对应因子仍各自保留。
+
+#numbered("128", [$ Q_z \( X \) = product_(w in cal(A)_z) \( X - M_k \( w \) \) . $]) <eq-128>
+
+令 $xi in bb(C)$ 任意，先研究标量函数 $N_xi \( z \) = Q_z \( xi \)$。在任意凸参数域上，令 $H_j \( s \) = sum_i k_i L_(j i) \( s \)$。式（127）的双射给出
+
+#numbered("129", [$ N_xi \( Z \( s \) \) = product_(j in J) \( xi - exp H_j \( s \) \) . $]) <eq-129>
+
+每个因子都全纯。在正则点附近取 $Z$ 为小圆盘上的恒等映射，就证明了 $N_xi$ 在 $Omega$ 上单值全纯。没有使用根的全局排序，也没有除以可能为零的 $xi - M_k \( w \)$。
+
+#sub[剩下的问题]
+
+从现在起要求 $k dot.op n = 0$ 对每个 $n in cal(N)$ 成立。我们将证明 $N_xi$ 在每个删去点及无穷远都有有限极限。因此它是常数。对每个 $xi$ 重复即可得到整个多项式恒定。
+
+若某点没有可达标号，式（128）取空积 $1$ 也有定义。在基点至少存在初始根组。后文的延拓对空积同样成立，因而无需另作全域连通性假设。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L27")[Monodromy.monic\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L34")[Monodromy.vanishes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L44")[Monodromy.Frame.formula] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ReachablePolynomial.lean#L52")[Monodromy.analytic\_value]]
+
+#pagebreak()
+
+#head("16")[穿孔圆盘与有限次绕行] <sec-16>
+
+令 $u$ 表示穿孔局部坐标。用 $alpha \( u \) = z_(*) + u$ 处理有限点 $z_(*)$，用 $alpha \( u \) = 1 \/ u$ 处理无穷远。两者在零点亚纯。例外点有限，故可取实数 $R$，使下列映射全纯且值均正则。
+
+#numbered("130", [$ Z \( s \) = alpha \( e^s \) \, #h(1.4em) s in D_R = { s in bb(C) : "Re" s < R } . $]) <eq-130>
+
+这里的 $s$ 是复参数。用式（129）在 $D_R$ 枚举，先固定其中一个标号，省去该标号。写 $w_i \( s \) = exp L_i \( s \)$，$H \( s \) = sum_i k_i L_i \( s \)$。固定 $s_(*)$，所有 $s_(*) + m tau$ 对应同一个 $Z$ 值，$m = 0 \, 1 \, dots.h$。由式（126）必有两次指数值组相同，圈数相差 $q > 0$。
+
+#numbered("131", [$ w_i \( s + q tau \) = w_i \( s \) \, #h(1.4em) H \( s + q tau \) = H \( s \) . $]) <eq-131>
+
+第一式在一个点成立，在该点按周期调整对数后由唯一性延伸到整个半平面。第二式由第 15.5 节末的比较得到，因为两端均可达。整数 $q$ 可依赖所选的根组，逐组处理即可。
+
+更明确地，设重复出现在 $m_1 < m_2$。比较半平面上的两个解 $L_i \( s \)$ 和 $L_i \( s + q tau \)$，其中 $q = m_2 - m_1$。它们是同一方程的解，在 $s_(*) + m_1 tau$ 处指数相同。将第二个解减去该点的常数周期差后，局部唯一性给出一块开集上的相等，再由全纯唯一性延伸。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L15")[Monodromy.small\_exp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteReturn.lean#L55")[Monodromy.first\_return] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FiniteReturn.lean#L74")[Monodromy.height\_repeats] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L41")[Monodromy.finite\_center] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L56")[Monodromy.infinite\_center]]
+
+#pagebreak()
+
+#head("16.1")[用幂映射消去多值性] <sec-16-1>
+
+在局部作 $u = v^q$，取 $0 < \| v \| < exp \( R \/ q \)$。若 $F$ 是在 $D_R$ 上全纯且具有周期 $q tau$ 的函数，对每个 $v$ 任选一个对数，定义
+
+#numbered("132", [$ hat(F) \( v \) = F \( q log v \) \, #h(1.4em) hat(F) \( e^s \) = F \( q s \) . $]) <eq-132>
+
+因两个对数相差 $tau$ 的整数倍，取值与选择无关。为证明全纯性，在任意 $v_0 eq.not 0$ 附近取 $log \( v \/ v_0 \) + log v_0$，第一项只在 $1$ 附近使用。这给出局部全纯表示，即使 $v_0$ 落在主值对数的割线上。
+
+#sub[下降后的根与乘积]
+
+#numbered("133", [$ P_i \( alpha \( v^q \) \, hat(w)_i \( v \) \) = 0 \, #h(1.4em) F_k \( v \) = product_i hat(w)_i \( v \)^(k_i) = exp hat(H) \( v \) . $]) <eq-133>
+
+式（131）适用于 $w_i$ 和 $H$。因此式（133）中各根单值全纯且非零，乘积也有单值全纯对数。此时尚未证明中心可去，必须先控制根在中心的增长。
+
+这里降到穿孔盘的是每个 $w_i$ 和加权和 $H$。各 $L_i$ 本身绕行 $q$ 次后仍可能增加非零周期。后续证明只需要乘积的一个单值对数，无需各个根在穿孔盘上都有单值对数。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L15")[Monodromy.local\_log] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L34")[Monodromy.Repeats.on\_exp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PowerDescent.lean#L64")[Monodromy.Repeats.holomorphic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L16")[Monodromy.root\_after\_power]]
+
+#pagebreak()
+
+#head("16.2")[由根界排除本性奇点] <sec-16-2>
+
+固定一个方程 $p_v \( w \) = P_i \( alpha \( v^q \) \, w \) = sum_(j = 0)^d a_j \( v \) w^j$，此页的 $d$ 表示该方程的次数。系数在 $0$ 亚纯，且正则性保证 $a_d \( v \)$ 在穿孔盘非零。令 $b_j = a_j \/ a_d$。柯西根界给出
+
+#numbered("134", [$ \| hat(w)_i \( v \) \| lt.eq 1 + max_(0 lt.eq j < d) \| b_j \( v \) \| . $]) <eq-134>
+
+例如，当根模 $r > 1$ 时，若 $B = max_j \| b_j \|$ 只取低次项，则 $r^d lt.eq B \( r^d - 1 \) \/ \( r - 1 \)$，即得此界。每个 $b_j$ 乘以某个非负整数幂后可解析延拓。取 $M$ 严格大于所有这些指数及零。
+
+#numbered("135", [$ v^M b_j \( v \) arrow.r 0 quad \( j < d \) \, #h(1.4em) v^M hat(w)_i \( v \) arrow.r 0 . $]) <eq-135>
+
+第二个极限由式（134）得到。令缩放根在中心取零，连续性与穿孔域上的全纯性给出可去奇点。因此每个 $hat(w)_i$ 在零点亚纯。整数幂和有限乘积保留亚纯性，故 $F_k$ 亚纯，且在穿孔盘从不为零。
+
+逐点的估计可直接核对。给定 $epsilon > 0$，同时令 $\| v^M \|$ 和所有 $\| v^M b_j \( v \) \|$ 小于 $epsilon \/ 3$。式（134）给出 $\| v^M hat(w)_i \( v \) \| lt.eq 2 epsilon \/ 3$。全过程只在 $v eq.not 0$ 处要求多项式保持次数。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScaledCauchy.lean#L43")[Monodromy.common\_exponent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScaledCauchy.lean#L16")[Monodromy.scaled\_cauchy] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L14")[Monodromy.root\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L39")[Monodromy.meromorphic\_root] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MeromorphicRoots.lean#L64")[Monodromy.algebraic\_pole]]
+
+#pagebreak()
+
+#head("16.3")[一次绕行如何决定零极阶] <sec-16-3>
+
+非零亚纯芽有唯一整数阶 $m$。写 $F_k \( v \) = v^m g \( v \)$，其中 $g$ 在零点全纯，$g \( 0 \) eq.not 0$。正阶对应零点，负阶对应极点。在小圆盘内可取 $g$ 的全纯对数 $h$，例如先在 $1$ 附近对 $g \( v \) \/ g \( 0 \)$ 取对数。
+
+#numbered("136", [$ exp H \( q s \) = F_k \( e^s \) = exp \( m s + h \( e^s \) \) . $]) <eq-136>
+
+式（136）在充分靠左的半平面成立。两边的指数之差 $D \( s \) = H \( q s \) - m s - h \( e^s \)$ 连续，取值于离散集 $tau bb(Z)$，故为常数。现在比较 $s$ 和 $s + tau$。
+
+#numbered("137", [$ 0 = D \( s + tau \) - D \( s \) = - m tau \, #h(1.4em) m = 0 . $]) <eq-137>
+
+这里使用的是 $H$ 本身在式（131）中的周期。若只知道 $exp H$ 有周期，就无法排除非零的 $m$。由 $tau eq.not 0$ 可知 $F_k$ 在覆盖的中心延拓为全纯函数，且值有限、非零。
+
+这个计算也说明为什么去程与回程不会留下额外项。第 15.5 节已将两条到达同一根组的道路拼成逐标号返回。加权对数在这两条道路的终点完全相等，于是式（137）只剩局部的整数阶。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L22")[Monodromy.exp\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogOrder.lean#L50")[Monodromy.order\_zero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L34")[Monodromy.unit\_after\_power] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PunctureUnit.lean#L52")[Monodromy.covered\_unit]]
+
+#pagebreak()
+
+#head("16.4")[从覆盖回到原坐标] <sec-16-4>
+
+每个枚举标号 $j$ 可有自己的 $q_j$ 和延拓函数 $g_j$。为在同一个 $u$ 上比较它们，逐点选取一个 $log u$，置
+
+#numbered("138", [$ v_j \( u \) = exp #h(-1em) \( \( log u \) \/ q_j \) \, #h(1.4em) \| v_j \( u \) \| = \| u \|^(1 \/ q_j) . $]) <eq-138>
+
+每个 $v_j \( u \)$ 在穿孔域内非零，且当 $u arrow.r 0$ 时趋零。由式（132）选 $s = \( log u \) \/ q_j$，得到
+
+#numbered("139", [$ exp H_j \( log u \) = g_j \( v_j \( u \) \) med arrow.r med g_j \( 0 \) eq.not 0 . $]) <eq-139>
+
+这一步只用模长趋零，不把选根函数视作一个全局全纯分支。把式（139）代入式（129），有限乘积逐项取极限，得到
+
+#numbered("140", [$ N_xi \( alpha \( u \) \) med arrow.r med product_(j in J) \( xi - g_j \( 0 \) \) . $]) <eq-140>
+
+左边与枚举无关。取 $alpha \( u \) = z_(*) + u$ 得全部有限点的去心极限，取 $alpha \( u \) = u^(- 1)$ 得无穷远的极限。
+
+此处 $log u$ 必须对这次枚举中的所有 $j$ 统一选取，才能直接使用式（129）。不同的选择可能重新排列因子，却不会改变乘积。即使各 $q_j$ 不同，每个因子的极限都沿同一个 $u arrow.r 0$ 求得，有限个邻域即可同时控制它们。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L16")[Monodromy.pickRoot\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L34")[Monodromy.from\_cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchLimits.lean#L51")[Monodromy.puncture\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L56")[Monodromy.infinite\_center]]
+
+#pagebreak()
+
+#head("16.5")[球面延拓与乘积恒定] <sec-16-5>
+
+令 $tilde(N)_xi$ 在每个有限点取式（140）的去心极限。在正则点这与原值一致。在例外点，附近除该点外全是正则点，所以 $tilde(N)_xi$ 连续且去心全纯，奇点可去。这样得到一个整函数。
+
+它在无穷远有有限极限，因而在一个大圆盘外有界，在盘内由紧性有界。由刘维尔定理它为常数。对所有 $xi$ 应用此结论，复数域无限，故
+
+#numbered("141", [$ N_xi \( z \) = N_xi \( z_0 \) quad \( forall xi \) \, #h(1.4em) Q_z = Q_(z_0) quad \( z in Omega \) . $]) <eq-141>
+
+#sub[回到每一个乘积]
+
+$Q_(z_0)$ 首一且非零，其根集有限。每条可达延拓链上，$M_k$ 是每张图上的连续函数，其值都在这一固定根集中。每张图连通，故其上乘积恒定，交接点又固定了下一张图上的值。因此
+
+#numbered("142", [$ \( z_0 \, ell^0 \) tilde.op \( z \, ell \) med arrow.r.double med M_k \( e^ell \) = M_k \( e^(ell^0) \) . $]) <eq-142>
+
+这就完成了定理 31。没有在删去点预先假设某个根全纯。
+
+由此也可核对 #basecite("2") 所用的系数说法。对任意正则 $z$，多项式差 $Q_z - Q_(z_0)$ 在每个 $xi$ 都为零，若它非零则只能有有限个根。故各系数分别相等。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L14")[Monodromy.sphere] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SphereExtension.lean#L69")[Monodromy.value\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L17")[Monodromy.branchPoly\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L21")[Monodromy.finite\_choices] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedProducts.lean#L42")[Monodromy.on\_chain]]
+
+#pagebreak()
+
+#head("16.6")[正交补的整数坐标] <sec-16-6>
+
+记 $W = "span"_(bb(R)) cal(N)$，内积取普通实点积。用 $K_(bb(Z))$ 记式（124）允许的整数指数集。我们需要下式第二个等号。
+
+#numbered("143", [$ K_(bb(Z)) = bb(Z)^r inter W^perp \, #h(1.4em) W^perp = "span"_(bb(R)) K_(bb(Z)) . $]) <eq-143>
+
+任取 $x in W^perp$。在由 $x_i$ 生成的实数加法子群中取整数基 $r_j$，将 $x_i = sum_j k_(j i) r_j$ 代入每个返回关系。于是
+
+#numbered("144", [$ 0 = n dot.op x = sum_j \( n dot.op k_j \) r_j quad \( n in cal(N) \) . $]) <eq-144>
+
+系数 $n dot.op k_j$ 为整数，只能逐项为零。故 $x$ 是 $K_(bb(Z))$ 中向量的实线性组合。反包含显然。从生成集中取极大无关组即得有限的实基，其向量具有整数坐标。无需断言它生成整个整数格。
+
+还有 $\( W^perp \)^perp = W$。若 $v in.not W$，取在 $W$ 上为零、在 $v$ 上非零的线性泛函。它在标准基上的值组成一个与 $W$ 正交、却不与 $v$ 正交的向量，证明了反包含。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L39")[IntegralSpace.orthogonality] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L58")[IntegralSpace.lattice] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L68")[IntegralSpace.integral\_span] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L86")[IntegralSpace.finite\_basis] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L16")[IntegralSpace.twice]]
+
+#pagebreak()
+
+#head("16.7")[严格单调性逐项固定正根] <sec-16-7>
+
+在基点的一张共同图上比较两组正实根 $x \, y$。由式（123），$x \, y in W^perp$。取第 16.6 节中具有整数坐标的实基。由式（142），基向量对应的每个乘积在两点相同。取实对数，得
+
+#numbered("145", [$ sum_i k_i \( ln x_i - ln y_i \) = 0 quad \( k in K_(bb(Z)) \) . $]) <eq-145>
+
+式（145）对所有允许的整数指数都成立。由式（143）及双重正交补，$ln x - ln y in W$，而 $x - y in W^perp$。因此
+
+#numbered("146", [$ sum_i \( x_i - y_i \) \( ln x_i - ln y_i \) = 0 . $]) <eq-146>
+
+对数在正半轴上严格递增，所以每个非负项都为零，逐项有 $x_i = y_i$。这里使用两点间的等式，不必对特征值求导，也不需要任何给定的最小谱隙。
+
+#sub[重数的作用]
+
+即使某几个位置始终相同，也逐项计入式（146）。在式（113）中暂替零值的常数 $1$ 只贡献零。
+
+两种正交性来自不同步骤。式（123）依靠熵的恒等式，限制的是根的线性组合。式（145）依靠代数分支在穿孔点处的行为，限制的是对数差。将两者对同一对正根组使用才得到式（146）。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L41")[Monodromy.simultaneous\_products] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L51")[Monodromy.real\_perp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L35")[IntegralSpace.log\_difference] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/StrictLogPairing.lean#L22")[Monodromy.strict\_pairing] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L60")[Monodromy.positive\_points]]
+
+#pagebreak()
+
+#head("16.8")[从圆弧返回物理时间] <sec-16-8>
+
+在第 15.1 节选取的 $b$ 附近，$f_i \( s \) = exp L_i \( e^(i s) \) > 0$。取式（146）的一端为基点的根组，另一端沿实弧变化，就得到 $f_i \( s \) = f_i \( b \)$。在最初包含 $a \, b$ 的连通实区间上，每个 $f_i$ 解析，故
+
+#numbered("147", [$ f_i \( s \) = f_i \( a \) quad \( s upright(" near ") a \) . $]) <eq-147>
+
+#sub[三个不同的延拓步骤]
+
+第一步仅在正则复域中延拓带标号的对数，利用返回的增量。第二步在每个穿孔点的幂覆盖上控制乘积，在原坐标上延拓式（128）的取值。第三步在实时间上延拓的是原矩阵的迹矩。三者的对象和适用域各不相同。
+
+第 14.9 节由式（147）恢复整条圆周的谱。第 14.6 节再把各圆周结论合并，得到原轨道每个 $m_n$ 恒定。故带重数的谱恒定。由式（5）、（93）和第 7.2 节，定理 28 与定理 29 成立。
+
+以下两种证明各自从同一动力学假设出发。第 17 节保留圆周约化，第 18 节直接使用原轨道的有限频率。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MonodromyRigidity.lean#L16")[Monodromy.rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CircleProducts.lean#L16")[Monodromy.positive\_arc] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L39")[ProductParameter.travel] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LaurentCircle.lean#L55")[Phases.circle\_of] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L18")[Phases.monodromy\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28]]
+
+#pagebreak()
+
+#head("17")[以乘积为参数的第二种证明] <sec-17>
+
+#claim[#strong[定理 32　单参数代数芽。] 设 $f_i$ 在 $a$ 附近实解析且 $f_i \( a \) > 0$，其芽 $x_i$ 均在同一个 $bb(C) \( z \)$ 上代数，$z$ 为复值实解析芽分式域中的任意元素。若 $sum_i f_i ln f_i$ 在趋于 $a$ 的不同时间取同一值，则每个 $f_i$ 在 $a$ 附近恒定。]
+
+记 $D$ 为对实时间求导。解析唯一性先给出局部熵恒等式。取整数向量 $k$ 满足下式，其中等号按芽解释。
+
+#numbered("148", [$ sum_i n_i x_i = 0 med arrow.r.double med k dot.op n = 0 quad \( n in bb(Z)^r \) \, #h(1.4em) h = product_i x_i^(k_i) . $]) <eq-148>
+
+若 $D h eq.not 0$，则 $h$ 在 $bb(C)$ 上超越，因为求导在常数的代数扩张上为零。另一方面 $h$ 在 $bb(C) \( z \)$ 上代数。清分母给出 $h \, z$ 的非零二元关系。交换变量后，$h$ 超越保证所得关于 $z$ 的方程仍非零。
+
+#numbered("149", [$ z upright(" algebraic over ") bb(C) \( h \) quad arrow.r.double quad x_i upright(" algebraic over ") bb(C) \( h \) . $]) <eq-149>
+
+若 $z$ 本来就在 $bb(C)$ 上代数，则 $x_i$ 也在常数域上代数，由第 18.2 节的可分性计算立即得到 $D x_i = 0$。这也说明定理 32 不必把 $z$ 非恒定列为额外前提。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L60")[Paper.T32] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantProducts.lean#L65")[ProductParameter.constant\_product] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProductParameter.lean#L16")[ProductParameter.exchange] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopFisher.lean#L51")[ProductParameter.rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopOrbit.lean#L23")[Phases.loop\_rigidity]]
+
+#pagebreak()
+
+#head("17.1")[选取整条正则圆周] <sec-17-1>
+
+用 $h$ 代替第 15 节的角参数重新构造方程族，以 $w$ 表示新基变量。由式（114）只有有限多个坏值，故只有有限多个坏半径。实函数 $h \( s \) = product f_i \( s \)^(k_i)$ 正且解析，在所选区间上不恒定。可在 $a$ 附近选 $b$ 使根方程成立，并使
+
+#numbered("150", [$ w_0 = h \( b \) > 0 \, #h(1.4em) { w : \| w \| = w_0 } subset Omega . $]) <eq-150>
+
+在 $w_0$ 选择与实对数相符的 $L_i$。非恒定解析函数 $h \( s \) - h \( b \)$ 的零点孤立，所以沿 $h \( s \)$ 的等式给出复邻域恒等式，无需 $h' \( b \) eq.not 0$。
+
+#numbered("151", [$ sum_i e^(L_i) L_i = c \, #h(1.4em) exp (sum_i k_i L_i \( w \)) = w . $]) <eq-151>
+
+若新坐标中 $sum n_i e^(L_i) = 0$ 作为芽成立，沿 $w = h \( s \)$ 拉回 $b$，再在连通实区间上传回 $a$，得到式（148）的前提，故 $k dot.op n = 0$。把这个对全部整数关系的条件与式（151）一起保存在每张图上。
+
+选点时只对实数 $h \( s \) > 0$ 排除有限多个模长。若没有这样的 $b$，则区间的连续像包含在一个有限集中，连通性使 $h$ 在该区间为常数，与 $D h eq.not 0$ 矛盾。式（149）只要求代数关系，整个换参过程无需把旧参数 $z$ 写成 $w$ 的单值函数。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L26")[ProductParameter.avoid] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L33")[ProductParameter.ordinary] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RegularStart.lean#L46")[ProductParameter.accumulate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealSheet.lean#L35")[ProductParameter.from\_real] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L31")[LogPeriods.circles]]
+
+#pagebreak()
+
+#head("17.2")[固定基点只有有限个加权对数值] <sec-17-2>
+
+称一组局部解符合要求，若根方程、式（151）和上一页的整数关系条件都成立。沿一张连通图，根方程与式（151）向前延伸。对终点的每条新关系，用恒等定理先传回起点，便知它也被 $k$ 消去。这个反向步骤保证完整条件可随图传递。
+
+#numbered("152", [$ cal(V)_w = { sum_i k_i L_i \( w \) : L upright(" admissible at ") w } . $]) <eq-152>
+
+在正则点，若两组解的指数值逐项相等，则对数芽差为 $tau n$。相减两式熵恒等式得到关系 $sum_i n_i e^(L_i) = 0$，故两个加权对数相同。因此 $cal(V)_w$ 的不同元素对应不同的有序根组，它必为有限集。
+
+#sub[改在对数平面上传递]
+
+若 $v in cal(V)_(exp v)$，选给出该值的解。在 $v$ 附近两函数 $sum k_i L_i \( exp u \)$ 与 $u$ 的指数相同，且初值相同，因此相等。利用统一局部图可在两点间正反传递。于是命题 $u in cal(V)_(exp u)$ 在正则原像中局部不变。
+
+具体地，先在 $exp v$ 附近选一张对任意对数初值适用的图，再取 $v$ 的小圆盘使其指数像落在该图内。沿这同一个小圆盘反向传递也成立。因此局部不变性同时覆盖命题为真和为假的点。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L45")[LogPeriods.periods] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L72")[LogPeriods.return\_value] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogPeriods.lean#L81")[LogPeriods.finite\_heights] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SheetContinuation.lean#L46")[LogPeriods.propagate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/HeightTransport.lean#L58")[LogPeriods.local\_transport]]
+
+#pagebreak()
+
+#head("17.3")[无限多次绕行与导数平方和] <sec-17-3>
+
+由式（151）取 $v in cal(V)_(w_0)$，则 $e^v = w_0$。路径 $u \( t \) = v + t tau$ 的指数始终在式（150）的圆周上。由局部不变性和实轴连通性，$u \( t \) in cal(V)_(exp u \( t \))$ 对所有实数成立，从而
+
+#numbered("153", [$ { v + m tau : m in bb(Z) } subset.eq cal(V)_(w_0) . $]) <eq-153>
+
+左边无限，矛盾。故每个满足式（148）的 $k$ 都有 $D h = 0$。现在取由 $x_i$ 生成的加法群的整数基 $r_j$，写 $x_i = sum_j k_(j i) r_j$。各行 $k_j$ 满足式（148）。对相应乘积取对数导数，得
+
+#numbered("154", [$ sum_i k_(j i) frac(D x_i, x_i) = 0 \, #h(1.4em) sum_i frac(\( D x_i \)^2, x_i) = 0 . $]) <eq-154>
+
+第二式是第一式乘 $D r_j$ 再按 $j$ 求和。回到正实函数，每项非负，故在一个小开区间上各导数为零。由解析唯一性各芽恒定。定理 32 得证。代回第 14.9 节即可再次得到定理 28。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L16")[LogPeriods.path] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ClosedLoop.lean#L44")[LogPeriods.loop] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantProducts.lean#L65")[ProductParameter.constant\_product] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LoopFisher.lean#L32")[ProductParameter.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L36")[Germs.positive\_rigidity]]
+
+#pagebreak()
+
+#head("18")[原时间上的微分代数证明] <sec-18>
+
+#claim[#strong[定理 33　不可数采样。] 在定理 28 的假设下，若 $E \( A \( s \) \)$ 在某个不可数时间集上取同一值，则整条轨道等谱。等价地，若谱随时间变化，每个熵水平集至多可数。]
+
+在这个不可数集合中，先按第 14.7 节选出重合与零标记都保持的聚点 $a$。回到第 14.2 节的观测空间。取求导算子的本征基，令 $S_0$ 为这些本征函数在 $a$ 的芽所成的有限集。记 $D$ 为时间导数。各矩阵元芽在域 $B$ 中，且
+
+#numbered("155", [$ B = bb(C) \( S_0 \) \, #h(1.4em) D z = w_z z \, quad w_z in bb(C) quad \( z in S_0 \) . $]) <eq-155>
+
+对原曲线 $C = A$ 直接应用第 14.8--14.9 节。令 $x_i$ 是式（113）中正函数的芽，$ell_i$ 是相应的实对数芽，则
+
+#numbered("156", [$ \[ B \( x_1 \, dots.h \, x_d \) : B \] < oo \, #h(1.4em) sum_i x_i ell_i = c . $]) <eq-156>
+
+下面从这两个条件导出式（154）的平方和恒等式。各频率可以有任意整数关系。论证无需相位逼近或复闭路。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L65")[Paper.T33] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L16")[EntropyOrbit.uncountable] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L32")[EntropyOrbit.fibers] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitModes.lean#L59")[Observations.matrix\_modes] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L51")[Germs.rigidity]]
+
+#pagebreak()
+
+#head("18.1")[解析分式与常数域] <sec-18-1>
+
+为交代式（156）的环境，令 $F$ 为在 $a$ 实解析的复值函数之商的右芽。分母在某个 $\( a \, a + epsilon \)$ 上处处非零。两个代表相等指缩短这个区间后逐点相等。
+
+#numbered("157", [$ F = { \[ p \/ q \]_(a +) : p \, q upright(" analytic at ") a \, med \[ q \]_(a +) eq.not 0 } . $]) <eq-157>
+
+非零分子芽同样只有孤立的零点，故可交换分子与分母取逆。和、积与导数仍为解析分式。两个代表在开区间上相等，导数也在该区间相等，所以 $D$ 良定。若导数芽为零，代表在一个右区间上导数为零，由中值定理恒定。于是
+
+#numbered("158", [$ ker \( D : F arrow.r F \) = bb(C) \, #h(1.4em) D ell_i = D x_i \/ x_i . $]) <eq-158>
+
+对在 $a$ 解析的代表，右芽相等由解析唯一性提升为双侧邻域相等。这样即可在右芽中运算，最后得到原曲线的双侧结论。
+
+允许分母在 $a$ 处消失很重要。例如 $1 \/ \( t - a \)$ 有意义，但没有在 $a$ 的有限函数值。若两个分式在右侧相等，将分母交叉相乘，所得解析差在 $a$ 聚零，故差为零芽。对解析函数而言，这也证明从双侧芽到上述分式域的映射是单射。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticFractions.lean#L51")[Germs.nonzero] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermValues.lean#L22")[Germs.rep\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermDerivative.lean#L36")[Germs.rate\_exists] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermLogarithm.lean#L33")[Germs.constants] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermLogarithm.lean#L65")[Germs.log\_rate]]
+
+#pagebreak()
+
+#head("18.2")[把导子限制在代数扩张中] <sec-18-2>
+
+设 $K = B \( x_1 \, dots.h \, x_d \) subset F$。由式（155）和商法则，$D$ 保持 $B$。对任意 $y in K$，令 $P in B \[ X \]$ 为其首一极小多项式，以 $P^D$ 表示逐个对系数求导所得的多项式。
+
+#numbered("159", [$ 0 = P^D \( y \) + P' \( y \) D y \, #h(1.4em) D y = - P^D \( y \) \/ P' \( y \) . $]) <eq-159>
+
+特征零保证 $P' \( y \) eq.not 0$，故 $D y in B \( y \)$。特别地，$D$ 限制到 $K$，其常数域仍是 $bb(C)$。同一公式说明，在代数扩张上，两个同意于基域的导子处处相同。
+
+#sub[延拓的存在性]
+
+反过来，在一个单代数扩张中，用式（159）指定 $D y$。对任意 $Q$ 把 $Q \( y \)$ 送到 $Q^D \( y \) + Q' \( y \) D y$。乘积法则使该式在 $P$ 的倍式上消失，故可降到商域 $B \[ X \] \/ \( P \)$。对有限扩张逐次施行即可。
+
+具体地，若 $Q = P R$，则代入 $y$ 后，含因子 $P \( y \)$ 的项都消失，余项为 $R \( y \) \( P^D \( y \) + P' \( y \) D y \) = 0$。这证明求导规则与商环中代表元的选择无关。不可约性保证该商环是域，商法则从乘积法则随即得到。
+
+对数 $ell_i$ 只在 $F$ 中使用。式（158）保证它们的导数已落在 $K$ 中。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L21")[DiffField.stable\_generated] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L58")[DiffField.simple\_root] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L70")[DiffField.algebraic\_rate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AlgebraicModes.lean#L57")[AlgebraicModes.stable\_cover] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AlgebraicModes.lean#L64")[AlgebraicModes.cover\_constants]]
+
+#pagebreak()
+
+#head("18.3")[对数关系的消元] <sec-18-3>
+
+令 $q_i = D x_i \/ x_i$。取如下 $K$ 线性子空间，点积不取复共轭。
+
+#numbered("160", [$ R = { b in K^d : b dot.op ell in K } \, quad x in R . $]) <eq-160>
+
+逐项求导并用 $q_i in K$ 得
+
+#numbered("161", [$ \( D b \) dot.op ell = D \( b dot.op ell \) - b dot.op q in K quad \( b in R \) . $]) <eq-161>
+
+#sub[只需考察常数行]
+
+假设 $R$ 中所有常数行都与 $q$ 正交。按非零坐标数归纳。零行显然成立。给定非零行，除以其第 $j$ 个非零坐标使 $b_j = 1$。若 $D b = 0$，由式（158）可用假设。否则取 $k$ 使 $v_k eq.not 0$，其中 $v = D b$。
+
+#numbered("162", [$ v \, quad b - \( b_k \/ v_k \) v med in R . $]) <eq-162>
+
+两行在原支集外仍为零，且分别消掉第 $j$、第 $k$ 项。由归纳假设，它们都与 $q$ 正交。取线性组合即可恢复 $b$，再还原归一化。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L19")[LogRows.scale] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L23")[LogRows.sub] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L17")[LogRows.differentiate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L27")[LogRows.closed] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogRows.lean#L28")[LogRows.eliminate]]
+
+#pagebreak()
+
+#head("18.4")[选择独立模态与欧拉导子] <sec-18-4>
+
+取常数行 $b in R inter bb(C)^d$，令 $h = b dot.op ell in K$。要证 $D h = b dot.op q = 0$。在 $S_0$ 中取基数最小的子集 $S$，使 $K$ 在 $bb(C) \( S \)$ 上有限。对 $z in S$ 设
+
+#numbered("163", [$ U = bb(C) \( S \\ { z } \) \, #h(1.4em) \[ K : U \( z \) \] < oo . $]) <eq-163>
+
+若 $z$ 在 $U$ 上代数，有限扩张的传递性将与极小性矛盾。于是 $z$ 超越。在 $U \( z \)$ 上对有理函数按商法则求形式导数，乘以 $z$，再按第 18.2 节延拓到 $K$，得
+
+#numbered("164", [$ delta_z z = z \, #h(1.4em) delta_z \|_U = 0 \, #h(1.4em) \[ D \, delta_z \] = 0 . $]) <eq-164>
+
+有理函数表示的无关性由交叉相乘得到的多项式恒等式及其导数保证。交换子在 $U$ 上为零，因为 $D U subset.eq U$，在 $z$ 上为零由式（155）得出。交换子本身是导子，故由式（159）在 $K$ 上为零。
+
+这里 $S_0$ 本身符合有限性条件，故极小基数的选择存在。对 $p \, q in U \[ X \]$ 和 $q eq.not 0$，具体规则是 $delta_z \( p \( z \) \/ q \( z \) \) = z \( p' q - p q' \) \( z \) \/ q \( z \)^2$。由于 $z$ 在 $U$ 上超越，分母不为零。
+
+直接在生成元上检查，$D \( delta_z z \) = w_z z = delta_z \( D z \)$，因为 $w_z in bb(C) subset U$。展开两次乘积法则时，交换子中的两项交叉导数各自相消，这正是它仍为导子的原因。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L51")[DirectionBasis.minimal] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L43")[DirectionBasis.remove\_one] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RationalDirection.lean#L33")[RationalDirection.unique] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RationalDirection.lean#L79")[RationalDirection.euler\_exists] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L42")[Directions.commutes]]
+
+#pagebreak()
+
+#head("18.5")[消去常数差并交换参数] <sec-18-5>
+
+固定 $z$ 并写 $delta = delta_z$。由 $D h = sum_i b_i D x_i \/ x_i$ 及交换关系，对于 $y eq.not 0$ 有
+
+#numbered("165", [$ D (frac(delta y, y)) = delta (frac(D y, y)) \, quad D (delta h - sum_i b_i frac(delta x_i, x_i)) = 0 . $]) <eq-165>
+
+括号中的差是一个复数 $b_(*)$。由 $delta z \/ z = 1$，置 $y_(*) = z \, med y_i = x_i$，就能把差并入求和。这里没有对 $ell_i$ 施加 $delta$。
+
+#numbered("166", [$ delta h = sum_(j in I union { * }) b_j thin frac(delta y_j, y_j) . $]) <eq-166>
+
+若 $delta h eq.not 0$，则 $h$ 在 $U$ 上超越，否则式（159）给出零。又 $h$ 在 $U \( z \)$ 上代数。若 $z$ 在 $U \( h \)$ 上超越，则 $h \, z$ 在 $U$ 上代数独立，矛盾。故 $z$ 在 $U \( h \)$ 上代数，塔式公式给出
+
+#numbered("167", [$ \[ K : U \( h \) \] < oo \, quad T = \( delta h \)^(- 1) delta \, quad T h = 1 . $]) <eq-167>
+
+也可直接验证交换参数这一步。把 $h$ 满足的关系清除分母，得非零的 $P in U \[ X \, Y \]$，使 $P \( z \, h \) = 0$。把 $P$ 看成 $X$ 的多项式，因 $h$ 超越，代入 $Y = h$ 后至少一个系数仍非零。于是 $U \( z \, h \) \/ U \( h \)$ 有限，而 $K \/ U \( z \, h \)$ 的次数至多为式（163）中的次数。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L20")[Directions.mixed] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CommutingDirections.lean#L26")[Directions.discrepancy] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DifferentialFields.lean#L63")[DiffField.kills\_algebraic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L15")[DirectionBasis.exchange] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/DirectionBasis.lean#L33")[DirectionBasis.change\_parameter]]
+
+#pagebreak()
+
+#head("18.6")[由共轭求和降到有理函数域] <sec-18-6>
+
+令 $H = U \( h \)$，则 $T$ 在 $H$ 上就是对 $h$ 求导。将 $K$ 嵌入 $H$ 上的有限正规闭包 $N$。特征零使 $N \/ H$ 为伽罗瓦扩张。由第 18.2 节，$T$ 唯一延拓到 $N$，从而与每个 $H$ 自同构交换。
+
+记 $Gamma = "Gal" \( N \/ H \)$，$n = \| Gamma \|$。对 $y in N^times$ 取域范数。把乘积求导后除以原乘积，得
+
+#numbered("168", [$ u = product_(sigma in Gamma) sigma y in H^times \, #h(1.4em) frac(T u, u) = sum_(sigma in Gamma) sigma #h(-1em) (frac(T y, y)) . $]) <eq-168>
+
+把式（166）除以 $delta h$，再对全部共轭求和。系数 $b_j$ 和左端的 $1$ 均在 $H$ 中，故令 $u_j$ 为 $y_j$ 的上述范数就有
+
+#numbered("169", [$ n = sum_j b_j thin frac(T u_j, u_j) \, #h(1.4em) 0 eq.not n in U . $]) <eq-169>
+
+关键是所有 $u_j$ 此时都是 $h$ 的有理函数，所有 $b_j$ 都属于 $U$。
+
+具体地，固定一个嵌入 $iota : K arrow.r N$。经 $iota$ 搬运的导子与 $N$ 上导子在 $iota \( K \)$ 上的限制都延拓 $H$ 上同一个导子，故相同。对 $sigma in Gamma$，$sigma^(- 1) T sigma$ 也延拓它，故等于 $T$。这样式（168）同时适用于每个 $iota \( y_j \)$。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L18")[BranchNorm.sum\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L28")[BranchNorm.galois\_descent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/BranchNorm.lean#L42")[BranchNorm.descent] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogObstruction.lean#L17")[LogObstruction.normalized]]
+
+#pagebreak()
+
+#head("18.7")[无穷远处的次数障碍] <sec-18-7>
+
+取 $u = p \( h \) \/ q \( h \)$，其中 $p \, q in U \[ X \]$ 非零。由商法则
+
+#numbered("170", [$ frac(T u, u) = frac(p' \( h \), p \( h \)) - frac(q' \( h \), q \( h \)) . $]) <eq-170>
+
+每个分式的分子次数严格小于分母次数，约定零多项式次数为 $- oo$。通分相加以及乘以 $U$ 中的标量均保持这个性质。由于 $h$ 超越，这样的真分式不可能等于非零常数。式（169）矛盾，从而 $delta_z h = 0$。
+
+#sub[复原时间导子]
+
+对每个 $z in S$ 重复上面的证明。下式中两边在 $bb(C)$ 和每个生成元上一致，故由商法则和式（159）在 $K$ 上一致。
+
+#numbered("171", [$ D = sum_(z in S) w_z delta_z \, #h(1.4em) D h = 0 . $]) <eq-171>
+
+若 $S$ 为空，$K$ 在常数域上代数，式（159）直接给出 $D = 0$。至此已证第 18.3 节所需的常数行情形。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L84")[AtInfinity.rat\_log] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L47")[AtInfinity.sum\_terms] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProperFraction.lean#L54")[AtInfinity.excludes\_constant] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogObstruction.lean#L45")[LogObstruction.no\_primitive] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ModeRigidity.lean#L66")[Directions.primitive]]
+
+#pagebreak()
+
+#head("18.8")[从平方和返回全局谱] <sec-18-8>
+
+第 18.3 节的消元给出 $b dot.op q = 0$ 对所有 $b in R$ 成立。由 $x in R$ 及式（161），可以取 $b = D x$。故
+
+#numbered("172", [$ 0 = \( D x \) dot.op q = sum_i frac(\( D x_i \)^2, x_i) . $]) <eq-172>
+
+域中用的是普通平方。取正实解析代表 $g_i$，缩短共同右区间便得到
+
+#numbered("173", [$ 0 = sum_i frac(g'_i \( s \)^2, g_i \( s \)) \, #h(1.4em) g'_i \( s \) = 0 quad \( forall i \) . $]) <eq-173>
+
+每项非负，故各导数逐点为零。由区间连通性和解析唯一性，各 $g_i$ 在 $a$ 附近恒定。恢复被替换的零项，再按第 14.9 节将幂和等式延拓到全轴，得到定理 33。
+
+定理 33 取全轴作为样本即给出定理 28 的关键方向。上述证明保留了谱重数，但它选取的聚点要有相同零标记。下一节处理任意指定的有限聚点。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L35")[LogRows.annihilate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyRows.lean#L50")[LogRows.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/FisherIdentity.lean#L34")[AlgebraicModes.fisher] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/GermRigidity.lean#L36")[Germs.positive\_rigidity] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/TimeContinuation.lean#L23")[TimeContinuation.continue\_spectrum]]
+
+#pagebreak()
+
+#head("19")[从幂和恢复局部解析标号] <sec-19>
+
+#claim[#strong[定理 34　局部解析分解。] 设 $p : bb(R) arrow.r bb(R)^I$，$I$ 有限，且每个幂和 $m_n \( t \) = sum_i p_i \( t \)^n$ 在实轴解析。对任意 $a$，存在在 $a$ 附近实解析的 $f_i$，使某个共同邻域内每个 $t$ 和每个实数 $y$ 都满足]
+
+#numbered("174", [$ \# { i : f_i \( t \) = y } = \# { i : p_i \( t \) = y } . $]) <eq-174>
+
+原标号可以不连续。要在指定的 $a$ 应用第 14.8 节，困难在于不同分支可能在极限重合。先用亚纯系数将它们分开。
+
+称 $q$ 为多项式表达式，若它由同一个多项式逐项作用于 $p$ 得到，系数在 $a$ 实亚纯，即局部为实解析函数之商。只关心去心邻域。
+
+#numbered("175", [$ q_i = sum_k c_k p_i^k \, #h(1.4em) chevron.l q \, r chevron.r = sum_i q_i r_i . $]) <eq-175>
+
+两个表达式的配对是亚纯标量，展开后它是若干 $m_n$ 的亚纯线性组合。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L16")[Paper.T34] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentPolynomials.lean#L93")[Splitting.Expr.pairing] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L45")[Splitting.split\_samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L32")[Splitting.local\_spectrum]]
+
+#pagebreak()
+
+#head("19.1")[利用双侧非负性归一化] <sec-19-1>
+
+若表达式 $q$ 不在任何去心邻域上恒零，则 $chevron.l q \, q chevron.r$ 是非零亚纯芽。分离其整数阶和解析单位。右侧非负迫使单位在 $a$ 为正，左侧非负迫使阶为偶数，包括负阶。因而存在 $k in bb(Z)$ 使
+
+#numbered("176", [$ chevron.l q \, q chevron.r = \( t - a \)^(2 k) g \( t \) \, #h(1.4em) g \( a \) > 0 . $]) <eq-176>
+
+令 $v = \( t - a \)^(- k) q$，则其平方范数趋于严格正的有限数。这个归一化只需整数幂，$v$ 仍为表达式。
+
+#sub[取最大正交族]
+
+在所有满足下式的有限表达式族中取基数最大的 $cal(V)$。极限指 $t arrow.r a$，正交等式只需在某个去心邻域内成立。
+
+#numbered("177", [$ chevron.l v \, v chevron.r arrow.r L_v > 0 \, quad chevron.l v \, w chevron.r = 0 quad \( v eq.not w \) . $]) <eq-177>
+
+空族可行。对任一有限候选族，在共同去心邻域取一点得到非零正交向量，故基数至多 $\| I \|$。若有非零表达式与全族正交，按式（176）归一化后可加入，矛盾。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealNormOrder.lean#L15")[Splitting.even\_order] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RealNormOrder.lean#L48")[Splitting.normalize] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L29")[Splitting.Frame.bound] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L50")[Splitting.Frame.enlarge] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrthogonalFamily.lean#L74")[Splitting.maximal]]
+
+#pagebreak()
+
+#head("19.2")[投影与逐项乘法可交换] <sec-19-2>
+
+对每个表达式 $q$ 减去它在 $cal(V)$ 上的正交投影。式（175）保证投影系数亚纯，故余项仍为表达式，且与全族正交。由极大性余项在某去心邻域为零。于是
+
+#numbered("178", [$ q = P q \, #h(1.4em) P_(i j) = sum_(v in cal(V)) frac(v_i v_j, chevron.l v \, v chevron.r) . $]) <eq-178>
+
+邻域可以依赖 $q$。下文只需对全一向量和有限多个 $p v$ 同时使用式（178），其中 $p v$ 指逐项乘积。令 $M = "diag" \( p \)$。由 $M v = P M v$ 展开 $M P$ 得
+
+#numbered("179", [$ \( M P \)_(i j) = sum_(v \, w in cal(V)) frac(chevron.l M v \, w chevron.r w_i v_j, chevron.l v \, v chevron.r chevron.l w \, w chevron.r) . $]) <eq-179>
+
+由 $chevron.l M v \, w chevron.r = chevron.l M w \, v chevron.r$，右端关于 $i \, j$ 对称。因此 $M P = P M$，逐项得到
+
+#numbered("180", [$ \( p_i - p_j \) P_(i j) = 0 . $]) <eq-180>
+
+这里 $P$ 随实参数变化。对固定的参数值，$P$ 是对称矩阵，$M$ 是实对角矩阵，故 $\( M P \)^(upright(T)) = P M$。式（180）表明，若 $p_i$ 和 $p_j$ 在这一点不同，则连接这两个位置的投影元素为零。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L19")[Splitting.Frame.project\_expr] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L26")[Splitting.Frame.projects] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L50")[Splitting.weighted\_symm] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentProjection.lean#L65")[Splitting.Frame.commutes]]
+
+#pagebreak()
+
+#head("19.3")[选择极限标号并识别重合] <sec-19-3>
+
+取一个趋于 $a$ 且避开 $a$ 的超滤子 $cal(U)$。即它包含每个去心邻域。下称沿样本成立指成立的集合属于 $cal(U)$。任意有限个这类条件可同时满足，且满足点任意接近 $a$。
+
+由式（177）和 $m_2$ 的连续性，$v$ 与 $p$ 都局部有界。在有限维紧球上沿 $cal(U)$ 取极限，记为 $X_v$ 和 $x$。则 $parallel X_v parallel^2 = L_v$，且
+
+#numbered("181", [$ P_(i j) arrow.r Q_(i j) = sum_(v in cal(V)) frac(X_(v \, i) X_(v \, j), L_v) . $]) <eq-181>
+
+由 $P upright(bold(1)) = upright(bold(1))$ 有 $Q upright(bold(1)) = upright(bold(1))$，每一行必有某个 $X_(v \, i) eq.not 0$。若 $i \, j$ 处所有极限坐标相同，则 $Q_(i j) = Q_(i i) > 0$。由式（180）沿样本有
+
+#numbered("182", [$ \( forall v \, med X_(v \, i) = X_(v \, j) \) quad arrow.r.double quad p_i \( t \) = p_j \( t \) . $]) <eq-182>
+
+的确，若一行的所有 $X_(v \, i)$ 都为零，则该行的和为零。否则，对角元是至少一项为正的平方和。设 $Q_(i j) = Q_(i i) > 0$，沿样本取到 $\| P_(i j) - Q_(i j) \| < Q_(i i) \/ 2$ 即可除去式（180）中的 $P_(i j)$。
+
+这一步排除了在极限正交坐标中无法察觉的高阶分裂。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L23")[Splitting.tuple\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L45")[Splitting.base\_limit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L53")[Splitting.Frame.limits] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProjectionBlocks.lean#L16")[Splitting.Frame.support] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ProjectionBlocks.lean#L39")[Splitting.Frame.blocks]]
+
+#pagebreak()
+
+#head("19.4")[用一个表达式分离极限块] <sec-19-4>
+
+有限个坐标向量可压缩为一个实线性组合，保留它们共同决定的重合关系。事实上，给定 $u \, v in bb(R)^I$，取充分小的非零实数 $c$，所有满足 $u_i eq.not u_j$ 的对在加入 $c v$ 后仍不同。于是
+
+#numbered("183", [$ u_i + c v_i = u_j + c v_j med arrow.r.double med \( u_i \, v_i \) = \( u_j \, v_j \) . $]) <eq-183>
+
+对所有 $X_v$ 迭代此法，以同一组系数组合原表达式，得 $q arrow.r y$。由式（182），极限相同则沿样本 $p_i = p_j$，从而 $q_i = q_j$。反过来，极限不同则沿样本最终不同。故沿样本有
+
+#numbered("184", [$ y_i = y_j med arrow.l.r.double med q_i \( t \) = q_j \( t \) med arrow.l.r.double med p_i \( t \) = p_j \( t \) . $]) <eq-184>
+
+用到的逆向蕴含来自表达式的定义。若某点 $p_i = p_j$，则全一向量在两处相同，加法、乘以标量函数和逐项乘 $p$ 都保持这一性质。于是每个表达式在这两处的取值都相同。
+
+同样对 $y \, x$ 用式（183）选择 $c eq.not 0$，则 $r = q + c p$ 也具有此性质。对 $q \, r$ 各减去一个避开其有限个极限值的常数。此时零标记都为空，重合标记保持不变。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L14")[Splitting.combine] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L29")[Splitting.compress] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SeparatingTuple.lean#L51")[Splitting.separator] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MomentPolynomials.lean#L49")[Splitting.Expr.same] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L15")[Splitting.separated\_branches]]
+
+#pagebreak()
+
+#head("19.5")[去除对称统计量的极点] <sec-19-5>
+
+暂以 $q \, y$ 表示平移后的表达式及极限。用 $y$ 代替第 14.8 节的 $x$ 构造 $P_i \, Phi \, Psi$。式（184）保证沿样本有
+
+#numbered("185", [$ Y_i \( t \) = sum_j P_i \( q_j \( t \) \) = Phi_i \( q \( t \) \) arrow.r Phi_i \( y \) . $]) <eq-185>
+
+每个 $Y_i$ 在 $a$ 亚纯。若有极点，其绝对值沿任意趋近方式都趋于无穷，与式（185）矛盾。因此补入极限值得到解析向量 $tilde(Y)$。局部逆 $Psi \( tilde(Y) \)$ 沿样本逐项等于 $q$。
+
+这里分别用到两种信息。把 $P_i$ 展成单项式，式（175）保证每个 $Y_i$ 是亚纯函数，即使各个 $q_j$ 没有解析标号。又因沿样本 $q arrow.r y$，最终 $q$ 落在局部逆的定义所需的邻域里，故 $Psi \( Phi \( q \) \) = q$。
+
+对两个表达式分别操作并撤销平移，得解析向量 $F \, G$，分别与原来的 $q \, r$ 一致。于是
+
+#numbered("186", [$ f_i = \( G_i - F_i \) \/ c \, #h(1.4em) f_i \( t \) = p_i \( t \) quad \( cal(U) \) . $]) <eq-186>
+
+这一步只在所选样本上恢复原标号。接下来用幂和把不依赖标号的结论延拓到整个邻域。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L15")[Splitting.remove\_pole] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L35")[Splitting.inverse\_chart] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L15")[Splitting.separated\_branches] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleSplitting.lean#L45")[Splitting.split\_samples]]
+
+#pagebreak()
+
+#head("19.6")[同一邻域上的所有幂和] <sec-19-6>
+
+先取 $r > 0$，使所有 $f_i$ 在区间 $J = \( a - r \, a + r \)$ 上解析。这只用到 $I$ 有限。对随后任取的 $n in bb(N)$，下式在沿样本趋于 $a$ 的点上为零。
+
+#numbered("187", [$ H_n \( t \) = sum_i f_i \( t \)^n - m_n \( t \) $]) <eq-187>
+
+$H_n$ 在 $J$ 上解析，故在整个 $J$ 为零。区间 $J$ 与 $n$ 无关，不涉及对可数多个邻域取交。于是每个 $t in J$ 都有所有阶幂和相等。
+
+#sub[恢复每个重数]
+
+固定 $t$。令 $Z$ 为两个列表中出现的不同实数组成的集合。对每个 $y in Z$ 取插值多项式
+
+#numbered("188", [$ P_y \( X \) = product_(z in Z \\ { y }) frac(X - z, y - z) . $]) <eq-188>
+
+由式（187），两列表上 $P_y$ 的和相同，且各自等于 $y$ 的重数。$Z$ 外的值在两边均不出现。式（174）成立，包括 $t = a$。定理 34 得证。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L15")[Splitting.analytic\_splitting] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L32")[Splitting.local\_spectrum] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/AnalyticSplitting.lean#L39")[Splitting.locate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L16")[Paper.T34]]
+
+#pagebreak()
+
+#head("19.7")[一个有限聚点已足够] <sec-19-7>
+
+#claim[#strong[定理 35　熵水平集。] 在定理 28 的假设下，若某个熵水平集有实聚点 $a$，则轨道等谱。故非等谱轨道的每个熵水平集与任意紧集的交都是有限集。]
+
+对任意标号的谱应用定理 34。局部解析分支 $f_i$ 处处非负，保留熵和及重数。由式（93），某个 $c$ 使 $sum_i f_i ln f_i = c$ 在趋于 $a$ 的不同点上成立。
+
+#sub[秩下降处的对数项]
+
+对每个非零芽写 $f_i = \( t - a \)^(n_i) g_i$，其中 $n_i gt.eq 0$ 是整数，$g_i$ 解析且 $g_i \( a \) eq.not 0$。在去心邻域上有
+
+#numbered("189", [$ f_i ln f_i = f_i ln \| g_i \| + n_i f_i ln \| t - a \| . $]) <eq-189>
+
+恒零芽对两项均贡献零。令 $U = sum_i f_i ln \| g_i \|$，$V = sum_i n_i f_i$，求和跳过零芽。二者在 $a$ 解析，样本上有
+
+#numbered("190", [$ c - U \( t \) = V \( t \) ln \| t - a \| . $]) <eq-190>
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L58")[EntropyOrbit.accumulating] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L16")[Splitting.log\_term] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L43")[Splitting.fixed\_zeros]]
+
+#pagebreak()
+
+#head("19.8")[解析项无法抵消对数奇性] <sec-19-8>
+
+假定 $V$ 不是零芽。缩短去心邻域可使其处处非零。设 $R = \( c - U \) \/ V$。这是一个实亚纯函数，而式（190）仅在样本上给出 $R \( t \) = ln \| t - a \|$。考察
+
+#numbered("191", [$ w \( t \) = \( t - a \) R \( t \) \, #h(1.4em) lim_(t arrow.r a) \( t - a \) ln \| t - a \| = 0 . $]) <eq-191>
+
+$w$ 沿样本趋零，因而没有极点。补入 $w \( a \) = 0$ 后它解析。其差商必须趋于有限导数 $w' \( a \)$，但沿同一批样本
+
+#numbered("192", [$ frac(w \( t \) - w \( a \), t - a) = ln \| t - a \| arrow.r - oo . $]) <eq-192>
+
+因此 $V$ 是零芽，由式（190）和解析唯一性，$c - U$ 也是零芽。特别地，$V$ 中每项在样本上都非负，无法相互抵消。对每个 $f_i \( a \) = 0$ 的非零芽，$n_i > 0$ 将强制 $f_i$ 在趋于 $a$ 的样本上为零，进而恒零，矛盾。故
+
+#numbered("193", [$ f_i \( a \) = 0 quad arrow.r.double quad f_i = 0 upright(" near ") a . $]) <eq-193>
+
+这里没有假设熵函数在降秩点解析。真正解析的是先分离出来的 $U \, V$。只在等熵样本上比较差商就已足够，故不要求样本填满区间、分布在两侧或有正测度。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LimitingFrame.lean#L16")[Splitting.refine\_samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleChart.lean#L15")[Splitting.remove\_pole] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSingularGerm.lean#L18")[Splitting.log\_obstruction] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/LogSingularGerm.lean#L46")[Splitting.log\_coefficients] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RankEntropy.lean#L43")[Splitting.fixed\_zeros]]
+
+#pagebreak()
+
+#head("19.9")[全局延拓与紧集上的有限性] <sec-19-9>
+
+由式（174）每个 $f_i \( t \)$ 都是 $A \( t \)$ 的本征值。第 18 节中的模态域 $B$ 包含矩阵元芽，故各 $f_i$ 在 $B$ 上代数。由式（193）可将零芽换成 $1$，其余芽在 $a$ 严格为正。
+
+由等熵样本和解析唯一性得到式（156）。第 18 节的证明使所有正分支恒定。还原零分支后，原谱的每个幂和在 $a$ 附近恒定。再对实轴使用恒等定理，得到
+
+#numbered("194", [$ m_n \( t \) = m_n \( a \) #h(1.4em) \( t in bb(R) \, med n in bb(N) \) . $]) <eq-194>
+
+有限插值恢复所有重数。若非等谱轨道在紧集 $K$ 内有无限多个同一水平的时刻，紧性给出实聚点，与刚证的结论矛盾。因此
+
+#numbered("195", [$ \# { t in K : E \( A \( t \) \) = c } < oo . $]) <eq-195>
+
+这就证明了定理 35。用闭区间 $\[ - m \, m \]$ 覆盖全轴即可恢复定理 33 的可数性结论。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L18")[EntropyOrbit.accumulating\_natural] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L58")[EntropyOrbit.accumulating] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/OrbitLevelSets.lean#L69")[EntropyOrbit.finite\_on\_compact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ZeroBranches.lean#L81")[SpectralChart.nonnegative\_rigidity]]
+
+#pagebreak()
+
+#head("19.10")[无限次返回仍可能变谱] <sec-19-10>
+
+#claim[#strong[定理 36　无限采样的局限。] 存在一条满足定理 28 动力学假设的非等谱轨道，其某个熵水平集向上无界。]
+
+取式（59）与式（60）的轨道和生成元。定理 18 已证明每个时刻为合法状态，且
+
+#numbered("196", [$ E \( X \( pi \/ 2 \) \) < E \( X \( 0 \) \) \, #h(1.4em) X \( t + 2 pi \) = X \( t \) . $]) <eq-196>
+
+若谱恒定，式（93）会使熵恒定，与严格不等式矛盾。另一方面，对任意上界候选 $b$，取自然数 $n > b \/ \( 2 pi \)$，就有
+
+#numbered("197", [$ 2 pi n > b \, #h(1.4em) E \( X \( 2 pi n \) \) = E \( X \( 0 \) \) . $]) <eq-197>
+
+所以要求样本数无限仍不足以强制等谱。定理 35 需要的是某个有限聚点。式（197）的取样时刻仅逃向无穷远，任何有界区间只含有限多个这样的时刻。
+
+同一例子还有恒定的 $G$。即使知道 $G$ 在所有时刻守恒，再给出这些等熵样本，结论仍不成立。
+
+#fig("figures/orbit.svg", alt:"周期酉轨道上恒定的预测增益与变化的熵亏损")
+
+#cap[图 6　式（59）的数值图。预测增益恒为 $1 \/ 5$（A），熵亏损随时间变化（B）。圆点间隔 $pi \/ 2$。严格比较由定理 18 给出。]
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L31")[Paper.T36] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L60")[Orbit.periodic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Autonomous.lean#L52")[Orbit.autonomous] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyOrbit.lean#L38")[EntropyOrbit.equivalence]]
+
+#pagebreak()
+
+#head("20")[哪些整数乘积恰好恒定] <sec-20>
+
+#claim[#strong[定理 37　返回周期的精确刻画。] 取第 15 节的正则代数方程族、基点和一组局部对数解。令 $cal(N)$ 由式（120）给出，$W$ 是它的实线性包。令 $cal(K)$ 为使 $M_k \( e^L \)$ 在基点附近恒定的所有整数指数 $k$。则]
+
+#numbered("198", [$ cal(K) = bb(Z)^r inter W^perp \, #h(1.4em) W^perp = "span"_(bb(R)) cal(K) . $]) <eq-198>
+
+且 $W^perp$ 有取自 $cal(K)$ 的有限实基。这里不假设熵恒定。第 16 节已证明正交性推出乘积恒定。反之，若乘积恒定，则在一个小圆盘上
+
+#numbered("199", [$ H_k \( L \( z \) \) - H_k \( ell^0 \) in tau bb(Z) . $]) <eq-199>
+
+左边连续，且在基点为零，故恒零。把 $H_k$ 本身的恒等式沿任意返回链延拓，得到
+
+#numbered("200", [$ 0 = H_k \( ell^0 + tau n \) - H_k \( ell^0 \) = tau \( k dot.op n \) . $]) <eq-200>
+
+所以 $k in W^perp$。其余结论由第 15.3、16.6 节得到。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L16")[Paper.T37] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PathMonodromy.lean#L56")[Monodromy.returns\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ConstantExponent.lean#L71")[Monodromy.constant\_iff] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodSpace.lean#L27")[Monodromy.spaces\_exact] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/IntegralOrthogonal.lean#L86")[IntegralSpace.finite\_basis]]
+
+#pagebreak()
+
+#head("20.1")[同一道路分支中的正实根组] <sec-20-1>
+
+#claim[#strong[定理 38　正根的全局唯一性。] 在定理 37 的条件下再假定式（122）。设 $\( z \, ell \) \, \( w \, m \)$ 同属式（119）中基点所在的道路连通分支。若 $x = e^ell$ 与 $y = e^m$ 逐项为正实数，则 $x_i = y_i$ 对每个标号成立。]
+
+对每个 $n in cal(N)$，式（123）作为全纯恒等式可沿两条链继续。分别在终点取值，再用实数嵌入的单射性，得
+
+#numbered("201", [$ n dot.op x = n dot.op y = 0 \, #h(1.4em) x - y in W^perp . $]) <eq-201>
+
+由第 16 节，$cal(K)$ 中的每个指数给出沿可达分支恒定的乘积。正性允许在终点重新取实对数，所以
+
+#numbered("202", [$ M_k \( x \) = M_k \( y \) med \( k in cal(K) \) \, #h(1.4em) ln x - ln y in W . $]) <eq-202>
+
+式（146）再给出逐项相等。中途根可为复数，两个终点的对数也可含不同的整周期。结论约束指数值，既不要求 $z = w$，也不声称 $ell = m$。
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L29")[Paper.T38] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L19")[Monodromy.Chain.relation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L35")[Monodromy.endpoint\_perp] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PositiveReturn.lean#L48")[Monodromy.positive\_connected] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PeriodPairing.lean#L45")[IntegralSpace.separate]]
+
+#pagebreak()
+
+#head("21")[形式化范围与复验] <sec-21>
 
 #sub[从数学对象到 Lean 声明]
 
 证明使用 Lean 4.24.0 #basecite("10") 和固定版本的 mathlib #basecite("11")。在有限非空指标集上，态为复矩阵连同半正定性和迹一证明。等谱断言按每个实数分别比较本征值索引的个数，因而保留零谱层和简并度。
 
-工程保留 #basecite("1") 的 36 个和 #basecite("2") 的 16 个源码模块。统一理论有 87 个证明模块及一个汇总导入模块。验证使用与两篇原稿相同的 mathlib 提交。
+工程保留 #basecite("1") 的 36 个和 #basecite("2") 的 16 个源码模块，另含 189 个统一理论模块和一个汇总模块。三部分使用同一 mathlib 提交。
 
 #sub[哪些步骤接受了检查]
 
-Paper.lean 和 PaperExtension.lean 按 D1--D7、T1--T27 逐条核对定义和主定理。中英文逐式审校表将每条显示公式、关键中间步骤和适用条件链接到对应声明。参数取值、量词次序和等号条件均列入检查。
+五个以 Paper 开头的模块逐条核对 D1--D7 与 T1--T38。双语审校表把各显示公式和关键步骤链接到相应声明。另有 14 组依赖检查，追踪入口定理实际使用的证明和类型，核查各条路线用到和避开的指定引理。
 
-在仅含外部依赖的环境中，内核重放 140 个项目模块的 2,422 个声明。另核验 583 个不同的定理名，其中统一理论 518 个，两篇原稿 65 个。传递公理仅有命题外延、经典选择和商类型相容性。
+从仅有外部依赖的环境出发，内核重放 242 个项目模块的 3,235 个声明。另核验 1,033 个定理名，统一理论 968 个，两篇原稿 65 个。传递公理仅有命题外延、经典选择和商类型相容性。
 
 #sub[验证的边界]
 
-内核保证形式命题与证明相符。自然语言与 Lean 的对应另经审校。第 11.10 节引用的外部解析延拓论证、图的渲染和数值点位、有限精度推断与实验假设的物理真实性均不在此次内核证明范围内。
+解析延拓、穿孔点处理及单轨道定理均已形式化。正文与形式命题的对应另作审校。图形、数值标记、有限精度推断和物理可实现性不在内核验证范围内。
 
 #block(width:100%,above:8pt)[#text(size:10pt,fill:teal)[#link(repo.replace("/tree/","/blob/")+"/REVIEW.md")[逐式审校]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/README.md")[复验说明]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/SIGNATURES.txt")[声明签名]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/REPLAY.txt")[内核重放]]]
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L93")[Paper.D7] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L55")[Paper.T1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L24")[Paper.T12] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L97")[Paper.T19] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L42")[Paper.T30] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L65")[Paper.T33] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperPeriods.lean#L29")[Paper.T38]]
 
 #pagebreak()
 
-#head("15")[讨论与结论] <sec-15>
+#head("22")[讨论与结论] <sec-22>
 
 #sub[定义统一到什么程度]
 
@@ -1250,15 +2320,15 @@ Paper.lean 和 PaperExtension.lean 按 D1--D7、T1--T27 逐条核对定义和主
 
 #sub[守恒命题的层次]
 
-若要保证对固定族、任意子族或所有服从端点约束的历史都能互推，分别使用式（45）、（46）、（47）。只允许连续历史时改用式（88），此时三维起不再有最大的允许关系。若希望从操作规则推出两项守恒等价于等谱，定理 15、16 可以绕开精确混合与实际访问。定理 7 则在自己的动力学与制备条件下直接推出守恒。
+固定族、任意子族及端点约束下的历史分别适用式（45）、（46）、（47）。连续历史改用式（88），三维起无最大安全关系。定理 15、16 用较弱的制备条件恢复与等谱的等价性。定理 20、21 分别给出预选设置的代价和固定族的例外集上界。
 
-对尚未选定的历史族，若只能做一次性同类读数，定理 20 给出最坏情形的代价。若历史族已固定，定理 21 给出例外集。将两种原始读数都列入已知条件会改变问题，三维的结论尤其依赖历史是否连续。
+完整轨道上的固定实线性方程改变了结论。$E$ 守恒等价于等谱，故推出 $G$ 守恒。反向由定理 18 否定。即使只考察同一熵水平，有限聚点也足以固定全谱，但无限多个无界采样时刻本身不够。
 
 #sub[结论]
 
 有限维整态的谱及其重数是这些守恒判据共同确定的对象。固定群下，称和序仍可彼此转移。由总量守恒本身推不出子系统守恒、引力质量或空间尺度的变化规律，后两者还需 #basecite("1") 的物理约束与独立标定。
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Contrast.lean#L10")[identical\_total] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Contrast.lean#L23")[orthogonal\_total] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Binary.lean#L97")[pair\_conservation] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L105")[Paper.T20] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L105")[Paper.T20] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L134")[Paper.T24] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L146")[Paper.T27] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L31")[Paper.T36]]
 
 #pagebreak()
 

@@ -144,6 +144,110 @@ module Unified.Both   declarations 4
 module Unified.Joint   declarations 9
 module Unified.HybridCost   declarations 5
 module Unified.PaperExtension   declarations 20
+module Unified.BoundedChain   declarations 3
+module Unified.BoundedModes   declarations 3
+module Unified.OrbitObservations   declarations 12
+module Unified.AnalyticFractions   declarations 50
+module Unified.GermValues   declarations 16
+module Unified.GermDerivative   declarations 18
+module Unified.ProperFraction   declarations 10
+module Unified.DifferentialFields   declarations 16
+module Unified.RationalDirection   declarations 10
+module Unified.BranchNorm   declarations 3
+module Unified.LogObstruction   declarations 3
+module Unified.DirectionBasis   declarations 4
+module Unified.CommutingDirections   declarations 8
+module Unified.ModeRigidity   declarations 4
+module Unified.LogRows   declarations 5
+module Unified.EntropyRows   declarations 4
+module Unified.AlgebraicModes   declarations 4
+module Unified.FisherIdentity   declarations 2
+module Unified.GermLogarithm   declarations 9
+module Unified.GermRigidity   declarations 4
+module Unified.OrbitModes   declarations 3
+module Unified.DeterminantGerm   declarations 5
+module Unified.RecurringPattern   declarations 5
+module Unified.SpectralCoordinates   declarations 9
+module Unified.LocalBranches   declarations 5
+module Unified.ZeroBranches   declarations 7
+module Unified.TimeContinuation   declarations 4
+module Unified.EntropyOrbit   declarations 6
+module Unified.BoundedPrimitive   declarations 8
+module Unified.Waves   declarations 17
+module Unified.PhaseClosure   declarations 11
+module Unified.Oscillations   declarations 3
+module Unified.MatrixPhases   declarations 9
+module Unified.ClearBranches   declarations 4
+module Unified.BranchModel   declarations 8
+module Unified.ProductParameter   declarations 10
+module Unified.LaurentCircle   declarations 7
+module Unified.IntegralCoordinates   declarations 3
+module Unified.Resonance   declarations 10
+module Unified.PhasePeak   declarations 9
+shared Unified.Phases.direction.eq_1   same statement and proof
+module Unified.PeakCombination   declarations 7
+module Unified.FiniteTranslates   declarations 3
+module Unified.PhaseReduction   declarations 3
+module Unified.EntropyCircles   declarations 5
+module Unified.RegularFiber   declarations 13
+module Unified.HolomorphicRoot   declarations 5
+module Unified.RootNeighborhood   declarations 5
+module Unified.LogPeriods   declarations 25
+module Unified.SheetContinuation   declarations 9
+module Unified.HeightTransport   declarations 4
+module Unified.ClosedLoop   declarations 5
+module Unified.RegularStart   declarations 6
+module Unified.RealSheet   declarations 2
+module Unified.ConstantProducts   declarations 3
+module Unified.LoopFisher   declarations 11
+module Unified.ScaledCauchy   declarations 3
+module Unified.MeromorphicRoots   declarations 4
+module Unified.LogSection   declarations 13
+module Unified.ConvexTubes   declarations 4
+module Unified.ConvexLift   declarations 3
+module Unified.ContinuationChain   declarations 28
+module Unified.RegularDisks   declarations 16
+module Unified.ReachableTuples   declarations 6
+module Unified.TupleEnumeration   declarations 35
+module Unified.ReachablePolynomial   declarations 14
+shared Unified.LogPeriods.period.eq_1   same statement and proof
+module Unified.FiniteReturn   declarations 13
+module Unified.PowerDescent   declarations 7
+module Unified.LogOrder   declarations 6
+module Unified.PunctureUnit   declarations 3
+module Unified.BranchLimits   declarations 5
+module Unified.SphereExtension   declarations 4
+module Unified.EntropyPeriod   declarations 15
+module Unified.ClosedProducts   declarations 5
+module Unified.CircleElement   declarations 3
+module Unified.PathMonodromy   declarations 6
+module Unified.ConstantExponent   declarations 8
+module Unified.IntegralOrthogonal   declarations 13
+module Unified.StrictLogPairing   declarations 4
+module Unified.PeriodPairing   declarations 3
+module Unified.PeriodSpace   declarations 8
+module Unified.CircleProducts   declarations 1
+module Unified.MonodromyRigidity   declarations 1
+module Unified.LoopOrbit   declarations 2
+module Unified.PathLifting   declarations 4
+module Unified.UniquePathLift   declarations 12
+module Unified.PaperOrbit   declarations 17
+module Unified.MomentPolynomials   declarations 29
+module Unified.RealNormOrder   declarations 11
+module Unified.OrthogonalFamily   declarations 18
+module Unified.MomentProjection   declarations 11
+module Unified.LimitingFrame   declarations 7
+module Unified.ProjectionBlocks   declarations 2
+module Unified.SeparatingTuple   declarations 3
+module Unified.SampleChart   declarations 3
+module Unified.SampleSplitting   declarations 9
+module Unified.AnalyticSplitting   declarations 3
+module Unified.LogSingularGerm   declarations 2
+module Unified.RankEntropy   declarations 2
+module Unified.OrbitLevelSets   declarations 3
+module Unified.PaperSamples   declarations 3
+module Unified.PositiveReturn   declarations 4
+module Unified.PaperPeriods   declarations 2
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -728,5 +832,469 @@ checked Unified.Paper.T24
 checked Unified.Paper.T25
 checked Unified.Paper.T26
 checked Unified.Paper.T27
+checked Unified.BranchNorm.sum_branches
+checked Unified.BranchNorm.galois_descent
+checked Unified.BranchNorm.descent
+checked Unified.AtInfinity.zero
+checked Unified.AtInfinity.add
+checked Unified.AtInfinity.scale
+checked Unified.AtInfinity.sub
+checked Unified.AtInfinity.sum_terms
+checked Unified.AtInfinity.excludes_constant
+checked Unified.AtInfinity.eval_chain
+checked Unified.AtInfinity.poly_log
+checked Unified.AtInfinity.rat_log
+checked Unified.DiffField.stable_generated
+checked Unified.DiffField.kills_generated
+checked Unified.DiffField.restrict_apply
+checked Unified.DiffField.simple_root
+checked Unified.DiffField.kills_algebraic
+checked Unified.DiffField.algebraic_rate
+checked Unified.LogObstruction.normalized
+checked Unified.LogObstruction.no_primitive
+checked Unified.RationalDirection.jet_const
+checked Unified.RationalDirection.jet_id
+checked Unified.RationalDirection.jet_exists
+checked Unified.RationalDirection.unique
+checked Unified.RationalDirection.jet_add
+checked Unified.RationalDirection.jet_mul
+checked Unified.RationalDirection.derivative_exists
+checked Unified.RationalDirection.generator_direction
+checked Unified.RationalDirection.euler_exists
+checked Unified.DirectionBasis.exchange
+checked Unified.DirectionBasis.change_parameter
+checked Unified.DirectionBasis.remove_one
+checked Unified.DirectionBasis.minimal
+checked Unified.Directions.mixed
+checked Unified.Directions.discrepancy
+checked Unified.Directions.commutes
+checked Unified.Directions.vanishes
+checked Unified.Directions.sum_apply_D
+checked Unified.Directions.basis_vanish
+checked Unified.Directions.primitive
+checked Unified.LogRows.scale
+checked Unified.LogRows.sub
+checked Unified.LogRows.eliminate
+checked Unified.LogRows.differentiate
+checked Unified.LogRows.closed
+checked Unified.LogRows.annihilate
+checked Unified.LogRows.fisher
+checked Unified.AlgebraicModes.finite_right
+checked Unified.AlgebraicModes.lift_modes
+checked Unified.AlgebraicModes.stable_cover
+checked Unified.AlgebraicModes.cover_constants
+checked Unified.AlgebraicModes.in_cover
+checked Unified.AlgebraicModes.fisher
+checked Unified.Germs.regular
+checked Unified.Germs.plus
+checked Unified.Germs.times
+checked Unified.Germs.minus
+checked Unified.Germs.nonzero
+checked Unified.Germs.inverse_mem
+checked Unified.Germs.analytic_rep
+checked Unified.Germs.const_rep
+checked Unified.Germs.zero_rep
+checked Unified.Germs.one_rep
+checked Unified.Germs.rep_iff
+checked Unified.Germs.rep_congr
+checked Unified.Germs.add_rep
+checked Unified.Germs.sub_rep
+checked Unified.Germs.mul_rep
+checked Unified.Germs.inv_rep
+checked Unified.Germs.div_rep
+checked Unified.Germs.pow_rep
+checked Unified.Germs.sum_rep
+checked Unified.Germs.prod_rep
+checked Unified.Germs.local_identity
+checked Unified.Germs.local_eq
+checked Unified.Germs.rate_unique
+checked Unified.Germs.rate_exists
+checked Unified.Germs.rate_const
+checked Unified.Germs.rate_add
+checked Unified.Germs.rate_mul
+checked Unified.Germs.time_rate
+checked Unified.Germs.time_eq
+checked Unified.Germs.deriv_rep
+checked Unified.Germs.interval_constant
+checked Unified.Germs.constants
+checked Unified.Germs.complex_analytic
+checked Unified.Germs.log_analytic
+checked Unified.Germs.value
+checked Unified.Germs.velocity
+checked Unified.Germs.log_rate
+checked Unified.Germs.constant_germ
+checked Unified.Germs.entropy_germ
+checked Unified.Germs.real_fisher
+checked Unified.Germs.positive_rigidity
+checked Unified.Germs.rigidity
+checked Unified.BoundedChain.zero_slope
+checked Unified.BoundedChain.reflection
+checked Unified.BoundedChain.no_chain
+checked Unified.BoundedChain.kernel_stable
+checked Unified.BoundedChain.finite_modes
+checked Unified.Observations.finite
+checked Unified.Observations.invariant
+checked Unified.Observations.time_operator
+checked Unified.Observations.analytic_observation
+checked Unified.Observations.bounded
+checked Unified.Observations.orbit_analytic
+checked Unified.Observations.generated
+checked Unified.Observations.entry
+checked Unified.Observations.matrix_modes
+checked Unified.Recurring.graph
+checked Unified.Recurring.recurring
+checked Unified.Recurring.same
+checked Unified.Recurring.same_zero
+checked Unified.SpectralChart.antiderivative
+checked Unified.SpectralChart.polynomial_analytic
+checked Unified.SpectralChart.correction_zero
+checked Unified.SpectralChart.correction_regular
+checked Unified.SpectralChart.polynomials
+checked Unified.SpectralChart.regular
+checked Unified.SpectralChart.identity_jacobian
+checked Unified.SpectralChart.statistic
+checked Unified.SpectralChart.chart_inverse
+checked Unified.SpectralChart.select
+checked Unified.DeterminantGerm.det_analytic
+checked Unified.DeterminantGerm.det_rep
+checked Unified.DeterminantGerm.root_det
+checked Unified.DeterminantGerm.continues
+checked Unified.DeterminantGerm.algebraic
+checked Unified.SpectralChart.keep_positive
+checked Unified.SpectralChart.keep_algebraic
+checked Unified.SpectralChart.via_positive
+checked Unified.SpectralChart.nonnegative_rigidity
+checked Unified.TimeContinuation.moments
+checked Unified.TimeContinuation.continue_spectrum
+checked Unified.TimeContinuation.via_criterion
+checked Unified.TimeContinuation.natural_entropy
+checked Unified.EntropyOrbit.uncountable
+checked Unified.EntropyOrbit.rigidity
+checked Unified.EntropyOrbit.fibers
+checked Unified.EntropyOrbit.equivalence
+checked Unified.EntropyOrbit.family
+checked Unified.EntropyOrbit.prediction
+checked Unified.ClearBranches.clear_coefficients
+checked Unified.ClearBranches.bezout
+checked Unified.ClearBranches.model
+checked Unified.BranchModel.parameter_model
+checked Unified.BranchModel.atPoint_eval
+checked Unified.BranchModel.evaluate
+checked Unified.BranchModel.represent
+checked Unified.BranchModel.local_equation
+checked Unified.BranchModel.outside_zeros
+checked Unified.BranchModel.regular_cofinite
+checked Unified.BranchModel.fiber_ne
+checked Unified.BranchModel.root_ne
+checked Unified.BranchModel.simple
+checked Unified.BranchModel.mem_rootsAt
+checked Unified.BranchModel.count
+checked Unified.BranchModel.polynomial_regular
+checked Unified.BranchModel.system_analytic
+checked Unified.BranchModel.invertible
+checked Unified.BranchModel.log_chart
+checked Unified.BranchModel.unique_log
+checked Unified.BranchModel.separate
+checked Unified.BranchModel.restrict
+checked Unified.BranchModel.neighborhood
+checked Unified.LogPeriods.period_ne
+checked Unified.LogPeriods.exp_shift
+checked Unified.LogPeriods.periods
+checked Unified.LogPeriods.subtract_entropy
+checked Unified.LogPeriods.return_value
+checked Unified.LogPeriods.finite_heights
+checked Unified.LogPeriods.height_hol
+checked Unified.LogPeriods.moment_hol
+checked Unified.LogPeriods.entropy_hol
+checked Unified.LogPeriods.replace_germs
+checked Unified.LogPeriods.propagate
+checked Unified.LogPeriods.extend_sheet
+checked Unified.LogPeriods.exp_identity
+checked Unified.LogPeriods.height_identity
+checked Unified.LogPeriods.transport
+checked Unified.LogPeriods.local_transport
+checked Unified.LogPeriods.path
+checked Unified.LogPeriods.circles
+checked Unified.LogPeriods.loop
+checked Unified.ProductParameter.exchange
+checked Unified.ProductParameter.product_algebraic
+checked Unified.ProductParameter.coord_analytic
+checked Unified.ProductParameter.coord_pos
+checked Unified.ProductParameter.zpow_rep
+checked Unified.ProductParameter.coord_rep
+checked Unified.ProductParameter.positive_ne
+checked Unified.ProductParameter.nonconstant
+checked Unified.ProductParameter.avoid
+checked Unified.ProductParameter.ordinary
+checked Unified.ProductParameter.travel
+checked Unified.ProductParameter.accumulate
+checked Unified.ProductParameter.extend
+checked Unified.ProductParameter.enter
+checked Unified.ProductParameter.from_real
+checked Unified.ProductParameter.decompose
+checked Unified.ProductParameter.relation
+checked Unified.ProductParameter.obstruction
+checked Unified.ProductParameter.constant_product
+checked Unified.ProductParameter.power_rate
+checked Unified.ProductParameter.log_product
+checked Unified.ProductParameter.fisher
+checked Unified.ProductParameter.rigidity
+checked Unified.Phases.Primitive.zero
+checked Unified.Phases.Primitive.add
+checked Unified.Phases.Primitive.scale
+checked Unified.Phases.Primitive.sum_over
+checked Unified.Phases.Primitive.eigen
+checked Unified.Phases.Primitive.obstruction
+checked Unified.Phases.angle_zero
+checked Unified.Phases.angle_add
+checked Unified.Phases.angle_neg
+checked Unified.Phases.angle_int
+checked Unified.Phases.angle_norm
+checked Unified.Phases.angle_analytic
+checked Unified.Phases.angle_deriv
+checked Unified.Phases.wave_mul
+checked Unified.Phases.wave_unit
+checked Unified.Phases.wave_rate
+checked Unified.Phases.wave_primitive
+checked Unified.Phases.harmonic_mem
+checked Unified.Phases.poly_one
+checked Unified.Phases.poly_mul
+checked Unified.Phases.poly_pow
+checked Unified.Phases.resonant
+checked Unified.Phases.translated
+checked Unified.Phases.orbit_zero
+checked Unified.Phases.orbit_add
+checked Unified.Phases.orbit_mem
+checked Unified.Phases.one_mem
+checked Unified.Phases.joint_norm
+checked Unified.Phases.joint_compact
+checked Unified.Phases.joint_mul
+checked Unified.Phases.peak_cont
+checked Unified.Phases.peak_pos
+checked Unified.Phases.unique_re
+checked Unified.Phases.peak_lt
+checked Unified.Phases.angle_conj
+checked Unified.Phases.orbit_conj
+checked Unified.Phases.cover
+checked Unified.Phases.signed_mem
+checked Unified.Phases.coord_mem
+checked Unified.Phases.peak_mem
+checked Unified.Phases.translate_nonpos
+checked Unified.Phases.impossible
+checked Unified.Phases.reaches
+checked Unified.Phases.product_form
+checked Unified.Phases.transfer
+checked Unified.Phases.solution
+checked Unified.Phases.pure_frequency
+checked Unified.Phases.expand
+checked Unified.Phases.evaluate_cont
+checked Unified.Phases.evaluation
+checked Unified.Phases.expansion
+checked Unified.Phases.natural_cont
+checked Unified.Phases.closed_level
+checked Unified.Phases.extend_level
+checked Unified.Monodromy.uniform
+checked Unified.Monodromy.LogSection.common
+checked Unified.Monodromy.LogSection.shrink
+checked Unified.Monodromy.LogSection.paste
+checked Unified.Monodromy.thicken
+checked Unified.Monodromy.slide
+checked Unified.Monodromy.radial
+checked Unified.Monodromy.lift_convex
+checked Unified.Monodromy.LogSection.shift
+checked Unified.Monodromy.LogSection.exp_common
+checked Unified.Monodromy.Chain.symm
+checked Unified.Monodromy.Chain.shift
+checked Unified.Monodromy.Chain.target
+checked Unified.Monodromy.agree_height
+checked Unified.Monodromy.Element.same
+checked Unified.Monodromy.Element.entropy_eq
+checked Unified.Monodromy.on_chart
+checked Unified.Monodromy.Chain.entropic
+checked Unified.Monodromy.period_relation
+checked Unified.Monodromy.Good.of_certificates
+checked Unified.Monodromy.Good.open_reg
+checked Unified.Monodromy.Good.disk
+checked Unified.Monodromy.Disk.element
+checked Unified.Monodromy.Disk.step
+checked Unified.Monodromy.along
+checked Unified.Monodromy.accessible_finite
+checked Unified.Monodromy.mem_tuples
+checked Unified.Monodromy.Region.frame
+checked Unified.Monodromy.Frame.reached
+checked Unified.Monodromy.Frame.inj
+checked Unified.Monodromy.Frame.bij
+checked Unified.Monodromy.monic_branches
+checked Unified.Monodromy.atValue_eq
+checked Unified.Monodromy.vanishes
+checked Unified.Monodromy.exponential
+checked Unified.Monodromy.Frame.formula
+checked Unified.Monodromy.analytic_value
+checked Unified.Monodromy.half_open
+checked Unified.Monodromy.half_convex
+checked Unified.Monodromy.half_point
+checked Unified.Monodromy.turn_mem
+checked Unified.Monodromy.turn_exp
+checked Unified.Monodromy.repeat_of_finite
+checked Unified.Monodromy.rotated
+checked Unified.Monodromy.first_return
+checked Unified.Monodromy.height_repeats
+checked Unified.Monodromy.local_log
+checked Unified.Monodromy.Repeats.on_exp
+checked Unified.Monodromy.log_small
+checked Unified.Monodromy.Repeats.holomorphic
+checked Unified.Monodromy.small_exp
+checked Unified.Monodromy.exp_constant
+checked Unified.Monodromy.half_scale
+checked Unified.Monodromy.unit_log
+checked Unified.Monodromy.order_zero
+checked Unified.Monodromy.scaled_cauchy
+checked Unified.Monodromy.scale_zero
+checked Unified.Monodromy.common_exponent
+checked Unified.Monodromy.root_limit
+checked Unified.Monodromy.meromorphic_root
+checked Unified.Monodromy.eval_meromorphic
+checked Unified.Monodromy.algebraic_pole
+checked Unified.Monodromy.root_after_power
+checked Unified.Monodromy.unit_after_power
+checked Unified.Monodromy.covered_unit
+checked Unified.Monodromy.pickRoot_limit
+checked Unified.Monodromy.selected_log
+checked Unified.Monodromy.from_cover
+checked Unified.Monodromy.puncture_limit
+checked Unified.Monodromy.sphere
+checked Unified.Monodromy.finite_center
+checked Unified.Monodromy.infinite_center
+checked Unified.Monodromy.value_constant
+checked Unified.Monodromy.branchPoly_constant
+checked Unified.Monodromy.finite_choices
+checked Unified.Monodromy.finite_constant
+checked Unified.Monodromy.on_chain
+checked Unified.Monodromy.local_product
+checked Unified.Monodromy.angle_separate
+checked Unified.Monodromy.angle_avoid
+checked Unified.Monodromy.angle_trans
+checked Unified.Monodromy.log_pair
+checked Unified.Monodromy.strict_pairing
+checked Unified.Monodromy.log_total
+checked Unified.Monodromy.two_points
+checked Unified.Monodromy.positive_arc
+checked Unified.Monodromy.rigidity
+checked Unified.Phases.arc_analytic
+checked Unified.Phases.arc_field
+checked Unified.Phases.circle_of
+checked Unified.Phases.moments_of_circles
+checked Unified.Phases.phase_moments
+checked Unified.Phases.from_criterion
+checked Unified.Phases.monodromy_rigidity
+checked Unified.Phases.loop_rigidity
+checked Unified.Monodromy.Chain.regular
+checked Unified.Monodromy.Chain.joined
+checked Unified.Monodromy.chain_of_joined
+checked Unified.Monodromy.chain_iff_joined
+checked Unified.Monodromy.returns_iff
+checked Unified.Monodromy.LiftTo.forward
+checked Unified.Monodromy.LiftTo.move
+checked Unified.Monodromy.path_lift
+checked Unified.Monodromy.FollowsLog.unique
+checked Unified.Monodromy.FollowsLog.germs
+checked Unified.Monodromy.unique_path
+checked Unified.Paper.T28
+checked Unified.Paper.T29
+checked Unified.Paper.T30
+checked Unified.Paper.T31
+checked Unified.Paper.T32
+checked Unified.Paper.T33
+checked Unified.Splitting.Expr.base
+checked Unified.Splitting.Expr.mul
+checked Unified.Splitting.Expr.sub
+checked Unified.Splitting.Expr.sum
+checked Unified.Splitting.Expr.same
+checked Unified.Splitting.Expr.eval
+checked Unified.Splitting.Expr.trace
+checked Unified.Splitting.Expr.pairing
+checked Unified.Splitting.self_nonneg
+checked Unified.Splitting.self_zero
+checked Unified.Splitting.even_order
+checked Unified.Splitting.Normal.ne
+checked Unified.Splitting.normalize
+checked Unified.Splitting.Frame.regular
+checked Unified.Splitting.Frame.bound
+checked Unified.Splitting.Frame.enlarge
+checked Unified.Splitting.maximal
+checked Unified.Splitting.Frame.project_expr
+checked Unified.Splitting.Frame.projects
+checked Unified.Splitting.weighted_symm
+checked Unified.Splitting.kernel_product
+checked Unified.Splitting.Frame.commutes
+checked Unified.Splitting.refine_samples
+checked Unified.Splitting.tuple_limit
+checked Unified.Splitting.base_limit
+checked Unified.Splitting.Frame.limits
+checked Unified.Splitting.pair_limit
+checked Unified.Splitting.Frame.mass_pos
+checked Unified.Splitting.Frame.support
+checked Unified.Splitting.Frame.blocks
+checked Unified.Splitting.combine
+checked Unified.Splitting.compress
+checked Unified.Splitting.separator
+checked Unified.Splitting.remove_pole
+checked Unified.Splitting.inverse_chart
+checked Unified.Splitting.separated_branches
+checked Unified.Splitting.split_samples
+checked Unified.Splitting.analytic_splitting
+checked Unified.Splitting.local_spectrum
+checked Unified.Splitting.locate
+checked Unified.Splitting.log_obstruction
+checked Unified.Splitting.log_coefficients
+checked Unified.Splitting.log_term
+checked Unified.Splitting.fixed_zeros
+checked Unified.EntropyOrbit.accumulating_natural
+checked Unified.EntropyOrbit.accumulating
+checked Unified.EntropyOrbit.finite_on_compact
+checked Unified.Paper.T34
+checked Unified.Paper.T35
+checked Unified.Paper.T36
+checked Unified.Monodromy.constant_height
+checked Unified.Monodromy.Chain.fixed
+checked Unified.Monodromy.annihilates_of_constant
+checked Unified.Monodromy.constant_iff
+checked Unified.IntegralSpace.orthogonality
+checked Unified.IntegralSpace.lattice
+checked Unified.IntegralSpace.integral_span
+checked Unified.IntegralSpace.finite_basis
+checked Unified.IntegralSpace.twice
+checked Unified.IntegralSpace.log_difference
+checked Unified.IntegralSpace.separate
+checked Unified.Monodromy.exponents_exact
+checked Unified.Monodromy.spaces_exact
+checked Unified.Monodromy.simultaneous_relations
+checked Unified.Monodromy.simultaneous_products
+checked Unified.Monodromy.real_perp
+checked Unified.Monodromy.positive_points
+checked Unified.Monodromy.Chain.relation
+checked Unified.Monodromy.endpoint_perp
+checked Unified.Monodromy.positive_connected
+checked Unified.Paper.T37
+checked Unified.Paper.T38
+checked Unified.Paper.velocity_hermitian
+checked Unified.Paper.drift_trace
+checked Unified.Paper.full_trace_iff
+checked Unified.Paper.T28_source
+checked Unified.Paper.T28_compact
+route Unified.Paper.T28   includes #[Unified.Phases.monodromy_rigidity, Unified.Phases.expansion, Unified.BoundedChain.reflection, Unified.Phases.reaches, Unified.Phases.impossible, Unified.Phases.transfer, Unified.SpectralChart.select, Unified.DeterminantGerm.algebraic, Unified.TimeContinuation.continue_spectrum, Unified.Monodromy.rigidity, Unified.Monodromy.positive_arc, Unified.Monodromy.positive_points, Unified.Monodromy.simultaneous_relations, Unified.Monodromy.period_relation, Unified.BranchModel.log_chart, Unified.Monodromy.branchPoly_constant, Unified.Monodromy.lift_convex, Unified.Monodromy.first_return, Unified.Monodromy.Repeats.holomorphic, Unified.Monodromy.algebraic_pole, Unified.Monodromy.order_zero, Unified.Monodromy.puncture_limit, Unified.Monodromy.infinite_center, Unified.Monodromy.sphere, Unified.IntegralSpace.integral_span, Unified.IntegralSpace.twice, Unified.IntegralSpace.log_difference, Unified.Monodromy.strict_pairing]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.EntropyOrbit.accumulating]
+route Unified.Paper.T29   includes #[Unified.EntropyOrbit.family, Unified.EntropyOrbit.uncountable]   excludes #[Unified.Phases.monodromy_rigidity]
+route Unified.Paper.T30   includes #[Unified.Monodromy.unique_path, Unified.Monodromy.FollowsLog.germs, Unified.Monodromy.FollowsLog.unique, Unified.Monodromy.path_lift, Unified.BranchModel.neighborhood]   excludes #[Unified.Monodromy.order_zero]
+route Unified.Paper.T31   includes #[Unified.Monodromy.period_relation, Unified.Monodromy.on_chain, Unified.Monodromy.order_zero, Unified.Monodromy.branchPoly_constant]   excludes #[Unified.ProductParameter.rigidity, Unified.Germs.rigidity]
+route Unified.Paper.T32   includes #[Unified.ProductParameter.rigidity, Unified.ProductParameter.constant_product, Unified.ProductParameter.obstruction, Unified.LogPeriods.loop, Unified.LogPeriods.finite_heights, Unified.ProductParameter.fisher]   excludes #[Unified.Monodromy.order_zero, Unified.LogObstruction.no_primitive]
+route Unified.Phases.loop_rigidity   includes #[Unified.Phases.expansion, Unified.Phases.reaches, Unified.ProductParameter.rigidity, Unified.LogPeriods.loop, Unified.TimeContinuation.via_criterion]   excludes #[Unified.Monodromy.rigidity, Unified.Germs.rigidity]
+route Unified.Paper.T33   includes #[Unified.EntropyOrbit.uncountable, Unified.SpectralChart.select, Unified.Germs.rigidity, Unified.Germs.real_fisher, Unified.AlgebraicModes.fisher, Unified.LogRows.eliminate, Unified.Directions.primitive, Unified.Directions.commutes, Unified.LogObstruction.no_primitive, Unified.BranchNorm.descent, Unified.AtInfinity.rat_log]   excludes #[Unified.Monodromy.order_zero, Unified.LogPeriods.loop, Unified.Splitting.analytic_splitting]
+route Unified.Paper.T34   includes #[Unified.Splitting.analytic_splitting, Unified.Splitting.split_samples, Unified.Splitting.remove_pole, Unified.Splitting.Frame.blocks, Unified.Splitting.Frame.commutes, Unified.Splitting.maximal, Unified.Splitting.even_order, Unified.SpectralChart.chart_inverse]   excludes #[Unified.Germs.rigidity, Unified.SpectralChart.select]
+route Unified.Paper.T35   includes #[Unified.EntropyOrbit.accumulating, Unified.EntropyOrbit.finite_on_compact, Unified.Splitting.analytic_splitting, Unified.Splitting.fixed_zeros, Unified.Splitting.log_obstruction, Unified.Splitting.log_term, Unified.Germs.rigidity, Unified.LogObstruction.no_primitive]   excludes #[Unified.SpectralChart.select, Unified.EntropyOrbit.uncountable, Unified.Monodromy.order_zero, Unified.LogPeriods.loop]
+route Unified.Paper.T36   includes #[Unified.Paper.T18, Unified.Orbit.periodic]   excludes #[Unified.EntropyOrbit.accumulating]
+route Unified.Paper.T37   includes #[Unified.Monodromy.returns_iff, Unified.Monodromy.constant_iff, Unified.Monodromy.annihilates_of_constant, Unified.Monodromy.local_product, Unified.Monodromy.spaces_exact, Unified.IntegralSpace.finite_basis]   excludes #[Unified.Monodromy.period_relation]
+route Unified.Paper.T38   includes #[Unified.Monodromy.positive_connected, Unified.Monodromy.endpoint_perp, Unified.Monodromy.Chain.relation, Unified.Monodromy.chain_of_joined, Unified.IntegralSpace.log_difference, Unified.Monodromy.on_chain, Unified.Monodromy.period_relation]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
+route Unified.Paper.T28_source   includes #[Unified.Paper.T28, Unified.Paper.full_trace_iff, Unified.Paper.drift_trace, Unified.hermitian_pair_real, Unified.Paper.velocity_hermitian, SymmetryOrderLaw.twirl_sum, Unified.Phases.monodromy_rigidity]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
+route Unified.Paper.T28_compact   includes #[Unified.Paper.T28, Unified.Paper.full_trace_iff, Unified.Paper.velocity_hermitian, Unified.compact_average, Unified.WeakAverage.matching, Unified.supported_of_moments, Unified.relative_uniform, Unified.relative_finite, SymmetryOrderLaw.twirl_sum, Unified.Phases.monodromy_rigidity]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 140   kernel declarations 2422   roots 583
+PASS   modules 242   kernel declarations 3235   roots 1033

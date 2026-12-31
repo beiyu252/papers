@@ -260,6 +260,88 @@ Unified.Paper.T26 {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (b : B
   (R : Unified.Snapshot ι → Unified.Snapshot ι → Prop) : Unified.Arcs.protects b R ↔ Unified.Arcs.components b R
 Unified.Paper.T27 (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] {B : Set Bool} (h : B.Nonempty) :
   (∃ R, Unified.Arcs.greatest B R) ↔ Fintype.card ι ≤ 2
+Unified.Paper.T28 {I : Type} [Fintype I] [DecidableEq I] {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I}
+  {A : ℝ → SymmetryOrderLaw.Mat I} [Nonempty I] (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t))
+  (ode : SymmetryOrderLaw.Follows M A) :
+  have E := ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v);
+  have S := SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left;
+  (E ↔ S) ∧
+    (S ↔ SymmetryOrderLaw.DriftFree A fun t => (hv t).left.left) ∧
+      (E → ∀ (u v : ℝ), Unified.predictionRead (A u) (hv u) = Unified.predictionRead (A v) (hv v))
+Unified.Paper.T29 {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {Γ : Unified.Paths I}
+  (hv : ∀ A ∈ Γ, ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : ∀ A ∈ Γ, ∃ L, SymmetryOrderLaw.Follows L A) :
+  (Unified.Conserved Γ Unified.entropyRead ↔ Unified.familyIso Γ) ∧
+    (Unified.Conserved Γ Unified.entropyRead → Unified.Conserved Γ Unified.predictionRead)
+Unified.Paper.T30 {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {l : I → ℂ} {γ : ↑unitInterval → ℂ}
+  (good : Unified.Monodromy.Good P) (cg : Continuous γ) (reg : ∀ (s : ↑unitInterval), Unified.Monodromy.Reg P (γ s))
+  (init : Unified.Monodromy.Root P (γ 0) l) :
+  ∃! F,
+    Unified.Monodromy.FollowsLog P γ l F ∧
+      ∀ (t : ↑unitInterval),
+        ∃ U L,
+          γ t ∈ U ∧
+            Unified.Monodromy.Disk P U ∧
+              (∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)) ∧
+                ∀ᶠ (s : ↑unitInterval) in nhds t, Unified.Monodromy.logs L (γ s) = F s
+Unified.Paper.T31 {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a c : ℂ} {b : I → ℂ} {L : I → ℂ → ℂ}
+  (o : Unified.Monodromy.Origin P a b) (el : Unified.Monodromy.Element P a b L)
+  (ec : ∀ᶠ (z : ℂ) in nhds a, Unified.LogPeriods.entropy L z = c) :
+  (∀ (n : I → ℤ), Unified.Monodromy.Returns P a b n → ∀ᶠ (z : ℂ) in nhds a, Unified.LogPeriods.moment n L z = 0) ∧
+    ∀ (k : I → ℤ),
+      Unified.Monodromy.Annihilates P a b k →
+        ∀ (z : ℂ) (l : I → ℂ),
+          Unified.Monodromy.Chain P a b z l →
+            Unified.Monodromy.monomialValue k (Unified.Monodromy.vals b) =
+              Unified.Monodromy.monomialValue k (Unified.Monodromy.vals l)
+Unified.Paper.T32 {I : Type} [Fintype I] {a : ℝ} {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : I), 0 < f i a) {z : Unified.Germs.G a}
+  (alg : ∀ (i : I), IsAlgebraic (↥ℂ⟮z⟯) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), f i t = f i a
+Unified.Paper.T33 {I : Type} [Fintype I] [DecidableEq I] {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I}
+  {A : ℝ → SymmetryOrderLaw.Mat I} (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) :
+  (∀ (s : Set ℝ),
+      ¬s.Countable →
+        ∀ (c : ℝ),
+          (∀ t ∈ s, Unified.entropyRead (A t) (hv t) = c) →
+            SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) ∧
+    ((¬SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) →
+      ∀ (c : ℝ), {t | Unified.entropyRead (A t) (hv t) = c}.Countable)
+Unified.Paper.T34 {I : Type} [Fintype I] {p : ℝ → I → ℝ} (m : Unified.SpectralChart.MomentAnalytic p) (a : ℝ) :
+  ∃ f, (∀ (i : I), AnalyticAt ℝ (f i) a) ∧ ∀ᶠ (t : ℝ) in nhds a, ∀ (y : ℝ), {i | f i t = y}.card = {i | p t i = y}.card
+Unified.Paper.T35 {I : Type} [Fintype I] [DecidableEq I] {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I}
+  {A : ℝ → SymmetryOrderLaw.Mat I} (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) :
+  (∀ (a c : ℝ),
+      (∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.entropyRead (A t) (hv t) = c) →
+        SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) ∧
+    ((¬SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) →
+      ∀ (c : ℝ) (K : Set ℝ), IsCompact K → {t | t ∈ K ∧ Unified.entropyRead (A t) (hv t) = c}.Finite)
+Unified.Paper.T36 :
+  SymmetryOrderLaw.Follows Unified.Orbit.generator Unified.Orbit.osc ∧
+    (¬SymmetryOrderLaw.SpectrallyConstant Unified.Orbit.osc fun t => (Unified.Orbit.osc_state t).left.left) ∧
+      ¬BddAbove
+          {t |
+            Unified.entropyRead (Unified.Orbit.osc t) (Unified.Orbit.osc_state t) =
+              Unified.entropyRead (Unified.Orbit.osc 0) (Unified.Orbit.osc_state 0)}
+Unified.Paper.T37 {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ} {L : I → ℂ → ℂ}
+  (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L) :
+  have S := Unified.Monodromy.periodsOf P a b;
+  have W := Unified.IntegralSpace.space S;
+  (∀ (n : I → ℤ), n ∈ S ↔ JoinedIn (Unified.Monodromy.totalSpace P) (a, b) (a, Unified.Monodromy.translate n b)) ∧
+    (∀ (k : I → ℤ),
+        Unified.Monodromy.ConstantProduct k L a ↔ Unified.IntegralSpace.vector k ∈ Unified.IntegralSpace.perp W) ∧
+      Unified.IntegralSpace.perp W = Unified.IntegralSpace.space (Unified.Monodromy.exponentsOf L a) ∧
+        ∃ B,
+          B.Finite ∧
+            B ⊆ Unified.IntegralSpace.vector '' Unified.Monodromy.exponentsOf L a ∧
+              LinearIndependent ℝ Subtype.val ∧ Submodule.span ℝ B = Unified.IntegralSpace.perp W
+Unified.Paper.T38 {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a c : ℂ} {b : I → ℂ} {L : I → ℂ → ℂ}
+  (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (he : ∀ᶠ (t : ℂ) in nhds a, Unified.LogPeriods.entropy L t = c) {z w : ℂ} {l m : I → ℂ}
+  (p : JoinedIn (Unified.Monodromy.totalSpace P) (a, b) (z, l))
+  (q : JoinedIn (Unified.Monodromy.totalSpace P) (a, b) (w, m)) {x y : I → ℝ} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (rx : ∀ (i : I), Unified.Monodromy.vals l i = ↑(x i))
+  (ry : ∀ (i : I), Unified.Monodromy.vals m i = ↑(y i)) (i : I) : x i = y i
 def Unified.readPrior : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
 fun ν f => ∫ (t : ℝ) in Set.Ioo 0 1, f t / t ∂ν
 def Unified.information : {ι : Type} →
@@ -3293,3 +3375,1817 @@ Unified.Cuts.plotted_weights :
   Unified.Cuts.adjacent (Unified.Cuts.gainAtom (1 / 3)) 0 (1 / 9) (1 / 2) = 9 / 10 ∧
     Unified.Cuts.adjacent (Unified.Cuts.gainAtom (1 / 3)) (1 / 9) (1 / 2) (7 / 9) = 9 / 25 ∧
       9 / 10 * (1 / 9) = 1 / 10 ∧ 9 / 25 * (5 / 18) = 1 / 10
+def Unified.AtInfinity.Proper : {F : Type} →
+  [inst : Field F] → (E : Type) → [inst_1 : Field E] → [Algebra E F] → F → F → F → Prop :=
+fun {F} [Field F] E [Field E] [Algebra E F] h v a =>
+  ∃ p q, p.degree < q.degree ∧ (Polynomial.aeval h) p * v = a * (Polynomial.aeval h) q
+def Unified.DiffField.Stable : {E K : Type} →
+  [inst : Field E] → [inst_1 : Field K] → [inst_2 : Algebra E K] → Derivation ℤ K K → IntermediateField E K → Prop :=
+fun {E K} [Field E] [Field K] [Algebra E K] D A => ∀ x ∈ A, D x ∈ A
+def Unified.DiffField.restrictD : {E K : Type} →
+  [inst : Field E] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra E K] →
+        (D : Derivation ℤ K K) → (A : IntermediateField E K) → Unified.DiffField.Stable D A → Derivation ℤ ↥A ↥A :=
+fun {E K} [Field E] [Field K] [Algebra E K] D A hs =>
+  let d :=
+    { toFun := fun a => ⟨D ↑a, Unified.DiffField.restrictD._proof_1 D A hs a⟩,
+      map_zero' := Unified.DiffField.restrictD._proof_3 D A hs,
+      map_add' := Unified.DiffField.restrictD._proof_5 D A hs };
+  Derivation.mk' d.toIntLinearMap (Unified.DiffField.restrictD._proof_8 D A hs)
+def Unified.RationalDirection.Jet : {K : Type} →
+  [inst : Field K] → (E : Type) → [inst_1 : Field E] → [Algebra E K] → K → K → K → Prop :=
+fun {K} [Field K] E [Field E] [Algebra E K] x a u =>
+  ∃ p q,
+    (Polynomial.aeval x) q ≠ 0 ∧
+      (Polynomial.aeval x) p = a * (Polynomial.aeval x) q ∧
+        (Polynomial.aeval x) (Polynomial.derivative p) =
+          u * (Polynomial.aeval x) q + a * (Polynomial.aeval x) (Polynomial.derivative q)
+def Unified.Directions.Constants : {K : Type} →
+  [inst : Field K] → (C : Type) → [inst_1 : Field C] → [Algebra C K] → Derivation ℤ K K → Prop :=
+fun {K} [Field K] C [Field C] [Algebra C K] D =>
+  (∀ (c : C), D ((algebraMap C K) c) = 0) ∧ ∀ (z : K), D z = 0 → ∃ a, (algebraMap C K) a = z
+def Unified.Directions.Mode : {K : Type} →
+  [inst : Field K] → (C : Type) → [inst_1 : Field C] → [Algebra C K] → Derivation ℤ K K → K → Prop :=
+fun {K} [Field K] C [Field C] [Algebra C K] D x => ∃ w, D x = (algebraMap C K) w * x
+def Unified.LogRows.Rel : {K F : Type} →
+  [inst : Field K] → [inst_1 : Field F] → [Algebra K F] → {ι : Type} → [Fintype ι] → (ι → F) → (ι → K) → Prop :=
+fun {K F} [Field K] [Field F] [Algebra K F] {ι} [Fintype ι] l a =>
+  ∃ u, (algebraMap K F) u = ∑ i, (algebraMap K F) (a i) * l i
+@[reducible] def Unified.Germs.Raw : ℝ → Type :=
+fun a => (nhdsWithin a (Set.Ioi a)).Germ ℂ
+def Unified.Germs.Fraction : (a : ℝ) → Unified.Germs.Raw a → Prop :=
+fun a g => ∃ p q, AnalyticAt ℝ p a ∧ AnalyticAt ℝ q a ∧ (∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), q t ≠ 0) ∧ g = ↑(p / q)
+def Unified.Germs.fractions : (a : ℝ) → Subring (Unified.Germs.Raw a) :=
+fun a =>
+  { carrier := {g | Unified.Germs.Fraction a g}, mul_mem' := fun {a_1 b} => Unified.Germs.times,
+    one_mem' := Unified.Germs.fractions._proof_1 a, add_mem' := fun {a_1 b} => Unified.Germs.plus,
+    zero_mem' := Unified.Germs.fractions._proof_2 a, neg_mem' := fun {x} => Unified.Germs.minus }
+@[reducible] def Unified.Germs.G : ℝ → Type :=
+fun a => ↥(Unified.Germs.fractions a)
+def Unified.Germs.analytic : {a : ℝ} → {f : ℝ → ℂ} → AnalyticAt ℝ f a → Unified.Germs.G a :=
+fun {a} {f} h => ⟨↑f, Unified.Germs.regular h⟩
+def Unified.Germs.constant : (a : ℝ) → ℂ →+* Unified.Germs.G a :=
+fun a =>
+  { toFun := fun c => Unified.Germs.analytic (Unified.Germs.constant._proof_1 a c),
+    map_one' := Unified.Germs.constant._proof_3 a, map_mul' := Unified.Germs.constant._proof_5 a,
+    map_zero' := Unified.Germs.constant._proof_7 a, map_add' := Unified.Germs.constant._proof_9 a }
+def Unified.Germs.Rep : {a : ℝ} → Unified.Germs.G a → (ℝ → ℂ) → Prop :=
+fun {a} x f => ↑x = ↑f
+def Unified.Germs.Rate : {a : ℝ} → Unified.Germs.G a → Unified.Germs.G a → Prop :=
+fun {a} x u =>
+  ∃ f g, Unified.Germs.Rep x f ∧ Unified.Germs.Rep u g ∧ ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), HasDerivAt f (g t) t
+def Unified.Germs.time : (a : ℝ) → Derivation ℤ (Unified.Germs.G a) (Unified.Germs.G a) :=
+fun a =>
+  let d :=
+    { toFun := fun x => (Unified.Germs.rate_exists x).choose, map_zero' := Unified.Germs.time._proof_2 a,
+      map_add' := Unified.Germs.time._proof_4 a };
+  Derivation.mk' d.toIntLinearMap (Unified.Germs.time._proof_6 a)
+def Unified.Germs.realGerm : {a : ℝ} → {f : ℝ → ℝ} → AnalyticAt ℝ f a → Unified.Germs.G a :=
+fun {a} {f} hf => Unified.Germs.analytic (Unified.Germs.complex_analytic hf)
+def Unified.BoundedChain.Bounded : (ℝ → ℂ) → Prop :=
+fun f => ∃ B, ∀ (t : ℝ), ‖f t‖ ≤ B
+def Unified.Observations.observe : {V : Type} →
+  [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → (ℝ → V) → (V →ₗ[ℝ] ℂ) →ₗ[ℂ] ℝ → ℂ :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] ρ =>
+  { toFun := fun b t => b (ρ t), map_add' := Unified.Observations.observe._proof_2 ρ,
+    map_smul' := Unified.Observations.observe._proof_3 ρ }
+@[reducible] def Unified.Observations.Space : {V : Type} →
+  [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → (ℝ → V) → Submodule ℂ (ℝ → ℂ) :=
+fun {V} [NormedAddCommGroup V] [NormedSpace ℝ V] ρ => LinearMap.range (Unified.Observations.observe ρ)
+def Unified.Recurring.pattern : {I : Type} → (I → ℝ) → Set I × Set (I × I) :=
+fun {I} x => ({i | x i = 0}, {z | x z.1 = x z.2})
+def Unified.SpectralChart.correction : Polynomial ℝ → ℝ → ℝ → ℝ :=
+fun p r t => Polynomial.eval t p - Polynomial.eval r (Polynomial.derivative p) * t
+def Unified.SpectralChart.chart : {I : Type} → [Fintype I] → (I → ℝ) → (I → Polynomial ℝ) → (I → ℝ) → I → ℝ :=
+fun {I} [Fintype I] x P y i => y i + ∑ j, Unified.SpectralChart.correction (P i) (x j) (y j)
+def Unified.SpectralChart.MomentAnalytic : {I : Type} → [Fintype I] → (ℝ → I → ℝ) → Prop :=
+fun {I} [Fintype I] p => ∀ (a : ℝ) (n : ℕ), AnalyticAt ℝ (fun t => ∑ i, p t i ^ n) a
+def Unified.SpectralChart.positivePart : ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun a f => if f a = 0 then fun x => 1 else f
+def Unified.SpectralChart.PositiveCriterion : {a : ℝ} →
+  (I : Type) → [Fintype I] → IntermediateField ℂ (Unified.Germs.G a) → Prop :=
+fun {a} I [Fintype I] B =>
+  ∀ (g : I → ℝ → ℝ) (hg : ∀ (i : I), AnalyticAt ℝ (g i) a),
+    (∀ (i : I), 0 < g i a) →
+      (∀ (i : I), IsAlgebraic (↥B) (Unified.Germs.realGerm (hg i))) →
+        ∀ (c : ℝ),
+          (∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, g i t * Real.log (g i t) = c) →
+            ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), g i t = g i a
+def Unified.ClearBranches.Certificate : {A : Type} → [inst : CommRing A] → Polynomial A → Prop :=
+fun {A} [CommRing A] p => p.coeff 0 ≠ 0 ∧ ∃ r s d, d ≠ 0 ∧ r * p + s * Polynomial.derivative p = Polynomial.C d
+@[reducible] def Unified.BranchModel.Curve : Type :=
+Polynomial (Polynomial ℂ)
+def Unified.BranchModel.fiber : Unified.BranchModel.Curve → ℂ → Polynomial ℂ :=
+fun p z => Polynomial.map (Polynomial.evalRingHom z) p
+def Unified.BranchModel.atPoint : Unified.BranchModel.Curve → ℂ → ℂ → ℂ :=
+fun p z w => Polynomial.eval w (Unified.BranchModel.fiber p z)
+def Unified.BranchModel.Regular : Unified.BranchModel.Curve → ℂ → Prop :=
+fun p z =>
+  (Unified.BranchModel.fiber p z).natDegree = Polynomial.natDegree p ∧
+    Polynomial.eval 0 (Unified.BranchModel.fiber p z) ≠ 0 ∧ (Unified.BranchModel.fiber p z).Separable
+def Unified.BranchModel.rootsAt : Unified.BranchModel.Curve → ℂ → Finset ℂ :=
+fun p z => (Unified.BranchModel.fiber p z).roots.toFinset
+def Unified.BranchModel.system : Unified.BranchModel.Curve → ℂ × ℂ → ℂ × ℂ :=
+fun p q => (q.1, Unified.BranchModel.atPoint p q.1 (Complex.exp q.2))
+def Unified.BranchModel.Extends : Unified.BranchModel.Curve → Set ℂ → Prop :=
+fun p U =>
+  ∀ z ∈ U,
+    Unified.BranchModel.Regular p z →
+      ∀ (L : ℂ),
+        Unified.BranchModel.atPoint p z (Complex.exp L) = 0 →
+          ∃ g, AnalyticOnNhd ℂ g U ∧ g z = L ∧ ∀ u ∈ U, Unified.BranchModel.atPoint p u (Complex.exp (g u)) = 0
+def Unified.LogPeriods.period : ℂ :=
+2 * ↑Real.pi * Complex.I
+def Unified.LogPeriods.height : {I : Type} → [Fintype I] → (I → ℤ) → (I → ℂ → ℂ) → ℂ → ℂ :=
+fun {I} [Fintype I] k L z => ∑ i, ↑(k i) * L i z
+def Unified.LogPeriods.moment : {I : Type} → [Fintype I] → (I → ℤ) → (I → ℂ → ℂ) → ℂ → ℂ :=
+fun {I} [Fintype I] n L z => ∑ i, ↑(n i) * Complex.exp (L i z)
+def Unified.LogPeriods.entropy : {I : Type} → [Fintype I] → (I → ℂ → ℂ) → ℂ → ℂ :=
+fun {I} [Fintype I] L z => ∑ i, Complex.exp (L i z) * L i z
+structure Unified.LogPeriods.Sheet {I : Type} [Fintype I] (P : I → Unified.BranchModel.Curve) (k : I → ℤ) (c z : ℂ)
+  (L : I → ℂ → ℂ) : Prop
+number of parameters: 7
+fields:
+  Unified.LogPeriods.Sheet.hol : ∀ (i : I), AnalyticAt ℂ (L i) z
+  Unified.LogPeriods.Sheet.roots : ∀ (i : I),
+      ∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint (P i) u (Complex.exp (L i u)) = 0
+  Unified.LogPeriods.Sheet.conserved : ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.entropy L u = c
+  Unified.LogPeriods.Sheet.product : ∀ᶠ (u : ℂ) in nhds z, Complex.exp (Unified.LogPeriods.height k L u) = u
+  Unified.LogPeriods.Sheet.relations : ∀ (n : I → ℤ),
+      (∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.moment n L u = 0) → ∑ i, k i * n i = 0
+constructor:
+  Unified.LogPeriods.Sheet.mk {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+    {L : I → ℂ → ℂ} (hol : ∀ (i : I), AnalyticAt ℂ (L i) z)
+    (roots : ∀ (i : I), ∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint (P i) u (Complex.exp (L i u)) = 0)
+    (conserved : ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.entropy L u = c)
+    (product : ∀ᶠ (u : ℂ) in nhds z, Complex.exp (Unified.LogPeriods.height k L u) = u)
+    (relations : ∀ (n : I → ℤ), (∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.moment n L u = 0) → ∑ i, k i * n i = 0) :
+    Unified.LogPeriods.Sheet P k c z L
+def Unified.LogPeriods.Lift : {I : Type} → [Fintype I] → (I → Unified.BranchModel.Curve) → (I → ℤ) → ℂ → ℂ → ℂ → Prop :=
+fun {I} [Fintype I] P k c z v => ∃ L, Unified.LogPeriods.Sheet P k c z L ∧ Unified.LogPeriods.height k L z = v
+def Unified.LogPeriods.RegularCircle : {I : Type} → (I → Unified.BranchModel.Curve) → ℝ → Prop :=
+fun {I} P r => ∀ (w : ℂ), ‖w‖ = r → ∀ (i : I), Unified.BranchModel.Regular (P i) w
+def Unified.ProductParameter.coord : {I : Type} → [Fintype I] → (I → ℝ → ℝ) → (I → ℤ) → ℝ → ℝ :=
+fun {I} [Fintype I] f k t => ∏ i, f i t ^ k i
+def Unified.ProductParameter.Perp : {I : Type} →
+  [Fintype I] → {V : Type} → [AddCommGroup V] → (I → V) → (I → ℤ) → Prop :=
+fun {I} [Fintype I] {V} [AddCommGroup V] x k => ∀ (n : I → ℤ), ∑ i, n i • x i = 0 → ∑ i, k i * n i = 0
+def Unified.Phases.Primitive : (ℝ → ℂ) → Prop :=
+fun f => ∃ g, Unified.BoundedChain.Bounded g ∧ ∀ (t : ℝ), HasDerivAt g (f t) t
+def Unified.Phases.angle : ℝ → ℂ :=
+fun t => Complex.exp (↑t * Complex.I)
+def Unified.Phases.wave : ℝ → ℝ → ℝ → ℝ → ℂ :=
+fun p q t s => Unified.Phases.angle (p * t + q * s)
+def Unified.Phases.harmonic : {J : Type} → [Fintype J] → (J → ℝ) → (J → ℤ) → (J → ℤ) → ℝ → ℝ → ℂ :=
+fun {J} [Fintype J] ω k n => Unified.Phases.wave (∑ i, n i • ω i) (∑ i, n i • ↑(k i))
+def Unified.Phases.poly : {J : Type} → [Fintype J] → (J → ℝ) → (J → ℤ) → Submodule ℂ (ℝ → ℝ → ℂ) :=
+fun {J} [Fintype J] ω k => Submodule.span ℂ (Set.range (Unified.Phases.harmonic ω k))
+def Unified.Phases.orbit : {J : Type} → (J → ℝ) → ℝ → J → ℂ :=
+fun {J} ω t i => Unified.Phases.angle (ω i * t)
+def Unified.Phases.direction : {J : Type} → (J → ℤ) → ℝ → J → ℂ :=
+fun {J} k s => Unified.Phases.orbit (fun i => ↑(k i)) s
+def Unified.Phases.joint : {J : Type} → (J → ℝ) → Set (J → ℂ) :=
+fun {J} ω => closure (Set.range (Unified.Phases.orbit ω))
+def Unified.Phases.peak : {J : Type} → [Fintype J] → (J → ℂ) → ℝ :=
+fun {J} [Fintype J] x => 1 + ∑ j, (1 + (x j).re)
+def Unified.Phases.evaluate : {I J : Type} →
+  [Fintype J] → (J → SymmetryOrderLaw.Mat I) → (J → ℂ) → SymmetryOrderLaw.Mat I :=
+fun {I J} [Fintype J] B z => ∑ j, z j • B j
+def Unified.Phases.natural : {I : Type} → [inst : Fintype I] → [DecidableEq I] → Unified.Snapshot I → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] X => ∑ i, Unified.levelsOf X i * Real.log (Unified.levelsOf X i)
+structure Unified.Monodromy.LogSection (p : Unified.BranchModel.Curve) (Z : ℂ → ℂ) (U : Set ℂ) (L : ℂ → ℂ) : Prop
+number of parameters: 4
+fields:
+  Unified.Monodromy.LogSection.hol : AnalyticOnNhd ℂ L U
+  Unified.Monodromy.LogSection.root : ∀ s ∈ U, Unified.BranchModel.atPoint p (Z s) (Complex.exp (L s)) = 0
+constructor:
+  Unified.Monodromy.LogSection.mk {p : Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U : Set ℂ} {L : ℂ → ℂ}
+    (hol : AnalyticOnNhd ℂ L U) (root : ∀ s ∈ U, Unified.BranchModel.atPoint p (Z s) (Complex.exp (L s)) = 0) :
+    Unified.Monodromy.LogSection p Z U L
+def Unified.Monodromy.LocalLift : Unified.BranchModel.Curve → (ℂ → ℂ) → Set ℂ → Prop :=
+fun p Z U =>
+  ∀ s ∈ U,
+    ∀ (b : ℂ),
+      Unified.BranchModel.atPoint p (Z s) (Complex.exp b) = 0 → ∃ L, Unified.Monodromy.LogSection p Z U L ∧ L s = b
+def Unified.Monodromy.Tube : Unified.BranchModel.Curve → (ℂ → ℂ) → Set ℂ → ℂ → ℂ → ℂ → Prop :=
+fun p Z U a b x => ∃ V L, IsOpen V ∧ Convex ℝ V ∧ V ⊆ U ∧ a ∈ V ∧ x ∈ V ∧ Unified.Monodromy.LogSection p Z V L ∧ L a = b
+def Unified.Monodromy.Reg : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → Prop :=
+fun {I} P z => ∀ (i : I), Unified.BranchModel.Regular (P i) z
+def Unified.Monodromy.Root : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → Prop :=
+fun {I} P z l => ∀ (i : I), Unified.BranchModel.atPoint (P i) z (Complex.exp (l i)) = 0
+def Unified.Monodromy.logs : {I : Type} → (I → ℂ → ℂ) → ℂ → I → ℂ :=
+fun {I} L s i => L i s
+def Unified.Monodromy.vals : {I : Type} → (I → ℂ) → I → ℂ :=
+fun {I} b i => Complex.exp (b i)
+def Unified.Monodromy.translate : {I : Type} → (I → ℤ) → (I → ℂ) → I → ℂ :=
+fun {I} n b i => b i + ↑(n i) * Unified.LogPeriods.period
+inductive Unified.Monodromy.Chain : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → ℂ → (I → ℂ) → Prop
+number of parameters: 2
+constructors:
+Unified.Monodromy.Chain.refl : ∀ {I : Type} {P : I → Unified.BranchModel.Curve} (z : ℂ) (l : I → ℂ),
+  Unified.Monodromy.Chain P z l z l
+Unified.Monodromy.Chain.chart : ∀ {I : Type} {P : I → Unified.BranchModel.Curve} {U : Set ℂ} {z w : ℂ},
+  IsOpen U →
+    IsPreconnected U →
+      z ∈ U →
+        w ∈ U →
+          (∀ u ∈ U, Unified.Monodromy.Reg P u) →
+            ∀ (L : I → ℂ → ℂ),
+              (∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)) →
+                Unified.Monodromy.Chain P z (Unified.Monodromy.logs L z) w (Unified.Monodromy.logs L w)
+Unified.Monodromy.Chain.trans : ∀ {I : Type} {P : I → Unified.BranchModel.Curve} {z u w : ℂ} {b l m : I → ℂ},
+  Unified.Monodromy.Chain P z b u l → Unified.Monodromy.Chain P u l w m → Unified.Monodromy.Chain P z b w m
+def Unified.Monodromy.Returns : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → (I → ℤ) → Prop :=
+fun {I} P z l n => Unified.Monodromy.Chain P z l z (Unified.Monodromy.translate n l)
+def Unified.Monodromy.Annihilates : {I : Type} →
+  [Fintype I] → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → (I → ℤ) → Prop :=
+fun {I} [Fintype I] P z l k => ∀ (n : I → ℤ), Unified.Monodromy.Returns P z l n → ∑ i, k i * n i = 0
+structure Unified.Monodromy.Element {I : Type} (P : I → Unified.BranchModel.Curve) (z : ℂ) (l : I → ℂ) (L : I → ℂ → ℂ) :
+  Prop
+number of parameters: 5
+fields:
+  Unified.Monodromy.Element.hol : ∀ (i : I), AnalyticAt ℂ (L i) z
+  Unified.Monodromy.Element.source : Unified.Monodromy.logs L z = l
+  Unified.Monodromy.Element.roots : ∀ (i : I),
+      ∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint (P i) u (Complex.exp (L i u)) = 0
+constructor:
+  Unified.Monodromy.Element.mk {I : Type} {P : I → Unified.BranchModel.Curve} {z : ℂ} {l : I → ℂ} {L : I → ℂ → ℂ}
+    (hol : ∀ (i : I), AnalyticAt ℂ (L i) z) (source : Unified.Monodromy.logs L z = l)
+    (roots : ∀ (i : I), ∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint (P i) u (Complex.exp (L i u)) = 0) :
+    Unified.Monodromy.Element P z l L
+def Unified.Monodromy.Entropic : {I : Type} → [Fintype I] → (I → Unified.BranchModel.Curve) → ℂ → ℂ → (I → ℂ) → Prop :=
+fun {I} [Fintype I] P c z l =>
+  ∃ L, Unified.Monodromy.Element P z l L ∧ ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.entropy L u = c
+def Unified.Monodromy.Good : {I : Type} → (I → Unified.BranchModel.Curve) → Prop :=
+fun {I} P => ∀ᶠ (z : ℂ) in Filter.cofinite, Unified.Monodromy.Reg P z
+structure Unified.Monodromy.Disk {I : Type} (P : I → Unified.BranchModel.Curve) (U : Set ℂ) : Prop
+number of parameters: 3
+fields:
+  Unified.Monodromy.Disk.op : IsOpen U
+  Unified.Monodromy.Disk.conn : IsPreconnected U
+  Unified.Monodromy.Disk.reg : ∀ z ∈ U, Unified.Monodromy.Reg P z
+  Unified.Monodromy.Disk.ext : ∀ (i : I), Unified.BranchModel.Extends (P i) U
+constructor:
+  Unified.Monodromy.Disk.mk {I : Type} {P : I → Unified.BranchModel.Curve} {U : Set ℂ} (op : IsOpen U)
+    (conn : IsPreconnected U) (reg : ∀ z ∈ U, Unified.Monodromy.Reg P z)
+    (ext : ∀ (i : I), Unified.BranchModel.Extends (P i) U) : Unified.Monodromy.Disk P U
+def Unified.Monodromy.accessible : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → ℂ → Set (I → ℂ) :=
+fun {I} P a b z => {w | ∃ l, Unified.Monodromy.Chain P a b z l ∧ Unified.Monodromy.vals l = w}
+def Unified.Monodromy.tuples : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → ℂ → Finset (I → ℂ) :=
+fun {I} P a b z => if h : (Unified.Monodromy.accessible P a b z).Finite then h.toFinset else ∅
+structure Unified.Monodromy.Origin {I : Type} (P : I → Unified.BranchModel.Curve) (a : ℂ) (b : I → ℂ) : Prop
+number of parameters: 4
+fields:
+  Unified.Monodromy.Origin.good : Unified.Monodromy.Good P
+  Unified.Monodromy.Origin.reg : Unified.Monodromy.Reg P a
+  Unified.Monodromy.Origin.root : Unified.Monodromy.Root P a b
+constructor:
+  Unified.Monodromy.Origin.mk {I : Type} {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+    (good : Unified.Monodromy.Good P) (reg : Unified.Monodromy.Reg P a) (root : Unified.Monodromy.Root P a b) :
+    Unified.Monodromy.Origin P a b
+structure Unified.Monodromy.Region {I : Type} (P : I → Unified.BranchModel.Curve) (Z : ℂ → ℂ) (U : Set ℂ) : Prop
+number of parameters: 4
+fields:
+  Unified.Monodromy.Region.op : IsOpen U
+  Unified.Monodromy.Region.cv : Convex ℝ U
+  Unified.Monodromy.Region.hol : AnalyticOnNhd ℂ Z U
+  Unified.Monodromy.Region.reg : ∀ s ∈ U, Unified.Monodromy.Reg P (Z s)
+constructor:
+  Unified.Monodromy.Region.mk {I : Type} {P : I → Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U : Set ℂ} (op : IsOpen U)
+    (cv : Convex ℝ U) (hol : AnalyticOnNhd ℂ Z U) (reg : ∀ s ∈ U, Unified.Monodromy.Reg P (Z s)) :
+    Unified.Monodromy.Region P Z U
+@[reducible] def Unified.Monodromy.Labels : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → ℂ → Type :=
+fun {I} P a b z => { x // x ∈ Unified.Monodromy.tuples P a b z }
+structure Unified.Monodromy.Frame {I : Type} (P : I → Unified.BranchModel.Curve) (a : ℂ) (b : I → ℂ) (Z : ℂ → ℂ)
+  (U : Set ℂ) (s : ℂ) (L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ) : Prop
+number of parameters: 8
+fields:
+  Unified.Monodromy.Frame.sec : ∀ (j : Unified.Monodromy.Labels P a b (Z s)) (i : I),
+      Unified.Monodromy.LogSection (P i) Z U (L j i)
+  Unified.Monodromy.Frame.initial : ∀ (j : Unified.Monodromy.Labels P a b (Z s)),
+      Unified.Monodromy.Chain P a b (Z s) (Unified.Monodromy.logs (L j) s)
+  Unified.Monodromy.Frame.value : ∀ (j : Unified.Monodromy.Labels P a b (Z s)),
+      Unified.Monodromy.vals (Unified.Monodromy.logs (L j) s) = ↑j
+constructor:
+  Unified.Monodromy.Frame.mk {I : Type} {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ} {Z : ℂ → ℂ} {U : Set ℂ}
+    {s : ℂ} {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ}
+    (sec : ∀ (j : Unified.Monodromy.Labels P a b (Z s)) (i : I), Unified.Monodromy.LogSection (P i) Z U (L j i))
+    (initial :
+      ∀ (j : Unified.Monodromy.Labels P a b (Z s)),
+        Unified.Monodromy.Chain P a b (Z s) (Unified.Monodromy.logs (L j) s))
+    (value :
+      ∀ (j : Unified.Monodromy.Labels P a b (Z s)), Unified.Monodromy.vals (Unified.Monodromy.logs (L j) s) = ↑j) :
+    Unified.Monodromy.Frame P a b Z U s L
+def Unified.Monodromy.Frame.atLabel : {I : Type} →
+  [Fintype I] →
+    {P : I → Unified.BranchModel.Curve} →
+      {a s t : ℂ} →
+        {b : I → ℂ} →
+          {Z : ℂ → ℂ} →
+            {U : Set ℂ} →
+              {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ} →
+                Unified.Monodromy.Frame P a b Z U s L →
+                  Unified.Monodromy.Region P Z U →
+                    Unified.Monodromy.Origin P a b →
+                      s ∈ U → t ∈ U → Unified.Monodromy.Labels P a b (Z s) → Unified.Monodromy.Labels P a b (Z t) :=
+fun {I} [Fintype I] {P} {a s t} {b} {Z} {U} {L} f r o hs ht j =>
+  ⟨Unified.Monodromy.vals (Unified.Monodromy.logs (L j) t), Unified.Monodromy.Frame.atLabel._proof_1 f r o hs ht j⟩
+def Unified.Monodromy.monomialValue : {I : Type} → [Fintype I] → (I → ℤ) → (I → ℂ) → ℂ :=
+fun {I} [Fintype I] k w => ∏ i, w i ^ k i
+def Unified.Monodromy.branchPoly : {I : Type} →
+  [Fintype I] → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → (I → ℤ) → ℂ → Polynomial ℂ :=
+fun {I} [Fintype I] P a b k z => ∏ j, (Polynomial.X - Polynomial.C (Unified.Monodromy.monomialValue k ↑j))
+def Unified.Monodromy.atValue : {I : Type} →
+  [Fintype I] → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → (I → ℤ) → ℂ → ℂ → ℂ :=
+fun {I} [Fintype I] P a b k v z => Polynomial.eval v (Unified.Monodromy.branchPoly P a b k z)
+def Unified.Monodromy.half : ℝ → Set ℂ :=
+fun r => {s | s.re < r}
+def Unified.Monodromy.Repeats : ℝ → ℕ → (ℂ → ℂ) → Prop :=
+fun r q f => ∀ s ∈ Unified.Monodromy.half r, f (s + ↑q * Unified.LogPeriods.period) = f s
+def Unified.Monodromy.descend : ℕ → (ℂ → ℂ) → ℂ → ℂ :=
+fun q F v => F (↑q * Complex.log v)
+def Unified.Monodromy.pickRoot : ℕ → ℂ → ℂ :=
+fun q z => Complex.exp (Complex.log z / ↑q)
+def Unified.Phases.arc : {I J : Type} →
+  [Fintype J] → (J → SymmetryOrderLaw.Mat I) → (J → ℂ) → (J → ℤ) → ℝ → SymmetryOrderLaw.Mat I :=
+fun {I J} [Fintype J] B z k s => Unified.Phases.evaluate B (z * Unified.Phases.direction k s)
+def Unified.Phases.CircleCriterion : (I : Type) → [Fintype I] → Prop :=
+fun I [Fintype I] =>
+  ∀ (a : ℝ), Unified.SpectralChart.PositiveCriterion I ℂ⟮Unified.Germs.analytic (Unified.Phases.angle_analytic a)⟯
+def Unified.Phases.observable : {I J : Type} →
+  [Fintype I] → [DecidableEq I] → [Fintype J] → (J → SymmetryOrderLaw.Mat I) → ℕ → (J → ℂ) → ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] B n z =>
+  (SymmetryOrderLaw.realTrace I) (Unified.Phases.evaluate B z ^ n)
+def Unified.Monodromy.totalSpace : {I : Type} → (I → Unified.BranchModel.Curve) → Set (ℂ × (I → ℂ)) :=
+fun {I} P => {x | Unified.Monodromy.Reg P x.1 ∧ Unified.Monodromy.Root P x.1 x.2}
+def Unified.Monodromy.LiftTo : {I : Type} → (I → Unified.BranchModel.Curve) → (ℝ → ℂ) → (I → ℂ) → ℝ → Prop :=
+fun {I} P γ l t => ∃ F, F 0 = l ∧ ContinuousOn F (Set.Icc 0 t) ∧ ∀ s ∈ Set.Icc 0 t, Unified.Monodromy.Root P (γ s) (F s)
+structure Unified.Monodromy.FollowsLog {I : Type} (P : I → Unified.BranchModel.Curve) (γ : ↑unitInterval → ℂ)
+  (l : I → ℂ) (F : ↑unitInterval → I → ℂ) : Prop
+number of parameters: 5
+fields:
+  Unified.Monodromy.FollowsLog.initial : F 0 = l
+  Unified.Monodromy.FollowsLog.cont : Continuous F
+  Unified.Monodromy.FollowsLog.root : ∀ (s : ↑unitInterval), Unified.Monodromy.Root P (γ s) (F s)
+constructor:
+  Unified.Monodromy.FollowsLog.mk {I : Type} {P : I → Unified.BranchModel.Curve} {γ : ↑unitInterval → ℂ} {l : I → ℂ}
+    {F : ↑unitInterval → I → ℂ} (initial : F 0 = l) (cont : Continuous F)
+    (root : ∀ (s : ↑unitInterval), Unified.Monodromy.Root P (γ s) (F s)) : Unified.Monodromy.FollowsLog P γ l F
+@[reducible] def Unified.Splitting.Tuple : Type → Type :=
+fun I => ℝ → I → ℝ
+inductive Unified.Splitting.Expr : {I : Type} → Unified.Splitting.Tuple I → ℝ → Unified.Splitting.Tuple I → Prop
+number of parameters: 3
+constructors:
+Unified.Splitting.Expr.const : ∀ {I : Type} {p : Unified.Splitting.Tuple I} {a : ℝ} {c : ℝ → ℝ},
+  MeromorphicAt c a → Unified.Splitting.Expr p a fun t x => c t
+Unified.Splitting.Expr.add : ∀ {I : Type} {p : Unified.Splitting.Tuple I} {a : ℝ} {q r : Unified.Splitting.Tuple I},
+  Unified.Splitting.Expr p a q → Unified.Splitting.Expr p a r → Unified.Splitting.Expr p a fun t i => q t i + r t i
+Unified.Splitting.Expr.scale : ∀ {I : Type} {p : Unified.Splitting.Tuple I} {a : ℝ} {c : ℝ → ℝ}
+  {q : Unified.Splitting.Tuple I},
+  MeromorphicAt c a → Unified.Splitting.Expr p a q → Unified.Splitting.Expr p a fun t i => c t * q t i
+Unified.Splitting.Expr.step : ∀ {I : Type} {p : Unified.Splitting.Tuple I} {a : ℝ} {q : Unified.Splitting.Tuple I},
+  Unified.Splitting.Expr p a q → Unified.Splitting.Expr p a fun t i => p t i * q t i
+def Unified.Splitting.pair : {I : Type} → [Fintype I] → Unified.Splitting.Tuple I → Unified.Splitting.Tuple I → ℝ → ℝ :=
+fun {I} [Fintype I] q r t => ∑ i, q t i * r t i
+def Unified.Splitting.Normal : {I : Type} → [Fintype I] → Unified.Splitting.Tuple I → ℝ → Prop :=
+fun {I} [Fintype I] q a => ∃ L, 0 < L ∧ Filter.Tendsto (Unified.Splitting.pair q q) (nhdsWithin a {a}ᶜ) (nhds L)
+structure Unified.Splitting.Frame {I : Type} [Fintype I] (p : Unified.Splitting.Tuple I) (a : ℝ)
+  (s : Finset (Unified.Splitting.Tuple I)) : Prop
+number of parameters: 5
+fields:
+  Unified.Splitting.Frame.expr : ∀ q ∈ s, Unified.Splitting.Expr p a q
+  Unified.Splitting.Frame.normal : ∀ q ∈ s, Unified.Splitting.Normal q a
+  Unified.Splitting.Frame.orth : ∀ q ∈ s,
+      ∀ r ∈ s, q ≠ r → ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Splitting.pair q r t = 0
+constructor:
+  Unified.Splitting.Frame.mk {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I} {a : ℝ}
+    {s : Finset (Unified.Splitting.Tuple I)} (expr : ∀ q ∈ s, Unified.Splitting.Expr p a q)
+    (normal : ∀ q ∈ s, Unified.Splitting.Normal q a)
+    (orth : ∀ q ∈ s, ∀ r ∈ s, q ≠ r → ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Splitting.pair q r t = 0) :
+    Unified.Splitting.Frame p a s
+def Unified.Splitting.Complete : {I : Type} →
+  [Fintype I] → ℝ → Unified.Splitting.Tuple I → Finset (Unified.Splitting.Tuple I) → Prop :=
+fun {I} [Fintype I] a p s =>
+  ∀ (q : Unified.Splitting.Tuple I),
+    Unified.Splitting.Expr p a q →
+      (∀ v ∈ s, ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Splitting.pair q v t = 0) →
+        ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, q t = 0
+def Unified.Splitting.project : {I : Type} →
+  [Fintype I] → Finset (Unified.Splitting.Tuple I) → Unified.Splitting.Tuple I → ℝ → I → ℝ :=
+fun {I} [Fintype I] s q t i => ∑ v ∈ s, Unified.Splitting.pair q v t / Unified.Splitting.pair v v t * v t i
+def Unified.Splitting.kernel : {I : Type} → [Fintype I] → Finset (Unified.Splitting.Tuple I) → ℝ → I → I → ℝ :=
+fun {I} [Fintype I] s t i j => ∑ v ∈ s, v t i * v t j / Unified.Splitting.pair v v t
+def Unified.Splitting.weighted : {I : Type} →
+  [Fintype I] → Unified.Splitting.Tuple I → Unified.Splitting.Tuple I → Unified.Splitting.Tuple I → ℝ → ℝ :=
+fun {I} [Fintype I] p v w t => Unified.Splitting.pair (fun t k => p t k * v t k) w t
+def Unified.Splitting.mass : {I : Type} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] y => ∑ i, y i * y i
+def Unified.Splitting.Branches : {I : Type} → Unified.Splitting.Tuple I → Ultrafilter ℝ → ℝ → Prop :=
+fun {I} q u a => ∃ f, (∀ (i : I), AnalyticAt ℝ (f i) a) ∧ ∀ᶠ (t : ℝ) in ↑u, ∀ (i : I), f i t = q t i
+def Unified.Monodromy.ConstantProduct : {I : Type} → [Fintype I] → (I → ℤ) → (I → ℂ → ℂ) → ℂ → Prop :=
+fun {I} [Fintype I] k L a =>
+  ∀ᶠ (z : ℂ) in nhds a,
+    Unified.Monodromy.monomialValue k (Unified.Monodromy.vals (Unified.Monodromy.logs L z)) =
+      Unified.Monodromy.monomialValue k (Unified.Monodromy.vals (Unified.Monodromy.logs L a))
+def Unified.Monodromy.FixedHeight : {I : Type} →
+  [Fintype I] → (I → Unified.BranchModel.Curve) → (I → ℤ) → ℂ → ℂ → (I → ℂ) → Prop :=
+fun {I} [Fintype I] P k c z l =>
+  ∃ L, Unified.Monodromy.Element P z l L ∧ ∀ᶠ (t : ℂ) in nhds z, Unified.LogPeriods.height k L t = c
+def Unified.IntegralSpace.vector : {I : Type} → (I → ℤ) → I → ℝ :=
+fun {I} k i => ↑(k i)
+def Unified.IntegralSpace.space : {I : Type} → Set (I → ℤ) → Submodule ℝ (I → ℝ) :=
+fun {I} S => Submodule.span ℝ (Unified.IntegralSpace.vector '' S)
+def Unified.IntegralSpace.perp : {I : Type} → [Fintype I] → Submodule ℝ (I → ℝ) → Submodule ℝ (I → ℝ) :=
+fun {I} [inst : Fintype I] W =>
+  { carrier := {x | ∀ y ∈ W, ∑ i, x i * y i = 0}, add_mem' := @Unified.IntegralSpace.perp._proof_1 I inst W,
+    zero_mem' := Unified.IntegralSpace.perp._proof_2 W, smul_mem' := Unified.IntegralSpace.perp._proof_3 W }
+def Unified.IntegralSpace.orthogonal : {I : Type} → [Fintype I] → Set (I → ℤ) → Set (I → ℤ) :=
+fun {I} [Fintype I] S => {k | ∀ n ∈ S, ∑ i, k i * n i = 0}
+def Unified.Monodromy.periodsOf : {I : Type} → (I → Unified.BranchModel.Curve) → ℂ → (I → ℂ) → Set (I → ℤ) :=
+fun {I} P a b => {n | Unified.Monodromy.Returns P a b n}
+def Unified.Monodromy.exponentsOf : {I : Type} → [Fintype I] → (I → ℂ → ℂ) → ℂ → Set (I → ℤ) :=
+fun {I} [Fintype I] L a => {k | Unified.Monodromy.ConstantProduct k L a}
+def Unified.Monodromy.RelationAt : {I : Type} →
+  [Fintype I] → (I → Unified.BranchModel.Curve) → (I → ℤ) → ℂ → (I → ℂ) → Prop :=
+fun {I} [Fintype I] P n z l =>
+  ∃ F, Unified.Monodromy.Element P z l F ∧ ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.moment n F u = 0
+Unified.BranchNorm.sum_branches {F L : Type} [Field F] [Field L] [CharZero F] [Algebra F L] [Differential F]
+  [Differential L] [DifferentialAlgebra F L] [FiniteDimensional F L] [IsGalois F L] (y : L) :
+  (algebraMap F L) (Differential.logDeriv ((Algebra.norm F) y)) = ∑ σ, σ (Differential.logDeriv y)
+Unified.BranchNorm.galois_descent {F L : Type} [Field F] [Field L] [CharZero F] [Algebra F L] [Differential F]
+  [Differential L] [DifferentialAlgebra F L] [FiniteDimensional F L] {ι : Type} [Fintype ι] [IsGalois F L] (a : F)
+  (c : ι → F) (y : ι → L) (he : (algebraMap F L) a = ∑ i, (algebraMap F L) (c i) * Differential.logDeriv (y i)) :
+  ↑(Fintype.card (L ≃ₐ[F] L)) * a = ∑ i, c i * Differential.logDeriv ((Algebra.norm F) (y i))
+Unified.BranchNorm.descent {F L : Type} [Field F] [Field L] [CharZero F] [Algebra F L] [Differential F] [Differential L]
+  [DifferentialAlgebra F L] [FiniteDimensional F L] {ι : Type} [Fintype ι] (a : F) (c : ι → F) (y : ι → L)
+  (he : (algebraMap F L) a = ∑ i, (algebraMap F L) (c i) * Differential.logDeriv (y i)) :
+  ∃ n u, n ≠ 0 ∧ ↑n * a = ∑ i, c i * Differential.logDeriv (u i)
+Unified.AtInfinity.zero {F : Type} [Field F] (E : Type) [Field E] [Algebra E F] (h v : F) :
+  Unified.AtInfinity.Proper E h v 0
+Unified.AtInfinity.add {E F : Type} [Field E] [Field F] [Algebra E F] {h v a b : F}
+  (ha : Unified.AtInfinity.Proper E h v a) (hb : Unified.AtInfinity.Proper E h v b) :
+  Unified.AtInfinity.Proper E h v (a + b)
+Unified.AtInfinity.scale {E F : Type} [Field E] [Field F] [Algebra E F] {h v a : F} (c : E)
+  (ha : Unified.AtInfinity.Proper E h v a) : Unified.AtInfinity.Proper E h v ((algebraMap E F) c * a)
+Unified.AtInfinity.sub {E F : Type} [Field E] [Field F] [Algebra E F] {h v a b : F}
+  (ha : Unified.AtInfinity.Proper E h v a) (hb : Unified.AtInfinity.Proper E h v b) :
+  Unified.AtInfinity.Proper E h v (a - b)
+Unified.AtInfinity.sum_terms {E F : Type} [Field E] [Field F] [Algebra E F] {h v : F} {ι : Type} (s : Finset ι)
+  (c : ι → E) (f : ι → F) (ha : ∀ (i : ι), Unified.AtInfinity.Proper E h v (f i)) :
+  Unified.AtInfinity.Proper E h v (∑ i ∈ s, (algebraMap E F) (c i) * f i)
+Unified.AtInfinity.excludes_constant {E F : Type} [Field E] [Field F] [Algebra E F] {h v : F} (ht : Transcendental E h)
+  (hv : v ≠ 0) (c : E) (hc : c ≠ 0) : ¬Unified.AtInfinity.Proper E h v ((algebraMap E F) c * v)
+Unified.AtInfinity.eval_chain {E F : Type} [Field E] [Field F] [Algebra E F] (D : Derivation ℤ F F)
+  (hd : ∀ (c : E), D ((algebraMap E F) c) = 0) (h : F) (p : Polynomial E) :
+  D ((Polynomial.aeval h) p) = (Polynomial.aeval h) (Polynomial.derivative p) * D h
+Unified.AtInfinity.poly_log {E F : Type} [Field E] [Field F] [Algebra E F] {h : F} (D : Derivation ℤ F F)
+  (hd : ∀ (c : E), D ((algebraMap E F) c) = 0) (ht : Transcendental E h) (p : Polynomial E) :
+  Unified.AtInfinity.Proper E h (D h) (D ((Polynomial.aeval h) p) / (Polynomial.aeval h) p)
+Unified.AtInfinity.rat_log {E F : Type} [Field E] [Field F] [Algebra E F] {h : F} (D : Derivation ℤ F F)
+  (hd : ∀ (c : E), D ((algebraMap E F) c) = 0) (ht : Transcendental E h) {f : F} (hf : f ∈ E⟮h⟯) :
+  Unified.AtInfinity.Proper E h (D h) (D f / f)
+Unified.DiffField.stable_generated {E K : Type} [Field E] [Field K] [Algebra E K] (D : Derivation ℤ K K) {S : Set K}
+  (hc : ∀ (c : E), D ((algebraMap E K) c) = 0) (h : ∀ x ∈ S, D x ∈ IntermediateField.adjoin E S) :
+  Unified.DiffField.Stable D (IntermediateField.adjoin E S)
+Unified.DiffField.kills_generated {E K : Type} [Field E] [Field K] [Algebra E K] (D : Derivation ℤ K K) {S : Set K}
+  (hc : ∀ (c : E), D ((algebraMap E K) c) = 0) (h : ∀ x ∈ S, D x = 0) (x : K) :
+  x ∈ IntermediateField.adjoin E S → D x = 0
+Unified.DiffField.restrict_apply {E K : Type} [Field E] [Field K] [Algebra E K] (D : Derivation ℤ K K)
+  (A : IntermediateField E K) (hs : Unified.DiffField.Stable D A) (x : ↥A) :
+  ↑((Unified.DiffField.restrictD D A hs) x) = D ↑x
+Unified.DiffField.simple_root {E K : Type} [Field E] [Field K] [Algebra E K] [CharZero E] {x : K}
+  (ha : IsAlgebraic E x) : (Polynomial.aeval x) (Polynomial.derivative (minpoly E x)) ≠ 0
+Unified.DiffField.kills_algebraic {E K : Type} [Field E] [Field K] [Algebra E K] [CharZero E] (D : Derivation ℤ K K)
+  (hc : ∀ (c : E), D ((algebraMap E K) c) = 0) {x : K} (ha : IsAlgebraic E x) : D x = 0
+Unified.DiffField.algebraic_rate {E K : Type} [Field E] [Field K] [Algebra E K] [CharZero E] (D : Derivation ℤ K K)
+  (A : IntermediateField E K) (hs : Unified.DiffField.Stable D A) {x : K} (ha : IsAlgebraic (↥A) x) : D x ∈ (↥A)⟮x⟯
+Unified.LogObstruction.normalized {E K : Type} [Field E] [Field K] [Algebra E K] [CharZero E] {ι : Type} [Fintype ι]
+  (D : Derivation ℤ K K) (h : K) (hd : ∀ (c : E), D ((algebraMap E K) c) = 0) (ht : Transcendental E h)
+  [FiniteDimensional (↥E⟮h⟯) K] (hh : D h = 1) (c : ι → E) (y : ι → K)
+  (he : 1 = ∑ i, (algebraMap E K) (c i) * (D (y i) / y i)) : False
+Unified.LogObstruction.no_primitive {E K : Type} [Field E] [Field K] [Algebra E K] [CharZero E] {ι : Type} [Fintype ι]
+  (D : Derivation ℤ K K) (h : K) (hd : ∀ (c : E), D ((algebraMap E K) c) = 0) (ht : Transcendental E h)
+  [FiniteDimensional (↥E⟮h⟯) K] (c : ι → E) (y : ι → K) (he : D h = ∑ i, (algebraMap E K) (c i) * (D (y i) / y i)) :
+  D h = 0
+Unified.RationalDirection.jet_const {E K : Type} [Field E] [Field K] [Algebra E K] (x : K) (c : E) :
+  Unified.RationalDirection.Jet E x ((algebraMap E K) c) 0
+Unified.RationalDirection.jet_id {K : Type} [Field K] (E : Type) [Field E] [Algebra E K] (x : K) :
+  Unified.RationalDirection.Jet E x x 1
+Unified.RationalDirection.jet_exists {E K : Type} [Field E] [Field K] [Algebra E K] {x a : K} (ha : a ∈ E⟮x⟯) :
+  ∃ u, Unified.RationalDirection.Jet E x a u
+Unified.RationalDirection.unique {E K : Type} [Field E] [Field K] [Algebra E K] {x a u v : K} (ht : Transcendental E x)
+  (hu : Unified.RationalDirection.Jet E x a u) (hv : Unified.RationalDirection.Jet E x a v) : u = v
+Unified.RationalDirection.jet_add {E K : Type} [Field E] [Field K] [Algebra E K] {x a b u v : K}
+  (hu : Unified.RationalDirection.Jet E x a u) (hv : Unified.RationalDirection.Jet E x b v) :
+  Unified.RationalDirection.Jet E x (a + b) (u + v)
+Unified.RationalDirection.jet_mul {E K : Type} [Field E] [Field K] [Algebra E K] {x a b u v : K}
+  (hu : Unified.RationalDirection.Jet E x a u) (hv : Unified.RationalDirection.Jet E x b v) :
+  Unified.RationalDirection.Jet E x (a * b) (a * v + b * u)
+Unified.RationalDirection.derivative_exists {E K : Type} [Field E] [Field K] [Algebra E K] {x : K}
+  (ht : Transcendental E x) (hall : ∀ (a : K), a ∈ E⟮x⟯) : ∃ D, D x = 1 ∧ ∀ (c : E), D ((algebraMap E K) c) = 0
+Unified.RationalDirection.generator_direction {E K : Type} [Field E] [Field K] [Algebra E K] {x : K}
+  (ht : Transcendental E x) (hall : ∀ (a : K), a ∈ E⟮x⟯) : ∃ D, D x = x ∧ ∀ (c : E), D ((algebraMap E K) c) = 0
+Unified.RationalDirection.euler_exists {E K : Type} [Field E] [Field K] [Algebra E K] {x : K} [CharZero E]
+  (ht : Transcendental E x) [FiniteDimensional (↥E⟮x⟯) K] : ∃ δ, δ x = x ∧ ∀ (c : E), δ ((algebraMap E K) c) = 0
+Unified.DirectionBasis.exchange {E K : Type} [Field E] [Field K] [Algebra E K] {x h : K} (ht : Transcendental E h)
+  (ha : IsAlgebraic (↥E⟮x⟯) h) : IsAlgebraic (↥E⟮h⟯) x
+Unified.DirectionBasis.change_parameter {E K : Type} [Field E] [Field K] [Algebra E K] (x : K) {h : K}
+  (ht : Transcendental E h) [FiniteDimensional (↥E⟮x⟯) K] : FiniteDimensional (↥E⟮h⟯) K
+Unified.DirectionBasis.remove_one {K : Type} [Field K] (E : Type) [Field E] [Algebra E K] {s : Finset K} {x : K}
+  [DecidableEq K] (hx : x ∈ s) [FiniteDimensional (↥(IntermediateField.adjoin E ↑s)) K] :
+  FiniteDimensional (↥(↥(IntermediateField.adjoin E ↑(s.erase x)))⟮x⟯) K
+Unified.DirectionBasis.minimal {K : Type} [Field K] (E : Type) [Field E] [Algebra E K] (s : Finset K)
+  [FiniteDimensional (↥(IntermediateField.adjoin E ↑s)) K] [DecidableEq K] :
+  ∃ t ⊆ s,
+    FiniteDimensional (↥(IntermediateField.adjoin E ↑t)) K ∧
+      ∀ x ∈ t, Transcendental (↥(IntermediateField.adjoin E ↑(t.erase x))) x
+Unified.Directions.mixed {K : Type} [Field K] (D δ : Derivation ℤ K K) (comm : ∀ (z : K), D (δ z) = δ (D z)) (y : K) :
+  D (δ y / y) = δ (D y / y)
+Unified.Directions.discrepancy {C K : Type} [Field C] [Field K] [Algebra C K] {ι : Type} [Fintype ι]
+  (D δ : Derivation ℤ K K) (hc : Unified.Directions.Constants C D) (dc : ∀ (c : C), δ ((algebraMap C K) c) = 0)
+  (comm : ∀ (z : K), D (δ z) = δ (D z)) (h : K) (c : ι → C) (y : ι → K)
+  (he : D h = ∑ i, (algebraMap C K) (c i) * (D (y i) / y i)) :
+  ∃ a, δ h = (algebraMap C K) a + ∑ i, (algebraMap C K) (c i) * (δ (y i) / y i)
+Unified.Directions.commutes {C K : Type} [Field C] [Field K] [Algebra C K] [CharZero C] (D δ : Derivation ℤ K K)
+  {E : IntermediateField C K} (hs : Unified.DiffField.Stable D E) (de : ∀ (a : ↥E), δ ((algebraMap (↥E) K) a) = 0)
+  {x : K} [FiniteDimensional (↥(↥E)⟮x⟯) K] (dx : δ x = x) {w : C} (mx : D x = (algebraMap C K) w * x) (z : K) :
+  D (δ z) = δ (D z)
+Unified.Directions.vanishes {C K : Type} [Field C] [Field K] [Algebra C K] {ι : Type} [Fintype ι] [CharZero C]
+  (D : Derivation ℤ K K) (hc : Unified.Directions.Constants C D) {E : IntermediateField C K}
+  (hs : Unified.DiffField.Stable D E) {x : K} [FiniteDimensional (↥(↥E)⟮x⟯) K] (tx : Transcendental (↥E) x) {w : C}
+  (mx : D x = (algebraMap C K) w * x) (h : K) (c : ι → C) (y : ι → K)
+  (he : D h = ∑ i, (algebraMap C K) (c i) * (D (y i) / y i)) : ∃ δ, δ x = x ∧ (∀ a ∈ E, δ a = 0) ∧ δ h = 0
+Unified.Directions.sum_apply_D {K : Type} [Field K] {ι : Type} [Fintype ι] (v : ι → Derivation ℤ K K) (x : K) :
+  (∑ i, v i) x = ∑ i, (v i) x
+Unified.Directions.basis_vanish {C K : Type} [Field C] [Field K] [Algebra C K] {ι : Type} [Fintype ι] [CharZero C]
+  (D : Derivation ℤ K K) (hc : Unified.Directions.Constants C D) (s : Finset K)
+  [FiniteDimensional (↥(IntermediateField.adjoin C ↑s)) K] [DecidableEq K]
+  (mi : ∀ x ∈ s, Transcendental (↥(IntermediateField.adjoin C ↑(s.erase x))) x)
+  (ms : ∀ x ∈ s, Unified.Directions.Mode C D x) (h : K) (c : ι → C) (y : ι → K)
+  (he : D h = ∑ i, (algebraMap C K) (c i) * (D (y i) / y i)) : D h = 0
+Unified.Directions.primitive {C K : Type} [Field C] [Field K] [Algebra C K] {ι : Type} [Fintype ι] [CharZero C]
+  (D : Derivation ℤ K K) (hc : Unified.Directions.Constants C D) (s : Finset K)
+  [FiniteDimensional (↥(IntermediateField.adjoin C ↑s)) K] (ms : ∀ x ∈ s, Unified.Directions.Mode C D x) (h : K)
+  (c : ι → C) (y : ι → K) (he : D h = ∑ i, (algebraMap C K) (c i) * (D (y i) / y i)) : D h = 0
+Unified.LogRows.scale {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι] {a : ι → K} {l : ι → F}
+  (ha : Unified.LogRows.Rel l a) (b : K) : Unified.LogRows.Rel l (b • a)
+Unified.LogRows.sub {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι] {a b : ι → K} {l : ι → F}
+  (ha : Unified.LogRows.Rel l a) (hb : Unified.LogRows.Rel l b) : Unified.LogRows.Rel l (a - b)
+Unified.LogRows.eliminate {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι] (d : Derivation ℤ K K)
+  (l : ι → F) (q : ι → K) (stable : ∀ (a : ι → K), Unified.LogRows.Rel l a → Unified.LogRows.Rel l fun i => d (a i))
+  (base : ∀ (a : ι → K), Unified.LogRows.Rel l a → (∀ (i : ι), d (a i) = 0) → ∑ i, a i * q i = 0) (s : Finset ι)
+  (a : ι → K) (ha : Unified.LogRows.Rel l a) (hs : ∀ (i : ι), a i ≠ 0 → i ∈ s) : ∑ i, a i * q i = 0
+Unified.LogRows.differentiate {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι]
+  {d : Derivation ℤ K K} {D : Derivation ℤ F F} {l : ι → F} {q : ι → K}
+  (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) (dl : ∀ (i : ι), D (l i) = (algebraMap K F) (q i))
+  {u : K} {a : ι → K} (hu : (algebraMap K F) u = ∑ i, (algebraMap K F) (a i) * l i) :
+  (algebraMap K F) (d u - ∑ i, a i * q i) = ∑ i, (algebraMap K F) (d (a i)) * l i
+Unified.LogRows.closed {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι] {d : Derivation ℤ K K}
+  {D : Derivation ℤ F F} {l : ι → F} {q : ι → K} (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z))
+  (dl : ∀ (i : ι), D (l i) = (algebraMap K F) (q i)) (a : ι → K) (ha : Unified.LogRows.Rel l a) :
+  Unified.LogRows.Rel l fun i => d (a i)
+Unified.LogRows.annihilate {C K F : Type} [Field C] [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι]
+  {d : Derivation ℤ K K} {D : Derivation ℤ F F} {l : ι → F} [Algebra C K] [CharZero C]
+  (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) (hc : Unified.Directions.Constants C d)
+  (s : Finset K) [FiniteDimensional (↥(IntermediateField.adjoin C ↑s)) K] (ms : ∀ x ∈ s, Unified.Directions.Mode C d x)
+  (x : ι → K) (dl : ∀ (i : ι), D (l i) = (algebraMap K F) (d (x i) / x i)) (a : ι → K) (ha : Unified.LogRows.Rel l a) :
+  ∑ i, a i * (d (x i) / x i) = 0
+Unified.LogRows.fisher {C K F : Type} [Field C] [Field K] [Field F] [Algebra K F] {ι : Type} [Fintype ι]
+  {d : Derivation ℤ K K} {D : Derivation ℤ F F} {l : ι → F} [Algebra C K] [CharZero C]
+  (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) (hc : Unified.Directions.Constants C d)
+  (s : Finset K) [FiniteDimensional (↥(IntermediateField.adjoin C ↑s)) K] (ms : ∀ x ∈ s, Unified.Directions.Mode C d x)
+  (x : ι → K) (dl : ∀ (i : ι), D (l i) = (algebraMap K F) (d (x i) / x i)) (entropy : Unified.LogRows.Rel l x) :
+  ∑ i, d (x i) ^ 2 / x i = 0
+Unified.AlgebraicModes.finite_right {C : Type} [Field C] {K : Type} [Field K] [Algebra C K] {B : Type} [Field B]
+  [Algebra B K] [FiniteDimensional B K] (L : IntermediateField C K) (inc : ∀ (a : B), (algebraMap B K) a ∈ L) :
+  FiniteDimensional (↥L) K
+Unified.AlgebraicModes.lift_modes {C F : Type} [Field C] [Field F] [Algebra C F] {K : Type} [Field K] [Algebra C K]
+  [Algebra K F] [IsScalarTower C K F] (D : Derivation ℤ F F) {s : Finset F} {B : IntermediateField C F}
+  (hb : B = IntermediateField.adjoin C ↑s) (ms : ∀ x ∈ s, Unified.Directions.Mode C D x) [Algebra (↥B) K]
+  [IsScalarTower (↥B) K F] [FiniteDimensional (↥B) K] (d : Derivation ℤ K K)
+  (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) :
+  ∃ t, FiniteDimensional (↥(IntermediateField.adjoin C ↑t)) K ∧ ∀ z ∈ t, Unified.Directions.Mode C d z
+Unified.AlgebraicModes.stable_cover {C F : Type} [Field C] [Field F] [Algebra C F] [CharZero C] (D : Derivation ℤ F F)
+  {B : IntermediateField C F} (hs : Unified.DiffField.Stable D B) (K : IntermediateField (↥B) F)
+  [FiniteDimensional ↥B ↥K] : Unified.DiffField.Stable D K
+Unified.AlgebraicModes.cover_constants {C F : Type} [Field C] [Field F] [Algebra C F] {K : Type} [Field K] [Algebra C K]
+  [Algebra K F] [IsScalarTower C K F] (D : Derivation ℤ F F) (hc : Unified.Directions.Constants C D)
+  (d : Derivation ℤ K K) (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) :
+  Unified.Directions.Constants C d
+Unified.AlgebraicModes.in_cover {C F : Type} [Field C] [Field F] [Algebra C F] [CharZero C] {ι : Type} [Fintype ι]
+  {K : Type} [Field K] [Algebra C K] [Algebra K F] [IsScalarTower C K F] {s : Finset F} {B : IntermediateField C F}
+  (hb : B = IntermediateField.adjoin C ↑s) [Algebra (↥B) K] [IsScalarTower (↥B) K F] [FiniteDimensional (↥B) K]
+  (D : Derivation ℤ F F) (hc : Unified.Directions.Constants C D) (ms : ∀ z ∈ s, Unified.Directions.Mode C D z)
+  (d : Derivation ℤ K K) (comm : ∀ (z : K), D ((algebraMap K F) z) = (algebraMap K F) (d z)) (x l : ι → F) (u : ι → K)
+  (hu : ∀ (i : ι), x i = (algebraMap K F) (u i)) (dl : ∀ (i : ι), D (l i) = D (x i) / x i)
+  (hn : ∃ c, (algebraMap C F) c = ∑ i, x i * l i) : ∑ i, D (x i) ^ 2 / x i = 0
+Unified.AlgebraicModes.fisher {C F : Type} [Field C] [Field F] [Algebra C F] [CharZero C] {ι : Type} [Fintype ι]
+  (D : Derivation ℤ F F) (hc : Unified.Directions.Constants C D) (s : Finset F)
+  (ms : ∀ z ∈ s, Unified.Directions.Mode C D z) (x l : ι → F)
+  (hx : ∀ (i : ι), IsAlgebraic (↥(IntermediateField.adjoin C ↑s)) (x i)) (dl : ∀ (i : ι), D (l i) = D (x i) / x i)
+  (hn : ∃ c, (algebraMap C F) c = ∑ i, x i * l i) : ∑ i, D (x i) ^ 2 / x i = 0
+Unified.Germs.regular {a : ℝ} {f : ℝ → ℂ} (h : AnalyticAt ℝ f a) : Unified.Germs.Fraction a ↑f
+Unified.Germs.plus {a : ℝ} {x y : Unified.Germs.Raw a} (hx : Unified.Germs.Fraction a x)
+  (hy : Unified.Germs.Fraction a y) : Unified.Germs.Fraction a (x + y)
+Unified.Germs.times {a : ℝ} {x y : Unified.Germs.Raw a} (hx : Unified.Germs.Fraction a x)
+  (hy : Unified.Germs.Fraction a y) : Unified.Germs.Fraction a (x * y)
+Unified.Germs.minus {a : ℝ} {x : Unified.Germs.Raw a} (hx : Unified.Germs.Fraction a x) : Unified.Germs.Fraction a (-x)
+Unified.Germs.nonzero {a : ℝ} {x : Unified.Germs.Raw a} (hx : Unified.Germs.Fraction a x) (hn : x ≠ 0) :
+  Unified.Germs.Fraction a x⁻¹ ∧ x * x⁻¹ = 1
+Unified.Germs.inverse_mem {a : ℝ} (g : Unified.Germs.G a) : Unified.Germs.Fraction a (↑g)⁻¹
+Unified.Germs.analytic_rep {a : ℝ} {f : ℝ → ℂ} (h : AnalyticAt ℝ f a) : Unified.Germs.Rep (Unified.Germs.analytic h) f
+Unified.Germs.const_rep (a : ℝ) (c : ℂ) : Unified.Germs.Rep ((algebraMap ℂ (Unified.Germs.G a)) c) fun x => c
+Unified.Germs.zero_rep (a : ℝ) : Unified.Germs.Rep 0 fun x => 0
+Unified.Germs.one_rep (a : ℝ) : Unified.Germs.Rep 1 fun x => 1
+Unified.Germs.rep_iff {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) : x = y ↔ f =ᶠ[nhdsWithin a (Set.Ioi a)] g
+Unified.Germs.rep_congr {a : ℝ} {x : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (h : f =ᶠ[nhdsWithin a (Set.Ioi a)] g) : Unified.Germs.Rep x g
+Unified.Germs.add_rep {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) : Unified.Germs.Rep (x + y) fun t => f t + g t
+Unified.Germs.sub_rep {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) : Unified.Germs.Rep (x - y) fun t => f t - g t
+Unified.Germs.mul_rep {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) : Unified.Germs.Rep (x * y) fun t => f t * g t
+Unified.Germs.inv_rep {a : ℝ} {x : Unified.Germs.G a} {f : ℝ → ℂ} (hx : Unified.Germs.Rep x f) :
+  Unified.Germs.Rep x⁻¹ fun t => (f t)⁻¹
+Unified.Germs.div_rep {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) : Unified.Germs.Rep (x / y) fun t => f t / g t
+Unified.Germs.pow_rep {a : ℝ} {x : Unified.Germs.G a} {f : ℝ → ℂ} (hx : Unified.Germs.Rep x f) (n : ℕ) :
+  Unified.Germs.Rep (x ^ n) fun t => f t ^ n
+Unified.Germs.sum_rep {a : ℝ} {ι : Type} (s : Finset ι) (u : ι → Unified.Germs.G a) (v : ι → ℝ → ℂ)
+  (hu : ∀ (i : ι), Unified.Germs.Rep (u i) (v i)) : Unified.Germs.Rep (∑ i ∈ s, u i) fun t => ∑ i ∈ s, v i t
+Unified.Germs.prod_rep {a : ℝ} {ι : Type} (s : Finset ι) (u : ι → Unified.Germs.G a) (v : ι → ℝ → ℂ)
+  (hu : ∀ (i : ι), Unified.Germs.Rep (u i) (v i)) : Unified.Germs.Rep (∏ i ∈ s, u i) fun t => ∏ i ∈ s, v i t
+Unified.Germs.local_identity {a : ℝ} {f g : ℝ → ℂ} (hf : AnalyticAt ℝ f a) (hg : AnalyticAt ℝ g a)
+  (he : Unified.Germs.analytic hf = Unified.Germs.analytic hg) : f =ᶠ[nhds a] g
+Unified.Germs.local_eq {a : ℝ} {f g : ℝ → ℂ} (he : f =ᶠ[nhdsWithin a (Set.Ioi a)] g) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), f =ᶠ[nhds t] g
+Unified.Germs.rate_unique {a : ℝ} {x u v : Unified.Germs.G a} (hu : Unified.Germs.Rate x u)
+  (hv : Unified.Germs.Rate x v) : u = v
+Unified.Germs.rate_exists {a : ℝ} (x : Unified.Germs.G a) : ∃ u, Unified.Germs.Rate x u
+Unified.Germs.rate_const (a : ℝ) (c : ℂ) : Unified.Germs.Rate ((algebraMap ℂ (Unified.Germs.G a)) c) 0
+Unified.Germs.rate_add {a : ℝ} {x y u v : Unified.Germs.G a} (hu : Unified.Germs.Rate x u)
+  (hv : Unified.Germs.Rate y v) : Unified.Germs.Rate (x + y) (u + v)
+Unified.Germs.rate_mul {a : ℝ} {x y u v : Unified.Germs.G a} (hu : Unified.Germs.Rate x u)
+  (hv : Unified.Germs.Rate y v) : Unified.Germs.Rate (x * y) (x * v + y * u)
+Unified.Germs.time_rate {a : ℝ} (x : Unified.Germs.G a) : Unified.Germs.Rate x ((Unified.Germs.time a) x)
+Unified.Germs.time_eq {a : ℝ} {x y : Unified.Germs.G a} {f g : ℝ → ℂ} (hx : Unified.Germs.Rep x f)
+  (hy : Unified.Germs.Rep y g) (hd : ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), HasDerivAt f (g t) t) :
+  (Unified.Germs.time a) x = y
+Unified.Germs.deriv_rep {a : ℝ} {f : ℝ → ℂ} (h : AnalyticAt ℝ f a) :
+  Unified.Germs.Rep ((Unified.Germs.time a) (Unified.Germs.analytic h)) (deriv f)
+Unified.Germs.interval_constant {a : ℝ} {g : ℝ → ℂ} (hg : ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), HasDerivAt g 0 t) :
+  ∃ c, g =ᶠ[nhdsWithin a (Set.Ioi a)] fun x => c
+Unified.Germs.constants (a : ℝ) : Unified.Directions.Constants ℂ (Unified.Germs.time a)
+Unified.Germs.complex_analytic {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) : AnalyticAt ℝ (fun t => ↑(f t)) a
+Unified.Germs.log_analytic {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) (hn : f a ≠ 0) :
+  AnalyticAt ℝ (fun t => Real.log (f t)) a
+Unified.Germs.value {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) :
+  Unified.Germs.Rep (Unified.Germs.realGerm hf) fun t => ↑(f t)
+Unified.Germs.velocity {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) :
+  Unified.Germs.Rep ((Unified.Germs.time a) (Unified.Germs.realGerm hf)) fun t => ↑(deriv f t)
+Unified.Germs.log_rate {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) (hn : f a ≠ 0) :
+  (Unified.Germs.time a) (Unified.Germs.realGerm (Unified.Germs.log_analytic hf hn)) =
+    (Unified.Germs.time a) (Unified.Germs.realGerm hf) / Unified.Germs.realGerm hf
+Unified.Germs.constant_germ {a : ℝ} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a)
+  (hz : (Unified.Germs.time a) (Unified.Germs.realGerm hf) = 0) : f =ᶠ[nhds a] fun x => f a
+Unified.Germs.entropy_germ {a : ℝ} {ι : Type} [Fintype ι] {f : ι → ℝ → ℝ} (hf : ∀ (i : ι), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : ι), 0 < f i a) {c : ℝ} (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c) :
+  (algebraMap ℂ (Unified.Germs.G a)) ↑c =
+    ∑ i, Unified.Germs.realGerm (hf i) * Unified.Germs.realGerm (Unified.Germs.log_analytic (hf i) (LT.lt.ne' (hp i)))
+Unified.Germs.real_fisher {a : ℝ} {ι : Type} [Fintype ι] {f : ι → ℝ → ℝ} (hf : ∀ (i : ι), AnalyticAt ℝ (f i) a)
+  (hz : ∑ i, (Unified.Germs.time a) (Unified.Germs.realGerm (hf i)) ^ 2 / Unified.Germs.realGerm (hf i) = 0) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), ∑ i, deriv (f i) t ^ 2 / f i t = 0
+Unified.Germs.positive_rigidity {a : ℝ} {ι : Type} [Fintype ι] {f : ι → ℝ → ℝ} (hf : ∀ (i : ι), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : ι), 0 < f i a)
+  (hz : ∑ i, (Unified.Germs.time a) (Unified.Germs.realGerm (hf i)) ^ 2 / Unified.Germs.realGerm (hf i) = 0) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : ι), f i t = f i a
+Unified.Germs.rigidity {a : ℝ} {ι : Type} [Fintype ι] {f : ι → ℝ → ℝ} (hf : ∀ (i : ι), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : ι), 0 < f i a) (s : Finset (Unified.Germs.G a))
+  (ms : ∀ z ∈ s, Unified.Directions.Mode ℂ (Unified.Germs.time a) z)
+  (alg : ∀ (i : ι), IsAlgebraic (↥(IntermediateField.adjoin ℂ ↑s)) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : ι), f i t = f i a
+Unified.BoundedChain.zero_slope {f : ℝ → ℂ} {v : ℂ} (hf : Unified.BoundedChain.Bounded f)
+  (hd : ∀ (t : ℝ), HasDerivAt f v t) : v = 0
+Unified.BoundedChain.reflection {f g : ℝ → ℂ} {w : ℂ} (hf : Unified.BoundedChain.Bounded f)
+  (hg : Unified.BoundedChain.Bounded g) (df : ∀ (t : ℝ), HasDerivAt f (w * f t + g t) t)
+  (dg : ∀ (t : ℝ), HasDerivAt g (w * g t) t) : g = 0
+Unified.BoundedChain.no_chain {S : Submodule ℂ (ℝ → ℂ)} (T : Module.End ℂ ↥S)
+  (bd : ∀ (f : ↥S), Unified.BoundedChain.Bounded ↑f) (dt : ∀ (f : ↥S) (t : ℝ), HasDerivAt (↑f) (↑(T f) t) t) (w : ℂ)
+  (f : ↥S) (h : (T - w • 1) ((T - w • 1) f) = 0) : (T - w • 1) f = 0
+Unified.BoundedChain.kernel_stable {S : Submodule ℂ (ℝ → ℂ)} (A : Module.End ℂ ↥S)
+  (hs : ∀ (f : ↥S), A (A f) = 0 → A f = 0) (k : ℕ) (f : ↥S) (he : (A ^ k) f = 0) : A f = 0
+Unified.BoundedChain.finite_modes {S : Submodule ℂ (ℝ → ℂ)} [FiniteDimensional ℂ ↥S] (T : Module.End ℂ ↥S)
+  (bd : ∀ (f : ↥S), Unified.BoundedChain.Bounded ↑f) (dt : ∀ (f : ↥S) (t : ℝ), HasDerivAt (↑f) (↑(T f) t) t) :
+  ∃ m, (∀ f ∈ m, ∃ w, T f = w • f) ∧ Submodule.span ℂ ↑m = ⊤
+Unified.Observations.finite {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (ρ : ℝ → V) :
+  FiniteDimensional ℂ ↥(Unified.Observations.Space ρ)
+Unified.Observations.invariant {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {L : V →ₗ[ℝ] V} {ρ : ℝ → V} (ode : ∀ (t : ℝ), HasDerivAt ρ (L (ρ t)) t) (f : ↥(Unified.Observations.Space ρ)) :
+  ∃ g, ∀ (t : ℝ), HasDerivAt (↑f) (↑g t) t
+Unified.Observations.time_operator {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {L : V →ₗ[ℝ] V} {ρ : ℝ → V} (ode : ∀ (t : ℝ), HasDerivAt ρ (L (ρ t)) t) :
+  ∃ T, ∀ (f : ↥(Unified.Observations.Space ρ)) (t : ℝ), HasDerivAt (↑f) (↑(T f) t) t
+Unified.Observations.analytic_observation {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {ρ : ℝ → V} (hr : ∀ (t : ℝ), AnalyticAt ℝ ρ t) (f : ↥(Unified.Observations.Space ρ)) (t : ℝ) : AnalyticAt ℝ (↑f) t
+Unified.Observations.bounded {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {ρ : ℝ → V}
+  {K : Set V} (hk : IsCompact K) (hv : ∀ (t : ℝ), ρ t ∈ K) (f : ↥(Unified.Observations.Space ρ)) :
+  Unified.BoundedChain.Bounded ↑f
+Unified.Observations.orbit_analytic {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (ode : SymmetryOrderLaw.Follows M A) (t : ℝ) : AnalyticAt ℝ A t
+Unified.Observations.generated {S : Submodule ℂ (ℝ → ℂ)} [FiniteDimensional ℂ ↥S] (T : Module.End ℂ ↥S)
+  (bd : ∀ (f : ↥S), Unified.BoundedChain.Bounded ↑f) (dt : ∀ (f : ↥S) (t : ℝ), HasDerivAt (↑f) (↑(T f) t) t) (a : ℝ)
+  (an : ∀ (f : ↥S), AnalyticAt ℝ (↑f) a) :
+  ∃ s,
+    (∀ z ∈ s, Unified.Directions.Mode ℂ (Unified.Germs.time a) z) ∧
+      ∀ (f : ↥S), Unified.Germs.analytic (an f) ∈ IntermediateField.adjoin ℂ ↑s
+Unified.Observations.entry {I : Type} [Fintype I] {A : ℝ → SymmetryOrderLaw.Mat I} {a : ℝ} (ha : AnalyticAt ℝ A a)
+  (i j : I) : AnalyticAt ℝ (fun t => A t i j) a
+Unified.Observations.matrix_modes {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) (a : ℝ) :
+  ∃ s,
+    (∀ z ∈ s, Unified.Directions.Mode ℂ (Unified.Germs.time a) z) ∧
+      ∀ (i j : I),
+        Unified.Germs.analytic (Unified.Observations.entry (Unified.Observations.orbit_analytic ode a) i j) ∈
+          IntermediateField.adjoin ℂ ↑s
+Unified.Recurring.graph {α E L : Type} [TopologicalSpace E] [SecondCountableTopology E] [Finite L] (nt : ¬Countable α)
+  (t : α → ℝ) (inj : Function.Injective t) (p : α → E) (k : α → L) :
+  ∃ a,
+    ∀ (P : E → Prop),
+      (∀ᶠ (w : E) in nhds (p a), P w) → ∃ᶠ (u : ℝ) in nhdsWithin (t a) {t a}ᶜ, ∃ b, t b = u ∧ k b = k a ∧ P (p b)
+Unified.Recurring.recurring {I : Type} [Fintype I] {s : Set ℝ} (hs : ¬s.Countable) (p : ℝ → I → ℝ) :
+  ∃ a ∈ s,
+    ∀ (P : (I → ℝ) → Prop),
+      (∀ᶠ (w : I → ℝ) in nhds (p a), P w) →
+        ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ,
+          t ∈ s ∧ Unified.Recurring.pattern (p t) = Unified.Recurring.pattern (p a) ∧ P (p t)
+Unified.Recurring.same {I : Type} {x y : I → ℝ} (h : Unified.Recurring.pattern y = Unified.Recurring.pattern x)
+  {i j : I} (he : x j = x i) : y j = y i
+Unified.Recurring.same_zero {I : Type} {x y : I → ℝ} (h : Unified.Recurring.pattern y = Unified.Recurring.pattern x)
+  {i : I} (he : x i = 0) : y i = 0
+Unified.SpectralChart.antiderivative (p : Polynomial ℝ) : ∃ q, Polynomial.derivative q = p
+Unified.SpectralChart.polynomial_analytic (p : Polynomial ℝ) (a : ℝ) : AnalyticAt ℝ (fun t => Polynomial.eval t p) a
+Unified.SpectralChart.correction_zero (p : Polynomial ℝ) (r : ℝ) : HasDerivAt (Unified.SpectralChart.correction p r) 0 r
+Unified.SpectralChart.correction_regular (p : Polynomial ℝ) (r : ℝ) :
+  AnalyticAt ℝ (Unified.SpectralChart.correction p r) r
+Unified.SpectralChart.polynomials {I : Type} [Fintype I] (x : I → ℝ) :
+  ∃ P,
+    ∀ (y : I → ℝ),
+      Unified.Recurring.pattern y = Unified.Recurring.pattern x →
+        ∀ (i : I), ∑ j, Polynomial.eval (x j) (Polynomial.derivative (P i)) * y j = y i
+Unified.SpectralChart.regular {I : Type} [Fintype I] (x : I → ℝ) (P : I → Polynomial ℝ) :
+  ContDiffAt ℝ ⊤ (Unified.SpectralChart.chart x P) x
+Unified.SpectralChart.identity_jacobian {I : Type} [Fintype I] (x : I → ℝ) (P : I → Polynomial ℝ) :
+  HasFDerivAt (Unified.SpectralChart.chart x P) (↑(ContinuousLinearEquiv.refl ℝ (I → ℝ))) x
+Unified.SpectralChart.statistic {I : Type} [Fintype I] {p : ℝ → I → ℝ} (hp : Unified.SpectralChart.MomentAnalytic p)
+  (P : Polynomial ℝ) (a : ℝ) : AnalyticAt ℝ (fun t => ∑ j, Polynomial.eval (p t j) P) a
+Unified.SpectralChart.chart_inverse {I : Type} [Fintype I] (x : I → ℝ) (P : I → Polynomial ℝ) :
+  ∃ ψ,
+    AnalyticAt ℝ ψ (Unified.SpectralChart.chart x P x) ∧
+      ∀ᶠ (y : I → ℝ) in nhds x, ψ (Unified.SpectralChart.chart x P y) = y
+Unified.SpectralChart.select {I : Type} [Fintype I] {p : ℝ → I → ℝ} {s : Set ℝ} (hs : ¬s.Countable)
+  (hp : Unified.SpectralChart.MomentAnalytic p) :
+  ∃ a ∈ s,
+    ∃ f,
+      (∀ (i : I), AnalyticAt ℝ (f i) a) ∧
+        (∀ (i : I), f i a = p a i) ∧
+          ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ,
+            t ∈ s ∧ Unified.Recurring.pattern (p t) = Unified.Recurring.pattern (p a) ∧ ∀ (i : I), f i t = p t i
+Unified.DeterminantGerm.det_analytic {I : Type} [Fintype I] [DecidableEq I] {a : ℝ} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (h : ∀ (i j : I), AnalyticAt ℝ (fun t => A t i j) a) : AnalyticAt ℝ (fun t => Matrix.det (A t)) a
+Unified.DeterminantGerm.det_rep {I : Type} [Fintype I] [DecidableEq I] {a : ℝ} {M : Matrix I I (Unified.Germs.G a)}
+  {A : ℝ → SymmetryOrderLaw.Mat I} (h : ∀ (i j : I), Unified.Germs.Rep (M i j) fun t => A t i j) :
+  Unified.Germs.Rep M.det fun t => Matrix.det (A t)
+Unified.DeterminantGerm.root_det {I : Type} [Fintype I] [DecidableEq I] {A : SymmetryOrderLaw.Mat I}
+  (h : Matrix.IsHermitian A) (i : I) : ((Matrix.scalar I) ↑(h.eigenvalues i) - A).det = 0
+Unified.DeterminantGerm.continues {I : Type} [Fintype I] [DecidableEq I] {a : ℝ} {A : ℝ → SymmetryOrderLaw.Mat I}
+  {M : Matrix I I (Unified.Germs.G a)} {f : ℝ → ℂ} {u : Unified.Germs.G a}
+  (ha : ∀ (i j : I), AnalyticAt ℝ (fun t => A t i j) a) (hf : AnalyticAt ℝ f a)
+  (hm : ∀ (i j : I), Unified.Germs.Rep (M i j) fun t => A t i j) (hu : Unified.Germs.Rep u f)
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ((Matrix.scalar I) (f t) - A t).det = 0) : ((Matrix.scalar I) u - M).det = 0
+Unified.DeterminantGerm.algebraic {I : Type} [Fintype I] [DecidableEq I] {a : ℝ} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (ha : AnalyticAt ℝ A a) {f : ℝ → ℝ} (hf : AnalyticAt ℝ f a) (B : IntermediateField ℂ (Unified.Germs.G a))
+  (mem : ∀ (i j : I), Unified.Germs.analytic (Unified.Observations.entry ha i j) ∈ B)
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ((Matrix.scalar I) ↑(f t) - A t).det = 0) :
+  IsAlgebraic (↥B) (Unified.Germs.realGerm hf)
+Unified.SpectralChart.keep_positive {a : ℝ} {g : ℝ → ℝ} (h : AnalyticAt ℝ g a) :
+  AnalyticAt ℝ (Unified.SpectralChart.positivePart a g) a
+Unified.SpectralChart.keep_algebraic {a : ℝ} {g : ℝ → ℝ} (h : AnalyticAt ℝ g a)
+  (B : IntermediateField ℂ (Unified.Germs.G a)) (ha : IsAlgebraic (↥B) (Unified.Germs.realGerm h)) :
+  IsAlgebraic (↥B) (Unified.Germs.realGerm (Unified.SpectralChart.keep_positive h))
+Unified.SpectralChart.via_positive {a : ℝ} {I : Type} [Fintype I] {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : I), 0 ≤ f i a) (B : IntermediateField ℂ (Unified.Germs.G a))
+  (criterion : Unified.SpectralChart.PositiveCriterion I B)
+  (alg : ∀ (i : I), IsAlgebraic (↥B) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, (∀ (i : I), f i a = 0 → f i t = 0) ∧ ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), f i t = f i a
+Unified.SpectralChart.nonnegative_rigidity {a : ℝ} {I : Type} [Fintype I] {f : I → ℝ → ℝ}
+  (hf : ∀ (i : I), AnalyticAt ℝ (f i) a) (hp : ∀ (i : I), 0 ≤ f i a) (s : Finset (Unified.Germs.G a))
+  (ms : ∀ z ∈ s, Unified.Directions.Mode ℂ (Unified.Germs.time a) z)
+  (alg : ∀ (i : I), IsAlgebraic (↥(IntermediateField.adjoin ℂ ↑s)) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, (∀ (i : I), f i a = 0 → f i t = 0) ∧ ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), f i t = f i a
+Unified.TimeContinuation.moments {I : Type} [Fintype I] [DecidableEq I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hh : ∀ (t : ℝ), Matrix.IsHermitian (A t)) (ha : ∀ (t : ℝ), AnalyticAt ℝ A t) :
+  Unified.SpectralChart.MomentAnalytic fun t => (hh t).eigenvalues
+Unified.TimeContinuation.continue_spectrum {I : Type} [Fintype I] [DecidableEq I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hh : ∀ (t : ℝ), Matrix.IsHermitian (A t)) (ha : ∀ (t : ℝ), AnalyticAt ℝ A t) {a : ℝ}
+  (h : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∀ (i : I), (hh t).eigenvalues i = (hh a).eigenvalues i) :
+  SymmetryOrderLaw.SpectrallyConstant A hh
+Unified.TimeContinuation.via_criterion {I : Type} [Fintype I] [DecidableEq I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ha : ∀ (t : ℝ), AnalyticAt ℝ A t)
+  (fields :
+    ∀ (a : ℝ),
+      ∃ B,
+        Unified.SpectralChart.PositiveCriterion I B ∧
+          ∀ (i j : I), Unified.Germs.analytic (Unified.Observations.entry (ha a) i j) ∈ B)
+  {s : Set ℝ} (hs : ¬s.Countable) {c : ℝ}
+  (he : ∀ t ∈ s, ∑ i, (hv t).left.left.eigenvalues i * Real.log ((hv t).left.left.eigenvalues i) = c) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.TimeContinuation.natural_entropy {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {s : Set ℝ} (hs : ¬s.Countable)
+  {c : ℝ} (he : ∀ t ∈ s, ∑ i, (hv t).left.left.eigenvalues i * Real.log ((hv t).left.left.eigenvalues i) = c) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.EntropyOrbit.uncountable {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {s : Set ℝ} (hs : ¬s.Countable)
+  {c : ℝ} (he : ∀ t ∈ s, Unified.entropyRead (A t) (hv t) = c) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.EntropyOrbit.rigidity {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (he : ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.EntropyOrbit.fibers {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (hn : ¬SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) (c : ℝ) :
+  {t | Unified.entropyRead (A t) (hv t) = c}.Countable
+Unified.EntropyOrbit.equivalence {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) :
+  ((∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) ↔
+      SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) ∧
+    ((SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) ↔
+      SymmetryOrderLaw.DriftFree A fun t => (hv t).left.left)
+Unified.EntropyOrbit.family {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {Γ : Unified.Paths I}
+  (hv : ∀ A ∈ Γ, ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : ∀ A ∈ Γ, ∃ L, SymmetryOrderLaw.Follows L A) :
+  (Unified.Conserved Γ Unified.entropyRead ↔ Unified.familyIso Γ) ∧
+    (Unified.Conserved Γ Unified.entropyRead → Unified.Conserved Γ Unified.predictionRead)
+Unified.EntropyOrbit.prediction {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I} [Nonempty I]
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (he : ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) (u v : ℝ) :
+  Unified.predictionRead (A u) (hv u) = Unified.predictionRead (A v) (hv v)
+Unified.ClearBranches.clear_coefficients {B : Type} [Field B] (A : Type) [CommRing A] [IsDomain A] [Algebra A B]
+  [IsFractionRing A B] (p : Polynomial B) :
+  ∃ q b, b ≠ 0 ∧ Polynomial.map (algebraMap A B) q = Polynomial.C ((algebraMap A B) b) * p
+Unified.ClearBranches.bezout {A B : Type} [CommRing A] [IsDomain A] [Field B] [Algebra A B] [IsFractionRing A B]
+  {p : Polynomial A} {m : Polynomial B} {b : A} (nb : b ≠ 0) (hm : m.Separable) (hz : m.coeff 0 ≠ 0)
+  (eq : Polynomial.map (algebraMap A B) p = Polynomial.C ((algebraMap A B) b) * m) : Unified.ClearBranches.Certificate p
+Unified.ClearBranches.model {B F : Type} [Field B] [Field F] [Algebra B F] (A : Type) [CommRing A] [IsDomain A]
+  [Algebra A B] [IsFractionRing A B] [CharZero B] {x : F} (ha : IsAlgebraic B x) (hx : x ≠ 0) :
+  ∃ p, Unified.ClearBranches.Certificate p ∧ (Polynomial.aeval x) (Polynomial.map (algebraMap A B) p) = 0
+Unified.BranchModel.parameter_model {C F : Type} [Field C] [CharZero C] [Field F] [Algebra C F] {h x : F}
+  (ht : Transcendental C h) (ha : IsAlgebraic (↥C⟮h⟯) x) (hx : x ≠ 0) :
+  ∃ p, Unified.ClearBranches.Certificate p ∧ Polynomial.eval₂ (Polynomial.aeval h).toRingHom x p = 0
+Unified.BranchModel.atPoint_eval (p : Unified.BranchModel.Curve) (z w : ℂ) :
+  Unified.BranchModel.atPoint p z w = Polynomial.eval₂ (Polynomial.evalRingHom z) w p
+Unified.BranchModel.evaluate {a : ℝ} {h : Unified.Germs.G a} {g : ℝ → ℂ} (q : Polynomial ℂ)
+  (hg : Unified.Germs.Rep h g) : Unified.Germs.Rep ((Polynomial.aeval h) q) fun t => Polynomial.eval (g t) q
+Unified.BranchModel.represent {a : ℝ} {h x : Unified.Germs.G a} {g f : ℝ → ℂ} (p : Unified.BranchModel.Curve)
+  (hg : Unified.Germs.Rep h g) (hf : Unified.Germs.Rep x f) :
+  Unified.Germs.Rep (Polynomial.eval₂ (Polynomial.aeval h).toRingHom x p) fun t =>
+    Unified.BranchModel.atPoint p (g t) (f t)
+Unified.BranchModel.local_equation {a : ℝ} {h x : Unified.Germs.G a} {g f : ℝ → ℂ} (ht : Transcendental ℂ h)
+  (ha : IsAlgebraic (↥ℂ⟮h⟯) x) (hx : x ≠ 0) (hg : Unified.Germs.Rep h g) (hf : Unified.Germs.Rep x f) :
+  ∃ p,
+    Unified.ClearBranches.Certificate p ∧
+      ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), Unified.BranchModel.atPoint p (g t) (f t) = 0
+Unified.BranchModel.outside_zeros {q : Polynomial ℂ} (hq : q ≠ 0) :
+  ∀ᶠ (z : ℂ) in Filter.cofinite, Polynomial.eval z q ≠ 0
+Unified.BranchModel.regular_cofinite {p : Unified.BranchModel.Curve} (hp : Unified.ClearBranches.Certificate p) :
+  ∀ᶠ (z : ℂ) in Filter.cofinite, Unified.BranchModel.Regular p z
+Unified.BranchModel.fiber_ne {p : Unified.BranchModel.Curve} {z : ℂ} (hr : Unified.BranchModel.Regular p z) :
+  Unified.BranchModel.fiber p z ≠ 0
+Unified.BranchModel.root_ne {p : Unified.BranchModel.Curve} {z w : ℂ} (hr : Unified.BranchModel.Regular p z)
+  (hw : Unified.BranchModel.atPoint p z w = 0) : w ≠ 0
+Unified.BranchModel.simple {p : Unified.BranchModel.Curve} {z w : ℂ} (hr : Unified.BranchModel.Regular p z)
+  (hw : Unified.BranchModel.atPoint p z w = 0) :
+  Polynomial.eval w (Polynomial.derivative (Unified.BranchModel.fiber p z)) ≠ 0
+Unified.BranchModel.mem_rootsAt {p : Unified.BranchModel.Curve} {z w : ℂ} (hr : Unified.BranchModel.Regular p z) :
+  w ∈ Unified.BranchModel.rootsAt p z ↔ Unified.BranchModel.atPoint p z w = 0
+Unified.BranchModel.count {p : Unified.BranchModel.Curve} {z : ℂ} (hr : Unified.BranchModel.Regular p z) :
+  (Unified.BranchModel.rootsAt p z).card = Polynomial.natDegree p
+Unified.BranchModel.polynomial_regular (p : Polynomial ℂ) (a : ℂ) : AnalyticAt ℂ (fun z => Polynomial.eval z p) a
+Unified.BranchModel.system_analytic (p : Unified.BranchModel.Curve) (a : ℂ × ℂ) :
+  AnalyticAt ℂ (Unified.BranchModel.system p) a
+Unified.BranchModel.invertible {p : Unified.BranchModel.Curve} {z L : ℂ} (hr : Unified.BranchModel.Regular p z)
+  (hw : Unified.BranchModel.atPoint p z (Complex.exp L) = 0) : ∃ e, HasFDerivAt (Unified.BranchModel.system p) ↑e (z, L)
+Unified.BranchModel.log_chart {p : Unified.BranchModel.Curve} {z L : ℂ} (hr : Unified.BranchModel.Regular p z)
+  (hw : Unified.BranchModel.atPoint p z (Complex.exp L) = 0) :
+  ∃ g,
+    AnalyticAt ℂ g z ∧
+      g z = L ∧
+        (∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint p u (Complex.exp (g u)) = 0) ∧
+          ∀ᶠ (q : ℂ × ℂ) in nhds (z, L), Unified.BranchModel.atPoint p q.1 (Complex.exp q.2) = 0 → g q.1 = q.2
+Unified.BranchModel.unique_log {p : Unified.BranchModel.Curve} {T : Type} [TopologicalSpace T] {t : T} {x u v : T → ℂ}
+  (hr : Unified.BranchModel.Regular p (x t)) (cx : ContinuousAt x t) (cu : ContinuousAt u t) (cv : ContinuousAt v t)
+  (uv : u t = v t) (hu : ∀ᶠ (s : T) in nhds t, Unified.BranchModel.atPoint p (x s) (Complex.exp (u s)) = 0)
+  (hv : ∀ᶠ (s : T) in nhds t, Unified.BranchModel.atPoint p (x s) (Complex.exp (v s)) = 0) : u =ᶠ[nhds t] v
+Unified.BranchModel.separate {z : ℂ} {J : Type} [Finite J] (f : J → ℂ → ℂ) (hc : ∀ (j : J), ContinuousAt (f j) z)
+  (hd : Function.Injective fun j => f j z) : ∀ᶠ (u : ℂ) in nhds z, Function.Injective fun j => f j u
+Unified.BranchModel.restrict {p : Unified.BranchModel.Curve} {U V : Set ℂ} (h : Unified.BranchModel.Extends p U)
+  (sub : V ⊆ U) : Unified.BranchModel.Extends p V
+Unified.BranchModel.neighborhood {p : Unified.BranchModel.Curve} {z : ℂ} (hr : Unified.BranchModel.Regular p z) :
+  ∃ U ∈ nhds z, Unified.BranchModel.Extends p U
+Unified.LogPeriods.period_ne : Unified.LogPeriods.period ≠ 0
+Unified.LogPeriods.exp_shift (z : ℂ) (n : ℤ) : Complex.exp (z + ↑n * Unified.LogPeriods.period) = Complex.exp z
+Unified.LogPeriods.periods {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+  {L M : I → ℂ → ℂ} (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) z) (hl : Unified.LogPeriods.Sheet P k c z L)
+  (hm : Unified.LogPeriods.Sheet P k c z M) (he : ∀ (i : I), Complex.exp (L i z) = Complex.exp (M i z)) :
+  ∃ n, ∀ᶠ (w : ℂ) in nhds z, ∀ (i : I), L i w = M i w + ↑(n i) * Unified.LogPeriods.period
+Unified.LogPeriods.subtract_entropy {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k n : I → ℤ} {c z : ℂ}
+  {L M : I → ℂ → ℂ} (hl : Unified.LogPeriods.Sheet P k c z L) (hm : Unified.LogPeriods.Sheet P k c z M)
+  (hn : ∀ᶠ (w : ℂ) in nhds z, ∀ (i : I), L i w = M i w + ↑(n i) * Unified.LogPeriods.period) :
+  ∀ᶠ (w : ℂ) in nhds z, Unified.LogPeriods.moment n M w = 0
+Unified.LogPeriods.return_value {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+  {L M : I → ℂ → ℂ} (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) z) (hl : Unified.LogPeriods.Sheet P k c z L)
+  (hm : Unified.LogPeriods.Sheet P k c z M) (he : ∀ (i : I), Complex.exp (L i z) = Complex.exp (M i z)) :
+  Unified.LogPeriods.height k L z = Unified.LogPeriods.height k M z
+Unified.LogPeriods.finite_heights {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {z : ℂ}
+  (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) z) (k : I → ℤ) (c : ℂ) :
+  {v | Unified.LogPeriods.Lift P k c z v}.Finite
+Unified.LogPeriods.height_hol {I : Type} [Fintype I] {z : ℂ} {L : I → ℂ → ℂ} (k : I → ℤ)
+  (hl : ∀ (i : I), AnalyticAt ℂ (L i) z) : AnalyticAt ℂ (Unified.LogPeriods.height k L) z
+Unified.LogPeriods.moment_hol {I : Type} [Fintype I] {z : ℂ} {L : I → ℂ → ℂ} (n : I → ℤ)
+  (hl : ∀ (i : I), AnalyticAt ℂ (L i) z) : AnalyticAt ℂ (Unified.LogPeriods.moment n L) z
+Unified.LogPeriods.entropy_hol {I : Type} [Fintype I] {z : ℂ} {L : I → ℂ → ℂ} (hl : ∀ (i : I), AnalyticAt ℂ (L i) z) :
+  AnalyticAt ℂ (Unified.LogPeriods.entropy L) z
+Unified.LogPeriods.replace_germs {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+  {L M : I → ℂ → ℂ} (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) z) (hl : Unified.LogPeriods.Sheet P k c z L)
+  (an : ∀ (i : I), AnalyticAt ℂ (M i) z)
+  (rt : ∀ (i : I), ∀ᶠ (u : ℂ) in nhds z, Unified.BranchModel.atPoint (P i) u (Complex.exp (M i u)) = 0)
+  (eq : ∀ (i : I), M i z = L i z) : Unified.LogPeriods.Sheet P k c z M
+Unified.LogPeriods.propagate {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+  {L : I → ℂ → ℂ} {U : Set ℂ} (ho : IsOpen U) (hc : IsPreconnected U) (hz : z ∈ U)
+  (an : ∀ (i : I), AnalyticOnNhd ℂ (L i) U)
+  (rt : ∀ (i : I), ∀ w ∈ U, Unified.BranchModel.atPoint (P i) w (Complex.exp (L i w)) = 0)
+  (hl : Unified.LogPeriods.Sheet P k c z L) (w : ℂ) : w ∈ U → Unified.LogPeriods.Sheet P k c w L
+Unified.LogPeriods.extend_sheet {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z : ℂ}
+  {L : I → ℂ → ℂ} {U : Set ℂ} (ho : IsOpen U) (hc : IsPreconnected U) (hz : z ∈ U)
+  (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) z) (cover : ∀ (i : I), Unified.BranchModel.Extends (P i) U)
+  (hl : Unified.LogPeriods.Sheet P k c z L) :
+  ∃ M, (∀ (i : I), M i z = L i z) ∧ ∀ u ∈ U, Unified.LogPeriods.Sheet P k c u M
+Unified.LogPeriods.exp_identity {v : ℂ} {f : ℂ → ℂ} (hc : ContinuousAt f v) (hv : f v = v)
+  (he : ∀ᶠ (u : ℂ) in nhds v, Complex.exp (f u) = Complex.exp u) : f =ᶠ[nhds v] id
+Unified.LogPeriods.height_identity {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c v : ℂ}
+  {L : I → ℂ → ℂ} {V : Set ℂ} (ho : IsOpen V) (hc : IsPreconnected V) (hv : v ∈ V)
+  (he : Unified.LogPeriods.height k L (Complex.exp v) = v)
+  (hl : ∀ w ∈ V, Unified.LogPeriods.Sheet P k c (Complex.exp w) L) (w : ℂ) :
+  w ∈ V → Unified.LogPeriods.height k L (Complex.exp w) = w
+Unified.LogPeriods.transport {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c v : ℂ}
+  {U V : Set ℂ} (ou : IsOpen U) (cu : IsPreconnected U) (cover : ∀ (i : I), Unified.BranchModel.Extends (P i) U)
+  (ov : IsOpen V) (cv : IsPreconnected V) (sub : Set.MapsTo Complex.exp V U) (hv : v ∈ V)
+  (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) (Complex.exp v))
+  (l : Unified.LogPeriods.Lift P k c (Complex.exp v) v) (w : ℂ) :
+  w ∈ V → Unified.LogPeriods.Lift P k c (Complex.exp w) w
+Unified.LogPeriods.local_transport {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {v : ℂ}
+  (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) (Complex.exp v)) (k : I → ℤ) (c : ℂ) :
+  ∀ᶠ (w : ℂ) in nhds v,
+    (∀ (i : I), Unified.BranchModel.Regular (P i) (Complex.exp w)) →
+      (Unified.LogPeriods.Lift P k c (Complex.exp w) w ↔ Unified.LogPeriods.Lift P k c (Complex.exp v) v)
+Unified.LogPeriods.path {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c : ℂ} {T : Type}
+  [TopologicalSpace T] [PreconnectedSpace T] {s : T → ℂ} (hc : Continuous s)
+  (hr : ∀ (t : T) (i : I), Unified.BranchModel.Regular (P i) (Complex.exp (s t))) {a : T}
+  (ha : Unified.LogPeriods.Lift P k c (Complex.exp (s a)) (s a)) (t : T) :
+  Unified.LogPeriods.Lift P k c (Complex.exp (s t)) (s t)
+Unified.LogPeriods.circles {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve}
+  (hp : ∀ (i : I), Unified.ClearBranches.Certificate (P i)) :
+  ∀ᶠ (r : ℝ) in Filter.cofinite, Unified.LogPeriods.RegularCircle P r
+Unified.LogPeriods.loop {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {k : I → ℤ} {c z v : ℂ}
+  (reg : Unified.LogPeriods.RegularCircle P ‖z‖) (l : Unified.LogPeriods.Lift P k c z v) : False
+Unified.ProductParameter.exchange {F : Type} [Field F] [Algebra ℂ F] {z H x : F} (ht : Transcendental ℂ H)
+  (ha : IsAlgebraic (↥ℂ⟮z⟯) H) (hx : IsAlgebraic (↥ℂ⟮z⟯) x) : IsAlgebraic (↥ℂ⟮H⟯) x
+Unified.ProductParameter.product_algebraic {I F : Type} [Fintype I] [Field F] [Algebra ℂ F] {z : F} {x : I → F}
+  (hx : ∀ (i : I), IsAlgebraic (↥ℂ⟮z⟯) (x i)) (k : I → ℤ) : IsAlgebraic (↥ℂ⟮z⟯) (∏ i, x i ^ k i)
+Unified.ProductParameter.coord_analytic {I : Type} [Fintype I] {a : ℝ} {f : I → ℝ → ℝ}
+  (hf : ∀ (i : I), AnalyticAt ℝ (f i) a) (hp : ∀ (i : I), 0 < f i a) (k : I → ℤ) :
+  AnalyticAt ℝ (Unified.ProductParameter.coord f k) a
+Unified.ProductParameter.coord_pos {I : Type} [Fintype I] {a : ℝ} {f : I → ℝ → ℝ} (hp : ∀ (i : I), 0 < f i a)
+  (k : I → ℤ) : 0 < Unified.ProductParameter.coord f k a
+Unified.ProductParameter.zpow_rep {a : ℝ} {x : Unified.Germs.G a} {g : ℝ → ℂ} (h : Unified.Germs.Rep x g) (n : ℤ) :
+  Unified.Germs.Rep (x ^ n) fun t => g t ^ n
+Unified.ProductParameter.coord_rep {I : Type} [Fintype I] {a : ℝ} {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  (k : I → ℤ) :
+  Unified.Germs.Rep (∏ i, Unified.Germs.realGerm (hf i) ^ k i) fun t => ↑(Unified.ProductParameter.coord f k t)
+Unified.ProductParameter.positive_ne {a : ℝ} {g : ℝ → ℝ} (h : AnalyticAt ℝ g a) (hp : 0 < g a) :
+  Unified.Germs.realGerm h ≠ 0
+Unified.ProductParameter.nonconstant {a : ℝ} {h : ℝ → ℝ} {H : Unified.Germs.G a}
+  (rep : Unified.Germs.Rep H fun t => ↑(h t)) (ht : Transcendental ℂ H) (ha : AnalyticAt ℝ h a) (r : ℝ) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), h t ≠ r
+Unified.ProductParameter.avoid {a : ℝ} {h : ℝ → ℝ} {H : Unified.Germs.G a} (rep : Unified.Germs.Rep H fun t => ↑(h t))
+  (ht : Transcendental ℂ H) (ha : AnalyticAt ℝ h a) {p : ℝ → Prop} (hp : ∀ᶠ (r : ℝ) in Filter.cofinite, p r) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), p (h t)
+Unified.ProductParameter.ordinary {a : ℝ} {p : ℝ → Prop} (he : ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), p t) :
+  ∃ b, ∀ᶠ (t : ℝ) in nhds b, p t
+Unified.ProductParameter.travel {a b : ℝ} {U : Set ℝ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}
+  {c : E} (ho : IsOpen U) (hc : IsPreconnected U) (ha : a ∈ U) (hb : b ∈ U) (hf : AnalyticOnNhd ℝ f U)
+  (he : ∀ᶠ (t : ℝ) in nhds b, f t = c) : ∀ᶠ (t : ℝ) in nhds a, f t = c
+Unified.ProductParameter.accumulate {a b : ℝ} {h : ℝ → ℝ} {H : Unified.Germs.G a} {U : Set ℝ}
+  (rep : Unified.Germs.Rep H fun t => ↑(h t)) (ht : Transcendental ℂ H) (ho : IsOpen U) (hc : IsPreconnected U)
+  (ha : a ∈ U) (hb : b ∈ U) (hh : AnalyticOnNhd ℝ h U) :
+  Filter.Tendsto (fun t => ↑(h t)) (nhdsWithin b {b}ᶜ) (nhdsWithin ↑(h b) {↑(h b)}ᶜ)
+Unified.ProductParameter.extend {b : ℝ} {g : ℝ → ℂ} {p q : ℂ → ℂ}
+  (ht : Filter.Tendsto g (nhdsWithin b {b}ᶜ) (nhdsWithin (g b) {g b}ᶜ)) (hp : AnalyticAt ℂ p (g b))
+  (hq : AnalyticAt ℂ q (g b)) (he : ∀ᶠ (t : ℝ) in nhds b, p (g t) = q (g t)) : ∀ᶠ (z : ℂ) in nhds (g b), p z = q z
+Unified.ProductParameter.enter {b : ℝ} {g : ℝ → ℂ} {p : Unified.BranchModel.Curve} {f : ℝ → ℝ} (hf : AnalyticAt ℝ f b)
+  (hp : 0 < f b) (cg : ContinuousAt g b) (hr : Unified.BranchModel.Regular p (g b))
+  (he : ∀ᶠ (t : ℝ) in nhds b, Unified.BranchModel.atPoint p (g t) ↑(f t) = 0) :
+  ∃ L,
+    AnalyticAt ℂ L (g b) ∧
+      (∀ᶠ (z : ℂ) in nhds (g b), Unified.BranchModel.atPoint p z (Complex.exp (L z)) = 0) ∧
+        ∀ᶠ (t : ℝ) in nhds b, L (g t) = ↑(Real.log (f t)) ∧ Complex.exp (L (g t)) = ↑(f t)
+Unified.ProductParameter.from_real {I : Type} [Fintype I] {b : ℝ} {g : ℝ → ℂ} {P : I → Unified.BranchModel.Curve}
+  {k : I → ℤ} {c : ℝ} {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) b) (hp : ∀ (i : I), 0 < f i b)
+  (cg : ContinuousAt g b) (hg : Filter.Tendsto g (nhdsWithin b {b}ᶜ) (nhdsWithin (g b) {g b}ᶜ))
+  (hr : ∀ (i : I), Unified.BranchModel.Regular (P i) (g b))
+  (eq : ∀ (i : I), ∀ᶠ (t : ℝ) in nhds b, Unified.BranchModel.atPoint (P i) (g t) ↑(f i t) = 0)
+  (ec : ∀ᶠ (t : ℝ) in nhds b, ∑ i, f i t * Real.log (f i t) = c)
+  (prod : ∀ (t : ℝ), ↑(Unified.ProductParameter.coord f k t) = g t)
+  (rel : ∀ (n : I → ℤ), (∀ᶠ (t : ℝ) in nhds b, ∑ i, ↑(n i) * ↑(f i t) = 0) → ∑ i, k i * n i = 0) :
+  ∃ v, Unified.LogPeriods.Lift P k (↑c) (g b) v
+Unified.ProductParameter.decompose {I V : Type} [Fintype I] [AddCommGroup V] [Module ℚ V] (x : I → V) :
+  ∃ d r k, (∀ (i : I), x i = ∑ j, k j i • r j) ∧ ∀ (j : Fin d), Unified.ProductParameter.Perp x (k j)
+Unified.ProductParameter.relation {I : Type} [Fintype I] {a b : ℝ} {k : I → ℤ} {f : I → ℝ → ℝ} {U : Set ℝ}
+  (ho : IsOpen U) (hc : IsPreconnected U) (ha : a ∈ U) (hb : b ∈ U) (hf : ∀ (i : I), AnalyticOnNhd ℝ (f i) U)
+  (hk : Unified.ProductParameter.Perp (fun i => Unified.Germs.realGerm (hf i a ha)) k) (n : I → ℤ)
+  (he : ∀ᶠ (t : ℝ) in nhds b, ∑ i, ↑(n i) * ↑(f i t) = 0) : ∑ i, k i * n i = 0
+Unified.ProductParameter.obstruction {I : Type} [Fintype I] {a : ℝ} {k : I → ℤ} {f : I → ℝ → ℝ}
+  (hf : ∀ (i : I), AnalyticAt ℝ (f i) a) (hp : ∀ (i : I), 0 < f i a) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c)
+  (hk : Unified.ProductParameter.Perp (fun i => Unified.Germs.realGerm (hf i)) k) {H : Unified.Germs.G a}
+  (rep : Unified.Germs.Rep H fun t => ↑(Unified.ProductParameter.coord f k t)) (ht : Transcendental ℂ H)
+  (alg : ∀ (i : I), IsAlgebraic (↥ℂ⟮H⟯) (Unified.Germs.realGerm (hf i))) : False
+Unified.ProductParameter.constant_product {I : Type} [Fintype I] {a : ℝ} {k : I → ℤ} {f : I → ℝ → ℝ}
+  (hf : ∀ (i : I), AnalyticAt ℝ (f i) a) (hp : ∀ (i : I), 0 < f i a) {z : Unified.Germs.G a}
+  (alg : ∀ (i : I), IsAlgebraic (↥ℂ⟮z⟯) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c)
+  (hk : Unified.ProductParameter.Perp (fun i => Unified.Germs.realGerm (hf i)) k) :
+  (Unified.Germs.time a) (∏ i, Unified.Germs.realGerm (hf i) ^ k i) = 0
+Unified.ProductParameter.power_rate {F : Type} [Field F] (D : Derivation ℤ F F) {x : F} (hx : x ≠ 0) (k : ℤ) :
+  D (x ^ k) / x ^ k = ↑k * (D x / x)
+Unified.ProductParameter.log_product {F I : Type} [Field F] [Fintype I] (D : Derivation ℤ F F) {x : I → F}
+  (hx : ∀ (i : I), x i ≠ 0) {k : I → ℤ} (hp : D (∏ i, x i ^ k i) = 0) : ∑ i, ↑(k i) * (D (x i) / x i) = 0
+Unified.ProductParameter.fisher {F I : Type} [Field F] [Fintype I] [CharZero F] (D : Derivation ℤ F F) {x : I → F}
+  (hx : ∀ (i : I), x i ≠ 0) (hp : ∀ (k : I → ℤ), Unified.ProductParameter.Perp x k → D (∏ i, x i ^ k i) = 0) :
+  ∑ i, D (x i) ^ 2 / x i = 0
+Unified.ProductParameter.rigidity {I : Type} [Fintype I] {a : ℝ} {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : I), 0 < f i a) {z : Unified.Germs.G a}
+  (alg : ∀ (i : I), IsAlgebraic (↥ℂ⟮z⟯) (Unified.Germs.realGerm (hf i))) {c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), f i t = f i a
+Unified.Phases.Primitive.zero : Unified.Phases.Primitive fun x => 0
+Unified.Phases.Primitive.add {f g : ℝ → ℂ} (hf : Unified.Phases.Primitive f) (hg : Unified.Phases.Primitive g) :
+  Unified.Phases.Primitive fun t => f t + g t
+Unified.Phases.Primitive.scale {f : ℝ → ℂ} (hf : Unified.Phases.Primitive f) (c : ℂ) :
+  Unified.Phases.Primitive fun t => c * f t
+Unified.Phases.Primitive.sum_over {J : Type} (s : Finset J) (f : J → ℝ → ℂ)
+  (h : ∀ (j : J), Unified.Phases.Primitive (f j)) : Unified.Phases.Primitive fun t => ∑ j ∈ s, f j t
+Unified.Phases.Primitive.eigen {f : ℝ → ℂ} {c : ℂ} (hc : c ≠ 0) (hf : Unified.BoundedChain.Bounded f)
+  (hd : ∀ (t : ℝ), HasDerivAt f (f t * c) t) : Unified.Phases.Primitive f
+Unified.Phases.Primitive.obstruction {f : ℝ → ℂ} (hf : Unified.Phases.Primitive f) {c : ℝ} (hc : 0 < c)
+  (h : ∀ (t : ℝ), c ≤ (f t).re) : False
+Unified.Phases.angle_zero : Unified.Phases.angle 0 = 1
+Unified.Phases.angle_add (a b : ℝ) : Unified.Phases.angle (a + b) = Unified.Phases.angle a * Unified.Phases.angle b
+Unified.Phases.angle_neg (t : ℝ) : Unified.Phases.angle (-t) = (Unified.Phases.angle t)⁻¹
+Unified.Phases.angle_int (n : ℤ) (t : ℝ) : Unified.Phases.angle (↑n * t) = Unified.Phases.angle t ^ n
+Unified.Phases.angle_norm (t : ℝ) : ‖Unified.Phases.angle t‖ = 1
+Unified.Phases.angle_analytic (t : ℝ) : AnalyticAt ℝ Unified.Phases.angle t
+Unified.Phases.angle_deriv {f : ℝ → ℝ} {t p : ℝ} (h : HasDerivAt f p t) :
+  HasDerivAt (fun u => Unified.Phases.angle (f u)) (Unified.Phases.angle (f t) * (↑p * Complex.I)) t
+Unified.Phases.wave_mul (p q u v : ℝ) :
+  Unified.Phases.wave p q * Unified.Phases.wave u v = Unified.Phases.wave (p + u) (q + v)
+Unified.Phases.wave_unit : Unified.Phases.wave 0 0 = 1
+Unified.Phases.wave_rate (p q a b t : ℝ) :
+  HasDerivAt (fun u => Unified.Phases.wave p q (u - a) b) (Unified.Phases.wave p q (t - a) b * (↑p * Complex.I)) t
+Unified.Phases.wave_primitive (p q a b : ℝ) (h : p = 0 → q = 0) :
+  Unified.Phases.Primitive fun t => Unified.Phases.wave p q (t - a) 0 - Unified.Phases.wave p q t b
+Unified.Phases.harmonic_mem {J : Type} [Fintype J] (ω : J → ℝ) (k n : J → ℤ) :
+  Unified.Phases.harmonic ω k n ∈ Unified.Phases.poly ω k
+Unified.Phases.poly_one {J : Type} [Fintype J] (ω : J → ℝ) (k : J → ℤ) : 1 ∈ Unified.Phases.poly ω k
+Unified.Phases.poly_mul {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} {f g : ℝ → ℝ → ℂ}
+  (hf : f ∈ Unified.Phases.poly ω k) (hg : g ∈ Unified.Phases.poly ω k) : f * g ∈ Unified.Phases.poly ω k
+Unified.Phases.poly_pow {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} {f : ℝ → ℝ → ℂ}
+  (hf : f ∈ Unified.Phases.poly ω k) (n : ℕ) : f ^ n ∈ Unified.Phases.poly ω k
+Unified.Phases.resonant {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} (hk : Unified.ProductParameter.Perp ω k)
+  (n : J → ℤ) (h : ∑ i, n i • ω i = 0) : ∑ i, n i • ↑(k i) = 0
+Unified.Phases.translated {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} (hk : Unified.ProductParameter.Perp ω k)
+  {f : ℝ → ℝ → ℂ} (hf : f ∈ Unified.Phases.poly ω k) (a b : ℝ) : Unified.Phases.Primitive fun t => f (t - a) 0 - f t b
+Unified.Phases.orbit_zero {J : Type} (ω : J → ℝ) : Unified.Phases.orbit ω 0 = 1
+Unified.Phases.orbit_add {J : Type} (ω : J → ℝ) (s t : ℝ) :
+  Unified.Phases.orbit ω (s + t) = Unified.Phases.orbit ω s * Unified.Phases.orbit ω t
+Unified.Phases.orbit_mem {J : Type} (ω : J → ℝ) (t : ℝ) : Unified.Phases.orbit ω t ∈ Unified.Phases.joint ω
+Unified.Phases.one_mem {J : Type} (ω : J → ℝ) : 1 ∈ Unified.Phases.joint ω
+Unified.Phases.joint_norm {J : Type} {ω : J → ℝ} {x : J → ℂ} (hx : x ∈ Unified.Phases.joint ω) (i : J) : ‖x i‖ = 1
+Unified.Phases.joint_compact {J : Type} [Fintype J] (ω : J → ℝ) : IsCompact (Unified.Phases.joint ω)
+Unified.Phases.joint_mul {J : Type} {ω : J → ℝ} {x y : J → ℂ} (hx : x ∈ Unified.Phases.joint ω)
+  (hy : y ∈ Unified.Phases.joint ω) : x * y ∈ Unified.Phases.joint ω
+Unified.Phases.peak_cont (J : Type) [Fintype J] : Continuous Unified.Phases.peak
+Unified.Phases.peak_pos {J : Type} [Fintype J] {z : J → ℂ} (h : ∀ (j : J), ‖z j‖ = 1) : 0 < Unified.Phases.peak z
+Unified.Phases.unique_re {x : ℂ} (hx : ‖x‖ = 1) (e : x.re = 1) : x = 1
+Unified.Phases.peak_lt {J : Type} [Fintype J] {z : J → ℂ} (h : ∀ (j : J), ‖z j‖ = 1) (hn : z ≠ 1) :
+  Unified.Phases.peak z < Unified.Phases.peak 1
+Unified.Phases.angle_conj (t : ℝ) : (starRingEnd ℂ) (Unified.Phases.angle t) = Unified.Phases.angle (-t)
+Unified.Phases.orbit_conj {J : Type} (ω : J → ℝ) (t : ℝ) :
+  (fun i => (starRingEnd ℂ) (Unified.Phases.orbit ω t i)) = Unified.Phases.orbit ω (-t)
+Unified.Phases.cover {J : Type} [Fintype J] (ω : J → ℝ) {q : ℝ} (hq : q < Unified.Phases.peak 1) :
+  ∃ T, ∀ (t : ℝ), ∃ a ∈ T, q < Unified.Phases.peak (Unified.Phases.orbit ω (t - a))
+Unified.Phases.signed_mem {J : Type} [Fintype J] (ω : J → ℝ) (k : J → ℤ) (i : J) (m : ℤ) :
+  Unified.Phases.wave (↑m * ω i) (↑m * ↑(k i)) ∈ Unified.Phases.poly ω k
+Unified.Phases.coord_mem {J : Type} [Fintype J] (ω : J → ℝ) (k : J → ℤ) (i : J) :
+  (fun t s => ↑((Unified.Phases.orbit ω t * Unified.Phases.direction k s) i).re) ∈ Unified.Phases.poly ω k
+Unified.Phases.peak_mem {J : Type} [Fintype J] (ω : J → ℝ) (k : J → ℤ) :
+  (fun t s => ↑(Unified.Phases.peak (Unified.Phases.orbit ω t * Unified.Phases.direction k s))) ∈
+    Unified.Phases.poly ω k
+Unified.Phases.translate_nonpos {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} (hk : Unified.ProductParameter.Perp ω k)
+  (T : Finset ℝ) (b : ℝ) (N : ℕ) {c : ℝ} (hc : 0 < c)
+  (h :
+    ∀ (t : ℝ),
+      c ≤
+        ∑ a ∈ T,
+          (Unified.Phases.peak (Unified.Phases.orbit ω (t - a)) ^ N -
+            Unified.Phases.peak (Unified.Phases.orbit ω t * Unified.Phases.direction k b) ^ N)) :
+  False
+Unified.Phases.impossible {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} (hk : Unified.ProductParameter.Perp ω k)
+  {r : ℝ} (hr : 0 < r) (hmax : r < Unified.Phases.peak 1) (b : ℝ)
+  (hb : ∀ (t : ℝ), Unified.Phases.peak (Unified.Phases.orbit ω t * Unified.Phases.direction k b) ≤ r) : False
+Unified.Phases.reaches {J : Type} [Fintype J] {ω : J → ℝ} {k : J → ℤ} (hk : Unified.ProductParameter.Perp ω k) (b : ℝ) :
+  Unified.Phases.direction k b ∈ Unified.Phases.joint ω
+Unified.Phases.product_form {J : Type} [Fintype J] (ω : J → ℝ) :
+  ∃ d r k,
+    (∀ (i : Fin d), Unified.ProductParameter.Perp ω (k i)) ∧
+      ∀ (t : ℝ), Unified.Phases.orbit ω t = ∏ i, Unified.Phases.direction (k i) (r i * t)
+Unified.Phases.transfer {J : Type} [Fintype J] {ω : J → ℝ} {α : Type} (H : (J → ℂ) → α)
+  (hc :
+    ∀ (k : J → ℤ),
+      Unified.ProductParameter.Perp ω k →
+        ∀ z ∈ Unified.Phases.joint ω, ∀ (s : ℝ), H (z * Unified.Phases.direction k s) = H z)
+  (t : ℝ) : H (Unified.Phases.orbit ω t) = H 1
+Unified.Phases.solution {f : ℝ → ℂ} {w : ℂ} (d : ∀ (t : ℝ), HasDerivAt f (w * f t) t) (t : ℝ) :
+  f t = f 0 * Complex.exp (w * ↑t)
+Unified.Phases.pure_frequency {f : ℝ → ℂ} {w : ℂ} (h : Unified.BoundedChain.Bounded f)
+  (d : ∀ (t : ℝ), HasDerivAt f (w * f t) t) : ∃ r, ∀ (t : ℝ), f t = f 0 * Unified.Phases.angle (r * t)
+Unified.Phases.expand {S : Submodule ℂ (ℝ → ℂ)} [FiniteDimensional ℂ ↥S] (T : Module.End ℂ ↥S)
+  (bd : ∀ (f : ↥S), Unified.BoundedChain.Bounded ↑f) (dt : ∀ (f : ↥S) (t : ℝ), HasDerivAt (↑f) (↑(T f) t) t) :
+  ∃ m ω, ∀ (f : ↥S), ∃ c, ∀ (t : ℝ), ↑f t = ∑ j, c j * Unified.Phases.orbit ω t j
+Unified.Phases.evaluate_cont {I J : Type} [Fintype J] (B : J → SymmetryOrderLaw.Mat I) :
+  Continuous (Unified.Phases.evaluate B)
+Unified.Phases.evaluation {I J : Type} [Fintype J] (B : J → SymmetryOrderLaw.Mat I) (z : J → ℂ) (i l : I) :
+  Unified.Phases.evaluate B z i l = ∑ j, z j * B j i l
+Unified.Phases.expansion {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) :
+  ∃ m ω B, ∀ (t : ℝ), A t = Unified.Phases.evaluate B (Unified.Phases.orbit ω t)
+Unified.Phases.natural_cont (I : Type) [Fintype I] [DecidableEq I] : Continuous Unified.Phases.natural
+Unified.Phases.closed_level {I : Type} [Fintype I] [DecidableEq I] (c : ℝ) :
+  IsClosed {X | ∃ (h : SymmetryOrderLaw.State X), Unified.Phases.natural ⟨X, h⟩ = c}
+Unified.Phases.extend_level {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : ℝ → SymmetryOrderLaw.Mat I}
+  {ω : J → ℝ} {B : J → SymmetryOrderLaw.Mat I} {c : ℝ} (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t))
+  (he : ∀ (t : ℝ), Unified.Phases.natural ⟨A t, hv t⟩ = c)
+  (rep : ∀ (t : ℝ), A t = Unified.Phases.evaluate B (Unified.Phases.orbit ω t)) (z : J → ℂ) :
+  z ∈ Unified.Phases.joint ω →
+    ∃ (h : SymmetryOrderLaw.State (Unified.Phases.evaluate B z)),
+      Unified.Phases.natural ⟨Unified.Phases.evaluate B z, h⟩ = c
+Unified.Monodromy.uniform {p : Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U : Set ℂ} {a : ℂ} (ho : IsOpen U) (ha : a ∈ U)
+  (an : AnalyticOnNhd ℂ Z U) (hr : ∀ s ∈ U, Unified.BranchModel.Regular p (Z s)) :
+  ∃ W, IsOpen W ∧ Convex ℝ W ∧ a ∈ W ∧ W ⊆ U ∧ Unified.Monodromy.LocalLift p Z W
+Unified.Monodromy.LogSection.common {p : Unified.BranchModel.Curve} {Z L M : ℂ → ℂ} {U : Set ℂ} {a : ℂ}
+  (l : Unified.Monodromy.LogSection p Z U L) (m : Unified.Monodromy.LogSection p Z U M) (ho : IsOpen U)
+  (hc : IsPreconnected U) (ha : a ∈ U) (hr : Unified.BranchModel.Regular p (Z a)) (cz : ContinuousAt Z a)
+  (eq : L a = M a) : Set.EqOn L M U
+Unified.Monodromy.LogSection.shrink {p : Unified.BranchModel.Curve} {Z L : ℂ → ℂ} {U V : Set ℂ}
+  (l : Unified.Monodromy.LogSection p Z U L) (sub : V ⊆ U) : Unified.Monodromy.LogSection p Z V L
+Unified.Monodromy.LogSection.paste {p : Unified.BranchModel.Curve} {Z L M : ℂ → ℂ} {V W : Set ℂ}
+  (l : Unified.Monodromy.LogSection p Z V L) (m : Unified.Monodromy.LogSection p Z W M) (vo : IsOpen V) (wo : IsOpen W)
+  (eq : Set.EqOn L M (V ∩ W)) : ∃ N, Unified.Monodromy.LogSection p Z (V ∪ W) N ∧ Set.EqOn N L V
+Unified.Monodromy.thicken {V W : Set ℂ} (F : ℝ →ᵃ[ℝ] ℂ) {t s : ℝ} (hs : 0 ≤ s) (vo : IsOpen V) (vc : Convex ℝ V)
+  (v₀ : F 0 ∈ V) (vt : F t ∈ V) (wo : IsOpen W) (wc : Convex ℝ W) (wt : F t ∈ W) (ws : F s ∈ W) :
+  ∃ Y, IsOpen Y ∧ Convex ℝ Y ∧ Y ⊆ V ∪ W ∧ F 0 ∈ Y ∧ F s ∈ Y
+Unified.Monodromy.slide {p : Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U W : Set ℂ} {b : ℂ} (an : AnalyticOnNhd ℂ Z U)
+  (hr : ∀ s ∈ U, Unified.BranchModel.Regular p (Z s)) (wo : IsOpen W) (wc : Convex ℝ W) (wu : W ⊆ U)
+  (ext : Unified.Monodromy.LocalLift p Z W) (F : ℝ →ᵃ[ℝ] ℂ) {t s : ℝ} (hs : 0 ≤ s) (wt : F t ∈ W) (ws : F s ∈ W)
+  (h : Unified.Monodromy.Tube p Z U (F 0) b (F t)) : Unified.Monodromy.Tube p Z U (F 0) b (F s)
+Unified.Monodromy.radial {p : Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U : Set ℂ} {a b : ℂ} (ho : IsOpen U)
+  (hc : Convex ℝ U) (ha : a ∈ U) (an : AnalyticOnNhd ℂ Z U) (hr : ∀ s ∈ U, Unified.BranchModel.Regular p (Z s))
+  (hb : Unified.BranchModel.atPoint p (Z a) (Complex.exp b) = 0) (x : ℂ) (hx : x ∈ U) :
+  Unified.Monodromy.Tube p Z U a b x
+Unified.Monodromy.lift_convex {p : Unified.BranchModel.Curve} {Z : ℂ → ℂ} {U : Set ℂ} {a b : ℂ} (ho : IsOpen U)
+  (hc : Convex ℝ U) (ha : a ∈ U) (an : AnalyticOnNhd ℂ Z U) (hr : ∀ s ∈ U, Unified.BranchModel.Regular p (Z s))
+  (hb : Unified.BranchModel.atPoint p (Z a) (Complex.exp b) = 0) : ∃ L, Unified.Monodromy.LogSection p Z U L ∧ L a = b
+Unified.Monodromy.LogSection.shift {p : Unified.BranchModel.Curve} {Z L : ℂ → ℂ} {U : Set ℂ}
+  (l : Unified.Monodromy.LogSection p Z U L) (n : ℤ) :
+  Unified.Monodromy.LogSection p Z U fun s => L s + ↑n * Unified.LogPeriods.period
+Unified.Monodromy.LogSection.exp_common {p : Unified.BranchModel.Curve} {Z L M : ℂ → ℂ} {U : Set ℂ} {a : ℂ}
+  (l : Unified.Monodromy.LogSection p Z U L) (m : Unified.Monodromy.LogSection p Z U M) (ho : IsOpen U)
+  (hc : IsPreconnected U) (ha : a ∈ U) (hr : Unified.BranchModel.Regular p (Z a)) (cz : ContinuousAt Z a)
+  (eq : Complex.exp (L a) = Complex.exp (M a)) (s : ℂ) : s ∈ U → Complex.exp (L s) = Complex.exp (M s)
+Unified.Monodromy.Chain.symm {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) : Unified.Monodromy.Chain P w m z l
+Unified.Monodromy.Chain.shift {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) (n : I → ℤ) :
+  Unified.Monodromy.Chain P z (Unified.Monodromy.translate n l) w (Unified.Monodromy.translate n m)
+Unified.Monodromy.Chain.target {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) (hz : Unified.Monodromy.Root P z l) : Unified.Monodromy.Root P w m
+Unified.Monodromy.agree_height {I : Type} {P : I → Unified.BranchModel.Curve} {z : ℂ} {l m : I → ℂ} [Fintype I]
+  {k : I → ℤ} {a : ℂ} {b : I → ℂ} (hk : Unified.Monodromy.Annihilates P a b k) (h : Unified.Monodromy.Chain P a b z l)
+  (e : Unified.Monodromy.Chain P a b z m) (eq : Unified.Monodromy.vals l = Unified.Monodromy.vals m) :
+  ∑ i, ↑(k i) * l i = ∑ i, ↑(k i) * m i
+Unified.Monodromy.Element.same {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {z : ℂ} {l : I → ℂ}
+  {L M : I → ℂ → ℂ} (h : Unified.Monodromy.Element P z l L) (g : Unified.Monodromy.Element P z l M)
+  (hr : Unified.Monodromy.Reg P z) : ∀ᶠ (u : ℂ) in nhds z, ∀ (i : I), L i u = M i u
+Unified.Monodromy.Element.entropy_eq {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {c z : ℂ} {l : I → ℂ}
+  {L : I → ℂ → ℂ} (h : Unified.Monodromy.Element P z l L) (hr : Unified.Monodromy.Reg P z)
+  (he : Unified.Monodromy.Entropic P c z l) : ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.entropy L u = c
+Unified.Monodromy.on_chart {I : Type} {P : I → Unified.BranchModel.Curve} {z : ℂ} {L : I → ℂ → ℂ} {U : Set ℂ}
+  (ho : IsOpen U) (hz : z ∈ U) (h : ∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)) :
+  Unified.Monodromy.Element P z (Unified.Monodromy.logs L z) L
+Unified.Monodromy.Chain.entropic {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {c z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) (he : Unified.Monodromy.Entropic P c z l) : Unified.Monodromy.Entropic P c w m
+Unified.Monodromy.period_relation {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {c z : ℂ} {l : I → ℂ}
+  {L : I → ℂ → ℂ} (hr : Unified.Monodromy.Reg P z) (h : Unified.Monodromy.Element P z l L)
+  (he : ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.entropy L u = c) {n : I → ℤ} (hn : Unified.Monodromy.Returns P z l n) :
+  ∀ᶠ (u : ℂ) in nhds z, Unified.LogPeriods.moment n L u = 0
+Unified.Monodromy.Good.of_certificates {I : Type} {P : I → Unified.BranchModel.Curve} [Fintype I]
+  (h : ∀ (i : I), Unified.ClearBranches.Certificate (P i)) : Unified.Monodromy.Good P
+Unified.Monodromy.Good.open_reg {I : Type} {P : I → Unified.BranchModel.Curve} (good : Unified.Monodromy.Good P) :
+  IsOpen {z | Unified.Monodromy.Reg P z}
+Unified.Monodromy.Good.disk {I : Type} {P : I → Unified.BranchModel.Curve} {z : ℂ} [Fintype I]
+  (good : Unified.Monodromy.Good P) (hz : Unified.Monodromy.Reg P z) : ∃ U, z ∈ U ∧ Unified.Monodromy.Disk P U
+Unified.Monodromy.Disk.element {I : Type} {P : I → Unified.BranchModel.Curve} {U : Set ℂ} {z : ℂ} {l : I → ℂ}
+  (d : Unified.Monodromy.Disk P U) (hz : z ∈ U) (hl : Unified.Monodromy.Root P z l) :
+  ∃ L, Unified.Monodromy.logs L z = l ∧ ∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)
+Unified.Monodromy.Disk.step {I : Type} {P : I → Unified.BranchModel.Curve} {U : Set ℂ} {z : ℂ} {l : I → ℂ}
+  (d : Unified.Monodromy.Disk P U) (hz : z ∈ U) (hl : Unified.Monodromy.Root P z l) :
+  ∃ L,
+    Unified.Monodromy.logs L z = l ∧
+      (∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)) ∧
+        ∀ w ∈ U, Unified.Monodromy.Chain P z l w (Unified.Monodromy.logs L w)
+Unified.Monodromy.along {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {T : Type} [TopologicalSpace T]
+  {U : Set T} (good : Unified.Monodromy.Good P) (ho : IsOpen U) (hc : IsPreconnected U) {Z : T → ℂ} {L : I → T → ℂ}
+  (cz : ∀ s ∈ U, ContinuousAt Z s) (hr : ∀ s ∈ U, Unified.Monodromy.Reg P (Z s))
+  (cl : ∀ (i : I), ∀ s ∈ U, ContinuousAt (L i) s) (rt : ∀ s ∈ U, Unified.Monodromy.Root P (Z s) fun i => L i s)
+  {s t : T} (hs : s ∈ U) (ht : t ∈ U) : Unified.Monodromy.Chain P (Z s) (fun i => L i s) (Z t) fun i => L i t
+Unified.Monodromy.accessible_finite {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b : I → ℂ}
+  (hb : Unified.Monodromy.Root P a b) (hr : Unified.Monodromy.Reg P z) : (Unified.Monodromy.accessible P a b z).Finite
+Unified.Monodromy.mem_tuples {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b : I → ℂ}
+  (hb : Unified.Monodromy.Root P a b) (hr : Unified.Monodromy.Reg P z) {w : I → ℂ} :
+  w ∈ Unified.Monodromy.tuples P a b z ↔ ∃ l, Unified.Monodromy.Chain P a b z l ∧ Unified.Monodromy.vals l = w
+Unified.Monodromy.Region.frame {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a s : ℂ} {b : I → ℂ}
+  {Z : ℂ → ℂ} {U : Set ℂ} (r : Unified.Monodromy.Region P Z U) (o : Unified.Monodromy.Origin P a b) (hs : s ∈ U) :
+  ∃ L, Unified.Monodromy.Frame P a b Z U s L
+Unified.Monodromy.Frame.reached {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a s t : ℂ} {b : I → ℂ}
+  {Z : ℂ → ℂ} {U : Set ℂ} {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ}
+  (f : Unified.Monodromy.Frame P a b Z U s L) (r : Unified.Monodromy.Region P Z U) (o : Unified.Monodromy.Origin P a b)
+  (hs : s ∈ U) (ht : t ∈ U) (j : Unified.Monodromy.Labels P a b (Z s)) :
+  Unified.Monodromy.Chain P a b (Z t) (Unified.Monodromy.logs (L j) t)
+Unified.Monodromy.Frame.inj {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a s t : ℂ} {b : I → ℂ}
+  {Z : ℂ → ℂ} {U : Set ℂ} {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ}
+  (f : Unified.Monodromy.Frame P a b Z U s L) (r : Unified.Monodromy.Region P Z U) (o : Unified.Monodromy.Origin P a b)
+  (hs : s ∈ U) (ht : t ∈ U) : Function.Injective (f.atLabel r o hs ht)
+Unified.Monodromy.Frame.bij {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a s t : ℂ} {b : I → ℂ}
+  {Z : ℂ → ℂ} {U : Set ℂ} {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ}
+  (f : Unified.Monodromy.Frame P a b Z U s L) (r : Unified.Monodromy.Region P Z U) (o : Unified.Monodromy.Origin P a b)
+  (hs : s ∈ U) (ht : t ∈ U) : Function.Bijective (f.atLabel r o hs ht)
+Unified.Monodromy.monic_branches {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b : I → ℂ}
+  (k : I → ℤ) : (Unified.Monodromy.branchPoly P a b k z).Monic
+Unified.Monodromy.atValue_eq {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b : I → ℂ}
+  (k : I → ℤ) (v : ℂ) : Unified.Monodromy.atValue P a b k v z = ∏ j, (v - Unified.Monodromy.monomialValue k ↑j)
+Unified.Monodromy.vanishes {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b l : I → ℂ}
+  (o : Unified.Monodromy.Origin P a b) (hr : Unified.Monodromy.Reg P z) (h : Unified.Monodromy.Chain P a b z l)
+  (k : I → ℤ) : Unified.Monodromy.atValue P a b k (Unified.Monodromy.monomialValue k (Unified.Monodromy.vals l)) z = 0
+Unified.Monodromy.exponential {I : Type} [Fintype I] (k : I → ℤ) (G : I → ℂ → ℂ) (t : ℂ) :
+  Unified.Monodromy.monomialValue k (Unified.Monodromy.vals (Unified.Monodromy.logs G t)) =
+    Complex.exp (Unified.LogPeriods.height k G t)
+Unified.Monodromy.Frame.formula {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a s t : ℂ} {b : I → ℂ}
+  {Z : ℂ → ℂ} {U : Set ℂ} {L : Unified.Monodromy.Labels P a b (Z s) → I → ℂ → ℂ}
+  (f : Unified.Monodromy.Frame P a b Z U s L) (o : Unified.Monodromy.Origin P a b) (r : Unified.Monodromy.Region P Z U)
+  (hs : s ∈ U) (ht : t ∈ U) (k : I → ℤ) (v : ℂ) :
+  Unified.Monodromy.atValue P a b k v (Z t) = ∏ j, (v - Complex.exp (Unified.LogPeriods.height k (L j) t))
+Unified.Monodromy.analytic_value {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z : ℂ} {b : I → ℂ}
+  (o : Unified.Monodromy.Origin P a b) (hr : Unified.Monodromy.Reg P z) (k : I → ℤ) (v : ℂ) :
+  AnalyticAt ℂ (Unified.Monodromy.atValue P a b k v) z
+Unified.Monodromy.half_open (r : ℝ) : IsOpen (Unified.Monodromy.half r)
+Unified.Monodromy.half_convex (r : ℝ) : Convex ℝ (Unified.Monodromy.half r)
+Unified.Monodromy.half_point (r : ℝ) : ↑(r - 1) ∈ Unified.Monodromy.half r
+Unified.Monodromy.turn_mem {r : ℝ} (s : ℂ) (m : ℕ) :
+  s + ↑m * Unified.LogPeriods.period ∈ Unified.Monodromy.half r ↔ s ∈ Unified.Monodromy.half r
+Unified.Monodromy.turn_exp (s : ℂ) (m : ℕ) : Complex.exp (s + ↑m * Unified.LogPeriods.period) = Complex.exp s
+Unified.Monodromy.repeat_of_finite {X : Type} [Finite X] (f : ℕ → X) : ∃ m q, 0 < q ∧ f (m + q) = f m
+Unified.Monodromy.rotated {A : ℂ → ℂ} {r : ℝ} {p : Unified.BranchModel.Curve} {M : ℂ → ℂ}
+  (h : Unified.Monodromy.LogSection p (A ∘ Complex.exp) (Unified.Monodromy.half r) M) (q : ℕ) :
+  Unified.Monodromy.LogSection p (A ∘ Complex.exp) (Unified.Monodromy.half r) fun s =>
+    M (s + ↑q * Unified.LogPeriods.period)
+Unified.Monodromy.first_return {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {A : ℂ → ℂ} {r : ℝ} {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b)
+  (u : Unified.Monodromy.Region P (A ∘ Complex.exp) (Unified.Monodromy.half r))
+  (sec : ∀ (i : I), Unified.Monodromy.LogSection (P i) (A ∘ Complex.exp) (Unified.Monodromy.half r) (L i))
+  (reach :
+    ∀ s ∈ Unified.Monodromy.half r, Unified.Monodromy.Chain P a b (A (Complex.exp s)) (Unified.Monodromy.logs L s)) :
+  ∃ q, 0 < q ∧ ∀ (i : I), Unified.Monodromy.Repeats r q (Complex.exp ∘ L i)
+Unified.Monodromy.height_repeats {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {A : ℂ → ℂ} {r : ℝ} {L : I → ℂ → ℂ} {k : I → ℤ} (hk : Unified.Monodromy.Annihilates P a b k)
+  (reach :
+    ∀ s ∈ Unified.Monodromy.half r, Unified.Monodromy.Chain P a b (A (Complex.exp s)) (Unified.Monodromy.logs L s))
+  {q : ℕ} (rep : ∀ (i : I), Unified.Monodromy.Repeats r q (Complex.exp ∘ L i)) :
+  Unified.Monodromy.Repeats r q (Unified.LogPeriods.height k L)
+Unified.Monodromy.local_log {x : ℂ} (hx : x ≠ 0) :
+  ∃ g, AnalyticAt ℂ g x ∧ g x = Complex.log x ∧ ∀ᶠ (z : ℂ) in nhds x, Complex.exp (g z) = z
+Unified.Monodromy.Repeats.on_exp {r : ℝ} {q : ℕ} {F : ℂ → ℂ} (hf : Unified.Monodromy.Repeats r q F) (s : ℂ)
+  (hs : ↑q * s ∈ Unified.Monodromy.half r) : Unified.Monodromy.descend q F (Complex.exp s) = F (↑q * s)
+Unified.Monodromy.log_small {q : ℕ} (hq : 0 < q) (r : ℝ) :
+  ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, ↑q * Complex.log v ∈ Unified.Monodromy.half r
+Unified.Monodromy.Repeats.holomorphic {r : ℝ} {q : ℕ} {F : ℂ → ℂ} (hf : Unified.Monodromy.Repeats r q F) (hq : 0 < q)
+  (an : AnalyticOnNhd ℂ F (Unified.Monodromy.half r)) :
+  ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, AnalyticAt ℂ (Unified.Monodromy.descend q F) v
+Unified.Monodromy.small_exp {p : ℂ → Prop} (hp : ∀ᶠ (z : ℂ) in nhdsWithin 0 {0}ᶜ, p z) :
+  ∃ r, ∀ s ∈ Unified.Monodromy.half r, p (Complex.exp s)
+Unified.Monodromy.exp_constant {U : Set ℂ} {d : ℂ → ℂ} (hc : IsPreconnected U) (cd : ∀ s ∈ U, ContinuousAt d s)
+  (hd : ∀ s ∈ U, Complex.exp (d s) = 1) {s t : ℂ} (hs : s ∈ U) (ht : t ∈ U) : d s = d t
+Unified.Monodromy.half_scale {r : ℝ} {q : ℕ} (hq : 0 < q) {s : ℂ} (hs : s ∈ Unified.Monodromy.half (r / ↑q)) :
+  ↑q * s ∈ Unified.Monodromy.half r
+Unified.Monodromy.unit_log {g : ℂ → ℂ} (hg : AnalyticAt ℂ g 0) (hn : g 0 ≠ 0) :
+  ∃ l, AnalyticAt ℂ l 0 ∧ ∀ᶠ (z : ℂ) in nhds 0, Complex.exp (l z) = g z
+Unified.Monodromy.order_zero {q : ℕ} {r : ℝ} {H g : ℂ → ℂ} {n : ℤ} (hq : 0 < q)
+  (hh : AnalyticOnNhd ℂ H (Unified.Monodromy.half r)) (rep : Unified.Monodromy.Repeats r q H) (hg : AnalyticAt ℂ g 0)
+  (hn : g 0 ≠ 0) (eq : ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, Unified.Monodromy.descend q (Complex.exp ∘ H) v = v ^ n * g v) :
+  n = 0
+Unified.Monodromy.scaled_cauchy {p : Polynomial ℂ} (hp : p ≠ 0) {w : ℂ} (hw : p.IsRoot w) {c : ℂ} {ε : ℝ} (hc : ‖c‖ ≤ ε)
+  (h : ∀ i ∈ Finset.range p.natDegree, ‖c * (p.coeff i / p.leadingCoeff)‖ ≤ ε) : ‖c * w‖ ≤ ε + ε
+Unified.Monodromy.scale_zero {g : ℂ → ℂ} {n m : ℕ} (h : AnalyticAt ℂ (fun z => z ^ n * g z) 0) (lt : n < m) :
+  Filter.Tendsto (fun z => z ^ m * g z) (nhds 0) (nhds 0)
+Unified.Monodromy.common_exponent (d : ℕ) (g : ℕ → ℂ → ℂ) (hm : ∀ (i : ℕ), MeromorphicAt (g i) 0) :
+  ∃ m, 0 < m ∧ ∀ i ∈ Finset.range d, Filter.Tendsto (fun z => z ^ m * g i z) (nhds 0) (nhds 0)
+Unified.Monodromy.root_limit {d m : ℕ} {p : ℂ → Polynomial ℂ} {w : ℂ → ℂ}
+  (hp : ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, p v ≠ 0 ∧ (p v).natDegree = d ∧ (p v).IsRoot (w v)) (hm : 0 < m)
+  (h : ∀ i ∈ Finset.range d, Filter.Tendsto (fun v => v ^ m * ((p v).coeff i / (p v).coeff d)) (nhds 0) (nhds 0)) :
+  Filter.Tendsto (fun v => v ^ m * w v) (nhdsWithin 0 {0}ᶜ) (nhds 0)
+Unified.Monodromy.meromorphic_root {d : ℕ} {p : ℂ → Polynomial ℂ} {w : ℂ → ℂ}
+  (hp : ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, p v ≠ 0 ∧ (p v).natDegree = d ∧ (p v).IsRoot (w v))
+  (hc : ∀ (i : ℕ), MeromorphicAt (fun v => (p v).coeff i) 0) (hw : ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, AnalyticAt ℂ w v) :
+  MeromorphicAt w 0
+Unified.Monodromy.eval_meromorphic {Z : ℂ → ℂ} (hm : MeromorphicAt Z 0) (p : Polynomial ℂ) :
+  MeromorphicAt (fun v => Polynomial.eval (Z v) p) 0
+Unified.Monodromy.algebraic_pole {Z w : ℂ → ℂ} {p : Unified.BranchModel.Curve} (hm : MeromorphicAt Z 0)
+  (hr :
+    ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ,
+      Unified.BranchModel.Regular p (Z v) ∧ Unified.BranchModel.atPoint p (Z v) (w v) = 0)
+  (hw : ∀ᶠ (v : ℂ) in nhdsWithin 0 {0}ᶜ, AnalyticAt ℂ w v) : MeromorphicAt w 0
+Unified.Monodromy.root_after_power {A : ℂ → ℂ} {r : ℝ} {q : ℕ} {p : Unified.BranchModel.Curve} {M : ℂ → ℂ}
+  (ma : MeromorphicAt A 0) (hr : ∀ s ∈ Unified.Monodromy.half r, Unified.BranchModel.Regular p (A (Complex.exp s)))
+  (sec : Unified.Monodromy.LogSection p (A ∘ Complex.exp) (Unified.Monodromy.half r) M) (hq : 0 < q)
+  (rep : Unified.Monodromy.Repeats r q (Complex.exp ∘ M)) :
+  MeromorphicAt (Unified.Monodromy.descend q (Complex.exp ∘ M)) 0
+Unified.Monodromy.unit_after_power {r : ℝ} {q : ℕ} {H : ℂ → ℂ} (hq : 0 < q)
+  (an : AnalyticOnNhd ℂ H (Unified.Monodromy.half r)) (rep : Unified.Monodromy.Repeats r q H)
+  (hm : MeromorphicAt (Unified.Monodromy.descend q (Complex.exp ∘ H)) 0) :
+  meromorphicOrderAt (Unified.Monodromy.descend q (Complex.exp ∘ H)) 0 = 0 ∧
+    ∃ g, AnalyticAt ℂ g 0 ∧ g 0 ≠ 0 ∧ Unified.Monodromy.descend q (Complex.exp ∘ H) =ᶠ[nhdsWithin 0 {0}ᶜ] g
+Unified.Monodromy.covered_unit {A : ℂ → ℂ} {r : ℝ} {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ}
+  {b : I → ℂ} {L : I → ℂ → ℂ} {k : I → ℤ} (o : Unified.Monodromy.Origin P a b)
+  (hk : Unified.Monodromy.Annihilates P a b k) (ma : MeromorphicAt A 0)
+  (u : Unified.Monodromy.Region P (A ∘ Complex.exp) (Unified.Monodromy.half r))
+  (sec : ∀ (i : I), Unified.Monodromy.LogSection (P i) (A ∘ Complex.exp) (Unified.Monodromy.half r) (L i))
+  (reach :
+    ∀ s ∈ Unified.Monodromy.half r, Unified.Monodromy.Chain P a b (A (Complex.exp s)) (Unified.Monodromy.logs L s)) :
+  ∃ q,
+    0 < q ∧
+      Unified.Monodromy.Repeats r q (Unified.LogPeriods.height k L) ∧
+        meromorphicOrderAt (Unified.Monodromy.descend q (Complex.exp ∘ Unified.LogPeriods.height k L)) 0 = 0 ∧
+          ∃ g,
+            AnalyticAt ℂ g 0 ∧
+              g 0 ≠ 0 ∧
+                Unified.Monodromy.descend q (Complex.exp ∘ Unified.LogPeriods.height k L) =ᶠ[nhdsWithin 0 {0}ᶜ] g
+Unified.Monodromy.pickRoot_limit {q : ℕ} (hq : 0 < q) :
+  Filter.Tendsto (Unified.Monodromy.pickRoot q) (nhdsWithin 0 {0}ᶜ) (nhdsWithin 0 {0}ᶜ)
+Unified.Monodromy.selected_log (r : ℝ) : ∀ᶠ (z : ℂ) in nhdsWithin 0 {0}ᶜ, Complex.log z ∈ Unified.Monodromy.half r
+Unified.Monodromy.from_cover {r : ℝ} {q : ℕ} {H g : ℂ → ℂ} (hq : 0 < q) (rep : Unified.Monodromy.Repeats r q H)
+  (hg : AnalyticAt ℂ g 0) (eq : Unified.Monodromy.descend q (Complex.exp ∘ H) =ᶠ[nhdsWithin 0 {0}ᶜ] g) :
+  Filter.Tendsto (fun z => Complex.exp (H (Complex.log z))) (nhdsWithin 0 {0}ᶜ) (nhds (g 0))
+Unified.Monodromy.puncture_limit {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} {A : ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k)
+  (ma : MeromorphicAt A 0) (reg : ∀ᶠ (z : ℂ) in nhdsWithin 0 {0}ᶜ, AnalyticAt ℂ A z ∧ Unified.Monodromy.Reg P (A z))
+  (v : ℂ) : ∃ u, Filter.Tendsto (Unified.Monodromy.atValue P a b k v ∘ A) (nhdsWithin 0 {0}ᶜ) (nhds u)
+Unified.Monodromy.sphere {p : ℂ → Prop} {F : ℂ → ℂ} (hp : ∀ᶠ (z : ℂ) in Filter.cofinite, p z) (op : IsOpen {z | p z})
+  (hol : ∀ (z : ℂ), p z → AnalyticAt ℂ F z)
+  (finite_limits : ∀ (z : ℂ), ∃ l, Filter.Tendsto F (nhdsWithin z {z}ᶜ) (nhds l)) {v : ℂ}
+  (at_infinity : Filter.Tendsto F (Filter.cocompact ℂ) (nhds v)) (z : ℂ) : p z → F z = v
+Unified.Monodromy.finite_center {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k) (v z : ℂ) :
+  ∃ l, Filter.Tendsto (Unified.Monodromy.atValue P a b k v) (nhdsWithin z {z}ᶜ) (nhds l)
+Unified.Monodromy.infinite_center {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k) (v : ℂ) :
+  ∃ l, Filter.Tendsto (Unified.Monodromy.atValue P a b k v) (Filter.cocompact ℂ) (nhds l)
+Unified.Monodromy.value_constant {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k) (v : ℂ) {z w : ℂ}
+  (hz : Unified.Monodromy.Reg P z) (hw : Unified.Monodromy.Reg P w) :
+  Unified.Monodromy.atValue P a b k v z = Unified.Monodromy.atValue P a b k v w
+Unified.Monodromy.branchPoly_constant {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z w : ℂ} {b : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k)
+  (hz : Unified.Monodromy.Reg P z) (hw : Unified.Monodromy.Reg P w) :
+  Unified.Monodromy.branchPoly P a b k z = Unified.Monodromy.branchPoly P a b k w
+Unified.Monodromy.finite_choices {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k) :
+  {v |
+      ∃ z l,
+        Unified.Monodromy.Reg P z ∧
+          Unified.Monodromy.Chain P a b z l ∧ v = Unified.Monodromy.monomialValue k (Unified.Monodromy.vals l)}.Finite
+Unified.Monodromy.finite_constant {z w : ℂ} {U : Set ℂ} {F : ℂ → ℂ} (hc : IsPreconnected U)
+  (cf : ∀ x ∈ U, ContinuousAt F x) {V : Set ℂ} (fi : V.Finite) (val : ∀ x ∈ U, F x ∈ V) (hz : z ∈ U) (hw : w ∈ U) :
+  F z = F w
+Unified.Monodromy.on_chain {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z w : ℂ} {b l m : I → ℂ}
+  {k : I → ℤ} (o : Unified.Monodromy.Origin P a b) (hk : Unified.Monodromy.Annihilates P a b k)
+  (h : Unified.Monodromy.Chain P z l w m) (start : Unified.Monodromy.Chain P a b z l) :
+  Unified.Monodromy.monomialValue k (Unified.Monodromy.vals l) =
+    Unified.Monodromy.monomialValue k (Unified.Monodromy.vals m)
+Unified.Monodromy.local_product {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (hk : Unified.Monodromy.Annihilates P a b k) :
+  ∀ᶠ (z : ℂ) in nhds a,
+    Unified.Monodromy.monomialValue k (Unified.Monodromy.vals (Unified.Monodromy.logs L z)) =
+      Unified.Monodromy.monomialValue k (Unified.Monodromy.vals b)
+Unified.Monodromy.angle_separate (a : ℝ) (z : ℂ) : ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Phases.angle t ≠ z
+Unified.Monodromy.angle_avoid (a : ℝ) {p : ℂ → Prop} (hp : ∀ᶠ (z : ℂ) in Filter.cofinite, p z) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a (Set.Ioi a), p (Unified.Phases.angle t)
+Unified.Monodromy.angle_trans (a : ℝ) : Transcendental ℂ (Unified.Germs.analytic (Unified.Phases.angle_analytic a))
+Unified.Monodromy.log_pair {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : x ≠ y) : 0 < (x - y) * (Real.log x - Real.log y)
+Unified.Monodromy.strict_pairing {I : Type} [Fintype I] {x y : I → ℝ} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (he : ∑ i, (x i - y i) * (Real.log (x i) - Real.log (y i)) = 0) (i : I) : x i = y i
+Unified.Monodromy.log_total {I : Type} [Fintype I] {x : I → ℝ} (hx : ∀ (i : I), 0 < x i) (k : I → ℤ) :
+  Real.log (∏ i, x i ^ k i) = ∑ i, ↑(k i) * Real.log (x i)
+Unified.Monodromy.two_points {I J : Type} [Fintype I] [Fintype J] {x y : I → ℝ} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (k : J → I → ℤ) (r : J → ℝ) (diff : ∀ (i : I), x i - y i = ∑ j, ↑(k j i) * r j)
+  (eq : ∀ (j : J), ∏ i, x i ^ k j i = ∏ i, y i ^ k j i) (i : I) : x i = y i
+Unified.Monodromy.positive_arc {I : Type} [Fintype I] {f : I → ℝ → ℝ} {P : I → Unified.BranchModel.Curve} {c b : ℝ}
+  (good : Unified.Monodromy.Good P) (hr : Unified.Monodromy.Reg P (Unified.Phases.angle b))
+  (hf : ∀ (i : I), AnalyticAt ℝ (f i) b) (hp : ∀ (i : I), 0 < f i b)
+  (eq : ∀ (i : I), ∀ᶠ (t : ℝ) in nhds b, Unified.BranchModel.atPoint (P i) (Unified.Phases.angle t) ↑(f i t) = 0)
+  (ec : ∀ᶠ (t : ℝ) in nhds b, ∑ i, f i t * Real.log (f i t) = c) : ∀ᶠ (t : ℝ) in nhds b, ∀ (i : I), f i t = f i b
+Unified.Monodromy.rigidity {I : Type} [Fintype I] {f : I → ℝ → ℝ} {a : ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  (hp : ∀ (i : I), 0 < f i a)
+  (alg :
+    ∀ (i : I),
+      IsAlgebraic (↥ℂ⟮Unified.Germs.analytic (Unified.Phases.angle_analytic a)⟯) (Unified.Germs.realGerm (hf i)))
+  {c : ℝ} (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∑ i, f i t * Real.log (f i t) = c) :
+  ∀ᶠ (t : ℝ) in nhds a, ∀ (i : I), f i t = f i a
+Unified.Phases.arc_analytic {I J : Type} [Fintype J] [Fintype I] [DecidableEq I] (B : J → SymmetryOrderLaw.Mat I)
+  (z : J → ℂ) (k : J → ℤ) (a : ℝ) : AnalyticAt ℝ (Unified.Phases.arc B z k) a
+Unified.Phases.arc_field {I J : Type} [Fintype J] [Fintype I] [DecidableEq I] (B : J → SymmetryOrderLaw.Mat I)
+  (z : J → ℂ) (k : J → ℤ) {a : ℝ} (ha : AnalyticAt ℝ (Unified.Phases.arc B z k) a) (i l : I) :
+  Unified.Germs.analytic (Unified.Observations.entry ha i l) ∈
+    ℂ⟮Unified.Germs.analytic (Unified.Phases.angle_analytic a)⟯
+Unified.Phases.circle_of {I J : Type} [Fintype J] [Fintype I] [DecidableEq I] (crit : Unified.Phases.CircleCriterion I)
+  (B : J → SymmetryOrderLaw.Mat I) (z : J → ℂ) (k : J → ℤ)
+  (hv : ∀ (s : ℝ), SymmetryOrderLaw.State (Unified.Phases.arc B z k s)) {c : ℝ}
+  (he : ∀ (s : ℝ), Unified.Phases.natural ⟨Unified.Phases.arc B z k s, hv s⟩ = c) :
+  SymmetryOrderLaw.SpectrallyConstant (Unified.Phases.arc B z k) fun s => (hv s).left.left
+Unified.Phases.moments_of_circles {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+  (crit : Unified.Phases.CircleCriterion I) {B : J → SymmetryOrderLaw.Mat I} {ω : J → ℝ} {c : ℝ}
+  (level :
+    ∀ z ∈ Unified.Phases.joint ω,
+      ∃ (h : SymmetryOrderLaw.State (Unified.Phases.evaluate B z)),
+        Unified.Phases.natural ⟨Unified.Phases.evaluate B z, h⟩ = c)
+  (n : ℕ) (k : J → ℤ) (hk : Unified.ProductParameter.Perp ω k) (z : J → ℂ) (hz : z ∈ Unified.Phases.joint ω) (s : ℝ) :
+  Unified.Phases.observable B n (z * Unified.Phases.direction k s) = Unified.Phases.observable B n z
+Unified.Phases.phase_moments {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (crit : Unified.Phases.CircleCriterion I) {B : J → SymmetryOrderLaw.Mat I} {ω : J → ℝ} {c : ℝ}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (he : ∀ (t : ℝ), Unified.Phases.natural ⟨A t, hv t⟩ = c)
+  (rep : ∀ (t : ℝ), A t = Unified.Phases.evaluate B (Unified.Phases.orbit ω t)) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.Phases.from_criterion {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (crit : Unified.Phases.CircleCriterion I) (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t))
+  (ode : SymmetryOrderLaw.Follows M A)
+  (he : ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.Phases.monodromy_rigidity {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (he : ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.Phases.loop_rigidity {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (he : ∀ (u v : ℝ), Unified.entropyRead (A u) (hv u) = Unified.entropyRead (A v) (hv v)) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.Monodromy.Chain.regular {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) (hz : Unified.Monodromy.Reg P z) : Unified.Monodromy.Reg P w
+Unified.Monodromy.Chain.joined {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  (h : Unified.Monodromy.Chain P z l w m) (hz : Unified.Monodromy.Reg P z) (hl : Unified.Monodromy.Root P z l) :
+  JoinedIn (Unified.Monodromy.totalSpace P) (z, l) (w, m)
+Unified.Monodromy.chain_of_joined {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ} [Fintype I]
+  (good : Unified.Monodromy.Good P) (h : JoinedIn (Unified.Monodromy.totalSpace P) (z, l) (w, m)) :
+  Unified.Monodromy.Chain P z l w m
+Unified.Monodromy.chain_iff_joined {I : Type} {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ} [Fintype I]
+  (good : Unified.Monodromy.Good P) (hz : Unified.Monodromy.Reg P z) (hl : Unified.Monodromy.Root P z l) :
+  Unified.Monodromy.Chain P z l w m ↔ JoinedIn (Unified.Monodromy.totalSpace P) (z, l) (w, m)
+Unified.Monodromy.returns_iff {I : Type} {P : I → Unified.BranchModel.Curve} {z : ℂ} {l : I → ℂ} [Fintype I]
+  (good : Unified.Monodromy.Good P) (hz : Unified.Monodromy.Reg P z) (hl : Unified.Monodromy.Root P z l) (n : I → ℤ) :
+  Unified.Monodromy.Returns P z l n ↔
+    JoinedIn (Unified.Monodromy.totalSpace P) (z, l) (z, Unified.Monodromy.translate n l)
+Unified.Monodromy.LiftTo.forward {I : Type} {P : I → Unified.BranchModel.Curve} {γ : ℝ → ℂ} {l : I → ℂ} {s t : ℝ}
+  (h : Unified.Monodromy.LiftTo P γ l s) (hs : 0 ≤ s) (st : s ≤ t) (cg : ContinuousOn γ (Set.Icc s t)) {U : Set ℂ}
+  (d : Unified.Monodromy.Disk P U) (sub : Set.MapsTo γ (Set.Icc s t) U) : Unified.Monodromy.LiftTo P γ l t
+Unified.Monodromy.LiftTo.move {I : Type} {P : I → Unified.BranchModel.Curve} {γ : ℝ → ℂ} {l : I → ℂ} {s t : ℝ}
+  (h : Unified.Monodromy.LiftTo P γ l s) (hs : 0 ≤ s) (cg : ContinuousOn γ (Set.Icc s t)) {U : Set ℂ}
+  (d : Unified.Monodromy.Disk P U) (sub : Set.MapsTo γ (Set.Icc s t) U) : Unified.Monodromy.LiftTo P γ l t
+Unified.Monodromy.path_lift {I : Type} {P : I → Unified.BranchModel.Curve} {γ : ℝ → ℂ} {l : I → ℂ} [Fintype I]
+  (good : Unified.Monodromy.Good P) (cg : ContinuousOn γ (Set.Icc 0 1))
+  (reg : ∀ t ∈ Set.Icc 0 1, Unified.Monodromy.Reg P (γ t)) (init : Unified.Monodromy.Root P (γ 0) l) :
+  Unified.Monodromy.LiftTo P γ l 1
+Unified.Monodromy.FollowsLog.unique {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {l : I → ℂ}
+  {γ : ↑unitInterval → ℂ} {F G : ↑unitInterval → I → ℂ} (cg : Continuous γ)
+  (reg : ∀ (s : ↑unitInterval), Unified.Monodromy.Reg P (γ s)) (f : Unified.Monodromy.FollowsLog P γ l F)
+  (g : Unified.Monodromy.FollowsLog P γ l G) : F = G
+Unified.Monodromy.FollowsLog.germs {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {l : I → ℂ}
+  {γ : ↑unitInterval → ℂ} {F : ↑unitInterval → I → ℂ} (f : Unified.Monodromy.FollowsLog P γ l F)
+  (good : Unified.Monodromy.Good P) (cg : Continuous γ) (reg : ∀ (s : ↑unitInterval), Unified.Monodromy.Reg P (γ s))
+  (t : ↑unitInterval) :
+  ∃ U L,
+    γ t ∈ U ∧
+      Unified.Monodromy.Disk P U ∧
+        (∀ (i : I), Unified.Monodromy.LogSection (P i) id U (L i)) ∧
+          ∀ᶠ (s : ↑unitInterval) in nhds t, Unified.Monodromy.logs L (γ s) = F s
+Unified.Monodromy.unique_path {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {l : I → ℂ}
+  {γ : ↑unitInterval → ℂ} (good : Unified.Monodromy.Good P) (cg : Continuous γ)
+  (reg : ∀ (s : ↑unitInterval), Unified.Monodromy.Reg P (γ s)) (init : Unified.Monodromy.Root P (γ 0) l) :
+  ∃! F, Unified.Monodromy.FollowsLog P γ l F
+Unified.Splitting.Expr.base {I : Type} {a : ℝ} {p : Unified.Splitting.Tuple I} : Unified.Splitting.Expr p a p
+Unified.Splitting.Expr.mul {I : Type} {a : ℝ} {p q r : Unified.Splitting.Tuple I} (h : Unified.Splitting.Expr p a q)
+  (k : Unified.Splitting.Expr p a r) : Unified.Splitting.Expr p a fun t i => q t i * r t i
+Unified.Splitting.Expr.sub {I : Type} {a : ℝ} {p q r : Unified.Splitting.Tuple I} (h : Unified.Splitting.Expr p a q)
+  (k : Unified.Splitting.Expr p a r) : Unified.Splitting.Expr p a fun t i => q t i - r t i
+Unified.Splitting.Expr.sum {I : Type} {a : ℝ} {p : Unified.Splitting.Tuple I} {ι : Type} (s : Finset ι)
+  (v : ι → Unified.Splitting.Tuple I) (h : ∀ j ∈ s, Unified.Splitting.Expr p a (v j)) :
+  Unified.Splitting.Expr p a fun t i => ∑ j ∈ s, v j t i
+Unified.Splitting.Expr.same {I : Type} {a : ℝ} {p q : Unified.Splitting.Tuple I} (h : Unified.Splitting.Expr p a q)
+  {t : ℝ} {i j : I} (e : p t i = p t j) : q t i = q t j
+Unified.Splitting.Expr.eval {I : Type} {a : ℝ} {p q : Unified.Splitting.Tuple I} (h : Unified.Splitting.Expr p a q)
+  (P : Polynomial ℝ) : Unified.Splitting.Expr p a fun t i => Polynomial.eval (q t i) P
+Unified.Splitting.Expr.trace {I : Type} {a : ℝ} {p q : Unified.Splitting.Tuple I} [Fintype I]
+  (h : Unified.Splitting.Expr p a q) (m : Unified.SpectralChart.MomentAnalytic p) :
+  MeromorphicAt (fun t => ∑ i, q t i) a
+Unified.Splitting.Expr.pairing {I : Type} {a : ℝ} {p q r : Unified.Splitting.Tuple I} [Fintype I]
+  (h : Unified.Splitting.Expr p a q) (k : Unified.Splitting.Expr p a r) (m : Unified.SpectralChart.MomentAnalytic p) :
+  MeromorphicAt (Unified.Splitting.pair q r) a
+Unified.Splitting.self_nonneg {I : Type} [Fintype I] (q : Unified.Splitting.Tuple I) (t : ℝ) :
+  0 ≤ Unified.Splitting.pair q q t
+Unified.Splitting.self_zero {I : Type} [Fintype I] (q : Unified.Splitting.Tuple I) (t : ℝ)
+  (z : Unified.Splitting.pair q q t = 0) : q t = 0
+Unified.Splitting.even_order {a : ℝ} {f : ℝ → ℝ} (m : MeromorphicAt f a) (nn : ∀ (t : ℝ), 0 ≤ f t)
+  (nz : ¬∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, f t = 0) :
+  ∃ n g, AnalyticAt ℝ g a ∧ 0 < g a ∧ ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, f t = (t - a) ^ (n + n) * g t
+Unified.Splitting.Normal.ne {a : ℝ} {I : Type} [Fintype I] {q : Unified.Splitting.Tuple I}
+  (h : Unified.Splitting.Normal q a) : ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Splitting.pair q q t ≠ 0
+Unified.Splitting.normalize {a : ℝ} {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I}
+  (h : Unified.Splitting.Expr p a q) (m : Unified.SpectralChart.MomentAnalytic p)
+  (z : ¬∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, q t = 0) :
+  ∃ c, MeromorphicAt c a ∧ Unified.Splitting.Normal (fun t i => c t * q t i) a
+Unified.Splitting.Frame.regular {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ,
+    (∀ q ∈ s, Unified.Splitting.pair q q t ≠ 0) ∧ ∀ q ∈ s, ∀ r ∈ s, q ≠ r → Unified.Splitting.pair q r t = 0
+Unified.Splitting.Frame.bound {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s) : s.card ≤ Fintype.card I
+Unified.Splitting.Frame.enlarge {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} [DecidableEq (Unified.Splitting.Tuple I)] (h : Unified.Splitting.Frame p a s)
+  (hq : Unified.Splitting.Expr p a q) (hn : Unified.Splitting.Normal q a)
+  (ho : ∀ v ∈ s, ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.Splitting.pair q v t = 0) :
+  q ∉ s ∧ Unified.Splitting.Frame p a (insert q s)
+Unified.Splitting.maximal {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I}
+  (m : Unified.SpectralChart.MomentAnalytic p) (a : ℝ) :
+  ∃ s, Unified.Splitting.Frame p a s ∧ Unified.Splitting.Complete a p s
+Unified.Splitting.Frame.project_expr {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s)
+  (m : Unified.SpectralChart.MomentAnalytic p) (hq : Unified.Splitting.Expr p a q) :
+  Unified.Splitting.Expr p a (Unified.Splitting.project s q)
+Unified.Splitting.Frame.projects {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s) (c : Unified.Splitting.Complete a p s)
+  (m : Unified.SpectralChart.MomentAnalytic p) (hq : Unified.Splitting.Expr p a q) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∀ (i : I), q t i = Unified.Splitting.project s q t i
+Unified.Splitting.weighted_symm {I : Type} [Fintype I] (p v w : Unified.Splitting.Tuple I) (t : ℝ) :
+  Unified.Splitting.weighted p v w t = Unified.Splitting.weighted p w v t
+Unified.Splitting.kernel_product {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I}
+  {s : Finset (Unified.Splitting.Tuple I)} {t : ℝ}
+  (h : ∀ v ∈ s, ∀ (i : I), p t i * v t i = Unified.Splitting.project s (fun u k => p u k * v u k) t i) (i j : I) :
+  p t i * Unified.Splitting.kernel s t i j =
+    ∑ v ∈ s,
+      ∑ w ∈ s,
+        Unified.Splitting.weighted p v w t * w t i * v t j / Unified.Splitting.pair w w t / Unified.Splitting.pair v v t
+Unified.Splitting.Frame.commutes {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I} {a : ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s) (c : Unified.Splitting.Complete a p s)
+  (m : Unified.SpectralChart.MomentAnalytic p) :
+  ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, ∀ (i j : I), Unified.Splitting.kernel s t i j ≠ 0 → p t i = p t j
+Unified.Splitting.refine_samples {a : ℝ} {P : ℝ → Prop} (h : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, P t) :
+  ∃ u, ↑u ≤ nhdsWithin a {a}ᶜ ∧ ∀ᶠ (t : ℝ) in ↑u, P t
+Unified.Splitting.tuple_limit {I : Type} [Fintype I] {a : ℝ} {q : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  (hu : ↑u ≤ nhdsWithin a {a}ᶜ) {L : ℝ} (h : Filter.Tendsto (Unified.Splitting.pair q q) (nhdsWithin a {a}ᶜ) (nhds L)) :
+  ∃ x, Filter.Tendsto q (↑u) (nhds x)
+Unified.Splitting.base_limit {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  (hu : ↑u ≤ nhdsWithin a {a}ᶜ) (m : Unified.SpectralChart.MomentAnalytic p) : ∃ x, Filter.Tendsto p (↑u) (nhds x)
+Unified.Splitting.Frame.limits {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} (h : Unified.Splitting.Frame p a s) (hu : ↑u ≤ nhdsWithin a {a}ᶜ) :
+  ∃ X, ∀ v ∈ s, Filter.Tendsto v (↑u) (nhds (X v))
+Unified.Splitting.pair_limit {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ} {y z : I → ℝ}
+  (hy : Filter.Tendsto p (↑u) (nhds y)) (hz : Filter.Tendsto q (↑u) (nhds z)) :
+  Filter.Tendsto (Unified.Splitting.pair p q) (↑u) (nhds (∑ i, y i * z i))
+Unified.Splitting.Frame.mass_pos {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} {x : Unified.Splitting.Tuple I → I → ℝ} (h : Unified.Splitting.Frame p a s)
+  (hu : ↑u ≤ nhdsWithin a {a}ᶜ) (hx : ∀ v ∈ s, Filter.Tendsto v (↑u) (nhds (x v))) (v : Unified.Splitting.Tuple I)
+  (hv : v ∈ s) : 0 < Unified.Splitting.mass (x v)
+Unified.Splitting.Frame.support {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} {x : Unified.Splitting.Tuple I → I → ℝ} (h : Unified.Splitting.Frame p a s)
+  (c : Unified.Splitting.Complete a p s) (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ)
+  (hx : ∀ v ∈ s, Filter.Tendsto v (↑u) (nhds (x v))) (i : I) : ∃ v ∈ s, x v i ≠ 0
+Unified.Splitting.Frame.blocks {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  {s : Finset (Unified.Splitting.Tuple I)} {x : Unified.Splitting.Tuple I → I → ℝ} (h : Unified.Splitting.Frame p a s)
+  (c : Unified.Splitting.Complete a p s) (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ)
+  (hx : ∀ v ∈ s, Filter.Tendsto v (↑u) (nhds (x v))) :
+  ∀ᶠ (t : ℝ) in ↑u, ∀ (i j : I), (∀ v ∈ s, x v i = x v j) → p t i = p t j
+Unified.Splitting.combine {I : Type} [Fintype I] (x y : I → ℝ) :
+  ∃ c, c ≠ 0 ∧ ∀ (i j : I), x i + c * y i = x j + c * y j → x i = x j ∧ y i = y j
+Unified.Splitting.compress {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  (s : Finset (Unified.Splitting.Tuple I)) (x : Unified.Splitting.Tuple I → I → ℝ)
+  (he : ∀ v ∈ s, Unified.Splitting.Expr p a v) (hx : ∀ v ∈ s, Filter.Tendsto v (↑u) (nhds (x v))) :
+  ∃ q y, Unified.Splitting.Expr p a q ∧ Filter.Tendsto q (↑u) (nhds y) ∧ ∀ (i j : I), y i = y j → ∀ v ∈ s, x v i = x v j
+Unified.Splitting.separator {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ) :
+  ∃ q y,
+    Unified.Splitting.Expr p a q ∧
+      Filter.Tendsto q (↑u) (nhds y) ∧ ∀ᶠ (t : ℝ) in ↑u, ∀ (i j : I), y i = y j → p t i = p t j
+Unified.Splitting.remove_pole {a : ℝ} {u : Ultrafilter ℝ} (hu : ↑u ≤ nhdsWithin a {a}ᶜ) {f : ℝ → ℝ}
+  (h : MeromorphicAt f a) {L : ℝ} (l : Filter.Tendsto f (↑u) (nhds L)) :
+  ∃ g, AnalyticAt ℝ g a ∧ ∀ᶠ (t : ℝ) in ↑u, g t = f t
+Unified.Splitting.inverse_chart {a : ℝ} {u : Ultrafilter ℝ} {I : Type} [Fintype I] {p q : Unified.Splitting.Tuple I}
+  {x : I → ℝ} (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ)
+  (e : Unified.Splitting.Expr p a q) (l : Filter.Tendsto q (↑u) (nhds x))
+  (same : ∀ᶠ (t : ℝ) in ↑u, Unified.Recurring.pattern (q t) = Unified.Recurring.pattern x) :
+  Unified.Splitting.Branches q u a
+Unified.Splitting.separated_branches {I : Type} [Fintype I] {a : ℝ} {p q : Unified.Splitting.Tuple I} {x : I → ℝ}
+  {u : Ultrafilter ℝ} (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ)
+  (e : Unified.Splitting.Expr p a q) (l : Filter.Tendsto q (↑u) (nhds x))
+  (same : ∀ᶠ (t : ℝ) in ↑u, ∀ (i j : I), x i = x j → p t i = p t j) : Unified.Splitting.Branches q u a
+Unified.Splitting.split_samples {I : Type} [Fintype I] {a : ℝ} {p : Unified.Splitting.Tuple I} {u : Ultrafilter ℝ}
+  (m : Unified.SpectralChart.MomentAnalytic p) (hu : ↑u ≤ nhdsWithin a {a}ᶜ) : Unified.Splitting.Branches p u a
+Unified.Splitting.analytic_splitting {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I}
+  (m : Unified.SpectralChart.MomentAnalytic p) (a : ℝ) :
+  ∃ f, (∀ (i : I), AnalyticAt ℝ (f i) a) ∧ ∀ᶠ (t : ℝ) in nhds a, ∀ (n : ℕ), ∑ i, f i t ^ n = ∑ i, p t i ^ n
+Unified.Splitting.local_spectrum {I : Type} [Fintype I] {p : Unified.Splitting.Tuple I}
+  (m : Unified.SpectralChart.MomentAnalytic p) (a : ℝ) :
+  ∃ f, (∀ (i : I), AnalyticAt ℝ (f i) a) ∧ ∀ᶠ (t : ℝ) in nhds a, ∀ (y : ℝ), {i | f i t = y}.card = {i | p t i = y}.card
+Unified.Splitting.locate {I : Type} [Fintype I] {x y : I → ℝ} (eq : ∀ (n : ℕ), ∑ i, x i ^ n = ∑ i, y i ^ n) (i : I) :
+  ∃ j, x i = y j
+Unified.Splitting.log_obstruction {a : ℝ} {f : ℝ → ℝ} (h : MeromorphicAt f a)
+  (e : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, f t = Real.log (t - a)) : False
+Unified.Splitting.log_coefficients {a : ℝ} {f g : ℝ → ℝ} (hf : AnalyticAt ℝ f a) (hg : AnalyticAt ℝ g a)
+  (e : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, f t = g t * Real.log (t - a)) :
+  (∀ᶠ (t : ℝ) in nhds a, f t = 0) ∧ ∀ᶠ (t : ℝ) in nhds a, g t = 0
+Unified.Splitting.log_term {a : ℝ} {f : ℝ → ℝ} (h : AnalyticAt ℝ f a) :
+  ∃ A B,
+    AnalyticAt ℝ A a ∧
+      AnalyticAt ℝ B a ∧
+        ∀ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ,
+          f t * Real.log (f t) = A t + B t * Real.log (t - a) ∧ (0 ≤ f t → 0 ≤ B t) ∧ (f a = 0 → B t = 0 → f t = 0)
+Unified.Splitting.fixed_zeros {a : ℝ} {I : Type} [Fintype I] {f : I → ℝ → ℝ} (hf : ∀ (i : I), AnalyticAt ℝ (f i) a)
+  {c : ℝ} (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, (∀ (i : I), 0 ≤ f i t) ∧ ∑ i, f i t * Real.log (f i t) = c) :
+  ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, (∀ (i : I), f i a = 0 → f i t = 0) ∧ ∑ i, f i t * Real.log (f i t) = c
+Unified.EntropyOrbit.accumulating_natural {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {a c : ℝ}
+  (he :
+    ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ,
+      ∑ i, (hv t).left.left.eigenvalues i * Real.log ((hv t).left.left.eigenvalues i) = c) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.EntropyOrbit.accumulating {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {a c : ℝ}
+  (he : ∃ᶠ (t : ℝ) in nhdsWithin a {a}ᶜ, Unified.entropyRead (A t) (hv t) = c) :
+  SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left
+Unified.EntropyOrbit.finite_on_compact {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I}
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A)
+  (hn : ¬SymmetryOrderLaw.SpectrallyConstant A fun t => (hv t).left.left) (c : ℝ) {K : Set ℝ} (hk : IsCompact K) :
+  {t | t ∈ K ∧ Unified.entropyRead (A t) (hv t) = c}.Finite
+Unified.Monodromy.constant_height {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} {L : I → ℂ → ℂ} (h : Unified.Monodromy.Element P a b L) (e : Unified.Monodromy.ConstantProduct k L a) :
+  ∀ᶠ (z : ℂ) in nhds a, Unified.LogPeriods.height k L z = Unified.LogPeriods.height k L a
+Unified.Monodromy.Chain.fixed {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  {k : I → ℤ} {c : ℂ} (h : Unified.Monodromy.Chain P z l w m) (init : Unified.Monodromy.FixedHeight P k c z l) :
+  Unified.Monodromy.FixedHeight P k c w m
+Unified.Monodromy.annihilates_of_constant {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {k : I → ℤ} {L : I → ℂ → ℂ} (h : Unified.Monodromy.Element P a b L) (e : Unified.Monodromy.ConstantProduct k L a) :
+  Unified.Monodromy.Annihilates P a b k
+Unified.Monodromy.constant_iff {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L) (k : I → ℤ) :
+  Unified.Monodromy.ConstantProduct k L a ↔ Unified.Monodromy.Annihilates P a b k
+Unified.IntegralSpace.orthogonality {I : Type} [Fintype I] {S : Set (I → ℤ)} {x : I → ℝ} :
+  x ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space S) ↔ ∀ n ∈ S, ∑ i, x i * ↑(n i) = 0
+Unified.IntegralSpace.lattice {I : Type} [Fintype I] {S : Set (I → ℤ)} {k : I → ℤ} :
+  Unified.IntegralSpace.vector k ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space S) ↔
+    k ∈ Unified.IntegralSpace.orthogonal S
+Unified.IntegralSpace.integral_span {I : Type} [Fintype I] (S : Set (I → ℤ)) :
+  Unified.IntegralSpace.perp (Unified.IntegralSpace.space S) =
+    Unified.IntegralSpace.space (Unified.IntegralSpace.orthogonal S)
+Unified.IntegralSpace.finite_basis {I : Type} [Fintype I] (S : Set (I → ℤ)) :
+  ∃ B,
+    B.Finite ∧
+      B ⊆ Unified.IntegralSpace.vector '' S ∧
+        LinearIndependent ℝ Subtype.val ∧ Submodule.span ℝ B = Unified.IntegralSpace.space S
+Unified.IntegralSpace.twice {I : Type} [Fintype I] (W : Submodule ℝ (I → ℝ)) :
+  Unified.IntegralSpace.perp (Unified.IntegralSpace.perp W) = W
+Unified.IntegralSpace.log_difference {I : Type} [Fintype I] {x y : I → ℝ} {S : Set (I → ℤ)} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (h : ∀ k ∈ Unified.IntegralSpace.orthogonal S, ∏ i, x i ^ k i = ∏ i, y i ^ k i) :
+  (fun i => Real.log (x i) - Real.log (y i)) ∈ Unified.IntegralSpace.space S
+Unified.IntegralSpace.separate {I : Type} [Fintype I] {x y : I → ℝ} {S : Set (I → ℤ)} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (xx : x ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space S))
+  (yy : y ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space S))
+  (h : ∀ k ∈ Unified.IntegralSpace.orthogonal S, ∏ i, x i ^ k i = ∏ i, y i ^ k i) (i : I) : x i = y i
+Unified.Monodromy.exponents_exact {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L) :
+  Unified.Monodromy.exponentsOf L a = Unified.IntegralSpace.orthogonal (Unified.Monodromy.periodsOf P a b)
+Unified.Monodromy.spaces_exact {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L) :
+  Unified.IntegralSpace.perp (Unified.IntegralSpace.space (Unified.Monodromy.periodsOf P a b)) =
+    Unified.IntegralSpace.space (Unified.Monodromy.exponentsOf L a)
+Unified.Monodromy.simultaneous_relations {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a c : ℂ}
+  {b : I → ℂ} {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (he : ∀ᶠ (z : ℂ) in nhds a, Unified.LogPeriods.entropy L z = c) :
+  ∀ᶠ (z : ℂ) in nhds a, ∀ n ∈ Unified.Monodromy.periodsOf P a b, Unified.LogPeriods.moment n L z = 0
+Unified.Monodromy.simultaneous_products {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a : ℂ} {b : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L) :
+  ∀ᶠ (z : ℂ) in nhds a,
+    ∀ k ∈ Unified.IntegralSpace.orthogonal (Unified.Monodromy.periodsOf P a b),
+      Unified.Monodromy.monomialValue k (Unified.Monodromy.vals (Unified.Monodromy.logs L z)) =
+        Unified.Monodromy.monomialValue k (Unified.Monodromy.vals b)
+Unified.Monodromy.real_perp {I : Type} [Fintype I] {L : I → ℂ → ℂ} {S : Set (I → ℤ)} {x : I → ℝ} {z : ℂ}
+  (h : ∀ n ∈ S, Unified.LogPeriods.moment n L z = 0) (r : ∀ (i : I), Complex.exp (L i z) = ↑(x i)) :
+  x ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space S)
+Unified.Monodromy.positive_points {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a c : ℂ} {b : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (he : ∀ᶠ (z : ℂ) in nhds a, Unified.LogPeriods.entropy L z = c) {y : I → ℝ} (hy : ∀ (i : I), 0 < y i)
+  (ry : ∀ (i : I), Complex.exp (L i a) = ↑(y i)) :
+  ∀ᶠ (z : ℂ) in nhds a,
+    ∀ (x : I → ℝ), (∀ (i : I), 0 < x i) → (∀ (i : I), Complex.exp (L i z) = ↑(x i)) → ∀ (i : I), x i = y i
+Unified.Monodromy.Chain.relation {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {z w : ℂ} {l m : I → ℂ}
+  {n : I → ℤ} (h : Unified.Monodromy.Chain P z l w m) (init : Unified.Monodromy.RelationAt P n z l) :
+  Unified.Monodromy.RelationAt P n w m
+Unified.Monodromy.endpoint_perp {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z c : ℂ} {b l : I → ℂ}
+  {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (he : ∀ᶠ (t : ℂ) in nhds a, Unified.LogPeriods.entropy L t = c) (path : Unified.Monodromy.Chain P a b z l) {x : I → ℝ}
+  (rx : ∀ (i : I), Unified.Monodromy.vals l i = ↑(x i)) :
+  x ∈ Unified.IntegralSpace.perp (Unified.IntegralSpace.space (Unified.Monodromy.periodsOf P a b))
+Unified.Monodromy.positive_connected {I : Type} [Fintype I] {P : I → Unified.BranchModel.Curve} {a z w c : ℂ}
+  {b l m : I → ℂ} {L : I → ℂ → ℂ} (o : Unified.Monodromy.Origin P a b) (h : Unified.Monodromy.Element P a b L)
+  (he : ∀ᶠ (t : ℂ) in nhds a, Unified.LogPeriods.entropy L t = c)
+  (p : JoinedIn (Unified.Monodromy.totalSpace P) (a, b) (z, l))
+  (q : JoinedIn (Unified.Monodromy.totalSpace P) (a, b) (w, m)) {x y : I → ℝ} (hx : ∀ (i : I), 0 < x i)
+  (hy : ∀ (i : I), 0 < y i) (rx : ∀ (i : I), Unified.Monodromy.vals l i = ↑(x i))
+  (ry : ∀ (i : I), Unified.Monodromy.vals m i = ↑(y i)) (i : I) : x i = y i
+Unified.Paper.velocity_hermitian {I : Type} [Fintype I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (h : ∀ (s : ℝ), Matrix.IsHermitian (A s)) (hd : Differentiable ℝ A) (s : ℝ) : Matrix.IsHermitian (deriv A s)
+Unified.Paper.drift_trace {I : Type} [Fintype I] [DecidableEq I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (h : ∀ (s : ℝ), Matrix.IsHermitian (A s)) (hd : Differentiable ℝ A) (s a : ℝ) :
+  ↑(SymmetryOrderLaw.reading (SymmetryOrderLaw.block (h s) a) (deriv A s)) =
+    (SymmetryOrderLaw.block (h s) a * deriv A s).trace
+Unified.Paper.full_trace_iff {I : Type} [Fintype I] [DecidableEq I] {A : ℝ → SymmetryOrderLaw.Mat I}
+  (h : ∀ (s : ℝ), Matrix.IsHermitian (A s)) (hd : Differentiable ℝ A) :
+  SymmetryOrderLaw.DriftFree A h ↔
+    ∀ (s a : ℝ), a ∈ SymmetryOrderLaw.levels (h s) → (SymmetryOrderLaw.block (h s) a * deriv A s).trace = 0
+Unified.Paper.T28_source {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I} [Nonempty I]
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {B : ℝ → SymmetryOrderLaw.Mat I}
+  (hb : ∀ (t : ℝ), Matrix.IsHermitian (B t)) (matchB : ∀ (t : ℝ), SymmetryOrderLaw.MomentMatch (A t) (B t)) :
+  have h := fun t => (hv t).left.left;
+  have C := fun t => SymmetryOrderLaw.symmetricInfo (hb t) + SymmetryOrderLaw.orderedInfo (h t) (hb t);
+  have S := SymmetryOrderLaw.SpectrallyConstant A h;
+  ((∀ (u v : ℝ), C u = C v) ↔ S) ∧
+    (S ↔ ∀ (t a : ℝ), a ∈ SymmetryOrderLaw.levels (h t) → (SymmetryOrderLaw.block (h t) a * deriv A t).trace = 0)
+Unified.Paper.T28_compact {I : Type} [Fintype I] [DecidableEq I]
+  {M : SymmetryOrderLaw.Mat I →ₗ[ℝ] SymmetryOrderLaw.Mat I} {A : ℝ → SymmetryOrderLaw.Mat I} [Nonempty I]
+  (hv : ∀ (t : ℝ), SymmetryOrderLaw.State (A t)) (ode : SymmetryOrderLaw.Follows M A) {G : Type} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [T2Space G]
+  {U : G → SymmetryOrderLaw.Mat I} (hu : ∀ (g : G), Matrix.conjTranspose (U g) * U g = 1)
+  (hm : ∀ (g g' : G), U (g * g') = U g * U g') (hc : Continuous U) :
+  have h := fun t => (hv t).left.left;
+  have b := fun t => (Unified.compact_average hu hm hc (hv t)).left;
+  have C := fun t => Unified.relativeBits (b t) (Unified.white_state I) + Unified.relativeBits (hv t) (b t);
+  have S := SymmetryOrderLaw.SpectrallyConstant A h;
+  (∀ (t : ℝ), C t = ↑(Unified.entropyRead (A t) (hv t))) ∧
+    ((∀ (u v : ℝ), C u = C v) ↔ S) ∧
+      (S ↔ ∀ (t a : ℝ), a ∈ SymmetryOrderLaw.levels (h t) → (SymmetryOrderLaw.block (h t) a * deriv A t).trace = 0)

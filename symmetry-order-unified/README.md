@@ -1,23 +1,62 @@
 # 称序信息的统一定义与守恒定理
 
-**二元预测、相对熵与守恒律互推的最弱条件**
+**二元预测、相对熵与单轨道熵刚性**
 
 **A Unified Definition and Conservation Law for Symmetry–Order Information**  
-Binary prediction, relative entropy and the weakest conditions for mutual implication
+Binary prediction, relative entropy and rigidity on one orbit
 
-预印本 1.2 · 2026 年 12 月 31 日 · 未经同行评议  
-Preprint 1.2 · 31 December 2026 · Not peer reviewed
+预印本 1.3 · 2026 年 12 月 31 日 · 未经同行评议  
+Preprint 1.3 · 31 December 2026 · Not peer reviewed
 
-| 版本 / Edition | PDF · 52 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
+| 版本 / Edition | PDF · 106 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
 |---|---|---|---|
 | 中文 | [中文 PDF](paper.pdf) | [中文全文](paper.md) | [中文 Typst](paper.typ) |
 | English | [English PDF](paper.en.pdf) | [Full text](paper.en.md) | [English Typst](paper.en.typ) |
 
 [Lean 4 工程 / Project](verification/formal/) · [按节查证明 / Proof index](verification/PROOFS.md) · [复验 / Verification](verification/) · [内核重放 / Kernel replay](verification/REPLAY.txt)
 
+## 单轨道熵刚性 · Entropy rigidity on one orbit
+
+[按公式展开证明路径 / Follow the Lean references](verification/PROOFS.md#orbit-paths) · [ProofPaths.lean](verification/ProofPaths.lean)  
+[原稿第 17 节逐步对照](REVIEW.md#orbit-audit) · [Source §17 comparison](REVIEW.en.md#orbit-audit)  
+[第 11.10 节](paper.md#sec-11-10) · [中文推导](paper.md#sec-14) · [English proof](paper.en.md#sec-14) · [中文审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.2 版 / Previous edition](https://github.com/beiyu252/papers/tree/a5dde928df0083ce19d726cbc8b1fa034f116867/symmetry-order-unified)
+
+**定理 28。** 设有限维密度矩阵 $A(s)$ 在每个实时间都满足同一实线性方程 $\dot A=L(A)$。记 $E$ 为熵亏损，$G$ 为等先验预测增益，$P_\lambda$ 为整个本征子空间的正交投影。则
+
+$$
+E\ \text{constant}\ \Longleftrightarrow
+\operatorname{spec} A\ \text{constant}\ \Longleftrightarrow
+\operatorname{Tr}(P_\lambda(s)\dot A(s))=0\quad(\forall s\in\mathbb R,\ \lambda\in\operatorname{spec}A(s)).
+$$
+
+三者均推出 $G$ 恒定。反方向由本文[定理 18](paper.md#thm-18)的三维周期轨道否定。这里保留全部谱重数和零值。只要求指定轨道是态。无需历史族混合封闭、最大混合态可达或流对其他输入保持正性。
+
+**Theorem 28.** On a density matrix orbit of one fixed real-linear equation defined for all real time, constant entropy deficit, constant spectrum with multiplicities and zero drift on every spectral block are equivalent. Each implies constant equal-prior gain. The reverse fails on the three-dimensional orbit of [Theorem 18](paper.en.md#thm-18). The argument requires no family mixing, access to the maximally mixed state or positivity of the flow on other inputs.
+
+在 [PaperOrbit.lean](verification/formal/Unified/PaperOrbit.lean) 中，`T28` 使用谱块迹的实部。`full_trace_iff` 证明复迹的虚部自动为零。`T28_source` 通过逐时矩匹配恢复原论文的称序和，`T28_compact` 对紧群酉平均直接证明两项量子相对熵之和有限且等于 $E$。
+
+In [PaperOrbit.lean](verification/formal/Unified/PaperOrbit.lean), `T28` uses the real part of the block trace. The lemma `full_trace_iff` justifies using the full complex trace. Pointwise moment matching gives the original sum in `T28_source`. For compact group averages, `T28_compact` identifies the sum of the two quantum relative entropies with the finite deficit $E$.
+
+**定理 35–36。** 只要同一熵值的出现时刻有一个有限聚点，整条轨道就等谱。非等谱轨道的每个熵水平集在任意紧时间区间内只有有限个点。无界的无限次返回本身不够，式（59）的轨道在 $2\pi n$ 回到原态，但在 $\pi/2$ 处的熵亏损不同。
+
+**Theorems 35–36.** A finite accumulation point of one entropy level already forces isospectrality. Otherwise each level meets compact intervals in finite sets. Infinite recurrence alone is insufficient. Orbit (59) returns at $2\pi n$ while its entropy deficit changes at $\pi/2$.
+
+| 证明与适用范围 / Argument and scope | 论文 / Paper | Lean 入口 / Entry points |
+|---|---|---|
+| 有界轨道、整数共振、约化到圆周 / Bounded orbits, resonance and reduction to circles | [§14](paper.md#sec-14) · [EN](paper.en.md#sec-14) | [Phase reduction](verification/formal/Unified/PhaseReduction.lean) · [Entropy circles](verification/formal/Unified/EntropyCircles.lean) |
+| 连续路径的对数提升、返回、穿孔点和无穷远 / Logarithm lifts, returns, punctures and infinity | [§§15–16](paper.md#sec-15) · [EN](paper.en.md#sec-15) | [Lifting](verification/formal/Unified/UniquePathLift.lean) · [Order](verification/formal/Unified/LogOrder.lean) · [Sphere](verification/formal/Unified/SphereExtension.lean) |
+| 换用乘积参数与无限绕行 / Product parameter and repeated winding | [§17](paper.md#sec-17) · [EN](paper.en.md#sec-17) | [Loop](verification/formal/Unified/ClosedLoop.lean) · [Orbit](verification/formal/Unified/LoopOrbit.lean) |
+| 原时间上的微分代数 / Differential algebra in real time | [§18](paper.md#sec-18) · [EN](paper.en.md#sec-18) | [Directions](verification/formal/Unified/CommutingDirections.lean) · [Norm](verification/formal/Unified/BranchNorm.lean) · [Germs](verification/formal/Unified/GermRigidity.lean) |
+| 重根、降秩与水平集 / Collisions, rank loss and level sets | [§19](paper.md#sec-19) · [EN](paper.en.md#sec-19) | [Splitting](verification/formal/Unified/AnalyticSplitting.lean) · [Zeros](verification/formal/Unified/RankEntropy.lean) · [Levels](verification/formal/Unified/OrbitLevelSets.lean) |
+| 恒定乘积的全部整数指数与正根唯一性 / All constant monomial exponents and positive tuples | [§20](paper.md#sec-20) · [EN](paper.en.md#sec-20) | [Periods](verification/formal/Unified/PeriodSpace.lean) · [Endpoints](verification/formal/Unified/PositiveReturn.lean) |
+
+第二篇原稿第 17 节的定理 18 对应本文的定理 28。**本文的定理 18** 则检验另一方向。定理 28 的 Lean 证明直接使用解析延拓路线。[依赖审计](verification/formal/Audit.lean)检查这条路线实际用到了零极阶、无穷远点和整数张成等步骤。
+
+Theorem 18 of the second source corresponds to Theorem 28 here. Theorem 18 of this paper addresses the opposite direction. The [dependency audit](verification/formal/Audit.lean) verifies that the proof of Theorem 28 uses the continuation route, including orders at punctures, infinity and integral spanning.
+
 ## 最弱条件 · Sharp conditions
 
-[第 11 节](paper.md#sec-11) · [Section 11](paper.en.md#sec-11) · [新增定理 / New statements](verification/formal/Unified/PaperExtension.lean) · [中文逐式审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.1 版 / Previous edition](https://github.com/beiyu252/papers/tree/ba03670cb50b7c0967bc62c7c6627c18d74f3172/symmetry-order-unified)
+[第 11 节](paper.md#sec-11) · [Section 11](paper.en.md#sec-11) · [定理 12–27 / Statements](verification/formal/Unified/PaperExtension.lean) · [中文逐式审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.1 版 / Edition 1.1](https://github.com/beiyu252/papers/tree/ba03670cb50b7c0967bc62c7c6627c18d74f3172/symmetry-order-unified)
 
 **可以同时去掉两项制备假设，但三维起需要其他限制。** 这里的两项假设是历史族对逐时凸混合封闭，以及至少一条历史曾到达最大混合态。对固定维数的完整态，记 $G$ 为等先验预测增益，$E$ 为以比特计的熵亏损。守恒要求每条历史上的读数各自恒定。
 
@@ -37,9 +76,9 @@ A uniform test requires $d-1$ fixed fractions of one reading. A fixed non-isospe
 
 固定一个 $0<s<1$，只要求对每条允许历史 $\rho$，逐时施加 $D_s$ 后仍是一条允许历史。在 $d\ge 2$ 时，迭代的结果为
 
-$
+$$
 D_s X=sX+(1-s)I/d,\qquad D_s^j X=D_{s^j}X,\qquad 0\le j\le d-2.
-$
+$$
 
 若任一种读数在全族守恒，则原历史上任意两个时刻在 $1,s,\ldots,s^{d-2}$ 这 $d-1$ 个比例下的该读数逐一相等。[定理 5](paper.md#thm-5)给出等谱，故另一种也守恒。这是[定理 15 的特例](paper.md#sec-11-5)。它只用到一次操作的有限次复用。该条件充分，未必必要。
 
@@ -93,14 +132,17 @@ Figure 2 · For arbitrary pairs of three-dimensional states, equal integrals nee
 | 指定读数与例外集 / Selective variation and exceptions | 19–21 · 35–40 | [Inverse](verification/formal/Unified/Control.lean) · [Optimal size](verification/formal/Unified/Cost.lean) · [Exceptions](verification/formal/Unified/Exceptions.lean) |
 | 两谱界与同时守恒 / Two-spectrum bound and joint conservation | 22–24 · 41–46 | [Rigidity](verification/formal/Unified/StrictPolynomial.lean) · [Two spectra](verification/formal/Unified/TwoSpectra.lean) · [Jump](verification/formal/Unified/Joint.lean) |
 | 任意清单和连续端点限制 / Arbitrary lists and continuous paths | 25–27 · 47–49 | [Lists](verification/formal/Unified/AnyList.lean) · [Components](verification/formal/Unified/Components.lean) · [Largest relation](verification/formal/Unified/Greatest.lean) |
+| 单轨道与对数分支 / Orbit and logarithm branches | 28–33 · 50–90 | [PaperOrbit](verification/formal/Unified/PaperOrbit.lean) |
+| 解析分解与熵水平集 / Analytic splitting and entropy levels | 34–36 · 91–101 | [PaperSamples](verification/formal/Unified/PaperSamples.lean) |
+| 周期空间与正实端点 / Period spaces and positive endpoints | 37–38 · 102–103 | [PaperPeriods](verification/formal/Unified/PaperPeriods.lean) |
 
-[审校清单](verification/review.json)覆盖 7 项定义、27 条定理、90 个编号公式、17 个未编号公式及 27 个附加论证。Lean 4.24.0 重放 140 个模块的 2,422 个不同声明，另核验 583 个不同定理名。两版 PDF 公式和页码一一对应。参见[第 14 节](paper.md#sec-14)和[第 15 节](paper.md#sec-15)。
+[审校清单](verification/review.json)涵盖 7 项定义、38 条定理、202 个编号公式、17 个未编号公式及 107 个附加论证。Lean 4.24.0 重放 242 个模块的 3,235 个不同声明，另核验 1,033 个定理名。两版页码和公式编号一致。见[第 21 节](paper.md#sec-21)和[第 22 节](paper.md#sec-22)。
 
-The [review map](verification/review.json) covers 7 definitions, 27 theorems, 90 numbered and 17 unnumbered displays, and 27 further arguments. Lean 4.24.0 replays 2,422 distinct declarations in 140 modules and checks 583 distinct theorem names. Both PDFs share equation numbers and pagination. See [Sections 14](paper.en.md#sec-14) and [15](paper.en.md#sec-15).
+The [review map](verification/review.json) covers 7 definitions, 38 theorems, 202 numbered and 17 unnumbered displays, and 107 additional steps. Lean 4.24.0 replays 3,235 distinct declarations in 242 modules and checks 1,033 theorem names. Both versions share pagination and equation numbers. See [§21](paper.en.md#sec-21) and [§22](paper.en.md#sec-22).
 
-本文讨论精确守恒，未给出有限时间采样或噪声下的统计保证。定理 18 的轨道反例已形式化。该节反方向引用第二篇原稿第 17 节的独立解析延拓论证，未计入本工程重放。
+本文讨论精确等式。具有有限聚点的无限样本条件不提供有限个含噪时间点的统计保证。自然语言与形式命题的对应由内部审校记录说明，尚未经独立同行评议。
 
-Conservation is exact. The results do not give a statistical guarantee under noise or finite time sampling. The orbit counterexample of Theorem 18 is formalized. Its converse discussion cites the separate continuation argument in §17 of the second paper, outside the scope of this replay.
+The results concern exact equalities. Accumulation of infinitely many samples gives no statistical guarantee for finitely many noisy times. The prose-to-proof review is internal and the paper awaits independent peer review.
 
 ## 原稿与复现 · Sources and reproduction
 
@@ -112,4 +154,4 @@ Conservation is exact. The results do not give a statistical guarantee under noi
 The project includes 52 unchanged Lean modules from the pinned sources. See the [verification guide](verification/README.md) for the build, replay, figure and checksum commands. The [optional matrix checks](verification/matrices.py) compare the spectral formulas with conditional losses at independently optimized scores. Both editions share [layout.typ](layout.typ).
 
 
-[新增算例 / New numerical checks](verification/protocols.py) · 谱差、解析反例的端点、指定混合比例、三维线性轨道和乘积恒等式 / Spectral gaps, example endpoints, prescribed fractions, the three-dimensional orbit and the product identity.
+[数值算例 / Numerical checks](verification/protocols.py) · 谱差、解析反例的端点、指定混合比例、三维线性轨道和乘积恒等式 / Spectral gaps, example endpoints, prescribed fractions, the three-dimensional orbit and the product identity.
