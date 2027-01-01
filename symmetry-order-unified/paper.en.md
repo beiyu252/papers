@@ -1,8 +1,8 @@
 # A Unified Definition and Conservation Law for Symmetry–Order Information
 
-**Binary prediction, relative entropy and rigidity on one orbit**
+**Binary prediction, relative entropy and finite-time entropy rigidity**
 
-Preprint 1.3 · 31 December 2026 · Not peer reviewed
+Preprint 1.4 · 1 January 2027 · Not peer reviewed
 
 [PDF](paper.en.pdf) · [中文版](paper.md) · [Typst](paper.en.typ) · [Formal proofs and verification](verification/) · [Proof index](verification/PROOFS.md) · [Review tables](REVIEW.en.md)
 
@@ -20,15 +20,15 @@ $$
 \log_2 d-S_{\mathrm{vN}}(\rho)=\frac{1}{\ln 2}\int_0^1\frac{G_t(\rho)}{t}\,dt.
 $$
 
-Universal equivalence for arbitrary histories holds exactly in dimensions $d\le2$. We give sharp tests for fixed families and endpoint constraints. Finite or limiting comparisons can replace closure under mixing and access to the maximally mixed state. The sharp cost of prespecified fractions of one type is $d-1$.
+For arbitrary histories the two laws are universally equivalent exactly when $d\le2$. We give tests for fixed families and endpoint constraints. Finite or limiting comparisons can replace mixing closure and access to the maximally mixed state.
 
-On a complete density matrix orbit of a fixed real-linear equation, constant entropy is equivalent to constant spectrum with multiplicities and implies conservation of $G$. The converse fails in dimension three. We prove a continuation and period criterion for logarithms and give a differential algebra proof. A finite accumulation point of one entropy level suffices, even at a possible rank drop. Lean 4 verifies the main theorems.
+For a fixed real-linear equation, validity and constant entropy on any interval of positive length force a unique global extension by isospectral states. This implies constant $G$. The converse fails in dimension three. A common valid reading on samples with a real cluster point suffices, even with zero eigenvalues or one-sided accumulation. We give finite sampling bounds, exact error criteria and Lean 4 proofs.
 
 **Keywords**　symmetry–order conservation, quantum relative entropy, binary prediction, entropy rigidity, analytic continuation, Lean 4
 
 <a id="sec-contents"></a>
 
-## Contents and notation
+## Contents I   Definitions and conservation laws
 
 - [1  Problem, background and main results](#sec-1)
 - [2  The binary prediction experiment](#sec-2)
@@ -131,19 +131,95 @@ On a complete density matrix orbit of a fixed real-linear equation, constant ent
   - [19.10  Infinite recurrence can coexist with spectral change](#sec-19-10)
 - [20  Exactly which monomials are constant](#sec-20)
   - [20.1  Positive tuples in one path component](#sec-20-1)
-- [21  Formalization and verification](#sec-21)
-- [22  Discussion and conclusions](#sec-22)
-- [References](#sec-refs)
 
 #### Conventions
 
-Time $s$, preparation prior $t$ and retained fraction $r$ are independent. Fix $d\ge1$, $a=1/d$ and $u=aI$. Spectra include multiplicity and zeros. Sections 14–20 reuse letters locally, including $a$ for a limit point and $t$ for time.
+Time $s$, preparation prior $t$ and retained fraction $r$ are independent. Fix $d\ge1$, $a=1/d$ and $u=aI$. Spectra include multiplicity and zeros. Sections 14–34 reuse letters locally, including $a$ for a limit point and $t$ for time.
 
 We write $\ln$ for the natural logarithm. Von Neumann entropy and relative entropy $D_2$ use bits. The subscript is the base. The group has probability measure $\mu$ and the weight on priors is $\nu$.
 
 #### Reading guide
 
-For implications see §§11–13. For single orbits read §11.10 and §§14–20. Footer links lead to Lean. D1–D7 and T1–T38 check definitions and theorems.
+Sections 11–13 compare the laws. Section 11.10 poses the orbit question and §§14–20 prove the global result. The next page covers finite intervals and sampling.
+
+<a id="sec-window"></a>
+
+## Contents II   Finite intervals and sampling
+
+- [21  A finite interval determines the orbit](#sec-21)
+  - [21.1  Validity and the reading as one observation](#sec-21-1)
+  - [21.2  Uniqueness up to the endpoints](#sec-21-2)
+  - [21.3  Why positivity needs a proof](#sec-21-3)
+  - [21.4  Continuing the equality constraints first](#sec-21-4)
+- [22  Analytic readings and rank](#sec-22)
+  - [22.1  A one-sided test at a zero eigenvalue](#sec-22-1)
+  - [22.2  From one accumulation point to the line](#sec-22-2)
+  - [22.3  When rank permits analytic entropy](#sec-22-3)
+  - [22.4  The dichotomy for one entropy level](#sec-22-4)
+- [23  Drift data need one valid anchor](#sec-23)
+  - [23.1  Differential equivalence of drift and spectrum](#sec-23-1)
+  - [23.2  Observing the sum of two relative entropies](#sec-23-2)
+  - [23.3  Two implications and their limits](#sec-23-3)
+- [24  Testing for a generator without specifying one](#sec-24)
+  - [24.1  Building the operator from observed relations](#sec-24-1)
+  - [24.2  Why one fewer term fails](#sec-24-2)
+  - [24.3  Embedding the example in positive states](#sec-24-3)
+- [25  Recovering a model from local translates](#sec-25)
+  - [25.1  How continuity leads to differentiability](#sec-25-1)
+  - [25.2  Constructing and joining the local solutions](#sec-25-2)
+  - [25.3  Unbounded internal variables and bounded output](#sec-25-3)
+  - [25.4  Families without a common generator](#sec-25-4)
+- [26  Conditions on the spectrum alone](#sec-26)
+  - [26.1  From finitely many moments to analytic branches](#sec-26-1)
+  - [26.2  Passing algebraicity through multiple roots](#sec-26-2)
+  - [26.3  Two proved field criteria](#sec-26-3)
+- [27  Exact sampling with no dimension bound](#sec-27)
+  - [27.1  Matching velocities at any finite set of times](#sec-27-1)
+  - [27.2  Encoding the harmonics in positive states](#sec-27-2)
+  - [27.3  Matching samples with changing purity](#sec-27-3)
+- [28  Finite tests at fixed dimension](#sec-28)
+  - [28.1  Reducing infinitely many tests to finite times](#sec-28-1)
+  - [28.2  Choosing times before the generator](#sec-28-2)
+  - [28.3  Using the test on an interval](#sec-28-3)
+- [29  Analytic zeros isolated at fixed parameters](#sec-29)
+  - [29.1  Reducing dimension while preserving parameters](#sec-29-1)
+  - [29.2  Analytic reading equations including zeros](#sec-29-2)
+  - [29.3  Time tuples excluding all nonrigid solutions](#sec-29-3)
+- [30  Explicit sufficient counts for entropy alone](#sec-30)
+  - [30.1  Detecting Hermiticity and trace one first](#sec-30-1)
+  - [30.2  Reduction to the trace-one Hermitian affine space](#sec-30-2)
+  - [30.3  Counting parameters removed by unitary conjugation](#sec-30-3)
+  - [30.4  The bound when the generator is given first](#sec-30-4)
+- [31  A lower bound even for a known generator](#sec-31)
+  - [31.1  Retaining a nonzero real signal](#sec-31-1)
+  - [31.2  Constructing the common generator](#sec-31-2)
+  - [31.3  The remaining gap for a known generator](#sec-31-3)
+  - [31.4  Determination without finite accumulation](#sec-31-4)
+- [32  An exact criterion with reading errors](#sec-32)
+  - [32.1  Even approximation to the logarithm is impossible](#sec-32-1)
+  - [32.2  Necessity for bounded sampling](#sec-32-2)
+  - [32.3  A nonconstant amplitude within tolerance](#sec-32-3)
+  - [32.4  From amplitude control to entropy control](#sec-32-4)
+- [33  Allowing errors in the measured matrix](#sec-33)
+  - [33.1  Comparing spectra by overlaps of eigenbases](#sec-33-1)
+  - [33.2  When validity of the true samples is unknown](#sec-33-2)
+  - [33.3  Excluding negative branches using the error bound](#sec-33-3)
+- [34  Both errors must be controlled at common samples](#sec-34)
+  - [34.1  An equivalent real polynomial test](#sec-34-1)
+  - [34.2  Analytic and strictly positive tolerances](#sec-34-2)
+- [35  Formalization and verification](#sec-35)
+- [36  Discussion and conclusions](#sec-36)
+- [References](#sec-refs)
+
+#### How much time is needed?
+
+For the finite interval see Theorem 39. Section 22 removes the logarithmic obstruction at zero eigenvalues before invoking §§14–19. Theorems 47 and 49 cover hidden variables and moment data respectively.
+
+#### Which quantities are fixed?
+
+With no dimension bound start at Theorem 51. At fixed dimension Theorem 53 uses spectra or drift. For entropy alone see Theorems 55–59. For inexact measurements use Theorem 65 and the polynomial test (305).
+
+Footer links lead to Lean. The review tables cover D1–D7, T1–T67 and all displays.
 
 <a id="sec-1"></a>
 
@@ -161,7 +237,7 @@ Quantum estimation under quadratic loss goes back to Personick [\[3\]](#ref-3). 
 
 Sections 2–4 derive both definitions from one experiment. Sections 5–10 study measurements and preparations forcing isospectrality. Sections 11–13 separate the quantifiers in the implications and give exact tests, optimal counts and dimension thresholds for continuous paths.
 
-Section 11.10 asks which implication holds on a complete linear orbit. Sections 14–20 derive the entropy rigidity result in §17 of [\[2\]](#ref-2), justify its continuation steps and weaken constant entropy to accumulation of one level at a finite time. We consider whole density matrices of fixed dimension.
+Section 11.10 asks about one orbit. Sections 14–20 prove the global result and continuation argument of [\[2\]](#ref-2), §17. Sections 21–26 remove global validity as a hypothesis. Sections 27–34 treat sampling, counterexamples and errors.
 
 **[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`compact_relative`](verification/formal/Unified/RelativeEntropy.lean#L122) · [`conservation_from_overlap`](verification/formal/Unified/MinimumOverlap.lean#L84) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21)
 
@@ -1269,9 +1345,9 @@ $$
 
 The right side is positive for $z>0$, excluding negative eigenvalues. Both endpoint polynomials satisfy $P'=(27/5)P$ at $z=1/3$, so the combination does too. Equation (17) yields $G(X(s))=1/5$, whereas (38) gives $E(X(\pi/2))<E(X(0))$.
 
-Only this orbit must be physical. Theorem 28 proves the reverse implication in every dimension via isospectrality. Sections 15–16 supply the continuation argument of [\[2\]](#ref-2), §17. Section 19 needs only one level with a finite accumulation point.
+Theorem 28 proves the converse for globally valid paths. Sections 15–16 justify the continuation in [\[2\]](#ref-2), §17. Theorem 39 needs validity and equal entropy only on a short open interval or on samples with a real cluster point.
 
-**[Lean 4](verification/PROOFS.md#sec-11-10)**　[`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Orbit.shifted`](verification/formal/Unified/Orbit.lean#L28) · [`Orbit.state`](verification/formal/Unified/Orbit.lean#L55) · [`Orbit.resolvent`](verification/formal/Unified/Orbit.lean#L74) · [`Orbit.autonomous`](verification/formal/Unified/Autonomous.lean#L52) · [`exact_failure`](verification/formal/Unified/Autonomous.lean#L66) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21)
+**[Lean 4](verification/PROOFS.md#sec-11-10)**　[`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Orbit.shifted`](verification/formal/Unified/Orbit.lean#L28) · [`Orbit.state`](verification/formal/Unified/Orbit.lean#L55) · [`Orbit.resolvent`](verification/formal/Unified/Orbit.lean#L74) · [`Orbit.autonomous`](verification/formal/Unified/Autonomous.lean#L52) · [`exact_failure`](verification/formal/Unified/Autonomous.lean#L66) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16)
 
 <a id="sec-11-11"></a>
 
@@ -3335,31 +3411,1599 @@ Equation (146) again gives entrywise equality. Intermediate roots can be complex
 
 <a id="sec-21"></a>
 
-## 21  Formalization and verification
+## 21  A finite interval determines the orbit
+
+Let $\mathcal D_d$ denote the density matrices of size $d\ge1$. Recall that $E=\log_2d-S_{\mathrm{vN}}$. In a fixed dimension, constant entropy and constant deficit express the same condition. We return to the time domain in §11.10.
+
+<a id="thm-39"></a>
+
+> **Theorem 39. Finite interval.** Let $a<b$ and let $A$ be continuous on $[a,b]$. On the open interval suppose it is a density matrix, solves one fixed real-linear equation and satisfies $E(A(t))=c$. There is a unique solution $B$ on the real line extending $A$. It is a density matrix at every real time, its spectrum with multiplicities is constant and $E(B(t))=c$.
+
+<a id="eq-203"></a>
+
+$$
+\dot A(t)=L(A(t)),\qquad L:M_d(\mathbb C)\to M_d(\mathbb C). \tag{203}
+$$
+
+For any $s\in[a,b]$ the only possible extension is
+
+<a id="eq-204"></a>
+
+$$
+B(t)=\exp((t-s)L)A(s),\qquad t\in\mathbb R. \tag{204}
+$$
+
+#### Order of proof
+
+First construct an analytic matrix solution. Next recover validity and constant entropy on the entire line from the observations. Only then does the bounded-orbit argument of Theorem 28 apply. Sections 21.1–22.4 prove a stronger sampling statement that implies this theorem.
+
+**[Lean 4](verification/PROOFS.md#sec-21)**　[`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T39_samples`](verification/formal/Unified/PaperWindow.lean#L26) · [`Paper.T39_bounded`](verification/formal/Unified/PaperWindow.lean#L31) · [`Window.Solves.unique`](verification/formal/Unified/WindowFlow.lean#L82) · [`at_limit`](verification/formal/Unified/PartialOrbit.lean#L32)
+
+<a id="sec-21-1"></a>
+
+### 21.1  Validity and the reading as one observation
+
+Let $J$ be any real interval, open, closed, half-open or unbounded. Write $\operatorname{Sol}_J(L,A)$ when $A$ is continuous on $J$ and differentiable with (203) in its interior. Any assigned values outside $J$ play no role.
+
+<a id="eq-205"></a>
+
+$$
+R(X,c)\ \Longleftrightarrow\ X\in\mathcal D_d\ \text{ and }\ E(X)=c. \tag{205}
+$$
+
+In (205) entropy is read only on a state. Write $a\in S'$ if for every $r>0$ some $t\in S$ satisfies $0<|t-a|<r$. The point $a$ may be an omitted endpoint and the approach may be one-sided.
+
+#### Sampling form of Theorem 39
+
+Keep the interval equation and continuity. The remaining hypotheses can be reduced together to
+
+<a id="eq-206"></a>
+
+$$
+S\subseteq J,\qquad S'\ne\varnothing,\qquad R(A(t),c)\quad(t\in S). \tag{206}
+$$
+
+All conclusions of Theorem 39 still hold. In particular, any bounded infinite set suffices. Every open subinterval of positive length supplies such samples. Section 27 proves that infinitude is also necessary for bounded schedules uniform over all finite dimensions.
+
+#### A one-sided example
+
+Take $J=(a,b)$ with $a<b$ and the same valid reading at $t_n=a+(b-a)/(n+2)$ for $n=0,1,\ldots$. The times decrease strictly to $a$. Even though $A(a)$ is unspecified, the solution on $J$ has a uniquely determined extension value there.
+
+**[Lean 4](verification/PROOFS.md#sec-21-1)**　[`Paper.T39_samples`](verification/formal/Unified/PaperWindow.lean#L26) · [`Paper.T39_bounded`](verification/formal/Unified/PaperWindow.lean#L31) · [`read_iff`](verification/formal/Unified/AnalyticStates.lean#L20) · [`bounded_samples`](verification/formal/Unified/AccumulationSets.lean#L14) · [`Window.independent`](verification/formal/Unified/WindowSamples.lean#L31)
+
+<a id="sec-21-2"></a>
+
+### 21.2  Uniqueness up to the endpoints
+
+Fix $u<v$ in $J$ and choose $m$ in $(u,v)$. A linear map in finite dimension is Lipschitz. Uniqueness for the equation on $[u,v]$ identifies $A$ with the global solution $B_m$ through $A(m)$. This uses derivatives in the interior and continuity at the two endpoints.
+
+<a id="eq-207"></a>
+
+$$
+B_m(u)=A(u),\qquad B_m(v)=A(v). \tag{207}
+$$
+
+Fix $s\in J$ and take (204) as $B_s$. For any $t\in J$ distinct from $s$, use $s,t$ as the two endpoints. The solutions $B_m$ and $B_s$ agree at $s$, so global uniqueness for the same equation identifies them everywhere. Hence $A(t)=B_s(t)$. A singleton interval requires no comparison.
+
+#### What is unique
+
+Even extensions solving different fixed linear equations coincide as curves if they agree on a set with a real accumulation point. This follows by analytic uniqueness. Their operators need agree only on the real span of the trajectory.
+
+<a id="eq-208"></a>
+
+$$
+(L_1-L_2)B(t)=0\qquad(t\in\mathbb R). \tag{208}
+$$
+
+#### Why endpoint continuity is explicit
+
+For an open interval one may omit endpoint data entirely. If endpoint values are supplied without continuity, a constant pure state in the interior can be replaced at an endpoint by the maximally mixed state. In dimension at least two this changes its spectrum and prevents continuous extension with that endpoint.
+
+At this stage positivity, normalization and boundedness of $B$ are still open.
+
+**[Lean 4](verification/PROOFS.md#sec-21-2)**　[`segment`](verification/formal/Unified/WindowFlow.lean#L48) · [`Window.Solves.pair`](verification/formal/Unified/WindowFlow.lean#L62) · [`unique_at`](verification/formal/Unified/WindowFlow.lean#L35) · [`agree`](verification/formal/Unified/WindowFlow.lean#L68) · [`Window.independent`](verification/formal/Unified/WindowSamples.lean#L31)
+
+<a id="sec-21-3"></a>
+
+### 21.3  Why positivity needs a proof
+
+A real-linear equation can have a solution on the whole real line whose lifetime as a density matrix is finite. Consider the following two-level example.
+
+<a id="eq-209"></a>
+
+$$
+A(t)=\operatorname{diag}(t,1-t),\qquad H=\operatorname{diag}(1,-1). \tag{209}
+$$
+
+<a id="eq-210"></a>
+
+$$
+L(X)=\mathrm{Re}\,\operatorname{Tr}(X)\,H,\qquad \dot A(t)=L(A(t)). \tag{210}
+$$
+
+The trace is identically one. Positivity requires both diagonal entries to be nonnegative, hence
+
+<a id="eq-211"></a>
+
+$$
+A(t)\in\mathcal D_2\quad\Longleftrightarrow\quad 0\le t\le1. \tag{211}
+$$
+
+The endpoints have the same spectrum and zero entropy. The midpoint is $I/2$. Validity throughout the interval and equal endpoint readings therefore fail to force a constant spectrum. Extending positivity by an analytic identity, as one can do for Hermiticity, would give a false conclusion here.
+
+![Two-level spectrum and entropy on the interval of validity](figures/lifetime.svg)
+
+*Figure 7. Solid curves give the two eigenvalues (A) and entropy (B) on the valid interval. Dashed segments extend the eigenvalues outside, where one is negative.*
+
+#### The possible obstruction
+
+An analytic eigenvalue branch could cross zero at a boundary. Can the crossing persist if equal-entropy samples converge to that point from one side? We show that the branch must vanish throughout a neighborhood.
+
+**[Lean 4](verification/PROOFS.md#sec-21-3)**　[`ShortExamples.dynamics`](verification/formal/Unified/FiniteLifetime.lean#L33) · [`legal`](verification/formal/Unified/FiniteLifetime.lean#L22) · [`endpoints`](verification/formal/Unified/FiniteLifetime.lean#L52) · [`finite_lifetime`](verification/formal/Unified/FiniteLifetime.lean#L43) · [`level_finite`](verification/formal/Unified/FiniteLifetime.lean#L48)
+
+<a id="sec-21-4"></a>
+
+### 21.4  Continuing the equality constraints first
+
+Suppose $B:\mathbb R\to M_d(\mathbb C)$ is real analytic. For now use only validity at the samples and $a\in S'$. The adjoint is continuous and real-linear, so both real-analytic maps below vanish on $S$.
+
+<a id="eq-212"></a>
+
+$$
+t\mapsto B(t)^*-B(t),\qquad t\mapsto\mathrm{Re}\,\operatorname{Tr}B(t)-1. \tag{212}
+$$
+
+The identity principle makes both vanish on the real line. A Hermitian matrix has real trace, hence trace one here. The spectrum is real and $m_j(t)=\operatorname{Tr}(B(t)^j)$ is analytic. The splitting theorem of §19 needs only real roots and analytic power sums, giving analytic labels $u_1,\ldots,u_d$ near $a$.
+
+<a id="eq-213"></a>
+
+$$
+\sum_i u_i(t)^j=m_j(t),\qquad j=0,1,\ldots \tag{213}
+$$
+
+In that neighborhood validity is exactly $u_i\ge0$ for every $i$. This is guaranteed only at the samples so far. The labels in (213) allow roots to meet, split or exchange order. No ordered eigenvalue is differentiated.
+
+**[Lean 4](verification/PROOFS.md#sec-21-4)**　[`hermitian_global`](verification/formal/Unified/AnalyticStates.lean#L30) · [`trace_global`](verification/formal/Unified/AnalyticStates.lean#L42) · [`fit_iff`](verification/formal/Unified/ReadingPropagation.lean#L17) · [`analytic_splitting`](verification/formal/Unified/AnalyticSplitting.lean#L15)
+
+<a id="sec-22"></a>
+
+## 22  Analytic readings and rank
+
+<a id="thm-40"></a>
+
+> **Theorem 40. Continuation of an analytic reading.** Let $B:\mathbb R\to M_d(\mathbb C)$ and $r:\mathbb R\to\mathbb R$ be real analytic. If $R(B(t),r(t))$ holds at a set of times with a real accumulation point, it holds everywhere and the rank of $B$ is constant.
+
+**Local form.** For an everywhere valid analytic curve, $E(B(t))$ is real analytic at $a$ exactly when the rank is constant near $a$. Existence of some global analytic reading as in Theorem 40 is likewise equivalent to validity and constant rank on the line.
+
+#### Local equation
+
+Let $a$ be a sample accumulation point. Using the labels of §21.4, convert the reading to natural logarithms. Put $\phi(x)=x\ln|x|$ with $\phi(0)=0$. At the sample times we have
+
+<a id="eq-214"></a>
+
+$$
+u_i(t)\ge0,\qquad \sum_i\phi(u_i(t))=r(t)\ln2-\ln d=:C(t). \tag{214}
+$$
+
+Extending $\phi$ to negative arguments helps analyze the singularity. Quantum entropy remains defined only on states.
+
+**[Lean 4](verification/PROOFS.md#sec-22)**　[`Paper.T40`](verification/formal/Unified/PaperWindow.lean#L36) · [`Paper.T40_local`](verification/formal/Unified/PaperWindow.lean#L41) · [`profile_iff_rank`](verification/formal/Unified/RankProfile.lean#L48) · [`rank_near`](verification/formal/Unified/RankContact.lean#L27) · [`open_profile`](verification/formal/Unified/ReadingPropagation.lean#L38)
+
+<a id="sec-22-1"></a>
+
+### 22.1  A one-sided test at a zero eigenvalue
+
+For each $u_i$ with nonzero germ write $u_i(t)=(t-a)^{n_i}v_i(t)$ with $v_i(a)\ne0$. Define two analytic functions, summing over precisely these branches.
+
+<a id="eq-215"></a>
+
+$$
+U=\sum_i u_i\ln|v_i|,\qquad V=\sum_i n_i u_i. \tag{215}
+$$
+
+On a punctured neighborhood the sum of the $\phi(u_i)$ equals $U+V\ln|t-a|$. Hence on the samples
+
+<a id="eq-216"></a>
+
+$$
+C-U=V\ln|t-a|. \tag{216}
+$$
+
+By §19.8 both $C-U$ and $V$ vanish as germs. Indeed, if $V$ has nonzero germ, $(C-U)/V$ is meromorphic. After multiplication by $t-a$ its limit along the samples is zero, so the singularity is removable. Yet the difference quotients tend to minus infinity there. If $V$ vanishes as a germ, analytic uniqueness handles $C-U$ directly.
+
+Crucially, every $n_i u_i$ is nonnegative on the samples. Their sum is zero. Thus every branch with $n_i>0$ vanishes at these samples and hence as a germ. No branch vanishing at $a$ can leave zero.
+
+**[Lean 4](verification/PROOFS.md#sec-22-1)**　[`vanished`](verification/formal/Unified/EntropyContact.lean#L18) · [`pattern`](verification/formal/Unified/EntropyContact.lean#L37) · [`log_term`](verification/formal/Unified/RankEntropy.lean#L16) · [`log_coefficients`](verification/formal/Unified/LogSingularGerm.lean#L46) · [`Splitting.log_obstruction`](verification/formal/Unified/LogSingularGerm.lean#L18)
+
+<a id="sec-22-2"></a>
+
+### 22.2  From one accumulation point to the line
+
+Continuity gives $u_i(a)\ge0$. By the preceding argument there is a single neighborhood on which each branch is identically zero or strictly positive. The sum in (214) is now analytic there, so uniqueness gives equality throughout that neighborhood.
+
+<a id="eq-217"></a>
+
+$$
+H=\{t:R(B(t),r(t))\},\qquad H'\subseteq\operatorname{int}H. \tag{217}
+$$
+
+#### Continuation without global labels
+
+Put $O=\operatorname{int}H$. The hypothesis and (217) give $O\ne\varnothing$. If $b\in\overline O\setminus O$, every punctured neighborhood of $b$ meets $O$ and therefore $H$. Equation (217) puts $b$ in $O$, a contradiction. Thus
+
+<a id="eq-218"></a>
+
+$$
+\overline O=O,\qquad O=\mathbb R. \tag{218}
+$$
+
+This step gives both validity and the reading identity. Every point is now an accumulation point of $H$, so the number of positive local branches is locally constant. This number is the matrix rank and is constant on the line. This proves the forward assertion of Theorem 40.
+
+**[Lean 4](verification/PROOFS.md#sec-22-2)**　[`Contact.neighborhood`](verification/formal/Unified/EntropyContact.lean#L59) · [`open_profile`](verification/formal/Unified/ReadingPropagation.lean#L38) · [`propagates`](verification/formal/Unified/AccumulationSets.lean#L24) · [`profile`](verification/formal/Unified/ReadingPropagation.lean#L50) · [`rank_near`](verification/formal/Unified/RankContact.lean#L27)
+
+<a id="sec-22-3"></a>
+
+### 22.3  When rank permits analytic entropy
+
+Let $B$ be a real-analytic curve of states on the line. If $E(B(t))$ is analytic at $a$, use its own germ for the reading in (214). Section 22.1 uses analyticity of $r$ only near $a$, so every label zero at $a$ vanishes locally.
+
+<a id="eq-219"></a>
+
+$$
+\operatorname{rank}B(t)=\#\{i:u_i(t)\ne0\}. \tag{219}
+$$
+
+Conversely, suppose the rank is locally constant. Those labels already nonzero at $a$ remain so on a smaller neighborhood. By (219) no other label can become nonzero there. Positive labels have analytic logarithms and zero labels make zero contribution. Thus entropy is analytic.
+
+<a id="eq-220"></a>
+
+$$
+E\circ B\ \text{analytic at }a\quad\Longleftrightarrow\quad \operatorname{rank}B\ \text{locally constant at }a. \tag{220}
+$$
+
+If validity and rank constancy hold on the whole line, $r=E\circ B$ supplies the analytic reading in Theorem 40. Section 22.2 proved the converse. Individual positive eigenvalues can still vary.
+
+**[Lean 4](verification/PROOFS.md#sec-22-3)**　[`Paper.T40_local`](verification/formal/Unified/PaperWindow.lean#L41) · [`rank_slots`](verification/formal/Unified/RankContact.lean#L22) · [`fixed_slots`](verification/formal/Unified/RankContact.lean#L45) · [`analytic_of_rank`](verification/formal/Unified/RankProfile.lean#L14) · [`profile_iff_rank`](verification/formal/Unified/RankProfile.lean#L48)
+
+<a id="sec-22-4"></a>
+
+### 22.4  The dichotomy for one entropy level
+
+For any matrix solution $B$ on the line put $F_c=\{t:R(B(t),c)\}$. Call $B$ rigid when it is everywhere valid and its spectrum with multiplicities is independent of time.
+
+<a id="thm-41"></a>
+
+> **Theorem 41. Joint levels.** A solution of a fixed real-linear equation is rigid exactly when at least one $F_c$ has a real accumulation point. For each $c$, either $F_c$ is the whole line or it meets every compact interval in a finite set.
+
+<a id="eq-221"></a>
+
+$$
+F_c'\ne\varnothing\quad\Longleftrightarrow\quad F_c=\mathbb R. \tag{221}
+$$
+
+**Proof.** The solution is analytic. Given an accumulation point, take $r=c$ in Theorem 40 to get (221). The entire trajectory now lies in the compact state space. Its boundedness makes the continuation proof of Theorem 28 applicable and yields isospectrality. The reverse implication follows from the spectral formula. Infinitely many hits in a compact set would supply a real accumulation point.
+
+Apply this result to the unique extension of §21.2. Condition (206) gives rigidity and completes the proof of Theorem 39.
+
+**[Lean 4](verification/PROOFS.md#sec-22-4)**　[`Paper.T41`](verification/formal/Unified/PaperWindow.lean#L46) · [`at_limit`](verification/formal/Unified/PartialOrbit.lean#L32) · [`accumulation_iff`](verification/formal/Unified/PartialOrbit.lean#L39) · [`Contact.finite_hits`](verification/formal/Unified/PartialOrbit.lean#L55) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39_samples`](verification/formal/Unified/PaperWindow.lean#L26)
+
+<a id="sec-23"></a>
+
+## 23  Drift data need one valid anchor
+
+For Hermitian $X$ let $P_\lambda(X)$ project orthogonally onto the entire eigenspace at $\lambda$, including the zero level when present. Write $Q_L(X)$ when $X$ is Hermitian and
+
+<a id="eq-222"></a>
+
+$$
+\operatorname{Tr}\big(P_\lambda(X)L(X)\big)=0\quad(\lambda\in\operatorname{spec}X). \tag{222}
+$$
+
+<a id="thm-42"></a>
+
+> **Theorem 42. Drift samples.** Assume $\operatorname{Sol}_J(L,A)$ and validity at one $b\in J$. If $S\subseteq J$ has a real accumulation point and $Q_L(A(t))$ holds on $S$, the unique global extension is rigid. The anchor $b$ may lie outside $S$.
+
+**Proof.** Extend to $B$ and recover Hermiticity everywhere. Put $m_n(t)=\mathrm{Re}\operatorname{Tr}(B(t)^n)$. For $n\ge1$, cyclicity and the spectral decomposition give at each sample
+
+<a id="eq-223"></a>
+
+$$
+m_n'=n\sum_\lambda\lambda^{n-1}\mathrm{Re}\operatorname{Tr}(P_\lambda L(B))=0. \tag{223}
+$$
+
+Every $m_n'$ is analytic and thus identically zero. The spectrum equals that at $b$, giving validity. Conversely a rigid solution satisfies (222) everywhere. The zero matrix path passes every drift test, so validity cannot be inferred without an anchor.
+
+**[Lean 4](verification/PROOFS.md#sec-23)**　[`Paper.T42`](verification/formal/Unified/PaperWindow.lean#L52) · [`drift_limit`](verification/formal/Unified/DriftSamples.lean#L60) · [`constant_moments`](verification/formal/Unified/DriftSamples.lean#L42) · [`Contact.stationary_iff`](verification/formal/Unified/DriftSamples.lean#L70) · [`drift`](verification/formal/Unified/WindowSamples.lean#L39)
+
+<a id="sec-23-1"></a>
+
+### 23.1  Differential equivalence of drift and spectrum
+
+<a id="thm-43"></a>
+
+> **Theorem 43. Interval equivalences.** A curve of states continuous on $J$ and differentiable in its interior is isospectral exactly when $\operatorname{Tr}(P_\lambda\dot A)=0$ at every interior point and spectral level. With a fixed real-linear equation on a nondegenerate $J$ we also have the following implications.
+
+<a id="eq-224"></a>
+
+$$
+E\ \text{constant}\ \Longleftrightarrow\ \text{isospectral}\ \Longrightarrow\ G\ \text{constant}. \tag{224}
+$$
+
+**Proof.** Zero drift annihilates the derivatives of all trace powers as in (223). For $u<v$ in $J$ apply the mean value theorem on $[u,v]$. The power sums agree at the endpoints. Finite interpolation recovers multiplicities.
+
+Conversely, all trace powers are constant. At a fixed interior time interpolate a polynomial equal to one at the chosen level and zero at the others. Combine the power derivatives divided by their orders to obtain zero real drift for that block. The velocity is Hermitian because adjoint commutes with real differentiation. The product of two Hermitian matrices has real trace, so the full complex trace vanishes.
+
+Theorem 39 and the spectral formulas give (224).
+
+**[Lean 4](verification/PROOFS.md#sec-23-1)**　[`Paper.T43`](verification/formal/Unified/PaperWindow.lean#L57) · [`Paper.T43_linear`](verification/formal/Unified/PaperWindow.lean#L61) · [`differential_iff`](verification/formal/Unified/IntervalDifferential.lean#L45) · [`hermitian_deriv`](verification/formal/Unified/IntervalDifferential.lean#L34) · [`zero_interior`](verification/formal/Unified/IntervalDifferential.lean#L18)
+
+<a id="sec-23-2"></a>
+
+### 23.2  Observing the sum of two relative entropies
+
+Let $u=I/d$. At a sample suppose the two states $A=A(t)$ and $\sigma=\sigma(t)$ satisfy the moment matching of §4.2. For every $n\ge0$ this means
+
+<a id="eq-225"></a>
+
+$$
+\mathrm{Re}\operatorname{Tr}(\sigma^n A)=\mathrm{Re}\operatorname{Tr}(\sigma^{n+1}). \tag{225}
+$$
+
+<a id="thm-44"></a>
+
+> **Theorem 44. Sparse observations of the sum.** Assume $\operatorname{Sol}_J(L,A)$ and a subset $S\subseteq J$ with a real accumulation point. Require the preceding conditions and the common value $C$ below only on $S$. Then $C$ is finite and the unique global extension is rigid with deficit $C$ everywhere.
+
+<a id="eq-226"></a>
+
+$$
+D_2(\sigma\Vert u)+D_2(A\Vert\sigma)=C,\qquad C\in\mathbb R\cup\{+\infty\}. \tag{226}
+$$
+
+**Proof.** Interpolation in (225) gives $\operatorname{supp}A\subseteq\operatorname{supp}\sigma$. Interpolate the logarithm on the positive spectrum next. Both terms are finite and sum to $E(A)$. One sample fixes a real constant. Each remaining observation gives (205), so Theorem 39 applies.
+
+A compact-group average for a continuous unitary representation matches moments. In general the references need only be supplied at the samples, with no continuity or common averaging operation.
+
+**[Lean 4](verification/PROOFS.md#sec-23-2)**　[`Paper.T44`](verification/formal/Unified/PaperWindow.lean#L67) · [`source_samples`](verification/formal/Unified/WindowTotals.lean#L16) · [`matching_bits`](verification/formal/Unified/WindowTotals.lean#L25) · [`compact_samples`](verification/formal/Unified/WindowTotals.lean#L44)
+
+<a id="sec-23-3"></a>
+
+### 23.3  Two implications and their limits
+
+#### A fixed generator and constant prediction gain
+
+Restrict the three-dimensional periodic orbit of §11.10 to $J=[0,\pi/2]$. The generator stays fixed and the deficits at the two endpoints differ. On this finite interval
+
+<a id="eq-227"></a>
+
+$$
+G(A(t))=1/5,\qquad E(A(\pi/2))<E(A(0)). \tag{227}
+$$
+
+#### Analyticity and constant entropy
+
+For every $d\ge3$ the local coordinates of §§11.8–11.9 also yield an everywhere positive definite, periodic, real-analytic curve of states. Fix the entropy coordinate and vary the prediction coordinate along a sufficiently small sinusoid. Then
+
+<a id="eq-228"></a>
+
+$$
+E(A(t))=E(A(0)),\qquad G(A(\pi/2))\ne G(A(0)). \tag{228}
+$$
+
+By Theorem 43 this curve cannot solve any fixed real-linear equation even on $J$. Analyticity of the entries alone allows the use of Theorem 40 but cannot promote constant entropy to a constant spectrum.
+
+The next three sections treat a generator on the observed matrices, a linear system with hidden variables and a condition on spectral moments alone. They address different questions of necessity.
+
+**[Lean 4](verification/PROOFS.md#sec-23-3)**　[`prediction_only`](verification/formal/Unified/WindowExamples.lean#L25) · [`analytic_only`](verification/formal/Unified/WindowExamples.lean#L33) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T43_linear`](verification/formal/Unified/PaperWindow.lean#L61)
+
+<a id="sec-24"></a>
+
+## 24  Testing for a generator without specifying one
+
+Write $\mathcal R_J$ for continuity on $J$ and differentiability in the interior. Write $C_m$ if for all $0\le k\le m$, all interior times $t,s_1,\ldots,s_k$ and all real coefficients $a_i$, one has
+
+<a id="eq-229"></a>
+
+$$
+A(t)=\sum_{i=1}^k a_i A(s_i)\ \Longrightarrow\ \dot A(t)=\sum_{i=1}^k a_i\dot A(s_i). \tag{229}
+$$
+
+<a id="thm-45"></a>
+
+> **Theorem 45. Linear relations.** Let $J$ be an interval. For curves Hermitian in its interior the following equivalence holds. For unrestricted complex matrices replace the index by $2d^2$.
+
+<a id="eq-230"></a>
+
+$$
+(\exists L)\ \operatorname{Sol}_J(L,A)\quad\Longleftrightarrow\quad\mathcal R_J\ \text{ and }\ C_{d^2}. \tag{230}
+$$
+
+Necessity follows by linearity. In particular a return to the same point forces equality of velocities. Sufficiency requires simultaneous preservation of all observed relations. A finite length bound still quantifies over all choices of times.
+
+**[Lean 4](verification/PROOFS.md#sec-24)**　[`Paper.T45`](verification/formal/Unified/PaperDynamics.lean#L21) · [`general`](verification/formal/Unified/IntervalGenerator.lean#L37) · [`Relations.hermitian`](verification/formal/Unified/IntervalGenerator.lean#L49) · [`Relations.sufficient`](verification/formal/Unified/LinearConsistency.lean#L38)
+
+<a id="sec-24-1"></a>
+
+### 24.1  Building the operator from observed relations
+
+Let $V$ be the real span of the interior values and let $r=\dim V$. Choose a basis $A(s_1),\ldots,A(s_r)$ among those values. A Hermitian matrix has $d$ real diagonal entries and $d(d-1)/2$ independent complex off-diagonal entries, so $r\le d^2$.
+
+<a id="eq-231"></a>
+
+$$
+L_0\left(\sum_{i=1}^r b_i A(s_i)\right)=\sum_{i=1}^r b_i\dot A(s_i). \tag{231}
+$$
+
+Apply (229) to the basis expansion of every $A(t)$. This gives $L_0A(t)=\dot A(t)$. Extend $L_0$ by zero on a complement. Even if $V$ has dimension zero, the empty-sum test forces every corresponding velocity to be zero. This proves Theorem 45.
+
+#### Actual dimension and uniform bound
+
+If $r$ is known, $C_r$ suffices. In fact, after one such basis has been fixed, it suffices to test the corresponding expansion for each $t$. Trace-one Hermitian matrices lie in an affine hyperplane but their real linear span may still have dimension $d^2$.
+
+**[Lean 4](verification/PROOFS.md#sec-24-1)**　[`extend_independent`](verification/formal/Unified/LinearConsistency.lean#L25) · [`Relations.sufficient`](verification/formal/Unified/LinearConsistency.lean#L38) · [`Relations.hermitian`](verification/formal/Unified/IntervalGenerator.lean#L49) · [`herm_dimension`](verification/formal/Unified/HermitianSpace.lean#L78)
+
+<a id="sec-24-2"></a>
+
+### 24.2  Why one fewer term fails
+
+<a id="thm-46"></a>
+
+> **Theorem 46. Sharp relation length.** For every $d\ge2$ there is a real-analytic curve of positive definite states on $[-1,1]$ satisfying $C_{d^2-1}$ but admitting no fixed real-linear generator. For unrestricted complex matrices even $2d^2-1$ terms need not suffice.
+
+**Proof.** Work first in $\mathbb R^m$ with $m\ge2$. Set
+
+<a id="eq-232"></a>
+
+$$
+q(t)=\frac{1+t^3}{2},\qquad v(t)=(1,q(t),\ldots,q(t)^{m-1}). \tag{232}
+$$
+
+Choose $j\le m$ distinct times. Restriction to the first $j$ coordinates gives a Vandermonde matrix at distinct nodes, so the vectors are independent. If $k\le m-1$ in (229), moving all terms to one side involves at most $m$ distinct times. After collecting repeated indices every coefficient is zero. Any assignment of velocities therefore passes these tests.
+
+Yet $v'(0)=0$ and $v$ varies. If $Dv$ solved a fixed equation for a real-linear injection $D$, then $L(Dv(0))=0$. The stationary solution would meet $Dv$ at zero, contradicting uniqueness.
+
+**[Lean 4](verification/PROOFS.md#sec-24-2)**　[`Paper.T46`](verification/formal/Unified/PaperDynamics.lean#L25) · [`moment_independent`](verification/formal/Unified/RelationOptimal.lean#L17) · [`automatic`](verification/formal/Unified/ShortRelations.lean#L18) · [`flat`](verification/formal/Unified/FlatCurve.lean#L40) · [`Relations.impossible`](verification/formal/Unified/FlatCurve.lean#L56)
+
+<a id="sec-24-3"></a>
+
+### 24.3  Embedding the example in positive states
+
+Take $m=d^2$ and a real basis $H_1,\ldots,H_{m-1}$ of traceless Hermitian matrices. Choose $c_i\ge0$ with $c_iI+H_i$ positive semidefinite. For $0\le x_i\le1$ we have
+
+<a id="eq-233"></a>
+
+$$
+c_iI+x_iH_i=(1-x_i)c_iI+x_i(c_iI+H_i)\succeq0. \tag{233}
+$$
+
+Put $C=1+\sum_i c_i$. Summing and adding $I$ gives strict positivity. Define
+
+<a id="eq-234"></a>
+
+$$
+D(x)=\frac{x_0CI+\sum_{i=1}^{m-1}x_iH_i}{Cd}. \tag{234}
+$$
+
+The trace gives $x_0$, and the basis determines the remaining coefficients. Thus $D$ is injective. In (232), $v_0(t)=1$ and all coordinates lie in $[0,1]$ on the chosen interval. Hence $A=Dv$ is the required positive definite example. Without state constraints take $m=2d^2$ and any real-linear isomorphism onto the space of complex matrices.
+
+#### Scope of the bound
+
+Theorem 46 concerns existence of a generator. Less structure can suffice to infer the spectrum from readings.
+
+**[Lean 4](verification/PROOFS.md#sec-24-3)**　[`cube`](verification/formal/Unified/PositiveCube.lean#L32) · [`segment_positive`](verification/formal/Unified/PositiveCube.lean#L22) · [`place_trace`](verification/formal/Unified/TraceEmbedding.lean#L28) · [`place_injective`](verification/formal/Unified/TraceEmbedding.lean#L38) · [`cube_image`](verification/formal/Unified/TraceEmbedding.lean#L47)
+
+<a id="sec-25"></a>
+
+## 25  Recovering a model from local translates
+
+Allow the observed matrix to be a linear output of a finite-dimensional system. Let $J$ be a nondegenerate interval. At each $a\in J^\circ$ take open intervals $U\ni a$ and $H\ni0$ with $U+H\subseteq J^\circ$. Consider the following space of functions on the common domain $U$.
+
+<a id="eq-235"></a>
+
+$$
+V_{U,H}=\operatorname{span}_{\mathbb R}\{t\mapsto A(t+h):h\in H\}. \tag{235}
+$$
+
+Say that $A$ has locally finite translation rank if it is continuous on $J$ and at every interior point the intervals can be chosen so this space is finite dimensional. Its dimension may depend on the point.
+
+<a id="thm-47"></a>
+
+> **Theorem 47. Realization criterion.** This condition is equivalent to existence of a unique function $B$ on the line agreeing with $A$ on $J$ and admitting the following representation with real-linear $M,b$ on a finite-dimensional internal space.
+
+<a id="eq-236"></a>
+
+$$
+B(t)=b(e^{tM}v). \tag{236}
+$$
+
+Necessity follows from the exponential addition law. Each translate is the image of $w=e^{hM}v$ under the same linear map $w\mapsto(t\mapsto b(e^{tM}w))$. Theorem 39 uses the identity output.
+
+**[Lean 4](verification/PROOFS.md#sec-25)**　[`Paper.T47`](verification/formal/Unified/PaperDynamics.lean#L33) · [`Realization.criterion`](verification/formal/Unified/TranslateCriterion.lean#L51) · [`finite_patch`](verification/formal/Unified/TranslateCriterion.lean#L22) · [`of_solves`](verification/formal/Unified/TranslateCriterion.lean#L60) · [`one_patch`](verification/formal/Unified/GlueModels.lean#L50)
+
+<a id="sec-25-1"></a>
+
+### 25.1  How continuity leads to differentiability
+
+For sufficiency choose real coordinates $V=\mathbb R^k$ for (235). Let $p(t)$ be evaluation at $t$ in these coordinates and let $q(h)$ be the coordinates of the translate. Then
+
+<a id="eq-237"></a>
+
+$$
+p(t)q(h)=A(t+h),\qquad \operatorname{span}q(H)=V. \tag{237}
+$$
+
+The map sending $h$ to its translate is continuous for pointwise convergence. Coordinates on the finite-dimensional subspace are continuous, so $q$ is continuous. Define a linear subspace
+
+<a id="eq-238"></a>
+
+$$
+W=\{y\in V:\exists z\in V,\ (p(t)y)'=p(t)z\ \ (t\in U)\}. \tag{238}
+$$
+
+For $\alpha,\beta\in H$ let $y=\int_\alpha^\beta q(s)\,ds$. Move evaluation inside the integral. After substitution both endpoints move, so the fundamental theorem of calculus gives
+
+<a id="eq-239"></a>
+
+$$
+(p(t)y)'=A(t+\beta)-A(t+\alpha)=p(t)(q(\beta)-q(\alpha)). \tag{239}
+$$
+
+Thus $y\in W$. As $\beta\to\alpha$ the averages $y/(\beta-\alpha)$ converge to $q(\alpha)$. The finite-dimensional subspace $W$ is closed and contains every $q(\alpha)$, so $W=V$.
+
+**[Lean 4](verification/PROOFS.md#sec-25-1)**　[`factor`](verification/formal/Unified/TranslateSpace.lean#L23) · [`window_derivative`](verification/formal/Unified/MovingIntegral.lean#L15) · [`averaged`](verification/formal/Unified/DerivativeSubspace.lean#L27) · [`good_of_average`](verification/formal/Unified/DerivativeSubspace.lean#L42)
+
+<a id="sec-25-2"></a>
+
+### 25.2  Constructing and joining the local solutions
+
+For each standard basis vector $e_j$ choose a witness $z_j$ in (238). Set $X_j(t)=p(t)e_j$. The tuple $X$ satisfies a constant-coefficient equation and gives back the observed function.
+
+<a id="eq-240"></a>
+
+$$
+X'_j=\sum_i(z_j)_i X_i,\qquad A(t)=\sum_i q(0)_i X_i(t). \tag{240}
+$$
+
+Write $M$ for the operator on the right. Differentiation on $U$ makes $e^{-tM}X(t)$ constant. Thus near $a$, $A$ agrees with an analytic function on the whole line of the form (236). Repeating at every interior point proves real analyticity throughout the interior.
+
+#### One local representation suffices
+
+Fix any of the representations. The real analytic identity theorem gives agreement with $A$ on the connected set $J^\circ$. Continuity and $J\subseteq\overline{J^\circ}$ include the endpoints. Any two representations agreeing on $J$ agree on the line. If interior analyticity is given in advance, it suffices to check finite dimension in (235) at one interior point.
+
+**[Lean 4](verification/PROOFS.md#sec-25-2)**　[`derive_system`](verification/formal/Unified/LocalSystem.lean#L30) · [`local_system`](verification/formal/Unified/LocalSystem.lean#L41) · [`local_model`](verification/formal/Unified/LocalRealization.lean#L44) · [`one_patch`](verification/formal/Unified/GlueModels.lean#L50) · [`glue`](verification/formal/Unified/GlueModels.lean#L60)
+
+<a id="sec-25-3"></a>
+
+### 25.3  Unbounded internal variables and bounded output
+
+<a id="thm-48"></a>
+
+> **Theorem 48. Output rigidity.** Under Theorem 47, suppose $S\subseteq J$ has a real cluster point and a common valid reading $c$ on $S$. The unique output extension $B$ is rigid on the line and retains the reading $c$.
+
+By Theorem 40, $B$ is everywhere valid with constant reading, so its entries are bounded. For the internal solution $X(t)=e^{tM}v\in V$ take the finite-dimensional complex function space
+
+<a id="eq-241"></a>
+
+$$
+\mathcal V=\{\ell\circ X:\ell\in\operatorname{Hom}_{\mathbb R}(V,\mathbb C),\ \sup_t|\ell(X(t))|<\infty\}. \tag{241}
+$$
+
+Translation preserves this space. For $f\in\mathcal V$, difference quotients with nonzero steps belong to it and converge pointwise to $f'$. A finite-dimensional subspace is closed for pointwise convergence, hence
+
+<a id="eq-242"></a>
+
+$$
+D\mathcal V\subseteq\mathcal V,\qquad Df=f'. \tag{242}
+$$
+
+Uniqueness of derivatives makes $D$ complex linear. Applying the bounded-function argument of §§14.2–14.3 to this space places the entry germs in a field generated by finitely many exponential modes. Positive-spectrum rigidity in §18 and the spectral branches of §19 finish the proof.
+
+**[Lean 4](verification/PROOFS.md#sec-25-3)**　[`Paper.T48`](verification/formal/Unified/PaperDynamics.lean#L37) · [`Realization.from_samples`](verification/formal/Unified/RankRigidity.lean#L24) · [`Realization.rigidity`](verification/formal/Unified/HiddenRigidity.lean#L42) · [`Realization.derivative`](verification/formal/Unified/BoundedPart.lean#L49) · [`fields`](verification/formal/Unified/HiddenRigidity.lean#L34)
+
+<a id="sec-25-4"></a>
+
+### 25.4  Families without a common generator
+
+Let each history $A_k$ be valid and have locally finite translation rank on its own nondegenerate interval $J_k$. Apply Theorem 48 separately and quantify over $k$ to get
+
+<a id="eq-243"></a>
+
+$$
+(\forall k,\ E_k\text{ const.})\iff(\forall k,\ A_k\text{ isospectral})\ \Longrightarrow\ (\forall k,\ G_k\text{ const.}). \tag{243}
+$$
+
+A non-isospectral history on a bounded interval hits each prescribed reading only finitely often. The following pure state shows that Theorem 48 genuinely enlarges the class of dynamics. Put
+
+<a id="eq-244"></a>
+
+$$
+(x,y,z)=(\cos 2t,\ \sin 2t\cos t,\ \sin 2t\sin t), \tag{244}
+$$
+
+<a id="eq-245"></a>
+
+$$
+P(t)=\frac12\begin{pmatrix}1+x&y+iz\\y-iz&1-x\end{pmatrix}. \tag{245}
+$$
+
+Since $x^2+y^2+z^2=1$, we have $P^2=P$ and spectrum $\{1,0\}$. Translates involve only frequencies $0,1,2,3$. Yet $P(0)=P(\pi)$ while $P(\pi/4)\ne P(5\pi/4)$. A fixed $L$ on $[0,2\pi]$ would give a solution and its translate with the same initial value, violating uniqueness.
+
+**[Lean 4](verification/PROOFS.md#sec-25-4)**　[`Paper.T48_family`](verification/formal/Unified/PaperDynamics.lean#L42) · [`Realization.equivalence`](verification/formal/Unified/RankRigidity.lean#L31) · [`Realization.finite_hits`](verification/formal/Unified/RankRigidity.lean#L42) · [`strict`](verification/formal/Unified/HiddenExample.lean#L28) · [`harmonic`](verification/formal/Unified/QubitLoop.lean#L37)
+
+<a id="sec-26"></a>
+
+## 26  Conditions on the spectrum alone
+
+Now put the cluster point $a$ inside a connected open interval $J$. Suppose every punctured neighborhood of $a$ contains a time satisfying $R(A(t),c)$. Matrix entries need not be continuous. Let $G_a$ be the field of fractions of analytic germs in §18.1. Fix a subfield $F$ containing $\mathbb C$.
+
+Require the following positive-branch criterion for $F$. If $d$ real analytic germs $u_i$ are positive at $a$, algebraic over $F$, and $\sum_i u_i\ln u_i$ has a common value at distinct times tending to $a$, then each germ is constant. Section 26.3 gives fields for which this condition is proved.
+
+<a id="eq-246"></a>
+
+$$
+m_k(t)=\operatorname{Re}\operatorname{Tr}(A(t)^k),\quad 1\le k\le d. \tag{246}
+$$
+
+<a id="thm-49"></a>
+
+> **Theorem 49. Moment criterion.** Under the stated observations, $A$ is valid and isospectral throughout $J$ if and only if it is Hermitian there, its first $d$ positive moments are analytic on $J$, and the germs of $m_2,\ldots,m_d$ at $a$ are algebraic over $F$.
+
+**[Lean 4](verification/PROOFS.md#sec-26)**　[`Paper.T49`](verification/formal/Unified/PaperDynamics.lean#L52) · [`exact_trace`](verification/formal/Unified/ExactTrace.lean#L56) · [`rigid_of_test`](verification/formal/Unified/ExactTrace.lean#L23) · [`fixed_near`](verification/formal/Unified/SpectralContact.lean#L25)
+
+<a id="sec-26-1"></a>
+
+### 26.1  From finitely many moments to analytic branches
+
+At each $t$ take any list of real eigenvalues with multiplicity. No ordering in time is needed. Write $e_j$ for their elementary symmetric functions, with $e_0=1$. Newton's identities give
+
+<a id="eq-247"></a>
+
+$$
+ke_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j}m_j. \tag{247}
+$$
+
+First obtain analyticity of $e_1,\ldots,e_d$ by induction. For $k>d$, we have $e_k=0$ and the same identity solves for $m_k$, giving analyticity of every higher moment. The zeroth moment is $d$.
+
+#### Transferring the local problem to the line
+
+Choose $r>0$ with $(a-r,a+r)\subseteq J$. Change the time variable by
+
+<a id="eq-248"></a>
+
+$$
+u(s)=a+(r/2)\sin s,\qquad u(0)=a,\quad u'(0)=r/2. \tag{248}
+$$
+
+The composed moments are analytic on the line and have real representing lists at each time. The splitting theorem of §19 gives analytic labels near zero. Compose with a local analytic inverse of $u$ to obtain analytic functions $f_i$ on one neighborhood of $a$ representing every moment simultaneously.
+
+**[Lean 4](verification/PROOFS.md#sec-26-1)**　[`newton`](verification/formal/Unified/NewtonRoots.lean#L14) · [`SpectralTest.recurrence`](verification/formal/Unified/PowerRegularity.lean#L21) · [`all`](verification/formal/Unified/PowerRegularity.lean#L57) · [`time_chart`](verification/formal/Unified/TimePatch.lean#L16) · [`local_split`](verification/formal/Unified/IntervalSplitting.lean#L16)
+
+<a id="sec-26-2"></a>
+
+### 26.2  Passing algebraicity through multiple roots
+
+The analytic function $m_1-1$ vanishes at the samples, so its germ at $a$ is zero. The remaining required moments are algebraic by hypothesis. Write $[f]$ for a germ. Applying (247) to germs puts all $[e_j]$ in the relative algebraic closure $K$ of $F$ in $G_a$.
+
+<a id="eq-249"></a>
+
+$$
+\prod_{i=1}^d(X-[f_i])=\sum_{j=0}^d(-1)^j[e_j]X^{d-j}\in K[X]. \tag{249}
+$$
+
+Thus each $[f_i]$ is algebraic over $F$, including at repeated roots. At sample times, matching all moments gives identical multiplicities, so the labels are nonnegative and their entropy sum agrees. By the zero analysis of §22, labels with $f_i(a)=0$ vanish identically nearby. All others are strictly positive there.
+
+Replace each zero by one solely to apply the positive-branch criterion, using $1\ln1=0$. Normalization is unnecessary at this step. Constant label germs make all moments constant on $J$ by analytic continuation. One sample in $J$ propagates validity and the reading. Conversely constant moments are algebraic over any such $F$.
+
+**[Lean 4](verification/PROOFS.md#sec-26-2)**　[`algebraic_slots`](verification/formal/Unified/AlgebraicSlots.lean#L29) · [`newton_root`](verification/formal/Unified/NewtonRoots.lean#L27) · [`algebraic_list`](verification/formal/Unified/MomentGerms.lean#L47) · [`fixed_near`](verification/formal/Unified/SpectralContact.lean#L25) · [`exact_test`](verification/formal/Unified/SpectralContact.lean#L47)
+
+<a id="sec-26-3"></a>
+
+### 26.3  Two proved field criteria
+
+<a id="thm-50"></a>
+
+> **Theorem 50. Two classes of base fields.** Theorem 49 holds for either field below. In the first class $z\in G_a$ is arbitrary. In the second $q$ is finite, $\omega_j\in\mathbb C$, and $D$ denotes differentiation in time.
+
+<a id="eq-250"></a>
+
+$$
+F=\mathbb C(z),\qquad F=\mathbb C(z_1,\ldots,z_q),\quad Dz_j=\omega_j z_j. \tag{250}
+$$
+
+The first case uses the product-parameter theorem of §17. The second uses the differential-algebra theorem of §18. Both supply precisely the positive-branch criterion of §26. For example, taking the time coordinate as $z$ in the first case allows moments algebraic in time.
+
+#### Quantifiers in a claim of minimality
+
+Among paths with the stated accumulating observations, the conditions of Theorem 49 are necessary and sufficient. With a class of dynamics fixed in advance, a different question asks which observation times force rigidity. We distinguish whether the dimension is fixed, when the generator is chosen and which errors are allowed.
+
+**[Lean 4](verification/PROOFS.md#sec-26-3)**　[`Paper.T50`](verification/formal/Unified/PaperDynamics.lean#L59) · [`one_parameter`](verification/formal/Unified/ExactTrace.lean#L63) · [`many_modes`](verification/formal/Unified/ExactTrace.lean#L67) · [`exact_trace`](verification/formal/Unified/ExactTrace.lean#L56)
+
+<a id="sec-27"></a>
+
+## 27  Exact sampling with no dimension bound
+
+Fix a bounded set $S\subseteq\mathbb R$ of times. For all finite dimensions, fixed real-linear generators $L$ and global solutions $A$, ask separately whether each of three data sets forces rigidity.
+
+(i) A common $R(A(t),c)$ on $S$. (ii) One valid time and $Q_L(A(t))$ on $S$. (iii) Positive definite states on the line and both readings on $S$.
+
+<a id="thm-51"></a>
+
+> **Theorem 51. Bounded sets of times.** For each of these data sets, universal determination of rigidity is equivalent to $S$ being infinite.
+
+An infinite bounded set has a real cluster point, so sufficiency follows from Theorems 41 and 42. To prove necessity we construct an explicit example for a finite set. The empty set inherits a singleton example on dropping its one constraint.
+
+#### Restriction to a finite interval
+
+For a nondegenerate interval containing $S$, use (204) first to prove sufficiency. The example fails isospectrality on every nondegenerate interval. Otherwise its analytic moments would be constant on the line, contradicting the construction.
+
+**[Lean 4](verification/PROOFS.md#sec-27)**　[`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`exact_bounded`](verification/formal/Unified/ExactSampling.lean#L57) · [`entropy_decides`](verification/formal/Unified/ExactSampling.lean#L37) · [`drift_decides`](verification/formal/Unified/ExactSampling.lean#L41) · [`together_infinite`](verification/formal/Unified/ExactSampling.lean#L50)
+
+<a id="sec-27-1"></a>
+
+### 27.1  Matching velocities at any finite set of times
+
+<a id="thm-52"></a>
+
+> **Theorem 52. Finite samples.** Given $m\ge1$ times, there are two globally positive definite state trajectories in dimension at most $4m+4$, each solving a fixed equation. Their matrices and velocities agree at all given times. One is rigid and the other is not.
+
+Write $u(t)=e^{it}$ and $T=u(S)$, and let $r=|T|$ count distinct phases. Construct
+
+<a id="eq-251"></a>
+
+$$
+p(X)=\prod_{w\in T}(X-w)^2=\sum_{j=0}^{2r} p_j X^j. \tag{251}
+$$
+
+<a id="eq-252"></a>
+
+$$
+x_j(t)=u(t)^j,\qquad f(x)=\frac{\sum_j p_j x_j}{1+\sum_j |p_j|}. \tag{252}
+$$
+
+We have $x'=Dx$ with $D_{jj}=ij$. Put $g(t)=f(x(t))$. The triangle inequality gives $|g|\le1$. Double roots make $g=g'=0$ at each sample. Infinitely many phases occur on the circle, so $g\ne0$ at some other time. This also works for unbounded sets of times having only finitely many phases.
+
+**[Lean 4](verification/PROOFS.md#sec-27-1)**　[`Paper.T52`](verification/formal/Unified/PaperSampling.lean#L23) · [`finite_counter`](verification/formal/Unified/FiniteSchedule.lean#L48) · [`phases_counter`](verification/formal/Unified/FiniteSchedule.lean#L32) · [`witness`](verification/formal/Unified/ObservationFailure.lean#L35) · [`dimension_count`](verification/formal/Unified/FiniteSchedule.lean#L28)
+
+<a id="sec-27-2"></a>
+
+### 27.2  Encoding the harmonics in positive states
+
+Set $N=2r+2$, $z(t)=(g(t),x(t))\in\mathbb C^N$ and $\sigma=1/(4N)$. With $Z=\operatorname{diag}(z)$ put
+
+<a id="eq-253"></a>
+
+$$
+H(z)=\begin{pmatrix}0&Z\\Z^*&0\end{pmatrix},\qquad A(t)=\sigma(2I+H(z(t))). \tag{253}
+$$
+
+Each coordinate has modulus at most one, so $I+H(z)$ is positive semidefinite. Pairing coordinates in the quadratic form bounds the absolute cross term by the sum of two modulus squares. Adding $I$ gives positive definiteness and $\operatorname{Tr}A=1$.
+
+Let $C$ extract the diagonal of the upper right block. Then $C(A(t))=\sigma z(t)$. Define
+
+<a id="eq-254"></a>
+
+$$
+K_f(w,y)=(f(Dy),Dy),\qquad L_f=H\circ K_f\circ C. \tag{254}
+$$
+
+Since $z'=K_f z$, we get $A'=L_f(A)$. The entire matrix including the fixed background solves a homogeneous real-linear equation. Its dimension is $2N=4r+4\le4m+4$.
+
+**[Lean 4](verification/PROOFS.md#sec-27-2)**　[`Sampling.valid`](verification/formal/Unified/PairedStates.lean#L57) · [`Sampling.positive`](verification/formal/Unified/PairedStates.lean#L54) · [`evolution`](verification/formal/Unified/PairedDynamics.lean#L38) · [`Sampling.dynamics`](verification/formal/Unified/ObservationBlock.lean#L55) · [`coordinate`](verification/formal/Unified/PairedStates.lean#L42)
+
+<a id="sec-27-3"></a>
+
+### 27.3  Matching samples with changing purity
+
+Set $f$ to zero to obtain the reference path $B$. Every $x_j$ has modulus one, so its vectors at any two times differ only by coordinate phases. Let $U$ be the diagonal unitary of those phases. Conjugation by $\operatorname{diag}(U,I)$ takes one reference matrix to the other, proving rigidity of $B$.
+
+<a id="eq-255"></a>
+
+$$
+t\in S\quad\Longrightarrow\quad A(t)=B(t),\qquad A'(t)=B'(t). \tag{255}
+$$
+
+All samples have the same entropy. The trace of the velocity on each spectral block agrees with that of the reference, hence vanishes. Squaring and taking the trace gives
+
+<a id="eq-256"></a>
+
+$$
+\operatorname{Tr}(A(t)^2)=\sigma^2\left(8N+2\sum_j|z_j(t)|^2\right). \tag{256}
+$$
+
+Only $|g(t)|^2$ varies, attaining both zero and a positive value, so $A$ is nonrigid. By Theorems 39 and 43 it cannot have constant entropy or everywhere vanishing drift on any nondegenerate interval.
+
+![Amplitude and purity gap between samples in the twelve-dimensional example](figures/samples.svg)
+
+*Figure 8. Take $p(Z)=(Z^2-1)^2$, $d=12$. The amplitude is $|g|=4\sin^2(t)/5$. By (256) the purity gap is $\Delta=\operatorname{Tr}(A^2)-\operatorname{Tr}(B^2)=\sin^4(t)/450$. At the dark markers both state and velocity match.*
+
+**[Lean 4](verification/PROOFS.md#sec-27-3)**　[`reference`](verification/formal/Unified/ObservationHits.lean#L31) · [`tangency`](verification/formal/Unified/ObservationHits.lean#L54) · [`purity`](verification/formal/Unified/PairedPurity.lean#L22) · [`Sampling.distinct`](verification/formal/Unified/ObservationFailure.lean#L17) · [`failure_on_interval`](verification/formal/Unified/ExactSampling.lean#L68)
+
+<a id="sec-28"></a>
+
+## 28  Finite tests at fixed dimension
+
+Fix the dimension $d$. First allow observation of the full spectrum or testing the velocity trace in every spectral block. For a reference time $b$ put
+
+<a id="eq-257"></a>
+
+$$
+M(X,Y)\iff X=X^*\ \land\ \forall n\ge0,\ \operatorname{Tr}(X^n)=\operatorname{Tr}(Y^n). \tag{257}
+$$
+
+Call a set $T$ containing $b$ a test set if, for every global solution valid at least once, each of the following conditions is equivalent to rigidity.
+
+<a id="eq-258"></a>
+
+$$
+\forall t\in T,\ Q_L(A(t))\qquad\text{or}\qquad\forall t\in T,\ M(A(t),A(b)). \tag{258}
+$$
+
+<a id="thm-53"></a>
+
+> **Theorem 53. Finite selection.** Given $L$, a set $S$ with a real cluster point and $b\in S$, one can choose a finite test subset containing $b$. There is also an integer $m$ depending only on the dimension such that the following test set with reference $a$ works for all $L$, all $a$ and all $\delta>0$.
+
+<a id="eq-259"></a>
+
+$$
+T=\{a+\delta\operatorname{frac}(n\sqrt2):0\le n\le m,\ n\in\mathbb N\}. \tag{259}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-28)**　[`Paper.T53`](verification/formal/Unified/PaperSampling.lean#L29) · [`known`](verification/formal/Unified/StepParameters.lean#L21) · [`two_steps`](verification/formal/Unified/FixedDimension.lean#L21) · [`FiniteTests.uniform`](verification/formal/Unified/FixedDimension.lean#L65) · [`prefix_bound`](verification/formal/Unified/TestPrefix.lean#L72)
+
+<a id="sec-28-1"></a>
+
+### 28.1  Reducing infinitely many tests to finite times
+
+First express drift by polynomial conditions. Spectral expansion and Lagrange interpolation give
+
+<a id="eq-260"></a>
+
+$$
+Q_L(X)\iff X=X^*\ \land\ \forall n\ge0,\ \operatorname{Tr}(X^nL(X))=0. \tag{260}
+$$
+
+Expand $X^n$ as $\sum_\lambda\lambda^nP_\lambda$ in the forward direction. Conversely interpolate at the distinct eigenvalues to obtain $P_\lambda$. Applying the real-part interpolation lemma to $L(X)$ and $iL(X)$ recovers the complex trace.
+
+For fixed $L$, $A(t)=e^{(t-b)L}A(b)$ is real linear in $A(b)$. The residuals in (257) and (260), including Hermiticity, are complex polynomials in finitely many real coordinates.
+
+#### What finite generation selects
+
+The ideal they generate is finitely generated. Each generator uses finitely many of the original polynomials. Collect their times. Passing all tests there annihilates the ideal, giving every identity on $S$. Analytic uniqueness at the cluster point and one valid time then give rigidity.
+
+**[Lean 4](verification/PROOFS.md#sec-28-1)**　[`drift_iff`](verification/formal/Unified/MomentTests.lean#L18) · [`select_drift`](verification/formal/Unified/MomentTests.lean#L63) · [`select_spectrum`](verification/formal/Unified/MomentTests.lean#L71) · [`FiniteTests.compress`](verification/formal/Unified/NoetherianTests.lean#L38) · [`known`](verification/formal/Unified/StepParameters.lean#L21)
+
+<a id="sec-28-2"></a>
+
+### 28.2  Choosing times before the generator
+
+If $S$ has a real cluster point and each time can be written $a+nh+mk$ for nonnegative integers $n,m$, finite selection can precede the choice of $L$. Introduce four independent parameters $X,L,U,V$ and consider
+
+<a id="eq-261"></a>
+
+$$
+Y_{n,m}=V^m U^n X,\qquad L(Y_{n,m}). \tag{261}
+$$
+
+Choose one pair of indices per time. These expressions are polynomial in the real coordinates of all parameters, so the selection lemma of §28.1 applies. Only after selection substitute $X=A(a)$, $U=e^{hL}$ and $V=e^{kL}$. Then $Y_{n,m}$ is the solution at that time.
+
+In (259) take $h=\delta\sqrt2$ and $k=-\delta$. The infinite sequence lies in $[a,a+\delta)$ and its points are distinct by irrationality of $\sqrt2$. It has a real cluster point. Select a finite subset at $a=0,\delta=1$ and take a prefix covering it.
+
+<a id="eq-262"></a>
+
+$$
+\frac{d}{ds}A(a+\delta s)=\delta L(A(a+\delta s)). \tag{262}
+$$
+
+The scaled generator is still covered by the universal quantifier. Thus the same prefix length works on every interval.
+
+**[Lean 4](verification/PROOFS.md#sec-28-2)**　[`polynomial_sample`](verification/formal/Unified/StepParameters.lean#L77) · [`two_steps`](verification/formal/Unified/FixedDimension.lean#L21) · [`schedule_inj`](verification/formal/Unified/FixedDimension.lean#L40) · [`schedule_grid`](verification/formal/Unified/FixedDimension.lean#L55) · [`rescale`](verification/formal/Unified/TestPrefix.lean#L36)
+
+<a id="sec-28-3"></a>
+
+### 28.3  Using the test on an interval
+
+Let $J$ be a nondegenerate interval, $A$ a valid solution there and $b\in T\subseteq J$ with $T$ a test set of Theorem 53. Extend the solution. Either test in (258) is equivalent to constant entropy on the interval. Passing a test gives rigidity. The converse follows from Theorem 39 and the block conditions for a rigid solution.
+
+#### Dimensions one and two
+
+When $d\le2$ either individual reading separates different spectra. It suffices to test finitely many scalar identities. With $E_t=E(A(t))$ and $G_t=G(A(t))$, we obtain
+
+<a id="eq-263"></a>
+
+$$
+E\text{ constant on }J\iff\forall t\in T,\ E_t=E_b, \tag{263}
+$$
+
+<a id="eq-264"></a>
+
+$$
+E\text{ constant on }J\iff\forall t\in T,\ G_t=G_b. \tag{264}
+$$
+
+In higher dimensions a common entropy can allow several spectra. For a finite test using entropy alone we next bound the size of the set of time tuples that could give a false conclusion.
+
+**[Lean 4](verification/PROOFS.md#sec-28-3)**　[`local_test`](verification/formal/Unified/WindowCertificate.lean#L19) · [`small_readings`](verification/formal/Unified/WindowCertificate.lean#L43) · [`matches_iff`](verification/formal/Unified/MomentTests.lean#L47) · [`prefix_bound`](verification/formal/Unified/TestPrefix.lean#L72)
+
+<a id="sec-29"></a>
+
+## 29  Analytic zeros isolated at fixed parameters
+
+Let $P,V$ be finite-dimensional real normed spaces. Write $p\in P$ for parameters and $y\in V$ for the remaining variables. A real-valued function $f$ need only be analytic at the points of a set $Z\subseteq P\times V$.
+
+<a id="thm-54"></a>
+
+> **Theorem 54. Dimension of isolated zeros.** Suppose for each $(p,y)\in Z$ that $y$ is an isolated zero of $f(p,\cdot)$. The Hausdorff dimension of $Z$ is bounded by the parameter dimension.
+
+<a id="eq-265"></a>
+
+$$
+\dim_{\mathrm H} Z\le\dim_{\mathbb R} P. \tag{265}
+$$
+
+If $V$ has dimension zero the claim is immediate. Otherwise fix $0\ne u\in V$ and let $v=(0,u)$. The analytic restriction along $x+tv$ cannot have all Taylor coefficients zero at zero, by isolation. Taking the order preceding the first nonzero derivative gives a countable cover
+
+<a id="eq-266"></a>
+
+$$
+Z=\bigcup_{k\ge0}\{x\in Z:D_v^k f(x)=0,\ D_v^{k+1} f(x)\ne0\}. \tag{266}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-29)**　[`Paper.T54`](verification/formal/Unified/PaperSampling.lean#L36) · [`dimension`](verification/formal/Unified/IsolatedDimension.lean#L57) · [`isolated_bound`](verification/formal/Unified/IsolatedDimension.lean#L26) · [`Incidence.regular`](verification/formal/Unified/DirectionalZeros.lean#L50)
+
+<a id="sec-29-1"></a>
+
+### 29.1  Reducing dimension while preserving parameters
+
+On the $k$th set in (266) put $g=D_v^k f$. Choose a real linear functional $b$ with $b(u)=1$ and set $K=\ker b$. Near any point of this set use the change of coordinates
+
+<a id="eq-267"></a>
+
+$$
+\Phi(p,y)=(p,y)+(g(p,y)-b(y))v. \tag{267}
+$$
+
+The new $b$ coordinate equals $g$. If $D\Phi$ kills a vector $w$, then $w$ is a multiple of $v$. But $D\Phi(v)=D_v g\cdot v\ne0$, so the derivative is invertible. Restrict the local analytic inverse to $P\times K$ and call it $\chi$.
+
+Locally the set lies in the image of $\chi$. The parameters are unchanged and $\chi$ is locally injective, so the pulled-back zeros of $f\circ\chi$ are still isolated at fixed parameters. Induction bounds the pulled-back dimension by $\dim P$. Analytic maps are locally Lipschitz, so mapping back cannot increase Hausdorff dimension.
+
+The local bounds give the same bound on each set. Their countable union proves Theorem 54.
+
+**[Lean 4](verification/PROOFS.md#sec-29-1)**　[`change_deriv`](verification/formal/Unified/RegularGraph.lean#L35) · [`change_inverse`](verification/formal/Unified/RegularGraph.lean#L54) · [`pullback`](verification/formal/Unified/FiberChart.lean#L38) · [`reduction`](verification/formal/Unified/DimensionDrop.lean#L18) · [`analytic_image`](verification/formal/Unified/IsolatedDimension.lean#L18)
+
+<a id="sec-29-2"></a>
+
+### 29.2  Analytic reading equations including zeros
+
+To use Theorem 54 for entropy we need analytic equations even at deficient rank. Adjoin real variables $x_i,w_i$ to a matrix $Y$ and a reading $c$. Combine the following equations by sums of squares of real residuals, separating real and imaginary parts of complex equations.
+
+<a id="eq-268"></a>
+
+$$
+Y^*=Y,\quad\operatorname{Re}\operatorname{Tr}Y=1,\quad\sum_i x_i^k=\operatorname{Re}\operatorname{Tr}(Y^k)\quad(0\le k\le2d), \tag{268}
+$$
+
+<a id="eq-269"></a>
+
+$$
+(x_i^2+w_i^2)(x_i-e^{w_i})=0,\qquad\sum_i x_iw_i=c\ln2-\ln d. \tag{269}
+$$
+
+The second line forces each pair to be $(0,0)$ or $(x,\ln x)$ with $x>0$. The first line fixes the multiset of eigenvalues. Indeed on the union of the real spectrum and the $x_i$, interpolation of degree at most $2d-1$ can extract each multiplicity. Thus solvability is equivalent to $R(Y,c)$.
+
+For fixed $Y,c$ only finitely many permutations of the auxiliary data are possible. Every equation is real analytic, with no logarithm evaluated at zero.
+
+**[Lean 4](verification/PROOFS.md#sec-29-2)**　[`finite_powers`](verification/formal/Unified/FinitePowers.lean#L42) · [`log_zero`](verification/formal/Unified/LogEquation.lean#L32) · [`sound`](verification/formal/Unified/ReadingEquation.lean#L59) · [`complete`](verification/formal/Unified/ReadingEquation.lean#L76) · [`analytic_residual`](verification/formal/Unified/AnalyticResidual.lean#L51)
+
+<a id="sec-29-3"></a>
+
+### 29.3  Time tuples excluding all nonrigid solutions
+
+Let $\mathcal B_{d,m}$ consist of time tuples for which some nonrigid global solution has the same valid reading at all $m$ times. Both generator and reading may depend on the tuple. First take parameters
+
+<a id="eq-270"></a>
+
+$$
+p=(L,X,c),\qquad Y_p(t)=e^{tL}X. \tag{270}
+$$
+
+Introduce $(t_j,x_j,w_j)$ per sample and take $Y=Y_p(t_j)$ in (268) and (269). Retain the zeros corresponding to nonrigid solutions. For fixed parameters the sample times are isolated by Theorem 41. Finitely many choices for the auxiliary data then isolate the entire tuple.
+
+Apply Theorem 54 and project onto the $t_j$. The projection is Lipschitz. The real matrix dimension is $2d^2$, giving
+
+<a id="eq-271"></a>
+
+$$
+\dim_{\mathrm H}\mathcal B_{d,m}\le(2d^2)^2+2d^2+1. \tag{271}
+$$
+
+When $m$ exceeds the right side, the exceptional set is Lebesgue null with dense complement. Each time can therefore lie in a prescribed nonempty open set. We next reduce this upper bound.
+
+**[Lean 4](verification/PROOFS.md#sec-29-3)**　[`isolated_fit`](verification/formal/Unified/IsolatedSamples.lean#L40) · [`isolated_incidence`](verification/formal/Unified/IsolatedSamples.lean#L71) · [`projection`](verification/formal/Unified/ExceptionalTimes.lean#L41) · [`exceptional_dimension`](verification/formal/Unified/ExceptionalTimes.lean#L84) · [`generic`](verification/formal/Unified/GenericEntropy.lean#L31)
+
+<a id="sec-30"></a>
+
+## 30  Explicit sufficient counts for entropy alone
+
+Call a time tuple effective if for every interval $J$ containing its entries and every path continuous on $J$ solving (203) in its interior, a common valid reading at the samples forces its unique global extension to be valid, isospectral and to keep that reading. No validity between samples is assumed.
+
+<a id="thm-55"></a>
+
+> **Theorem 55. Unknown generator.** Let $d\ge1$. Under the following bound almost every $m$-tuple is effective simultaneously for all real-linear generators. Its entries can be chosen in any $m$ prescribed nonempty open intervals.
+
+<a id="eq-272"></a>
+
+$$
+m>\max\{4d^2,\ d^4+1-d^2\}. \tag{272}
+$$
+
+For example, take $17$ at $d=2$ and $74$ at $d=3$. These are sufficient counts. First identify the paths that stay Hermitian of trace one on the line. Then eliminate redundant parameters due to unitary conjugation on those paths.
+
+**[Lean 4](verification/PROOFS.md#sec-30)**　[`Paper.T55`](verification/formal/Unified/PaperSampling.lean#L42) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T55_box`](verification/formal/Unified/PaperSlice.lean#L27) · [`slice_bound`](verification/formal/Unified/SliceBound.lean#L45) · [`slice_generic`](verification/formal/Unified/SliceBound.lean#L63) · [`succeeds_on`](verification/formal/Unified/GenericEntropy.lean#L49)
+
+<a id="sec-30-1"></a>
+
+### 30.1  Detecting Hermiticity and trace one first
+
+The real matrix dimension is $n=2d^2$. For a real linear scalar observation $u$, set $y(t)=u(A(t))$. By Cayley–Hamilton there are real coefficients depending on $L$ such that
+
+<a id="eq-273"></a>
+
+$$
+y^{(n)}=\sum_{j=0}^{n-1}\alpha_j y^{(j)},\qquad y^{(j)}(t)=u(L^jA(t)). \tag{273}
+$$
+
+Take the $n$ coefficients and $n$ initial derivative values including order zero as independent parameters. The companion exponential is analytic jointly in time and all $2n$ parameters. For fixed $r\in\{0,1\}$, unless $y$ is identically $r$, every solution of $y=r$ is isolated. Theorem 54 gives
+
+<a id="eq-274"></a>
+
+$$
+\dim_{\mathrm H}\{(t_j):\exists y\not\equiv r,\ \forall j,\ y(t_j)=r\}\le 4d^2. \tag{274}
+$$
+
+Use $r=0$ for each real coordinate of $A-A^*$ and $r=1$ for the real trace. Outside these two exceptional sets, validity of all samples forces the corresponding identities on the line.
+
+**[Lean 4](verification/PROOFS.md#sec-30-1)**　[`Incidence.recurrence`](verification/formal/Unified/ScalarRecurrence.lean#L17) · [`intertwine`](verification/formal/Unified/ScalarRecurrence.lean#L49) · [`scalar_representation`](verification/formal/Unified/ScalarResponse.lean#L72) · [`scalar_bound`](verification/formal/Unified/ScalarExceptions.lean#L60) · [`affine_of_samples`](verification/formal/Unified/AffineDetection.lean#L51)
+
+<a id="sec-30-2"></a>
+
+### 30.2  Reduction to the trace-one Hermitian affine space
+
+Write $\mathcal H$ for the Hermitian space, $\mathcal H_0$ for its traceless part and $\Omega=I/d$. For an everywhere Hermitian solution of trace one, $A'(t)$ lies in $\mathcal H_0$. Take the Hermitian part and subtract its trace times $\Omega$ to define the projection $\Pi_0$.
+
+<a id="eq-275"></a>
+
+$$
+g=\Pi_0 L|_{\mathcal H},\qquad X=A(0)-\Omega,\qquad A'=g(A). \tag{275}
+$$
+
+Thus $(g,X,c)$ describes every remaining exception. The map $g:\mathcal H\to\mathcal H_0$ can be arbitrary and is extended to all matrices by first taking the Hermitian part. The parameter dimension is
+
+<a id="eq-276"></a>
+
+$$
+d^2(d^2-1)+(d^2-1)+1=d^4. \tag{276}
+$$
+
+Analytic substitution of model parameters preserves joint analyticity. Fixing the new parameters still determines one path and preserves isolation of the samples. Theorem 54 and (274) give the preliminary bound $\max(4d^2,d^4)$, equal to $d^4$ for $d\ge2$.
+
+**[Lean 4](verification/PROOFS.md#sec-30-2)**　[`tangent_velocity`](verification/formal/Unified/TraceSpace.lean#L65) · [`reduced_solution`](verification/formal/Unified/ReducedModel.lean#L26) · [`reduced_dimension`](verification/formal/Unified/ReducedModel.lean#L48) · [`restricted_bound`](verification/formal/Unified/AnalyticSubfamily.lean#L39)
+
+<a id="sec-30-3"></a>
+
+### 30.3  Counting parameters removed by unitary conjugation
+
+Use unitary conjugation to diagonalize $A(0)$, transforming the generator as well. Then conjugate by a diagonal unitary. Fix phase $a$ and choose the others column by column to make row $a$ of $g(I)$ real. Zero entries allow any phase. The initial value stays diagonal. All readings and nonrigidity are preserved.
+
+Let $\operatorname{off}$ discard the diagonal. The transformed parameters belong to the kernel of
+
+<a id="eq-277"></a>
+
+$$
+\Gamma(g,X,c)=\Pi_0\big(\operatorname{off}X+\operatorname{diag}_j\operatorname{Im}g(I)_{aj}\big). \tag{277}
+$$
+
+This map is onto $\mathcal H_0$. Given $Y\in\mathcal H_0$, take $X=Y$ and set
+
+<a id="eq-278"></a>
+
+$$
+S_{ij}=i_{\mathbb C}(Y_{jj}-Y_{ii}),\qquad g(Z)=\frac{\operatorname{Tr}Z}{d} S\quad(Z\in\mathcal H). \tag{278}
+$$
+
+Before projection we obtain $Y-Y_{aa}I$, giving $Y$ after projection. The kernel has dimension $d^4-(d^2-1)$. Apply the substitution argument of §30.2 to the kernel and combine with (274) to prove Theorem 55. No free group action is assumed.
+
+**[Lean 4](verification/PROOFS.md#sec-30-3)**　[`rotate_valid`](verification/formal/Unified/UnitaryCoordinates.lean#L47) · [`set_row`](verification/formal/Unified/RowPhases.lean#L36) · [`gauge_onto`](verification/formal/Unified/SliceCodimension.lean#L53) · [`slice_dimension`](verification/formal/Unified/SliceCodimension.lean#L72) · [`in_slice`](verification/formal/Unified/SliceWitness.lean#L27) · [`slice_bound`](verification/formal/Unified/SliceBound.lean#L45)
+
+<a id="sec-30-4"></a>
+
+### 30.4  The bound when the generator is given first
+
+<a id="thm-56"></a>
+
+> **Theorem 56. Known generator.** For each fixed $L$, if $m>d^2$, almost every $m$-tuple detects rigidity from common valid entropy readings for all solutions of this $L$.
+
+The first exception is a path failing to be Hermitian of trace one somewhere. Choose one valid sample time $s$ and use its state as the initial condition. The parameters are $X\in\mathcal H_0$ and $s\in\mathbb R$.
+
+<a id="eq-279"></a>
+
+$$
+Y(t)=e^{(t-s)L}(\Omega+X). \tag{279}
+$$
+
+Combine Hermiticity and trace-one residuals by sums of squares. The analytic function is nonzero somewhere and each sample is an isolated zero. Theorem 54 gives a bound of $d^2$.
+
+The second exception stays Hermitian of trace one. Place the initial value at zero and use $X$ and the common reading $c$ as parameters instead. Section 29.3 gives $d^2$ again. The union retains that bound.
+
+**[Lean 4](verification/PROOFS.md#sec-30-4)**　[`Paper.T56`](verification/formal/Unified/PaperSampling.lean#L53) · [`family_bound`](verification/formal/Unified/AnalyticFamily.lean#L34) · [`affine_from_anchor`](verification/formal/Unified/FixedGenerator.lean#L59) · [`fixed_dimension`](verification/formal/Unified/KnownBound.lean#L41) · [`fixed_generic`](verification/formal/Unified/KnownBound.lean#L49)
+
+<a id="sec-31"></a>
+
+## 31  A lower bound even for a known generator
+
+<a id="thm-57"></a>
+
+> **Theorem 57. A generator defeating every schedule.** For each $d\ge2$ one fixed generator has the following property. For every $1\le m\le d(d-1)$ and every tuple of $m$ times, some nonrigid solution has a common valid reading there. The solution can be positive definite everywhere.
+
+<a id="thm-58"></a>
+
+> **Theorem 58. Adding velocities.** If $1\le m$ and $2m\le d(d-1)$, then for every tuple the matrices and velocities of a rigid reference can also be matched as in Theorem 52 within dimension $d$.
+
+#### Choosing the frequencies
+
+Number the indices $0,\ldots,d-1$ and set
+
+<a id="eq-280"></a>
+
+$$
+\omega_j=j\sqrt2+j^2,\qquad \nu_{ij}=\omega_i-\omega_j. \tag{280}
+$$
+
+Equality of two off-diagonal gaps forces equality of the index differences and of the differences of squares by irrationality of $\sqrt2$. Dividing by the nonzero difference gives equality of the sums, hence of the ordered pairs.
+
+**[Lean 4](verification/PROOFS.md#sec-31)**　[`Paper.T57`](verification/formal/Unified/PaperBounds.lean#L16) · [`Paper.T58`](verification/formal/Unified/PaperBounds.lean#L22) · [`lower`](verification/formal/Unified/SamplingLowerBound.lean#L57) · [`all_fail`](verification/formal/Unified/SamplingLowerBound.lean#L36) · [`joint_fail`](verification/formal/Unified/SamplingLowerBound.lean#L45)
+
+<a id="sec-31-1"></a>
+
+### 31.1  Retaining a nonzero real signal
+
+Conjugate a Hermitian matrix $X$ by diagonal unitaries. Write $D$ for the real-linear velocity operator and $\phi(Y)=\operatorname{Re}\sum_{i,j}Y_{ij}$. Put
+
+<a id="eq-281"></a>
+
+$$
+(R_t X)_{ij}=e^{\mathrm i t\nu_{ij}}X_{ij},\qquad (DY)_{ij}=\mathrm i\nu_{ij}Y_{ij}. \tag{281}
+$$
+
+<a id="eq-282"></a>
+
+$$
+z(t)=\phi(R_t X)+w,\qquad z'(t)=\phi(DR_t X). \tag{282}
+$$
+
+The unknown pair $(X,w)$ has $d^2+1$ real degrees of freedom. Set the diagonal of $X$ to zero and impose zero values of $z$ at $m$ times and of its derivative at $k$ times. These are $d+m+k$ homogeneous real linear constraints. A nonzero solution exists whenever this count is at most $d^2$.
+
+If $z$ vanished identically, independence of distinct complex characters of the real additive group would force every off-diagonal coefficient to vanish by (280). This gives $X=0$ and then $w=0$, a contradiction.
+
+**[Lean 4](verification/PROOFS.md#sec-31-1)**　[`Lower.coefficient`](verification/formal/Unified/WaveCoefficients.lean#L53) · [`spin_follows`](verification/formal/Unified/DiagonalFlow.lean#L54) · [`amplitude_zero`](verification/formal/Unified/OffDiagonalSignal.lean#L33) · [`invisible`](verification/formal/Unified/Undersampling.lean#L45)
+
+<a id="sec-31-2"></a>
+
+### 31.2  Constructing the common generator
+
+Fix two different indices. Let $B$ be diagonal with entries $1,-1$ at those indices and zero elsewhere. For the data just chosen take $C$ sufficiently large and write $\sigma=(Cd)^{-1}$. Set
+
+<a id="eq-283"></a>
+
+$$
+Y(t)=\sigma(CI+R_tX),\qquad A(t)=Y(t)+\sigma z(t)B. \tag{283}
+$$
+
+Take $rI+X\succeq0$ and use unitary invariance of positivity. The signal is bounded, so $C>r+\sup_t|z(t)|$ guarantees positive definiteness. The zero diagonal and $\operatorname{Tr} B=0$ give normalization. Since $DI=DB=0$ we have
+
+<a id="eq-284"></a>
+
+$$
+A'=L(A),\qquad L(W)=DW+\phi(DW)B. \tag{284}
+$$
+
+At $z=0$ we have $A=Y$, and imposing $z'=0$ matches velocities too. The reference $Y$ is isospectral and $\operatorname{Tr}(YB)=0$ gives
+
+<a id="eq-285"></a>
+
+$$
+\operatorname{Tr}(A^2)-\operatorname{Tr}(Y^2)=2\sigma^2 z^2. \tag{285}
+$$
+
+The signal vanishes at the samples and is nonzero elsewhere. Taking $k=0$ or $k=m$ proves Theorems 57 and 58 respectively.
+
+**[Lean 4](verification/PROOFS.md#sec-31-2)**　[`orbit_ode`](verification/formal/Unified/SignalOrbit.lean#L48) · [`reference_rigid`](verification/formal/Unified/SignalStates.lean#L54) · [`safe`](verification/formal/Unified/SignalStates.lean#L31) · [`excess`](verification/formal/Unified/SignalPurity.lean#L21) · [`not_rigid`](verification/formal/Unified/SignalPurity.lean#L35)
+
+<a id="sec-31-3"></a>
+
+### 31.3  The remaining gap for a known generator
+
+Call a positive integer $m$ adequate if for each known generator and any $m$ prescribed nonempty open sets one can choose a time in each so that common valid readings force rigidity for that generator. Let $m_d$ be the least such integer.
+
+<a id="thm-59"></a>
+
+> **Theorem 59. Bounds on the minimum.** For $d\ge2$ this least integer exists and satisfies the bounds below.
+
+<a id="eq-286"></a>
+
+$$
+d(d-1)+1\le m_d\le d^2+1. \tag{286}
+$$
+
+Theorem 57 gives the lower bound directly. Density of effective tuples in Theorem 56 gives the upper bound. Well-ordering of the natural numbers gives the minimum. These arguments leave its exact location in the interval open.
+
+#### Example in dimension three
+
+For a known generator all six-time schedules can fail, whereas ten times can always be chosen successfully. If the same tuple must work for all generators yet to be specified, Theorem 55 gives a sufficient count of seventy-four. The order of quantifiers differs.
+
+**[Lean 4](verification/PROOFS.md#sec-31-3)**　[`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`adequate`](verification/formal/Unified/ScheduleBounds.lean#L44) · [`Incidence.necessary`](verification/formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](verification/formal/Unified/ScheduleBounds.lean#L57) · [`fixed_generic`](verification/formal/Unified/KnownBound.lean#L49) · [`lower`](verification/formal/Unified/SamplingLowerBound.lean#L57)
+
+<a id="sec-31-4"></a>
+
+### 31.4  Determination without finite accumulation
+
+<a id="thm-60"></a>
+
+> **Theorem 60. Unbounded sampling.** Prescribe a nonempty open set $U_j$ for each natural number $j$. Times $t_j\in U_j$ exist such that common valid entropy readings there force rigidity in every finite dimension for every fixed generator. In particular an unbounded determining set with no real cluster point exists.
+
+Use a pairing of natural numbers to allocate indices to dimensions $d=1,2,\ldots$. Reserve the following number of distinct indices for dimension $d$.
+
+<a id="eq-287"></a>
+
+$$
+N_d=1+\max(4d^2,d^4). \tag{287}
+$$
+
+Choose each block using §30.2 and density. Any finite index set can be relabelled to fit a block, so that block alone suffices. With $U_j=(j,\infty)$ every bounded interval contains only finitely many selected times.
+
+Conversely $2\pi\mathbb Z$ has no real cluster point either, yet has only one phase and admits the example of §27.1. Beyond bounded intervals neither infinitude nor the presence of a real cluster point fully characterizes determination.
+
+**[Lean 4](verification/PROOFS.md#sec-31-4)**　[`Paper.T60`](verification/formal/Unified/PaperBounds.lean#L39) · [`select_in`](verification/formal/Unified/SparseSchedule.lean#L27) · [`escape`](verification/formal/Unified/SparseSchedule.lean#L55) · [`sparse`](verification/formal/Unified/SparseSchedule.lean#L70) · [`bad_transfer`](verification/formal/Unified/ChangeBasis.lean#L87) · [`phases_counter`](verification/formal/Unified/FiniteSchedule.lean#L32)
+
+<a id="sec-32"></a>
+
+## 32  An exact criterion with reading errors
+
+Let $S\subseteq J$. Assume validity at the samples but allow the deficit to differ from the same $c$ by at most $\varepsilon(t)\ge0$ bits. Write
+
+<a id="eq-288"></a>
+
+$$
+R_\varepsilon(t)\iff A(t)\in\mathcal D_d,\quad |E(A(t))-c|\le\varepsilon(t). \tag{288}
+$$
+
+Define $\mathcal C(S,\varepsilon,a)$ by requiring that for every $n\in\mathbb N$ and every $\rho>0$ there is $t\in S$ such that
+
+<a id="eq-289"></a>
+
+$$
+0<|t-a|<\rho,\qquad \varepsilon(t)\le|t-a|^n. \tag{289}
+$$
+
+<a id="thm-61"></a>
+
+> **Theorem 61. Contact to arbitrary order.** For an interval solution, assume (288) on $S$ and the condition above at some $a$. The unique global solution extending it is everywhere valid and isospectral with reading exactly $c$.
+
+Equivalently take one sequence $t_n\in S$ satisfying (289) with $\rho=1/(n+1)$. Conversely for any prescribed order and radius choose a sufficiently large index. At distance below one, increasing the exponent decreases the bound.
+
+**[Lean 4](verification/PROOFS.md#sec-32)**　[`Paper.T61`](verification/formal/Unified/PaperTolerance.lean#L16) · [`Paper.T61_sequence`](verification/formal/Unified/PaperTolerance.lean#L21) · [`sequence_iff`](verification/formal/Unified/ToleranceSequence.lean#L21) · [`exact_window`](verification/formal/Unified/ExactContact.lean#L51)
+
+<a id="sec-32-1"></a>
+
+### 32.1  Even approximation to the logarithm is impossible
+
+Let $F,G$ be analytic at $a$. Suppose that for every $n$ there are points in arbitrarily small punctured neighborhoods satisfying
+
+<a id="eq-290"></a>
+
+$$
+\left|F(t)-G(t)\ln|t-a|\right|\le |t-a|^n. \tag{290}
+$$
+
+Then both germs vanish. Indeed, factoring the leading term of a nonzero analytic germ $G$ gives $|G(t)|>|t-a|^q$ in a sufficiently small punctured neighborhood, with $q$ one above its order. Take $n=q+1$ to obtain
+
+<a id="eq-291"></a>
+
+$$
+\left|\frac{F(t)}{G(t)}-\ln|t-a|\right|\le |t-a|. \tag{291}
+$$
+
+Along these points the meromorphic quotient times $t-a$ tends to zero, excluding any pole. Yet the quotient tends to minus infinity, a contradiction. Thus $G$ vanishes as a germ. The same power lower bound rules out nonzero $F$.
+
+Apply this to $F=C-U,G=V$ of §22.1. Conversion of the error multiplies it by $\ln2<1$. The logarithmic sum is now exact throughout a punctured neighborhood. Valid samples there give exact readings, so the accumulation form of Theorem 39 applies.
+
+**[Lean 4](verification/PROOFS.md#sec-32-1)**　[`minimum_power`](verification/formal/Unified/NearLog.lean#L19) · [`no_near_log`](verification/formal/Unified/NearLog.lean#L32) · [`flat_log`](verification/formal/Unified/FlatLog.lean#L19) · [`flat_sum`](verification/formal/Unified/FlatSamples.lean#L37) · [`exact_hits`](verification/formal/Unified/ExactContact.lean#L19)
+
+<a id="sec-32-2"></a>
+
+### 32.2  Necessity for bounded sampling
+
+<a id="thm-62"></a>
+
+> **Theorem 62. Exact tolerance criterion.** Let $J$ be nondegenerate and $S\subseteq J$ bounded, with nonnegative errors on $S$. Condition (288) forces validity and isospectrality on $J$ for solutions of all finite-dimensional fixed equations exactly when there exists $a$ satisfying all quantifiers of (289).
+
+The criterion is unchanged for paths of locally finite translation rank. It also holds if we require only constant entropy on $J$ for globally positive definite solutions. Sufficiency follows from Theorem 61 and §25. For necessity suppose no $a$ satisfies the condition.
+
+#### From pointwise failure to a finite cover
+
+For each $a$ there is a neighborhood and an exponent $k$ such that every sample in it distinct from $a$ satisfies $\varepsilon(t)>|t-a|^k$. Compactness of $\overline S$ gives a finite subcover. Add $0$ to the centers $T$ to ensure nonemptiness. Let $N$ be the sum of the selected exponents. Each sample then satisfies
+
+<a id="eq-292"></a>
+
+$$
+\exists a\in T,\quad t=a\ \lor\ \exists k\le N,\ |t-a|^k\le\varepsilon(t). \tag{292}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-32-2)**　[`Paper.T62`](verification/formal/Unified/PaperTolerance.lean#L24) · [`criterion_on`](verification/formal/Unified/ToleranceCriterion.lean#L67) · [`Tolerance.sufficient`](verification/formal/Unified/ToleranceCriterion.lean#L49) · [`Tolerance.necessary`](verification/formal/Unified/ToleranceCriterion.lean#L57) · [`power_cover`](verification/formal/Unified/ToleranceCover.lean#L26)
+
+<a id="sec-32-3"></a>
+
+### 32.3  A nonconstant amplitude within tolerance
+
+Use the finitely many centers from (292) to form a polynomial. With $u(t)=e^{it}$ put
+
+<a id="eq-293"></a>
+
+$$
+q(Z)=\prod_{a\in T}\frac{Z-u(a)}{2},\qquad p=q^{N+1}. \tag{293}
+$$
+
+Each factor has modulus at most one and a chord is no longer than its arc. Thus for every $a\in T$,
+
+<a id="eq-294"></a>
+
+$$
+|q(u(t))|\le \min(1,|t-a|). \tag{294}
+$$
+
+The polynomial $p$ vanishes at the centers. For other samples take $a,k$ from (292). First reduce the exponent and then compare with the distance to obtain
+
+<a id="eq-295"></a>
+
+$$
+|p(u(t))|\le |q(u(t))|^k\le |t-a|^k\le\varepsilon(t). \tag{295}
+$$
+
+Finitely many phases cannot cover the circle, so a nonzero value also occurs. Normalization as in (252) gives a linear observation $h(t)$ of finitely many harmonics. We have $|h|\le1$ on the line and $|h|\le\varepsilon$ on $S$, with both zero and nonzero values attained.
+
+**[Lean 4](verification/PROOFS.md#sec-32-3)**　[`chord_time`](verification/formal/Unified/ChordMinorant.lean#L38) · [`chord_factor`](verification/formal/Unified/ChordMinorant.lean#L48) · [`minorant`](verification/formal/Unified/SmallClock.lean#L18) · [`small_clock`](verification/formal/Unified/SmallClock.lean#L37)
+
+<a id="sec-32-4"></a>
+
+### 32.4  From amplitude control to entropy control
+
+Take $z=(s,1,\ldots,1)$ in (253) and denote the matrix by $P(s)$. It is analytic in $s$ and a positive definite state for $|s|\le1$. By §19 the analytic labels are strictly positive near zero, so $D(s)=E(P(s))$ is analytic at zero.
+
+Thus for some $K,r>0$ we have $|D(s)-D(0)|\le K|s|$ for $|s|<r$. Choose $0<\delta\le1$ with $\delta<r$ and $K\delta\le1$.
+
+<a id="eq-296"></a>
+
+$$
+|D(\delta y)-D(0)|\le y\qquad (0\le y\le1). \tag{296}
+$$
+
+Use the equation of §27.2 with extra coordinate $\delta h(t)$. Removing coordinate phases gives unitary similarity to $P(\delta|h(t)|)$. Hence (288) holds at every sample with $c=D(0)$. But (256) shows a change of purity. This globally positive definite solution fails constant entropy on every nondegenerate interval, proving Theorem 62.
+
+**[Lean 4](verification/PROOFS.md#sec-32-4)**　[`proxy`](verification/formal/Unified/PositiveReading.lean#L19) · [`attenuate`](verification/formal/Unified/PositiveReading.lean#L45) · [`gain_control`](verification/formal/Unified/AmplitudeLine.lean#L43) · [`phase_control`](verification/formal/Unified/ToleranceWitness.lean#L21) · [`attenuated_orbit`](verification/formal/Unified/ToleranceWitness.lean#L33) · [`Tolerance.counter`](verification/formal/Unified/ToleranceWitness.lean#L54)
+
+<a id="sec-33"></a>
+
+## 33  Allowing errors in the measured matrix
+
+Measure matrix error by the Hilbert–Schmidt norm, with $\|Z\|_2^2=\sum_{i,j}|Z_{ij}|^2$. The following bound includes rank-deficient states.
+
+<a id="thm-63"></a>
+
+> **Theorem 63. Continuity bound for the deficit.** If $X,Y\in\mathcal D_d$ and $\|X-Y\|_2\le\delta$ with $\delta\ge0$, then the following bound holds.
+
+<a id="eq-297"></a>
+
+$$
+|E(X)-E(Y)|\le C_d\sqrt\delta,\qquad C_d=\frac{3d^{3/4}}{\ln2}. \tag{297}
+$$
+
+#### A scalar estimate near zero
+
+Put $\phi(x)=x\ln x$ with $\phi(0)=0$. Let $0\le y\le x\le1$ and $q=x-y>0$. Write the difference as $q\ln x+y(\ln x-\ln y)$, taking the second term as zero at $y=0$. By $\ln z\le z-1$ that term lies between zero and $q$.
+
+The first term has modulus at most $-q\ln q$. Applying the same logarithm inequality to $1/\sqrt q$ gives $-q\ln q\le2\sqrt q$. Symmetry and the equality case give
+
+<a id="eq-298"></a>
+
+$$
+|\phi(x)-\phi(y)|\le3\sqrt{|x-y|}\quad(0\le x,y\le1). \tag{298}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-33)**　[`Paper.T63`](verification/formal/Unified/PaperTolerance.lean#L31) · [`scalar`](verification/formal/Unified/EntropyModulus.lean#L54) · [`comparison`](verification/formal/Unified/StateModulus.lean#L23) · [`distance_formula`](verification/formal/Unified/SpectralDistance.lean#L42) · [`square_root_average`](verification/formal/Unified/OverlapAverage.lean#L36)
+
+<a id="sec-33-1"></a>
+
+### 33.1  Comparing spectra by overlaps of eigenbases
+
+Take unitary eigenbasis matrices $U,V$ of $X,Y$ with eigenvalues $x_i,y_j$. Let $w_{ij}=|(U^*V)_{ij}|^2$. Unitarity gives row and column sums one. Multiply the difference on the left by $U^*$ and on the right by $V$ to obtain
+
+<a id="eq-299"></a>
+
+$$
+\|X-Y\|_2^2=\sum_{i,j} w_{ij}(x_i-y_j)^2. \tag{299}
+$$
+
+Write $\Delta_{ij}=|x_i-y_j|$. Total weight is $d$. Two applications of Cauchy–Schwarz give
+
+<a id="eq-300"></a>
+
+$$
+\sum_{ij}w_{ij}\Delta_{ij}\le\sqrt d\,\delta,\qquad\sum_{ij}w_{ij}\sqrt{\Delta_{ij}}\le d^{3/4}\sqrt\delta. \tag{300}
+$$
+
+For states $x_i,y_j\in[0,1]$. Use the row and column sums to rewrite the difference of the two spectral sums. Apply (298) and the last bounds and divide by $\ln2$ to get (297).
+
+#### The remaining positivity issue
+
+A measured state may be close to a solution whose validity has yet to be proved. Applying Theorem 63 to the two matrices requires a further step.
+
+**[Lean 4](verification/PROOFS.md#sec-33-1)**　[`weight_row`](verification/formal/Unified/MatrixDistance.lean#L44) · [`weight_column`](verification/formal/Unified/MatrixDistance.lean#L52) · [`distance_formula`](verification/formal/Unified/SpectralDistance.lean#L42) · [`Nearby.discrepancy`](verification/formal/Unified/OverlapAverage.lean#L28) · [`comparison`](verification/formal/Unified/StateModulus.lean#L23)
+
+<a id="sec-33-2"></a>
+
+### 33.2  When validity of the true samples is unknown
+
+At each $t\in S$ require only one state $Y_t$ satisfying both error bounds. Let $\eta,\varepsilon$ be nonnegative on $S$ and write $\tau=\max(\eta,\varepsilon)$ pointwise.
+
+<a id="eq-301"></a>
+
+$$
+\|A(t)-Y_t\|_2\le\eta(t),\qquad |E(Y_t)-c|\le\varepsilon(t). \tag{301}
+$$
+
+<a id="thm-64"></a>
+
+> **Theorem 64. Observations by nearby states.** Suppose $S\subseteq J$ and $\mathcal C(S,\tau,a)$ holds. Given (301) on $S$, the unique global extension of an interval solution is valid, isospectral and has reading $c$ everywhere. The same conclusion holds for outputs of locally finite translation rank.
+
+Take the global analytic extension $B$. If a real linear functional $b$ equals $w$ on states, the modulus of $b(B(t))-w$ at samples is at most a constant times $\tau(t)$. By (289) and the power lower bound for nonzero analytic germs, this function vanishes as a germ at $a$ and hence everywhere.
+
+Apply this to the real trace and real coordinates of $B-B^*$ to get Hermiticity and trace one on the line.
+
+**[Lean 4](verification/PROOFS.md#sec-33-2)**　[`Paper.T64`](verification/formal/Unified/PaperTolerance.lean#L36) · [`Paper.T64_hidden`](verification/formal/Unified/PaperTolerance.lean#L44) · [`Paper.T64_profile`](verification/formal/Unified/PaperTolerance.lean#L50) · [`linear_value`](verification/formal/Unified/ApproximateStates.lean#L37) · [`Nearby.affine`](verification/formal/Unified/ApproximateStates.lean#L57) · [`realized`](verification/formal/Unified/NearbyReadings.lean#L17)
+
+<a id="sec-33-3"></a>
+
+### 33.3  Excluding negative branches using the error bound
+
+Choose analytic eigenvalue labels $u_i$ for $B$ near $a$. If $u_i(t)<0$ at a sample, write $y_j$ for the eigenvalues of $Y_t$. From (299) and $\sum_j w_{ij}=1$ we get
+
+<a id="eq-302"></a>
+
+$$
+|u_i(t)|^2\le\sum_j w_{ij}(u_i(t)-y_j)^2\le\tau(t)^2. \tag{302}
+$$
+
+Finitely many nonzero germs admit a common power lower bound. In a smaller punctured neighborhood every nonzero branch value has modulus strictly above $|t-a|^k$ for some common $k$. Samples with $\tau(t)\le|t-a|^k$ are therefore valid. Restricting to valid samples preserves (289) by increasing the requested order to at least $k$.
+
+We can now apply Theorem 63 to obtain
+
+<a id="eq-303"></a>
+
+$$
+|E(B(t))-c|\le C_d\sqrt{\tau(t)}+\tau(t). \tag{303}
+$$
+
+The right side still satisfies (289), using order $2n+2$. Theorem 61 and its output version apply. For an analytic reading profile the same steps and Theorem 40 still recover validity, exact readings and constant rank.
+
+**[Lean 4](verification/PROOFS.md#sec-33-3)**　[`negative`](verification/formal/Unified/NegativeCost.lean#L16) · [`power_gap`](verification/formal/Unified/NegativeCost.lean#L39) · [`Nearby.shrink`](verification/formal/Unified/SmallBudgets.lean#L31) · [`Nearby.transfer`](verification/formal/Unified/NearbyReadings.lean#L35) · [`near_hits`](verification/formal/Unified/NearbyReadings.lean#L42)
+
+<a id="sec-34"></a>
+
+## 34  Both errors must be controlled at common samples
+
+Throughout this section let $J$ be nondegenerate and $S\subseteq J$ bounded, with both tolerances nonnegative on $S$. Determination means that (301) forces validity and isospectrality for every finite-dimensional interval solution.
+
+<a id="thm-65"></a>
+
+> **Theorem 65. Joint errors.** Determination is equivalent to existence of one point $a$ satisfying $\mathcal C(S,\max(\eta,\varepsilon),a)$. The equivalence persists with locally finite translation rank in place of interval dynamics.
+
+Sufficiency is Theorem 64. If the condition fails, apply §§32.3–32.4 with $\tau$ to obtain a globally positive definite nonrigid solution $A$ and a rigid reference $B$. They differ only in the extra coordinate $\delta h(t)$. At the samples we have
+
+<a id="eq-304"></a>
+
+$$
+\|A-B\|_2^2=2\sigma^2|\delta h|^2\le\tau^2,\qquad |E(A)-c|\le\tau. \tag{304}
+$$
+
+If $\eta(t)\ge\varepsilon(t)$ use $Y_t=B(t)$, with zero reading error. Otherwise use $Y_t=A(t)$, with zero matrix error. Thus (301) holds at every sample while the actual solution is nonrigid.
+
+**[Lean 4](verification/PROOFS.md#sec-34)**　[`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T65_pair`](verification/formal/Unified/PaperNearby.lean#L21) · [`Nearby.sharp`](verification/formal/Unified/JointCriterion.lean#L46) · [`Nearby.obstruction`](verification/formal/Unified/JointObstruction.lean#L27) · [`choose_witness`](verification/formal/Unified/JointBudget.lean#L29)
+
+<a id="sec-34-1"></a>
+
+### 34.1  An equivalent real polynomial test
+
+<a id="thm-66"></a>
+
+> **Theorem 66. Polynomial test.** Under the hypotheses of this section determination is equivalent to the implication below. Replacing real polynomials by real analytic functions on the line gives another equivalent condition.
+
+<a id="eq-305"></a>
+
+$$
+\forall p\in\mathbb R[t],\quad (\forall t\in S,\ |p(t)|\le\tau(t))\ \Longrightarrow\ p=0. \tag{305}
+$$
+
+With a common cluster point as in (289), the lower power bound contradicts a nonzero germ of any analytic function satisfying the error bound. It vanishes nearby and hence everywhere. In particular a real polynomial vanishing as a function is the zero polynomial.
+
+Conversely take $T,N$ from (292). Choose $R\ge1$ with $|t-a|\le R$ for all $t\in S,a\in T$. Construct the nonzero real polynomial
+
+<a id="eq-306"></a>
+
+$$
+p(t)=\left(\prod_{a\in T}\frac{t-a}{R}\right)^{N+1}. \tag{306}
+$$
+
+The product has modulus at most one and at most each $|t-a|$. Repeating (295) gives $|p(t)|\le\tau(t)$, contradicting (305).
+
+**[Lean 4](verification/PROOFS.md#sec-34-1)**　[`Paper.T66`](verification/formal/Unified/PaperNearby.lean#L26) · [`polynomial_test`](verification/formal/Unified/PolynomialTolerance.lean#L24) · [`analytic_test`](verification/formal/Unified/PolynomialTolerance.lean#L49) · [`poly_bound`](verification/formal/Unified/MinorantPolynomial.lean#L38) · [`poly_nonzero`](verification/formal/Unified/MinorantPolynomial.lean#L24)
+
+<a id="sec-34-2"></a>
+
+### 34.2  Analytic and strictly positive tolerances
+
+<a id="thm-67"></a>
+
+> **Theorem 67. Regularity of the tolerances.** If both tolerances are analytic at every point of $\overline S$, determination is equivalent to having infinitely many samples with both errors zero.
+
+At a cluster point from Theorem 65 both error germs must vanish, since any nonzero germ has a power lower bound. Hence both vanish on a common neighborhood. Conversely an infinite bounded set has a real cluster point.
+
+#### Two boundary cases
+
+If some $K>0$, natural number $m$ and real $b$ satisfy
+
+<a id="eq-307"></a>
+
+$$
+\tau(t)\ge K|t-b|^m\qquad(t\in S), \tag{307}
+$$
+
+then $K(t-b)^m$ violates (305). Yet for every infinite bounded set choose a cluster point $a$ and use the following strictly positive function for both errors.
+
+<a id="eq-308"></a>
+
+$$
+\varepsilon(t)=\begin{cases}\exp(-1/|t-a|)&t\ne a,\\1&t=a.\end{cases} \tag{308}
+$$
+
+Since $s^n e^{-s}\to0$ as $s\to+\infty$, (289) holds. This example is discontinuous at $a$, consistent with Theorem 67.
+
+**[Lean 4](verification/PROOFS.md#sec-34-2)**　[`Paper.T67`](verification/formal/Unified/PaperNearby.lean#L34) · [`Paper.T67_positive`](verification/formal/Unified/PaperNearby.lean#L40) · [`Paper.T67_power`](verification/formal/Unified/PaperNearby.lean#L47) · [`analytic_zeros`](verification/formal/Unified/AnalyticTolerance.lean#L40) · [`rapid_small`](verification/formal/Unified/RapidTolerance.lean#L23)
+
+<a id="sec-35"></a>
+
+## 35  Formalization and verification
 
 #### Mathematical objects and Lean declarations
 
 The proofs use Lean 4.24.0 [\[10\]](#ref-10) and a pinned version of mathlib [\[11\]](#ref-11). On a nonempty finite index type, a state is a complex matrix with proofs of positivity and unit trace. Spectral equality counts the indices for each real eigenvalue, retaining zeros and degeneracies.
 
-We retain 36 source modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2), with 189 unified modules and one aggregate import. All three parts use the same mathlib revision.
+We retain 36 source modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2), with 339 unified modules and one aggregate import. All parts share one mathlib revision.
 
 #### What was checked
 
-Five Paper modules check D1–D7 and T1–T38. Bilingual tables link the displays and key steps to Lean. Fourteen dependency checks trace actual proof terms and types to test inclusion and exclusion of specified lemmas on the different routes.
+Twelve Paper modules check D1–D7 and T1–T67. Bilingual tables link displays and key steps to Lean. Tracing terms and types for 60 entry points checks 422 required dependencies and 89 exclusions.
 
-Starting with external dependencies alone, the kernel replays 3,235 declarations from 242 project modules. The audit checks 1,033 theorem names, 968 unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
+Starting with external dependencies alone, the kernel replays 4,449 declarations from 392 project modules. Of 1,632 checked theorem names, 1,567 are unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
 
 #### Scope of verification
 
-The continuation argument, punctures and orbit results are formalized. Prose alignment is audited separately. Graphics, numerical markers, finite precision inference and physical realizability lie outside kernel verification.
+The formalization includes continuation, finite intervals, sampling and error criteria. The prose is checked separately. Graphics, applicability to experimental data and physical realizability lie outside kernel verification.
 
-[Review tables](REVIEW.en.md) · [Rebuild guide](verification/README.md) · [Statements](verification/SIGNATURES.txt) · [Kernel replay](verification/REPLAY.txt)
+[Review tables](REVIEW.en.md) · [Rebuild guide](verification/README.md) · [Statements](verification/SIGNATURES.txt) · [Kernel replay](verification/REPLAY.txt) · [Proof paths](verification/ROUTE_PATHS.txt)
 
-**[Lean 4](verification/PROOFS.md#sec-21)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T30`](verification/formal/Unified/PaperOrbit.lean#L42) · [`Paper.T33`](verification/formal/Unified/PaperOrbit.lean#L65) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21) · [`Paper.T38`](verification/formal/Unified/PaperPeriods.lean#L29)
+**[Lean 4](verification/PROOFS.md#sec-35)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T49`](verification/formal/Unified/PaperDynamics.lean#L52) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T67`](verification/formal/Unified/PaperNearby.lean#L34)
 
-<a id="sec-22"></a>
+<a id="sec-36"></a>
 
-## 22  Discussion and conclusions
+## 36  Discussion and conclusions
 
 #### What is unified
 
@@ -3371,13 +5015,13 @@ With a free second preparation, the individual spectra leave the relative eigenb
 
 Equations (45), (46) and (47) treat a fixed family, subfamilies and endpoint constraints. For continuous paths use (88). No largest safe relation exists from dimension three on. Theorems 15 and 16 recover equivalence with isospectrality under weaker preparation rules. Theorems 20 and 21 distinguish costs of preselection from exceptional sets for fixed families.
 
-A fixed real-linear equation on a complete orbit changes the result. Constant $E$ is equivalent to isospectrality and implies constant $G$. Theorem 18 refutes the converse. A finite accumulation point of one entropy level fixes the spectrum. Infinitely many unbounded sample times alone do not.
+With a fixed real-linear equation, validity and constant entropy on any interval of positive length imply isospectrality and constant $G$. Theorem 18 refutes the converse. On bounded time sets, unrestricted dimensions require infinitely many distinct samples. Fixed dimensions permit finite tests. The gap in Theorem 59 remains open.
 
 #### Conclusion
 
 The common object identified by these tests is the whole finite-dimensional spectrum with its multiplicities. Symmetry and order may still be redistributed for a fixed group. Conservation of the sum alone establishes no law for subsystems, gravitational mass or spatial scale. The latter applications require the physical constraints and independent calibrations in [\[1\]](#ref-1).
 
-**[Lean 4](verification/PROOFS.md#sec-22)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T20`](verification/formal/Unified/PaperExtension.lean#L105) · [`Paper.T24`](verification/formal/Unified/PaperExtension.lean#L134) · [`Paper.T27`](verification/formal/Unified/PaperExtension.lean#L146) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21) · [`Paper.T36`](verification/formal/Unified/PaperSamples.lean#L31)
+**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T48`](verification/formal/Unified/PaperDynamics.lean#L37) · [`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15)
 
 <a id="sec-refs"></a>
 

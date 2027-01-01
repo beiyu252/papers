@@ -1078,7 +1078,606 @@ private def roots : Array Name := #[
   `Unified.Paper.drift_trace,
   `Unified.Paper.full_trace_iff,
   `Unified.Paper.T28_source,
-  `Unified.Paper.T28_compact]
+  `Unified.Paper.T28_compact,
+  `Unified.Contact.vanished,
+  `Unified.Contact.pattern,
+  `Unified.Contact.analytic_sum,
+  `Unified.Contact.neighborhood,
+  `Unified.Contact.bounded_samples,
+  `Unified.Contact.accumulation_mono,
+  `Unified.Contact.propagates,
+  `Unified.Contact.locally_finite,
+  `Unified.Contact.read_iff,
+  `Unified.Contact.hermitian_global,
+  `Unified.Contact.trace_global,
+  `Unified.Contact.natural_analytic,
+  `Unified.Contact.fit_iff,
+  `Unified.Contact.open_profile,
+  `Unified.Contact.profile,
+  `Unified.Contact.level,
+  `Unified.Contact.constant_of_rigid,
+  `Unified.Contact.at_limit,
+  `Unified.Contact.accumulation_iff,
+  `Unified.Contact.rigid_iff,
+  `Unified.Contact.finite_hits,
+  `Unified.Contact.bounded_test,
+  `Unified.Window.through_initial,
+  `Unified.Window.through_follows,
+  `Unified.Window.unique_at,
+  `Unified.Window.Solves.restrict,
+  `Unified.Window.Solves.segment,
+  `Unified.Window.Solves.pair,
+  `Unified.Window.Solves.agree,
+  `Unified.Window.Solves.extend,
+  `Unified.Window.Solves.unique,
+  `Unified.Contact.rigid_of_spectrum,
+  `Unified.Contact.stationary_at,
+  `Unified.Contact.constant_moments,
+  `Unified.Contact.drift_limit,
+  `Unified.Contact.stationary_iff,
+  `Unified.Window.interior_samples,
+  `Unified.Window.interval_samples,
+  `Unified.Window.Solves.of_global,
+  `Unified.Window.independent,
+  `Unified.Window.Solves.drift,
+  `Unified.Window.Solves.from_samples,
+  `Unified.Window.Solves.bounded,
+  `Unified.Window.Solves.constant,
+  `Unified.Window.iso_of_extension,
+  `Unified.Window.closed_interval,
+  `Unified.Window.quiet_extension,
+  `Unified.Window.readings,
+  `Unified.Window.extended,
+  `Unified.Window.equivalences,
+  `Unified.Window.source_samples,
+  `Unified.Window.matching_bits,
+  `Unified.Window.bits_samples,
+  `Unified.Window.compact_samples,
+  `Unified.Contact.active_count,
+  `Unified.Contact.rank_slots,
+  `Unified.Contact.rank_near,
+  `Unified.Contact.fixed_slots,
+  `Unified.Contact.analytic_of_rank,
+  `Unified.Contact.analytic_iff_rank,
+  `Unified.Contact.profile_iff_rank,
+  `Unified.Sampling.modulus,
+  `Unified.Sampling.semipositive,
+  `Unified.Sampling.block_trace,
+  `Unified.Sampling.coordinate,
+  `Unified.Sampling.scale_pos,
+  `Unified.Sampling.positive,
+  `Unified.Sampling.valid,
+  `Unified.Sampling.affine,
+  `Unified.Sampling.evolution,
+  `Unified.Sampling.inv_phase,
+  `Unified.Sampling.turn_left,
+  `Unified.Sampling.turn_right,
+  `Unified.Sampling.turn_side,
+  `Unified.Sampling.transform,
+  `Unified.Sampling.phases,
+  `Unified.Sampling.side_square,
+  `Unified.Sampling.purity,
+  `Unified.Sampling.necessary,
+  `Unified.Sampling.forget,
+  `Unified.Sampling.at_zero,
+  `Unified.Sampling.derivative,
+  `Unified.Sampling.exact_zero,
+  `Unified.Sampling.dynamics,
+  `Unified.Sampling.bounds,
+  `Unified.Sampling.definite,
+  `Unified.Sampling.ratio,
+  `Unified.Sampling.reference,
+  `Unified.Sampling.equal_velocity,
+  `Unified.Sampling.tangency,
+  `Unified.Sampling.distinct,
+  `Unified.Sampling.witness,
+  `Unified.Sampling.unit_norm,
+  `Unified.Sampling.unit_deriv,
+  `Unified.Sampling.clock_norm,
+  `Unified.Sampling.clock_deriv,
+  `Unified.Sampling.unit_infinite,
+  `Unified.Sampling.normalizer_pos,
+  `Unified.Sampling.observe_eq,
+  `Unified.Sampling.observe_bound,
+  `Unified.Sampling.polynomial_deriv,
+  `Unified.Sampling.zero_jet,
+  `Unified.Sampling.roots_test,
+  `Unified.Sampling.degree_count,
+  `Unified.Sampling.dimension_count,
+  `Unified.Sampling.phases_counter,
+  `Unified.Sampling.finite_counter,
+  `Unified.Sampling.empty_counter,
+  `Unified.Sampling.entropy_decides,
+  `Unified.Sampling.drift_decides,
+  `Unified.Sampling.of_witness,
+  `Unified.Sampling.together_infinite,
+  `Unified.Sampling.exact_bounded,
+  `Unified.Sampling.failure_on_interval,
+  `Unified.FiniteTests.linear,
+  `Unified.FiniteTests.const,
+  `Unified.FiniteTests.Poly.sub,
+  `Unified.FiniteTests.Poly.mul,
+  `Unified.FiniteTests.poly_sum,
+  `Unified.FiniteTests.fixed,
+  `Unified.FiniteTests.step,
+  `Unified.FiniteTests.select,
+  `Unified.FiniteTests.compress,
+  `Unified.FiniteTests.Vector.entries,
+  `Unified.FiniteTests.Vector.adjoint,
+  `Unified.FiniteTests.Entries.mul,
+  `Unified.FiniteTests.Entries.pow,
+  `Unified.FiniteTests.Entries.trace,
+  `Unified.FiniteTests.test_iff,
+  `Unified.FiniteTests.select_tests,
+  `Unified.FiniteTests.drift_iff,
+  `Unified.FiniteTests.real_part,
+  `Unified.FiniteTests.matches_iff,
+  `Unified.FiniteTests.select_drift,
+  `Unified.FiniteTests.select_spectrum,
+  `Unified.FiniteTests.all_matches,
+  `Unified.FiniteTests.matches_limit,
+  `Unified.FiniteTests.finite_selection,
+  `Unified.FiniteTests.known,
+  `Unified.FiniteTests.poly_iterate,
+  `Unified.FiniteTests.shifted,
+  `Unified.FiniteTests.finite_parameters,
+  `Unified.FiniteTests.polynomial_sample,
+  `Unified.FiniteTests.two_steps,
+  `Unified.FiniteTests.schedule_inj,
+  `Unified.FiniteTests.schedule_range,
+  `Unified.FiniteTests.schedule_grid,
+  `Unified.FiniteTests.uniform,
+  `Unified.FiniteTests.Certificate.mono,
+  `Unified.FiniteTests.surjective_clock,
+  `Unified.FiniteTests.rescale,
+  `Unified.FiniteTests.prefix_bound,
+  `Unified.FiniteTests.local_test,
+  `Unified.FiniteTests.small_readings,
+  `Unified.Window.short_points,
+  `Unified.Window.prediction_only,
+  `Unified.Window.analytic_only,
+  `Unified.Incidence.jet,
+  `Unified.Incidence.along_analytic,
+  `Unified.Incidence.along_succ,
+  `Unified.Incidence.flat_line,
+  `Unified.Incidence.regular,
+  `Unified.Incidence.dual,
+  `Unified.Incidence.new_value,
+  `Unified.Incidence.change_analytic,
+  `Unified.Incidence.change_deriv,
+  `Unified.Incidence.change_inverse,
+  `Unified.Incidence.Isolated.mono,
+  `Unified.Incidence.Isolated.line,
+  `Unified.Incidence.pullback,
+  `Unified.Incidence.reduction,
+  `Unified.Incidence.analytic_image,
+  `Unified.Incidence.isolated_bound,
+  `Unified.Incidence.Isolated.dimension,
+  `Unified.Incidence.interpolate,
+  `Unified.Incidence.bounded_polynomial,
+  `Unified.Incidence.finite_powers,
+  `Unified.Incidence.both_zero,
+  `Unified.Incidence.combine_zero,
+  `Unified.Incidence.log_zero,
+  `Unified.Incidence.both_analytic,
+  `Unified.Incidence.combine_analytic,
+  `Unified.Incidence.log_analytic,
+  `Unified.Incidence.complex_zero,
+  `Unified.Incidence.adjoint_zero,
+  `Unified.Incidence.moment_zero,
+  `Unified.Incidence.residual_zero,
+  `Unified.Incidence.sound,
+  `Unified.Incidence.complete,
+  `Unified.Incidence.analytic_entry,
+  `Unified.Incidence.analytic_adjoint,
+  `Unified.Incidence.analytic_moment,
+  `Unified.Incidence.analytic_residual,
+  `Unified.Incidence.first,
+  `Unified.Incidence.second,
+  `Unified.Incidence.at_index,
+  `Unified.Incidence.determined,
+  `Unified.Incidence.ode,
+  `Unified.Incidence.analytic_curve,
+  `Unified.Incidence.analytic_equation,
+  `Unified.Incidence.separated,
+  `Unified.Incidence.time_isolated,
+  `Unified.Incidence.isolated_fit,
+  `Unified.Incidence.fits_iff,
+  `Unified.Incidence.isolated_incidence,
+  `Unified.Incidence.times_lip,
+  `Unified.Incidence.to_model,
+  `Unified.Incidence.projection,
+  `Unified.Incidence.finite_model,
+  `Unified.Incidence.model_dimension,
+  `Unified.Incidence.exceptional_dimension,
+  `Unified.Incidence.thin,
+  `Unified.Incidence.generic,
+  `Unified.Incidence.succeeds,
+  `Unified.Incidence.succeeds_on,
+  `Unified.Incidence.almost_every,
+  `Unified.Incidence.in_open_sets,
+  `Unified.Incidence.recurrence,
+  `Unified.Incidence.intertwine,
+  `Unified.Incidence.advance_analytic,
+  `Unified.Incidence.scalar_analytic,
+  `Unified.Incidence.scalar_solution,
+  `Unified.Incidence.scalar_representation,
+  `Unified.Incidence.test_scalar_eq,
+  `Unified.Incidence.scalar_isolated,
+  `Unified.Incidence.scalar_isolated_inc,
+  `Unified.Incidence.scalar_bound,
+  `Unified.Incidence.detect_constant,
+  `Unified.Incidence.hermPart_eq,
+  `Unified.Incidence.join_bijective,
+  `Unified.Incidence.herm_dimension,
+  `Unified.Incidence.trH_omega,
+  `Unified.Incidence.tangent_dimension,
+  `Unified.Incidence.centered,
+  `Unified.Incidence.tangent_velocity,
+  `Unified.Incidence.recover,
+  `Unified.Incidence.recover_velocity,
+  `Unified.Incidence.reduced_solution,
+  `Unified.Incidence.include_analytic,
+  `Unified.Incidence.reduced_dimension,
+  `Unified.Incidence.substitute_isolated,
+  `Unified.Incidence.restricted_bound,
+  `Unified.Incidence.size_eq,
+  `Unified.Incidence.size_pos,
+  `Unified.Incidence.defect_zero,
+  `Unified.Incidence.affine_of_samples,
+  `Unified.Incidence.threshold_eq,
+  `Unified.Incidence.bad_subset,
+  `Unified.Incidence.uniform_dimension,
+  `Unified.Incidence.null_dense,
+  `Unified.Incidence.uniform_generic,
+  `Unified.Incidence.isolated_time,
+  `Unified.Incidence.family_bound,
+  `Unified.Incidence.fixed_analytic,
+  `Unified.Incidence.fault_analytic,
+  `Unified.Incidence.from_anchor,
+  `Unified.Incidence.affine_from_anchor,
+  `Unified.Incidence.fixed_subset,
+  `Unified.Incidence.fixed_dimension,
+  `Unified.Incidence.fixed_generic,
+  `Unified.Incidence.fixed_window,
+  `Unified.Lower.separate,
+  `Unified.Lower.unique_tone,
+  `Unified.Lower.unique_gap,
+  `Unified.Lower.nonzero_gap,
+  `Unified.Lower.wave_deriv,
+  `Unified.Lower.wave_zero,
+  `Unified.Lower.wave_norm,
+  `Unified.Lower.wave_add,
+  `Unified.Lower.wave_neg,
+  `Unified.Lower.injective_character,
+  `Unified.Lower.coefficient,
+  `Unified.Lower.spin_entry,
+  `Unified.Lower.speed_entry,
+  `Unified.Lower.spin_diag,
+  `Unified.Lower.speed_diag,
+  `Unified.Lower.speed_identity,
+  `Unified.Lower.spin_hermitian,
+  `Unified.Lower.spin_follows,
+  `Unified.Lower.total_eq,
+  `Unified.Lower.total_real,
+  `Unified.Lower.amplitude_zero,
+  `Unified.Lower.amplitude_bound,
+  `Unified.Lower.invisible,
+  `Unified.Lower.phase_right,
+  `Unified.Lower.phase_left,
+  `Unified.Lower.conjugate,
+  `Unified.Lower.spin_one,
+  `Unified.Lower.spin_trace,
+  `Unified.Lower.spin_positive,
+  `Unified.Lower.rigid_spin,
+  `Unified.Lower.shifted_positive,
+  `Unified.Lower.shifted_spin,
+  `Unified.Lower.contrast_trace,
+  `Unified.Lower.contrast_square,
+  `Unified.Lower.contrast_shift,
+  `Unified.Lower.speed_contrast,
+  `Unified.Lower.orthogonal,
+  `Unified.Lower.velocity,
+  `Unified.Lower.reference_ode,
+  `Unified.Lower.orbit_ode,
+  `Unified.Lower.at_sample,
+  `Unified.Lower.drift_sample,
+  `Unified.Lower.weight_pos,
+  `Unified.Lower.normalized,
+  `Unified.Lower.safe,
+  `Unified.Lower.reference_rigid,
+  `Unified.Lower.base_orthogonal,
+  `Unified.Lower.excess,
+  `Unified.Lower.not_rigid,
+  `Unified.Lower.counter,
+  `Unified.Lower.all_fail,
+  `Unified.Lower.joint_fail,
+  `Unified.Lower.lower,
+  `Unified.Incidence.prescribed,
+  `Unified.Incidence.box,
+  `Unified.Incidence.adequate,
+  `Unified.Incidence.necessary,
+  `Unified.Incidence.bracket,
+  `Unified.Incidence.Preserves.read,
+  `Unified.Incidence.dynamics_equiv,
+  `Unified.Incidence.Preserves.reflect,
+  `Unified.Incidence.indices,
+  `Unified.Incidence.bad_transfer,
+  `Unified.Incidence.select_in,
+  `Unified.Incidence.escape,
+  `Unified.Incidence.sparse,
+  `Unified.Realization.start,
+  `Unified.Realization.differential,
+  `Unified.Realization.compose,
+  `Unified.Realization.regular,
+  `Unified.Realization.analytic,
+  `Unified.Realization.translate,
+  `Unified.Realization.derivative,
+  `Unified.Realization.time_operator,
+  `Unified.Realization.entries,
+  `Unified.Realization.fields,
+  `Unified.Realization.rigidity,
+  `Unified.Realization.window_derivative,
+  `Unified.Realization.averaged,
+  `Unified.Realization.good_of_average,
+  `Unified.Realization.factor,
+  `Unified.Realization.reconstruct,
+  `Unified.Realization.derive_system,
+  `Unified.Realization.local_system,
+  `Unified.Realization.Model.regular,
+  `Unified.Realization.coordinates,
+  `Unified.Realization.local_model,
+  `Unified.Realization.Model.rigid,
+  `Unified.Realization.dense_in,
+  `Unified.Realization.at_boundary,
+  `Unified.Realization.same_model,
+  `Unified.Realization.one_patch,
+  `Unified.Realization.glue,
+  `Unified.Realization.finite_patch,
+  `Unified.Realization.finite_at,
+  `Unified.Realization.criterion,
+  `Unified.Realization.of_solves,
+  `Unified.Realization.from_samples,
+  `Unified.Realization.equivalence,
+  `Unified.Realization.finite_hits,
+  `Unified.SpectralTest.time_chart,
+  `Unified.SpectralTest.local_split,
+  `Unified.SpectralTest.coefficient,
+  `Unified.SpectralTest.above,
+  `Unified.SpectralTest.algebraic_slots,
+  `Unified.SpectralTest.newton,
+  `Unified.SpectralTest.es_zero,
+  `Unified.SpectralTest.newton_root,
+  `Unified.SpectralTest.high,
+  `Unified.SpectralTest.recurrence,
+  `Unified.SpectralTest.Moments.elementary_at,
+  `Unified.SpectralTest.Moments.all,
+  `Unified.SpectralTest.constant_value,
+  `Unified.SpectralTest.from_constant,
+  `Unified.SpectralTest.slots_sum,
+  `Unified.SpectralTest.algebraic_list,
+  `Unified.SpectralTest.fixed_near,
+  `Unified.SpectralTest.exact_test,
+  `Unified.SpectralTest.test_of_iso,
+  `Unified.SpectralTest.data,
+  `Unified.SpectralTest.hit_of_reading,
+  `Unified.SpectralTest.rigid_of_test,
+  `Unified.SpectralTest.exact_trace,
+  `Unified.SpectralTest.one_parameter,
+  `Unified.SpectralTest.many_modes,
+  `Unified.ShortExamples.normalized,
+  `Unified.ShortExamples.legal,
+  `Unified.ShortExamples.expansion,
+  `Unified.ShortExamples.dynamics,
+  `Unified.ShortExamples.finite_lifetime,
+  `Unified.ShortExamples.level_finite,
+  `Unified.ShortExamples.endpoints,
+  `Unified.ShortExamples.Small.add,
+  `Unified.ShortExamples.Small.local_rank,
+  `Unified.ShortExamples.small_wave,
+  `Unified.ShortExamples.hermitian,
+  `Unified.ShortExamples.qubit_trace,
+  `Unified.ShortExamples.idempotent,
+  `Unified.ShortExamples.pure_state,
+  `Unified.ShortExamples.pure_moment,
+  `Unified.ShortExamples.sphere,
+  `Unified.ShortExamples.loop_rigid,
+  `Unified.ShortExamples.harmonic,
+  `Unified.ShortExamples.loop_small,
+  `Unified.ShortExamples.returns,
+  `Unified.ShortExamples.diverges,
+  `Unified.ShortExamples.strict,
+  `Unified.Relations.necessary,
+  `Unified.Relations.extend_independent,
+  `Unified.Relations.sufficient,
+  `Unified.Relations.on_graph,
+  `Unified.Relations.forced,
+  `Unified.Relations.general,
+  `Unified.Relations.hermitian,
+  `Unified.Relations.automatic,
+  `Unified.Relations.under_linear,
+  `Unified.Relations.positive_sum,
+  `Unified.Relations.segment_positive,
+  `Unified.Relations.cube,
+  `Unified.Relations.clock_inj,
+  `Unified.Relations.clock_mem,
+  `Unified.Relations.curve_analytic,
+  `Unified.Relations.flat,
+  `Unified.Relations.regular,
+  `Unified.Relations.impossible,
+  `Unified.Relations.place_val,
+  `Unified.Relations.place_trace,
+  `Unified.Relations.place_injective,
+  `Unified.Relations.cube_image,
+  `Unified.Relations.moment_independent,
+  `Unified.Relations.sharp,
+  `Unified.Relations.sharp_general,
+  `Unified.Window.zero_interior,
+  `Unified.Window.hermitian_deriv,
+  `Unified.Window.differential_iff,
+  `Unified.Paper.T39,
+  `Unified.Paper.T39_samples,
+  `Unified.Paper.T39_bounded,
+  `Unified.Paper.T40,
+  `Unified.Paper.T40_local,
+  `Unified.Paper.T41,
+  `Unified.Paper.T42,
+  `Unified.Paper.T43,
+  `Unified.Paper.T43_linear,
+  `Unified.Paper.T44,
+  `Unified.Paper.T45,
+  `Unified.Paper.T46,
+  `Unified.Paper.T47,
+  `Unified.Paper.T48,
+  `Unified.Paper.T48_family,
+  `Unified.Paper.T49,
+  `Unified.Paper.T50,
+  `Unified.Paper.T51,
+  `Unified.Paper.T52,
+  `Unified.Paper.T53,
+  `Unified.Paper.T54,
+  `Unified.Paper.T55,
+  `Unified.Paper.T56,
+  `Unified.Paper.T57,
+  `Unified.Paper.T58,
+  `Unified.Paper.T59,
+  `Unified.Paper.T60,
+  `Unified.Incidence.rotate_one,
+  `Unified.Incidence.rotate_trace,
+  `Unified.Incidence.rotate_valid,
+  `Unified.Incidence.rotate_diag,
+  `Unified.Incidence.choose_angle,
+  `Unified.Incidence.diagonal_real,
+  `Unified.Incidence.set_row,
+  `Unified.Incidence.center_formula,
+  `Unified.Incidence.embed_inj,
+  `Unified.Incidence.center_embed,
+  `Unified.Incidence.center_identity,
+  `Unified.Incidence.gauge_val,
+  `Unified.Incidence.skew_hermitian,
+  `Unified.Incidence.skew_trace,
+  `Unified.Incidence.extract_diagonal,
+  `Unified.Incidence.value_at_one,
+  `Unified.Incidence.gauge_onto,
+  `Unified.Incidence.slice_dimension,
+  `Unified.Incidence.represent,
+  `Unified.Incidence.rotate_affine,
+  `Unified.Incidence.rotate_generator,
+  `Unified.Incidence.off_diag,
+  `Unified.Incidence.row_real,
+  `Unified.Incidence.fit_slice,
+  `Unified.Incidence.in_slice,
+  `Unified.Incidence.slice_cover,
+  `Unified.Incidence.limit_parameters,
+  `Unified.Incidence.slice_bound,
+  `Unified.Incidence.slice_generic,
+  `Unified.Paper.T55_refined,
+  `Unified.Paper.T55_box,
+  `Unified.Tolerance.minimum_power,
+  `Unified.Tolerance.no_near_log,
+  `Unified.Tolerance.flat_log,
+  `Unified.Tolerance.SmallAt.accumulates,
+  `Unified.Tolerance.close_natural,
+  `Unified.Tolerance.flat_sum,
+  `Unified.Tolerance.exact_hits,
+  `Unified.Tolerance.exact_profile,
+  `Unified.Tolerance.exact_orbit,
+  `Unified.Tolerance.exact_window,
+  `Unified.Tolerance.neighborhood_power,
+  `Unified.Tolerance.power_cover,
+  `Unified.Tolerance.chord_eval,
+  `Unified.Tolerance.chord_zeros,
+  `Unified.Tolerance.chord_norm,
+  `Unified.Tolerance.chord_time,
+  `Unified.Tolerance.chord_factor,
+  `Unified.Tolerance.minorant,
+  `Unified.Tolerance.small_clock,
+  `Unified.Tolerance.proxy,
+  `Unified.Tolerance.attenuate,
+  `Unified.Tolerance.small_reading,
+  `Unified.Tolerance.axis_bound,
+  `Unified.Tolerance.amplitude_analytic,
+  `Unified.Tolerance.gain_control,
+  `Unified.Tolerance.reduce_phase,
+  `Unified.Tolerance.phase_control,
+  `Unified.Tolerance.attenuated_orbit,
+  `Unified.Tolerance.counter,
+  `Unified.Tolerance.hidden_window,
+  `Unified.Tolerance.sufficient,
+  `Unified.Tolerance.necessary,
+  `Unified.Tolerance.criterion_on,
+  `Unified.Tolerance.sequence_iff,
+  `Unified.Tolerance.analytic_tolerance,
+  `Unified.Nearby.log_small,
+  `Unified.Nearby.log_ratio,
+  `Unified.Nearby.scalar_ordered,
+  `Unified.Nearby.scalar,
+  `Unified.Nearby.energy_eq,
+  `Unified.Nearby.entry_bound,
+  `Unified.Nearby.distance_change,
+  `Unified.Nearby.weight_row,
+  `Unified.Nearby.weight_column,
+  `Unified.Nearby.left_diag,
+  `Unified.Nearby.right_diag,
+  `Unified.Nearby.cross_entry,
+  `Unified.Nearby.distance_formula,
+  `Unified.Nearby.average,
+  `Unified.Nearby.discrepancy,
+  `Unified.Nearby.square_root_average,
+  `Unified.Nearby.eigen_upper,
+  `Unified.Nearby.comparison,
+  `Unified.Nearby.unit_distance,
+  `Unified.Nearby.scaled,
+  `Unified.Nearby.shrink,
+  `Unified.Nearby.enlarged,
+  `Unified.Nearby.Sample.nonneg,
+  `Unified.Nearby.same_matrix,
+  `Unified.Nearby.norm_control,
+  `Unified.Nearby.linear_value,
+  `Unified.Nearby.affine,
+  `Unified.Nearby.negative,
+  `Unified.Nearby.power_gap,
+  `Unified.Nearby.realized,
+  `Unified.Nearby.transfer,
+  `Unified.Nearby.near_hits,
+  `Unified.Nearby.near_profile,
+  `Unified.Nearby.side_star,
+  `Unified.Nearby.pack_difference,
+  `Unified.Nearby.amplitude_cost,
+  `Unified.Nearby.combine,
+  `Unified.Nearby.choose_witness,
+  `Unified.Nearby.pair_control,
+  `Unified.Nearby.obstruction,
+  `Unified.Nearby.required,
+  `Unified.Nearby.observed_window,
+  `Unified.Nearby.model_window,
+  `Unified.Nearby.sharp,
+  `Unified.Nearby.dominated,
+  `Unified.Nearby.power_fails,
+  `Unified.Nearby.analytic_zeros,
+  `Unified.Nearby.rapid_pos,
+  `Unified.Nearby.rapid_small,
+  `Unified.Nearby.positive_choice,
+  `Unified.Nearby.poly_eval,
+  `Unified.Nearby.poly_nonzero,
+  `Unified.Nearby.common_scale,
+  `Unified.Nearby.poly_bound,
+  `Unified.Nearby.analytic_eval,
+  `Unified.Nearby.polynomial_test,
+  `Unified.Nearby.analytic_test,
+  `Unified.Paper.T61,
+  `Unified.Paper.T61_sequence,
+  `Unified.Paper.T62,
+  `Unified.Paper.T63,
+  `Unified.Paper.T64,
+  `Unified.Paper.T64_hidden,
+  `Unified.Paper.T64_profile,
+  `Unified.Paper.T65,
+  `Unified.Paper.T65_pair,
+  `Unified.Paper.T66,
+  `Unified.Paper.T67,
+  `Unified.Paper.T67_positive,
+  `Unified.Paper.T67_power]
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
@@ -1173,5 +1772,143 @@ def main : IO Unit := do
   checkRoute constants `Unified.Paper.T28_compact
     #[`Unified.Paper.T28, `Unified.Paper.full_trace_iff, `Unified.Paper.velocity_hermitian, `Unified.compact_average, `Unified.WeakAverage.matching, `Unified.supported_of_moments, `Unified.relative_uniform, `Unified.relative_finite, `SymmetryOrderLaw.twirl_sum, `Unified.Phases.monodromy_rigidity]
     #[`Unified.Germs.rigidity, `Unified.ProductParameter.rigidity]
+  checkRoute constants `Unified.Paper.T39
+    #[`Unified.Window.closed_interval, `Unified.Window.Solves.constant, `Unified.Window.Solves.from_samples, `Unified.Window.Solves.unique, `Unified.Window.Solves.pair, `Unified.Contact.at_limit, `Unified.Contact.level, `Unified.Contact.profile, `Unified.Contact.open_profile, `Unified.Contact.vanished, `Unified.Splitting.log_coefficients, `Unified.Paper.T28, `Unified.Phases.monodromy_rigidity]
+    #[`Unified.Paper.T35, `Unified.Germs.rigidity]
+  checkRoute constants `Unified.Paper.T39_samples
+    #[`Unified.Window.Solves.from_samples, `Unified.Window.Solves.extend, `Unified.Window.Solves.agree, `Unified.Contact.hermitian_global, `Unified.Contact.trace_global, `Unified.Contact.fit_iff, `Unified.Contact.pattern, `Unified.Contact.propagates, `Unified.Splitting.analytic_splitting, `Unified.Splitting.log_term, `Unified.Splitting.log_obstruction, `Unified.Contact.at_limit, `Unified.Paper.T28]
+    #[`Unified.Contact.bounded_test, `Unified.EntropyOrbit.accumulating]
+  checkRoute constants `Unified.Paper.T39_bounded
+    #[`Unified.Window.Solves.bounded, `Unified.Contact.bounded_samples, `Unified.Window.Solves.from_samples, `Unified.Contact.level, `Unified.Paper.T28]
+    #[`Unified.Germs.rigidity]
+  checkRoute constants `Unified.Paper.T40
+    #[`Unified.Contact.profile, `Unified.Contact.profile_iff_rank, `Unified.Contact.analytic_of_rank, `Unified.Contact.rank_near, `Unified.Contact.active_count, `Unified.Contact.pattern, `Unified.Contact.vanished, `Unified.Contact.propagates]
+    #[`Unified.Paper.T28, `Unified.Germs.rigidity]
+  checkRoute constants `Unified.Paper.T40_local
+    #[`Unified.Contact.analytic_iff_rank, `Unified.Contact.fixed_slots, `Unified.Contact.rank_slots, `Unified.Contact.vanished]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T41
+    #[`Unified.Contact.rigid_iff, `Unified.Contact.accumulation_iff, `Unified.Contact.finite_hits, `Unified.Contact.locally_finite, `Unified.Contact.at_limit, `Unified.Paper.T28]
+    #[`Unified.Paper.T35]
+  checkRoute constants `Unified.Paper.T42
+    #[`Unified.Window.Solves.drift, `Unified.Contact.drift_limit, `Unified.Contact.constant_moments, `Unified.Contact.rigid_of_spectrum]
+    #[`Unified.Paper.T28, `Unified.Contact.at_limit, `Unified.Splitting.log_term]
+  checkRoute constants `Unified.Paper.T43
+    #[`Unified.Window.differential_iff, `Unified.Window.zero_interior, `Unified.Window.hermitian_deriv]
+    #[`Unified.Paper.T28, `Unified.Contact.profile]
+  checkRoute constants `Unified.Paper.T43_linear
+    #[`Unified.Window.equivalences, `Unified.Window.extended, `Unified.Window.quiet_extension, `Unified.Contact.at_limit]
+    #[`Unified.Paper.T35]
+  checkRoute constants `Unified.Paper.T44
+    #[`Unified.Window.bits_samples, `Unified.Window.matching_bits, `Unified.Window.Solves.from_samples, `Unified.Contact.at_limit]
+    #[`Unified.Paper.T35]
+  checkRoute constants `Unified.Paper.T45
+    #[`Unified.Relations.hermitian, `Unified.Relations.sufficient, `Unified.Relations.extend_independent, `Unified.Relations.necessary]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T46
+    #[`Unified.Relations.sharp, `Unified.Relations.moment_independent, `Unified.Relations.impossible, `Unified.Relations.automatic, `Unified.Relations.cube, `Unified.Relations.flat]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T47
+    #[`Unified.Realization.criterion, `Unified.Realization.glue, `Unified.Realization.local_model, `Unified.Realization.local_system, `Unified.Realization.factor, `Unified.Realization.good_of_average, `Unified.Realization.window_derivative, `Unified.Realization.at_boundary, `Unified.Realization.finite_at]
+    #[`Unified.Realization.rigidity, `Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T48
+    #[`Unified.Realization.from_samples, `Unified.Realization.criterion, `Unified.Realization.Model.rigid, `Unified.Realization.fields, `Unified.Realization.derivative, `Unified.Contact.level, `Unified.Germs.rigidity]
+    #[`Unified.Paper.T28, `Unified.Monodromy.rigidity]
+  checkRoute constants `Unified.Paper.T48_family
+    #[`Unified.Realization.equivalence, `Unified.Realization.from_samples, `Unified.Realization.fields, `Unified.Germs.rigidity]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T49
+    #[`Unified.SpectralTest.exact_trace, `Unified.SpectralTest.rigid_of_test, `Unified.SpectralTest.exact_test, `Unified.SpectralTest.fixed_near, `Unified.SpectralTest.local_split, `Unified.SpectralTest.time_chart, `Unified.SpectralTest.Moments.all, `Unified.SpectralTest.newton_root, `Unified.SpectralTest.algebraic_slots, `Unified.Contact.vanished]
+    #[`Unified.Paper.T28, `Unified.Germs.rigidity, `Unified.ProductParameter.rigidity]
+  checkRoute constants `Unified.Paper.T50
+    #[`Unified.Paper.T49, `Unified.SpectralTest.one_parameter, `Unified.SpectralTest.many_modes, `Unified.ProductParameter.rigidity, `Unified.Germs.rigidity]
+    #[`Unified.Paper.T28, `Unified.Monodromy.rigidity]
+  checkRoute constants `Unified.Paper.T51
+    #[`Unified.Sampling.exact_bounded, `Unified.Sampling.entropy_decides, `Unified.Sampling.drift_decides, `Unified.Sampling.together_infinite, `Unified.Sampling.finite_counter, `Unified.Sampling.empty_counter, `Unified.Sampling.witness, `Unified.Sampling.phases_counter, `Unified.Sampling.zero_jet, `Unified.Sampling.distinct, `Unified.Contact.at_limit, `Unified.Contact.drift_limit]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T52
+    #[`Unified.Sampling.finite_counter, `Unified.Sampling.witness, `Unified.Sampling.equal_velocity, `Unified.Sampling.definite, `Unified.Sampling.purity, `Unified.Sampling.reference, `Unified.Sampling.dimension_count]
+    #[`Unified.Contact.at_limit]
+  checkRoute constants `Unified.Paper.T53
+    #[`Unified.FiniteTests.known, `Unified.FiniteTests.finite_selection, `Unified.FiniteTests.select_drift, `Unified.FiniteTests.select_spectrum, `Unified.FiniteTests.compress, `Unified.FiniteTests.select, `Unified.FiniteTests.prefix_bound, `Unified.FiniteTests.two_steps, `Unified.FiniteTests.schedule_inj, `Unified.FiniteTests.rescale]
+    #[`Unified.Incidence.Isolated.dimension, `Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T54
+    #[`Unified.Incidence.Isolated.dimension, `Unified.Incidence.isolated_bound, `Unified.Incidence.reduction, `Unified.Incidence.pullback, `Unified.Incidence.change_inverse, `Unified.Incidence.regular, `Unified.Incidence.flat_line]
+    #[`Unified.Contact.at_limit]
+  checkRoute constants `Unified.Paper.T55
+    #[`Unified.Incidence.succeeds_on, `Unified.Incidence.uniform_generic, `Unified.Incidence.restricted_bound, `Unified.Incidence.affine_of_samples, `Unified.Incidence.scalar_representation, `Unified.Incidence.recurrence, `Unified.Incidence.isolated_incidence, `Unified.Incidence.sound, `Unified.Incidence.finite_powers, `Unified.Incidence.log_zero, `Unified.Incidence.reduced_dimension]
+    #[`Unified.Incidence.slice_bound]
+  checkRoute constants `Unified.Paper.T55_refined
+    #[`Unified.Incidence.succeeds_on, `Unified.Incidence.slice_generic, `Unified.Incidence.slice_bound, `Unified.Incidence.slice_dimension, `Unified.Incidence.gauge_onto, `Unified.Incidence.in_slice, `Unified.Incidence.represent, `Unified.Incidence.set_row, `Unified.Incidence.rotate_diag, `Unified.Incidence.reduced_solution, `Unified.Incidence.restricted_bound, `Unified.Incidence.detect_constant, `Unified.Incidence.Isolated.dimension, `Unified.Contact.finite_hits]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T56
+    #[`Unified.Incidence.fixed_window, `Unified.Incidence.fixed_generic, `Unified.Incidence.fixed_dimension, `Unified.Incidence.affine_from_anchor, `Unified.Incidence.family_bound, `Unified.Incidence.restricted_bound, `Unified.Contact.finite_hits]
+    #[`Unified.Incidence.scalar_representation]
+  checkRoute constants `Unified.Paper.T57
+    #[`Unified.Lower.lower, `Unified.Lower.all_fail, `Unified.Lower.invisible, `Unified.Lower.amplitude_zero, `Unified.Lower.unique_gap, `Unified.Lower.orbit_ode, `Unified.Lower.not_rigid, `Unified.Lower.excess]
+    #[`Unified.Incidence.fixed_generic]
+  checkRoute constants `Unified.Paper.T58
+    #[`Unified.Lower.joint_fail, `Unified.Lower.counter, `Unified.Lower.drift_sample, `Unified.Lower.reference_rigid, `Unified.Lower.excess]
+    #[`Unified.Incidence.fixed_generic]
+  checkRoute constants `Unified.Paper.T59
+    #[`Unified.Incidence.bracket, `Unified.Incidence.adequate, `Unified.Incidence.fixed_generic, `Unified.Incidence.necessary, `Unified.Lower.lower]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T60
+    #[`Unified.Incidence.select_in, `Unified.Incidence.sparse, `Unified.Incidence.escape, `Unified.Incidence.bad_transfer, `Unified.Incidence.box, `Unified.Incidence.uniform_generic, `Unified.Sampling.exact_bounded]
+    #[`Unified.Incidence.fixed_generic]
+  checkRoute constants `Unified.Window.analytic_only
+    #[`Unified.Chart.analytic_paths, `Unified.Window.equivalences]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.ShortExamples.finite_lifetime
+    #[`Unified.ShortExamples.legal]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.ShortExamples.strict
+    #[`Unified.ShortExamples.returns, `Unified.ShortExamples.diverges, `Unified.ShortExamples.loop_rigid, `Unified.ShortExamples.loop_small]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T61
+    #[`Unified.Tolerance.exact_window, `Unified.Tolerance.exact_orbit, `Unified.Tolerance.exact_hits, `Unified.Tolerance.flat_sum, `Unified.Tolerance.flat_log, `Unified.Tolerance.minimum_power, `Unified.Tolerance.no_near_log, `Unified.Contact.at_limit, `Unified.Paper.T28]
+    #[`Unified.Tolerance.counter]
+  checkRoute constants `Unified.Paper.T61_sequence
+    #[`Unified.Tolerance.sequence_iff]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T62
+    #[`Unified.Tolerance.criterion_on, `Unified.Tolerance.necessary, `Unified.Tolerance.sufficient, `Unified.Tolerance.hidden_window, `Unified.Tolerance.counter, `Unified.Tolerance.small_clock, `Unified.Tolerance.power_cover, `Unified.Tolerance.minorant, `Unified.Tolerance.attenuated_orbit, `Unified.Tolerance.gain_control, `Unified.Tolerance.proxy, `Unified.Sampling.distinct, `Unified.Tolerance.flat_log, `Unified.Realization.fields]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T63
+    #[`Unified.Nearby.comparison, `Unified.Nearby.distance_formula, `Unified.Nearby.cross_entry, `Unified.Nearby.weight_row, `Unified.Nearby.weight_column, `Unified.Nearby.square_root_average, `Unified.Nearby.scalar, `Unified.Nearby.log_small, `Unified.Nearby.log_ratio]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T64
+    #[`Unified.Nearby.observed_window, `Unified.Nearby.near_hits, `Unified.Nearby.realized, `Unified.Nearby.negative, `Unified.Nearby.power_gap, `Unified.Nearby.affine, `Unified.Nearby.linear_value, `Unified.Nearby.comparison, `Unified.Nearby.enlarged, `Unified.Tolerance.exact_hits, `Unified.Contact.at_limit, `Unified.Paper.T28]
+    #[`Unified.Realization.rigidity]
+  checkRoute constants `Unified.Paper.T64_hidden
+    #[`Unified.Nearby.model_window, `Unified.Nearby.near_hits, `Unified.Nearby.transfer, `Unified.Nearby.comparison, `Unified.Tolerance.flat_log, `Unified.Realization.Model.rigid, `Unified.Germs.rigidity]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T64_profile
+    #[`Unified.Paper.T40, `Unified.Nearby.near_hits, `Unified.Nearby.realized, `Unified.Nearby.transfer, `Unified.Tolerance.flat_log]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T65
+    #[`Unified.Nearby.sharp, `Unified.Nearby.model_window, `Unified.Nearby.required, `Unified.Nearby.obstruction, `Unified.Nearby.choose_witness, `Unified.Nearby.pair_control, `Unified.Nearby.amplitude_cost, `Unified.Tolerance.small_clock, `Unified.Nearby.negative, `Unified.Nearby.comparison, `Unified.Realization.Model.rigid, `Unified.Paper.T28]
+    #[`Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T65_pair
+    #[`Unified.Nearby.obstruction, `Unified.Nearby.pair_control, `Unified.Nearby.choose_witness, `Unified.Nearby.pack_difference, `Unified.Tolerance.chord_time, `Unified.Tolerance.gain_control, `Unified.Sampling.distinct]
+    #[`Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T66
+    #[`Unified.Paper.T65, `Unified.Nearby.polynomial_test, `Unified.Nearby.analytic_test, `Unified.Nearby.dominated, `Unified.Nearby.poly_bound, `Unified.Tolerance.power_cover]
+    #[`Unified.Incidence.fixed_generic]
+  checkRoute constants `Unified.Paper.T67
+    #[`Unified.Paper.T65, `Unified.Nearby.analytic_zeros, `Unified.Tolerance.analytic_tolerance]
+    #[`Unified.Nearby.polynomial_test]
+  checkRoute constants `Unified.Paper.T67_positive
+    #[`Unified.Paper.T65, `Unified.Nearby.positive_choice, `Unified.Nearby.rapid_small]
+    #[`Unified.Nearby.polynomial_test]
+  checkRoute constants `Unified.Paper.T67_power
+    #[`Unified.Paper.T65, `Unified.Nearby.power_fails, `Unified.Nearby.dominated]
+    #[`Unified.Nearby.polynomial_test]
+  checkRoute constants `Unified.Contact.profile
+    #[`Unified.Contact.propagates, `Unified.Contact.open_profile, `Unified.Contact.hermitian_global, `Unified.Contact.trace_global, `Unified.Contact.vanished, `Unified.Splitting.log_obstruction, `Unified.Splitting.analytic_splitting]
+    #[`Unified.Paper.T28, `Unified.Germs.rigidity, `Unified.ProductParameter.rigidity, `Unified.Phases.expansion]
+  checkRoute constants `Unified.Window.compact_samples
+    #[`Unified.Window.bits_samples, `Unified.Window.matching_bits, `Unified.compact_average, `Unified.WeakAverage.matching, `Unified.Contact.at_limit, `Unified.Paper.T28]
+    #[`Unified.Paper.T35]
   IO.println s!"axioms {state.axioms.map toString |>.qsort (· < ·)}"
   IO.println s!"PASS   modules {modules}   kernel declarations {constants.size}   roots {roots.size}"

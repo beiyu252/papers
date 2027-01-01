@@ -1,6 +1,6 @@
-/** Rebuild the six vector figures using Node.js 20+ without packages.
+/** Rebuild the eight vector figures using Node.js 20+ without packages.
  *  Run with --check to compare the generated SVGs with the published ones.
- *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figure 6 are numerical. */
+ *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figures 6–8 are numerical. */
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 const dir = new URL("../figures/",import.meta.url);
@@ -301,4 +301,68 @@ emitPair("orbit","Constant gain G and varying entropy deficit E on the periodic 
   }
   return parts.join("\n");
 });
-console.log("PASS  six figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples");
+
+// Figure 7. Draw the algebraic eigenvalue labels on both sides but evaluate
+// the physical entropy only when both entries of diag(t,1-t) are nonnegative.
+const stateLine = t => [t,1-t];
+const timeLine=Array.from({length:385},(_,j)=>j/256-.25);
+for(const t of timeLine){
+  const z=stateLine(t);
+  near(z[0]+z[1],1);
+  assert.equal(Math.min(...z)>=0,0<=t && t<=1);
+  if(0<=t && t<=1) near(entropy(z),entropy(stateLine(1-t)));
+}
+near(entropy(stateLine(0)),0);
+near(entropy(stateLine(1)),0);
+near(entropy(stateLine(.5)),1);
+const curvePath=(items,X,Y,fn,c) => '<polyline fill="none" stroke="'+c+'" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round" points="'+items.map(d=>fmt(X(d))+","+fmt(Y(fn(d)))).join(" ")+'"/>';
+emitPair("lifetime","A diagonal solution crosses the state boundary. Its entropy is defined on the closed interval only.",i=>{
+  const {X,Y,parts,t,h}=axes(i*640,i?"B    S   (bit)":"A    λ","t",1.5,
+    i?0:-.25,i?1.1:1.25,[[0,"−¼"],[.25,"0"],[.75,"½"],[1.25,"1"],[1.5,"1¼"]],
+    i?[[0,"0"],[.5,"0.5"],[1,"1"]]:[[-.25,"−¼"],[0,"0"],[.5,"½"],[1,"1"],[1.25,"1¼"]]);
+  const T=s=>X(s+.25);
+  parts.unshift('<rect x="'+fmt(T(0))+'" y="'+t+'" width="'+fmt(T(1)-T(0))+'" height="'+h+'" fill="#e9f5f2"/>');
+  if(!i){
+    for(const [f,c] of [[s=>s,teal],[s=>1-s,amber]]){
+      for (const [a,b] of [[-.25,0],[1,1.25]])parts.push(line(T(a),Y(f(a)),T(b),Y(f(b)),c,4.4,'stroke-dasharray="9 6"'));
+      parts.push(line(T(0),Y(f(0)),T(1),Y(f(1)),c,5.1),dot(T(0),Y(f(0)),c,8),dot(T(1),Y(f(1)),c,8));
+    }
+    parts.push(label("1 − t",T(.21),Y(.99),amber,25,"middle",700),label("t",T(.8),Y(.99),teal,26,"middle",700));
+  } else {
+    const points=timeLine.filter(s=>0<=s && s<=1);
+    parts.push(curvePath(points,T,Y,s=>entropy(stateLine(s)),navy));
+    for(const s of [0,.5,1])parts.push(dot(T(s),Y(entropy(stateLine(s))),navy,8.3));
+  }
+  return parts.join("\n");
+});
+// Figure 8. Two sampled phases, p(z)=(z^2-1)^2 and normalization 5.
+// Evaluate p and the derivative on the clock, then sum all twelve squared eigenvalues.
+const pairTimes=Array.from({length:513},(_,j)=>j/256);
+const eigenPairs=a=>[a,1,1,1,1,1].flatMap(b=>[(2+b)/24,(2-b)/24]);
+const purity12=a=>eigenPairs(a).reduce((s,e)=>s+e*e,0);
+const clockLevel=s=>{
+  const t=Math.PI*s;
+  const re=(Math.cos(4*t)-2*Math.cos(2*t)+1)/5;
+  const im=(Math.sin(4*t)-2*Math.sin(2*t))/5;
+  const a=Math.hypot(re,im);
+  near(a,.8*Math.sin(t)**2);
+  near(450*(purity12(a)-purity12(0)),Math.sin(t)**4);
+  assert(eigenPairs(a).every(e=>e>0));
+  near(eigenPairs(a).reduce((x,y)=>x+y,0),1);
+  if(Number.isInteger(s)){
+    near(a,0);
+    near(4/5*Math.hypot(Math.cos(4*t)-Math.cos(2*t),Math.sin(4*t)-Math.sin(2*t)),0);
+  }
+  return a;
+};
+emitPair("samples","Agreement of matrices and velocities at multiples of pi despite a strictly positive purity gap in between.",i=>{
+  const {X,Y,parts}=axes(640*i,i?"B    450 Δ":"A    |g|","t / π",2,0,i?1.05:.85,
+    [[0,"0"],[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"]],
+    i?[[0,"0"],[.5,"0.5"],[1,"1"]]:[[0,"0"],[.4,"0.4"],[.8,"0.8"]]);
+  const c=i?amber:teal, read=s=>i?450*(purity12(clockLevel(s))-purity12(0)):clockLevel(s);
+  parts.push(curvePath(pairTimes,X,Y,read,c));
+  for(const s of [0,1,2])parts.push(dot(X(s),Y(0),navy,9.5));
+  for(const s of [.5,1.5])parts.push(dot(X(s),Y(read(s)),c,8));
+  return parts.join("\n");
+});
+console.log("PASS  eight figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples, 385 interval samples, 513 clock samples");

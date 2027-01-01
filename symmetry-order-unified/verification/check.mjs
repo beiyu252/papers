@@ -20,23 +20,32 @@ for (const line of text("SHA256SUMS").trimEnd().split("\n")) {
   assert.equal(createHash("sha256").update(bytes(name)).digest("hex"),expected,name);
   entries.add(name);
 }
-assert.equal(entries.size,278,"incomplete release manifest");
+assert.equal(entries.size,434,"incomplete release manifest");
 for(const f of [...entries]) {
   if(f.endsWith(".pdf"))continue;
   const src = text(f);
   assert(!src.includes("\r") && !src.includes("\uFFFD") && !src.startsWith("\uFEFF"), f);
 }
 console.log("PASS  SHA-256  "+entries.size+" files");
+const sampleFile = "verification/OneSidedCheck.lean";
+assert(entries.has(sampleFile));
+const example = text(sampleFile);
+assert(example.includes("import Unified.PaperWindow"));
+assert(example.includes("apply Paper.T39_bounded d inc"));
+assert(example.includes("theorem sample (lt : a < b)"));
+assert(example.includes("∀ n, State (A (time a b n))"));
+assert(example.includes("#print axioms sample"));
+assert(!/\b(sorry|admit|axiom|native_decide)\b/.test(example));
 const formal = "verification/formal/";
 const audit = text(formal+"Audit.lean"), replay = text("verification/REPLAY.txt");
 const roots = [...audit.split("private def roots")[1].split("def main")[0]
   .matchAll(/^\s*\x60([\w.]+)[,\]]$/gm)].map(m=>m[1]);
-assert.equal(roots.length,1033);
-assert.equal(new Set(roots).size,1033);
-assert.equal(roots.filter(n=>n.startsWith("Unified.")).length,968);
+assert.equal(roots.length,1632);
+assert.equal(new Set(roots).size,1632);
+assert.equal(roots.filter(n=>n.startsWith("Unified.")).length,1567);
 assert.deepEqual([...replay.matchAll(/^checked (.+)$/gm)].map(m=>m[1]),roots);
 assert(replay.includes("axioms #[Classical.choice, Quot.sound, propext]"));
-assert(replay.trim().endsWith("PASS   modules 242   kernel declarations 3235   roots 1033"));
+assert(replay.trim().endsWith("PASS   modules 392   kernel declarations 4449   roots 1632"));
 // Compare the lists printed by Lean with its proof-dependency tests.
 // This checks the archived evidence. Running Audit.lean rechecks the terms.
 const routeRE = /^  checkRoute constants \x60([\w.]+)\n    #\[([^\]\n]*)\]\n    #\[([^\]\n]*)\]/gm;
@@ -47,6 +56,7 @@ const routes = [...audit.matchAll(routeRE)].map(m => {
 const expectRoutes = Array.from({length:11},(_,i)=>"Unified.Paper.T"+(28+i));
 expectRoutes.splice(5,0,"Unified.Phases.loop_rigidity");
 expectRoutes.push("Unified.Paper.T28_source","Unified.Paper.T28_compact");
+expectRoutes.push(..."Paper.T39 Paper.T39_samples Paper.T39_bounded Paper.T40 Paper.T40_local Paper.T41 Paper.T42 Paper.T43 Paper.T43_linear Paper.T44 Paper.T45 Paper.T46 Paper.T47 Paper.T48 Paper.T48_family Paper.T49 Paper.T50 Paper.T51 Paper.T52 Paper.T53 Paper.T54 Paper.T55 Paper.T55_refined Paper.T56 Paper.T57 Paper.T58 Paper.T59 Paper.T60 Window.analytic_only ShortExamples.finite_lifetime ShortExamples.strict Paper.T61 Paper.T61_sequence Paper.T62 Paper.T63 Paper.T64 Paper.T64_hidden Paper.T64_profile Paper.T65 Paper.T65_pair Paper.T66 Paper.T67 Paper.T67_positive Paper.T67_power Contact.profile Window.compact_samples".split(" ").map(n=>"Unified."+n));
 assert.deepEqual(routes.map(r=>r[0]),expectRoutes);
 for(const [n,has,avoids] of routes) {
   assert(roots.includes(n));
@@ -57,13 +67,13 @@ const routeLines=routes.map(([n,has,avoids])=>
   "route "+n+"   includes #["+has.join(", ")+"]   excludes #["+avoids.join(", ")+"]");
 assert.deepEqual(replay.split("\n").filter(l=>l.startsWith("route ")),routeLines);
 const total=(i)=>routes.reduce((acc,r)=>acc+r[i].length,0);
-assert.equal(total(1),109);
-assert.equal(total(2),28);
+assert.equal(total(1),422);
+assert.equal(total(2),89);
 assert(routes[0][1].includes("Unified.Monodromy.order_zero"));
 assert(routes[0][1].includes("Unified.Monodromy.infinite_center"));
 assert(routes[0][2].includes("Unified.Germs.rigidity"));
 assert(routes[8][1].includes("Unified.Splitting.log_obstruction"));
-for(const r of routes.slice(-2)){
+for(const r of routes.slice(12,14)){
   assert(r[1].includes("Unified.Paper.full_trace_iff"));
   assert(r[1].includes("Unified.Paper.velocity_hermitian"));
   assert(r[1].includes("Unified.Phases.monodromy_rigidity"));
@@ -72,18 +82,28 @@ assert(routes[12][1].includes("Unified.hermitian_pair_real"));
 for(const m of ["compact_average","supported_of_moments","relative_uniform","relative_finite"]){
   assert(routes[13][1].includes("Unified."+m),m);
 }
-console.log("PASS  14 proof dependency tests in Audit.lean match the recorded inclusions and exclusions");
+const dependency = n => routes.find(([root])=>root==="Unified."+n);
+for (const dep of ["Contact.profile","Contact.vanished","Paper.T28"]) {
+  assert(dependency("Paper.T39")[1].includes("Unified."+dep),dep);
+}
+assert(dependency("Contact.profile")[2].includes("Unified.Paper.T28"));
+assert(dependency("Paper.T55_refined")[1].includes("Unified.Incidence.gauge_onto"));
+assert(dependency("Paper.T57")[1].includes("Unified.Lower.invisible"));
+assert(dependency("Paper.T65")[1].includes("Unified.Nearby.obstruction"));
+assert(dependency("Paper.T65")[1].includes("Unified.Nearby.negative"));
+console.log("PASS  60 proof dependency tests in Audit.lean match the recorded inclusions and exclusions");
+const chainLinks=new Map();
 const modules = [...replay.matchAll(/^module (\S+) +declarations /gm)].map(m=>m[1]);
-assert.equal(modules.length,242);
-assert.equal(new Set(modules).size,242);
-assert.equal(modules.filter(n=>n.startsWith("Unified.")).length,189);
+assert.equal(modules.length,392);
+assert.equal(new Set(modules).size,392);
+assert.equal(modules.filter(n=>n.startsWith("Unified.")).length,339);
 assert(modules.includes("Unified"));
 const manifest=JSON.parse(text(formal+"lake-manifest.json"));
 assert.equal(manifest.packages.length,9);
 for (const pkg of manifest.packages)assert(pkg.type==="git" && /^[0-9a-f]{40}$/.test(pkg.rev),pkg.name);
 assert.equal(manifest.packages.find(m=>m.name==="mathlib")?.rev,"f897ebcf72cd16f89ab4577d0c826cd14afaafc7");
 assert.equal(text(formal+"lean-toolchain").trim(),"leanprover/lean4:v4.24.0");
-assert(text(formal+"lakefile.toml").includes('version = "1.3.0"'));
+assert(text(formal+"lakefile.toml").includes('version = "1.4.0"'));
 for (const n of modules) assert(entries.has(formal+n.replaceAll(".","/")+".lean"),n);
 const upstream = text("verification/UPSTREAM.txt").trimEnd().split("\n");
 assert.equal(upstream.length,52);
@@ -97,8 +117,9 @@ for (const n of roots) {
   const statement = text("verification/"+file).split("\n")[+line-1];
   const m = /^(theorem|lemma) (\S+)/.exec(statement);
   assert(m && n.endsWith("."+m[2]),n);
+  chainLinks.set(n,file+'#L'+line);
 }
-console.log("PASS  242 modules, 52 upstream sources and 1033 indexed names in the replay transcript");
+console.log("PASS  392 modules, 52 upstream sources and 1632 indexed names in the replay transcript");
 let links=0, sourceLines=0;
 for(const md of [...entries].filter(f=>f.endsWith(".md"))) {
   for(const item of text(md).matchAll(/\]\(([^()\n ]+)\)/g)) {
@@ -113,7 +134,9 @@ for(const md of [...entries].filter(f=>f.endsWith(".md"))) {
       const line=text(file).split("\n")[Number(anchor.slice(1))-1];
       assert(line && /^(theorem|lemma|def|abbrev|structure|inductive) /.test(line),dest+" "+line);
       const name=md.endsWith("PROOFS.md")?null:text(md).slice(Math.max(0,item.index-100),item.index).match(/\[\x60([\w.]+)\x60$/)?.[1];
-      if(name)assert(line.split(" ")[1].split(".").at(-1)===name.split(".").at(-1),name);
+      if (name==="Incidence.residual_zero._simp_1_5" && md.endsWith("ROUTES.md")) {
+        assert(line.startsWith("theorem residual_zero "),"unexpected generated helper: "+line);
+      } else if(name)assert(line.split(" ")[1].split(".").at(-1)===name.split(".").at(-1),name);
       sourceLines++;
     } else if(anchor)assert(text(file).includes('id="'+anchor+'"'),md+" -> "+dest);
     links++;
@@ -124,7 +147,7 @@ const displayed = md => [...text(md).matchAll(/^\$\$\n(.+)\n\$\$$/gm)].map(m=>m[
 const zh = displayed("paper.md"), en = displayed("paper.en.md");
 assert.deepEqual(zh,en);
 const numbers=zh.map(s=>s.match(/\\tag\{(\d+)\}/)?.[1]).filter(Boolean);
-assert.deepEqual(numbers,Array.from({length:202},(_,i)=>String(i+1)));
+assert.deepEqual(numbers,Array.from({length:308},(_,i)=>String(i+1)));
 const names = md=>[...text(md).matchAll(/\((verification\/formal\/[A-Za-z0-9_/.]+\.lean#L\d+)\)/g)].map(m=>m[1]);
 assert.deepEqual(names("paper.md"),names("paper.en.md"));
 for(const b of ["paper","paper.en"]) {
@@ -132,27 +155,27 @@ for(const b of ["paper","paper.en"]) {
   assert(!/\bsans\(|#scale\(|#raw\(/.test(t),"unexpected conversion markup in "+b);
   const src=n=>t.includes("/"+n+'")');
   for (const n of names(b+".md"))assert(src(n),n);
-  assert.equal((t.match(/#pagebreak\(\)/g)||[]).length,105);
-  assert.equal((t.match(/#numbered\("/g)||[]).length,202);
+  assert.equal((t.match(/#pagebreak\(\)/g)||[]).length,167);
+  assert.equal((t.match(/#numbered\("/g)||[]).length,308);
   assert.equal((t.match(/#bib\("/g)||[]).length,11);
-  assert.equal((t.match(/#fig\("/g)||[]).length,6);
-  for(const name of ["doublet","exchange","gaps","separation","returns","orbit"]){
+  assert.equal((t.match(/#fig\("/g)||[]).length,8);
+  for(const name of ["doublet","exchange","gaps","separation","returns","orbit","lifetime","samples"]){
     assert(t.includes('figures/'+name+'.svg'),name);
     assert(text(b+".md").includes('figures/'+name+'.svg'),name);
   }
   assert.equal(bytes(b+".pdf").subarray(0,5).toString(),"%PDF-");
 }
-console.log("PASS  bilingual equations ("+zh.length+" displays, 202 numbered), figures and proof links");
+console.log("PASS  bilingual equations ("+zh.length+" displays, 308 numbered), figures and proof links");
 
 // Verify coverage against the texts and against the actual source modules.
 const rows=JSON.parse(text("verification/review.json"));
-assert.equal(rows.edition,"1.3");
-assert.equal(rows.baseline,"a5dde928df0083ce19d726cbc8b1fa034f116867");
+assert.equal(rows.edition,"1.4");
+assert.equal(rows.baseline,"94388e38f33c78ed5c4f2a4757a8ec1a11d5ce4a");
 const reviewed=rows.entries;
 const identifiers=(prefix,n)=>Array.from({length:n},(_,i)=>prefix+(i+1));
 assert.deepEqual(reviewed.map(o=>o.id).sort(),[
-  ...identifiers("D",7), ...identifiers("T",38), ...identifiers("",202),
-  ...identifiers("U",17), ...identifiers("A",107)
+  ...identifiers("D",7), ...identifiers("T",67), ...identifiers("",308),
+  ...identifiers("U",17), ...identifiers("A",174)
 ].sort());
 const inUnified=[];
 const declared = new Map();
@@ -188,8 +211,8 @@ for(const m of query.matchAll(/^#print (\S+)/gm)){
     h.startsWith("abbrev "+m[1]+" ") || h.startsWith("inductive "+m[1]+" ")),m[1]);
 }
 const printed=[...query.matchAll(/^#print (\S+)/gm)].map(m=>m[1]);
-assert.equal(printed.length,147);
-assert.equal(new Set(printed).size,147);
+assert.equal(printed.length,367);
+assert.equal(new Set(printed).size,367);
 const queries=[...query.matchAll(/^#check (\S+)/gm)].map(m=>m[1]);
 assert.deepEqual(queries.slice().sort(),roots.slice().sort(),"signatures must cover all roots once");
 const stmtNames=headers.map(l=>l.trimEnd().split(" ")[0]).filter(n=>roots.includes(n));
@@ -199,12 +222,12 @@ assert(!/(?:error:|warning:)/.test(build));
 assert(verifiedLayout("paper") && verifiedLayout("paper.en"));
 function verifiedLayout(file) {
   const content=text(file+".typ");
-  return content.includes("<sec-20-1>") && content.includes("<sec-19-10>") && content.includes("3,235") &&
-    text("layout.typ").includes("Preprint 1.3") && text("layout.typ").includes("预印本 1.3");
+  return content.includes("<sec-21>") && content.includes("<sec-34-2>") && content.includes("<sec-20-1>") && content.includes("<sec-19-10>") && content.includes("4,449") &&
+    text("layout.typ").includes("Preprint 1.4") && text("layout.typ").includes("预印本 1.4");
 }
 assert(checkedDoc(text("paper.md")) && checkedDoc(text("paper.en.md")));
 function checkedDoc(body) {
-  return ["242","3,235","1,033","968","65","T1–T38","D1–D7","1.3"].every(k=>body.includes(k));
+  return ["392","4,449","1,632","1,567","65","T1–T67","D1–D7","1.4"].every(k=>body.includes(k));
 }
 const pathCode=text("verification/ProofPaths.lean");
 const selected=[...pathCode.split("private def targets")[1].split("private def starts")[0]
@@ -229,6 +252,33 @@ for(const [i,p] of paths.entries()){
   assert.deepEqual(links,p.map(x=>declared.get(x)));
 }
 console.log("PASS  40 paths to the sources, 67 distinct named declarations and 62 distinct edges");
+// Pair the 422 positive requirements with the independently printed chains.
+// The one simplifier-generated helper points to its parent theorem in the index.
+const rc=text("verification/RoutePaths.lean");
+const routeInputs=[...rc.matchAll(/^  \(\x60([\w.]+), #\[([^\]\n]*)\]\)/gm)]
+  .map(m=>[m[1],[...m[2].matchAll(/\x60([\w.]+)/g)].map(k=>k[1])]);
+assert.deepEqual(routeInputs,routes.map(([n,has])=>[n,has]));
+const chains=text("verification/ROUTE_PATHS.txt").trimEnd().split("\n").map(l=>l.split(" -> "));
+const want=routes.flatMap(([n,has])=>has.map(d=>[n,d]));
+assert.deepEqual(chains.map(c=>[c[0],c.at(-1)]),want);
+assert.equal(new Set(chains.flat()).size,427);
+assert.equal(Math.max(...chains.map(c=>c.length-1)),14);
+const routeDoc=text("verification/ROUTES.md");
+const rendered=routeDoc.split("\n").filter(l=>/^\*\*\d+\.\*\* /.test(l));
+const generated="Unified.Incidence.residual_zero._simp_1_5";
+chainLinks.set(generated,chainLinks.get("Unified.Incidence.residual_zero"));
+const show=n=>"["+String.fromCharCode(96)+n.replace(/^Unified\./,"")+String.fromCharCode(96)+"]("+chainLinks.get(n)+")";
+assert.equal(rendered.length,chains.length);
+for (const [i,chain] of chains.entries()){
+  assert.equal(new Set(chain).size,chain.length);
+  assert(chain.every(n=>chainLinks.has(n)),chain);
+  assert.equal(rendered[i],"**"+(i+1)+".** "+chain.map(show).join(" → "));
+}
+assert.deepEqual(routeDoc.split("\n").filter(l=>l.startsWith("排除 / Excluded　")),
+  routes.map(r=>"排除 / Excluded　"+r[2].map(show).join(" · ")));
+assert.deepEqual(routeDoc.split("\n").filter(l=>/^### \d+ · /.test(l)),
+  routes.map((r,i)=>"### "+(i+1)+" · "+show(r[0])));
+console.log("PASS  422 required paths in RoutePaths.lean and ROUTES.md, 427 nodes, 89 exclusions");
 const results=new Set();
 for(const suffix of ["",".en"]) {
   const name="paper"+suffix+".md";
@@ -257,22 +307,22 @@ for(const suffix of ["",".en"]) {
     }
   }
   const sections=[...body.matchAll(/<a id="(sec-[^"]+)"><\/a>/g)].map(m=>m[1]);
-  assert.equal(sections.length,106);
-  assert.equal(new Set(sections).size,106);
+  assert.equal(sections.length,168);
+  assert.equal(new Set(sections).size,168);
   const idsWritten = [...body.matchAll(/<a id="(thm|def)-(\d+)"><\/a>/g)].map(m=>m[1]+"-"+m[2]);
   assert.deepEqual(idsWritten.filter(x=>x.startsWith("def-")),identifiers("def-",7));
-  assert.deepEqual(idsWritten.filter(x=>x.startsWith("thm-")),identifiers("thm-",38));
+  assert.deepEqual(idsWritten.filter(x=>x.startsWith("thm-")),identifiers("thm-",67));
   const ids=body.matchAll(/<a id="(eq-[^"]+)"><\/a>\n\n\$\$\n(.+)\n\$\$/g);
   const displays=[...ids].map(m=>[m[1],m[2]]);
   const expected=reviewed.filter(r=>r.tex).map(({id,tex,target})=>
     [target,tex+(/^\d+$/.test(id)?" \\tag{"+id+"}":"")]);
   assert.deepEqual(displays,expected);
-  assert.equal(displays.length,219);
+  assert.equal(displays.length,325);
   const typeset=text("paper"+suffix+".typ").split("\n")
     .filter(l=>l.startsWith('#numbered("')||l.startsWith('$ '));
   assert.deepEqual(typeset,reviewed.filter(o=>o.tex).map(o=>o.typst));
   const chunks=text("paper"+suffix+".typ").split("#pagebreak()");
-  assert.equal(chunks.length,106);
+  assert.equal(chunks.length,168);
   const mdSections=body.split(/<a id="sec-[^"]+"><\/a>/).slice(1);
   for(const [i,chunk] of chunks.entries()){
     assert(chunk.includes("<"+sections[i]+">"),sections[i]);
@@ -280,7 +330,7 @@ for(const suffix of ["",".en"]) {
     assert.deepEqual(chunk.match(link),mdSections[i].match(link),sections[i]);
   }
   for(const row of reviewed.filter(e=>e.typst))assert(chunks[row.page-1].includes(row.typst),row.id);
-  assert.equal((review.match(/<a id="audit-(?:[adtu])?\d+">/g)||[]).length,371);
+  assert.equal((review.match(/<a id="audit-(?:[adtu])?\d+">/g)||[]).length,573);
   for(const row of reviewed) {
     const tag='id="audit-'+row.id.toLowerCase()+'"';
     const line=review.split("\n").find(l=>l.includes(tag));
@@ -316,12 +366,12 @@ for(const suffix of ["",".en"]) {
   }
 }
 // Check coverage of the whole historical index as well as the new results.
-const added=roots.slice(583);
-assert.equal(added.length,450);
-assert.equal(results.size,1218);
+const added=roots.slice(1033);
+assert.equal(added.length,599);
+assert.equal(results.size,2037);
 for (const n of roots) assert(results.has(n),"theorem missing in the review map: "+n);
 for (const n of printed.slice(38)) assert(results.has(n),"new definition missing in review: "+n);
-console.log("PASS  all 1033 theorem statements, 147 printed declarations and all 450 new results covered");
+console.log("PASS  all 1632 theorem statements, 367 printed declarations and all 599 new results covered");
 console.log("PASS  12 steps in the source proof mapped to 40 Lean declarations in both languages");
-console.log("PASS  371 bilingual review entries, 7 definitions, 38 theorems, 219 displays in Markdown and Typst, 107 additional steps");
+console.log("PASS  573 bilingual review entries, 7 definitions, 67 theorems, 325 displays in Markdown and Typst, 174 additional steps");
 console.log("PASS  "+results.size+" distinct sources in the review and all "+inUnified.length+" public Unified theorems indexed");

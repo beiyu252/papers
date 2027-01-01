@@ -1,9 +1,10 @@
 import Unified.PaperPeriods
+import Unified.PaperNearby
 
 /-!
 # Unified symmetry and order information
 
-* Unified.Paper.D1–D7, T1–T38: a direct checklist in manuscript order.
+* Unified.Paper.D1–D7, T1–T67: a direct checklist in manuscript order.
 * Unified.experiment_gap and unique_value_optimum: exact variational identity.
 * Unified.point_information, compact_relative: the two experimental
   components and ordinary quantum relative entropies with explicit support.
@@ -22,4 +23,17 @@ import Unified.PaperPeriods
 * Unified.EntropyOrbit.uncountable: rigidity from one uncountable level set.
 * Unified.EntropyOrbit.accumulating: rigidity even at a singular accumulation point.
 * Unified.Monodromy.positive_connected: one positive tuple per lifted path component.
+* Unified.Paper.T39_samples: finite-time evolution and joint readings on a set
+  accumulating at a finite point, with no prior global validity.
+* Unified.Contact.profile: real-analytic propagation across spectral zeros.
+* Unified.Paper.T43: rate and spectrum with no linear generator.
+* Unified.Paper.T45, T46: observed linear dynamics and sharp relation length.
+* Unified.Paper.T47, T48: local finite translate rank and hidden dynamics.
+* Unified.Paper.T49, T50: a criterion on the first d trace moments.
+* Unified.Paper.T51–T53: arbitrary dimension and polynomial finite tests.
+* Unified.Paper.T54–T60: dimension estimates, finite schedules and obstructions.
+* Unified.Paper.T55_refined: a common exceptional set after two unitary changes.
+* Unified.Paper.T61–T62: exact error envelopes on bounded sampling sets.
+* Unified.Paper.T63–T65: simultaneous errors in the state and entropy in bits.
+* Unified.Paper.T66–T67: polynomial and analytic tests for both tolerances.
 -/

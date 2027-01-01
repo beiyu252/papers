@@ -1,25 +1,60 @@
 # 称序信息的统一定义与守恒定理
 
-**二元预测、相对熵与单轨道熵刚性**
+**二元预测、相对熵与有限时间内的熵刚性**
 
 **A Unified Definition and Conservation Law for Symmetry–Order Information**  
-Binary prediction, relative entropy and rigidity on one orbit
+Binary prediction, relative entropy and finite-time entropy rigidity
 
-预印本 1.3 · 2026 年 12 月 31 日 · 未经同行评议  
-Preprint 1.3 · 31 December 2026 · Not peer reviewed
+预印本 1.4 · 2027 年 1 月 1 日 · 未经同行评议  
+Preprint 1.4 · 1 January 2027 · Not peer reviewed
 
-| 版本 / Edition | PDF · 106 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
+| 版本 / Edition | PDF · 168 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
 |---|---|---|---|
 | 中文 | [中文 PDF](paper.pdf) | [中文全文](paper.md) | [中文 Typst](paper.typ) |
 | English | [English PDF](paper.en.pdf) | [Full text](paper.en.md) | [English Typst](paper.en.typ) |
 
-[Lean 4 工程 / Project](verification/formal/) · [按节查证明 / Proof index](verification/PROOFS.md) · [复验 / Verification](verification/) · [内核重放 / Kernel replay](verification/REPLAY.txt)
+[Lean 4 工程 / Project](verification/formal/) · [按节查证明 / Proof index](verification/PROOFS.md) · [复验 / Verification](verification/) · [内核重放 / Kernel replay](verification/REPLAY.txt) · [60 组依赖 / Proof dependencies](verification/ROUTES.md)
 
-## 单轨道熵刚性 · Entropy rigidity on one orbit
+## 有限时间已经足够 · A finite interval suffices
+
+[定理 39](paper.md#thm-39) · [Theorem 39](paper.en.md#thm-39) · [Lean 证明 / Proof](verification/formal/Unified/PaperWindow.lean) · [依赖路径 / Dependencies](verification/ROUTES.md#route-15) · [审校 / Review](REVIEW.en.md#audit-t39)
+
+**可以去掉全实轴合法性的假设。** 设 $a<b$，矩阵曲线 $A$ 在 $[a,b]$ 上连续，在内部满足固定的实线性方程 $\dot A=L(A)$。若内部每一时刻是密度矩阵，且冯·诺依曼熵恒定，则存在唯一的全轴解 $B$ 延拓它。对任意 $s\in[a,b]$ 有
+
+$$
+B(t)=\exp((t-s)L)A(s),\qquad B(t)\succeq0,\qquad\operatorname{Tr}B(t)=1.
+$$
+
+$B$ 的谱连同零值和重数在全轴恒定。对任何正长度的开区间也成立。端点若已给值，只需要连续衔接。全轴上的结论针对这个方程的延拓，任意指定的区间外数据不受约束。
+
+**Global validity follows from local data.** Suppose $A$ is continuous on $[a,b]$, $a<b$, and solves one fixed real-linear equation in the interior. If the interior values are density matrices with constant von Neumann entropy, the unique solution extending them is a state at every real time with constant spectrum, including zeros and multiplicities. An open interval of any positive length suffices. Included endpoints require continuity. The conclusion concerns the solution extension and places no restriction on arbitrary data supplied outside the interval.
+
+**为什么能跨过零点。** [第 21.3 节](paper.md#sec-21-3)的 $\operatorname{diag}(t,1-t)$ 只在 $[0,1]$ 合法。厄米性与迹一可按解析恒等式延拓，正性还需单独证明。由[第 22.1 节](paper.md#sec-22-1)，在聚点 $a$ 附近，可能过零的谱分支会在熵和中产生对数项。其解析系数必须恒为零。沿合法样本，系数是非负项之和，因此每条在聚点消失的分支局部恒为零。将读数和合法性沿实轴传播后才能应用原有的定理 28。
+
+**Why zeros matter.** The path $\operatorname{diag}(t,1-t)$ is valid only on $[0,1]$. Analytic identities propagate Hermiticity and trace one. To recover positivity, [§22.1](paper.en.md#sec-22-1) shows that the logarithmic coefficient from vanishing eigenvalues must be zero. Its summands are nonnegative on valid samples, forcing each vanishing label to be identically zero nearby. After propagating validity and the reading, the proof invokes Theorem 28.
+
+| 已知条件 / Setting | 可得结论 / Conclusion | 证明 / Proof |
+|---|---|---|
+| 有实聚点的样本 / Samples with a real cluster point | 同一合法熵读数已足够。可从一侧趋于未观测端点。A common valid reading suffices, even on one side of an omitted endpoint. | [T39–41](paper.md#sec-21-1) · [EN](paper.en.md#sec-21-1) |
+| 仅有等谱或零漂移条件 / Spectra or block drift | 连续且内部可微时二者等价。With continuity and interior differentiability they are equivalent. | [T42–44](paper.md#sec-23) · [EN](paper.en.md#sec-23) |
+| 允许隐藏变量 / Hidden variables | 局部平移张成有限维空间就够。Locally finite translation rank suffices. | [T47–48](paper.md#sec-25) · [EN](paper.en.md#sec-25) |
+| 只检验谱 / Spectral data alone | 有内部聚点读数时可用前 $d$ 个幂迹和代数芽判据。At an interior cluster point use the first $d$ trace powers and the algebraic germ criterion. | [T49–50](paper.md#sec-26) · [EN](paper.en.md#sec-26) |
+| 有界采样且维数不限 / Bounded times, all dimensions | 普遍判定当且仅当采样集无限。Universal determination is equivalent to infinitude. | [T51–52](paper.md#sec-27) · [EN](paper.en.md#sec-27) |
+| 已知生成元，$d\ge2$ / Known generator | 最少充分样本数介于 $d(d-1)+1$ 与 $d^2+1$。The exact minimum in this range is open. | [T56–59](paper.md#sec-30-4) · [EN](paper.en.md#sec-30-4) |
+| 未知生成元 / Unknown generator | $m>\max(4d^2,d^4+1-d^2)$ 时几乎每组时刻同时有效。Almost every such tuple works for all generators. | [T55](paper.md#sec-30) · [EN](paper.en.md#sec-30) |
+| 矩阵与熵均有误差 / Matrix and entropy errors | 有界时间、维数不限时，两种误差须在同一批样本上达到任意高阶。For bounded times in all dimensions the joint high-order test is exact. | [T61–67](paper.md#sec-32) · [EN](paper.en.md#sec-32) |
+
+例如 $S=\{a+(b-a)/(n+2):n\ge0\}$ 只从右侧趋于 $a$。每个样本满足同一合法熵读数就够。若只给两个端点的同一熵值，即使中间处处合法也不够。
+
+For example $S=\{a+(b-a)/(n+2):n\ge0\}$ approaches $a$ from the right. A common valid entropy reading on this sequence suffices. Equal readings at the two endpoints alone can fail even with validity throughout the interval.
+
+[单侧采样的完整 Lean 例子 / Standalone Lean example](verification/OneSidedCheck.lean#L27) · [运行方法 / How to run](verification/README.md#one-sided)
+
+## 全轴定理与原文的关系 · The global theorem and its source
 
 [按公式展开证明路径 / Follow the Lean references](verification/PROOFS.md#orbit-paths) · [ProofPaths.lean](verification/ProofPaths.lean)  
 [原稿第 17 节逐步对照](REVIEW.md#orbit-audit) · [Source §17 comparison](REVIEW.en.md#orbit-audit)  
-[第 11.10 节](paper.md#sec-11-10) · [中文推导](paper.md#sec-14) · [English proof](paper.en.md#sec-14) · [中文审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.2 版 / Previous edition](https://github.com/beiyu252/papers/tree/a5dde928df0083ce19d726cbc8b1fa034f116867/symmetry-order-unified)
+[第 11.10 节](paper.md#sec-11-10) · [中文推导](paper.md#sec-14) · [English proof](paper.en.md#sec-14) · [中文审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.3 版 / Previous edition](https://github.com/beiyu252/papers/tree/94388e38f33c78ed5c4f2a4757a8ec1a11d5ce4a/symmetry-order-unified)
 
 **定理 28。** 设有限维密度矩阵 $A(s)$ 在每个实时间都满足同一实线性方程 $\dot A=L(A)$。记 $E$ 为熵亏损，$G$ 为等先验预测增益，$P_\lambda$ 为整个本征子空间的正交投影。则
 
@@ -119,30 +154,36 @@ Figure 2 · For arbitrary pairs of three-dimensional states, equal integrals nee
 
 | 问题 / Question | 定理与页码 / Theorem and pages | 主要证明 / Lean |
 |---|---|---|
-| 定义如何逐项对应 / Componentwise correspondence | 1–3 · 4–10 | [Prediction](verification/formal/Unified/Information.lean#L42) · [Relative entropy](verification/formal/Unified/RelativeEntropy.lean#L122) |
-| 有限读数能否判定等谱 / Finite spectral tests | 4–5 · 11–13 | [Priors](verification/formal/Unified/Master.lean#L31) · [Mixtures](verification/formal/Unified/Mixture.lean#L72) · [Reconstruction](verification/formal/Unified/Reconstruction.lean#L70) |
-| 守恒何时互推 / Family equivalence | 6 · 14 | [family_total_iff](verification/formal/Unified/Correspondence.lean#L74) |
-| 哪些假设推出守恒 / Preparation hypotheses | 7 · 15–17 | [conservation_from_overlap](verification/formal/Unified/MinimumOverlap.lean#L84) |
-| 尺度信息怎样换算 / Scale transform | 8–9 · 18–19 | [Scales](verification/formal/Unified/Scales.lean) · [Integral](verification/formal/Unified/ScaleIntegral.lean) |
-| 通道与反例 / Channels and separations | 10–11 · 20–22 | [One input](verification/formal/Unified/OneInput.lean#L86) · [Three](verification/formal/Unified/Master.lean#L86) · [Examples](verification/formal/Unified/ExactExamples.lean#L40) |
-| 两个方向的维数界 / Threshold for either direction | 12 · 23 | [Dimension](verification/formal/Unified/Threshold.lean) |
-| 有限谱判据和最弱关系 / Finite balance and pair restrictions | 13–14 · 24–26 | [Cuts](verification/formal/Unified/Balance.lean) · [Quantifiers](verification/formal/Unified/Sharp.lean) |
-| 去掉两项制备假设 / Weaker preparation assumptions | 15–16 · 27–30 | [Chains](verification/formal/Unified/Adaptive.lean) · [Limits](verification/formal/Unified/Approximate.lean) · [Rotation](verification/formal/Unified/StrictExample.lean) |
-| 单项假设和线性轨道 / Separate hypotheses and a linear orbit | 17–18 · 31–34 | [Analytic paths](verification/formal/Unified/AnalyticPaths.lean) · [Orbit](verification/formal/Unified/Autonomous.lean) |
-| 指定读数与例外集 / Selective variation and exceptions | 19–21 · 35–40 | [Inverse](verification/formal/Unified/Control.lean) · [Optimal size](verification/formal/Unified/Cost.lean) · [Exceptions](verification/formal/Unified/Exceptions.lean) |
-| 两谱界与同时守恒 / Two-spectrum bound and joint conservation | 22–24 · 41–46 | [Rigidity](verification/formal/Unified/StrictPolynomial.lean) · [Two spectra](verification/formal/Unified/TwoSpectra.lean) · [Jump](verification/formal/Unified/Joint.lean) |
-| 任意清单和连续端点限制 / Arbitrary lists and continuous paths | 25–27 · 47–49 | [Lists](verification/formal/Unified/AnyList.lean) · [Components](verification/formal/Unified/Components.lean) · [Largest relation](verification/formal/Unified/Greatest.lean) |
-| 单轨道与对数分支 / Orbit and logarithm branches | 28–33 · 50–90 | [PaperOrbit](verification/formal/Unified/PaperOrbit.lean) |
-| 解析分解与熵水平集 / Analytic splitting and entropy levels | 34–36 · 91–101 | [PaperSamples](verification/formal/Unified/PaperSamples.lean) |
-| 周期空间与正实端点 / Period spaces and positive endpoints | 37–38 · 102–103 | [PaperPeriods](verification/formal/Unified/PaperPeriods.lean) |
+| 定义如何逐项对应 / Componentwise correspondence | 1–3 · 5–11 | [Prediction](verification/formal/Unified/Information.lean#L42) · [Relative entropy](verification/formal/Unified/RelativeEntropy.lean#L122) |
+| 有限读数能否判定等谱 / Finite spectral tests | 4–5 · 12–14 | [Priors](verification/formal/Unified/Master.lean#L31) · [Mixtures](verification/formal/Unified/Mixture.lean#L72) · [Reconstruction](verification/formal/Unified/Reconstruction.lean#L70) |
+| 守恒何时互推 / Family equivalence | 6 · 15 | [family_total_iff](verification/formal/Unified/Correspondence.lean#L74) |
+| 哪些假设推出守恒 / Preparation hypotheses | 7 · 16–18 | [conservation_from_overlap](verification/formal/Unified/MinimumOverlap.lean#L84) |
+| 尺度信息怎样换算 / Scale transform | 8–9 · 19–20 | [Scales](verification/formal/Unified/Scales.lean) · [Integral](verification/formal/Unified/ScaleIntegral.lean) |
+| 通道与反例 / Channels and separations | 10–11 · 21–23 | [One input](verification/formal/Unified/OneInput.lean#L86) · [Three](verification/formal/Unified/Master.lean#L86) · [Examples](verification/formal/Unified/ExactExamples.lean#L40) |
+| 两个方向的维数界 / Threshold for either direction | 12 · 24 | [Dimension](verification/formal/Unified/Threshold.lean) |
+| 有限谱判据和最弱关系 / Finite balance and pair restrictions | 13–14 · 25–27 | [Cuts](verification/formal/Unified/Balance.lean) · [Quantifiers](verification/formal/Unified/Sharp.lean) |
+| 去掉两项制备假设 / Weaker preparation assumptions | 15–16 · 28–31 | [Chains](verification/formal/Unified/Adaptive.lean) · [Limits](verification/formal/Unified/Approximate.lean) · [Rotation](verification/formal/Unified/StrictExample.lean) |
+| 单项假设和线性轨道 / Separate hypotheses and a linear orbit | 17–18 · 32–35 | [Analytic paths](verification/formal/Unified/AnalyticPaths.lean) · [Orbit](verification/formal/Unified/Autonomous.lean) |
+| 指定读数与例外集 / Selective variation and exceptions | 19–21 · 36–41 | [Inverse](verification/formal/Unified/Control.lean) · [Optimal size](verification/formal/Unified/Cost.lean) · [Exceptions](verification/formal/Unified/Exceptions.lean) |
+| 两谱界与同时守恒 / Two-spectrum bound and joint conservation | 22–24 · 42–47 | [Rigidity](verification/formal/Unified/StrictPolynomial.lean) · [Two spectra](verification/formal/Unified/TwoSpectra.lean) · [Jump](verification/formal/Unified/Joint.lean) |
+| 任意清单和连续端点限制 / Arbitrary lists and continuous paths | 25–27 · 48–50 | [Lists](verification/formal/Unified/AnyList.lean) · [Components](verification/formal/Unified/Components.lean) · [Largest relation](verification/formal/Unified/Greatest.lean) |
+| 单轨道与对数分支 / Orbit and logarithm branches | 28–33 · 51–91 | [PaperOrbit](verification/formal/Unified/PaperOrbit.lean) |
+| 解析分解与熵水平集 / Analytic splitting and entropy levels | 34–36 · 92–102 | [PaperSamples](verification/formal/Unified/PaperSamples.lean) |
+| 周期空间与正实端点 / Period spaces and positive endpoints | 37–38 · 103–104 | [PaperPeriods](verification/formal/Unified/PaperPeriods.lean) |
+| 有限区间、秩与漂移 / Intervals, rank and drift | 39–44 · 105–118 | [PaperWindow](verification/formal/Unified/PaperWindow.lean) |
+| 固定方程与最弱谱条件 / Dynamics and spectral conditions | 45–50 · 119–131 | [PaperDynamics](verification/formal/Unified/PaperDynamics.lean) |
+| 采样反例与充分上界 / Sampling and sufficient counts | 51–56 · 132–148 | [PaperSampling](verification/formal/Unified/PaperSampling.lean) · [PaperSlice](verification/formal/Unified/PaperSlice.lean) |
+| 采样下界与无界时间 / Lower bounds and unbounded times | 57–60 · 149–153 | [PaperBounds](verification/formal/Unified/PaperBounds.lean) |
+| 任意高阶逼近与误差传递 / Contact and transfer of errors | 61–64 · 154–162 | [PaperTolerance](verification/formal/Unified/PaperTolerance.lean) |
+| 联合误差与多项式检验 / Joint errors and polynomial tests | 65–67 · 163–165 | [PaperNearby](verification/formal/Unified/PaperNearby.lean) |
 
-[审校清单](verification/review.json)涵盖 7 项定义、38 条定理、202 个编号公式、17 个未编号公式及 107 个附加论证。Lean 4.24.0 重放 242 个模块的 3,235 个不同声明，另核验 1,033 个定理名。两版页码和公式编号一致。见[第 21 节](paper.md#sec-21)和[第 22 节](paper.md#sec-22)。
+[审校清单](verification/review.json)含 573 项，覆盖 7 项定义、67 条定理、308 个编号公式、17 个未编号公式及 174 个附加论证。Lean 4.24.0 重放 392 个模块的 4,449 个不同声明，另核验 1,632 个定理名。两版页码和公式编号一致。见[第 35 节](paper.md#sec-35)和[第 36 节](paper.md#sec-36)。
 
-The [review map](verification/review.json) covers 7 definitions, 38 theorems, 202 numbered and 17 unnumbered displays, and 107 additional steps. Lean 4.24.0 replays 3,235 distinct declarations in 242 modules and checks 1,033 theorem names. Both versions share pagination and equation numbers. See [§21](paper.en.md#sec-21) and [§22](paper.en.md#sec-22).
+The 573 entries in the [review map](verification/review.json) cover 7 definitions, 67 theorems, 308 numbered and 17 unnumbered displays, and 174 additional steps. Lean 4.24.0 replays 4,449 distinct declarations in 392 modules and checks 1,632 theorem names. Both versions share pagination and equation numbers. See [§35](paper.en.md#sec-35) and [§36](paper.en.md#sec-36).
 
-本文讨论精确等式。具有有限聚点的无限样本条件不提供有限个含噪时间点的统计保证。自然语言与形式命题的对应由内部审校记录说明，尚未经独立同行评议。
+第 32–34 节给出确定性误差条件，未对实际有限噪声数据指定统计模型。自然语言与形式命题的对应由内部审校记录说明，尚未经独立同行评议。
 
-The results concern exact equalities. Accumulation of infinitely many samples gives no statistical guarantee for finitely many noisy times. The prose-to-proof review is internal and the paper awaits independent peer review.
+Sections 32–34 give deterministic tolerance criteria. A statistical model for noisy finite data is outside their scope. Prose and formal statements have been compared internally. The preprint awaits independent peer review.
 
 ## 原稿与复现 · Sources and reproduction
 

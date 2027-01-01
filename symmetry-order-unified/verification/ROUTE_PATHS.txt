@@ -1,0 +1,422 @@
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.expansion
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.expansion -> Unified.Phases.expand -> Unified.BoundedChain.finite_modes -> Unified.BoundedChain.no_chain -> Unified.BoundedChain.reflection
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.reaches
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.reaches -> Unified.Phases.impossible
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.transfer
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.circle_of -> Unified.TimeContinuation.via_criterion -> Unified.SpectralChart.select
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.circle_of -> Unified.TimeContinuation.via_criterion -> Unified.DeterminantGerm.algebraic
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.circle_of -> Unified.TimeContinuation.via_criterion -> Unified.TimeContinuation.continue_spectrum
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_relations
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_relations -> Unified.Monodromy.period_relation
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.ProductParameter.enter -> Unified.BranchModel.log_chart
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.analytic_value -> Unified.Monodromy.Region.frame -> Unified.Monodromy.lift_convex
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit -> Unified.Monodromy.covered_unit -> Unified.Monodromy.first_return
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit -> Unified.Monodromy.covered_unit -> Unified.Monodromy.root_after_power -> Unified.Monodromy.Repeats.holomorphic
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit -> Unified.Monodromy.covered_unit -> Unified.Monodromy.root_after_power -> Unified.Monodromy.algebraic_pole
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit -> Unified.Monodromy.covered_unit -> Unified.Monodromy.unit_after_power -> Unified.Monodromy.order_zero
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.infinite_center
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.Monodromy.simultaneous_products -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.sphere
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.IntegralSpace.separate -> Unified.IntegralSpace.log_difference -> Unified.IntegralSpace.integral_span
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.IntegralSpace.separate -> Unified.IntegralSpace.log_difference -> Unified.IntegralSpace.twice
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.IntegralSpace.separate -> Unified.IntegralSpace.log_difference
+Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity -> Unified.Monodromy.rigidity -> Unified.Monodromy.positive_arc -> Unified.Monodromy.positive_points -> Unified.IntegralSpace.separate -> Unified.Monodromy.strict_pairing
+Unified.Paper.T29 -> Unified.EntropyOrbit.family
+Unified.Paper.T29 -> Unified.EntropyOrbit.family -> Unified.EntropyOrbit.rigidity -> Unified.EntropyOrbit.uncountable
+Unified.Paper.T30 -> Unified.Monodromy.unique_path
+Unified.Paper.T30 -> Unified.Monodromy.FollowsLog.germs
+Unified.Paper.T30 -> Unified.Monodromy.unique_path -> Unified.Monodromy.FollowsLog.unique
+Unified.Paper.T30 -> Unified.Monodromy.unique_path -> Unified.Monodromy.path_lift
+Unified.Paper.T30 -> Unified.Monodromy.FollowsLog.germs -> Unified.Monodromy.Good.disk -> Unified.BranchModel.neighborhood
+Unified.Paper.T31 -> Unified.Monodromy.period_relation
+Unified.Paper.T31 -> Unified.Monodromy.on_chain
+Unified.Paper.T31 -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant -> Unified.Monodromy.value_constant -> Unified.Monodromy.finite_center -> Unified.Monodromy.puncture_limit -> Unified.Monodromy.covered_unit -> Unified.Monodromy.unit_after_power -> Unified.Monodromy.order_zero
+Unified.Paper.T31 -> Unified.Monodromy.on_chain -> Unified.Monodromy.finite_choices -> Unified.Monodromy.branchPoly_constant
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.constant_product
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.constant_product -> Unified.ProductParameter.obstruction
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.constant_product -> Unified.ProductParameter.obstruction -> Unified.LogPeriods.loop
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.constant_product -> Unified.ProductParameter.obstruction -> Unified.LogPeriods.loop -> Unified.LogPeriods.finite_heights
+Unified.Paper.T32 -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.fisher
+Unified.Phases.loop_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.expansion
+Unified.Phases.loop_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.reaches
+Unified.Phases.loop_rigidity -> Unified.ProductParameter.rigidity
+Unified.Phases.loop_rigidity -> Unified.ProductParameter.rigidity -> Unified.ProductParameter.constant_product -> Unified.ProductParameter.obstruction -> Unified.LogPeriods.loop
+Unified.Phases.loop_rigidity -> Unified.Phases.from_criterion -> Unified.Phases.phase_moments -> Unified.Phases.moments_of_circles -> Unified.Phases.circle_of -> Unified.TimeContinuation.via_criterion
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.TimeContinuation.via_criterion -> Unified.SpectralChart.select
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.Germs.positive_rigidity -> Unified.Germs.real_fisher
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.LogRows.eliminate
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive -> Unified.Directions.basis_vanish -> Unified.Directions.vanishes -> Unified.Directions.commutes
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive -> Unified.Directions.basis_vanish -> Unified.Directions.vanishes -> Unified.LogObstruction.no_primitive
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive -> Unified.Directions.basis_vanish -> Unified.Directions.vanishes -> Unified.LogObstruction.no_primitive -> Unified.LogObstruction.normalized -> Unified.BranchNorm.descent
+Unified.Paper.T33 -> Unified.EntropyOrbit.uncountable -> Unified.TimeContinuation.natural_entropy -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive -> Unified.Directions.basis_vanish -> Unified.Directions.vanishes -> Unified.LogObstruction.no_primitive -> Unified.LogObstruction.normalized -> Unified.AtInfinity.rat_log
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separated_branches -> Unified.Splitting.inverse_chart -> Unified.Splitting.remove_pole
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separator -> Unified.Splitting.Frame.blocks
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separator -> Unified.Splitting.Frame.blocks -> Unified.Splitting.Frame.commutes
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separator -> Unified.Splitting.maximal
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separator -> Unified.Splitting.maximal -> Unified.Splitting.normalize -> Unified.Splitting.even_order
+Unified.Paper.T34 -> Unified.Splitting.local_spectrum -> Unified.Splitting.analytic_splitting -> Unified.Splitting.split_samples -> Unified.Splitting.separated_branches -> Unified.Splitting.inverse_chart -> Unified.SpectralChart.chart_inverse
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating
+Unified.Paper.T35 -> Unified.EntropyOrbit.finite_on_compact
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.Splitting.analytic_splitting
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.Splitting.fixed_zeros
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.Splitting.fixed_zeros -> Unified.Splitting.log_coefficients -> Unified.Splitting.log_obstruction
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.Splitting.fixed_zeros -> Unified.Splitting.log_term
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.SpectralChart.nonnegative_rigidity -> Unified.Germs.rigidity
+Unified.Paper.T35 -> Unified.EntropyOrbit.accumulating -> Unified.EntropyOrbit.accumulating_natural -> Unified.SpectralChart.nonnegative_rigidity -> Unified.Germs.rigidity -> Unified.AlgebraicModes.fisher -> Unified.AlgebraicModes.in_cover -> Unified.LogRows.fisher -> Unified.LogRows.annihilate -> Unified.Directions.primitive -> Unified.Directions.basis_vanish -> Unified.Directions.vanishes -> Unified.LogObstruction.no_primitive
+Unified.Paper.T36 -> Unified.Paper.T18
+Unified.Paper.T36 -> Unified.Orbit.periodic
+Unified.Paper.T37 -> Unified.Monodromy.returns_iff
+Unified.Paper.T37 -> Unified.Monodromy.constant_iff
+Unified.Paper.T37 -> Unified.Monodromy.constant_iff -> Unified.Monodromy.annihilates_of_constant
+Unified.Paper.T37 -> Unified.Monodromy.constant_iff -> Unified.Monodromy.local_product
+Unified.Paper.T37 -> Unified.Monodromy.spaces_exact
+Unified.Paper.T37 -> Unified.IntegralSpace.finite_basis
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.Monodromy.endpoint_perp
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.Monodromy.endpoint_perp -> Unified.Monodromy.Chain.relation
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.Monodromy.chain_of_joined
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.IntegralSpace.separate -> Unified.IntegralSpace.log_difference
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.Monodromy.on_chain
+Unified.Paper.T38 -> Unified.Monodromy.positive_connected -> Unified.Monodromy.endpoint_perp -> Unified.Monodromy.period_relation
+Unified.Paper.T28_source -> Unified.Paper.T28
+Unified.Paper.T28_source -> Unified.Paper.full_trace_iff
+Unified.Paper.T28_source -> Unified.Paper.full_trace_iff -> Unified.Paper.drift_trace
+Unified.Paper.T28_source -> Unified.Paper.full_trace_iff -> Unified.Paper.drift_trace -> Unified.hermitian_pair_real
+Unified.Paper.T28_source -> Unified.Paper.full_trace_iff -> Unified.Paper.drift_trace -> Unified.Paper.velocity_hermitian
+Unified.Paper.T28_source -> SymmetryOrderLaw.twirl_sum
+Unified.Paper.T28_source -> Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity
+Unified.Paper.T28_compact -> Unified.Paper.T28
+Unified.Paper.T28_compact -> Unified.Paper.full_trace_iff
+Unified.Paper.T28_compact -> Unified.Paper.full_trace_iff -> Unified.Paper.drift_trace -> Unified.Paper.velocity_hermitian
+Unified.Paper.T28_compact -> Unified.compact_average
+Unified.Paper.T28_compact -> Unified.WeakAverage.matching
+Unified.Paper.T28_compact -> Unified.supported_of_moments
+Unified.Paper.T28_compact -> Unified.relative_uniform
+Unified.Paper.T28_compact -> Unified.relative_finite
+Unified.Paper.T28_compact -> SymmetryOrderLaw.twirl_sum
+Unified.Paper.T28_compact -> Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity
+Unified.Paper.T39 -> Unified.Window.closed_interval
+Unified.Paper.T39 -> Unified.Window.Solves.constant
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Window.Solves.unique
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Window.Solves.unique -> Unified.Window.Solves.extend -> Unified.Window.Solves.agree -> Unified.Window.Solves.pair
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished -> Unified.Splitting.log_coefficients
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T39 -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28 -> Unified.Phases.monodromy_rigidity
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Window.Solves.unique -> Unified.Window.Solves.extend
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Window.Solves.unique -> Unified.Window.Solves.extend -> Unified.Window.Solves.agree
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.hermitian_global
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.trace_global
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.fit_iff
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.pattern
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.propagates
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Splitting.analytic_splitting
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished -> Unified.Splitting.log_term
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level -> Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished -> Unified.Splitting.log_coefficients -> Unified.Splitting.log_obstruction
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit
+Unified.Paper.T39_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T39_bounded -> Unified.Window.Solves.bounded
+Unified.Paper.T39_bounded -> Unified.Window.Solves.bounded -> Unified.Contact.bounded_samples
+Unified.Paper.T39_bounded -> Unified.Window.Solves.bounded -> Unified.Window.Solves.from_samples
+Unified.Paper.T39_bounded -> Unified.Window.Solves.bounded -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Contact.level
+Unified.Paper.T39_bounded -> Unified.Window.Solves.bounded -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T40 -> Unified.Contact.profile
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank -> Unified.Contact.analytic_of_rank
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank -> Unified.Contact.rank_near
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank -> Unified.Contact.analytic_of_rank -> Unified.Contact.rank_slots -> Unified.Contact.active_count
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank -> Unified.Contact.rank_near -> Unified.Contact.pattern
+Unified.Paper.T40 -> Unified.Contact.profile_iff_rank -> Unified.Contact.rank_near -> Unified.Contact.pattern -> Unified.Contact.vanished
+Unified.Paper.T40 -> Unified.Contact.profile -> Unified.Contact.propagates
+Unified.Paper.T40_local -> Unified.Contact.analytic_iff_rank
+Unified.Paper.T40_local -> Unified.Contact.analytic_iff_rank -> Unified.Contact.analytic_of_rank -> Unified.Contact.fixed_slots
+Unified.Paper.T40_local -> Unified.Contact.analytic_iff_rank -> Unified.Contact.analytic_of_rank -> Unified.Contact.rank_slots
+Unified.Paper.T40_local -> Unified.Contact.analytic_iff_rank -> Unified.Contact.rank_near -> Unified.Contact.pattern -> Unified.Contact.vanished
+Unified.Paper.T41 -> Unified.Contact.rigid_iff
+Unified.Paper.T41 -> Unified.Contact.accumulation_iff
+Unified.Paper.T41 -> Unified.Contact.finite_hits
+Unified.Paper.T41 -> Unified.Contact.finite_hits -> Unified.Contact.locally_finite
+Unified.Paper.T41 -> Unified.Contact.accumulation_iff -> Unified.Contact.at_limit
+Unified.Paper.T41 -> Unified.Contact.accumulation_iff -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T42 -> Unified.Window.Solves.drift
+Unified.Paper.T42 -> Unified.Window.Solves.drift -> Unified.Contact.drift_limit
+Unified.Paper.T42 -> Unified.Window.Solves.drift -> Unified.Contact.drift_limit -> Unified.Contact.constant_moments
+Unified.Paper.T42 -> Unified.Window.Solves.drift -> Unified.Contact.drift_limit -> Unified.Contact.rigid_of_spectrum
+Unified.Paper.T43 -> Unified.Window.differential_iff
+Unified.Paper.T43 -> Unified.Window.differential_iff -> Unified.Window.zero_interior
+Unified.Paper.T43 -> Unified.Window.differential_iff -> Unified.Window.hermitian_deriv
+Unified.Paper.T43_linear -> Unified.Window.equivalences
+Unified.Paper.T43_linear -> Unified.Window.equivalences -> Unified.Window.extended
+Unified.Paper.T43_linear -> Unified.Window.equivalences -> Unified.Window.quiet_extension
+Unified.Paper.T43_linear -> Unified.Window.equivalences -> Unified.Window.extended -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit
+Unified.Paper.T44 -> Unified.Window.bits_samples
+Unified.Paper.T44 -> Unified.Window.bits_samples -> Unified.Window.matching_bits
+Unified.Paper.T44 -> Unified.Window.bits_samples -> Unified.Window.Solves.from_samples
+Unified.Paper.T44 -> Unified.Window.bits_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit
+Unified.Paper.T45 -> Unified.Relations.hermitian
+Unified.Paper.T45 -> Unified.Relations.hermitian -> Unified.Relations.sufficient
+Unified.Paper.T45 -> Unified.Relations.hermitian -> Unified.Relations.sufficient -> Unified.Relations.extend_independent
+Unified.Paper.T45 -> Unified.Relations.hermitian -> Unified.Relations.forced -> Unified.Relations.necessary
+Unified.Paper.T46 -> Unified.Relations.sharp
+Unified.Paper.T46 -> Unified.Relations.sharp -> Unified.Relations.moment_independent
+Unified.Paper.T46 -> Unified.Relations.sharp -> Unified.Relations.impossible
+Unified.Paper.T46 -> Unified.Relations.sharp -> Unified.Relations.automatic
+Unified.Paper.T46 -> Unified.Relations.sharp -> Unified.Relations.cube_image -> Unified.Relations.cube
+Unified.Paper.T46 -> Unified.Relations.sharp -> Unified.Relations.impossible -> Unified.Relations.flat
+Unified.Paper.T47 -> Unified.Realization.criterion
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.local_model
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.local_model -> Unified.Realization.local_system
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.local_model -> Unified.Realization.local_system -> Unified.Realization.factor
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.local_model -> Unified.Realization.local_system -> Unified.Realization.good_of_average
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.local_model -> Unified.Realization.local_system -> Unified.Realization.averaged -> Unified.Realization.window_derivative
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.glue -> Unified.Realization.one_patch -> Unified.Realization.at_boundary
+Unified.Paper.T47 -> Unified.Realization.criterion -> Unified.Realization.finite_at
+Unified.Paper.T48 -> Unified.Realization.from_samples
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.criterion
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Realization.fields
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Realization.fields -> Unified.Realization.time_operator -> Unified.Realization.derivative
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Contact.level
+Unified.Paper.T48 -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Germs.rigidity
+Unified.Paper.T48_family -> Unified.Realization.equivalence
+Unified.Paper.T48_family -> Unified.Realization.equivalence -> Unified.Realization.from_samples
+Unified.Paper.T48_family -> Unified.Realization.equivalence -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Realization.fields
+Unified.Paper.T48_family -> Unified.Realization.equivalence -> Unified.Realization.from_samples -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Germs.rigidity
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near -> Unified.SpectralTest.local_split
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near -> Unified.SpectralTest.local_split -> Unified.SpectralTest.time_chart
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.Moments.all
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near -> Unified.SpectralTest.algebraic_list -> Unified.SpectralTest.newton_root
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near -> Unified.SpectralTest.algebraic_list -> Unified.SpectralTest.newton_root -> Unified.SpectralTest.algebraic_slots
+Unified.Paper.T49 -> Unified.SpectralTest.exact_trace -> Unified.SpectralTest.rigid_of_test -> Unified.SpectralTest.exact_test -> Unified.SpectralTest.fixed_near -> Unified.Contact.pattern -> Unified.Contact.vanished
+Unified.Paper.T50 -> Unified.Paper.T49
+Unified.Paper.T50 -> Unified.SpectralTest.one_parameter
+Unified.Paper.T50 -> Unified.SpectralTest.many_modes
+Unified.Paper.T50 -> Unified.SpectralTest.one_parameter -> Unified.ProductParameter.rigidity
+Unified.Paper.T50 -> Unified.SpectralTest.many_modes -> Unified.Germs.rigidity
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.entropy_decides
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.drift_decides
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.finite_counter
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.empty_counter
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.empty_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.empty_counter -> Unified.Sampling.phases_counter
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.empty_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.zero_jet
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.together_infinite -> Unified.Sampling.empty_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness -> Unified.Sampling.distinct
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.entropy_decides -> Unified.Contact.rigid_iff -> Unified.Contact.at_limit
+Unified.Paper.T51 -> Unified.Sampling.exact_bounded -> Unified.Sampling.drift_decides -> Unified.Contact.stationary_iff -> Unified.Contact.drift_limit
+Unified.Paper.T52 -> Unified.Sampling.finite_counter
+Unified.Paper.T52 -> Unified.Sampling.finite_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness
+Unified.Paper.T52 -> Unified.Sampling.finite_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness -> Unified.Sampling.equal_velocity
+Unified.Paper.T52 -> Unified.Sampling.finite_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness -> Unified.Sampling.definite
+Unified.Paper.T52 -> Unified.Sampling.finite_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness -> Unified.Sampling.distinct -> Unified.Sampling.necessary -> Unified.Sampling.purity
+Unified.Paper.T52 -> Unified.Sampling.finite_counter -> Unified.Sampling.phases_counter -> Unified.Sampling.witness -> Unified.Sampling.reference
+Unified.Paper.T52 -> Unified.Sampling.dimension_count
+Unified.Paper.T53 -> Unified.FiniteTests.known
+Unified.Paper.T53 -> Unified.FiniteTests.known -> Unified.FiniteTests.finite_selection
+Unified.Paper.T53 -> Unified.FiniteTests.known -> Unified.FiniteTests.finite_selection -> Unified.FiniteTests.select_drift
+Unified.Paper.T53 -> Unified.FiniteTests.known -> Unified.FiniteTests.finite_selection -> Unified.FiniteTests.select_spectrum
+Unified.Paper.T53 -> Unified.FiniteTests.known -> Unified.FiniteTests.finite_selection -> Unified.FiniteTests.select_drift -> Unified.FiniteTests.select_tests -> Unified.FiniteTests.compress
+Unified.Paper.T53 -> Unified.FiniteTests.known -> Unified.FiniteTests.finite_selection -> Unified.FiniteTests.select_drift -> Unified.FiniteTests.select_tests -> Unified.FiniteTests.compress -> Unified.FiniteTests.select
+Unified.Paper.T53 -> Unified.FiniteTests.prefix_bound
+Unified.Paper.T53 -> Unified.FiniteTests.prefix_bound -> Unified.FiniteTests.uniform -> Unified.FiniteTests.two_steps
+Unified.Paper.T53 -> Unified.FiniteTests.prefix_bound -> Unified.FiniteTests.schedule_inj
+Unified.Paper.T53 -> Unified.FiniteTests.prefix_bound -> Unified.FiniteTests.rescale
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound -> Unified.Incidence.reduction
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound -> Unified.Incidence.reduction -> Unified.Incidence.pullback
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound -> Unified.Incidence.reduction -> Unified.Incidence.change_inverse
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound -> Unified.Incidence.regular
+Unified.Paper.T54 -> Unified.Incidence.Isolated.dimension -> Unified.Incidence.isolated_bound -> Unified.Incidence.regular -> Unified.Incidence.flat_line
+Unified.Paper.T55 -> Unified.Incidence.succeeds_on
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.restricted_bound
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.bad_subset -> Unified.Incidence.affine_of_samples
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.bad_subset -> Unified.Incidence.affine_of_samples -> Unified.Incidence.detect_constant -> Unified.Incidence.scalar_representation
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.bad_subset -> Unified.Incidence.affine_of_samples -> Unified.Incidence.detect_constant -> Unified.Incidence.scalar_representation -> Unified.Incidence.recurrence
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.restricted_bound -> Unified.Incidence.substitute_isolated -> Unified.Incidence.isolated_incidence
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.restricted_bound -> Unified.Incidence.substitute_isolated -> Unified.Incidence.isolated_incidence -> Unified.Incidence.isolated_fit -> Unified.Incidence.sound
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.restricted_bound -> Unified.Incidence.substitute_isolated -> Unified.Incidence.isolated_incidence -> Unified.Incidence.isolated_fit -> Unified.Incidence.sound -> Unified.Incidence.moment_zero -> Unified.Incidence.finite_powers
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.restricted_bound -> Unified.Incidence.complete -> Unified.Incidence.residual_zero -> Unified.Incidence.residual_zero._simp_1_5 -> Unified.Incidence.log_zero
+Unified.Paper.T55 -> Unified.Incidence.uniform_generic -> Unified.Incidence.uniform_dimension -> Unified.Incidence.reduced_dimension
+Unified.Paper.T55_refined -> Unified.Incidence.succeeds_on
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_dimension
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_dimension -> Unified.Incidence.gauge_onto
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.in_slice
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.in_slice -> Unified.Incidence.represent
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.in_slice -> Unified.Incidence.set_row
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.in_slice -> Unified.Incidence.rotate_diag
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.in_slice -> Unified.Incidence.reduced_solution
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.limit_parameters -> Unified.Incidence.restricted_bound
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.slice_cover -> Unified.Incidence.affine_of_samples -> Unified.Incidence.detect_constant
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.scalar_bound -> Unified.Incidence.Isolated.dimension
+Unified.Paper.T55_refined -> Unified.Incidence.slice_generic -> Unified.Incidence.slice_bound -> Unified.Incidence.limit_parameters -> Unified.Incidence.restricted_bound -> Unified.Incidence.substitute_isolated -> Unified.Incidence.isolated_incidence -> Unified.Incidence.isolated_fit -> Unified.Incidence.time_isolated -> Unified.Contact.finite_hits
+Unified.Paper.T56 -> Unified.Incidence.fixed_window
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic -> Unified.Incidence.fixed_dimension
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic -> Unified.Incidence.fixed_dimension -> Unified.Incidence.fixed_subset -> Unified.Incidence.affine_from_anchor
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic -> Unified.Incidence.fixed_dimension -> Unified.Incidence.family_bound
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic -> Unified.Incidence.fixed_dimension -> Unified.Incidence.restricted_bound
+Unified.Paper.T56 -> Unified.Incidence.fixed_generic -> Unified.Incidence.fixed_dimension -> Unified.Incidence.restricted_bound -> Unified.Incidence.substitute_isolated -> Unified.Incidence.isolated_incidence -> Unified.Incidence.isolated_fit -> Unified.Incidence.time_isolated -> Unified.Contact.finite_hits
+Unified.Paper.T57 -> Unified.Lower.lower
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.invisible
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.invisible -> Unified.Lower.amplitude_zero
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.invisible -> Unified.Lower.amplitude_zero -> Unified.Lower.unique_gap
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.orbit_ode
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.not_rigid
+Unified.Paper.T57 -> Unified.Lower.lower -> Unified.Lower.all_fail -> Unified.Lower.counter -> Unified.Lower.not_rigid -> Unified.Lower.excess
+Unified.Paper.T58 -> Unified.Lower.joint_fail
+Unified.Paper.T58 -> Unified.Lower.joint_fail -> Unified.Lower.counter
+Unified.Paper.T58 -> Unified.Lower.joint_fail -> Unified.Lower.counter -> Unified.Lower.drift_sample
+Unified.Paper.T58 -> Unified.Lower.joint_fail -> Unified.Lower.counter -> Unified.Lower.reference_rigid
+Unified.Paper.T58 -> Unified.Lower.joint_fail -> Unified.Lower.counter -> Unified.Lower.not_rigid -> Unified.Lower.excess
+Unified.Paper.T59 -> Unified.Incidence.bracket
+Unified.Paper.T59 -> Unified.Incidence.bracket -> Unified.Incidence.adequate
+Unified.Paper.T59 -> Unified.Incidence.bracket -> Unified.Incidence.adequate -> Unified.Incidence.fixed_generic
+Unified.Paper.T59 -> Unified.Incidence.bracket -> Unified.Incidence.necessary
+Unified.Paper.T59 -> Unified.Incidence.bracket -> Unified.Incidence.necessary -> Unified.Lower.lower
+Unified.Paper.T60 -> Unified.Incidence.select_in
+Unified.Paper.T60 -> Unified.Incidence.sparse
+Unified.Paper.T60 -> Unified.Incidence.sparse -> Unified.Incidence.escape
+Unified.Paper.T60 -> Unified.Incidence.select_in -> Unified.Incidence.bad_transfer
+Unified.Paper.T60 -> Unified.Incidence.select_in -> Unified.Incidence.box
+Unified.Paper.T60 -> Unified.Incidence.select_in -> Unified.Incidence.box -> Unified.Incidence.uniform_generic
+Unified.Paper.T60 -> Unified.Sampling.exact_bounded
+Unified.Window.analytic_only -> Unified.Chart.analytic_paths
+Unified.Window.analytic_only -> Unified.Window.equivalences
+Unified.ShortExamples.finite_lifetime -> Unified.ShortExamples.legal
+Unified.ShortExamples.strict -> Unified.ShortExamples.returns
+Unified.ShortExamples.strict -> Unified.ShortExamples.diverges
+Unified.ShortExamples.strict -> Unified.ShortExamples.loop_rigid
+Unified.ShortExamples.strict -> Unified.ShortExamples.loop_small
+Unified.Paper.T61 -> Unified.Tolerance.exact_window
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Tolerance.exact_hits
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log -> Unified.Tolerance.minimum_power
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log -> Unified.Tolerance.no_near_log
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Contact.at_limit
+Unified.Paper.T61 -> Unified.Tolerance.exact_window -> Unified.Tolerance.exact_orbit -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T61_sequence -> Unified.Tolerance.sequence_iff
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.sufficient
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.sufficient -> Unified.Tolerance.hidden_window
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.small_clock
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.small_clock -> Unified.Tolerance.minorant -> Unified.Tolerance.power_cover
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.small_clock -> Unified.Tolerance.minorant
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.attenuated_orbit
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.attenuated_orbit -> Unified.Tolerance.gain_control
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.attenuated_orbit -> Unified.Tolerance.gain_control -> Unified.Tolerance.small_reading -> Unified.Tolerance.proxy
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.necessary -> Unified.Tolerance.counter -> Unified.Tolerance.attenuated_orbit -> Unified.Sampling.distinct
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.sufficient -> Unified.Tolerance.hidden_window -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log
+Unified.Paper.T62 -> Unified.Tolerance.criterion_on -> Unified.Tolerance.sufficient -> Unified.Tolerance.hidden_window -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Realization.fields
+Unified.Paper.T63 -> Unified.Nearby.comparison
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.distance_formula
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.distance_formula -> Unified.Nearby.cross_entry
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.discrepancy -> Unified.Nearby.weight_row
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.discrepancy -> Unified.Nearby.weight_column
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.square_root_average
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.scalar
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.scalar -> Unified.Nearby.scalar_ordered -> Unified.Nearby.log_small
+Unified.Paper.T63 -> Unified.Nearby.comparison -> Unified.Nearby.scalar -> Unified.Nearby.scalar_ordered -> Unified.Nearby.log_ratio
+Unified.Paper.T64 -> Unified.Nearby.observed_window
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized -> Unified.Nearby.negative
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized -> Unified.Nearby.power_gap
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized -> Unified.Nearby.affine
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized -> Unified.Nearby.affine -> Unified.Nearby.linear_value
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.transfer -> Unified.Nearby.comparison
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Nearby.enlarged
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Nearby.near_hits -> Unified.Tolerance.exact_hits
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Contact.at_limit
+Unified.Paper.T64 -> Unified.Nearby.observed_window -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Nearby.near_hits
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Nearby.near_hits -> Unified.Nearby.transfer
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Nearby.near_hits -> Unified.Nearby.transfer -> Unified.Nearby.comparison
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Nearby.near_hits -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Realization.Model.rigid
+Unified.Paper.T64_hidden -> Unified.Nearby.model_window -> Unified.Realization.Model.rigid -> Unified.Realization.rigidity -> Unified.Germs.rigidity
+Unified.Paper.T64_profile -> Unified.Paper.T40
+Unified.Paper.T64_profile -> Unified.Nearby.near_hits
+Unified.Paper.T64_profile -> Unified.Nearby.near_hits -> Unified.Nearby.realized
+Unified.Paper.T64_profile -> Unified.Nearby.near_hits -> Unified.Nearby.transfer
+Unified.Paper.T64_profile -> Unified.Nearby.near_hits -> Unified.Tolerance.exact_hits -> Unified.Tolerance.flat_sum -> Unified.Tolerance.flat_log
+Unified.Paper.T65 -> Unified.Nearby.sharp
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.model_window
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Nearby.obstruction
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Nearby.obstruction -> Unified.Nearby.choose_witness
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control -> Unified.Nearby.amplitude_cost
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Nearby.obstruction -> Unified.Tolerance.small_clock
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.model_window -> Unified.Nearby.near_hits -> Unified.Nearby.realized -> Unified.Nearby.negative
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.model_window -> Unified.Nearby.near_hits -> Unified.Nearby.transfer -> Unified.Nearby.comparison
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.model_window -> Unified.Realization.Model.rigid
+Unified.Paper.T65 -> Unified.Nearby.sharp -> Unified.Nearby.required -> Unified.Window.extended -> Unified.Window.Solves.constant -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Nearby.choose_witness
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control -> Unified.Nearby.amplitude_cost -> Unified.Nearby.pack_difference
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Tolerance.small_clock -> Unified.Tolerance.minorant -> Unified.Tolerance.chord_time
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control -> Unified.Tolerance.gain_control
+Unified.Paper.T65_pair -> Unified.Nearby.obstruction -> Unified.Nearby.pair_control -> Unified.Sampling.distinct
+Unified.Paper.T66 -> Unified.Paper.T65
+Unified.Paper.T66 -> Unified.Nearby.polynomial_test
+Unified.Paper.T66 -> Unified.Nearby.analytic_test
+Unified.Paper.T66 -> Unified.Nearby.analytic_test -> Unified.Nearby.dominated
+Unified.Paper.T66 -> Unified.Nearby.polynomial_test -> Unified.Nearby.poly_bound
+Unified.Paper.T66 -> Unified.Nearby.polynomial_test -> Unified.Tolerance.power_cover
+Unified.Paper.T67 -> Unified.Paper.T65
+Unified.Paper.T67 -> Unified.Nearby.analytic_zeros
+Unified.Paper.T67 -> Unified.Nearby.analytic_zeros -> Unified.Tolerance.analytic_tolerance
+Unified.Paper.T67_positive -> Unified.Paper.T65
+Unified.Paper.T67_positive -> Unified.Nearby.positive_choice
+Unified.Paper.T67_positive -> Unified.Nearby.positive_choice -> Unified.Nearby.rapid_small
+Unified.Paper.T67_power -> Unified.Paper.T65
+Unified.Paper.T67_power -> Unified.Nearby.power_fails
+Unified.Paper.T67_power -> Unified.Nearby.power_fails -> Unified.Nearby.dominated
+Unified.Contact.profile -> Unified.Contact.propagates
+Unified.Contact.profile -> Unified.Contact.open_profile
+Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.hermitian_global
+Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.trace_global
+Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished
+Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Contact.neighborhood -> Unified.Contact.analytic_sum -> Unified.Contact.vanished -> Unified.Splitting.log_coefficients -> Unified.Splitting.log_obstruction
+Unified.Contact.profile -> Unified.Contact.open_profile -> Unified.Splitting.analytic_splitting
+Unified.Window.compact_samples -> Unified.Window.bits_samples
+Unified.Window.compact_samples -> Unified.Window.bits_samples -> Unified.Window.matching_bits
+Unified.Window.compact_samples -> Unified.compact_average
+Unified.Window.compact_samples -> Unified.WeakAverage.matching
+Unified.Window.compact_samples -> Unified.Window.bits_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit
+Unified.Window.compact_samples -> Unified.Window.bits_samples -> Unified.Window.Solves.from_samples -> Unified.Contact.at_limit -> Unified.Paper.T28

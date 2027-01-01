@@ -248,6 +248,157 @@ module Unified.OrbitLevelSets   declarations 3
 module Unified.PaperSamples   declarations 3
 module Unified.PositiveReturn   declarations 4
 module Unified.PaperPeriods   declarations 2
+module Unified.EntropyContact   declarations 5
+module Unified.AccumulationSets   declarations 5
+module Unified.AnalyticStates   declarations 8
+module Unified.ReadingPropagation   declarations 4
+module Unified.PartialOrbit   declarations 9
+module Unified.DriftSamples   declarations 6
+module Unified.WindowFlow   declarations 20
+module Unified.WindowSamples   declarations 8
+module Unified.WindowEquivalence   declarations 11
+module Unified.WindowTotals   declarations 4
+module Unified.RankContact   declarations 4
+module Unified.RankProfile   declarations 3
+module Unified.LinearConsistency   declarations 4
+module Unified.FinitePowers   declarations 3
+module Unified.LogEquation   declarations 10
+module Unified.ReadingEquation   declarations 23
+module Unified.AnalyticResidual   declarations 4
+module Unified.DirectionalZeros   declarations 8
+module Unified.RegularGraph   declarations 7
+module Unified.FiberChart   declarations 13
+module Unified.DimensionDrop   declarations 1
+module Unified.IsolatedDimension   declarations 5
+module Unified.SamplingParameters   declarations 17
+module Unified.IsolatedSamples   declarations 7
+module Unified.ExceptionalTimes   declarations 10
+module Unified.HermitianSpace   declarations 16
+module Unified.IntervalGenerator   declarations 8
+module Unified.IntervalDifferential   declarations 3
+module Unified.PaperWindow   declarations 10
+module Unified.ShortRelations   declarations 4
+module Unified.TraceSpace   declarations 16
+module Unified.ScalarRecurrence   declarations 8
+module Unified.ScalarResponse   declarations 22
+module Unified.AffineCoordinates   declarations 51
+module Unified.FlatCurve   declarations 14
+module Unified.PolynomialTests   declarations 13
+module Unified.NoetherianTests   declarations 2
+module Unified.MatrixTests   declarations 12
+module Unified.MomentTests   declarations 10
+module Unified.FiniteCertificate   declarations 5
+module Unified.StepParameters   declarations 26
+module Unified.FixedDimension   declarations 9
+module Unified.DistinctGaps   declarations 10
+module Unified.WaveCoefficients   declarations 13
+module Unified.DiagonalFlow   declarations 12
+module Unified.PhaseConjugation   declarations 10
+module Unified.PositiveOffset   declarations 4
+module Unified.PositiveCube   declarations 3
+module Unified.AxisContrast   declarations 11
+module Unified.OffDiagonalSignal   declarations 10
+module Unified.Undersampling   declarations 7
+module Unified.SignalOrbit   declarations 17
+module Unified.SignalStates   declarations 6
+module Unified.TraceEmbedding   declarations 17
+module Unified.RelationOptimal   declarations 6
+module Unified.HiddenFlow   declarations 20
+module Unified.MovingIntegral   declarations 1
+module Unified.DerivativeSubspace   declarations 7
+module Unified.TranslateSpace   declarations 3
+module Unified.LocalSystem   declarations 9
+module Unified.BoundedPart   declarations 8
+module Unified.HiddenRigidity   declarations 4
+module Unified.LocalRealization   declarations 7
+module Unified.GlueModels   declarations 5
+module Unified.TranslateCriterion   declarations 6
+module Unified.RankRigidity   declarations 3
+module Unified.FiniteLifetime   declarations 18
+module Unified.QubitSphere   declarations 8
+module Unified.HarmonicRank   declarations 7
+module Unified.QubitLoop   declarations 16
+module Unified.HiddenExample   declarations 5
+module Unified.AlgebraicSlots   declarations 7
+module Unified.NewtonRoots   declarations 6
+module Unified.TimePatch   declarations 1
+module Unified.IntervalSplitting   declarations 3
+module Unified.PowerRegularity   declarations 8
+module Unified.MomentGerms   declarations 6
+module Unified.SpectralContact   declarations 4
+module Unified.TraceCriterion   declarations 6
+module Unified.ExactTrace   declarations 5
+module Unified.WindowExamples   declarations 5
+module Unified.PaperDynamics   declarations 7
+module Unified.TestPrefix   declarations 5
+module Unified.WindowCertificate   declarations 2
+module Unified.AnalyticFamily   declarations 4
+module Unified.ReducedModel   declarations 10
+module Unified.ScalarExceptions   declarations 11
+module Unified.AffineDetection   declarations 9
+module Unified.AnalyticSubfamily   declarations 4
+module Unified.GenericEntropy   declarations 7
+module Unified.UniformEntropy   declarations 6
+module Unified.FixedGenerator   declarations 19
+module Unified.KnownBound   declarations 5
+module Unified.PairedStates   declarations 15
+module Unified.PairedDynamics   declarations 11
+module Unified.PairedSpectrum   declarations 10
+module Unified.PairedPurity   declarations 3
+module Unified.ObservationBlock   declarations 18
+module Unified.HarmonicClock   declarations 11
+module Unified.HarmonicPolynomial   declarations 9
+module Unified.ObservationHits   declarations 8
+module Unified.ObservationFailure   declarations 4
+module Unified.FiniteSchedule   declarations 14
+module Unified.ExactSampling   declarations 9
+module Unified.ChangeBasis   declarations 7
+module Unified.SignalPurity   declarations 4
+module Unified.SamplingLowerBound   declarations 6
+module Unified.ScheduleBounds   declarations 7
+module Unified.SparseSchedule   declarations 4
+module Unified.PaperSampling   declarations 8
+module Unified.PaperBounds   declarations 6
+module Unified.UnitaryCoordinates   declarations 9
+module Unified.RowPhases   declarations 3
+module Unified.CoordinateSlice   declarations 22
+module Unified.SliceCodimension   declarations 18
+module Unified.SliceRepresentative   declarations 7
+module Unified.SliceWitness   declarations 6
+module Unified.SliceBound   declarations 6
+module Unified.PaperSlice   declarations 2
+module Unified.NearLog   declarations 2
+module Unified.FlatLog   declarations 9
+shared Unified.Contact.natural.eq_1   same statement and proof
+module Unified.FlatSamples   declarations 6
+module Unified.ExactContact   declarations 4
+module Unified.PositiveReading   declarations 3
+module Unified.ToleranceCover   declarations 2
+module Unified.ChordMinorant   declarations 14
+module Unified.SmallClock   declarations 4
+module Unified.AmplitudeLine   declarations 11
+module Unified.ToleranceWitness   declarations 3
+module Unified.ToleranceCriterion   declarations 7
+module Unified.ToleranceSequence   declarations 3
+module Unified.EntropyModulus   declarations 4
+module Unified.MatrixDistance   declarations 9
+module Unified.SpectralDistance   declarations 6
+module Unified.OverlapAverage   declarations 4
+module Unified.StateModulus   declarations 6
+module Unified.SmallBudgets   declarations 4
+module Unified.ApproximateStates   declarations 7
+module Unified.NegativeCost   declarations 2
+module Unified.NearbyReadings   declarations 4
+module Unified.ReferenceDistance   declarations 5
+module Unified.JointBudget   declarations 7
+module Unified.JointObstruction   declarations 5
+module Unified.JointCriterion   declarations 3
+module Unified.AnalyticTolerance   declarations 4
+module Unified.RapidTolerance   declarations 4
+module Unified.MinorantPolynomial   declarations 6
+module Unified.PolynomialTolerance   declarations 6
+module Unified.PaperTolerance   declarations 7
+module Unified.PaperNearby   declarations 6
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -1282,6 +1433,605 @@ checked Unified.Paper.drift_trace
 checked Unified.Paper.full_trace_iff
 checked Unified.Paper.T28_source
 checked Unified.Paper.T28_compact
+checked Unified.Contact.vanished
+checked Unified.Contact.pattern
+checked Unified.Contact.analytic_sum
+checked Unified.Contact.neighborhood
+checked Unified.Contact.bounded_samples
+checked Unified.Contact.accumulation_mono
+checked Unified.Contact.propagates
+checked Unified.Contact.locally_finite
+checked Unified.Contact.read_iff
+checked Unified.Contact.hermitian_global
+checked Unified.Contact.trace_global
+checked Unified.Contact.natural_analytic
+checked Unified.Contact.fit_iff
+checked Unified.Contact.open_profile
+checked Unified.Contact.profile
+checked Unified.Contact.level
+checked Unified.Contact.constant_of_rigid
+checked Unified.Contact.at_limit
+checked Unified.Contact.accumulation_iff
+checked Unified.Contact.rigid_iff
+checked Unified.Contact.finite_hits
+checked Unified.Contact.bounded_test
+checked Unified.Window.through_initial
+checked Unified.Window.through_follows
+checked Unified.Window.unique_at
+checked Unified.Window.Solves.restrict
+checked Unified.Window.Solves.segment
+checked Unified.Window.Solves.pair
+checked Unified.Window.Solves.agree
+checked Unified.Window.Solves.extend
+checked Unified.Window.Solves.unique
+checked Unified.Contact.rigid_of_spectrum
+checked Unified.Contact.stationary_at
+checked Unified.Contact.constant_moments
+checked Unified.Contact.drift_limit
+checked Unified.Contact.stationary_iff
+checked Unified.Window.interior_samples
+checked Unified.Window.interval_samples
+checked Unified.Window.Solves.of_global
+checked Unified.Window.independent
+checked Unified.Window.Solves.drift
+checked Unified.Window.Solves.from_samples
+checked Unified.Window.Solves.bounded
+checked Unified.Window.Solves.constant
+checked Unified.Window.iso_of_extension
+checked Unified.Window.closed_interval
+checked Unified.Window.quiet_extension
+checked Unified.Window.readings
+checked Unified.Window.extended
+checked Unified.Window.equivalences
+checked Unified.Window.source_samples
+checked Unified.Window.matching_bits
+checked Unified.Window.bits_samples
+checked Unified.Window.compact_samples
+checked Unified.Contact.active_count
+checked Unified.Contact.rank_slots
+checked Unified.Contact.rank_near
+checked Unified.Contact.fixed_slots
+checked Unified.Contact.analytic_of_rank
+checked Unified.Contact.analytic_iff_rank
+checked Unified.Contact.profile_iff_rank
+checked Unified.Sampling.modulus
+checked Unified.Sampling.semipositive
+checked Unified.Sampling.block_trace
+checked Unified.Sampling.coordinate
+checked Unified.Sampling.scale_pos
+checked Unified.Sampling.positive
+checked Unified.Sampling.valid
+checked Unified.Sampling.affine
+checked Unified.Sampling.evolution
+checked Unified.Sampling.inv_phase
+checked Unified.Sampling.turn_left
+checked Unified.Sampling.turn_right
+checked Unified.Sampling.turn_side
+checked Unified.Sampling.transform
+checked Unified.Sampling.phases
+checked Unified.Sampling.side_square
+checked Unified.Sampling.purity
+checked Unified.Sampling.necessary
+checked Unified.Sampling.forget
+checked Unified.Sampling.at_zero
+checked Unified.Sampling.derivative
+checked Unified.Sampling.exact_zero
+checked Unified.Sampling.dynamics
+checked Unified.Sampling.bounds
+checked Unified.Sampling.definite
+checked Unified.Sampling.ratio
+checked Unified.Sampling.reference
+checked Unified.Sampling.equal_velocity
+checked Unified.Sampling.tangency
+checked Unified.Sampling.distinct
+checked Unified.Sampling.witness
+checked Unified.Sampling.unit_norm
+checked Unified.Sampling.unit_deriv
+checked Unified.Sampling.clock_norm
+checked Unified.Sampling.clock_deriv
+checked Unified.Sampling.unit_infinite
+checked Unified.Sampling.normalizer_pos
+checked Unified.Sampling.observe_eq
+checked Unified.Sampling.observe_bound
+checked Unified.Sampling.polynomial_deriv
+checked Unified.Sampling.zero_jet
+checked Unified.Sampling.roots_test
+checked Unified.Sampling.degree_count
+checked Unified.Sampling.dimension_count
+checked Unified.Sampling.phases_counter
+checked Unified.Sampling.finite_counter
+checked Unified.Sampling.empty_counter
+checked Unified.Sampling.entropy_decides
+checked Unified.Sampling.drift_decides
+checked Unified.Sampling.of_witness
+checked Unified.Sampling.together_infinite
+checked Unified.Sampling.exact_bounded
+checked Unified.Sampling.failure_on_interval
+checked Unified.FiniteTests.linear
+checked Unified.FiniteTests.const
+checked Unified.FiniteTests.Poly.sub
+checked Unified.FiniteTests.Poly.mul
+checked Unified.FiniteTests.poly_sum
+checked Unified.FiniteTests.fixed
+checked Unified.FiniteTests.step
+checked Unified.FiniteTests.select
+checked Unified.FiniteTests.compress
+checked Unified.FiniteTests.Vector.entries
+checked Unified.FiniteTests.Vector.adjoint
+checked Unified.FiniteTests.Entries.mul
+checked Unified.FiniteTests.Entries.pow
+checked Unified.FiniteTests.Entries.trace
+checked Unified.FiniteTests.test_iff
+checked Unified.FiniteTests.select_tests
+checked Unified.FiniteTests.drift_iff
+checked Unified.FiniteTests.real_part
+checked Unified.FiniteTests.matches_iff
+checked Unified.FiniteTests.select_drift
+checked Unified.FiniteTests.select_spectrum
+checked Unified.FiniteTests.all_matches
+checked Unified.FiniteTests.matches_limit
+checked Unified.FiniteTests.finite_selection
+checked Unified.FiniteTests.known
+checked Unified.FiniteTests.poly_iterate
+checked Unified.FiniteTests.shifted
+checked Unified.FiniteTests.finite_parameters
+checked Unified.FiniteTests.polynomial_sample
+checked Unified.FiniteTests.two_steps
+checked Unified.FiniteTests.schedule_inj
+checked Unified.FiniteTests.schedule_range
+checked Unified.FiniteTests.schedule_grid
+checked Unified.FiniteTests.uniform
+checked Unified.FiniteTests.Certificate.mono
+checked Unified.FiniteTests.surjective_clock
+checked Unified.FiniteTests.rescale
+checked Unified.FiniteTests.prefix_bound
+checked Unified.FiniteTests.local_test
+checked Unified.FiniteTests.small_readings
+checked Unified.Window.short_points
+checked Unified.Window.prediction_only
+checked Unified.Window.analytic_only
+checked Unified.Incidence.jet
+checked Unified.Incidence.along_analytic
+checked Unified.Incidence.along_succ
+checked Unified.Incidence.flat_line
+checked Unified.Incidence.regular
+checked Unified.Incidence.dual
+checked Unified.Incidence.new_value
+checked Unified.Incidence.change_analytic
+checked Unified.Incidence.change_deriv
+checked Unified.Incidence.change_inverse
+checked Unified.Incidence.Isolated.mono
+checked Unified.Incidence.Isolated.line
+checked Unified.Incidence.pullback
+checked Unified.Incidence.reduction
+checked Unified.Incidence.analytic_image
+checked Unified.Incidence.isolated_bound
+checked Unified.Incidence.Isolated.dimension
+checked Unified.Incidence.interpolate
+checked Unified.Incidence.bounded_polynomial
+checked Unified.Incidence.finite_powers
+checked Unified.Incidence.both_zero
+checked Unified.Incidence.combine_zero
+checked Unified.Incidence.log_zero
+checked Unified.Incidence.both_analytic
+checked Unified.Incidence.combine_analytic
+checked Unified.Incidence.log_analytic
+checked Unified.Incidence.complex_zero
+checked Unified.Incidence.adjoint_zero
+checked Unified.Incidence.moment_zero
+checked Unified.Incidence.residual_zero
+checked Unified.Incidence.sound
+checked Unified.Incidence.complete
+checked Unified.Incidence.analytic_entry
+checked Unified.Incidence.analytic_adjoint
+checked Unified.Incidence.analytic_moment
+checked Unified.Incidence.analytic_residual
+checked Unified.Incidence.first
+checked Unified.Incidence.second
+checked Unified.Incidence.at_index
+checked Unified.Incidence.determined
+checked Unified.Incidence.ode
+checked Unified.Incidence.analytic_curve
+checked Unified.Incidence.analytic_equation
+checked Unified.Incidence.separated
+checked Unified.Incidence.time_isolated
+checked Unified.Incidence.isolated_fit
+checked Unified.Incidence.fits_iff
+checked Unified.Incidence.isolated_incidence
+checked Unified.Incidence.times_lip
+checked Unified.Incidence.to_model
+checked Unified.Incidence.projection
+checked Unified.Incidence.finite_model
+checked Unified.Incidence.model_dimension
+checked Unified.Incidence.exceptional_dimension
+checked Unified.Incidence.thin
+checked Unified.Incidence.generic
+checked Unified.Incidence.succeeds
+checked Unified.Incidence.succeeds_on
+checked Unified.Incidence.almost_every
+checked Unified.Incidence.in_open_sets
+checked Unified.Incidence.recurrence
+checked Unified.Incidence.intertwine
+checked Unified.Incidence.advance_analytic
+checked Unified.Incidence.scalar_analytic
+checked Unified.Incidence.scalar_solution
+checked Unified.Incidence.scalar_representation
+checked Unified.Incidence.test_scalar_eq
+checked Unified.Incidence.scalar_isolated
+checked Unified.Incidence.scalar_isolated_inc
+checked Unified.Incidence.scalar_bound
+checked Unified.Incidence.detect_constant
+checked Unified.Incidence.hermPart_eq
+checked Unified.Incidence.join_bijective
+checked Unified.Incidence.herm_dimension
+checked Unified.Incidence.trH_omega
+checked Unified.Incidence.tangent_dimension
+checked Unified.Incidence.centered
+checked Unified.Incidence.tangent_velocity
+checked Unified.Incidence.recover
+checked Unified.Incidence.recover_velocity
+checked Unified.Incidence.reduced_solution
+checked Unified.Incidence.include_analytic
+checked Unified.Incidence.reduced_dimension
+checked Unified.Incidence.substitute_isolated
+checked Unified.Incidence.restricted_bound
+checked Unified.Incidence.size_eq
+checked Unified.Incidence.size_pos
+checked Unified.Incidence.defect_zero
+checked Unified.Incidence.affine_of_samples
+checked Unified.Incidence.threshold_eq
+checked Unified.Incidence.bad_subset
+checked Unified.Incidence.uniform_dimension
+checked Unified.Incidence.null_dense
+checked Unified.Incidence.uniform_generic
+checked Unified.Incidence.isolated_time
+checked Unified.Incidence.family_bound
+checked Unified.Incidence.fixed_analytic
+checked Unified.Incidence.fault_analytic
+checked Unified.Incidence.from_anchor
+checked Unified.Incidence.affine_from_anchor
+checked Unified.Incidence.fixed_subset
+checked Unified.Incidence.fixed_dimension
+checked Unified.Incidence.fixed_generic
+checked Unified.Incidence.fixed_window
+checked Unified.Lower.separate
+checked Unified.Lower.unique_tone
+checked Unified.Lower.unique_gap
+checked Unified.Lower.nonzero_gap
+checked Unified.Lower.wave_deriv
+checked Unified.Lower.wave_zero
+checked Unified.Lower.wave_norm
+checked Unified.Lower.wave_add
+checked Unified.Lower.wave_neg
+checked Unified.Lower.injective_character
+checked Unified.Lower.coefficient
+checked Unified.Lower.spin_entry
+checked Unified.Lower.speed_entry
+checked Unified.Lower.spin_diag
+checked Unified.Lower.speed_diag
+checked Unified.Lower.speed_identity
+checked Unified.Lower.spin_hermitian
+checked Unified.Lower.spin_follows
+checked Unified.Lower.total_eq
+checked Unified.Lower.total_real
+checked Unified.Lower.amplitude_zero
+checked Unified.Lower.amplitude_bound
+checked Unified.Lower.invisible
+checked Unified.Lower.phase_right
+checked Unified.Lower.phase_left
+checked Unified.Lower.conjugate
+checked Unified.Lower.spin_one
+checked Unified.Lower.spin_trace
+checked Unified.Lower.spin_positive
+checked Unified.Lower.rigid_spin
+checked Unified.Lower.shifted_positive
+checked Unified.Lower.shifted_spin
+checked Unified.Lower.contrast_trace
+checked Unified.Lower.contrast_square
+checked Unified.Lower.contrast_shift
+checked Unified.Lower.speed_contrast
+checked Unified.Lower.orthogonal
+checked Unified.Lower.velocity
+checked Unified.Lower.reference_ode
+checked Unified.Lower.orbit_ode
+checked Unified.Lower.at_sample
+checked Unified.Lower.drift_sample
+checked Unified.Lower.weight_pos
+checked Unified.Lower.normalized
+checked Unified.Lower.safe
+checked Unified.Lower.reference_rigid
+checked Unified.Lower.base_orthogonal
+checked Unified.Lower.excess
+checked Unified.Lower.not_rigid
+checked Unified.Lower.counter
+checked Unified.Lower.all_fail
+checked Unified.Lower.joint_fail
+checked Unified.Lower.lower
+checked Unified.Incidence.prescribed
+checked Unified.Incidence.box
+checked Unified.Incidence.adequate
+checked Unified.Incidence.necessary
+checked Unified.Incidence.bracket
+checked Unified.Incidence.Preserves.read
+checked Unified.Incidence.dynamics_equiv
+checked Unified.Incidence.Preserves.reflect
+checked Unified.Incidence.indices
+checked Unified.Incidence.bad_transfer
+checked Unified.Incidence.select_in
+checked Unified.Incidence.escape
+checked Unified.Incidence.sparse
+checked Unified.Realization.start
+checked Unified.Realization.differential
+checked Unified.Realization.compose
+checked Unified.Realization.regular
+checked Unified.Realization.analytic
+checked Unified.Realization.translate
+checked Unified.Realization.derivative
+checked Unified.Realization.time_operator
+checked Unified.Realization.entries
+checked Unified.Realization.fields
+checked Unified.Realization.rigidity
+checked Unified.Realization.window_derivative
+checked Unified.Realization.averaged
+checked Unified.Realization.good_of_average
+checked Unified.Realization.factor
+checked Unified.Realization.reconstruct
+checked Unified.Realization.derive_system
+checked Unified.Realization.local_system
+checked Unified.Realization.Model.regular
+checked Unified.Realization.coordinates
+checked Unified.Realization.local_model
+checked Unified.Realization.Model.rigid
+checked Unified.Realization.dense_in
+checked Unified.Realization.at_boundary
+checked Unified.Realization.same_model
+checked Unified.Realization.one_patch
+checked Unified.Realization.glue
+checked Unified.Realization.finite_patch
+checked Unified.Realization.finite_at
+checked Unified.Realization.criterion
+checked Unified.Realization.of_solves
+checked Unified.Realization.from_samples
+checked Unified.Realization.equivalence
+checked Unified.Realization.finite_hits
+checked Unified.SpectralTest.time_chart
+checked Unified.SpectralTest.local_split
+checked Unified.SpectralTest.coefficient
+checked Unified.SpectralTest.above
+checked Unified.SpectralTest.algebraic_slots
+checked Unified.SpectralTest.newton
+checked Unified.SpectralTest.es_zero
+checked Unified.SpectralTest.newton_root
+checked Unified.SpectralTest.high
+checked Unified.SpectralTest.recurrence
+checked Unified.SpectralTest.Moments.elementary_at
+checked Unified.SpectralTest.Moments.all
+checked Unified.SpectralTest.constant_value
+checked Unified.SpectralTest.from_constant
+checked Unified.SpectralTest.slots_sum
+checked Unified.SpectralTest.algebraic_list
+checked Unified.SpectralTest.fixed_near
+checked Unified.SpectralTest.exact_test
+checked Unified.SpectralTest.test_of_iso
+checked Unified.SpectralTest.data
+checked Unified.SpectralTest.hit_of_reading
+checked Unified.SpectralTest.rigid_of_test
+checked Unified.SpectralTest.exact_trace
+checked Unified.SpectralTest.one_parameter
+checked Unified.SpectralTest.many_modes
+checked Unified.ShortExamples.normalized
+checked Unified.ShortExamples.legal
+checked Unified.ShortExamples.expansion
+checked Unified.ShortExamples.dynamics
+checked Unified.ShortExamples.finite_lifetime
+checked Unified.ShortExamples.level_finite
+checked Unified.ShortExamples.endpoints
+checked Unified.ShortExamples.Small.add
+checked Unified.ShortExamples.Small.local_rank
+checked Unified.ShortExamples.small_wave
+checked Unified.ShortExamples.hermitian
+checked Unified.ShortExamples.qubit_trace
+checked Unified.ShortExamples.idempotent
+checked Unified.ShortExamples.pure_state
+checked Unified.ShortExamples.pure_moment
+checked Unified.ShortExamples.sphere
+checked Unified.ShortExamples.loop_rigid
+checked Unified.ShortExamples.harmonic
+checked Unified.ShortExamples.loop_small
+checked Unified.ShortExamples.returns
+checked Unified.ShortExamples.diverges
+checked Unified.ShortExamples.strict
+checked Unified.Relations.necessary
+checked Unified.Relations.extend_independent
+checked Unified.Relations.sufficient
+checked Unified.Relations.on_graph
+checked Unified.Relations.forced
+checked Unified.Relations.general
+checked Unified.Relations.hermitian
+checked Unified.Relations.automatic
+checked Unified.Relations.under_linear
+checked Unified.Relations.positive_sum
+checked Unified.Relations.segment_positive
+checked Unified.Relations.cube
+checked Unified.Relations.clock_inj
+checked Unified.Relations.clock_mem
+checked Unified.Relations.curve_analytic
+checked Unified.Relations.flat
+checked Unified.Relations.regular
+checked Unified.Relations.impossible
+checked Unified.Relations.place_val
+checked Unified.Relations.place_trace
+checked Unified.Relations.place_injective
+checked Unified.Relations.cube_image
+checked Unified.Relations.moment_independent
+checked Unified.Relations.sharp
+checked Unified.Relations.sharp_general
+checked Unified.Window.zero_interior
+checked Unified.Window.hermitian_deriv
+checked Unified.Window.differential_iff
+checked Unified.Paper.T39
+checked Unified.Paper.T39_samples
+checked Unified.Paper.T39_bounded
+checked Unified.Paper.T40
+checked Unified.Paper.T40_local
+checked Unified.Paper.T41
+checked Unified.Paper.T42
+checked Unified.Paper.T43
+checked Unified.Paper.T43_linear
+checked Unified.Paper.T44
+checked Unified.Paper.T45
+checked Unified.Paper.T46
+checked Unified.Paper.T47
+checked Unified.Paper.T48
+checked Unified.Paper.T48_family
+checked Unified.Paper.T49
+checked Unified.Paper.T50
+checked Unified.Paper.T51
+checked Unified.Paper.T52
+checked Unified.Paper.T53
+checked Unified.Paper.T54
+checked Unified.Paper.T55
+checked Unified.Paper.T56
+checked Unified.Paper.T57
+checked Unified.Paper.T58
+checked Unified.Paper.T59
+checked Unified.Paper.T60
+checked Unified.Incidence.rotate_one
+checked Unified.Incidence.rotate_trace
+checked Unified.Incidence.rotate_valid
+checked Unified.Incidence.rotate_diag
+checked Unified.Incidence.choose_angle
+checked Unified.Incidence.diagonal_real
+checked Unified.Incidence.set_row
+checked Unified.Incidence.center_formula
+checked Unified.Incidence.embed_inj
+checked Unified.Incidence.center_embed
+checked Unified.Incidence.center_identity
+checked Unified.Incidence.gauge_val
+checked Unified.Incidence.skew_hermitian
+checked Unified.Incidence.skew_trace
+checked Unified.Incidence.extract_diagonal
+checked Unified.Incidence.value_at_one
+checked Unified.Incidence.gauge_onto
+checked Unified.Incidence.slice_dimension
+checked Unified.Incidence.represent
+checked Unified.Incidence.rotate_affine
+checked Unified.Incidence.rotate_generator
+checked Unified.Incidence.off_diag
+checked Unified.Incidence.row_real
+checked Unified.Incidence.fit_slice
+checked Unified.Incidence.in_slice
+checked Unified.Incidence.slice_cover
+checked Unified.Incidence.limit_parameters
+checked Unified.Incidence.slice_bound
+checked Unified.Incidence.slice_generic
+checked Unified.Paper.T55_refined
+checked Unified.Paper.T55_box
+checked Unified.Tolerance.minimum_power
+checked Unified.Tolerance.no_near_log
+checked Unified.Tolerance.flat_log
+checked Unified.Tolerance.SmallAt.accumulates
+checked Unified.Tolerance.close_natural
+checked Unified.Tolerance.flat_sum
+checked Unified.Tolerance.exact_hits
+checked Unified.Tolerance.exact_profile
+checked Unified.Tolerance.exact_orbit
+checked Unified.Tolerance.exact_window
+checked Unified.Tolerance.neighborhood_power
+checked Unified.Tolerance.power_cover
+checked Unified.Tolerance.chord_eval
+checked Unified.Tolerance.chord_zeros
+checked Unified.Tolerance.chord_norm
+checked Unified.Tolerance.chord_time
+checked Unified.Tolerance.chord_factor
+checked Unified.Tolerance.minorant
+checked Unified.Tolerance.small_clock
+checked Unified.Tolerance.proxy
+checked Unified.Tolerance.attenuate
+checked Unified.Tolerance.small_reading
+checked Unified.Tolerance.axis_bound
+checked Unified.Tolerance.amplitude_analytic
+checked Unified.Tolerance.gain_control
+checked Unified.Tolerance.reduce_phase
+checked Unified.Tolerance.phase_control
+checked Unified.Tolerance.attenuated_orbit
+checked Unified.Tolerance.counter
+checked Unified.Tolerance.hidden_window
+checked Unified.Tolerance.sufficient
+checked Unified.Tolerance.necessary
+checked Unified.Tolerance.criterion_on
+checked Unified.Tolerance.sequence_iff
+checked Unified.Tolerance.analytic_tolerance
+checked Unified.Nearby.log_small
+checked Unified.Nearby.log_ratio
+checked Unified.Nearby.scalar_ordered
+checked Unified.Nearby.scalar
+checked Unified.Nearby.energy_eq
+checked Unified.Nearby.entry_bound
+checked Unified.Nearby.distance_change
+checked Unified.Nearby.weight_row
+checked Unified.Nearby.weight_column
+checked Unified.Nearby.left_diag
+checked Unified.Nearby.right_diag
+checked Unified.Nearby.cross_entry
+checked Unified.Nearby.distance_formula
+checked Unified.Nearby.average
+checked Unified.Nearby.discrepancy
+checked Unified.Nearby.square_root_average
+checked Unified.Nearby.eigen_upper
+checked Unified.Nearby.comparison
+checked Unified.Nearby.unit_distance
+checked Unified.Nearby.scaled
+checked Unified.Nearby.shrink
+checked Unified.Nearby.enlarged
+checked Unified.Nearby.Sample.nonneg
+checked Unified.Nearby.same_matrix
+checked Unified.Nearby.norm_control
+checked Unified.Nearby.linear_value
+checked Unified.Nearby.affine
+checked Unified.Nearby.negative
+checked Unified.Nearby.power_gap
+checked Unified.Nearby.realized
+checked Unified.Nearby.transfer
+checked Unified.Nearby.near_hits
+checked Unified.Nearby.near_profile
+checked Unified.Nearby.side_star
+checked Unified.Nearby.pack_difference
+checked Unified.Nearby.amplitude_cost
+checked Unified.Nearby.combine
+checked Unified.Nearby.choose_witness
+checked Unified.Nearby.pair_control
+checked Unified.Nearby.obstruction
+checked Unified.Nearby.required
+checked Unified.Nearby.observed_window
+checked Unified.Nearby.model_window
+checked Unified.Nearby.sharp
+checked Unified.Nearby.dominated
+checked Unified.Nearby.power_fails
+checked Unified.Nearby.analytic_zeros
+checked Unified.Nearby.rapid_pos
+checked Unified.Nearby.rapid_small
+checked Unified.Nearby.positive_choice
+checked Unified.Nearby.poly_eval
+checked Unified.Nearby.poly_nonzero
+checked Unified.Nearby.common_scale
+checked Unified.Nearby.poly_bound
+checked Unified.Nearby.analytic_eval
+checked Unified.Nearby.polynomial_test
+checked Unified.Nearby.analytic_test
+checked Unified.Paper.T61
+checked Unified.Paper.T61_sequence
+checked Unified.Paper.T62
+checked Unified.Paper.T63
+checked Unified.Paper.T64
+checked Unified.Paper.T64_hidden
+checked Unified.Paper.T64_profile
+checked Unified.Paper.T65
+checked Unified.Paper.T65_pair
+checked Unified.Paper.T66
+checked Unified.Paper.T67
+checked Unified.Paper.T67_positive
+checked Unified.Paper.T67_power
 route Unified.Paper.T28   includes #[Unified.Phases.monodromy_rigidity, Unified.Phases.expansion, Unified.BoundedChain.reflection, Unified.Phases.reaches, Unified.Phases.impossible, Unified.Phases.transfer, Unified.SpectralChart.select, Unified.DeterminantGerm.algebraic, Unified.TimeContinuation.continue_spectrum, Unified.Monodromy.rigidity, Unified.Monodromy.positive_arc, Unified.Monodromy.positive_points, Unified.Monodromy.simultaneous_relations, Unified.Monodromy.period_relation, Unified.BranchModel.log_chart, Unified.Monodromy.branchPoly_constant, Unified.Monodromy.lift_convex, Unified.Monodromy.first_return, Unified.Monodromy.Repeats.holomorphic, Unified.Monodromy.algebraic_pole, Unified.Monodromy.order_zero, Unified.Monodromy.puncture_limit, Unified.Monodromy.infinite_center, Unified.Monodromy.sphere, Unified.IntegralSpace.integral_span, Unified.IntegralSpace.twice, Unified.IntegralSpace.log_difference, Unified.Monodromy.strict_pairing]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.EntropyOrbit.accumulating]
 route Unified.Paper.T29   includes #[Unified.EntropyOrbit.family, Unified.EntropyOrbit.uncountable]   excludes #[Unified.Phases.monodromy_rigidity]
 route Unified.Paper.T30   includes #[Unified.Monodromy.unique_path, Unified.Monodromy.FollowsLog.germs, Unified.Monodromy.FollowsLog.unique, Unified.Monodromy.path_lift, Unified.BranchModel.neighborhood]   excludes #[Unified.Monodromy.order_zero]
@@ -1296,5 +2046,51 @@ route Unified.Paper.T37   includes #[Unified.Monodromy.returns_iff, Unified.Mono
 route Unified.Paper.T38   includes #[Unified.Monodromy.positive_connected, Unified.Monodromy.endpoint_perp, Unified.Monodromy.Chain.relation, Unified.Monodromy.chain_of_joined, Unified.IntegralSpace.log_difference, Unified.Monodromy.on_chain, Unified.Monodromy.period_relation]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
 route Unified.Paper.T28_source   includes #[Unified.Paper.T28, Unified.Paper.full_trace_iff, Unified.Paper.drift_trace, Unified.hermitian_pair_real, Unified.Paper.velocity_hermitian, SymmetryOrderLaw.twirl_sum, Unified.Phases.monodromy_rigidity]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
 route Unified.Paper.T28_compact   includes #[Unified.Paper.T28, Unified.Paper.full_trace_iff, Unified.Paper.velocity_hermitian, Unified.compact_average, Unified.WeakAverage.matching, Unified.supported_of_moments, Unified.relative_uniform, Unified.relative_finite, SymmetryOrderLaw.twirl_sum, Unified.Phases.monodromy_rigidity]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
+route Unified.Paper.T39   includes #[Unified.Window.closed_interval, Unified.Window.Solves.constant, Unified.Window.Solves.from_samples, Unified.Window.Solves.unique, Unified.Window.Solves.pair, Unified.Contact.at_limit, Unified.Contact.level, Unified.Contact.profile, Unified.Contact.open_profile, Unified.Contact.vanished, Unified.Splitting.log_coefficients, Unified.Paper.T28, Unified.Phases.monodromy_rigidity]   excludes #[Unified.Paper.T35, Unified.Germs.rigidity]
+route Unified.Paper.T39_samples   includes #[Unified.Window.Solves.from_samples, Unified.Window.Solves.extend, Unified.Window.Solves.agree, Unified.Contact.hermitian_global, Unified.Contact.trace_global, Unified.Contact.fit_iff, Unified.Contact.pattern, Unified.Contact.propagates, Unified.Splitting.analytic_splitting, Unified.Splitting.log_term, Unified.Splitting.log_obstruction, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Contact.bounded_test, Unified.EntropyOrbit.accumulating]
+route Unified.Paper.T39_bounded   includes #[Unified.Window.Solves.bounded, Unified.Contact.bounded_samples, Unified.Window.Solves.from_samples, Unified.Contact.level, Unified.Paper.T28]   excludes #[Unified.Germs.rigidity]
+route Unified.Paper.T40   includes #[Unified.Contact.profile, Unified.Contact.profile_iff_rank, Unified.Contact.analytic_of_rank, Unified.Contact.rank_near, Unified.Contact.active_count, Unified.Contact.pattern, Unified.Contact.vanished, Unified.Contact.propagates]   excludes #[Unified.Paper.T28, Unified.Germs.rigidity]
+route Unified.Paper.T40_local   includes #[Unified.Contact.analytic_iff_rank, Unified.Contact.fixed_slots, Unified.Contact.rank_slots, Unified.Contact.vanished]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T41   includes #[Unified.Contact.rigid_iff, Unified.Contact.accumulation_iff, Unified.Contact.finite_hits, Unified.Contact.locally_finite, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Paper.T35]
+route Unified.Paper.T42   includes #[Unified.Window.Solves.drift, Unified.Contact.drift_limit, Unified.Contact.constant_moments, Unified.Contact.rigid_of_spectrum]   excludes #[Unified.Paper.T28, Unified.Contact.at_limit, Unified.Splitting.log_term]
+route Unified.Paper.T43   includes #[Unified.Window.differential_iff, Unified.Window.zero_interior, Unified.Window.hermitian_deriv]   excludes #[Unified.Paper.T28, Unified.Contact.profile]
+route Unified.Paper.T43_linear   includes #[Unified.Window.equivalences, Unified.Window.extended, Unified.Window.quiet_extension, Unified.Contact.at_limit]   excludes #[Unified.Paper.T35]
+route Unified.Paper.T44   includes #[Unified.Window.bits_samples, Unified.Window.matching_bits, Unified.Window.Solves.from_samples, Unified.Contact.at_limit]   excludes #[Unified.Paper.T35]
+route Unified.Paper.T45   includes #[Unified.Relations.hermitian, Unified.Relations.sufficient, Unified.Relations.extend_independent, Unified.Relations.necessary]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T46   includes #[Unified.Relations.sharp, Unified.Relations.moment_independent, Unified.Relations.impossible, Unified.Relations.automatic, Unified.Relations.cube, Unified.Relations.flat]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T47   includes #[Unified.Realization.criterion, Unified.Realization.glue, Unified.Realization.local_model, Unified.Realization.local_system, Unified.Realization.factor, Unified.Realization.good_of_average, Unified.Realization.window_derivative, Unified.Realization.at_boundary, Unified.Realization.finite_at]   excludes #[Unified.Realization.rigidity, Unified.Paper.T28]
+route Unified.Paper.T48   includes #[Unified.Realization.from_samples, Unified.Realization.criterion, Unified.Realization.Model.rigid, Unified.Realization.fields, Unified.Realization.derivative, Unified.Contact.level, Unified.Germs.rigidity]   excludes #[Unified.Paper.T28, Unified.Monodromy.rigidity]
+route Unified.Paper.T48_family   includes #[Unified.Realization.equivalence, Unified.Realization.from_samples, Unified.Realization.fields, Unified.Germs.rigidity]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T49   includes #[Unified.SpectralTest.exact_trace, Unified.SpectralTest.rigid_of_test, Unified.SpectralTest.exact_test, Unified.SpectralTest.fixed_near, Unified.SpectralTest.local_split, Unified.SpectralTest.time_chart, Unified.SpectralTest.Moments.all, Unified.SpectralTest.newton_root, Unified.SpectralTest.algebraic_slots, Unified.Contact.vanished]   excludes #[Unified.Paper.T28, Unified.Germs.rigidity, Unified.ProductParameter.rigidity]
+route Unified.Paper.T50   includes #[Unified.Paper.T49, Unified.SpectralTest.one_parameter, Unified.SpectralTest.many_modes, Unified.ProductParameter.rigidity, Unified.Germs.rigidity]   excludes #[Unified.Paper.T28, Unified.Monodromy.rigidity]
+route Unified.Paper.T51   includes #[Unified.Sampling.exact_bounded, Unified.Sampling.entropy_decides, Unified.Sampling.drift_decides, Unified.Sampling.together_infinite, Unified.Sampling.finite_counter, Unified.Sampling.empty_counter, Unified.Sampling.witness, Unified.Sampling.phases_counter, Unified.Sampling.zero_jet, Unified.Sampling.distinct, Unified.Contact.at_limit, Unified.Contact.drift_limit]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.Paper.T52   includes #[Unified.Sampling.finite_counter, Unified.Sampling.witness, Unified.Sampling.equal_velocity, Unified.Sampling.definite, Unified.Sampling.purity, Unified.Sampling.reference, Unified.Sampling.dimension_count]   excludes #[Unified.Contact.at_limit]
+route Unified.Paper.T53   includes #[Unified.FiniteTests.known, Unified.FiniteTests.finite_selection, Unified.FiniteTests.select_drift, Unified.FiniteTests.select_spectrum, Unified.FiniteTests.compress, Unified.FiniteTests.select, Unified.FiniteTests.prefix_bound, Unified.FiniteTests.two_steps, Unified.FiniteTests.schedule_inj, Unified.FiniteTests.rescale]   excludes #[Unified.Incidence.Isolated.dimension, Unified.Paper.T28]
+route Unified.Paper.T54   includes #[Unified.Incidence.Isolated.dimension, Unified.Incidence.isolated_bound, Unified.Incidence.reduction, Unified.Incidence.pullback, Unified.Incidence.change_inverse, Unified.Incidence.regular, Unified.Incidence.flat_line]   excludes #[Unified.Contact.at_limit]
+route Unified.Paper.T55   includes #[Unified.Incidence.succeeds_on, Unified.Incidence.uniform_generic, Unified.Incidence.restricted_bound, Unified.Incidence.affine_of_samples, Unified.Incidence.scalar_representation, Unified.Incidence.recurrence, Unified.Incidence.isolated_incidence, Unified.Incidence.sound, Unified.Incidence.finite_powers, Unified.Incidence.log_zero, Unified.Incidence.reduced_dimension]   excludes #[Unified.Incidence.slice_bound]
+route Unified.Paper.T55_refined   includes #[Unified.Incidence.succeeds_on, Unified.Incidence.slice_generic, Unified.Incidence.slice_bound, Unified.Incidence.slice_dimension, Unified.Incidence.gauge_onto, Unified.Incidence.in_slice, Unified.Incidence.represent, Unified.Incidence.set_row, Unified.Incidence.rotate_diag, Unified.Incidence.reduced_solution, Unified.Incidence.restricted_bound, Unified.Incidence.detect_constant, Unified.Incidence.Isolated.dimension, Unified.Contact.finite_hits]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.Paper.T56   includes #[Unified.Incidence.fixed_window, Unified.Incidence.fixed_generic, Unified.Incidence.fixed_dimension, Unified.Incidence.affine_from_anchor, Unified.Incidence.family_bound, Unified.Incidence.restricted_bound, Unified.Contact.finite_hits]   excludes #[Unified.Incidence.scalar_representation]
+route Unified.Paper.T57   includes #[Unified.Lower.lower, Unified.Lower.all_fail, Unified.Lower.invisible, Unified.Lower.amplitude_zero, Unified.Lower.unique_gap, Unified.Lower.orbit_ode, Unified.Lower.not_rigid, Unified.Lower.excess]   excludes #[Unified.Incidence.fixed_generic]
+route Unified.Paper.T58   includes #[Unified.Lower.joint_fail, Unified.Lower.counter, Unified.Lower.drift_sample, Unified.Lower.reference_rigid, Unified.Lower.excess]   excludes #[Unified.Incidence.fixed_generic]
+route Unified.Paper.T59   includes #[Unified.Incidence.bracket, Unified.Incidence.adequate, Unified.Incidence.fixed_generic, Unified.Incidence.necessary, Unified.Lower.lower]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.Paper.T60   includes #[Unified.Incidence.select_in, Unified.Incidence.sparse, Unified.Incidence.escape, Unified.Incidence.bad_transfer, Unified.Incidence.box, Unified.Incidence.uniform_generic, Unified.Sampling.exact_bounded]   excludes #[Unified.Incidence.fixed_generic]
+route Unified.Window.analytic_only   includes #[Unified.Chart.analytic_paths, Unified.Window.equivalences]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.ShortExamples.finite_lifetime   includes #[Unified.ShortExamples.legal]   excludes #[Unified.Paper.T28]
+route Unified.ShortExamples.strict   includes #[Unified.ShortExamples.returns, Unified.ShortExamples.diverges, Unified.ShortExamples.loop_rigid, Unified.ShortExamples.loop_small]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T61   includes #[Unified.Tolerance.exact_window, Unified.Tolerance.exact_orbit, Unified.Tolerance.exact_hits, Unified.Tolerance.flat_sum, Unified.Tolerance.flat_log, Unified.Tolerance.minimum_power, Unified.Tolerance.no_near_log, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Tolerance.counter]
+route Unified.Paper.T61_sequence   includes #[Unified.Tolerance.sequence_iff]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T62   includes #[Unified.Tolerance.criterion_on, Unified.Tolerance.necessary, Unified.Tolerance.sufficient, Unified.Tolerance.hidden_window, Unified.Tolerance.counter, Unified.Tolerance.small_clock, Unified.Tolerance.power_cover, Unified.Tolerance.minorant, Unified.Tolerance.attenuated_orbit, Unified.Tolerance.gain_control, Unified.Tolerance.proxy, Unified.Sampling.distinct, Unified.Tolerance.flat_log, Unified.Realization.fields]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.Paper.T63   includes #[Unified.Nearby.comparison, Unified.Nearby.distance_formula, Unified.Nearby.cross_entry, Unified.Nearby.weight_row, Unified.Nearby.weight_column, Unified.Nearby.square_root_average, Unified.Nearby.scalar, Unified.Nearby.log_small, Unified.Nearby.log_ratio]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T64   includes #[Unified.Nearby.observed_window, Unified.Nearby.near_hits, Unified.Nearby.realized, Unified.Nearby.negative, Unified.Nearby.power_gap, Unified.Nearby.affine, Unified.Nearby.linear_value, Unified.Nearby.comparison, Unified.Nearby.enlarged, Unified.Tolerance.exact_hits, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Realization.rigidity]
+route Unified.Paper.T64_hidden   includes #[Unified.Nearby.model_window, Unified.Nearby.near_hits, Unified.Nearby.transfer, Unified.Nearby.comparison, Unified.Tolerance.flat_log, Unified.Realization.Model.rigid, Unified.Germs.rigidity]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T64_profile   includes #[Unified.Paper.T40, Unified.Nearby.near_hits, Unified.Nearby.realized, Unified.Nearby.transfer, Unified.Tolerance.flat_log]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T65   includes #[Unified.Nearby.sharp, Unified.Nearby.model_window, Unified.Nearby.required, Unified.Nearby.obstruction, Unified.Nearby.choose_witness, Unified.Nearby.pair_control, Unified.Nearby.amplitude_cost, Unified.Tolerance.small_clock, Unified.Nearby.negative, Unified.Nearby.comparison, Unified.Realization.Model.rigid, Unified.Paper.T28]   excludes #[Unified.Incidence.uniform_generic]
+route Unified.Paper.T65_pair   includes #[Unified.Nearby.obstruction, Unified.Nearby.pair_control, Unified.Nearby.choose_witness, Unified.Nearby.pack_difference, Unified.Tolerance.chord_time, Unified.Tolerance.gain_control, Unified.Sampling.distinct]   excludes #[Unified.Paper.T28]
+route Unified.Paper.T66   includes #[Unified.Paper.T65, Unified.Nearby.polynomial_test, Unified.Nearby.analytic_test, Unified.Nearby.dominated, Unified.Nearby.poly_bound, Unified.Tolerance.power_cover]   excludes #[Unified.Incidence.fixed_generic]
+route Unified.Paper.T67   includes #[Unified.Paper.T65, Unified.Nearby.analytic_zeros, Unified.Tolerance.analytic_tolerance]   excludes #[Unified.Nearby.polynomial_test]
+route Unified.Paper.T67_positive   includes #[Unified.Paper.T65, Unified.Nearby.positive_choice, Unified.Nearby.rapid_small]   excludes #[Unified.Nearby.polynomial_test]
+route Unified.Paper.T67_power   includes #[Unified.Paper.T65, Unified.Nearby.power_fails, Unified.Nearby.dominated]   excludes #[Unified.Nearby.polynomial_test]
+route Unified.Contact.profile   includes #[Unified.Contact.propagates, Unified.Contact.open_profile, Unified.Contact.hermitian_global, Unified.Contact.trace_global, Unified.Contact.vanished, Unified.Splitting.log_obstruction, Unified.Splitting.analytic_splitting]   excludes #[Unified.Paper.T28, Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.Phases.expansion]
+route Unified.Window.compact_samples   includes #[Unified.Window.bits_samples, Unified.Window.matching_bits, Unified.compact_average, Unified.WeakAverage.matching, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Paper.T35]
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 242   kernel declarations 3235   roots 1033
+PASS   modules 392   kernel declarations 4449   roots 1632

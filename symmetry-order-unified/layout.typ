@@ -26,7 +26,7 @@
       #set text(size:8.4pt, font:sans, fill:steel)
       #line(length:100%,stroke:0.48pt+rule)
       #v(4pt)
-      #link(repo)[#if zh [预印本 1.3　·　2026 年 12 月 31 日] else [Preprint 1.3  ·  31 December 2026]]
+      #link(repo)[#if zh [预印本 1.4　·　2027 年 1 月 1 日] else [Preprint 1.4  ·  1 January 2027]]
       #h(1fr)
       #text(fill:teal,weight:"bold")[#counter(page).display("1")#h(4pt)/#h(4pt)#counter(page).final().first()]
     ])
