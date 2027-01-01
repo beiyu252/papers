@@ -4,40 +4,40 @@
 #let pale = rgb("#edf6f4")
 #let steel = rgb("#486477")
 #let rule = rgb("#b6c9cb")
-#let sans = ("Arial", "Microsoft YaHei")
+#let uiSans = ("Arial", "Microsoft YaHei")
 #let serif = ("Libertinus Serif", "SimSun")
 #let mono = "DejaVu Sans Mono"
 #let repo = "https://github.com/beiyu252/papers/tree/main/symmetry-order-unified"
-#let labeltext(body) = text(size: 8.6pt, font: sans, fill: teal, weight: "bold", body)
+#let labeltext(body) = text(size: 8.6pt, font: uiSans, fill: teal, weight: "bold", body)
 #let frame(zh, title, shorttitle, body) = {
-  set document(title: title, keywords: if zh {("称序守恒", "量子相对熵", "谱不变量", "Lean 4")} else {("symmetry–order conservation", "quantum relative entropy", "spectrum", "Lean 4")})
+  set document(title: title, keywords: if zh {("称序守恒", "量子相对熵", "谱不变量", "量子场", "引力", "Lean 4")} else {("symmetry–order conservation", "quantum relative entropy", "spectrum", "quantum fields", "gravity", "Lean 4")})
   set page(paper:"iso-b5", margin:(top:20mm,bottom:20mm,x:19mm), 
     header: context {
-      set text(size:8.3pt, font:sans, fill:steel)
+      set text(size:8.3pt, font:uiSans, fill:steel)
       if counter(page).get().first()>1 {
         shorttitle
         h(1fr)
-        if zh [量子信息　/　有限维系统] else [Quantum information  /  Finite systems]
+        if zh [量子信息　/　场与引力] else [Quantum information  /  Fields and gravity]
         v(4pt)
         line(length:100%,stroke:0.48pt+rule)
       }
     },
     footer:context [
-      #set text(size:8.4pt, font:sans, fill:steel)
+      #set text(size:8.4pt, font:uiSans, fill:steel)
       #line(length:100%,stroke:0.48pt+rule)
       #v(4pt)
-      #link(repo)[#if zh [预印本 1.5　·　2027 年 1 月 1 日] else [Preprint 1.5  ·  1 January 2027]]
+      #link(repo)[#if zh [预印本 1.6　·　2027 年 1 月 1 日] else [Preprint 1.6  ·  1 January 2027]]
       #h(1fr)
       #text(fill:teal,weight:"bold")[#counter(page).display("1")#h(4pt)/#h(4pt)#counter(page).final().first()]
     ])
   set text(font:serif, size: if zh {12.25pt} else {12.1pt}, lang:if zh {"zh"} else {"en"}, fill:ink)
-  show strong: set text(font:sans)
+  show strong: set text(font:uiSans)
   set par(justify:true,leading:if zh {1.01em} else {0.73em},spacing:1.34em)
   show math.equation: set text(font:"New Computer Modern Math")
   show math.equation.where(block:true): set block(above:8pt,below:8pt)
   show heading: it => {
     set par(justify:false,leading:0.44em)
-    set text(font:sans,fill:ink,weight:"bold",size:if zh {16.8pt} else {15.7pt})
+    set text(font:uiSans,fill:ink,weight:"bold",size:if zh {16.8pt} else {15.7pt})
     block(width:100%,above:0pt,below:14pt,it.body)
   }
   body
@@ -50,9 +50,9 @@
   v(10pt)
   line(length:100%,stroke:1.7pt+teal)
   v(13pt)
-  block(width:100%, text(size:if zh {22pt} else {22pt},font:if zh {sans} else {serif},weight:"bold",title))
+  block(width:100%, text(size:if zh {22pt} else {22pt},font:if zh {uiSans} else {serif},weight:"bold",title))
   v(3pt)
-  text(font:sans,size:if zh {14pt} else {13pt},fill:teal,subtitle)
+  text(font:uiSans,size:if zh {14pt} else {13pt},fill:teal,subtitle)
   v(17pt)
 }
 #let head(n,body) = {
@@ -60,10 +60,11 @@
 }
 #let sub(body) = block(width:100%, above:13pt, below:9pt,sticky:true)[
   #set par(justify:false)
-  #text(font:sans,size:12pt,fill:teal,weight:"bold",body)
+  #text(font:uiSans,size:12pt,fill:teal,weight:"bold",body)
 ]
 #let claim(body) = block(width:100%,fill:pale,inset:(x:12pt,y:8pt),stroke:(left:2.1pt+teal),body)
 #let numbered(n,body) = block(above:11pt,below:11pt,width:100%)[
+  #set text(size:10.95pt) if n in ("367","389","391","408","431","438","458","482")
   #grid(columns:(25pt,1fr,25pt),align:(left,center+horizon,right+horizon),[],body,text(10.4pt,fill:steel)[(#n)])
 ]
 #let fig(path,alt:"") = block(above:9pt,below:3pt,width:100%)[#image(path,alt:alt,width:100%)]

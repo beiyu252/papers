@@ -2,13 +2,13 @@
 
 [复验 / Rebuild](README.md) · [索引 / Index](PROOFS.md) · [Audit.lean](formal/Audit.lean) · [REPLAY.txt](REPLAY.txt) · [RoutePaths.lean](RoutePaths.lean) · [ROUTE_PATHS.txt](ROUTE_PATHS.txt)
 
-共 70 个入口，507 个要求出现的依赖，111 个指定排除项。展开各行查看从入口到依赖的路径。每个箭头都表示前一声明的证明项或类型直接引用后一声明。取一条最短路径，不表示引用途径唯一。排除项检查的是整个依赖闭包。
+共 110 个入口，802 个要求出现的依赖，197 个指定排除项。展开各行查看从入口到依赖的路径。每个箭头都表示前一声明的证明项或类型直接引用后一声明。取一条最短路径，不表示引用途径唯一。排除项检查的是整个依赖闭包。
 
-The 70 entries have 507 required dependencies and 111 specified exclusions. Expand a group to see one shortest path per target. Arrows follow direct references in values or types. A path need not be unique. Exclusions are tested on the whole dependency closure.
+The 110 entries have 802 required dependencies and 197 specified exclusions. Expand a group to see one shortest path per target. Arrows follow direct references in values or types. A path need not be unique. Exclusions are tested on the whole dependency closure.
 
-路径保留 Lean 生成的 `Incidence.residual_zero._simp_1_5`，链接指向产生它的声明。未显示的公共命名空间前缀为 `Unified.`。
+路径保留 Lean 生成的 `Incidence.residual_zero._simp_1_5`，以及 `Einstein.linearGravity._proof_4` 和 `Coherent.core._proof_1`，各自链接到产生它的声明。未显示的公共命名空间前缀为 `Unified.`。
 
-The generated helper `Incidence.residual_zero._simp_1_5` links to its parent declaration. Labels omit the common prefix `Unified.`.
+The generated helper `Incidence.residual_zero._simp_1_5` and the proof helpers `Einstein.linearGravity._proof_4` and `Coherent.core._proof_1` link to their parent declarations. Labels omit the common prefix `Unified.`.
 
 ## 导航 · Navigation
 
@@ -84,6 +84,46 @@ The generated helper `Incidence.residual_zero._simp_1_5` links to its parent dec
 | 68 | [`Paper.T70_state_one`](#route-68) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 3 | 2 |
 | 69 | [`SharpSamples.bad_open`](#route-69) | [§35.9](../paper.md#sec-35-9) · [EN](../paper.en.md#sec-35-9) | 18 | 2 |
 | 70 | [`SharpSamples.sharp_volume`](#route-70) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 3 | 2 |
+| 71 | [`Paper.T71`](#route-71) | [§36.2](../paper.md#sec-36-2) · [EN](../paper.en.md#sec-36-2) | 17 | 3 |
+| 72 | [`Paper.T72`](#route-72) | [§36.5](../paper.md#sec-36-5) · [EN](../paper.en.md#sec-36-5) | 6 | 2 |
+| 73 | [`Paper.T72_transpose`](#route-73) | [§36.5](../paper.md#sec-36-5) · [EN](../paper.en.md#sec-36-5) | 2 | 2 |
+| 74 | [`Paper.T72_panels`](#route-74) | [§36.5](../paper.md#sec-36-5) · [EN](../paper.en.md#sec-36-5) | 5 | 2 |
+| 75 | [`Paper.T73`](#route-75) | [§37.1](../paper.md#sec-37-1) · [EN](../paper.en.md#sec-37-1) | 5 | 2 |
+| 76 | [`Paper.T74`](#route-76) | [§37.2](../paper.md#sec-37-2) · [EN](../paper.en.md#sec-37-2) | 4 | 2 |
+| 77 | [`Paper.T74_infinite`](#route-77) | [§37.2](../paper.md#sec-37-2) · [EN](../paper.en.md#sec-37-2) | 4 | 2 |
+| 78 | [`Paper.T75`](#route-78) | [§37.4](../paper.md#sec-37-4) · [EN](../paper.en.md#sec-37-4) | 4 | 2 |
+| 79 | [`Paper.T76`](#route-79) | [§38](../paper.md#sec-38) · [EN](../paper.en.md#sec-38) | 2 | 2 |
+| 80 | [`Paper.T76_infinite`](#route-80) | [§38](../paper.md#sec-38) · [EN](../paper.en.md#sec-38) | 1 | 2 |
+| 81 | [`Paper.T77`](#route-81) | [§38.2](../paper.md#sec-38-2) · [EN](../paper.en.md#sec-38-2) | 8 | 2 |
+| 82 | [`Paper.T77_total`](#route-82) | [§38.2](../paper.md#sec-38-2) · [EN](../paper.en.md#sec-38-2) | 3 | 2 |
+| 83 | [`Paper.T78`](#route-83) | [§38.3](../paper.md#sec-38-3) · [EN](../paper.en.md#sec-38-3) | 3 | 2 |
+| 84 | [`Paper.T78_finite`](#route-84) | [§38.3](../paper.md#sec-38-3) · [EN](../paper.en.md#sec-38-3) | 5 | 2 |
+| 85 | [`Paper.T79`](#route-85) | [§39.3](../paper.md#sec-39-3) · [EN](../paper.en.md#sec-39-3) | 7 | 2 |
+| 86 | [`Paper.T79_variational`](#route-86) | [§39.3](../paper.md#sec-39-3) · [EN](../paper.en.md#sec-39-3) | 4 | 2 |
+| 87 | [`Paper.T80`](#route-87) | [§39.4](../paper.md#sec-39-4) · [EN](../paper.en.md#sec-39-4) | 17 | 2 |
+| 88 | [`Paper.T80_integral`](#route-88) | [§39.4](../paper.md#sec-39-4) · [EN](../paper.en.md#sec-39-4) | 5 | 2 |
+| 89 | [`Paper.T81`](#route-89) | [§40](../paper.md#sec-40) · [EN](../paper.en.md#sec-40) | 5 | 2 |
+| 90 | [`Paper.T82`](#route-90) | [§40.2](../paper.md#sec-40-2) · [EN](../paper.en.md#sec-40-2) | 7 | 2 |
+| 91 | [`Paper.T83`](#route-91) | [§40.3](../paper.md#sec-40-3) · [EN](../paper.en.md#sec-40-3) | 6 | 2 |
+| 92 | [`Paper.T84`](#route-92) | [§41](../paper.md#sec-41) · [EN](../paper.en.md#sec-41) | 3 | 2 |
+| 93 | [`Paper.T84_detection`](#route-93) | [§41](../paper.md#sec-41) · [EN](../paper.en.md#sec-41) | 3 | 2 |
+| 94 | [`Paper.T85`](#route-94) | [§41.4](../paper.md#sec-41-4) · [EN](../paper.en.md#sec-41-4) | 10 | 2 |
+| 95 | [`Paper.T86`](#route-95) | [§41.6](../paper.md#sec-41-6) · [EN](../paper.en.md#sec-41-6) | 11 | 2 |
+| 96 | [`Paper.T87`](#route-96) | [§42.3](../paper.md#sec-42-3) · [EN](../paper.en.md#sec-42-3) | 9 | 2 |
+| 97 | [`Paper.T88`](#route-97) | [§42.4](../paper.md#sec-42-4) · [EN](../paper.en.md#sec-42-4) | 5 | 2 |
+| 98 | [`Paper.T89`](#route-98) | [§42.5](../paper.md#sec-42-5) · [EN](../paper.en.md#sec-42-5) | 4 | 2 |
+| 99 | [`Paper.T90`](#route-99) | [§43.2](../paper.md#sec-43-2) · [EN](../paper.en.md#sec-43-2) | 7 | 2 |
+| 100 | [`Paper.T91`](#route-100) | [§43.4](../paper.md#sec-43-4) · [EN](../paper.en.md#sec-43-4) | 5 | 2 |
+| 101 | [`Paper.T92`](#route-101) | [§43.5](../paper.md#sec-43-5) · [EN](../paper.en.md#sec-43-5) | 2 | 2 |
+| 102 | [`Paper.T92_response`](#route-102) | [§43.5](../paper.md#sec-43-5) · [EN](../paper.en.md#sec-43-5) | 6 | 2 |
+| 103 | [`Paper.T92_field`](#route-103) | [§43.5](../paper.md#sec-43-5) · [EN](../paper.en.md#sec-43-5) | 10 | 2 |
+| 104 | [`Paper.T93`](#route-104) | [§43.7](../paper.md#sec-43-7) · [EN](../paper.en.md#sec-43-7) | 7 | 2 |
+| 105 | [`Paper.T94`](#route-105) | [§43.9](../paper.md#sec-43-9) · [EN](../paper.en.md#sec-43-9) | 28 | 3 |
+| 106 | [`Paper.T95`](#route-106) | [§44](../paper.md#sec-44) · [EN](../paper.en.md#sec-44) | 14 | 3 |
+| 107 | [`Paper.T96`](#route-107) | [§44.5](../paper.md#sec-44-5) · [EN](../paper.en.md#sec-44-5) | 15 | 3 |
+| 108 | [`Paper.T97`](#route-108) | [§44.6](../paper.md#sec-44-6) · [EN](../paper.en.md#sec-44-6) | 12 | 2 |
+| 109 | [`Paper.T98_gauge`](#route-109) | [§45.6](../paper.md#sec-45-6) · [EN](../paper.en.md#sec-45-6) | 6 | 3 |
+| 110 | [`Paper.T98`](#route-110) | [§45.6](../paper.md#sec-45-6) · [EN](../paper.en.md#sec-45-6) | 18 | 3 |
 
 <a id="route-1"></a>
 
@@ -1866,5 +1906,1035 @@ The generated helper `Incidence.residual_zero._simp_1_5` links to its parent dec
 **506.** [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
 
 **507.** [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+</details>
+
+<a id="route-71"></a>
+
+### 71 · [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49)
+
+排除 / Excluded　[`Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17) · [`Prehistory.finite_horizon`](formal/Unified/ClockExamples.lean#L89) · [`Paper.T28`](formal/Unified/PaperOrbit.lean#L22)
+
+<details>
+<summary>展开路径 · Show paths (17)</summary>
+
+**508.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+**509.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.access_core`](formal/Unified/FiniteCosmos.lean#L18)
+
+**510.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30)
+
+**511.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40)
+
+**512.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) → [`Prehistory.core_basis`](formal/Unified/Calibration.lean#L71)
+
+**513.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84)
+
+**514.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) → [`Prehistory.reverse_step`](formal/Unified/DeepHistories.lean#L90)
+
+**515.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) → [`Prehistory.reverse_step`](formal/Unified/DeepHistories.lean#L90) → [`Prehistory.compact_steps`](formal/Unified/DeepHistories.lean#L70)
+
+**516.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) → [`Prehistory.reverse_step`](formal/Unified/DeepHistories.lean#L90) → [`Prehistory.compact_steps`](formal/Unified/DeepHistories.lean#L70) → [`Prehistory.tomography`](formal/Unified/DeepHistories.lean#L61)
+
+**517.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) → [`Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) → [`Prehistory.reverse_step`](formal/Unified/DeepHistories.lean#L90) → [`Prehistory.cover_limit`](formal/Unified/DeepHistories.lean#L38)
+
+**518.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.purity_onto`](formal/Unified/PurityReturn.lean#L70)
+
+**519.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.purity_onto`](formal/Unified/PurityReturn.lean#L70) → [`Prehistory.metric_onto`](formal/Unified/PurityReturn.lean#L14)
+
+**520.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.entropy_spectrum`](formal/Unified/PositiveStep.lean#L96) → [`Prehistory.ordered_step`](formal/Unified/PositiveStep.lean#L36) → [`Prehistory.frame_doubly`](formal/Unified/FrameTransport.lean#L108)
+
+**521.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.prior_spectrum`](formal/Unified/PositiveStep.lean#L79)
+
+**522.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.entropy_spectrum`](formal/Unified/PositiveStep.lean#L96)
+
+**523.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.entropy_spectrum`](formal/Unified/PositiveStep.lean#L96) → [`Prehistory.unital_of_uniform`](formal/Unified/PositiveStep.lean#L66)
+
+**524.** [`Paper.T71`](formal/Unified/PaperCosmos.lean#L49) → [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) → [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40) → [`Prehistory.reverse_spectrum`](formal/Unified/PositiveStep.lean#L51)
+
+</details>
+
+<a id="route-72"></a>
+
+### 72 · [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66)
+
+排除 / Excluded　[`Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17) · [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107)
+
+<details>
+<summary>展开路径 · Show paths (6)</summary>
+
+**525.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83)
+
+**526.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) → [`Prehistory.from_preparations`](formal/Unified/FiniteCosmos.lean#L48)
+
+**527.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) → [`Prehistory.fixes_white`](formal/Unified/FiniteCosmos.lean#L52)
+
+**528.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) → [`Prehistory.prior_law`](formal/Unified/FiniteCosmos.lean#L77)
+
+**529.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) → [`Cosmos.matrix_integral`](formal/Unified/MatrixSplit.lean#L23)
+
+**530.** [`Paper.T72`](formal/Unified/PaperCosmos.lean#L66) → [`Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) → [`Cosmos.matrix_integral`](formal/Unified/MatrixSplit.lean#L23) → [`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124)
+
+</details>
+
+<a id="route-73"></a>
+
+### 73 · [`Paper.T72_transpose`](formal/Unified/PaperCosmos.lean#L81)
+
+排除 / Excluded　[`Prehistory.prior_spectrum`](formal/Unified/PositiveStep.lean#L79) · [`Prehistory.access_core`](formal/Unified/FiniteCosmos.lean#L18)
+
+<details>
+<summary>展开路径 · Show paths (2)</summary>
+
+**531.** [`Paper.T72_transpose`](formal/Unified/PaperCosmos.lean#L81) → [`Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17)
+
+**532.** [`Paper.T72_transpose`](formal/Unified/PaperCosmos.lean#L81) → [`Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17) → [`Prehistory.reverse_spectrum`](formal/Unified/PositiveStep.lean#L51)
+
+</details>
+
+<a id="route-74"></a>
+
+### 74 · [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106)
+
+排除 / Excluded　[`Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17) · [`Paper.T28`](formal/Unified/PaperOrbit.lean#L22)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**533.** [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) → [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107)
+
+**534.** [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) → [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107) → [`Prehistory.finite_horizon`](formal/Unified/ClockExamples.lean#L89)
+
+**535.** [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) → [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107) → [`Prehistory.noise_legal`](formal/Unified/ClockExamples.lean#L51)
+
+**536.** [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) → [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107) → [`Prehistory.noise_injective`](formal/Unified/ClockExamples.lean#L44)
+
+**537.** [`Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) → [`Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107) → [`Prehistory.noise_response`](formal/Unified/ClockExamples.lean#L70)
+
+</details>
+
+<a id="route-75"></a>
+
+### 75 · [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120)
+
+排除 / Excluded　[`Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40) · [`Cosmos.schwarz`](formal/Unified/QuantumComparison.lean#L31)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**538.** [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120) → [`Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86)
+
+**539.** [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120) → [`Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) → [`Cosmos.error_closure`](formal/Unified/ErrorComparison.lean#L68)
+
+**540.** [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120) → [`Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) → [`Cosmos.error_closure`](formal/Unified/ErrorComparison.lean#L68) → [`Cosmos.positive_axes`](formal/Unified/ErrorComparison.lean#L44)
+
+**541.** [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120) → [`Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) → [`Cosmos.error_closure`](formal/Unified/ErrorComparison.lean#L68) → [`Cosmos.normalize_plane`](formal/Unified/ErrorComparison.lean#L56)
+
+**542.** [`Paper.T73`](formal/Unified/PaperCosmos.lean#L120) → [`Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) → [`Cosmos.approximate_risk`](formal/Unified/ErrorComparison.lean#L25)
+
+</details>
+
+<a id="route-76"></a>
+
+### 76 · [`Paper.T74`](formal/Unified/PaperCosmos.lean#L134)
+
+排除 / Excluded　[`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) · [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99)
+
+<details>
+<summary>展开路径 · Show paths (4)</summary>
+
+**543.** [`Paper.T74`](formal/Unified/PaperCosmos.lean#L134) → [`Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107)
+
+**544.** [`Paper.T74`](formal/Unified/PaperCosmos.lean#L134) → [`Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107) → [`Cosmos.comparison`](formal/Unified/ErrorComparison.lean#L98)
+
+**545.** [`Paper.T74`](formal/Unified/PaperCosmos.lean#L134) → [`Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107) → [`Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40)
+
+**546.** [`Paper.T74`](formal/Unified/PaperCosmos.lean#L134) → [`Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107) → [`Cosmos.comparison`](formal/Unified/ErrorComparison.lean#L98) → [`Cosmos.processing`](formal/Unified/DecisionRisk.lean#L96)
+
+</details>
+
+<a id="route-77"></a>
+
+### 77 · [`Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147)
+
+排除 / Excluded　[`Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40) · [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71)
+
+<details>
+<summary>展开路径 · Show paths (4)</summary>
+
+**547.** [`Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147) → [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99)
+
+**548.** [`Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147) → [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99) → [`Histories.full_profile`](formal/Unified/SingularLoss.lean#L70)
+
+**549.** [`Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147) → [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99) → [`Histories.merged_profile`](formal/Unified/SingularLoss.lean#L77)
+
+**550.** [`Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147) → [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99) → [`Histories.lower_diverges`](formal/Unified/SingularLoss.lean#L26) → [`Histories.inverse_diverges`](formal/Unified/SingularLoss.lean#L13)
+
+</details>
+
+<a id="route-78"></a>
+
+### 78 · [`Paper.T75`](formal/Unified/PaperCosmos.lean#L162)
+
+排除 / Excluded　[`Cosmos.exact_observables`](formal/Unified/QuantumComparison.lean#L42) · [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77)
+
+<details>
+<summary>展开路径 · Show paths (4)</summary>
+
+**551.** [`Paper.T75`](formal/Unified/PaperCosmos.lean#L162) → [`Cosmos.transport_equality`](formal/Unified/QuantumComparison.lean#L50)
+
+**552.** [`Paper.T75`](formal/Unified/PaperCosmos.lean#L162) → [`Cosmos.transport_equality`](formal/Unified/QuantumComparison.lean#L50) → [`Cosmos.quantum_convex`](formal/Unified/QuantumComparison.lean#L15)
+
+**553.** [`Paper.T75`](formal/Unified/PaperCosmos.lean#L162) → [`Cosmos.transport_equality`](formal/Unified/QuantumComparison.lean#L50) → [`Cosmos.schwarz`](formal/Unified/QuantumComparison.lean#L31)
+
+**554.** [`Paper.T75`](formal/Unified/PaperCosmos.lean#L162) → [`Cosmos.transport_equality`](formal/Unified/QuantumComparison.lean#L50) → [`Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107)
+
+</details>
+
+<a id="route-79"></a>
+
+### 79 · [`Paper.T76`](formal/Unified/PaperCosmos.lean#L180)
+
+排除 / Excluded　[`Cosmos.no_trace`](formal/Unified/IntrinsicTrace.lean#L16) · [`Prehistory.from_preparations`](formal/Unified/FiniteCosmos.lean#L48)
+
+<details>
+<summary>展开路径 · Show paths (2)</summary>
+
+**555.** [`Paper.T76`](formal/Unified/PaperCosmos.lean#L180) → [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77)
+
+**556.** [`Paper.T76`](formal/Unified/PaperCosmos.lean#L180) → [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) → [`Cosmos.corner_real`](formal/Unified/IntrinsicTrace.lean#L63)
+
+</details>
+
+<a id="route-80"></a>
+
+### 80 · [`Paper.T76_infinite`](formal/Unified/PaperCosmos.lean#L193)
+
+排除 / Excluded　[`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93)
+
+<details>
+<summary>展开路径 · Show paths (1)</summary>
+
+**557.** [`Paper.T76_infinite`](formal/Unified/PaperCosmos.lean#L193) → [`Cosmos.no_trace`](formal/Unified/IntrinsicTrace.lean#L16)
+
+</details>
+
+<a id="route-81"></a>
+
+### 81 · [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208)
+
+排除 / Excluded　[`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Prehistory.from_preparations`](formal/Unified/FiniteCosmos.lean#L48)
+
+<details>
+<summary>展开路径 · Show paths (8)</summary>
+
+**558.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65)
+
+**559.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51)
+
+**560.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) → [`Cosmos.fixed_risk`](formal/Unified/MatrixSplit.lean#L38)
+
+**561.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124)
+
+**562.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) → [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93)
+
+**563.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) → [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93) → [`Cosmos.risk_scalar`](formal/Unified/MatrixPrior.lean#L80) → [`Cosmos.decision_identity`](formal/Unified/MatrixPrior.lean#L72)
+
+**564.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) → [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93) → [`Cosmos.stationarity`](formal/Unified/MatrixPrior.lean#L61)
+
+**565.** [`Paper.T77`](formal/Unified/PaperCosmos.lean#L208) → [`Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) → [`Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) → [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93) → [`Cosmos.certificate`](formal/Unified/SquareGap.lean#L71)
+
+</details>
+
+<a id="route-82"></a>
+
+### 82 · [`Paper.T77_total`](formal/Unified/PaperCosmos.lean#L227)
+
+排除 / Excluded　[`Cosmos.no_trace`](formal/Unified/IntrinsicTrace.lean#L16) · [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**566.** [`Paper.T77_total`](formal/Unified/PaperCosmos.lean#L227) → [`Cosmos.old_total`](formal/Unified/MatrixSplit.lean#L88)
+
+**567.** [`Paper.T77_total`](formal/Unified/PaperCosmos.lean#L227) → [`Cosmos.old_total`](formal/Unified/MatrixSplit.lean#L88) → [`Cosmos.matrix_integral`](formal/Unified/MatrixSplit.lean#L23)
+
+**568.** [`Paper.T77_total`](formal/Unified/PaperCosmos.lean#L227) → [`Cosmos.old_total`](formal/Unified/MatrixSplit.lean#L88) → [`Cosmos.matrix_integral`](formal/Unified/MatrixSplit.lean#L23) → [`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124)
+
+</details>
+
+<a id="route-83"></a>
+
+### 83 · [`Paper.T78`](formal/Unified/PaperCosmos.lean#L243)
+
+排除 / Excluded　[`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**569.** [`Paper.T78`](formal/Unified/PaperCosmos.lean#L243) → [`Cosmos.covariant_conservation`](formal/Unified/CovariantSlice.lean#L71)
+
+**570.** [`Paper.T78`](formal/Unified/PaperCosmos.lean#L243) → [`Cosmos.covariant_conservation`](formal/Unified/CovariantSlice.lean#L71) → [`Cosmos.slice_independence`](formal/Unified/CovariantSlice.lean#L58)
+
+**571.** [`Paper.T78`](formal/Unified/PaperCosmos.lean#L243) → [`Cosmos.covariant_conservation`](formal/Unified/CovariantSlice.lean#L71) → [`Cosmos.pull_profile`](formal/Unified/CovariantSlice.lean#L43)
+
+</details>
+
+<a id="route-84"></a>
+
+### 84 · [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265)
+
+排除 / Excluded　[`Prehistory.access_core`](formal/Unified/FiniteCosmos.lean#L18) · [`Cosmos.no_trace`](formal/Unified/IntrinsicTrace.lean#L16)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**572.** [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) → [`Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98)
+
+**573.** [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) → [`Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98) → [`Cosmos.matrix_pull`](formal/Unified/CovariantSlice.lean#L86)
+
+**574.** [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) → [`Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98) → [`Cosmos.matrix_pull`](formal/Unified/CovariantSlice.lean#L86) → [`Cosmos.pull_cyclic`](formal/Unified/CovariantSlice.lean#L31)
+
+**575.** [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) → [`Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98) → [`Cosmos.matrix_pull`](formal/Unified/CovariantSlice.lean#L86) → [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77)
+
+**576.** [`Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) → [`Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98) → [`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124)
+
+</details>
+
+<a id="route-85"></a>
+
+### 85 · [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283)
+
+排除 / Excluded　[`Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49) · [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (7)</summary>
+
+**577.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47)
+
+**578.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Divergence.kernel_tonelli`](formal/Unified/SpectralEntropy.lean#L36)
+
+**579.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Divergence.kernel_profile`](formal/Unified/SpectralEntropy.lean#L25)
+
+**580.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Divergence.kernel_tonelli`](formal/Unified/SpectralEntropy.lean#L36) → [`Divergence.integrate_kernel`](formal/Unified/SpectralKernel.lean#L89)
+
+**581.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Divergence.kernel_tonelli`](formal/Unified/SpectralEntropy.lean#L36) → [`Divergence.integrate_kernel`](formal/Unified/SpectralKernel.lean#L89) → [`Divergence.singular_atom`](formal/Unified/SpectralKernel.lean#L68)
+
+**582.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Divergence.kernel_profile`](formal/Unified/SpectralEntropy.lean#L25) → [`Divergence.bayes_formula`](formal/Unified/SpectralRisk.lean#L74) → [`Divergence.optimal_rule`](formal/Unified/SpectralRisk.lean#L63)
+
+**583.** [`Paper.T79`](formal/Unified/PaperCosmos.lean#L283) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) → [`Cosmos.kosaki_identity`](formal/Unified/KosakiRisk.lean#L75)
+
+</details>
+
+<a id="route-86"></a>
+
+### 86 · [`Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296)
+
+排除 / Excluded　[`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) · [`Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93)
+
+<details>
+<summary>展开路径 · Show paths (4)</summary>
+
+**584.** [`Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296) → [`Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49)
+
+**585.** [`Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296) → [`Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49) → [`Cosmos.variational_glb`](formal/Unified/VariationalEntropy.lean#L29)
+
+**586.** [`Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296) → [`Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49) → [`Cosmos.variational_glb`](formal/Unified/VariationalEntropy.lean#L29) → [`Cosmos.cost_substitution`](formal/Unified/VariationalEntropy.lean#L18)
+
+**587.** [`Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296) → [`Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49) → [`Cosmos.kosaki_identity`](formal/Unified/KosakiRisk.lean#L75)
+
+</details>
+
+<a id="route-87"></a>
+
+### 87 · [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310)
+
+排除 / Excluded　[`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+<details>
+<summary>展开路径 · Show paths (17)</summary>
+
+**588.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+**589.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21)
+
+**590.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62)
+
+**591.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36)
+
+**592.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) → [`Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76)
+
+**593.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) → [`Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76) → [`Pencil.diagonal_gap`](formal/Unified/FinitePencil.lean#L67)
+
+**594.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) → [`Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76) → [`Pencil.finite_diagonal`](formal/Unified/RemoveKernel.lean#L73)
+
+**595.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) → [`Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76) → [`Pencil.finite_diagonal`](formal/Unified/RemoveKernel.lean#L73) → [`Pencil.positive_diagonal`](formal/Unified/RemoveKernel.lean#L47)
+
+**596.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) → [`Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) → [`Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76) → [`Pencil.finite_diagonal`](formal/Unified/RemoveKernel.lean#L73) → [`Pencil.positive_diagonal`](formal/Unified/RemoveKernel.lean#L47) → [`Pencil.normalized_model`](formal/Unified/JointForms.lean#L55)
+
+**597.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.weak_limit`](formal/Unified/PencilMeasure.lean#L57)
+
+**598.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) → [`Pencil.weak_limit`](formal/Unified/PencilMeasure.lean#L57) → [`Pencil.limit_functional`](formal/Unified/PencilMeasure.lean#L34)
+
+**599.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28)
+
+**600.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12)
+
+**601.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.interior_moments`](formal/Unified/PriorMoments.lean#L40)
+
+**602.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.interior_moments`](formal/Unified/PriorMoments.lean#L40) → [`Pencil.moment_step`](formal/Unified/PriorMoments.lean#L28)
+
+**603.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.determined`](formal/Unified/AxisDetermination.lean#L38) → [`Pencil.polynomial_equal`](formal/Unified/AxisDetermination.lean#L23)
+
+**604.** [`Paper.T80`](formal/Unified/PaperCosmos.lean#L310) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) → [`Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.determined`](formal/Unified/AxisDetermination.lean#L38)
+
+</details>
+
+<a id="route-88"></a>
+
+### 88 · [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324)
+
+排除 / Excluded　[`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124) · [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**605.** [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) → [`Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65)
+
+**606.** [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) → [`Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65) → [`Pencil.equivalent_curve`](formal/Unified/PencilRepresentation.lean#L60)
+
+**607.** [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) → [`Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65) → [`Pencil.equivalent_curve`](formal/Unified/PencilRepresentation.lean#L60) → [`Pencil.equivalent_risk`](formal/Unified/PencilRepresentation.lean#L53)
+
+**608.** [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) → [`Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65) → [`Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47)
+
+**609.** [`Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) → [`Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65) → [`Divergence.kernel_profile`](formal/Unified/SpectralEntropy.lean#L25)
+
+</details>
+
+<a id="route-89"></a>
+
+### 89 · [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341)
+
+排除 / Excluded　[`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**610.** [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45)
+
+**611.** [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45) → [`Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21)
+
+**612.** [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.interior_moments`](formal/Unified/PriorMoments.lean#L40)
+
+**613.** [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.interior_moments`](formal/Unified/PriorMoments.lean#L40) → [`Pencil.moment_step`](formal/Unified/PriorMoments.lean#L28) → [`Pencil.divided`](formal/Unified/ResolventTests.lean#L28)
+
+**614.** [`Paper.T81`](formal/Unified/PaperCosmos.lean#L341) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45) → [`Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) → [`Pencil.determined`](formal/Unified/AxisDetermination.lean#L38)
+
+</details>
+
+<a id="route-90"></a>
+
+### 90 · [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359)
+
+排除 / Excluded　[`Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40) · [`Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99)
+
+<details>
+<summary>展开路径 · Show paths (7)</summary>
+
+**615.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71)
+
+**616.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45)
+
+**617.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Pencil.mean_ae`](formal/Unified/SparseRecovery.lean#L51) → [`Pencil.mean_finite`](formal/Unified/SparseRecovery.lean#L41)
+
+**618.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Pencil.mean_ae`](formal/Unified/SparseRecovery.lean#L51)
+
+**619.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Pencil.accumulation_filter`](formal/Unified/SparseRecovery.lean#L15)
+
+**620.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Cosmos.comparison`](formal/Unified/ErrorComparison.lean#L98)
+
+**621.** [`Paper.T82`](formal/Unified/PaperCosmos.lean#L359) → [`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) → [`Cosmos.quantum_convex`](formal/Unified/QuantumComparison.lean#L15)
+
+</details>
+
+<a id="route-91"></a>
+
+### 91 · [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372)
+
+排除 / Excluded　[`Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) · [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (6)</summary>
+
+**622.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30)
+
+**623.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) → [`PriorObstruction.table_exists`](formal/Unified/FiniteBlindSpots.lean#L9)
+
+**624.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) → [`PriorObstruction.exact_test`](formal/Unified/FiniteScores.lean#L71)
+
+**625.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) → [`PriorObstruction.only_listed`](formal/Unified/RationalDecisions.lean#L60)
+
+**626.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) → [`PriorObstruction.listed`](formal/Unified/RationalDecisions.lean#L44) → [`PriorObstruction.degree_product`](formal/Unified/RationalDecisions.lean#L20)
+
+**627.** [`Paper.T83`](formal/Unified/PaperCosmos.lean#L372) → [`PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) → [`PriorObstruction.exact_test`](formal/Unified/FiniteScores.lean#L71) → [`PriorObstruction.excess`](formal/Unified/FiniteScores.lean#L52)
+
+</details>
+
+<a id="route-92"></a>
+
+### 92 · [`Paper.T84`](formal/Unified/PaperCosmos.lean#L387)
+
+排除 / Excluded　[`Einstein.pure_gauge`](formal/Unified/FlatEinstein.lean#L118) · [`Prehistory.access_core`](formal/Unified/FiniteCosmos.lean#L18)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**628.** [`Paper.T84`](formal/Unified/PaperCosmos.lean#L387) → [`Histories.development`](formal/Unified/RelationalGravity.lean#L29)
+
+**629.** [`Paper.T84`](formal/Unified/PaperCosmos.lean#L387) → [`Histories.development`](formal/Unified/RelationalGravity.lean#L29) → [`Histories.observer_eq`](formal/Unified/RelationalGravity.lean#L24)
+
+**630.** [`Paper.T84`](formal/Unified/PaperCosmos.lean#L387) → [`Histories.development`](formal/Unified/RelationalGravity.lean#L29) → [`Histories.observer_eq`](formal/Unified/RelationalGravity.lean#L24) → [`Histories.descends`](formal/Unified/RelationalGravity.lean#L20)
+
+</details>
+
+<a id="route-93"></a>
+
+### 93 · [`Paper.T84_detection`](formal/Unified/PaperCosmos.lean#L402)
+
+排除 / Excluded　[`Einstein.pure_gauge`](formal/Unified/FlatEinstein.lean#L118) · [`Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**631.** [`Paper.T84_detection`](formal/Unified/PaperCosmos.lean#L402) → [`Histories.detects_gauge`](formal/Unified/RelationalGravity.lean#L99)
+
+**632.** [`Paper.T84_detection`](formal/Unified/PaperCosmos.lean#L402) → [`Histories.detects_gauge`](formal/Unified/RelationalGravity.lean#L99) → [`Histories.point_profile`](formal/Unified/RelationalGravity.lean#L71)
+
+**633.** [`Paper.T84_detection`](formal/Unified/PaperCosmos.lean#L402) → [`Histories.detects_gauge`](formal/Unified/RelationalGravity.lean#L99) → [`Histories.point_profile`](formal/Unified/RelationalGravity.lean#L71) → [`Histories.point_cost`](formal/Unified/RelationalGravity.lean#L65)
+
+</details>
+
+<a id="route-94"></a>
+
+### 94 · [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418)
+
+排除 / Excluded　[`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) · [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77)
+
+<details>
+<summary>展开路径 · Show paths (10)</summary>
+
+**634.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32)
+
+**635.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.matter_band`](formal/Unified/FieldNet.lean#L90)
+
+**636.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19)
+
+**637.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41)
+
+**638.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24)
+
+**639.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139)
+
+**640.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139) → [`Cauchy.splice_eq`](formal/Unified/GreenCut.lean#L44)
+
+**641.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139) → [`Cauchy.restrict_support`](formal/Unified/GreenCut.lean#L63)
+
+**642.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139) → [`Cauchy.stays_physical`](formal/Unified/GreenCut.lean#L130)
+
+**643.** [`Paper.T85`](formal/Unified/PaperCosmos.lean#L418) → [`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cosmos.dense_recovery`](formal/Unified/PriorLaws.lean#L58)
+
+</details>
+
+<a id="route-95"></a>
+
+### 95 · [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441)
+
+排除 / Excluded　[`Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) · [`Histories.development`](formal/Unified/RelationalGravity.lean#L29)
+
+<details>
+<summary>展开路径 · Show paths (11)</summary>
+
+**644.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13)
+
+**645.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Einstein.pure_gauge`](formal/Unified/FlatEinstein.lean#L118)
+
+**646.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.linearGravity`](formal/Unified/GravitySystem.lean#L75) → [`Einstein.linearGravity._proof_4`](formal/Unified/GravitySystem.lean#L75) → [`Einstein.linear_bianchi`](formal/Unified/FlatEinstein.lean#L100)
+
+**647.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Einstein.gravity_band`](formal/Unified/GravitySystem.lean#L119) → [`Einstein.from_waves`](formal/Unified/GravitySystem.lean#L107) → [`Einstein.fixed_wave`](formal/Unified/FlatEinstein.lean#L108)
+
+**648.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Einstein.pure_gauge`](formal/Unified/FlatEinstein.lean#L118) → [`Einstein.subsidiary_wave`](formal/Unified/FlatEinstein.lean#L67)
+
+**649.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Einstein.gravity_band`](formal/Unified/GravitySystem.lean#L119)
+
+**650.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Einstein.gravity_band`](formal/Unified/GravitySystem.lean#L119) → [`Einstein.from_waves`](formal/Unified/GravitySystem.lean#L107)
+
+**651.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19)
+
+**652.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139)
+
+**653.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139) → [`Cauchy.stays_physical`](formal/Unified/GreenCut.lean#L130)
+
+**654.** [`Paper.T86`](formal/Unified/PaperCosmos.lean#L441) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) → [`Cosmos.dense_recovery`](formal/Unified/PriorLaws.lean#L58)
+
+</details>
+
+<a id="route-96"></a>
+
+### 96 · [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463)
+
+排除 / Excluded　[`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) · [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (9)</summary>
+
+**655.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61)
+
+**656.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56)
+
+**657.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`FLRW.regular_coefficients`](formal/Unified/FLRWModes.lean#L54)
+
+**658.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51)
+
+**659.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) → [`Slab.build`](formal/Unified/CanonicalFlow.lean#L19) → [`Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) → [`Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44)
+
+**660.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) → [`Slab.build`](formal/Unified/CanonicalFlow.lean#L19) → [`Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) → [`Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44) → [`Slab.linear_steps`](formal/Unified/LinearSlab.lean#L13)
+
+**661.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) → [`Slab.build`](formal/Unified/CanonicalFlow.lean#L19) → [`Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) → [`Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44) → [`Slab.across`](formal/Unified/PatchFlow.lean#L65)
+
+**662.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) → [`Slab.build`](formal/Unified/CanonicalFlow.lean#L19) → [`Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) → [`Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44) → [`Slab.across`](formal/Unified/PatchFlow.lean#L65) → [`Slab.span_steps`](formal/Unified/PatchFlow.lean#L47) → [`Slab.glue`](formal/Unified/PatchFlow.lean#L15)
+
+**663.** [`Paper.T87`](formal/Unified/PaperCosmos.lean#L463) → [`FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) → [`Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) → [`Slab.reaches`](formal/Unified/SlabDynamics.lean#L28) → [`Slab.right_inverse`](formal/Unified/CanonicalFlow.lean#L71) → [`Slab.area`](formal/Unified/CanonicalFlow.lean#L52) → [`Slab.wronskian`](formal/Unified/HamiltonMode.lean#L59)
+
+</details>
+
+<a id="route-97"></a>
+
+### 97 · [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478)
+
+排除 / Excluded　[`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**664.** [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29)
+
+**665.** [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) → [`FLRW.equal_sector`](formal/Unified/CosmicField.lean#L21)
+
+**666.** [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) → [`FLRW.equal_sector`](formal/Unified/CosmicField.lean#L21) → [`Slab.slice_range`](formal/Unified/SlabDynamics.lean#L76)
+
+**667.** [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) → [`FLRW.equal_sector`](formal/Unified/CosmicField.lean#L21) → [`FLRW.regular_coefficients`](formal/Unified/FLRWModes.lean#L54)
+
+**668.** [`Paper.T88`](formal/Unified/PaperCosmos.lean#L478) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+</details>
+
+<a id="route-98"></a>
+
+### 98 · [`Paper.T89`](formal/Unified/PaperCosmos.lean#L499)
+
+排除 / Excluded　[`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) · [`Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (4)</summary>
+
+**669.** [`Paper.T89`](formal/Unified/PaperCosmos.lean#L499) → [`FLRW.cosmic_complete`](formal/Unified/CosmicField.lean#L44)
+
+**670.** [`Paper.T89`](formal/Unified/PaperCosmos.lean#L499) → [`FLRW.cosmic_complete`](formal/Unified/CosmicField.lean#L44) → [`FLRW.equal_sector`](formal/Unified/CosmicField.lean#L21)
+
+**671.** [`Paper.T89`](formal/Unified/PaperCosmos.lean#L499) → [`FLRW.cosmic_complete`](formal/Unified/CosmicField.lean#L44) → [`Cosmos.dense_recovery`](formal/Unified/PriorLaws.lean#L58)
+
+**672.** [`Paper.T89`](formal/Unified/PaperCosmos.lean#L499) → [`FLRW.cosmic_complete`](formal/Unified/CosmicField.lean#L44) → [`Cosmos.kosaki_identity`](formal/Unified/KosakiRisk.lean#L75)
+
+</details>
+
+<a id="route-99"></a>
+
+### 99 · [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518)
+
+排除 / Excluded　[`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+<details>
+<summary>展开路径 · Show paths (7)</summary>
+
+**673.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+**674.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.lift_inner`](formal/Unified/GaussianHilbert.lean#L32)
+
+**675.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.isometry`](formal/Unified/KetSpace.lean#L63)
+
+**676.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.shift_single`](formal/Unified/KetSpace.lean#L59)
+
+**677.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.core`](formal/Unified/KetSpace.lean#L49) → [`Coherent.core._proof_1`](formal/Unified/KetSpace.lean#L49) → [`Coherent.positive`](formal/Unified/GaussianKernel.lean#L68)
+
+**678.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.core`](formal/Unified/KetSpace.lean#L49) → [`Coherent.core._proof_1`](formal/Unified/KetSpace.lean#L49) → [`Coherent.positive`](formal/Unified/GaussianKernel.lean#L68) → [`Coherent.exp_gram`](formal/Unified/GramPositive.lean#L44)
+
+**679.** [`Paper.T90`](formal/Unified/PaperCosmos.lean#L518) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.core`](formal/Unified/KetSpace.lean#L49) → [`Coherent.core._proof_1`](formal/Unified/KetSpace.lean#L49) → [`Coherent.positive`](formal/Unified/GaussianKernel.lean#L68) → [`Coherent.exp_gram`](formal/Unified/GramPositive.lean#L44) → [`Coherent.gram_power`](formal/Unified/GramPositive.lean#L19)
+
+</details>
+
+<a id="route-100"></a>
+
+### 100 · [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532)
+
+排除 / Excluded　[`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) · [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**680.** [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+**681.** [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) → [`Coherent.tail_frequent`](formal/Unified/NoImplementer.lean#L23)
+
+**682.** [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) → [`Coherent.tail_frequent`](formal/Unified/NoImplementer.lean#L23) → [`Coherent.finite_coeff`](formal/Unified/FiniteExcitation.lean#L53)
+
+**683.** [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) → [`Coherent.tail_frequent`](formal/Unified/NoImplementer.lean#L23) → [`Coherent.finite_coeff`](formal/Unified/FiniteExcitation.lean#L53) → [`Coherent.fresh`](formal/Unified/FiniteExcitation.lean#L39) → [`Coherent.off_support`](formal/Unified/FiniteExcitation.lean#L33)
+
+**684.** [`Paper.T91`](formal/Unified/PaperCosmos.lean#L532) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) → [`Coherent.gauss_diff`](formal/Unified/NoImplementer.lean#L38)
+
+</details>
+
+<a id="route-101"></a>
+
+### 101 · [`Paper.T92`](formal/Unified/PaperCosmos.lean#L543)
+
+排除 / Excluded　[`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+<details>
+<summary>展开路径 · Show paths (2)</summary>
+
+**685.** [`Paper.T92`](formal/Unified/PaperCosmos.lean#L543) → [`Radiation.background`](formal/Unified/RadiationBackground.lean#L14)
+
+**686.** [`Paper.T92`](formal/Unified/PaperCosmos.lean#L543) → [`Radiation.background`](formal/Unified/RadiationBackground.lean#L14) → [`Radiation.scale_pos`](formal/Unified/Radiation.lean#L16)
+
+</details>
+
+<a id="route-102"></a>
+
+### 102 · [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559)
+
+排除 / Excluded　[`Radiation.background`](formal/Unified/RadiationBackground.lean#L14) · [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+<details>
+<summary>展开路径 · Show paths (6)</summary>
+
+**687.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60)
+
+**688.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Radiation.pulse_mode`](formal/Unified/Radiation.lean#L37)
+
+**689.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Radiation.pulse_mode`](formal/Unified/Radiation.lean#L37) → [`Radiation.pulse_deriv`](formal/Unified/Radiation.lean#L22)
+
+**690.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Radiation.endpoint`](formal/Unified/Radiation.lean#L46)
+
+**691.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Radiation.beginning`](formal/Unified/Radiation.lean#L44)
+
+**692.** [`Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Slab.determined`](formal/Unified/CanonicalFlow.lean#L79)
+
+</details>
+
+<a id="route-103"></a>
+
+### 103 · [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571)
+
+排除 / Excluded　[`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77)
+
+<details>
+<summary>展开路径 · Show paths (10)</summary>
+
+**693.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63)
+
+**694.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54)
+
+**695.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55)
+
+**696.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+**697.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Radiation.dilation`](formal/Unified/ExpandingWeyl.lean#L17)
+
+**698.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Radiation.dilation`](formal/Unified/ExpandingWeyl.lean#L17) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60)
+
+**699.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.label_law`](formal/Unified/ExpandingWeyl.lean#L35)
+
+**700.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.label_CCR`](formal/Unified/ExpandingWeyl.lean#L44)
+
+**701.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.label_CCR`](formal/Unified/ExpandingWeyl.lean#L44) → [`Coherent.canonical_relations`](formal/Unified/WeylRelations.lean#L39)
+
+**702.** [`Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29)
+
+</details>
+
+<a id="route-104"></a>
+
+### 104 · [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592)
+
+排除 / Excluded　[`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) · [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (7)</summary>
+
+**703.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51)
+
+**704.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.dilution`](formal/Unified/HalfBit.lean#L23)
+
+**705.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.dilute_total`](formal/Unified/HalfBit.lean#L40)
+
+**706.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35)
+
+**707.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35) → [`Cosmos.log_cap`](formal/Unified/FiniteSignal.lean#L12)
+
+**708.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35) → [`Cosmos.blend_bound`](formal/Unified/MixedReference.lean#L62)
+
+**709.** [`Paper.T93`](formal/Unified/PaperCosmos.lean#L592) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35) → [`Cosmos.prior_positive`](formal/Unified/MixedReference.lean#L21)
+
+</details>
+
+<a id="route-105"></a>
+
+### 105 · [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604)
+
+排除 / Excluded　[`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13)
+
+<details>
+<summary>展开路径 · Show paths (28)</summary>
+
+**710.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Radiation.background`](formal/Unified/RadiationBackground.lean#L14)
+
+**711.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.two_polarizations`](formal/Unified/PhysicalSector.lean#L12)
+
+**712.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.two_polarizations`](formal/Unified/PhysicalSector.lean#L12) → [`Polarization.two_modes`](formal/Unified/TensorTrace.lean#L39)
+
+**713.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.two_polarizations`](formal/Unified/PhysicalSector.lean#L12) → [`Polarization.two_modes`](formal/Unified/TensorTrace.lean#L39) → [`Polarization.onto`](formal/Unified/TensorTrace.lean#L32)
+
+**714.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17)
+
+**715.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Coherent.unbounded_dimension`](formal/Unified/InfiniteField.lean#L46)
+
+**716.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Coherent.unbounded_dimension`](formal/Unified/InfiniteField.lean#L46) → [`Coherent.independent`](formal/Unified/InfiniteField.lean#L34)
+
+**717.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Coherent.strong`](formal/Unified/RegularWeyl.lean#L58)
+
+**718.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75)
+
+**719.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66)
+
+**720.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+**721.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) → [`Coherent.core`](formal/Unified/KetSpace.lean#L49) → [`Coherent.core._proof_1`](formal/Unified/KetSpace.lean#L49) → [`Coherent.positive`](formal/Unified/GaussianKernel.lean#L68) → [`Coherent.exp_gram`](formal/Unified/GramPositive.lean#L44)
+
+**722.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Radiation.regular`](formal/Unified/Radiation.lean#L55)
+
+**723.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63)
+
+**724.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Radiation.dilation`](formal/Unified/ExpandingWeyl.lean#L17) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60)
+
+**725.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Radiation.dilation`](formal/Unified/ExpandingWeyl.lean#L17) → [`Radiation.squeeze`](formal/Unified/Radiation.lean#L60) → [`Radiation.pulse_mode`](formal/Unified/Radiation.lean#L37)
+
+**726.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55)
+
+**727.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+**728.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) → [`Coherent.tail_frequent`](formal/Unified/NoImplementer.lean#L23)
+
+**729.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.label_CCR`](formal/Unified/ExpandingWeyl.lean#L44) → [`Coherent.canonical_relations`](formal/Unified/WeylRelations.lean#L39)
+
+**730.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29)
+
+**731.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) → [`Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+**732.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.signal`](formal/Unified/GaussianSignal.lean#L45)
+
+**733.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.signal`](formal/Unified/GaussianSignal.lean#L45) → [`Radiation.seen`](formal/Unified/GaussianSignal.lean#L37) → [`Radiation.opposite_value`](formal/Unified/GaussianSignal.lean#L26)
+
+**734.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.signal`](formal/Unified/GaussianSignal.lean#L45) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51)
+
+**735.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.signal`](formal/Unified/GaussianSignal.lean#L45) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) → [`Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35)
+
+**736.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Radiation.regular`](formal/Unified/Radiation.lean#L55) → [`Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) → [`Slab.build`](formal/Unified/CanonicalFlow.lean#L19) → [`Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) → [`Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44)
+
+**737.** [`Paper.T94`](formal/Unified/PaperCosmos.lean#L604) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.label_law`](formal/Unified/ExpandingWeyl.lean#L35) → [`Slab.local_relation`](formal/Unified/SlabDynamics.lean#L70) → [`Slab.from_slice`](formal/Unified/SlabDynamics.lean#L39) → [`Slab.reconstruction`](formal/Unified/CanonicalFlow.lean#L61) → [`Slab.wronskian`](formal/Unified/HamiltonMode.lean#L59)
+
+</details>
+
+<a id="route-106"></a>
+
+### 106 · [`Paper.T95`](formal/Unified/PaperClosure.lean#L11)
+
+排除 / Excluded　[`Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124) · [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+<details>
+<summary>展开路径 · Show paths (14)</summary>
+
+**738.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.smallest`](formal/Unified/ClosedField.lean#L12)
+
+**739.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.sub_generated`](formal/Unified/NormalCosts.lean#L31)
+
+**740.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.generated_eq`](formal/Unified/NormalCosts.lean#L19)
+
+**741.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51)
+
+**742.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51)
+
+**743.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67)
+
+**744.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55)
+
+**745.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) → [`Amplify.amplify_commutation`](formal/Unified/OperatorMatrices.lean#L59)
+
+**746.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) → [`Amplify.amplify_commutation`](formal/Unified/OperatorMatrices.lean#L59) → [`Amplify.entries`](formal/Unified/OperatorMatrices.lean#L37)
+
+**747.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) → [`Amplify.commutes`](formal/Unified/JointOrbit.lean#L41)
+
+**748.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) → [`Amplify.commutes`](formal/Unified/JointOrbit.lean#L41) → [`Amplify.adjoint_lift`](formal/Unified/Amplification.lean#L60)
+
+**749.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.pairing`](formal/Unified/StrongStar.lean#L58)
+
+**750.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71)
+
+**751.** [`Paper.T95`](formal/Unified/PaperClosure.lean#L11) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) → [`Cosmos.kosaki_identity`](formal/Unified/KosakiRisk.lean#L75)
+
+</details>
+
+<a id="route-107"></a>
+
+### 107 · [`Paper.T96`](formal/Unified/PaperClosure.lean#L26)
+
+排除 / Excluded　[`Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13)
+
+<details>
+<summary>展开路径 · Show paths (15)</summary>
+
+**752.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17)
+
+**753.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66)
+
+**754.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63)
+
+**755.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) → [`Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) → [`Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) → [`Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) → [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+**756.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Coherent.strong`](formal/Unified/RegularWeyl.lean#L58)
+
+**757.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24)
+
+**758.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43)
+
+**759.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.mixed_test`](formal/Unified/NormalVectors.lean#L44)
+
+**760.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.pure_test`](formal/Unified/NormalVectors.lean#L38)
+
+**761.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71)
+
+**762.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51)
+
+**763.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67)
+
+**764.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) → [`Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) → [`Amplify.amplify_commutation`](formal/Unified/OperatorMatrices.lean#L59)
+
+**765.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) → [`Torus.witness`](formal/Unified/TensorTorus.lean#L75) → [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+**766.** [`Paper.T96`](formal/Unified/PaperClosure.lean#L26) → [`Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) → [`Radiation.signal`](formal/Unified/GaussianSignal.lean#L45) → [`Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51)
+
+</details>
+
+<a id="route-108"></a>
+
+### 108 · [`Paper.T97`](formal/Unified/PaperSignal.lean#L18)
+
+排除 / Excluded　[`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44)
+
+<details>
+<summary>展开路径 · Show paths (12)</summary>
+
+**767.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28)
+
+**768.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Radiation.signal_size`](formal/Unified/ProbeAmplitude.lean#L12)
+
+**769.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Radiation.signal_size`](formal/Unified/ProbeAmplitude.lean#L12) → [`Radiation.opposite_value`](formal/Unified/GaussianSignal.lean#L26)
+
+**770.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Cosmos.probe_lower`](formal/Unified/SignalBounds.lean#L14)
+
+**771.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Cosmos.reference_upper`](formal/Unified/SignalBounds.lean#L33)
+
+**772.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Cosmos.probe_lower`](formal/Unified/SignalBounds.lean#L14) → [`Cosmos.scalar_increment`](formal/Unified/SquareGap.lean#L49)
+
+**773.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) → [`Cosmos.reference_upper`](formal/Unified/SignalBounds.lean#L33) → [`Cosmos.variance`](formal/Unified/MixedReference.lean#L48)
+
+**774.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Cosmos.between`](formal/Unified/SignalIntegral.lean#L45)
+
+**775.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Cosmos.between`](formal/Unified/SignalIntegral.lean#L45) → [`Cosmos.integral_lower`](formal/Unified/SignalIntegral.lean#L30)
+
+**776.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Cosmos.between`](formal/Unified/SignalIntegral.lean#L45) → [`Cosmos.log_upper`](formal/Unified/SignalIntegral.lean#L9)
+
+**777.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71)
+
+**778.** [`Paper.T97`](formal/Unified/PaperSignal.lean#L18) → [`Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) → [`Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) → [`Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) → [`Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67)
+
+</details>
+
+<a id="route-109"></a>
+
+### 109 · [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13)
+
+排除 / Excluded　[`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) · [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58)
+
+<details>
+<summary>展开路径 · Show paths (6)</summary>
+
+**779.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.realized_constraint`](formal/Unified/SolutionGravity.lean#L42)
+
+**780.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51)
+
+**781.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27)
+
+**782.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) → [`Einstein.probe_gauge`](formal/Unified/TracePair.lean#L75)
+
+**783.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) → [`Einstein.probe_gauge`](formal/Unified/TracePair.lean#L75) → [`Einstein.gauge_trace`](formal/Unified/TracePair.lean#L54)
+
+**784.** [`Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) → [`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) → [`Einstein.vect_divergence`](formal/Unified/TraceDivergence.lean#L18)
+
+</details>
+
+<a id="route-110"></a>
+
+### 110 · [`Paper.T98`](formal/Unified/PaperSources.lean#L22)
+
+排除 / Excluded　[`Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) · [`Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) · [`Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40)
+
+<details>
+<summary>展开路径 · Show paths (18)</summary>
+
+**785.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.extend_tests`](formal/Unified/TestExtension.lean#L12)
+
+**786.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.same_test_probe`](formal/Unified/TestExtension.lean#L36)
+
+**787.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.label_gauge`](formal/Unified/SolutionGravity.lean#L35)
+
+**788.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.label_gauge`](formal/Unified/SolutionGravity.lean#L35) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27)
+
+**789.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52)
+
+**790.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.recover_tensor`](formal/Unified/SolutionGravity.lean#L30)
+
+**791.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42)
+
+**792.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42) → [`Einstein.einstein_pair`](formal/Unified/FormalAdjoint.lean#L34)
+
+**793.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42) → [`Einstein.einstein_pair`](formal/Unified/FormalAdjoint.lean#L34) → [`Einstein.tensor_box_pair`](formal/Unified/FormalAdjoint.lean#L25)
+
+**794.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42) → [`Einstein.einstein_pair`](formal/Unified/FormalAdjoint.lean#L34) → [`Einstein.tensor_box_pair`](formal/Unified/FormalAdjoint.lean#L25) → [`Einstein.box_pair`](formal/Unified/FormalAdjoint.lean#L12)
+
+**795.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) → [`Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42) → [`Einstein.einstein_pair`](formal/Unified/FormalAdjoint.lean#L34) → [`Einstein.gauge_dual`](formal/Unified/TraceDivergence.lean#L39)
+
+**796.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.label_gauge`](formal/Unified/SolutionGravity.lean#L35) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) → [`Einstein.probe_gauge`](formal/Unified/TracePair.lean#L75)
+
+**797.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.label_gauge`](formal/Unified/SolutionGravity.lean#L35) → [`Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) → [`Einstein.probe_gauge`](formal/Unified/TracePair.lean#L75) → [`Einstein.gauge_trace`](formal/Unified/TracePair.lean#L54)
+
+**798.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13)
+
+**799.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.gravity_band`](formal/Unified/GravitySystem.lean#L119)
+
+**800.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) → [`Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139)
+
+**801.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24)
+
+**802.** [`Paper.T98`](formal/Unified/PaperSources.lean#L22) → [`Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) → [`Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19)
 
 </details>

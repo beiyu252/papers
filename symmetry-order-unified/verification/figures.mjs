@@ -1,6 +1,6 @@
-/** Rebuild the nine vector figures using Node.js 20+ without packages.
+/** Rebuild the ten vector figures using Node.js 20+ without packages.
  *  Run with --check to compare the generated SVGs with the published ones.
- *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figures 6–9 are numerical. */
+ *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figures 6–9 are numerical. Figure 10 samples the analytic bounds in Theorem 97. */
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 const dir = new URL("../figures/",import.meta.url);
@@ -402,4 +402,28 @@ emitPair("ellipse","Four observations on the entropy level of a two-level orbit.
   parts.push(dot(X(1.5),Y(qubit(1.5).e),teal,8));
   return parts.join("\n");
 });
-console.log("PASS  nine figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples, 385 interval samples, 513 clock samples, 513 qubit phases and four exact sample radii");
+{
+const ink='#152f42',teal='#006c63',orange='#af5027',gray='#627583',x=t=>95+540*t,y=a=>347-596*a,r=t=>Math.round(t*1000)/1000
+let s=['<svg width="930" height="414" viewBox="0 0 930 414" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">','<title id="title">G(s) / s</title>','<desc id="desc">For zero less than s less than one, the prior integrand lies between (1-s)/(4e) and 1/(3+s). A dashed line denotes the weaker upper bound 1/(2(1+s)).</desc>','<rect width="930" height="414" fill="white"/>']
+const line=(a,b,c,d,color,w=1.25)=>s.push('<path d="M '+r(a)+' '+r(b)+' L '+r(c)+' '+r(d)+'" stroke="'+color+'" stroke-width="'+w+'"/>')
+const label=(a,b,word,size=23,col=ink,align='middle',bold=false)=>s.push('<text x="'+r(a)+'" y="'+r(b)+'" fill="'+col+'" font-family="Arial" font-weight="'+(bold?700:400)+'" font-size="'+size+'" text-anchor="'+align+'">'+word+'</text>')
+const curve=(fn,color,dash=false)=>{let z=points(fn);s.push('<path d="M '+z.join(' L ')+'" fill="none" stroke="'+color+'" stroke-width="4.5" '+(dash?'stroke-dasharray="10 7" ':'')+'/>');for(let t of [0,1])s.push('<circle cx="'+x(t)+'" cy="'+r(y(fn(t)))+'" r="5.3" fill="white" stroke="'+color+'" stroke-width="3"/>')}
+const lo=t=>(1-t)/(4*Math.E),hi=t=>1/(3+t),old=t=>1/(2*(1+t)),points=fn=>Array.from({length:241},(_,j)=>r(x(j/240))+' '+r(y(fn(j/240))))
+s.push('<path d="M '+points(lo).concat(points(hi).reverse()).join(' L ')+' Z" fill="#e2f3ef"/>')
+for(let i=0;i<=5;i++){let a=i/10,b=i/5;line(x(0),y(a),x(1),y(a),'#cad9dc');label(72,y(a)+8,a?a.toFixed(1):'0',22,gray,'end');line(x(b),y(0),x(b),y(.5),'#d9e2e4');label(x(b),y(0)+34,b,22,gray)}
+line(x(0),y(0),x(1),y(0),ink,2);line(x(0),y(0),x(0),y(.5),ink,2)
+label(93,30,'G(s) / s',24,ink,'start',true);label(664,357,'s',25,ink,'start',true)
+curve(old,gray,true);curve(hi,teal);curve(lo,orange);
+line(x(.48),y(old(.48))-3,660,94,gray,1.7);line(660,94,680,94,gray,1.7);label(696,102,'1 / (2(1 + s))',26,gray,'start')
+line(x(.73),y(hi(.73))+3,660,215,teal,1.7);line(660,215,680,215,teal,1.7);label(696,223,'1 / (3 + s)',26,teal,'start',true)
+line(x(.68),y(lo(.68))-3,660,296,orange,1.7);line(660,296,680,296,orange,1.7);label(696,304,'(1 − s) / (4e)',26,orange,'start',true)
+label(x(.44),y(.168)+8,'G(s) / s',27,teal,'middle',true)
+s.push('</svg>')
+const file=new URL("bounds.svg",dir), svg=s.join("\n")+"\n";
+if(check)assert.equal(svg,readFileSync(file,"utf8"),"bounds");
+else writeFileSync(file,svg);
+for(let j=1;j<240;++j){let t=j/240;assert(0<lo(t)&&lo(t)<hi(t)&&hi(t)<old(t))}
+assert(Math.abs(1/(8*Math.E*Math.LN2)-0.06634223067788038)<1e-15)
+assert(Math.abs(Math.log2(4/3)-0.41503749927884376)<1e-15)
+}
+console.log("PASS  ten figures, cosmological bounds, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples, 385 interval samples, 513 clock samples, 513 qubit phases and four exact sample radii");

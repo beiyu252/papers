@@ -1,8 +1,8 @@
 # A Unified Definition and Conservation Law for Symmetry–Order Information
 
-**Binary prediction, relative entropy and finite-time entropy rigidity**
+**From binary prediction and entropy rigidity to fields and gravity**
 
-Preprint 1.5 · 1 January 2027 · Not peer reviewed
+Preprint 1.6 · 1 January 2027 · Not peer reviewed
 
 [PDF](paper.en.pdf) · [中文版](paper.md) · [Typst](paper.en.typ) · [Formal proofs and verification](verification/) · [Proof index](verification/PROOFS.md) · [Review tables](REVIEW.en.md)
 
@@ -20,11 +20,11 @@ $$
 \log_2 d-S_{\mathrm{vN}}(\rho)=\frac{1}{\ln 2}\int_0^1\frac{G_t(\rho)}{t}\,dt.
 $$
 
-For arbitrary histories the two laws are universally equivalent exactly when $d\le2$. We give tests for fixed families and endpoint constraints. Finite or limiting comparisons can replace mixing closure and access to the maximally mixed state.
+The two conservation laws are universally equivalent on arbitrary histories exactly for $d\le2$. Under a fixed real-linear equation, validity and constant entropy on a nontrivial interval force isospectrality. Given the generator, the sharp guarantee for sampling within prescribed open sets is $d^2+1$.
 
-For a fixed real-linear equation, validity and constant entropy on a nontrivial interval force a unique isospectral extension by states. This implies constant $G$. The converse fails in dimension three. A common valid reading at samples with a real cluster point suffices, even at rank loss or a one-sided limit. With the generator given, the sharp guarantee for selection in arbitrary open sets is $d^2+1$ samples. We give error criteria and Lean 4 proofs.
+Without assuming a global unitary we characterize finite all-state conservation by preparation histories. In infinite dimensions a spectral representation and cost comparison for two inputs yield conservation from complete Cauchy data. Quantized tensor modes on an expanding background give a positive finite example without endpoint implementation in the chosen Gaussian representation. Lean 4 checks the mathematics. Application to our universe needs physical evidence.
 
-**Keywords**　symmetry–order conservation, quantum relative entropy, binary prediction, entropy rigidity, analytic continuation, Lean 4
+**Keywords**　symmetry–order conservation, quantum relative entropy, binary prediction, entropy rigidity, fields, gravity, Lean 4
 
 <a id="sec-contents"></a>
 
@@ -134,7 +134,7 @@ For a fixed real-linear equation, validity and constant entropy on a nontrivial 
 
 #### Conventions
 
-Time $s$, preparation prior $t$ and retained fraction $r$ are independent. Fix $d\ge1$, $a=1/d$ and $u=aI$. Spectra include multiplicity and zeros. Sections 14–34 reuse letters locally, including $a$ for a limit point and $t$ for time.
+Time $s$, preparation prior $t$ and retained fraction $r$ are independent. Fix $d\ge1$, $a=1/d$ and $u=aI$. Spectra include multiplicity and zeros. Sections 14–35 reuse letters locally, including $a$ for a limit point and $t$ for time.
 
 We write $\ln$ for the natural logarithm. Von Neumann entropy and relative entropy $D_2$ use bits. The subscript is the base. The group has probability measure $\mu$ and the weight on priors is $\nu$.
 
@@ -221,9 +221,6 @@ Sections 11–13 compare the laws. Section 11.10 poses the orbit question and §
   - [35.11  Minimality and the almost-everywhere test](#sec-35-11)
   - [35.12  Dimension one and the order of choices](#sec-35-12)
   - [35.13  Four hits in two dimensions](#sec-35-13)
-- [36  Formalization and verification](#sec-36)
-- [37  Discussion and conclusions](#sec-37)
-- [References](#sec-refs)
 
 #### How much time is needed?
 
@@ -233,7 +230,90 @@ For the finite interval see Theorem 39. Section 22 removes the logarithmic obstr
 
 With no bound on dimension see Theorem 51. For spectra or drift see Theorem 53. For entropy alone see Theorem 55 for an unknown generator and Theorems 69–70 for the sharp count with a given generator. For errors see Theorem 65 and (305).
 
-Footer links lead to Lean. The review tables cover D1–D7, T1–T70 and all displays.
+The next page covers conservation without a global unitary and the formalization.
+
+<a id="sec-cosmos"></a>
+
+## Contents III   Fields and gravity
+
+- [36  Conservation without a global unitary](#sec-36)
+  - [36.1  How far back can a preparation be traced?](#sec-36-1)
+  - [36.2  Constructing an inverse from arbitrarily deep predecessors](#sec-36-2)
+  - [36.3  Why surjectivity preserves multiplicities](#sec-36-3)
+  - [36.4  One reading across all inputs](#sec-36-4)
+  - [36.5  The finite total and two counterexamples](#sec-36-5)
+- [37  Information from two costs](#sec-37)
+  - [37.1  An exact test for comparison of decisions](#sec-37-1)
+  - [37.2  When does one integral suffice?](#sec-37-2)
+  - [37.3  Quantum inputs and the order of multiplication](#sec-37-3)
+  - [37.4  One-way operations and reverse simulation](#sec-37-4)
+  - [37.5  An optimality certificate without inversion](#sec-37-5)
+- [38  Where does the reference come from?](#sec-38)
+  - [38.1  Recovering the original matrix gain](#sec-38-1)
+  - [38.2  Matching both components and the total](#sec-38-2)
+  - [38.3  How to compare different time slices](#sec-38-3)
+- [39  Integration and spectra in infinite dimension](#sec-39)
+  - [39.1  Connection with operator relative entropy](#sec-39-1)
+  - [39.2  Scalar experiments on measurable spaces](#sec-39-2)
+  - [39.3  Singular endpoints and extended relative entropy](#sec-39-3)
+  - [39.4  A scalar spectrum for quantum experiments](#sec-39-4)
+  - [39.5  The common null space and two real forms](#sec-39-5)
+  - [39.6  One finite model for every prior](#sec-39-6)
+  - [39.7  From finite tests to one limiting measure](#sec-39-7)
+- [40  Priors with a limit point determine the spectrum](#sec-40)
+  - [40.1  Recovering every moment by divided differences](#sec-40-1)
+  - [40.2  A conservation test that is always finite](#sec-40-2)
+  - [40.3  Blind spots of any finite prior list](#sec-40-3)
+- [41  Physical histories, gauge and Cauchy data](#sec-41)
+  - [41.1  Using complete initial data for gravity](#sec-41-1)
+  - [41.2  Starting from one-sided source solutions](#sec-41-2)
+  - [41.3  Moving a physical source into the band](#sec-41-3)
+  - [41.4  Time slices for matter fields](#sec-41-4)
+  - [41.5  Linearized gravity on flat spacetime](#sec-41-5)
+  - [41.6  The constrained gravitational field](#sec-41-6)
+- [42  Infinitely many modes on an expanding spacetime](#sec-42)
+  - [42.1  From local existence to the entire interval](#sec-42-1)
+  - [42.2  An explicit inverse from the symplectic form](#sec-42-2)
+  - [42.3  The Cauchy problem without a common ultraviolet cutoff](#sec-42-3)
+  - [42.4  Cosmological conservation on a field algebra](#sec-42-4)
+  - [42.5  When is the result global?](#sec-42-5)
+- [43  A quantum field in an expanding universe](#sec-43)
+  - [43.1  Positivity of the Gaussian kernel](#sec-43-1)
+  - [43.2  Hilbert completion and the Weyl relations](#sec-43-2)
+  - [43.3  Regularity and infinite dimension](#sec-43-3)
+  - [43.4  A direct obstruction to implementation](#sec-43-4)
+  - [43.5  Radiation background and integer-frequency solutions](#sec-43-5)
+  - [43.6  Unitary implementation at unchanged labels](#sec-43-6)
+  - [43.7  Choosing a positive finite experiment](#sec-43-7)
+  - [43.8  Two tensor polarizations at each nonzero wave vector](#sec-43-8)
+  - [43.9  Four conclusions in a single model](#sec-43-9)
+- [44  From field generators to a von Neumann algebra](#sec-44)
+  - [44.1  Testing a square-summable family at once](#sec-44-1)
+  - [44.2  A decision and its adjoint together](#sec-44-2)
+  - [44.3  Two-way simulation and equality at closure](#sec-44-3)
+  - [44.4  Verifying the states on the field algebra](#sec-44-4)
+  - [44.5  The expanding example after closure](#sec-44-5)
+  - [44.6  A nonzero lower bound from one field probe](#sec-44-6)
+  - [44.7  From the prior curve to total information](#sec-44-7)
+- [45  Empirical scope and a gravity derivation](#sec-45)
+  - [45.1  Three levels of gravitational conclusions](#sec-45-1)
+  - [45.2  How to test a proposed conservation law](#sec-45-2)
+  - [45.3  Deriving the field relation by integration by parts](#sec-45-3)
+  - [45.4  Trace reversal and the gauge test](#sec-45-4)
+  - [45.5  Formal self-adjointness and solution labels](#sec-45-5)
+  - [45.6  Time-band conservation from physical tests](#sec-45-6)
+- [46  Formalization and verification](#sec-46)
+- [47  Discussion and conclusions](#sec-47)
+- [References I](#sec-refs)
+- [References II   Fields and gravity](#sec-fieldrefs)
+
+#### From preparation to dynamics
+
+Section 36 keeps the finite-dimensional definition. Sections 37–40 extend it to two specified inputs, with prior $t$ or $s$ and $K$ in nats. Sections 41–44 derive conservation from field equations, using $\tau$ for conformal time. Section 45 separates physical inputs and conclusions.
+
+#### Checking the proofs
+
+Footer links lead to Lean sources. The review tables cover D1–D10, T1–T98, 484 numbered equations and 245 auxiliary steps. See §46 for verification.
 
 <a id="sec-1"></a>
 
@@ -251,9 +331,9 @@ Quantum estimation under quadratic loss goes back to Personick [\[3\]](#ref-3). 
 
 Sections 2–4 derive both definitions from one experiment. Sections 5–10 study measurements and preparations forcing isospectrality. Sections 11–13 separate the quantifiers in the implications and give exact tests, optimal counts and dimension thresholds for continuous paths.
 
-Section 11.10 asks about one orbit. Sections 14–20 prove the global result and continuation argument of [\[2\]](#ref-2), §17. Sections 21–26 remove global validity as a hypothesis. Sections 27–35 treat sampling, counterexamples, errors and sharp counts.
+Section 11.10 poses the single-orbit problem. Sections 14–35 treat continuation, intervals and sampling. Sections 36–45 derive conditions from preparations, observables and Cauchy evolution and analyze gravitational examples.
 
-**[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`compact_relative`](verification/formal/Unified/RelativeEntropy.lean#L122) · [`conservation_from_overlap`](verification/formal/Unified/MinimumOverlap.lean#L84) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21)
+**[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
 
 <a id="sec-2"></a>
 
@@ -5443,31 +5523,1879 @@ A rational interval test solves the four equations for the initial value and the
 
 <a id="sec-36"></a>
 
-## 36  Formalization and verification
+## 36  Conservation without a global unitary
+
+Here the universe means the complete physical system specified by a model. We must decide which data describe the same history, which experiments compare the preparations and how to transfer the reference between slices. A state at one time cannot settle a conservation law.
+
+#### Three distinct questions
+
+In finite dimensions consider a fixed step of a dynamical law. What preparation condition forces it to preserve every state spectrum? Sections 36.1–36.5 give an equivalence. The test uses different preparations. A single history can conserve the quantity under weaker conditions.
+
+In infinite dimensions a uniform density matrix generally does not exist. Sections 37–40 reconstruct the readings from two inputs and two costs and recover the earlier total and components. Given one direction of information comparison, when is equality of a single finite integral enough?
+
+Sections 41–44 address the mechanism. Complete Cauchy data determine observables on solutions. We derive this from supports, constraints and equations of motion and construct a field on an expanding spacetime. Its information is strictly positive and conserved, yet no unitary in the chosen Gaussian representation implements the specified label evolution.
+
+*The conclusions concern models. Section 45 discusses the missing evidence for our universe.*
+
+**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-36-1"></a>
+
+### 36.1  How far back can a preparation be traced?
+
+Let $D$ consist of all density matrices in $M_d(\mathbb C)$, $d\ge1$. Fix a complex-linear map $F$ subject only to $F(D)\subseteq D$. This entails forward validity and consistency on mixtures. We assume no complete positivity, unitality, inverse or Hamiltonian.
+
+<a id="def-8"></a>
+
+#### Definition 8. Preparations with predecessors and a common reachable set
+
+<a id="eq-343"></a>
+
+$$
+\mathcal A(F):\quad\exists K\subseteq D,\quad\operatorname{span}_{\mathbb C} K=M_d,\qquad K\subseteq\overline{F(K)}. \tag{343}
+$$
+
+<a id="eq-344"></a>
+
+$$
+C_F=\bigcap_{n\ge0}\overline{F^n(D)},\qquad \mathcal C(F):\quad\operatorname{span}_{\mathbb C} C_F=M_d. \tag{344}
+$$
+
+Each Hermitian matrix is a real linear combination of rank-one states. Decomposing any matrix into Hermitian and skew-Hermitian parts shows that $D$ spans the complex space. Under $\mathcal C$, extract $d^2$ fixed targets from $C_F$. Compactness of each $F^n(D)$ makes every limiting target exactly reachable at that depth.
+
+For any $B\in D$ and $0<r\le1$, the preparations $(1-r)B+rD$ still span. They include $B$, so subtraction recovers $rD$. Small variations can therefore suffice for spanning. The predecessor condition needs a separate test.
+
+**[Lean 4](verification/PROOFS.md#sec-36-1)**　[`Paper.D8`](verification/formal/Unified/PaperCosmos.lean#L17) · [`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`core_basis`](verification/formal/Unified/Calibration.lean#L71) · [`dilute_span`](verification/formal/Unified/Calibration.lean#L36)
+
+<a id="sec-36-2"></a>
+
+### 36.2  Constructing an inverse from arbitrarily deep predecessors
+
+<a id="thm-71"></a>
+
+> **Theorem 71. Finite-dimensional equivalences.** Under §36.1 fix any $0<t<1$. The following seven conditions are equivalent. Each conservation test quantifies over all input states.
+
+<a id="eq-345"></a>
+
+$$
+\mathcal A(F)\iff\mathcal C(F)\iff F(D)=D\iff \operatorname{spec}(F\rho)=\operatorname{spec}(\rho)\ \ (\rho\in D). \tag{345}
+$$
+
+<a id="eq-346"></a>
+
+$$
+\mathcal C(F)\iff P\circ F=P\iff G_t\circ F=G_t\iff S\circ F=S. \tag{346}
+$$
+
+Start with $\mathcal A$. Compactness makes $F(\overline K)$ closed, giving $\overline K\subseteq F(\overline K)$. Iteration gives $K\subseteq C_F$. Surjectivity allows $K=D$. It remains to derive surjectivity from $\mathcal C$.
+
+Evaluate operators on a fixed target basis $p_j$. The evaluation map has a continuous linear left inverse and the tuples for $F^n$ lie in the compact set $D^{d^2}$. Extract $F^{n_i}\to B$ with increasing indices. For each $j$ take a convergent subsequence of predecessors of $p_j$ at those depths. Then $p_j\in B(D)$, so $B$ is onto.
+
+<a id="eq-347"></a>
+
+$$
+r_i=n_{i+1}-n_i-1,\quad F^{r_{i_k}}\to C,\qquad CFB=FCB=B. \tag{347}
+$$
+
+The same compactness gives the last subsequence. Cancel the surjection $B$ to get $CF=FC=1$. Closedness gives $C(D)\subseteq D$.
+
+**[Lean 4](verification/PROOFS.md#sec-36-2)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`access_core`](verification/formal/Unified/FiniteCosmos.lean#L18) · [`compact_steps`](verification/formal/Unified/DeepHistories.lean#L70) · [`reverse_step`](verification/formal/Unified/DeepHistories.lean#L90)
+
+<a id="sec-36-3"></a>
+
+### 36.3  Why surjectivity preserves multiplicities
+
+Let $P_j,Q_i$ be rank-one projections in orthonormal eigenbases of the input and output. The following real matrix is nonnegative. Each column sums to one since $F(P_j)\in D$. It transports the two eigenvalue lists.
+
+<a id="eq-348"></a>
+
+$$
+M_{ij}=\operatorname{Tr}(Q_i F(P_j)),\qquad p=\lambda(\rho),\quad q=\lambda(F\rho)=Mp. \tag{348}
+$$
+
+For each $i$, surjectivity on $D$ provides $Y\in D$ with $F(Y)=Q_i$. Write $Y=\sum_k u_k R_k$ in its own eigenbasis. Each $u_k\le1$ and all responses are nonnegative. Thus
+
+<a id="eq-349"></a>
+
+$$
+1=\sum_k u_k\operatorname{Tr}(Q_iF(R_k))\le\operatorname{Tr}(Q_i F(1))=\sum_j M_{ij}. \tag{349}
+$$
+
+The total is $d$, forcing each row sum to one. The doubly stochastic comparison yields both strict inequalities below unless the lists agree up to permutation. Equivalently use strict convexity on each row. Equality requires mixing only equal input values, and column sums then force multiplicities.
+
+<a id="eq-350"></a>
+
+$$
+G_t(F\rho)<G_t(\rho),\qquad E(F\rho)<E(\rho). \tag{350}
+$$
+
+The inverse from §36.2 is itself onto $D$. A spectral change would give the opposite strict inequalities on reversal. Thus the entire spectrum is preserved, including nullity.
+
+**[Lean 4](verification/PROOFS.md#sec-36-3)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`response_one`](verification/formal/Unified/FrameTransport.lean#L88) · [`frame_doubly`](verification/formal/Unified/FrameTransport.lean#L108) · [`eigen_transport`](verification/formal/Unified/FrameTransport.lean#L123) · [`reverse_spectrum`](verification/formal/Unified/PositiveStep.lean#L51)
+
+<a id="sec-36-4"></a>
+
+### 36.4  One reading across all inputs
+
+If $G_t(F\rho)=G_t(\rho)$ for every input at one fixed prior, take $\rho=1/d$ with $1$ denoting the identity matrix. The gain is a sum of nonnegative terms with positive denominators. The output must be uniform. For entropy conservation the same follows from the unique zero of the entropy deficit. By linearity,
+
+<a id="eq-351"></a>
+
+$$
+F(1/d)=1/d,\qquad F(1)=1. \tag{351}
+$$
+
+The row sums of §36.3 are now one directly. Either conservation test excludes the strict branch and forces equal spectra. Equal spectra preserve every symmetric spectral function.
+
+#### Measuring only purity
+
+Let $P(X)=\operatorname{Tr}(X^2)$ and use the Hilbert–Schmidt norm. Apply purity conservation to two states and their midpoint. Linearity and the following identity make $F$ an isometry on $D$.
+
+<a id="eq-352"></a>
+
+$$
+\|X-Y\|_2^2=2P(X)+2P(Y)-4P((X+Y)/2). \tag{352}
+$$
+
+If $X\notin F(D)$, compactness gives positive distance $\delta$ from the image. For $m>n$ the distance between iterates equals $\|F^{m-n}X-X\|_2\ge\delta$, contradicting compactness. This proves surjectivity and completes Theorem 71.
+
+**[Lean 4](verification/PROOFS.md#sec-36-4)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`prior_spectrum`](verification/formal/Unified/PositiveStep.lean#L79) · [`entropy_spectrum`](verification/formal/Unified/PositiveStep.lean#L96) · [`purity_onto`](verification/formal/Unified/PurityReturn.lean#L70)
+
+<a id="sec-36-5"></a>
+
+### 36.5  The finite total and two counterexamples
+
+<a id="thm-72"></a>
+
+> **Theorem 72. Conservation from preparations.** If $F(D)\subseteq D$ and $\mathcal A(F)$ holds, then $F(1)=1$. All gains relative to the maximally mixed input and their totals are conserved. In (353) take a prior measure $\nu$ finite on compact sets. Section 38 identifies the experiments.
+
+<a id="eq-353"></a>
+
+$$
+\int_{(0,1)}G_t(F\rho)\,\frac{d\nu(t)}{t}=\int_{(0,1)}G_t(\rho)\,\frac{d\nu(t)}{t}. \tag{353}
+$$
+
+By Theorem 71 only the order of eigenvalues can change. Take $d=2$ for both examples. Transposition $X\mapsto X^\top$ satisfies the conclusions. It reverses products, and the units $E_{01},E_{10}$ exclude implementation by a single unitary conjugation. This example tests the stated assumptions.
+
+#### An invertible linear formula can lose information
+
+<a id="eq-354"></a>
+
+$$
+F(X)=X/2+\operatorname{Tr}(X)1/4,\qquad (1,0)\longmapsto(3/4,1/4). \tag{354}
+$$
+
+The map is the identity on scalars and halves traceless matrices. It is injective, but the equal-prior gain falls from $1/3$ to $1/15$. For any $N$ choose a basis in $F^N(D)$. It is reachable at every depth $m\le N$. A basis independent of $N$ would contradict the strict loss by Theorem 71.
+
+**[Lean 4](verification/PROOFS.md#sec-36-5)**　[`Paper.T72`](verification/formal/Unified/PaperCosmos.lean#L66) · [`Paper.T72_transpose`](verification/formal/Unified/PaperCosmos.lean#L81) · [`Paper.T72_noise`](verification/formal/Unified/PaperCosmos.lean#L93) · [`Paper.T72_panels`](verification/formal/Unified/PaperCosmos.lean#L106)
+
+<a id="sec-37"></a>
+
+## 37  Information from two costs
+
+Drop the dimension bound. An experiment $A$ specifies a set $S$ of decisions and two nonnegative real costs $m,a$. For each real $r$ require a constant decision with costs $((1-r)^2,r^2)$. This calibration supplies a common baseline across experiments.
+
+<a id="def-9"></a>
+
+#### Definition 9. Risk, gain and integrated total
+
+<a id="eq-355"></a>
+
+$$
+R_t(z)=t m(z)+(1-t)a(z),\quad b_A(t)=\inf_{z\in S} R_t(z),\qquad 0<t<1. \tag{355}
+$$
+
+<a id="eq-356"></a>
+
+$$
+G_A(t)=1-\frac{b_A(t)}{t(1-t)},\qquad I_\nu(A)=\int_{(0,1)}G_A(t)\,\frac{d\nu(t)}{t}. \tag{356}
+$$
+
+Choosing $r=t$ gives $0\le b_A(t)\le t(1-t)$ and $0\le G_A\le1$. An infimum of affine functions is concave. It is finite and hence continuous in the open interval. Thus $G_A$ is continuous and measurable. No topology on decisions or attainment of the infimum is needed.
+
+For $S\subseteq T$ with the same costs, $G_S\le G_T$. As in the earlier decomposition, integrate the restricted reading and the increase obtained by adding decisions separately.
+
+<a id="eq-357"></a>
+
+$$
+I_\nu(T)=I_\nu(S)+\int_{(0,1)}\frac{G_T(t)-G_S(t)}{t}\,d\nu(t). \tag{357}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-37)**　[`Paper.D9`](verification/formal/Unified/PaperCosmos.lean#L29) · [`bayes_bounds`](verification/formal/Unified/DecisionRisk.lean#L57) · [`continuous_profile`](verification/formal/Unified/DecisionRisk.lean#L84) · [`split_total`](verification/formal/Unified/PriorLaws.lean#L24)
+
+<a id="sec-37-1"></a>
+
+### 37.1  An exact test for comparison of decisions
+
+Use the error vector $e_A(x)=(m_A(x),a_A(x))$ with coordinatewise order. Write $A\preceq_\delta B$ if $B$ can simulate $A$ to tolerance $\delta\ge0$ as follows. The same $y$ must control both costs. Write $\preceq=\preceq_0$.
+
+<a id="eq-358"></a>
+
+$$
+\forall x\in S_A\ \forall\varepsilon>0\ \exists y\in S_B,\quad e_B(y)\le e_A(x)+(\delta+\varepsilon)(1,1). \tag{358}
+$$
+
+<a id="thm-73"></a>
+
+> **Theorem 73. Comparison.** Both experiments are calibrated. If $U_B=e_B(S_B)+[0,\infty)^2$ is convex, the following equivalence holds.
+
+<a id="eq-359"></a>
+
+$$
+A\preceq_\delta B\iff \forall t\in(0,1),\quad b_B(t)\le b_A(t)+\delta. \tag{359}
+$$
+
+For necessity take the weighted sum, send $\varepsilon$ to zero and take the infimum. Conversely fix $x$ and put $p=e_A(x)+\delta(1,1)$. If $p$ lies outside $\overline{U_B}$, strict separation supplies a linear functional $\ell$ and a constant $c$.
+
+<a id="eq-360"></a>
+
+$$
+\ell(p)<c<\ell(u)\quad (u\in\overline{U_B}),\qquad \ell(v)=\alpha v_1+\beta v_2. \tag{360}
+$$
+
+Upward rays force $\alpha,\beta\ge0$. A zero coefficient contradicts $p\ge0$ and a calibration point $(1,0)$ or $(0,1)$. Normalize by $\alpha+\beta$ to get $t=\alpha/(\alpha+\beta)$ in the interior. Then $b_B(t)>R_t^A(x)+\delta$, a contradiction. Thus $p$ is in the closure and arbitrarily small neighborhoods supply $y$.
+
+**[Lean 4](verification/PROOFS.md#sec-37-1)**　[`Paper.T73`](verification/formal/Unified/PaperCosmos.lean#L120) · [`sharp_comparison`](verification/formal/Unified/ErrorComparison.lean#L86) · [`error_closure`](verification/formal/Unified/ErrorComparison.lean#L68) · [`positive_axes`](verification/formal/Unified/ErrorComparison.lean#L44)
+
+<a id="sec-37-2"></a>
+
+### 37.2  When does one integral suffice?
+
+<a id="thm-74"></a>
+
+> **Theorem 74. Converse from one finite total.** Suppose $A\preceq B$, both experiments are calibrated, and $U_A$ is convex. Let $\nu$ charge each nonempty open interval and $I_\nu(A)<\infty$. Then
+
+<a id="eq-361"></a>
+
+$$
+I_\nu(A)=I_\nu(B)\iff G_A|_{(0,1)}=G_B|_{(0,1)}\iff B\preceq A. \tag{361}
+$$
+
+The gap $G_B-G_A$ is nonnegative, so equality of finite integrals forces it to vanish almost everywhere. A positive value would persist on an open interval by continuity. Theorem 73 gives reverse simulation. Conversely the two simulation inequalities give pointwise equality and equality of every total. Separate choices for individual decisions do not entail a common recovery channel.
+
+#### Equal infinite totals can hide loss
+
+Take three outcomes with $p=(1/2,1/2,0)$ and $q=(0,0,1)$ under squared loss. Unrestricted real scores distinguish perfectly. When the last two outcomes are merged the optimal score is $(1,t/(2-t),t/(2-t))$.
+
+<a id="eq-362"></a>
+
+$$
+G_A(t)=\frac{1-t}{2-t}<1=G_B(t),\qquad I_{dt}(A)=I_{dt}(B)=+\infty. \tag{362}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-37-2)**　[`Paper.T74`](verification/formal/Unified/PaperCosmos.lean#L134) · [`Paper.T74_infinite`](verification/formal/Unified/PaperCosmos.lean#L147) · [`one_finite`](verification/formal/Unified/PriorLaws.lean#L40) · [`infinite_warning`](verification/formal/Unified/SingularLoss.lean#L99)
+
+<a id="sec-37-3"></a>
+
+### 37.3  Quantum inputs and the order of multiplication
+
+Let $\mathcal M$ be a unital real star algebra with involution compatible with real scalars. A complex operator algebra may be viewed as real while retaining all elements. Use $\omega,\eta$ for actual and reference readings in the following sense. The real part of a complex state gives such a functional.
+
+<a id="def-10"></a>
+
+#### Definition 10. Quantum experiment for two inputs
+
+<a id="eq-363"></a>
+
+$$
+\omega\in\operatorname{Hom}_{\mathbb R}(\mathcal M,\mathbb R),\quad \omega(1)=1,\quad\omega(X^*)=\omega(X),\quad\omega(X^*X)\ge0. \tag{363}
+$$
+
+<a id="eq-364"></a>
+
+$$
+m(Z)=\omega((1-Z)^*(1-Z)),\qquad a(Z)=\eta(ZZ^*). \tag{364}
+$$
+
+Decisions $Z$ need not be self-adjoint. The order in the second term corresponds to the variational formula for relative entropy, as the substitution in §39.1 shows. Any real linear decision space containing $1$ has the constant decisions $r1$ with the required costs.
+
+Write $Q(X)=\omega(X^*X)$. For $a+b=1$, expansion and real linearity give
+
+<a id="eq-365"></a>
+
+$$
+Q(aX+bY)=aQ(X)+bQ(Y)-abQ(X-Y). \tag{365}
+$$
+
+For nonnegative weights both costs are convex. A convex decision set thus has a convex upper cost set, as needed in Theorem 73.
+
+**[Lean 4](verification/PROOFS.md#sec-37-3)**　[`Paper.D10`](verification/formal/Unified/PaperCosmos.lean#L34) · [`opposite`](verification/formal/Unified/FieldStates.lean#L28) · [`Cosmos.normalized`](verification/formal/Unified/FieldStates.lean#L41) · [`quantum_convex`](verification/formal/Unified/QuantumComparison.lean#L15) · [`Paper.T75`](verification/formal/Unified/PaperCosmos.lean#L162)
+
+<a id="sec-37-4"></a>
+
+### 37.4  One-way operations and reverse simulation
+
+Consider a real-linear unital star-preserving map $L:\mathcal M\to\mathcal N$. Specify source inputs $(\omega,\eta)$ and target inputs $(\rho,\sigma)$. Demand compatible readings and test the Schwarz inequalities only against these two target inputs.
+
+<a id="eq-366"></a>
+
+$$
+\rho L=\omega,\quad\sigma L=\eta,\qquad \tau((LX)^*LX)\le\tau(L(X^*X))\quad(\tau=\rho,\sigma). \tag{366}
+$$
+
+<a id="thm-75"></a>
+
+> **Theorem 75. Two-input transport.** Let $A,B$ use all decisions in the respective algebras. The displayed conditions imply $A\preceq B$. If $\nu$ charges nonempty open sets and $I_\nu(A)$ is finite, its conservation is equivalent to $B\preceq A$.
+
+Insert $1-Z$ into the first comparison and $Z^*$ into the second. The same decision $LZ$ realizes both bounds, and Theorem 74 applies. For a homomorphism the costs are identical for each image decision. One must still check whether decisions outside the image provide extra information.
+
+#### Density supplies the other direction
+
+If a decision set contains constants and is dense in a topology making both costs continuous, intersect the two admissible neighborhoods to get simulation. Continuity of multiplication, subtraction, involution and the inputs is sufficient. Section 44 obtains the required approximation directly from the bicommutant.
+
+**[Lean 4](verification/PROOFS.md#sec-37-4)**　[`Paper.T75`](verification/formal/Unified/PaperCosmos.lean#L162) · [`schwarz`](verification/formal/Unified/QuantumComparison.lean#L31) · [`exact_observables`](verification/formal/Unified/QuantumComparison.lean#L42) · [`complete_slice`](verification/formal/Unified/QuantumComparison.lean#L59)
+
+<a id="sec-37-5"></a>
+
+### 37.5  An optimality certificate without inversion
+
+For the unrestricted quantum experiment introduce the positive semidefinite real symmetric form $B_t$ and the linear residual $d_Z$. Symmetry follows from invariance of readings under the adjoint.
+
+<a id="eq-367"></a>
+
+$$
+B_t(X,Y)=t\omega(X^*Y)+(1-t)\eta(YX^*),\qquad d_Z(Y)=t\omega(Y)-B_t(Z,Y). \tag{367}
+$$
+
+<a id="eq-368"></a>
+
+$$
+R_t(Z+rY)-R_t(Z)=r^2B_t(Y,Y)-2r d_Z(Y). \tag{368}
+$$
+
+Writing $b$ for the unrestricted infimum gives an exact certificate for any $\delta\ge0$,
+
+<a id="eq-369"></a>
+
+$$
+R_t(Z)\le b+\delta\iff \forall Y,\quad d_Z(Y)^2\le\delta B_t(Y,Y). \tag{369}
+$$
+
+The left side says the increment plus $\delta$ is nonnegative along every line. Complete the square for positive quadratic coefficient. For coefficient zero, nonnegativity on the real line forces the linear term to vanish. Conversely set $Y=W-Z$ and $r=1$ and take the infimum over $W$.
+
+Consequently a restriction is lossless exactly when its decisions satisfy the right side for arbitrarily small positive $\delta$. If the residual vanishes identically at $Z$, substituting $Y=Z$ gives $b=t-t\omega(Z)$. The certificate needs neither compactness, invertible normal equations nor attainment.
+
+**[Lean 4](verification/PROOFS.md#sec-37-5)**　[`certificate`](verification/formal/Unified/SquareGap.lean#L71) · [`increment`](verification/formal/Unified/SquareGap.lean#L39) · [`scalar_increment`](verification/formal/Unified/SquareGap.lean#L49) · [`sufficient_decisions`](verification/formal/Unified/SquareGap.lean#L100)
+
+<a id="sec-38"></a>
+
+## 38  Where does the reference come from?
+
+<a id="thm-76"></a>
+
+> **Theorem 76. Scope of a tracial reference.** Suppose the input $\tau$ is cyclic, so $\tau(XY)=\tau(YX)$. On a full matrix algebra there is exactly one such input. In an algebra with two isometries of orthogonal ranges there is none.
+
+<a id="eq-370"></a>
+
+$$
+\tau(X)=\frac{\operatorname{Re}\operatorname{Tr}X}{d}\quad (X\in M_d(\mathbb C)). \tag{370}
+$$
+
+Matrix units give $\tau(E_{ii})=\tau(E_{ij}E_{ji})=\tau(E_{jj})$. These diagonal values sum to one. Cycling diagonal projections kills off-diagonal terms. Taking adjoints kills the readings on $iE_{jj}$. Real linearity proves the formula, and cyclicity of ordinary trace gives existence.
+
+Now suppose $u^*u=v^*v=1$ and $u^*v=0$. The projections $P=uu^*$ and $Q=vv^*$ are orthogonal. Cyclicity requires $\tau(P)=\tau(Q)=1$. Hence
+
+<a id="eq-371"></a>
+
+$$
+0\le\tau((1-P-Q)^*(1-P-Q))=1-1-1=-1. \tag{371}
+$$
+
+For example, sending a countable orthonormal basis to its even and odd positions gives such isometries. The physical source of the second input must therefore be specified in the extension. Different references generally give different values.
+
+**[Lean 4](verification/PROOFS.md#sec-38)**　[`Paper.T76`](verification/formal/Unified/PaperCosmos.lean#L180) · [`Paper.T76_infinite`](verification/formal/Unified/PaperCosmos.lean#L193) · [`mixed_cyclic`](verification/formal/Unified/IntrinsicTrace.lean#L93) · [`no_trace`](verification/formal/Unified/IntrinsicTrace.lean#L16)
+
+<a id="sec-38-1"></a>
+
+### 38.1  Recovering the original matrix gain
+
+Take $\omega(X)=\operatorname{Re}\operatorname{Tr}(\rho X)$ and the tracial reference of §38. Write $a=1/d$ and $\rho=V\operatorname{diag}(p)V^*$. For fixed $0<t<1$ set
+
+<a id="eq-372"></a>
+
+$$
+z_i=\frac{t p_i}{t p_i+(1-t)a},\qquad Z=V\operatorname{diag}(z)V^*. \tag{372}
+$$
+
+Multiply by each denominator and conjugate back. Multiply the resulting identity on the right by $Y$ and take the real trace. Self-adjointness of $Z$ and cyclicity give a vanishing residual in §37.5.
+
+<a id="eq-373"></a>
+
+$$
+t\rho Z+(1-t)a Z=t\rho,\qquad b(t)=t-t\operatorname{Tr}(\rho Z). \tag{373}
+$$
+
+Thus inclusion of non-self-adjoint decisions leaves the optimum unchanged. Using $\sum_i p_i=\sum_i a=1$ gives
+
+<a id="eq-374"></a>
+
+$$
+G_{\omega,\tau}(t)=\sum_i\frac{t(1-t)(p_i-a)^2}{tp_i+(1-t)a}=G_t(\rho). \tag{374}
+$$
+
+Every matrix commuting with $\rho$ preserves its eigenspaces and hence commutes with $Z$. This remains true at degeneracies and will be needed for the symmetry restriction.
+
+**[Lean 4](verification/PROOFS.md#sec-38-1)**　[`matrix_minimizer`](verification/formal/Unified/MatrixPrior.lean#L93) · [`matrix_profile`](verification/formal/Unified/MatrixPrior.lean#L124) · [`stationarity`](verification/formal/Unified/MatrixPrior.lean#L61) · [`decision_identity`](verification/formal/Unified/MatrixPrior.lean#L72)
+
+<a id="sec-38-2"></a>
+
+### 38.2  Matching both components and the total
+
+Use the unitary action, probability measure and weak averaging hypotheses of the earlier sections. Write $\bar\rho$ for the averaged state. Within all matrix decisions $T$, let $S$ consist of the $Z$ for which both $Z$ and $Z^*$ commute with every $U_g$.
+
+<a id="thm-77"></a>
+
+> **Theorem 77. Agreement with Definition 3.** For the tracial reference and a prior measure $\nu$ finite on compact sets, the restricted integral gives the earlier symmetry term and the increment gives order. Their sum is the original total.
+
+<a id="eq-375"></a>
+
+$$
+G_S(t)=G_t(\bar\rho),\quad G_T(t)=G_t(\rho),\quad G_T(t)-G_S(t)=O_t. \tag{375}
+$$
+
+<a id="eq-376"></a>
+
+$$
+\mathcal I_\nu(\rho,U)=\left(I_\nu(S),\int_{(0,1)}(G_T-G_S)\,\frac{d\nu(t)}{t}\right),\quad C_\nu=I_\nu(T). \tag{376}
+$$
+
+Proof. For $Z\in S$, the square $(1-Z)^*(1-Z)$ is invariant. The original and averaged states therefore give identical values for this cost. The other cost uses only the reference. The averaged state commutes with the representation. By §38.1 its unrestricted optimum belongs to $S$. This proves the pointwise identities. Integration finishes the proof.
+
+Conservation of the total still permits transfer between components. For fields without a specified restriction we discuss the total alone.
+
+**[Lean 4](verification/PROOFS.md#sec-38-2)**　[`Paper.T77`](verification/formal/Unified/PaperCosmos.lean#L208) · [`Paper.T77_total`](verification/formal/Unified/PaperCosmos.lean#L227) · [`fixed_risk`](verification/formal/Unified/MatrixSplit.lean#L38) · [`fixed_profile`](verification/formal/Unified/MatrixSplit.lean#L51)
+
+<a id="sec-38-3"></a>
+
+### 38.3  How to compare different time slices
+
+Fix two inputs $\omega,\eta$ on a solution algebra $\mathcal B$. A unital real star homomorphism $j_s$ maps the slice algebra $\mathcal A_s$ into $\mathcal B$. The slice inputs are obtained by composition. The same solution can then have different coordinate readings at different times.
+
+<a id="eq-377"></a>
+
+$$
+\omega_s=\omega\circ j_s,\qquad \eta_s=\eta\circ j_s,\qquad G_s(t)=G_{j_s(\mathcal A_s)}(t). \tag{377}
+$$
+
+<a id="thm-78"></a>
+
+> **Theorem 78. Slice conservation.** Suppose each of two slice images can simulate the full solution algebra at zero tolerance in the sense of §37.1. Then the gains coincide at every prior and all prior integrals agree.
+
+A homomorphism sends both squares to the corresponding image squares. This proves the display. The inclusion gives simulation in the other direction, so the forward argument of Theorem 73 suffices. Both readings equal the solution-algebra reading. The argument also applies after quotienting out gauge directions if both inputs descend to the quotient.
+
+For full matrix slices of the same size, assume density-matrix actual readings and a cyclic reference on the solution algebra. Cyclicity survives pullback. Theorems 76–77 recover the original $G_t$ and all prior integrals. Without a cyclic reference the conserved quantity describes distinguishability of the specified pair.
+
+**[Lean 4](verification/PROOFS.md#sec-38-3)**　[`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T78_finite`](verification/formal/Unified/PaperCosmos.lean#L265) · [`pull_cost`](verification/formal/Unified/CovariantSlice.lean#L36) · [`slice_independence`](verification/formal/Unified/CovariantSlice.lean#L58)
+
+<a id="sec-39"></a>
+
+## 39  Integration and spectra in infinite dimension
+
+Write $K$ for the total of Definition 9 with $d\nu=dt$, measured in nats. We first give a variational identity for all calibrated experiments. We then construct a unique scalar spectral representation for the gains of any real linear space of quantum decisions containing the unit.
+
+#### A change of variables for nonnegative integrands
+
+<a id="eq-378"></a>
+
+$$
+k(r)=\inf_z\left(\frac{m(z)}{r}+a(z)\right),\qquad t=(1+r)^{-1},\quad r>0. \tag{378}
+$$
+
+Since $t/(1-t)=1/r$, we have $k(r)=b(t)/(1-t)$. Constant decisions give $k(r)\le t$. The substitution is a decreasing bijection from the positive half-line onto the open unit interval with derivative $-t^2$.
+
+<a id="eq-379"></a>
+
+$$
+\frac1{1+r}-k(r)=t^2\frac{G(t)}t,\qquad K=\int_0^\infty\left(\frac1{1+r}-k(r)\right)dr. \tag{379}
+$$
+
+Keep the difference inside the integral. Integrating the two terms separately can give divergent expressions. The derivation allows $K=+\infty$ and does not require an optimizer at any scale. Division by $\ln 2$ converts to bits. In the matrix experiment of §38.1 this yields the original entropy deficit.
+
+**[Lean 4](verification/PROOFS.md#sec-39)**　[`kosaki_identity`](verification/formal/Unified/KosakiRisk.lean#L75) · [`parallel_eq`](verification/formal/Unified/KosakiRisk.lean#L44) · [`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310)
+
+<a id="sec-39-1"></a>
+
+### 39.1  Connection with operator relative entropy
+
+Allow decisions in the full algebra of Definition 10. Put $s=1-t$. Use the quadratic expression of [\[13\]](#ref-13), Proposition 3.5, equation (39), with normalized inputs and natural logarithm units.
+
+<a id="eq-380"></a>
+
+$$
+V_s(A)=\frac{1+\omega(A+A^*)+(1-s)\omega(A^*A)+s\eta(AA^*)}{s}. \tag{380}
+$$
+
+Set $Z=-tA$. Expand $m(Z)$ and use $a(Z)=t^2\eta(AA^*)$ to get
+
+<a id="eq-381"></a>
+
+$$
+V_{1-t}(A)=\frac1t\left(\frac{R_t(-tA)}{t(1-t)}-1\right),\quad \inf_A V_{1-t}(A)=-\frac{G(t)}t. \tag{381}
+$$
+
+<a id="eq-382"></a>
+
+$$
+K=\int_0^1-\inf_A V_{1-t}(A)\,dt. \tag{382}
+$$
+
+#### Which identification uses the literature?
+
+For normal states on a von Neumann algebra, in the setting of the Kosaki variational formula, this unrestricted integral gives Araki relative entropy $D(\omega\Vert\eta)$, see [\[12\]](#ref-12) [\[13\]](#ref-13). The squares and signs fix the order of the arguments. Incompatible supports can lead to infinity.
+
+Lean verifies the identity from the quadratic expression to our integral. Identification with the definition by relative modular operators uses the cited results. The spectral representation and conservation proofs below take place entirely within the quadratic experiment and also apply to real linear subspaces.
+
+**[Lean 4](verification/PROOFS.md#sec-39-1)**　[`Paper.T79_variational`](verification/formal/Unified/PaperCosmos.lean#L296) · [`variational_glb`](verification/formal/Unified/VariationalEntropy.lean#L29) · [`cost_substitution`](verification/formal/Unified/VariationalEntropy.lean#L18)
+
+<a id="sec-39-2"></a>
+
+### 39.2  Scalar experiments on measurable spaces
+
+Let $\lambda$ be a countable sum of finite measures and $p,q$ nonnegative measurable probability densities. Decisions are bounded measurable real functions. The costs integrate $(1-z)^2p$ and $z^2q$ respectively. Put $h_t=tp+(1-t)q$. Set fractions to zero at common zeros.
+
+<a id="eq-383"></a>
+
+$$
+z_t=\frac{tp}{h_t},\qquad H_t(p,q)=\frac{(1-t)(p-q)^2}{h_t}. \tag{383}
+$$
+
+For pointwise weighted loss $r_t(z)=tp(1-z)^2+(1-t)qz^2$, completing the square gives
+
+<a id="eq-384"></a>
+
+$$
+r_t(z)=t(1-t)\big((1-t)p+tq-tH_t(p,q)\big)+h_t(z-z_t)^2. \tag{384}
+$$
+
+The first term is nonnegative, so $H_t\le ((1-t)p+tq)/t$. This ensures integrability for each interior prior. Integrate for every admissible decision and use attainment by $z_t$ and normalization of both densities to obtain
+
+<a id="eq-385"></a>
+
+$$
+b(t)=\int\frac{t(1-t)pq}{h_t}\,d\lambda,\qquad \frac{G(t)}t=\int H_t(p,q)\,d\lambda. \tag{385}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-39-2)**　[`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`scalar_gap`](verification/formal/Unified/SpectralKernel.lean#L35) · [`bayes_formula`](verification/formal/Unified/SpectralRisk.lean#L74) · [`kernel_profile`](verification/formal/Unified/SpectralEntropy.lean#L25)
+
+<a id="sec-39-3"></a>
+
+### 39.3  Singular endpoints and extended relative entropy
+
+<a id="thm-79"></a>
+
+> **Theorem 79. Scalar entropy formula.** Under §39.2, $K$ equals the extended relative entropy of the probability densities. The identities remain valid for an infinite value.
+
+Put $\Psi(p,q)=p\ln(p/q)-p+q$, with $\Psi(0,q)=q$ and $\Psi(p,0)=+\infty$ for $p>0$. For $p,q>0$ write $h=q+t(p-q)$. When $p\ne q$, $H_t=p(p-q)/h-(p-q)$. Integration gives
+
+<a id="eq-386"></a>
+
+$$
+\int_0^1 H_t(p,q)\,dt=\Psi(p,q). \tag{386}
+$$
+
+For $p=0<q$ the kernel is $q$. For $q=0<p$ it is $p(1-t)/t$ and diverges on integration near zero. Common zeros contribute zero. The kernel and its pointwise integral are nonnegative. Tonelli gives
+
+<a id="eq-387"></a>
+
+$$
+K=\int_0^1\!\int H_t(p,q)\,d\lambda\,dt=\int\Psi(p,q)\,d\lambda. \tag{387}
+$$
+
+The correction $-p+q$ is integrable with zero integral. It keeps the proof within nonnegative integration and bounds the negative part of the usual logarithmic expression.
+
+**[Lean 4](verification/PROOFS.md#sec-39-3)**　[`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`integrate_kernel`](verification/formal/Unified/SpectralKernel.lean#L89) · [`singular_atom`](verification/formal/Unified/SpectralKernel.lean#L68) · [`kernel_tonelli`](verification/formal/Unified/SpectralEntropy.lean#L36)
+
+<a id="sec-39-4"></a>
+
+### 39.4  A scalar spectrum for quantum experiments
+
+<a id="thm-80"></a>
+
+> **Theorem 80. Unique spectral representation.** Let $\omega,\eta$ be as in Definition 10 and $S\subseteq\mathcal M$ a real linear space containing $1$. There is a unique finite positive Borel measure $\mu$ satisfying the following identities, with $s\in[0,1]$ and all $\mu$ integrals taken on this closed interval.
+
+<a id="eq-388"></a>
+
+$$
+\int s\,d\mu=\int(1-s)\,d\mu=1,\qquad \mu([0,1])=2. \tag{388}
+$$
+
+<a id="eq-389"></a>
+
+$$
+b_S(t)=\int v_t(s)\,d\mu(s),\quad v_t(s)=\frac{t(1-t)s(1-s)}{ts+(1-t)(1-s)},\quad 0<t<1. \tag{389}
+$$
+
+These densities give a probability pair of the kind in §39.2. By Theorem 79,
+
+<a id="eq-390"></a>
+
+$$
+\frac{G_S(t)}t=\int H_t(s,1-s)\,d\mu(s),\qquad K_S=\int\Psi(s,1-s)\,d\mu(s). \tag{390}
+$$
+
+The two quadratic forms, the unit and the decision space determine this measure. Its definition survives the absence of a trace or density matrix. In general it cannot reconstruct all quantum correlations of the pair. The next three pages prove existence and §40 gives uniqueness.
+
+**[Lean 4](verification/PROOFS.md#sec-39-4)**　[`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310) · [`Paper.T80_integral`](verification/formal/Unified/PaperCosmos.lean#L324) · [`Pencil.representation`](verification/formal/Unified/PencilRepresentation.lean#L21) · [`unique_spectrum`](verification/formal/Unified/SparseSpectrum.lean#L40)
+
+<a id="sec-39-5"></a>
+
+### 39.5  The common null space and two real forms
+
+First restrict to any finite-dimensional real subspace $V\subseteq S$ containing the unit. Consider the symmetric positive semidefinite forms
+
+<a id="eq-391"></a>
+
+$$
+P(X,Y)=\omega(X^*Y),\qquad Q(X,Y)=\eta(YX^*),\qquad N=\ker P\cap\ker Q. \tag{391}
+$$
+
+If $P(X,X)=0$, nonnegativity of $P(Y+rX,Y+rX)$ for every real $r$ gives $P(Y,X)=0$. The same argument applies to $Q$. Thus $(P+Q)(X,X)=0$ exactly on $N$, and each quadratic form is constant on its cosets.
+
+Take $V=N\oplus U$ with inner product $P+Q$ on $U$. Finite-dimensional representation gives a self-adjoint $D$ with $P(X,Y)=\langle DX,Y\rangle$. Thus $Q$ is represented by $1-D$, putting the eigenvalues $s_j$ of $D$ in $[0,1]$.
+
+Project onto $U$ and take coordinates in an orthonormal eigenbasis. This gives a surjection $r:V\to\mathbb R^n$ with
+
+<a id="eq-392"></a>
+
+$$
+P(Z,Z)=\sum_j s_j r_j(Z)^2,\qquad Q(Z,Z)=\sum_j(1-s_j)r_j(Z)^2. \tag{392}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-39-5)**　[`null_iff`](verification/formal/Unified/RemoveKernel.lean#L37) · [`finite_diagonal`](verification/formal/Unified/RemoveKernel.lean#L73) · [`normalized_model`](verification/formal/Unified/JointForms.lean#L55) · [`positive_diagonal`](verification/formal/Unified/RemoveKernel.lean#L47)
+
+<a id="sec-39-6"></a>
+
+### 39.6  One finite model for every prior
+
+Put $u_j=r_j(1)$ and $w_j=u_j^2$. Both square readings at the identity equal one, so
+
+<a id="eq-393"></a>
+
+$$
+\sum_j w_js_j=\sum_j w_j(1-s_j)=1,\qquad \sum_j w_j=2. \tag{393}
+$$
+
+For $x_j=r_j(Z)$ the risk sums $t s_j(u_j-x_j)^2+(1-t)(1-s_j)x_j^2$ over coordinates. Set $d_j=t s_j+(1-t)(1-s_j)>0$. Completing each square gives
+
+<a id="eq-394"></a>
+
+$$
+R_t(Z)=\sum_j w_j v_t(s_j)+\sum_j d_j\left(x_j-\frac{t s_j u_j}{d_j}\right)^2. \tag{394}
+$$
+
+Coordinate surjectivity makes the second sum vanish for an admissible decision. A single finite atomic measure therefore works for every prior.
+
+<a id="eq-395"></a>
+
+$$
+\mu_V=\sum_j w_j\delta_{s_j},\qquad b_V(t)=\int v_t\,d\mu_V. \tag{395}
+$$
+
+Increasing the space can only lower optimal risk. Different priors can use different decisions while the atoms and weights for all optimal values come from a single finite-dimensional problem.
+
+**[Lean 4](verification/PROOFS.md#sec-39-6)**　[`Pencil.finite_model`](verification/formal/Unified/FinitePencil.lean#L76) · [`diagonal_gap`](verification/formal/Unified/FinitePencil.lean#L67) · [`mass`](verification/formal/Unified/FinitePencil.lean#L48) · [`packet_cut`](verification/formal/Unified/FieldCuts.lean#L36)
+
+<a id="sec-39-7"></a>
+
+### 39.7  From finite tests to one limiting measure
+
+Direct the finite subsets $J$ of $S$ by inclusion. Let $V_J$ be the real span of $J$ and the unit. For any fixed $t$ and $\varepsilon>0$ take $Z$ of risk below $b_S(t)+\varepsilon$. Whenever $J$ contains $Z$,
+
+<a id="eq-396"></a>
+
+$$
+b_S(t)\le\int v_t\,d\mu_{V_J}=b_{V_J}(t)<b_S(t)+\varepsilon. \tag{396}
+$$
+
+Choose one ultrafilter $\mathcal U$ containing all tails. For every continuous real $f$ the finite-model integrals are bounded by $2\|f\|_\infty$ in absolute value. They have a unique limit along this ultrafilter in a compact real interval. Using the same $\mathcal U$ throughout makes the functional linear and positive. Riesz–Markov–Kakutani representation gives
+
+<a id="eq-397"></a>
+
+$$
+\Lambda(f)=\lim_{\mathcal U}\int f\,d\mu_{V_J}=\int_{[0,1]} f\,d\mu. \tag{397}
+$$
+
+All continuous functions on the compact interval have compact support. Test with $s$ and $1-s$ to get both normalizations. For each interior prior, $v_t$ is continuous and the optimal risks converge along the full net. The formula therefore gives $b_S(t)$ simultaneously for all priors. No preassigned spectrum, separability or operator norm convergence is needed.
+
+**[Lean 4](verification/PROOFS.md#sec-39-7)**　[`cut_limit`](verification/formal/Unified/FieldCuts.lean#L62) · [`limit_functional`](verification/formal/Unified/PencilMeasure.lean#L34) · [`weak_limit`](verification/formal/Unified/PencilMeasure.lean#L57) · [`Pencil.representation`](verification/formal/Unified/PencilRepresentation.lean#L21)
+
+<a id="sec-40"></a>
+
+## 40  Priors with a limit point determine the spectrum
+
+<a id="thm-81"></a>
+
+> **Theorem 81. Uniqueness from sparse priors.** For experiments as in Theorem 80, suppose the gains agree on a set of distinct priors with a limit point in $(0,1)$. Then the representing measures agree, as do all gains.
+
+Use divided differences of rational functions to avoid differentiating an infinite series for an unknown measure. Write $\Delta=2s-1$ and introduce a point-separating coordinate,
+
+<a id="eq-398"></a>
+
+$$
+y_t(s)=\frac{\Delta}{ts+(1-t)(1-s)}=2\Delta-\frac{2t-1}{1-t}H_t(s,1-s). \tag{398}
+$$
+
+Since $\int\Delta\,d\mu=0$, Theorem 80 gives the transform identity. A common denominator yields the second identity.
+
+<a id="eq-399"></a>
+
+$$
+\int y_t\,d\mu=-\frac{2t-1}{t(1-t)}G(t),\qquad y_t-y_c=(c-t)y_c y_t. \tag{399}
+$$
+
+Consequently the two measures give equal integrals of $y_t$ at every observed prior. The next step extracts moments successively.
+
+**[Lean 4](verification/PROOFS.md#sec-40)**　[`Paper.T81`](verification/formal/Unified/PaperCosmos.lean#L341) · [`Pencil.transform`](verification/formal/Unified/ResolventTests.lean#L69) · [`divided`](verification/formal/Unified/ResolventTests.lean#L28) · [`coord_inj`](verification/formal/Unified/ResolventTests.lean#L22)
+
+<a id="sec-40-1"></a>
+
+### 40.1  Recovering every moment by divided differences
+
+Let $c$ be an interior limit point and take observed $t_k\ne c$ tending to $c$. For $n\ge0$ put
+
+<a id="eq-400"></a>
+
+$$
+M_n^\mu(t)=\int y_c^n y_t\,d\mu,\qquad M_n^\mu(t)-M_n^\mu(c)=(c-t)M_{n+1}^\mu(t). \tag{400}
+$$
+
+On a compact neighborhood of $c$ in the interior the denominator is bounded below by its distance to the endpoints. Thus $M_n^\mu$ is continuous. The previous page gives the sample identity for $n=0$. An identity at the samples for index $n$ extends to $c$ by continuity. Subtract and divide by $c-t_k$ to get equality at the samples for index $n+1$.
+
+<a id="eq-401"></a>
+
+$$
+\int y_c^{n+1}\,d\mu=M_n^\mu(c)=M_n^{\mu'}(c)=\int y_c^{n+1}\,d\mu'. \tag{401}
+$$
+
+Cross multiplication gives injectivity of $y_c$. Its polynomial algebra contains constants and separates points. Real Stone–Weierstrass gives uniform density. Continuity of integration yields equality on all continuous tests, hence equality of finite Borel measures. The risk representation then gives equality of the full curves. Applying this to two representations of one risk proves uniqueness in Theorem 80.
+
+**[Lean 4](verification/PROOFS.md#sec-40-1)**　[`moment_cont`](verification/formal/Unified/PriorMoments.lean#L14) · [`moment_step`](verification/formal/Unified/PriorMoments.lean#L28) · [`interior_moments`](verification/formal/Unified/PriorMoments.lean#L40) · [`Pencil.determined`](verification/formal/Unified/AxisDetermination.lean#L38)
+
+<a id="sec-40-2"></a>
+
+### 40.2  A conservation test that is always finite
+
+Take a finite positive measure $\pi$, possibly concentrated on countably many points. For any calibrated experiment integrate its bounded gain. Normalization of $\pi$ is optional.
+
+<a id="eq-402"></a>
+
+$$
+J_\pi(A)=\int_{(0,1)} G_A(t)\,d\pi(t)=I_{t\,d\pi}(A)\le\pi((0,1)). \tag{402}
+$$
+
+<a id="thm-82"></a>
+
+> **Theorem 82. A single finite integral.** Let $A,B$ satisfy Theorem 80 and $A\preceq B$. Suppose some $c\in(0,1)$ has the property that every open neighborhood of $c$ has positive $\pi$ measure after removal of $c$. Then
+
+<a id="eq-403"></a>
+
+$$
+J_\pi(A)=J_\pi(B)\iff B\preceq A. \tag{403}
+$$
+
+The gain difference is nonnegative by simulation. Equality of finite integrals forces it to vanish $\pi$-almost everywhere. Every sufficiently small punctured neighborhood therefore contains a point of equality. Theorems 81 and 73 give full curve equality and reverse simulation. The converse follows by integration.
+
+For example choose $t_n=1/2+1/(4n)$ with weights $2^{-n}$ for $n\ge1$. Even when both relative entropies diverge, this average detects any strict loss under the one-sided comparison.
+
+**[Lean 4](verification/PROOFS.md#sec-40-2)**　[`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`mean_finite`](verification/formal/Unified/SparseRecovery.lean#L41) · [`mean_ae`](verification/formal/Unified/SparseRecovery.lean#L51) · [`accumulation_filter`](verification/formal/Unified/SparseRecovery.lean#L15)
+
+<a id="sec-40-3"></a>
+
+### 40.3  Blind spots of any finite prior list
+
+<a id="thm-83"></a>
+
+> **Theorem 83. Finite-list counterexample.** For any set $L$ of $k$ interior priors, there are strictly positive probability laws on $k+2$ outcomes and a real linear decision space containing constants whose gain equals the unrestricted gain exactly on $L$. Every other interior prior incurs strict loss.
+
+Take uniform $q$ and $p_i$ proportional to $i+1$, starting at zero. The ratios $a_i=p_i/q_i$ are distinct. Put
+
+<a id="eq-404"></a>
+
+$$
+D(X)=\prod_{u\in L}(uX+1-u),\quad S=\left\{\left(\frac{P(a_i)}{D(a_i)}\right)_i:\deg P\le k\right\}. \tag{404}
+$$
+
+Constants belong to $S$. The unrestricted optimal score is $z_i=ta_i/(ta_i+1-t)$. Completing squares bounds excess risk below by $(1-t)q_i$ times each squared coordinate error. Closedness in finite dimensions makes equality of infima equivalent to $z\in S$. Listed priors permit cancellation of the corresponding factor. For an unlisted prior, the polynomial on the left below has degree at most $k+1$ and vanishes at the $k+2$ distinct points $a_i$. Hence
+
+<a id="eq-405"></a>
+
+$$
+P(X)(tX+1-t)-tX D(X)\equiv0. \tag{405}
+$$
+
+Setting $X=-(1-t)/t$ kills the first term with $XD(X)\ne0$, a contradiction. The dimension may grow with the list. This is consistent with finite tests at fixed dimension and fixed decision rules.
+
+**[Lean 4](verification/PROOFS.md#sec-40-3)**　[`Paper.T83`](verification/formal/Unified/PaperCosmos.lean#L372) · [`listed`](verification/formal/Unified/RationalDecisions.lean#L44) · [`only_listed`](verification/formal/Unified/RationalDecisions.lean#L60) · [`PriorObstruction.exact_test`](verification/formal/Unified/FiniteScores.lean#L71)
+
+<a id="sec-41"></a>
+
+## 41  Physical histories, gauge and Cauchy data
+
+Let $H$ be the allowed spacetime histories, $q:H\to Q$ their physical equivalence classes and $d:H\to D$ a candidate data record. When coordinates have gauge freedom the data should carry the corresponding identification. Call the data complete if
+
+<a id="eq-406"></a>
+
+$$
+d(x)=d(y)\iff q(x)=q(y)\qquad(x,y\in H). \tag{406}
+$$
+
+<a id="thm-84"></a>
+
+> **Theorem 84. Relational observables.** Given complete data, fix a candidate class of decisions and their costs. Restriction to decisions depending only on $d$ or only on $q$ yields identical gains, integrated totals and $K$. Conversely, with all bounded real scores, equality of the gains for every pair of point states at one interior prior implies completeness.
+
+Proof. A function factors through the image of a map precisely when constant on its fibers. The fibers agree and bounded functions extend by zero off the image. Point states with the same data have only the constant baseline. For different data an indicator of one data value gives zero risk.
+
+<a id="eq-407"></a>
+
+$$
+G^d_{x,y}(t)=\mathbf{1}_{d(x)\ne d(y)}. \tag{407}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-41)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T84_detection`](verification/formal/Unified/PaperCosmos.lean#L402) · [`descends`](verification/formal/Unified/RelationalGravity.lean#L20) · [`bounded_factor`](verification/formal/Unified/RelationalGravity.lean#L37)
+
+<a id="sec-41-1"></a>
+
+### 41.1  Using complete initial data for gravity
+
+#### Application to classical gravity
+
+In vacuum general relativity take maximal globally hyperbolic developments with a specified initial embedding. Use constraint-satisfying induced metric and extrinsic curvature, fixing normal and time orientation and the required boundary markings. Identifying developments by isometries compatible with the embedding, classical Cauchy uniqueness gives the implication from identical initial data to the same physical history [\[17\]](#ref-17). The converse follows by preservation of those data under isometry.
+
+This application takes classical existence and uniqueness as external input. If topology, boundary flux or matter data can vary, the ability of the record to separate physical histories must be checked again. With no distinguished slice, specify a relational clock or markings that identify the slice.
+
+#### From classical histories to quantum fields
+
+Theorem 84 is a classical criterion. For quantum fields one also needs an argument showing how the field equation permits generation of the observables from different time bands. We derive the time-slice property from locality and one-sided source solutions in the solution-algebra approach of [\[14\]](#ref-14) [\[15\]](#ref-15) [\[16\]](#ref-16).
+
+*Completeness depends on the chosen system. A local region, a record inside a cosmological horizon and data on an entire Cauchy surface require separate tests.*
+
+**[Lean 4](verification/PROOFS.md#sec-41-1)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`bounded_factor`](verification/formal/Unified/RelationalGravity.lean#L37) · [`point_profile`](verification/formal/Unified/RelationalGravity.lean#L71) · [`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441)
+
+<a id="sec-41-2"></a>
+
+### 41.2  Starting from one-sided source solutions
+
+Let spacetime be a topological space $M$ with compact subsets $\mathcal K(M)$. A support is the closure of the nonzero set. Use an additive subgroup $R$ of regular sections with values in a real vector space, an auxiliary class $W$ and operators $P:R\to R$, $D:R\to W$, $T:W\to R$. The operators $P,D$ are local in the sense that agreement near a point gives agreement of outputs there. Require additivity of $D$ on regular sections and $P0=T0=0$. Assume
+
+<a id="eq-408"></a>
+
+$$
+DP=0,\qquad L=P+TD,\qquad \mathcal F=\{f\in R:\operatorname{supp}f\in\mathcal K(M),\ Df=0\}. \tag{408}
+$$
+
+A band $O$ comes with a switch $\chi$ locally equal to zero or one at each exterior point. Require regularity of $(1-\chi)u+\chi v$ for regular $u,v$. Given $f\in\mathcal F$, require for each of $\alpha=1-\chi$ and $\alpha=\chi$ a regular $u$ and a set $K$ with
+
+<a id="eq-409"></a>
+
+$$
+Lu=f,\qquad \operatorname{supp}u\subseteq K,\qquad K\cap\operatorname{supp}\alpha\in\mathcal K(M). \tag{409}
+$$
+
+In each such $K$ require uniqueness for the homogeneous auxiliary equation. Only these conditions will be used.
+
+<a id="eq-410"></a>
+
+$$
+w\in W,\quad\operatorname{supp}w\subseteq K,\quad DTw=0\quad\Longrightarrow\quad w=0. \tag{410}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-41-2)**　[`green_representative`](verification/formal/Unified/GreenCut.lean#L139) · [`subsidiary`](verification/formal/Unified/GreenCut.lean#L116) · [`local_support`](verification/formal/Unified/GreenCut.lean#L19) · [`constraint_zero`](verification/formal/Unified/GreenCut.lean#L113)
+
+<a id="sec-41-3"></a>
+
+### 41.3  Moving a physical source into the band
+
+#### Enforce the constraint before cutting off
+
+Apply $D$ to each one-sided solution. Locality and $D0=0$ put the support of $Du$ inside $K$. The preceding assumptions give
+
+<a id="eq-411"></a>
+
+$$
+0=Df=D(Pu)+D(TDu)=DT(Du),\quad Du=0,\quad Pu=f. \tag{411}
+$$
+
+Write $u,v$ for the solutions associated to $1-\chi,\chi$ respectively. From the same physical source form
+
+<a id="eq-412"></a>
+
+$$
+g=(1-\chi)u+\chi v,\qquad f_O=f-Pg. \tag{412}
+$$
+
+The supports of both products are closed subsets of the respective compact intersections. Thus $g$ has compact support, as does $Pg$ by locality and preservation of zero. Since $DP=0$, we have $Df_O=0$. Near each point outside the band, $g$ equals one of the one-sided solutions. Locality gives $Pg=f$ on that neighborhood. Consequently
+
+<a id="eq-413"></a>
+
+$$
+f_O\in\mathcal F,\qquad\operatorname{supp} f_O\subseteq O,\qquad f-f_O=Pg. \tag{413}
+$$
+
+If the generators satisfy the field equation $\Phi(f-Pg)=\Phi(f)$, every global generator therefore has a representative inside the band. Equality of the band algebras follows from the source construction.
+
+**[Lean 4](verification/PROOFS.md#sec-41-3)**　[`subsidiary`](verification/formal/Unified/GreenCut.lean#L116) · [`cut_compact`](verification/formal/Unified/GreenCut.lean#L47) · [`stays_physical`](verification/formal/Unified/GreenCut.lean#L130) · [`green_representative`](verification/formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-41-4"></a>
+
+### 41.4  Time slices for matter fields
+
+Fix a real star algebra $\mathcal B$ and generators $\Phi$. Require $\Phi(f-Pg)=\Phi(f)$ for all physical sources $f$ and compactly supported regular $g$. Allow a common collection $C$ of additional observables. Write $\operatorname{alg}^*$ for generation of a unital real star algebra.
+
+<a id="eq-414"></a>
+
+$$
+\mathcal B_O=\operatorname{alg}^*(C\cup\{\Phi(f):f\in\mathcal F,\ \operatorname{supp}f\subseteq O\})=\mathcal B_M. \tag{414}
+$$
+
+<a id="thm-85"></a>
+
+> **Theorem 85. Matter fields.** Set $D=T=0$. Assume $P$ preserves regularity, is local and preserves zero, and that splicing preserves regularity. For each compactly supported regular source and each cutoff give a regular solution of $Pu=f$ with the compact intersection of §41.2. Then the display holds. If $\mathcal B_M$ is dense in $\mathcal B$ for a topology making both costs continuous, the band and full algebra give equal gains, all integrated totals and $K$.
+
+Proof. Use auxiliary class $\{0\}$ and $K=\operatorname{supp}u$. Section 41.3 gives representatives in the band. The opposite inclusion follows by definition. Apply §37.4 for density. For comparison of two such bands, equality of their algebras suffices without a topology.
+
+**[Lean 4](verification/PROOFS.md#sec-41-4)**　[`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`time_slice`](verification/formal/Unified/FieldNet.lean#L24) · [`equality_algebra`](verification/formal/Unified/FieldNet.lean#L41) · [`field_costs`](verification/formal/Unified/FieldConservation.lean#L19)
+
+<a id="sec-41-5"></a>
+
+### 41.5  Linearized gravity on flat spacetime
+
+On a flat four-dimensional background take $\gamma=\operatorname{diag}(-1,1,1,1)$. Describe perturbations by a trace-reversed symmetric tensor $h$. The calculation needs only four commuting real-linear partial derivatives. Use $\gamma$ to raise and lower indices and $\Box=\partial^\mu\partial_\mu$.
+
+<a id="eq-415"></a>
+
+$$
+(Dh)_\nu=\partial^\mu h_{\mu\nu},\quad (Tw)_{\mu\nu}=\partial_\mu w_\nu+\partial_\nu w_\mu-\gamma_{\mu\nu}\partial^\alpha w_\alpha. \tag{415}
+$$
+
+<a id="eq-416"></a>
+
+$$
+P h=\Box h-TDh,\qquad DTw=\Box w,\qquad P+TD=\Box. \tag{416}
+$$
+
+In the second identity $\partial^\mu\partial_\nu w_\mu$ cancels $\partial_\nu\partial^\alpha w_\alpha$. Commutation of derivatives gives $D\Box=\Box D$ and $\Box T=T\Box$ term by term. Consequently,
+
+<a id="eq-417"></a>
+
+$$
+DP=D\Box-DTD=0,\qquad PT=\Box T-TDT=0. \tag{417}
+$$
+
+These differential identities concern the flat background. Covariant derivatives on curved backgrounds generally fail to commute, so direct substitution misses curvature terms. The expanding model in §42 starts from a separate tensor-mode action.
+
+**[Lean 4](verification/PROOFS.md#sec-41-5)**　[`subsidiary_wave`](verification/formal/Unified/FlatEinstein.lean#L67) · [`linear_bianchi`](verification/formal/Unified/FlatEinstein.lean#L100) · [`fixed_wave`](verification/formal/Unified/FlatEinstein.lean#L108) · [`pure_gauge`](verification/formal/Unified/FlatEinstein.lean#L118)
+
+<a id="sec-41-6"></a>
+
+### 41.6  The constrained gravitational field
+
+<a id="thm-86"></a>
+
+> **Theorem 86. Band conservation for linearized gravity.** Realize the operators of §41.5 locally on regular fields. Assume the wave data below on both sides, regular splicing, the on-shell relation of §41.4, dense generation and continuity of both costs. Then $PT=0$ and each such band recovers the two-input gain, every integrated total and $K$ of the full algebra.
+
+Require additive tensor and vector realizations compatible with $P,D,T$, with injective vector realization. Regular fields are images of symmetric tensors. For every compactly supported regular $f$ and each cutoff $\alpha$ there are symmetric $h$ and a set $K$ such that
+
+<a id="eq-418"></a>
+
+$$
+\Box h=f,\quad\operatorname{supp}h\subseteq K,\quad K\cap\operatorname{supp}\alpha\in\mathcal K(M). \tag{418}
+$$
+
+Require also that homogeneous vector waves supported in the same $K$ vanish. The identity $DT=\Box$ and injectivity give auxiliary uniqueness. Now $P+TD=\Box$ and $DP=0$ permit the construction in §§41.2–41.4. This proves the theorem.
+
+Existence and support uniqueness for Green operators can be checked separately in suitable globally hyperbolic problems [\[15\]](#ref-15) [\[16\]](#ref-16). Sections 45.3–45.6 derive the generator relation from integration by parts. We do not construct these operators from manifold geometry or quantize the full nonlinear metric.
+
+**[Lean 4](verification/PROOFS.md#sec-41-6)**　[`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`gravity_band`](verification/formal/Unified/GravitySystem.lean#L119) · [`from_waves`](verification/formal/Unified/GravitySystem.lean#L107) · [`green_representative`](verification/formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-42"></a>
+
+## 42  Infinitely many modes on an expanding spacetime
+
+Use conformal time $\tau$ and scale factor $a(\tau)$ on a spatially flat Friedmann–Lemaître–Robertson–Walker background. Fix a compact interval $J=[l,h]$ with $a$ continuous and strictly positive. Start with a reduced action for real modes. For each label $i$ give a constant $\lambda_i$ and a continuous real potential $V_i$.
+
+<a id="eq-419"></a>
+
+$$
+L_i=\frac{a^2}{2}\big((q_i')^2-(\lambda_i+V_i)q_i^2\big),\qquad p_i=a^2 q_i'. \tag{419}
+$$
+
+Set $r=a^{-2}$ and $k_i=a^2(\lambda_i+V_i)$. The Legendre transform and its partial derivatives give
+
+<a id="eq-420"></a>
+
+$$
+\mathcal H_i=\tfrac12(rp_i^2+k_i q_i^2),\qquad q_i'=rp_i,\quad p_i'=-k_i q_i. \tag{420}
+$$
+
+Where $a$ is differentiable, elimination of $p_i$ gives
+
+<a id="eq-421"></a>
+
+$$
+q_i''+2(a'/a)q_i'+(\lambda_i+V_i)q_i=0. \tag{421}
+$$
+
+For example, minimally coupled free scalar modes use $V_i=m^2a^2$. Source-free transverse traceless tensor modes use $V_i=0$. The second variation of the Einstein action, tensor reduction and harmonic expansion enter as model input [\[18\]](#ref-18). The Lean derivation starts with the reduced Lagrangian above.
+
+**[Lean 4](verification/PROOFS.md#sec-42)**　[`legendre`](verification/formal/Unified/FLRWModes.lean#L23) · [`hamilton_eq`](verification/formal/Unified/HamiltonMode.lean#L27) · [`friction`](verification/formal/Unified/FLRWModes.lean#L41) · [`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463)
+
+<a id="sec-42-1"></a>
+
+### 42.1  From local existence to the entire interval
+
+First consider $z'=A(\tau)z$ in a real Banach space. Assume the bounded linear operator $A$ is continuous in operator norm on $J$. Compactness supplies $K>0$ with $\|A(\tau)\|\le K$ throughout. For arbitrary data $x$ at the left end of a subinterval put
+
+<a id="eq-422"></a>
+
+$$
+R=\|x\|+1,\qquad L=2KR,\qquad \delta=(2K)^{-1}. \tag{422}
+$$
+
+In the closed ball of radius $R$ about $x$ one has $\|z\|\le2R$. The vector field is bounded by $L$ and has Lipschitz constant at most $K$. On intervals of length at most $\delta$, $L\delta=R$ gives the Picard–Lindelöf existence bound.
+
+#### The equation at junctions
+
+Use the right endpoint value of one piece as initial data for the next. The two one-sided derivatives at the junction equal $A(\tau)z(\tau)$, so the glued function solves the equation on the union. Finitely many pieces cover $J$. At the endpoints derivatives are taken within the interval.
+
+Apply this to $A_i(q,p)=(rp,-k_iq)$ for each mode. Each mode has its own bound and partition. What matters is existence on the entire interval for each mode, without a uniform bound on all $K_i$.
+
+**[Lean 4](verification/PROOFS.md#sec-42-1)**　[`linear_steps`](verification/formal/Unified/LinearSlab.lean#L13) · [`Slab.glue`](verification/formal/Unified/PatchFlow.lean#L15) · [`across`](verification/formal/Unified/PatchFlow.lean#L65) · [`cauchy`](verification/formal/Unified/HamiltonMode.lean#L44)
+
+<a id="sec-42-2"></a>
+
+### 42.2  An explicit inverse from the symplectic form
+
+For solutions $u,v$ in the same mode put $[u,v]=u_q v_p-u_p v_q$. Differentiating with the canonical equations gives
+
+<a id="eq-423"></a>
+
+$$
+[u,v]'=r u_pv_p-k_i u_qv_q+k_i u_qv_q-r u_pv_p=0. \tag{423}
+$$
+
+Take $u(l)=(1,0)$ and $v(l)=(0,1)$. Then $[u,v]=1$ throughout. Define linear maps
+
+<a id="eq-424"></a>
+
+$$
+F_\tau(x)=x_q u(\tau)+x_p v(\tau),\qquad B_\tau(y)=([y,v(\tau)],[u(\tau),y]). \tag{424}
+$$
+
+Expanding determinants gives three identities below. The two brackets of any solution $z$ against this basis are constant, so $B_\tau z(\tau)=z(l)$. Applying $F_\tau$ gives uniqueness.
+
+<a id="eq-425"></a>
+
+$$
+B_\tau F_\tau=F_\tau B_\tau=1,\qquad [F_\tau x,F_\tau y]=[x,y]. \tag{425}
+$$
+
+For data $x$ at any $\sigma\in J$, the full solution is $\tau\mapsto F_\tau B_\sigma x$. This inverse comes from the differential equation. A symplectic transformation alone does not supply a unitary implementer in an infinite-dimensional quantum representation.
+
+**[Lean 4](verification/PROOFS.md#sec-42-2)**　[`wronskian`](verification/formal/Unified/HamiltonMode.lean#L59) · [`area`](verification/formal/Unified/CanonicalFlow.lean#L52) · [`reconstruction`](verification/formal/Unified/CanonicalFlow.lean#L61) · [`Slab.determined`](verification/formal/Unified/CanonicalFlow.lean#L79)
+
+<a id="sec-42-3"></a>
+
+### 42.3  The Cauchy problem without a common ultraviolet cutoff
+
+Let $I$ be any index set. Use the algebraic direct sum of canonical planes for phase space. Each label has finite support, while the experiment can involve arbitrarily many modes and unbounded frequencies.
+
+<a id="eq-426"></a>
+
+$$
+\mathcal P=\bigoplus_{i\in I}\mathbb R^2,\qquad \Omega(x,y)=\sum_{i\in I}[x_i,y_i]. \tag{426}
+$$
+
+The form is bilinear and alternating. A nonzero coordinate pairs nontrivially with a vector supported at that coordinate, proving nondegeneracy. Take the modewise sums $\mathbf{F}_\tau,\mathbf{B}_\tau$. Zero data remain zero, preserving finite support.
+
+<a id="eq-427"></a>
+
+$$
+\mathbf{B}_\tau=\mathbf{F}_\tau^{-1},\qquad \Omega(\mathbf{F}_\tau x,\mathbf{F}_\tau y)=\Omega(x,y). \tag{427}
+$$
+
+<a id="thm-87"></a>
+
+> **Theorem 87. Cauchy problem on the whole interval.** Under the continuity and positivity conditions of §42, for every $\sigma\in J$ and $x\in\mathcal P$ there is a unique modewise solution with value $x$ at $\sigma$. Uniqueness is on $J$.
+
+Take $z(\tau)=\mathbf{F}_\tau\mathbf{B}_\sigma x$. Section 42.2 proves the equation and the specified data in every coordinate. Another solution agrees in every coordinate and hence as a finitely supported function.
+
+**[Lean 4](verification/PROOFS.md#sec-42-3)**　[`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463) · [`nondegenerate`](verification/formal/Unified/ModeSpace.lean#L62) · [`canonical`](verification/formal/Unified/SlabDynamics.lean#L31) · [`canonical_back`](verification/formal/Unified/SlabDynamics.lean#L35) · [`cauchy_data`](verification/formal/Unified/SlabDynamics.lean#L56)
+
+<a id="sec-42-4"></a>
+
+### 42.4  Cosmological conservation on a field algebra
+
+Let $W_\tau(x)$ be slice-labelled generators in one solution algebra. Identify labels propagated along the same classical solution, requiring for each solution $z$ that
+
+<a id="eq-428"></a>
+
+$$
+W_\tau(z(\tau))=W_l(z(l)),\qquad \mathcal B_\tau=\operatorname{alg}^*(C\cup W_\tau(\mathcal P)). \tag{428}
+$$
+
+<a id="thm-88"></a>
+
+> **Theorem 88. Conservation for the complete mode system.** Under Theorem 87 and the solution relation above, any fixed pair of inputs on the solution algebra yields the same gains, all prior totals, $K$ and the unique spectral measure of Theorem 80 on every slice.
+
+Proof. For any label $x$ at $\tau$, Theorem 87 constructs a solution through it. Its generator therefore belongs to the initial range. Arbitrary initial data give the opposite inclusion. Hence
+
+<a id="eq-429"></a>
+
+$$
+W_\tau(\mathcal P)=W_l(\mathcal P),\qquad \mathcal B_\tau=\mathcal B_l,\qquad \mu_\tau=\mu_l. \tag{429}
+$$
+
+The identity reduces the optimizations to one decision set. It does not require $W_\tau(x)=W_l(x)$ at a fixed label or postulate a global unitary group acting on the pair.
+
+**[Lean 4](verification/PROOFS.md#sec-42-4)**　[`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`slice_range`](verification/formal/Unified/SlabDynamics.lean#L76) · [`equal_sector`](verification/formal/Unified/CosmicField.lean#L21) · [`local_relation`](verification/formal/Unified/SlabDynamics.lean#L70)
+
+<a id="sec-42-5"></a>
+
+### 42.5  When is the result global?
+
+<a id="thm-89"></a>
+
+> **Theorem 89. Extension to a specified full algebra.** Retain Theorem 88. Suppose the real star algebra generated on the initial slice is dense in an ambient algebra in a topology making the two costs continuous. Every slice then has the same gains, all integrated totals and $K$ as the ambient algebra.
+
+Proof. The range argument in Theorem 88 identifies the generated algebras. Continuity gives simultaneous approximation of the two costs of each ambient decision. Inclusion supplies the other direction of simulation and proves the equalities.
+
+#### Roles of dynamics and of the comparison
+
+The equations provide two-way determination of slice data. The quantization rule identifies labels for the same solution. Inputs come from a common pair of preparations on solutions. The proof uses all three steps. Choosing an instantaneous vacuum anew at each time may fail to give pullbacks of one $\eta$.
+
+The next section constructs a realization from scratch and proves coexistence with failure of unitary implementation in that representation. Section 44 then gives an extension without operator-norm density.
+
+**[Lean 4](verification/PROOFS.md#sec-42-5)**　[`Paper.T89`](verification/formal/Unified/PaperCosmos.lean#L499) · [`cosmic_complete`](verification/formal/Unified/CosmicField.lean#L44) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-43"></a>
+
+## 43  A quantum field in an expanding universe
+
+Take any mode set $I$ and positive widths $d_i$. Start with a Gaussian representation on the initial slice. Write $\mathrm i$ for the imaginary unit and take the complex inner product linear in the second argument. For $x=(q_i,p_i)_i\in\mathcal P$ set
+
+<a id="eq-430"></a>
+
+$$
+z_i(x)=d_iq_i+\mathrm i\,p_i/(2d_i),\qquad N(x)=\sum_i |z_i(x)|^2. \tag{430}
+$$
+
+Label supports make the following sums finite. Taking real and imaginary parts gives
+
+<a id="eq-431"></a>
+
+$$
+g(x,y)=\sum_i\overline{z_i(x)}z_i(y)=\frac{N(x)+N(y)-N(y-x)}2+\frac{\mathrm i}2\Omega(x,y). \tag{431}
+$$
+
+Write $A(x)=e^{-N(x)/2}$. Define the proposed coherent-vector inner product by
+
+<a id="eq-432"></a>
+
+$$
+\mathcal K(x,y)=A(y-x)e^{\mathrm i\Omega(x,y)/2}=\overline{A(x)}A(y)e^{g(x,y)}. \tag{432}
+$$
+
+Here $N$ is the quadratic form of the chosen representation. Symplectic evolution preserves $\Omega$ and may change $N$. This distinction lets us test conservation and unitary implementation separately.
+
+**[Lean 4](verification/PROOFS.md#sec-43)**　[`Paper.T90`](verification/formal/Unified/PaperCosmos.lean#L518) · [`Paper.T91`](verification/formal/Unified/PaperCosmos.lean#L532) · [`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-43-1"></a>
+
+### 43.1  Positivity of the Gaussian kernel
+
+Given finitely many labels $S$ and complex coefficients $c_x$, take $M$ to be the finite union of their supports. Consider the forms of the entrywise powers
+
+<a id="eq-433"></a>
+
+$$
+Q_n(c)=\sum_{x,y\in S}\overline{c_x}c_y\,g(x,y)^n,\qquad Q_0(c)=\left|\sum_x c_x\right|^2. \tag{433}
+$$
+
+Expand one extra factor $g$, interchange the finite sums and obtain the recursion
+
+<a id="eq-434"></a>
+
+$$
+Q_{n+1}(c)=\sum_{i\in M}Q_n\big((c_x z_i(x))_{x\in S}\big). \tag{434}
+$$
+
+The complex exponential series converges entrywise and can be interchanged with a finite quadratic sum. The coefficients $1/n!$ are nonnegative, and the limiting real part stays nonnegative. Hermitian symmetry makes the form real. Multiplying the coefficients by $A(x)$ gives
+
+<a id="eq-435"></a>
+
+$$
+\sum_{x,y\in S}\overline{c_x}c_y\mathcal K(x,y)=\sum_{n=0}^\infty\frac{Q_n(cA)}{n!}\ge0. \tag{435}
+$$
+
+We can now use the kernel on finite formal sums. The separated completion identifies zero-norm vectors, so strict positive definiteness of the Gram matrices is unnecessary.
+
+**[Lean 4](verification/PROOFS.md#sec-43-1)**　[`gram_power`](verification/formal/Unified/GramPositive.lean#L19) · [`exp_gram`](verification/formal/Unified/GramPositive.lean#L44) · [`Coherent.positive`](verification/formal/Unified/GaussianKernel.lean#L68) · [`Coherent.factor`](verification/formal/Unified/GaussianKernel.lean#L58)
+
+<a id="sec-43-2"></a>
+
+### 43.2  Hilbert completion and the Weyl relations
+
+<a id="thm-90"></a>
+
+> **Theorem 90. Gaussian realization.** For any positive widths there exist a complex Hilbert space $\mathcal H$, a total family of unit vectors $e_x$ with overlap $\mathcal K$ and Weyl operators $W(u)$ acting as follows. Totality means density of the linear span.
+
+<a id="eq-436"></a>
+
+$$
+W(u)e_x=e^{-\mathrm i\Omega(u,x)/2}\,e_{u+x}. \tag{436}
+$$
+
+Use the kernel to define a semi-inner product on finite formal sums $\sum_x c_x e_x$. Cancellation of phases gives
+
+<a id="eq-437"></a>
+
+$$
+\langle W(u)e_x,W(u)e_y\rangle=\mathcal K(x,y). \tag{437}
+$$
+
+These maps preserve the null space and extend continuously to the separated completion. Apply the action twice to each $e_x$, use bilinearity of $\Omega$ and extend by density to obtain
+
+<a id="eq-438"></a>
+
+$$
+W(0)=1,\quad W(u)W(v)=e^{-\mathrm i\Omega(u,v)/2}W(u+v),\quad W(u)^*=W(-u). \tag{438}
+$$
+
+With $x=0$ we see that $e_0$ is cyclic and $\langle e_0,W(u)e_0\rangle=A(u)$ is the vacuum expectation.
+
+**[Lean 4](verification/PROOFS.md#sec-43-2)**　[`Paper.T90`](verification/formal/Unified/PaperCosmos.lean#L518) · [`ket_pair`](verification/formal/Unified/KetSpace.lean#L45) · [`isometry`](verification/formal/Unified/KetSpace.lean#L63) · [`canonical_relations`](verification/formal/Unified/WeylRelations.lean#L39)
+
+<a id="sec-43-3"></a>
+
+### 43.3  Regularity and infinite dimension
+
+Fix $x,y$. Since $N(rx)=r^2N(x)$, the kernel gives $\langle e_{rx+y},e_{sx+y}\rangle\to1$ as $s\to r$. Squared distance between unit vectors is two minus twice the real overlap. Hence coherent vectors are continuous along lines. Including the phase gives continuity of $W(rx)v$ for finite coherent sums $v$.
+
+<a id="eq-439"></a>
+
+$$
+\|W(rx)v-W(rx)v_n\|=\|v-v_n\|. \tag{439}
+$$
+
+This gives Weyl regularity, namely strong continuity of $r\mapsto W(rx)$. Take a label $k_j(b)$ supported on the momentum of mode $j$ only. Set
+
+<a id="eq-440"></a>
+
+$$
+k_j(b)_j=(0,2d_j b),\quad g_b=e^{-b^2/2},\quad f_j=e_{k_j(1)}-g_1e_0. \tag{440}
+$$
+
+Different indices give disjoint supports and zero symplectic pairing. Their overlap factors as a product of two amplitudes. Therefore
+
+<a id="eq-441"></a>
+
+$$
+\langle f_j,f_k\rangle=0\quad(j\ne k),\qquad f_j\ne0. \tag{441}
+$$
+
+The diagonal calculation gives $\|f_j\|^2=1-e^{-1}>0$. For infinite $I$ this produces infinitely many pairwise orthogonal nonzero vectors. The constructed space is therefore infinite dimensional.
+
+**[Lean 4](verification/PROOFS.md#sec-43-3)**　[`ket_line`](verification/formal/Unified/RegularWeyl.lean#L29) · [`Weyl_on_span`](verification/formal/Unified/RegularWeyl.lean#L46) · [`strong`](verification/formal/Unified/RegularWeyl.lean#L58) · [`Coherent.independent`](verification/formal/Unified/InfiniteField.lean#L34) · [`unbounded_dimension`](verification/formal/Unified/InfiniteField.lean#L46)
+
+<a id="sec-43-4"></a>
+
+### 43.4  A direct obstruction to implementation
+
+For finite linear combinations $v,w$ of coherent vectors, $k_j(b)$ is disjoint from all the relevant supports outside a finite set of indices. The kernel and Weyl action give
+
+<a id="eq-442"></a>
+
+$$
+\langle v,W(k_j(b))w\rangle=g_b\langle v,w\rangle\qquad (j\notin F_{v,w},\ |F_{v,w}|<\infty). \tag{442}
+$$
+
+We need the following consequence. If $\langle v,W(k_j(b))v\rangle=z$ for infinitely many $j$ for some $v\in\mathcal H$, then $z=g_b\|v\|^2$. For any finite sum $w$ choose one such $j$ outside its exceptional set. Unitarity and Cauchy–Schwarz give
+
+<a id="eq-443"></a>
+
+$$
+\left|z-g_b\|w\|^2\right|\le\|v-w\|(\|v\|+\|w\|). \tag{443}
+$$
+
+<a id="thm-91"></a>
+
+> **Theorem 91. An isometric obstruction.** For $b>1$ there is no complex-linear isometry $U$ for which the next identity holds for infinitely many $j$.
+
+<a id="eq-444"></a>
+
+$$
+W(k_j(b))Ue_0=U W(k_j(1))e_0. \tag{444}
+$$
+
+Otherwise take $v=Ue_0$. The preceding consequence gives $g_1=g_b$, contradicting $b>1$.
+
+**[Lean 4](verification/PROOFS.md#sec-43-4)**　[`Paper.T91`](verification/formal/Unified/PaperCosmos.lean#L532) · [`finite_coeff`](verification/formal/Unified/FiniteExcitation.lean#L53) · [`tail_frequent`](verification/formal/Unified/NoImplementer.lean#L23) · [`no_spatial_unitary`](verification/formal/Unified/NoImplementer.lean#L55)
+
+<a id="sec-43-5"></a>
+
+### 43.5  Radiation background and integer-frequency solutions
+
+<a id="thm-92"></a>
+
+> **Theorem 92. Expansion and nonimplementability.** Take $J=[0,2\pi]$, $a(\tau)=1+\tau$, $\kappa>0$ and zero cosmological constant. The following background satisfies the reduced flat radiation equations. For $V_i=0$, if infinitely many $\lambda_i$ are squares of positive integers, the original slice labels on the next page have no common unitary implementer in the Gaussian representation of Theorem 90, and Theorem 88 holds.
+
+<a id="eq-445"></a>
+
+$$
+\rho=\frac{3}{\kappa a^4},\qquad P=\frac{\rho}{3},\qquad \mathcal H=\frac{a'}a. \tag{445}
+$$
+
+<a id="eq-446"></a>
+
+$$
+3\mathcal H^2=\kappa a^2\rho,\quad 2a''/a-\mathcal H^2=-\kappa a^2 P,\quad\rho'=-3\mathcal H(\rho+P). \tag{446}
+$$
+
+When $\lambda_i=n^2$ with positive integer $n$, the exact solution starting at $(q,p)=(0,m)$ is
+
+<a id="eq-447"></a>
+
+$$
+q=\frac{m\sin(n\tau)}{na},\qquad p=m\left(a\cos(n\tau)-\frac{\sin(n\tau)}n\right). \tag{447}
+$$
+
+Differentiation gives $a^2q'=p$ and $p'=-a^2n^2q$. At the endpoint the sine vanishes and the cosine is one. Uniqueness gives $\mathbf{F}_{2\pi}(0,m)=(0,bm)$ on these modes with $b=1+2\pi>1$.
+
+**[Lean 4](verification/PROOFS.md#sec-43-5)**　[`Paper.T92`](verification/formal/Unified/PaperCosmos.lean#L543) · [`Paper.T92_response`](verification/formal/Unified/PaperCosmos.lean#L559) · [`pulse_mode`](verification/formal/Unified/Radiation.lean#L37) · [`endpoint`](verification/formal/Unified/Radiation.lean#L46)
+
+<a id="sec-43-6"></a>
+
+### 43.6  Unitary implementation at unchanged labels
+
+In the representation of Theorem 90 define
+
+<a id="eq-448"></a>
+
+$$
+W_\tau(x)=W(\mathbf{B}_\tau x),\qquad W_\tau(\mathbf{F}_\tau x)=W(x)=W_0(x). \tag{448}
+$$
+
+Reconstruction makes $W_\tau(z(\tau))$ constant along every solution $z$. Symplecticity of the inverse gives the same Weyl relations on each slice. Theorem 88 proves conservation for any common pair of inputs. Now suppose a unitary $U$ satisfied
+
+<a id="eq-449"></a>
+
+$$
+W_{2\pi}(x)U=UW_0(x)\qquad(x\in\mathcal P). \tag{449}
+$$
+
+Substitute $x=\mathbf{F}_{2\pi}y$ and rearrange to get
+
+<a id="eq-450"></a>
+
+$$
+W(\mathbf{F}_{2\pi}y)U^{-1}=U^{-1}W(y). \tag{450}
+$$
+
+Apply Theorem 91 on the vacuum to get a contradiction. The Gaussian representation and the unrescaled canonical variables are fixed. Changing the field variables, complex structure or representation requires a new implementation analysis.
+
+*This excludes spatial implementation of the specified label change. It gives no general verdict on unitarity in quantum gravity.*
+
+**[Lean 4](verification/PROOFS.md#sec-43-6)**　[`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571) · [`label_CCR`](verification/formal/Unified/ExpandingWeyl.lean#L44) · [`label_law`](verification/formal/Unified/ExpandingWeyl.lean#L35) · [`Radiation.impossible`](verification/formal/Unified/ExpandingWeyl.lean#L54) · [`dilation`](verification/formal/Unified/ExpandingWeyl.lean#L17)
+
+<a id="sec-43-7"></a>
+
+### 43.7  Choosing a positive finite experiment
+
+<a id="thm-93"></a>
+
+> **Theorem 93. A half-bit bound.** In a real linear decision space containing the unit, suppose some $Y$ gives $\omega(Y)\ne\sigma(Y)$. Take $\eta=(3\omega+\sigma)/4$. Every interior gain is positive and satisfies the following bounds.
+
+<a id="eq-451"></a>
+
+$$
+0<G_{\omega,\eta}(t)\le\frac{t}{2(1+t)},\qquad 0<K_{\omega,\eta}\le\frac{\ln 2}2. \tag{451}
+$$
+
+If the gain vanished, the constant $Z=t1$ would be optimal. The residual along $Y$ is $t(1-t)(\omega(Y)-\eta(Y))\ne0$, contradicting the line test of §37.5. Integration of the continuous positive gain is strictly positive.
+
+First take $\beta=(\omega+\sigma)/2$. Using $\omega(X)^2\le\omega(X^*X)$ with $u=\omega(Z)$ gives
+
+<a id="eq-452"></a>
+
+$$
+R^{\omega,\beta}_t(Z)\ge t(1-u)^2+(1-t)u^2/2\ge\frac{t(1-t)}{1+t}. \tag{452}
+$$
+
+Hence $G_{\omega,\beta}\le t/(1+t)$. Mix the reference equally with $\omega$ again. For identical inputs risk is at least $t(1-t)$. The mixed infimum is at least the mean of the two infima, so the gain is at most half the previous gain. Integration yields the bound.
+
+**[Lean 4](verification/PROOFS.md#sec-43-7)**　[`Paper.T93`](verification/formal/Unified/PaperCosmos.lean#L592) · [`finite_signal`](verification/formal/Unified/FiniteSignal.lean#L35) · [`prior_positive`](verification/formal/Unified/MixedReference.lean#L21) · [`dilute_total`](verification/formal/Unified/HalfBit.lean#L40)
+
+<a id="sec-43-8"></a>
+
+### 43.8  Two tensor polarizations at each nonzero wave vector
+
+Use a flat three-torus of period $2\pi$ in each direction. Wave vectors are $k\in\mathbb Z^3\setminus\{0\}$ with $\lambda_k=|k|^2$. For a pair $\{k,-k\}$ one label denotes a cosine and the other a sine. Homogeneous tensor modes are omitted.
+
+On real symmetric three by three matrices consider the following linear map. Its kernel imposes transversality and zero trace.
+
+<a id="eq-453"></a>
+
+$$
+\mathcal L_k(H)=(Hk,\operatorname{tr}H)\in\mathbb R^3\times\mathbb R. \tag{453}
+$$
+
+For prescribed $(x,s)$ let $N=k^\top k>0$ and $D=x^\top k$. The following symmetric matrix is a preimage.
+
+<a id="eq-454"></a>
+
+$$
+H=\frac{xk^\top+kx^\top}{N}-\frac{Dkk^\top}{N^2}+\frac{s-D/N}{2}\left(1-\frac{kk^\top}{N}\right). \tag{454}
+$$
+
+The first two terms together send $k$ to $x$ and have trace $D/N$. Thus the rank is four and the nullity is $6-4=2$. This supplies two independent real polarization coordinates. Absorb the reduced tensor action's constant into mode normalization and use §42 with $V_i=0$.
+
+**[Lean 4](verification/PROOFS.md#sec-43-8)**　[`Paper.T94_tensor`](verification/formal/Unified/PaperCosmos.lean#L626) · [`onto`](verification/formal/Unified/TensorTrace.lean#L32) · [`positive_freq`](verification/formal/Unified/TensorTorus.lean#L17) · [`band`](verification/formal/Unified/TensorTorus.lean#L39)
+
+<a id="sec-43-9"></a>
+
+### 43.9  Four conclusions in a single model
+
+Labels pair nonzero lattice vectors with two polarizations. Fix $d_i=\sqrt{\sqrt{\lambda_i}/2}$. Choose the first polarization $j$ at $(1,0,0)$ and take the vacuum $e_0$ and displaced vector $e_v$ for $\omega,\sigma$. Use $\eta=(3\omega+\sigma)/4$.
+
+<a id="eq-455"></a>
+
+$$
+v_j=(\pi/(2d_j),0),\quad v_i=0\ (i\ne j),\quad \Omega(v,k_j(1))=\pi. \tag{455}
+$$
+
+<a id="eq-456"></a>
+
+$$
+Y=W(k_j(1)),\qquad \omega(Y)=e^{-1/2},\qquad \sigma(Y)=-e^{-1/2}. \tag{456}
+$$
+
+<a id="thm-94"></a>
+
+> **Theorem 94. Radiation on the torus.** For any $\kappa>0$ the background equations of §43.5 hold and each nonzero wave vector has two tensor polarizations. There is an infinite-dimensional regular Weyl representation without a unitary implementing the endpoint change of the original labels. In it the stated pair satisfies the conservation of Theorem 88 and the positive finite bound of Theorem 93 on every slice.
+
+Proof. The vectors $(n,0,0)$, $n=1,2,\ldots$, provide infinitely many resonances. Theorems 87 and 90 construct the solutions and representation. Section 43.3 proves regularity and infinite dimension. Theorem 92 excludes implementation. The display supplies the distinguishing decision of Theorem 93.
+
+**[Lean 4](verification/PROOFS.md#sec-43-9)**　[`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`regular_infinite`](verification/formal/Unified/PhysicalSector.lean#L17) · [`Torus.witness`](verification/formal/Unified/TensorTorus.lean#L75) · [`signal`](verification/formal/Unified/GaussianSignal.lean#L45) · [`opposite_value`](verification/formal/Unified/GaussianSignal.lean#L26)
+
+<a id="sec-44"></a>
+
+## 44  From field generators to a von Neumann algebra
+
+Field measurements often use a closure of the generator algebra. Since the reading uses an infimum over all allowed decisions, enlarging the algebra could improve the gain. We prove invariance under passage to the bicommutant for an explicit class of states.
+
+Let $H$ be any complex Hilbert space and $S\subset B(H)$ a unital complex star subalgebra. A prime denotes the commutant in all bounded operators. Set $M=S''$. Take two inputs of Definition 10 on $B(H)$, implemented by square-summable families $x=(x_i)_{i\in I}$ and $y=(y_j)_{j\in J}$ in this sense.
+
+<a id="eq-457"></a>
+
+$$
+\omega(L^*L)=\sum_i\|Lx_i\|^2,\qquad \eta(L^*L)=\sum_j\|Ly_j\|^2\qquad (L\in B(H)). \tag{457}
+$$
+
+<a id="thm-95"></a>
+
+> **Theorem 95. Invariance under closure.** The algebra $M$ is the smallest von Neumann algebra containing $S$. For each decision in $M$ a single decision in $S$ can approximate both costs to any prescribed accuracy. Consequently
+
+<a id="eq-458"></a>
+
+$$
+G_S(s)=G_M(s)\ (0<s<1),\quad I_\nu(S)=I_\nu(M)\ (\forall\nu),\quad K_S=K_M. \tag{458}
+$$
+
+Proof. Taking commutants reverses inclusion and $S\subseteq S''$, so $S'''=S'$. Hence $M=M''$ and $M\subseteq N$ whenever $S\subseteq N=N''$. We now prove the cost approximation.
+
+**[Lean 4](verification/PROOFS.md#sec-44)**　[`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11) · [`sub_generated`](verification/formal/Unified/NormalCosts.lean#L31) · [`smallest`](verification/formal/Unified/ClosedField.lean#L12) · [`generated_eq`](verification/formal/Unified/NormalCosts.lean#L19) · [`implements_iff`](verification/formal/Unified/NormalVectors.lean#L21)
+
+<a id="sec-44-1"></a>
+
+### 44.1  Testing a square-summable family at once
+
+Let $L^{(I)}$ act coordinatewise on $H_I=\ell^2(I,H)$. It is bounded and lifting respects adjoints. Write $\iota_j$ for insertion into coordinate $j$ and $\pi_i$ for projection onto coordinate $i$.
+
+<a id="eq-459"></a>
+
+$$
+\|L^{(I)}x\|^2\le\|L\|^2\|x\|^2,\qquad P_{ij}=\pi_i P\iota_j\quad(P\in B(H_I)). \tag{459}
+$$
+
+<a id="eq-460"></a>
+
+$$
+P L^{(I)}=L^{(I)}P\iff \forall i,j,\quad P_{ij}L=LP_{ij}. \tag{460}
+$$
+
+If $P$ commutes with every lift from $S$, then all $P_{ij}$ lie in $S'$. Given $T\in S''$, it commutes with each $P_{ij}$. The converse implication gives commutation of $P$ with $T^{(I)}$.
+
+Let $P$ be the orthogonal projection onto the following closed subspace. Its range is invariant under the lifts of $L\in S$ and their adjoints because $S$ is closed under multiplication and adjoints. The orthogonal complement is invariant too, giving the required commutation.
+
+<a id="eq-461"></a>
+
+$$
+K_x=\overline{\{L^{(I)}x:L\in S\}},\qquad T^{(I)}x=T^{(I)}Px=PT^{(I)}x\in K_x. \tag{461}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-1)**　[`amplify_commutation`](verification/formal/Unified/OperatorMatrices.lean#L59) · [`joint_approximation`](verification/formal/Unified/JointOrbit.lean#L55) · [`Amplify.commutes`](verification/formal/Unified/JointOrbit.lean#L41) · [`lift_at`](verification/formal/Unified/Amplification.lean#L56)
+
+<a id="sec-44-2"></a>
+
+### 44.2  A decision and its adjoint together
+
+The false-alarm cost uses $LL^*$, so we also need to approximate $L^*$. Separate approximations using different operators would leave a gap. Regard $H_I$ as a real Hilbert space. For binary selectors $b_i$ define a real-linear test.
+
+<a id="eq-462"></a>
+
+$$
+F_x(L)_i=\begin{cases} Lx_i & b_i=1,\\ L^*x_i & b_i=0.\end{cases} \tag{462}
+$$
+
+Take $z$ orthogonal to $F_x(S)$. Set $(u_i,v_i)=(x_i,z_i)$ when $b_i=1$ and $(z_i,x_i)$ otherwise. Conjugation preserves real parts, so summing over coordinates gives
+
+<a id="eq-463"></a>
+
+$$
+\langle F_x(L),z\rangle_{\mathbb R}=\langle L^{(I)}u,v\rangle_{\mathbb R}. \tag{463}
+$$
+
+The right side vanishes for $L\in S$. Apply §44.1 to $u$ and use continuity of the inner product to get zero also at $T\in S''$. Thus $F_x(T)$ belongs to the double real orthogonal complement of $F_x(S)$.
+
+<a id="eq-464"></a>
+
+$$
+F_x(T)\in F_x(S)^{\perp\perp}=\overline{F_x(S)}. \tag{464}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-2)**　[`double_approximation`](verification/formal/Unified/StrongStar.lean#L67) · [`Amplify.pairing`](verification/formal/Unified/StrongStar.lean#L58) · [`tests_at`](verification/formal/Unified/StrongStar.lean#L47) · [`real_sum`](verification/formal/Unified/StrongStar.lean#L53)
+
+<a id="sec-44-3"></a>
+
+### 44.3  Two-way simulation and equality at closure
+
+Use the disjoint union of $I$ and $J$, with $x$ and selector one on the first part, $y$ and selector zero on the second. Restriction to each set of coordinates is continuous. Section 44.2 now gives
+
+<a id="eq-465"></a>
+
+$$
+(T^{(I)}x,(T^*)^{(J)}y)\in\overline{\{(L^{(I)}x,(L^*)^{(J)}y):L\in S\}}. \tag{465}
+$$
+
+For a vector pair $(u,v)$ on either side, implementation writes the two costs as continuous functions.
+
+<a id="eq-466"></a>
+
+$$
+m=\|x-u\|^2,\qquad a=\|v\|^2. \tag{466}
+$$
+
+For any $\varepsilon>0$ the open set where both costs lie within $\varepsilon$ of their targets contains the image of some $L\in S$. Thus $M\preceq S$. Inclusion gives $S\preceq M$. Both contain all real scalar decisions, so two-way comparison proves Theorem 95.
+
+#### Scope of the assumptions
+
+The proof requires no norm density of operators, separability or optimal decision. We assume the two vector implementations directly. For inputs given only on an abstract algebra one must check this condition in the chosen representation.
+
+**[Lean 4](verification/PROOFS.md#sec-44-3)**　[`Amplify.simultaneous`](verification/formal/Unified/PairedTest.lean#L51) · [`realizes`](verification/formal/Unified/NormalCosts.lean#L40) · [`normal_recovery`](verification/formal/Unified/NormalCosts.lean#L51) · [`same_information`](verification/formal/Unified/NormalCosts.lean#L71) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-44-4"></a>
+
+### 44.4  Verifying the states on the field algebra
+
+For a unit vector $v$ use the real reading $\omega_v(L)=\operatorname{Re}\langle v,Lv\rangle$. A singleton and a pair suffice to implement the inputs of §43.9. The two vectors need not be orthogonal.
+
+<a id="eq-467"></a>
+
+$$
+\omega_v(L^*L)=\|Lv\|^2,\quad x=(v),\quad y=(\sqrt{3/4}\,v,\ w/2),\quad \|w\|=1. \tag{467}
+$$
+
+Let $W_\tau$ be the solution readout of Theorem 88. Upon adjoining $i1$ to the common set, the real star algebra is closed under complex scalars. Indeed $z1=(\operatorname{Re}z)1+(\operatorname{Im}z)i1$, so viewing it as a complex star algebra preserves its underlying decisions.
+
+<a id="eq-468"></a>
+
+$$
+S_\tau=\operatorname{alg}_{\mathbb C}^{*}\{1,W_\tau(f):f\in\mathcal P\},\qquad M_\tau=S_\tau''. \tag{468}
+$$
+
+Two-sided extension of solutions gives $S_l=S_\tau$. Apply Theorem 95. For any implemented pair and any background allowed in §42 we obtain
+
+<a id="eq-469"></a>
+
+$$
+G_{S_l}=G_{M_\tau},\qquad I_\nu(S_l)=I_\nu(M_\tau),\qquad K_{S_l}=K_{M_\tau}. \tag{469}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-4)**　[`vector_square`](verification/formal/Unified/NormalVectors.lean#L31) · [`pure_test`](verification/formal/Unified/NormalVectors.lean#L38) · [`mixed_test`](verification/formal/Unified/NormalVectors.lean#L44) · [`smallest`](verification/formal/Unified/ClosedField.lean#L12) · [`von_neumann_field`](verification/formal/Unified/ClosedField.lean#L43)
+
+<a id="sec-44-5"></a>
+
+### 44.5  The expanding example after closure
+
+<a id="thm-96"></a>
+
+> **Theorem 96. Conservation in the same infinite-dimensional representation.** There exist a regular representation, solutions and inputs as in Theorem 94 giving both the conclusions of §43.9 and the following closed-algebra statements. For every $\tau\in[0,2\pi]$,
+
+<a id="eq-470"></a>
+
+$$
+G_{M_\tau}=G_{M_0},\quad I_\nu(M_\tau)=I_\nu(M_0)\ (\forall\nu),\quad K_{M_\tau}=K_{M_0}. \tag{470}
+$$
+
+<a id="eq-471"></a>
+
+$$
+0<G_{M_\tau}(s)\le\frac{s}{2(1+s)}\quad(0<s<1),\qquad 0<K_{M_\tau}\le\frac{\ln 2}{2}. \tag{471}
+$$
+
+Proof. Use the mode solutions $F$ and Gaussian family $G$ of Theorem 94. Substitute the vacuum and displaced vectors in §44.4 and apply its last identities at $\tau$ and zero. The readings all agree with those of the initial algebra, giving the bounds and conservation. The obstruction at the endpoints still needs only the original Weyl operators.
+
+The conclusion requires neither $M_\tau=B(H)$ nor a prescribed form of time-dependent vacuum at every instant. Choosing an instantaneous vacuum afresh as reference requires a separate comparison with the original reference.
+
+**[Lean 4](verification/PROOFS.md#sec-44-5)**　[`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`closed_signal`](verification/formal/Unified/ClosedTorus.lean#L24) · [`regular_infinite`](verification/formal/Unified/PhysicalSector.lean#L17) · [`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571)
+
+<a id="sec-44-6"></a>
+
+### 44.6  A nonzero lower bound from one field probe
+
+<a id="thm-97"></a>
+
+> **Theorem 97. Explicit two-sided bounds.** In the model of Theorem 96 the following hold on every slice for either $D=S_\tau$ or $D=M_\tau$.
+
+<a id="eq-472"></a>
+
+$$
+\frac{s(1-s)}{4e}\le G_D(s)\le\frac{s}{3+s}\quad(0<s<1),\qquad \frac{1}{8e}\le K_D\le\ln\frac43. \tag{472}
+$$
+
+Proof. Let a unital real decision space contain a unitary probe $Y$. Put $\Delta=\omega(Y)-\eta(Y)$ and $d=s(1-s)\Delta$. As $Y^*Y=YY^*=1$, the quadratic coefficient along $Y$ is one. Expanding risk around the scalar baseline gives
+
+<a id="eq-473"></a>
+
+$$
+R_s(s1+dY)=s(1-s)-2d^2+d^2,\qquad G_D(s)\ge s(1-s)\Delta^2. \tag{473}
+$$
+
+For $Y$ from §43.9 we get $\Delta=e^{-1/2}/2$. For any decision $Z$ set $u=\omega(Z)$. Drop the nonnegative contribution from $\sigma$ and use nonnegative variances for both squares.
+
+<a id="eq-474"></a>
+
+$$
+R_s(Z)\ge s(1-u)^2+\tfrac34(1-s)u^2\ge\frac{3s(1-s)}{3+s}. \tag{474}
+$$
+
+Take the infimum to get the upper bound on gain. Both bounds hold in $S_\tau$ and pass to $M_\tau$ by Theorem 95. Integration follows on the next page.
+
+**[Lean 4](verification/PROOFS.md#sec-44-6)**　[`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18) · [`signal_size`](verification/formal/Unified/ProbeAmplitude.lean#L12) · [`probe_lower`](verification/formal/Unified/SignalBounds.lean#L14) · [`reference_upper`](verification/formal/Unified/SignalBounds.lean#L33) · [`signal_interval`](verification/formal/Unified/ProbeAmplitude.lean#L28)
+
+<a id="sec-44-7"></a>
+
+### 44.7  From the prior curve to total information
+
+The total $K_D$ is the area under $G_D(s)/s$ on the unit interval. The factor $s$ in the lower bound cancels the singular weight. Both endpoints lie outside the integration domain.
+
+<a id="eq-475"></a>
+
+$$
+\int_0^1\frac{1-s}{4e}\,ds=\frac{1}{8e}\le K_D\le\int_0^1\frac{ds}{3+s}=\ln\frac43. \tag{475}
+$$
+
+![Analytic envelopes for the prior integrand with the half-bit comparison](figures/bounds.svg)
+
+*Figure 10. The horizontal axis is the prior $s$. Shading shows the region allowed by the analytic bounds from a single probe and the reference weight. Dashes show the looser upper bound of Theorem 93.*
+
+Divide by $\ln 2$ to convert to bits. The two endpoints are approximately $0.06634223$ and $0.41503750$ bits. The theorem gives an interval. The plot assumes no optimizer and specifies no exact gain curve.
+
+**[Lean 4](verification/PROOFS.md#sec-44-7)**　[`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18) · [`Cosmos.between`](verification/formal/Unified/SignalIntegral.lean#L45) · [`integral_lower`](verification/formal/Unified/SignalIntegral.lean#L30) · [`log_upper`](verification/formal/Unified/SignalIntegral.lean#L9)
+
+<a id="sec-45"></a>
+
+## 45  Empirical scope and a gravity derivation
+
+#### Model implications and empirical evidence
+
+These theorems do not establish conservation for the observable universe or for our entire universe. Theorem 96 answers a more precise question. A model with a gravitational background, infinitely many quantum modes and no global unitary implementing the specified evolution can have a strictly positive finite total that is constant over a nonzero time interval.
+
+There are two steps. The equations allow recovery of all solution labels from a complete slice, so the same tests can be performed on another slice. Both preparations transfer along this identification, preserving the two costs of each test together. Optimization and integration come afterwards.
+
+#### What remains a physical input
+
+Specify the system boundary and the algebra of physical observations, treating gauge equivalence classes and boundary charges when constraints are present. Give a preparation rule for the actual and reference states. In infinite dimensions Theorem 76 blocks direct use of a maximally mixed reference on many algebras. Different references can give different numbers.
+
+Finally establish data completeness or prove two-way cost simulation for that pair. Calling the system closed, citing energy conservation or writing local equations alone leaves transfer and completeness unverified. The noise example in Theorem 72 already shows loss under a valid injective forward evolution.
+
+**[Lean 4](verification/PROOFS.md#sec-45)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18)
+
+<a id="sec-45-1"></a>
+
+### 45.1  Three levels of gravitational conclusions
+
+#### Physical equivalence classes of classical spacetimes
+
+For a chosen family of general relativistic developments, geometric uniqueness of Cauchy evolution can identify a physical history, see [\[17\]](#ref-17). Applying Theorem 84 also requires equivalence relations on data, embeddings and histories that give both fiber implications. The theorem constructs no Einstein development and makes no assertion of continuation through singularities.
+
+#### Physical algebras in linear theory
+
+Theorems 85–86 derive time-band conclusions from one-sided solutions, support control, splicing, constraints and field-algebra relations. Component calculations with commuting derivatives give the operator identities in four flat dimensions. Green solutions and uniqueness on concrete regular function spaces are analytic inputs in an application.
+
+#### Quantized tensor modes on an expanding background
+
+Starting with the reduced tensor action, Theorems 87–97 include solution existence and uniqueness, two polarizations, regular representation and quantitative conservation on the chosen interval. The background satisfies the reduced Friedmann equations. The tensor perturbations are linear, omitting backreaction, zero modes, general matter perturbations and quantized background geometry.
+
+*A universal law in full nonlinear quantum gravity remains open.*
+
+**[Lean 4](verification/PROOFS.md#sec-45-1)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463) · [`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`Paper.T92`](verification/formal/Unified/PaperCosmos.lean#L543) · [`Paper.T94_tensor`](verification/formal/Unified/PaperCosmos.lean#L626) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-45-2"></a>
+
+### 45.2  How to test a proposed conservation law
+
+#### From an observation window to the full system
+
+Suppose visible decisions $A$ form part of the complete decisions $B$. Inclusion gives $A\preceq B$. An observation can estimate a restricted statistic without exhausting $B$. Degrees of freedom across a horizon or flux at a boundary can make visible data incomplete. A changing visible reading is compatible with conservation for the full system.
+
+Under Theorem 82, equality of the finite integrals $J_\pi$ certifies reverse simulation. This is an exact mathematical equality. Equal infinite totals can miss loss by the counterexample to the converse in Theorem 74. For any prescribed finite list of priors, Theorem 83 also shows that equality there can coexist with strict loss.
+
+#### Totals, components and calibration
+
+Separate conservation of the two components requires a further comparison for the chosen restricted experiment. Thermodynamic entropy, horizon area or matter energy requires an additional correspondence law to serve as a reading here. Extending the mass calibration of [\[1\]](#ref-1) to a dynamical spacetime in particular requires a mass definition, units and a reference.
+
+An empirical test should specify the system, reference, observation range and potentially missing physical degrees of freedom before assessing evidence for conservation. We return to linear gravity to remove an assumption using integration by parts on test fields.
+
+**[Lean 4](verification/PROOFS.md#sec-45-2)**　[`Paper.T74_infinite`](verification/formal/Unified/PaperCosmos.lean#L147) · [`Paper.T77`](verification/formal/Unified/PaperCosmos.lean#L208) · [`Paper.T81`](verification/formal/Unified/PaperCosmos.lean#L341) · [`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`Paper.T83`](verification/formal/Unified/PaperCosmos.lean#L372) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-45-3"></a>
+
+### 45.3  Deriving the field relation by integration by parts
+
+Return to the flat linear system of §41.5. Section 41.4 requires sources differing by a field equation to define the same observable. We derive that relation from tests on solutions and explain the physical source constraint.
+
+Let $E$ be a real space of component fields and $U$ a test subspace stable under the four real-linear derivatives $\partial_i$. For a bilinear pairing $p:U\times E\to\mathbb R$ require for every $f,g\in U$ and $h\in E$
+
+<a id="eq-476"></a>
+
+$$
+p(f,g)=p(g,f),\qquad p(\partial_i f,h)=-p(f,\partial_i h). \tag{476}
+$$
+
+A typical interpretation uses compactly supported smooth functions to test smooth fields. For algebraic convenience choose a linear complement and let $R$ project onto $U$. Define
+
+<a id="eq-477"></a>
+
+$$
+b(x,y)=p(Rx,y)+p(Ry,x)-p(Rx,Ry). \tag{477}
+$$
+
+For $x\in U$ the last two terms cancel, so $b$ extends $p$. Every actual test has at least one argument in $U$ and is independent of the complement. No convergent product integral for two noncompact solutions is needed.
+
+**[Lean 4](verification/PROOFS.md#sec-45-3)**　[`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22) · [`Paper.T98_gauge`](verification/formal/Unified/PaperSources.lean#L13) · [`extend_tests`](verification/formal/Unified/TestExtension.lean#L12) · [`same_test_probe`](verification/formal/Unified/TestExtension.lean#L36)
+
+<a id="sec-45-4"></a>
+
+### 45.4  Trace reversal and the gauge test
+
+Write $\epsilon_i=\gamma^{ii}$ and $c(f)=\sum_i\epsilon_i f_{ii}$. Take a symmetric test tensor $f$ with all components in $U$. In trace-reversed variables use the pairing
+
+<a id="eq-478"></a>
+
+$$
+B(f,h)=\sum_{i,j}\epsilon_i\epsilon_j b(f_{ij},h_{ij})-\tfrac12 b(c(f),c(h)). \tag{478}
+$$
+
+In the diagonal contraction of $T$ in §41.5, two divergences are added and four subtracted. Thus the metric term cancels the trace correction in the pairing. Symmetry equates the two remaining terms.
+
+<a id="eq-479"></a>
+
+$$
+c(Tw)=-2\partial^j w_j,\qquad B(f,Tw)=2\sum_{i,j}\epsilon_i\epsilon_j b(f_{ij},\partial_i w_j). \tag{479}
+$$
+
+Put $V(v,w)=\sum_j\epsilon_j b(v_j,w_j)$. Integration by parts gives the next identity. Its converse test uses separation, meaning that $x\in U$ with $p(x,y)=0$ for all $y\in E$ implies $x=0$.
+
+<a id="eq-480"></a>
+
+$$
+B(f,Tw)=-2V(Df,w),\qquad \big(\forall w,\ B(f,Tw)=0\big)\iff Df=0. \tag{480}
+$$
+
+Vary component $j$ of $w$ alone. Since $\epsilon_j\ne0$ and $(Df)_j\in U$, separation gives the claim component by component.
+
+**[Lean 4](verification/PROOFS.md#sec-45-4)**　[`gauge_trace`](verification/formal/Unified/TracePair.lean#L54) · [`contract_trace`](verification/formal/Unified/TracePair.lean#L65) · [`probe_gauge`](verification/formal/Unified/TracePair.lean#L75) · [`gauge_adjoint`](verification/formal/Unified/TraceDivergence.lean#L27) · [`gauge_constraint`](verification/formal/Unified/TraceDivergence.lean#L51) · [`Paper.T98_gauge`](verification/formal/Unified/PaperSources.lean#L13)
+
+<a id="sec-45-5"></a>
+
+### 45.5  Formal self-adjointness and solution labels
+
+Take symmetric $g$ with components in $U$ and symmetric $h$ with components in $E$. Two integrations by parts cancel the signs on test components. Contraction commutes with the wave operator, hence
+
+<a id="eq-481"></a>
+
+$$
+b(\Box x,y)=b(x,\Box y)\ (x\in U),\qquad B(\Box g,h)=B(g,\Box h). \tag{481}
+$$
+
+With a test gauge parameter, moving the derivative onto the general tensor also gives the identity in §45.4. The components of $Dg$ remain in $U$, so symmetry gives
+
+<a id="eq-482"></a>
+
+$$
+B(TDg,h)=-2V(Dh,Dg)=B(g,TDh),\qquad B(Pg,h)=B(g,Ph). \tag{482}
+$$
+
+Let $\mathscr H$ consist of all symmetric solutions of $Ph=0$. Define $\ell_f(h)=B(f,h)$. Formal self-adjointness and §45.4 give
+
+<a id="eq-483"></a>
+
+$$
+\ell_{f-Pg}=\ell_f,\qquad Df=0\ \Longrightarrow\ \ell_f(h-Tw)=\ell_f(h). \tag{483}
+$$
+
+Only $g$ needs to be a test tensor in the first identity. The second removes pure gauge directions. Both hold before choosing a quantization rule.
+
+**[Lean 4](verification/PROOFS.md#sec-45-5)**　[`tensor_box_pair`](verification/formal/Unified/FormalAdjoint.lean#L25) · [`gauge_dual`](verification/formal/Unified/TraceDivergence.lean#L39) · [`einstein_pair`](verification/formal/Unified/FormalAdjoint.lean#L34) · [`on_solutions`](verification/formal/Unified/FormalAdjoint.lean#L42) · [`label_gauge`](verification/formal/Unified/SolutionGravity.lean#L35)
+
+<a id="sec-45-6"></a>
+
+### 45.6  Time-band conservation from physical tests
+
+<a id="thm-98"></a>
+
+> **Theorem 98. Generators from solutions.** Use the realization, commuting derivatives, wave data on both sides and regular splicing of §41.6. Assume the realization $J$ of symmetric tensors is injective and compact support of $Jf$ implies test components. Assume the pairing conditions of §45.3. Take any map $Q:\mathbb R^{\mathscr H}\to\mathcal B$ assigning a generator to each real function on solutions. The following choice satisfies the field relation in §41.4.
+
+<a id="eq-484"></a>
+
+$$
+\Phi(Jf)=Q(\ell_f),\qquad\Phi(Jf-J(Pg))=\Phi(Jf). \tag{484}
+$$
+
+Proof. Injectivity recovers a symmetric tensor from $Jf$. Values off the image are arbitrary. For compactly supported regular $Jg$, the tensor $f-Pg$ is symmetric and §45.5 equates the labels. Apply the same $Q$. Injectivity of the vector realization reduces the source constraint to $Df=0$, so the labels are gauge invariant as well.
+
+Section 41.3 now equates the generator sets from the band and from all physical sources. With dense generation and continuous costs, the readings of Theorem 86 follow. The field relation is derived for $Q$. A meaningful choice of $Q$ that distinguishes preparations remains a modeling task.
+
+**[Lean 4](verification/PROOFS.md#sec-45-6)**　[`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22) · [`generate_shell`](verification/formal/Unified/SolutionGravity.lean#L52) · [`realized_constraint`](verification/formal/Unified/SolutionGravity.lean#L42) · [`quantum_gravity`](verification/formal/Unified/QuantumGravity.lean#L13) · [`time_slice`](verification/formal/Unified/FieldNet.lean#L24)
+
+<a id="sec-46"></a>
+
+## 46  Formalization and verification
 
 #### Mathematical objects and Lean declarations
 
 The proofs use Lean 4.24.0 [\[10\]](#ref-10) and a pinned version of mathlib [\[11\]](#ref-11). On a nonempty finite index type, a state is a complex matrix with proofs of positivity and unit trace. Spectral equality counts the indices for each real eigenvalue, retaining zeros and degeneracies.
 
-We retain 36 source modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2), with 351 unified modules and one aggregate import. All parts share one mathlib revision.
+We retain 36 modules from [\[1\]](#ref-1) and 16 from [\[2\]](#ref-2), with 444 unified modules and a root import. Field inputs are real-linear on star algebras. Concrete representations use complex Hilbert spaces.
 
 #### What was checked
 
-Thirteen Paper modules check D1–D7 and T1–T70. Bilingual tables link displays and key steps to Lean. Tracing terms and types for 70 entry points checks 507 required dependencies and 111 exclusions.
+Seventeen Paper modules check D1–D10 and T1–T98. Tracing proof terms and types at 110 entries checks 802 required and 197 excluded dependencies.
 
-Starting with external dependencies alone, the kernel replays 4,663 declarations from 404 project modules. Of 1,719 checked theorem names, 1,654 are unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
+Starting with external dependencies alone, kernel replay checks 6,143 declarations across 497 project modules. Of 2,258 theorem names, 2,193 belong to the unified theory and 65 to the sources. Transitive axioms are propositional extensionality, classical choice and quotient soundness.
 
 #### Scope of verification
 
-Formal proofs cover continuation, finite intervals, errors, sharp sampling and counterexamples. The prose is checked separately. Plot calculations, applicability to data and physical realizability lie outside kernel verification.
+The kernel checks formal statements. Prose is reviewed separately. See §§39, 41, 42 and 45 for modular identification, concrete Green operators, tensor action reduction and empirical applicability.
 
-[Review tables](REVIEW.en.md) · [Rebuild guide](verification/README.md) · [Statements](verification/SIGNATURES.txt) · [Kernel replay](verification/REPLAY.txt) · [Proof paths](verification/ROUTE_PATHS.txt)
+[Cosmology](verification/CosmosCheck.lean) · [Review tables](REVIEW.en.md) · [Rebuild guide](verification/README.md) · [Statements](verification/SIGNATURES.txt) · [Kernel replay](verification/REPLAY.txt) · [Proof paths](verification/ROUTE_PATHS.txt)
 
-**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40)
+**[Lean 4](verification/PROOFS.md#sec-46)**　[`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11) · [`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22)
 
-<a id="sec-37"></a>
+<a id="sec-47"></a>
 
-## 37  Discussion and conclusions
+## 47  Discussion and conclusions
 
 #### What is unified
 
@@ -5483,13 +7411,13 @@ For a fixed real-linear equation, validity and constant entropy on any nontrivia
 
 #### Conclusion
 
-The common object identified by these tests is the whole finite-dimensional spectrum with its multiplicities. Symmetry and order may still be redistributed for a fixed group. Conservation of the sum alone establishes no law for subsystems, gravitational mass or spatial scale. The latter applications require the physical constraints and independent calibrations in [\[1\]](#ref-1).
+In infinite dimensions the common object is the spectral measure of a specified binary experiment. Complete slices can preserve it even without a global implementer in the chosen representation. The components may exchange information. Gravitational mass and scale still require the physical constraints and independent calibration in [\[1\]](#ref-1).
 
-**[Lean 4](verification/PROOFS.md#sec-37)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31)
+**[Lean 4](verification/PROOFS.md#sec-47)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31) · [`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22)
 
 <a id="sec-refs"></a>
 
-## References
+## References I
 
 <a id="ref-1"></a>
 
@@ -5534,3 +7462,35 @@ The common object identified by these tests is the whole finite-dimensional spec
 <a id="ref-11"></a>
 
 \[11\] The mathlib community. [The Lean mathematical library](https://doi.org/10.1145/3372885.3373824). CPP 2020, 367–381 (2020).
+
+<a id="sec-fieldrefs"></a>
+
+## References II   Fields and gravity
+
+<a id="ref-12"></a>
+
+\[12\] H. Kosaki. [Relative entropy of states: a variational expression](https://www.jstor.org/stable/24714805). Journal of Operator Theory 16 (1986), 335–348.
+
+<a id="ref-13"></a>
+
+\[13\] P. Brown, H. Fawzi and O. Fawzi. [Device-independent lower bounds on the conditional von Neumann entropy](https://arxiv.org/abs/2106.13692). arXiv:2106.13692, Prop. 3.5, Eq. (39).
+
+<a id="ref-14"></a>
+
+\[14\] R. Brunetti, K. Fredenhagen and R. Verch. [The generally covariant locality principle: a new paradigm for local quantum field theory](https://arxiv.org/abs/math-ph/0112041). arXiv:math-ph/0112041.
+
+<a id="ref-15"></a>
+
+\[15\] C. Bär. [Green-hyperbolic operators on globally hyperbolic spacetimes](https://arxiv.org/abs/1310.0738). arXiv:1310.0738, Thm. 3.8 and Cor. 3.9.
+
+<a id="ref-16"></a>
+
+\[16\] T.-P. Hack and A. Schenkel. [Linear bosonic and fermionic quantum gauge theories on curved spacetimes](https://arxiv.org/abs/1205.3484). arXiv:1205.3484, Ex. 3.8 and Prop. 4.11.
+
+<a id="ref-17"></a>
+
+\[17\] J. Sbierski. [On the existence of a maximal Cauchy development for the Einstein equations: a dezornification](https://arxiv.org/abs/1309.7591). arXiv:1309.7591.
+
+<a id="ref-18"></a>
+
+\[18\] D. Baumann. [TASI Lectures on Inflation](https://arxiv.org/abs/0907.5424). arXiv:0907.5424, §12.3.1, Eqs. (208)–(212).

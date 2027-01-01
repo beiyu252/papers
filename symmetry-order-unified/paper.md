@@ -1,8 +1,8 @@
 # 称序信息的统一定义与守恒定理
 
-**二元预测、相对熵与有限时间内的熵刚性**
+**从二元预测和熵刚性到量子场与引力**
 
-预印本 1.5 · 2027 年 1 月 1 日 · 未经同行评议
+预印本 1.6 · 2027 年 1 月 1 日 · 未经同行评议
 
 [PDF](paper.pdf) · [English](paper.en.md) · [Typst](paper.typ) · [形式化与复验](verification/) · [证明索引](verification/PROOFS.md) · [逐式审校](REVIEW.md)
 
@@ -20,11 +20,11 @@ $$
 \log_2 d-S_{\mathrm{vN}}(\rho)=\frac{1}{\ln 2}\int_0^1\frac{G_t(\rho)}{t}\,dt.
 $$
 
-任意历史族上，两种守恒普遍等价恰在 $d\le2$ 成立。我们给出固定族和端点约束下的判据，并用有限比较或极限比较替代混合封闭与最大混合态可达。
+两种总量守恒在任意历史族上普遍等价当且仅当 $d\le2$。固定实线性方程下，正长度区间内的合法性与等熵强制等谱。给定生成元后在任意指定开集内选点，精确保证是 $d^2+1$ 次。
 
-固定实线性方程下，正长度区间内的合法性和等熵推出唯一全轴延拓合法、等谱，因而 $G$ 守恒。反向在三维失败。有实聚点的样本上共同合法的读数已足够，允许零特征值与单侧聚点。给定生成元后在任意指定开集内选时刻，最小统一保证是 $d^2+1$ 次。我们还给出误差判据和 Lean 4 证明。
+不预设整体幺正演化。有限维中我们用可追溯制备刻画全态守恒。无限维中对固定态对建立谱表示与误差比较，由完整柯西数据推出切片守恒。膨胀背景上的量子张量模给出正有限实例，指定高斯表示中无端点幺正实现。Lean 4 核验数学推导。现实宇宙的适用性仍需物理证据。
 
-**关键词**　称序守恒、量子相对熵、二元预测、熵刚性、解析延拓、Lean 4
+**关键词**　称序守恒、量子相对熵、二元预测、熵刚性、量子场、引力、Lean 4
 
 <a id="sec-contents"></a>
 
@@ -134,7 +134,7 @@ $$
 
 #### 记号约定
 
-物理时间 $s$、先验 $t$ 与保留输入的混合比例 $r$ 相互独立。固定 $d\ge1$，$a=1/d$，$u=aI$。谱包含重数和零值。第 14–34 节局部重用字母，特别是 $a$ 也用于聚点，$t$ 也用于时间。
+物理时间 $s$、先验 $t$ 与保留输入的混合比例 $r$ 相互独立。固定 $d\ge1$，$a=1/d$，$u=aI$。谱包含重数和零值。第 14–35 节局部重用字母，特别是 $a$ 也用于聚点，$t$ 也用于时间。
 
 $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角标指对数底。群上的概率测度为 $\mu$，先验上的权重为 $\nu$。
 
@@ -221,9 +221,6 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
   - [35.11  最小性与几乎处处的判据](#sec-35-11)
   - [35.12  一维边界与采样次序](#sec-35-12)
   - [35.13  二能级例子中的四次命中](#sec-35-13)
-- [36  形式化范围与复验](#sec-36)
-- [37  讨论与结论](#sec-37)
-- [参考文献](#sec-refs)
 
 #### 有限时间是否足够
 
@@ -233,7 +230,90 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 
 维数不限时见定理 51。固定维数后，整谱或漂移见定理 53。只读熵时，未知生成元见定理 55，已知生成元的精确阈值见定理 69、70。误差判据见定理 65 和式（305）。
 
-页脚链接至 Lean。审校表覆盖 D1–D7、T1–T70 和全部显示公式。
+下一页给出不假定整体幺正的研究路线及形式化索引。
+
+<a id="sec-cosmos"></a>
+
+## 目录三　量子场与引力
+
+- [36  不预设整体幺正的守恒问题](#sec-36)
+  - [36.1  制备能追溯多远](#sec-36-1)
+  - [36.2  从任意深度的前驱构造逆映射](#sec-36-2)
+  - [36.3  满射为何保持重数](#sec-36-3)
+  - [36.4  一个读数与全部输入](#sec-36-4)
+  - [36.5  有限维总量与两个反例](#sec-36-5)
+- [37  两个代价定义的称序](#sec-37)
+  - [37.1  比较全部决策的精确条件](#sec-37-1)
+  - [37.2  一次积分何时足够](#sec-37-2)
+  - [37.3  量子输入和乘法次序](#sec-37-3)
+  - [37.4  单向物理操作和反向模拟](#sec-37-4)
+  - [37.5  不求逆的最优性证书](#sec-37-5)
+- [38  参照态从哪里来](#sec-38)
+  - [38.1  全矩阵实验返回原来的增益](#sec-38-1)
+  - [38.2  称、序和总量逐一相接](#sec-38-2)
+  - [38.3  不同时间切片如何比较](#sec-38-3)
+- [39  无限维的积分与谱](#sec-39)
+  - [39.1  与算符相对熵的接口](#sec-39-1)
+  - [39.2  任意可测空间的标量实验](#sec-39-2)
+  - [39.3  奇异端点与扩展相对熵](#sec-39-3)
+  - [39.4  一般量子实验的标量谱](#sec-39-4)
+  - [39.5  共同零空间与两个实二次型](#sec-39-5)
+  - [39.6  同一有限模型处理所有先验](#sec-39-6)
+  - [39.7  从有限决策到共同极限](#sec-39-7)
+- [40  有聚点的先验读数决定整个谱](#sec-40)
+  - [40.1  从差商恢复全部矩](#sec-40-1)
+  - [40.2  一个始终有限的守恒检验](#sec-40-2)
+  - [40.3  任何有限先验清单都有盲点](#sec-40-3)
+- [41  物理历史、规范和柯西数据](#sec-41)
+  - [41.1  完整初值如何用于引力系统](#sec-41-1)
+  - [41.2  从源的单侧解开始](#sec-41-2)
+  - [41.3  将任意物理源移入时带](#sec-41-3)
+  - [41.4  物质场的时间切片定理](#sec-41-4)
+  - [41.5  平直时空上的线性化引力](#sec-41-5)
+  - [41.6  带约束的引力量子场](#sec-41-6)
+- [42  膨胀时空中的无限模系统](#sec-42)
+  - [42.1  从局部存在到整个时间区间](#sec-42-1)
+  - [42.2  辛形式给出显式逆映射](#sec-42-2)
+  - [42.3  没有共同紫外截断的柯西问题](#sec-42-3)
+  - [42.4  宇宙称序守恒的场论形式](#sec-42-4)
+  - [42.5  何时能称为整体守恒](#sec-42-5)
+- [43  一个膨胀宇宙中的量子场实例](#sec-43)
+  - [43.1  高斯核的正性](#sec-43-1)
+  - [43.2  完成希尔伯特空间与 Weyl 关系](#sec-43-2)
+  - [43.3  正则性与无限维数](#sec-43-3)
+  - [43.4  无需引用可实现性判据的反证](#sec-43-4)
+  - [43.5  辐射背景与整数频率的解](#sec-43-5)
+  - [43.6  不改变标签时的幺正实现](#sec-43-6)
+  - [43.7  选择正而有限的参照实验](#sec-43-7)
+  - [43.8  每个非零波矢恰有两个张量偏振](#sec-43-8)
+  - [43.9  同一模型中的四个结论](#sec-43-9)
+- [44  从场生成元到冯诺依曼代数](#sec-44)
+  - [44.1  同时作用在平方可和向量族上](#sec-44-1)
+  - [44.2  同一个决策及其伴随](#sec-44-2)
+  - [44.3  双向模拟与闭包等式](#sec-44-3)
+  - [44.4  在场代数中核对态的实现](#sec-44-4)
+  - [44.5  闭包后的膨胀宇宙实例](#sec-44-5)
+  - [44.6  只用一个场探针给出非零下界](#sec-44-6)
+  - [44.7  从先验曲线到称序总量](#sec-44-7)
+- [45  现实宇宙的适用性与引力补证](#sec-45)
+  - [45.1  引力结论的三个层次](#sec-45-1)
+  - [45.2  如何检验一个守恒主张](#sec-45-2)
+  - [45.3  补证　从分部积分导出场方程关系](#sec-45-3)
+  - [45.4  迹反转和规范判据](#sec-45-4)
+  - [45.5  形式自伴性与解上的标签](#sec-45-5)
+  - [45.6  由物理测试得到时带守恒](#sec-45-6)
+- [46  形式化范围与复验](#sec-46)
+- [47  讨论与结论](#sec-47)
+- [参考文献一](#sec-refs)
+- [参考文献二　量子场与引力](#sec-fieldrefs)
+
+#### 从制备到物理演化
+
+第 36 节保留有限维整态定义。第 37–40 节扩展到指定的两个输入，先验用 $t$ 或 $s$ 表示，$K$ 用自然对数。第 41–44 节由场方程导出守恒，$\tau$ 表示共形时间。第 45 节区分物理输入与已证结论。
+
+#### 如何核查
+
+页脚链接至 Lean 源码。审校表列出 D1–D10、T1–T98、484 个编号公式和 245 个辅助步骤。第 46 节给出复验入口。
 
 <a id="sec-1"></a>
 
@@ -251,9 +331,9 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 
 第 2–4 节从同一个实验导出两种定义。第 5–10 节研究迫使等谱的测量与制备条件。第 11–13 节区分互推命题的量词，给出精确判据、最少读数和连续历史的维数门槛。
 
-第 11.10 节转向单条轨道。第 14–20 节证明文献 [\[2\]](#ref-2) 第 17 节的全轴结论与延拓论证。第 21–26 节去掉全轴合法性。第 27–35 节研究采样、反例、误差及精确阈值。
+第 11.10 节提出单轨道问题，第 14–35 节处理全轴延拓、有限区间与采样。第 36–45 节从制备、可观测量和柯西演化导出守恒条件，并分析引力例子。
 
-**[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`compact_relative`](verification/formal/Unified/RelativeEntropy.lean#L122) · [`conservation_from_overlap`](verification/formal/Unified/MinimumOverlap.lean#L84) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21)
+**[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
 
 <a id="sec-2"></a>
 
@@ -5443,31 +5523,1879 @@ $$
 
 <a id="sec-36"></a>
 
-## 36  形式化范围与复验
+## 36  不预设整体幺正的守恒问题
+
+这里把“宇宙”理解为模型指定的完整物理系统。首先要说明哪些数据构成同一物理历史，哪些实验可以比较两次制备，以及参照如何随时间切片转移。只给出一个时刻的态，无法判定一条守恒律。
+
+#### 三种不同的问题
+
+有限维时先研究一个固定步长的动力学。在什么可制备性条件下，正向演化必然保持所有态的谱？第 36.1–36.5 节给出充要条件。其检验涉及多种不同制备。单一实际历史未必需要这种条件。
+
+在无限维中，均匀密度矩阵通常不存在。第 37–40 节从两个输入和两个误差重新构造读数，精确接回前文的总量及分量。给定一个方向的信息比较后，什么时候一次有限积分相等就够了？
+
+第 41–44 节研究物理原因。完整的柯西数据能够确定解上的可观测量。我们从支集、约束和运动方程推导这一点，最后构造一个膨胀时空上的场。它的称序严格为正且守恒，同一高斯表示中却无法用幺正算符实现指定的标签演化。
+
+*结论针对模型。第 45 节讨论把它用于现实宇宙还需要哪些证据。*
+
+**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-36-1"></a>
+
+### 36.1  制备能追溯多远
+
+令 $D$ 为 $M_d(\mathbb C)$ 中全部密度矩阵，$d\ge1$。固定复线性映射 $F$，只要求 $F(D)\subseteq D$。这包括正向合法性和混合制备的一致性。没有预设完全正性、保单位元、逆映射或哈密顿量。
+
+<a id="def-8"></a>
+
+#### 定义 8　可追溯制备与共同可达集
+
+<a id="eq-343"></a>
+
+$$
+\mathcal A(F):\quad\exists K\subseteq D,\quad\operatorname{span}_{\mathbb C} K=M_d,\qquad K\subseteq\overline{F(K)}. \tag{343}
+$$
+
+<a id="eq-344"></a>
+
+$$
+C_F=\bigcap_{n\ge0}\overline{F^n(D)},\qquad \mathcal C(F):\quad\operatorname{span}_{\mathbb C} C_F=M_d. \tag{344}
+$$
+
+每个厄米矩阵是秩一态的实线性组合。再分解一般矩阵的厄米部分和反厄米部分，就得 $D$ 的复张成是全空间。若 $\mathcal C$ 成立，可从 $C_F$ 取出 $d^2$ 个固定目标。因 $F^n(D)$ 紧，定义中的每个极限目标都能在该步数精确到达。
+
+对固定 $B\in D$ 和任意 $0<r\le1$，制备 $(1-r)B+rD$ 仍张成全空间。它含 $B$，减去公共项后便能恢复 $rD$。这说明张成可由很小的制备变化实现。前驱要求还须另证。
+
+**[Lean 4](verification/PROOFS.md#sec-36-1)**　[`Paper.D8`](verification/formal/Unified/PaperCosmos.lean#L17) · [`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`core_basis`](verification/formal/Unified/Calibration.lean#L71) · [`dilute_span`](verification/formal/Unified/Calibration.lean#L36)
+
+<a id="sec-36-2"></a>
+
+### 36.2  从任意深度的前驱构造逆映射
+
+<a id="thm-71"></a>
+
+> **定理 71　有限维等价条件。** 在第 36.1 节的假设下，任选一个固定的 $0<t<1$。下面七个条件等价。最后三种守恒均对所有输入态要求。
+
+<a id="eq-345"></a>
+
+$$
+\mathcal A(F)\iff\mathcal C(F)\iff F(D)=D\iff \operatorname{spec}(F\rho)=\operatorname{spec}(\rho)\ \ (\rho\in D). \tag{345}
+$$
+
+<a id="eq-346"></a>
+
+$$
+\mathcal C(F)\iff P\circ F=P\iff G_t\circ F=G_t\iff S\circ F=S. \tag{346}
+$$
+
+证明从 $\mathcal A$ 开始。紧性使 $F(\overline K)$ 闭，故 $\overline K\subseteq F(\overline K)$。迭代即得 $K\subseteq C_F$。反过来，若满射则可取 $K=D$。现在从 $\mathcal C$ 证明满射。
+
+令 $p_j$ 为固定目标基。算符取值映射 $A\mapsto(Ap_j)_j$ 有连续线性左逆，$F^n$ 的取值均在紧集 $D^{d^2}$。取严格递增的 $n_i$ 使 $F^{n_i}\to B$。各 $p_j$ 在这些步数有前驱。对每个 $j$ 用紧性取前驱的收敛子列，得到 $p_j\in B(D)$，所以 $B$ 满射。
+
+<a id="eq-347"></a>
+
+$$
+r_i=n_{i+1}-n_i-1,\quad F^{r_{i_k}}\to C,\qquad CFB=FCB=B. \tag{347}
+$$
+
+同一紧性给出最后的子列。消去满射 $B$ 得 $CF=FC=1$。因 $D$ 闭，$C(D)\subseteq D$。
+
+**[Lean 4](verification/PROOFS.md#sec-36-2)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`access_core`](verification/formal/Unified/FiniteCosmos.lean#L18) · [`compact_steps`](verification/formal/Unified/DeepHistories.lean#L70) · [`reverse_step`](verification/formal/Unified/DeepHistories.lean#L90)
+
+<a id="sec-36-3"></a>
+
+### 36.3  满射为何保持重数
+
+设 $P_j,Q_i$ 分别来自输入与输出的正交本征基，均为秩一投影。定义非负实矩阵 $M$。列和为一来自 $F(P_j)\in D$，谱向量满足下式。
+
+<a id="eq-348"></a>
+
+$$
+M_{ij}=\operatorname{Tr}(Q_i F(P_j)),\qquad p=\lambda(\rho),\quad q=\lambda(F\rho)=Mp. \tag{348}
+$$
+
+若 $F$ 对 $D$ 为满射，对每个 $i$ 取 $Y\in D$ 使 $F(Y)=Q_i$。将 $Y$ 按自己的本征基写成 $\sum_k u_k R_k$。每个 $u_k\le1$ 且所有响应非负，故
+
+<a id="eq-349"></a>
+
+$$
+1=\sum_k u_k\operatorname{Tr}(Q_iF(R_k))\le\operatorname{Tr}(Q_i F(1))=\sum_j M_{ij}. \tag{349}
+$$
+
+总和是 $d$，故每一行之和也为一。由双随机比较，若两列谱不能由置换对齐，下面两个不等式同时严格。也可对每一行应用严格凸性。各行取等要求该行仅混合相等的输入值，列和条件再保证重数。
+
+<a id="eq-350"></a>
+
+$$
+G_t(F\rho)<G_t(\rho),\qquad E(F\rho)<E(\rho). \tag{350}
+$$
+
+第 36.2 节的逆映射同样对 $D$ 为满射。若谱有变化，应用于逆向会给出相反的严格不等式。故谱不变，包括零空间维数。
+
+**[Lean 4](verification/PROOFS.md#sec-36-3)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`response_one`](verification/formal/Unified/FrameTransport.lean#L88) · [`frame_doubly`](verification/formal/Unified/FrameTransport.lean#L108) · [`eigen_transport`](verification/formal/Unified/FrameTransport.lean#L123) · [`reverse_spectrum`](verification/formal/Unified/PositiveStep.lean#L51)
+
+<a id="sec-36-4"></a>
+
+### 36.4  一个读数与全部输入
+
+若固定 $t$ 下对每个输入都有 $G_t(F\rho)=G_t(\rho)$，取 $\rho=1/d$，其中 $1$ 表示单位矩阵。增益是非负项之和，且每项分母严格为正。故输出也为均匀态。若改为熵守恒，同一结论来自熵亏损的唯一零点。线性给出
+
+<a id="eq-351"></a>
+
+$$
+F(1/d)=1/d,\qquad F(1)=1. \tag{351}
+$$
+
+所以第 36.3 节的行和直接为一。严格分支与任一守恒假设矛盾，故两者各自蕴含等谱。等谱又给出所有对称谱函数不变。
+
+#### 只测纯度
+
+令 $P(X)=\operatorname{Tr}(X^2)$，用希尔伯特–施密特范数。对任意两态和其中点应用纯度守恒，利用线性和下式可知 $F$ 在 $D$ 上保距。
+
+<a id="eq-352"></a>
+
+$$
+\|X-Y\|_2^2=2P(X)+2P(Y)-4P((X+Y)/2). \tag{352}
+$$
+
+若 $X\notin F(D)$，紧性给出正距离 $\delta$。任意 $m>n$ 时，迭代像之间的距离为 $\|F^{m-n}X-X\|_2\ge\delta$，与紧性矛盾。满射遂得，完成定理 71 的证明。
+
+**[Lean 4](verification/PROOFS.md#sec-36-4)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`prior_spectrum`](verification/formal/Unified/PositiveStep.lean#L79) · [`entropy_spectrum`](verification/formal/Unified/PositiveStep.lean#L96) · [`purity_onto`](verification/formal/Unified/PurityReturn.lean#L70)
+
+<a id="sec-36-5"></a>
+
+### 36.5  有限维总量与两个反例
+
+<a id="thm-72"></a>
+
+> **定理 72　由制备推出守恒。** 设 $F(D)\subseteq D$ 且 $\mathcal A(F)$ 成立。则 $F(1)=1$，相对于最大混合态的全部先验增益及相应总量守恒。式（353）取对紧集有限的先验测度 $\nu$，第 38 节给出与原实验的联系。
+
+<a id="eq-353"></a>
+
+$$
+\int_{(0,1)}G_t(F\rho)\,\frac{d\nu(t)}{t}=\int_{(0,1)}G_t(\rho)\,\frac{d\nu(t)}{t}. \tag{353}
+$$
+
+由定理 71，输入与输出只差谱排列。以下两个例子取 $d=2$。全局转置 $X\mapsto X^\top$ 满足这些结论。它颠倒乘积，取矩阵单位 $E_{01},E_{10}$ 即排除同一个幺正共轭实现。这个例子只检验本节公理。
+
+#### 可逆的线性公式仍可丢失信息
+
+<a id="eq-354"></a>
+
+$$
+F(X)=X/2+\operatorname{Tr}(X)1/4,\qquad (1,0)\longmapsto(3/4,1/4). \tag{354}
+$$
+
+在标量矩阵上 $F$ 是恒等映射，在无迹子空间上乘以 $1/2$。故此映射在矩阵空间单射，但等先验增益从 $1/3$ 降至 $1/15$。每个 $N$ 都可在 $F^N(D)$ 中取基，且该基在所有深度 $m\le N$ 均可达。若同一组基能用于任意 $N$，定理 71 将排除上述严格下降。
+
+**[Lean 4](verification/PROOFS.md#sec-36-5)**　[`Paper.T72`](verification/formal/Unified/PaperCosmos.lean#L66) · [`Paper.T72_transpose`](verification/formal/Unified/PaperCosmos.lean#L81) · [`Paper.T72_noise`](verification/formal/Unified/PaperCosmos.lean#L93) · [`Paper.T72_panels`](verification/formal/Unified/PaperCosmos.lean#L106)
+
+<a id="sec-37"></a>
+
+## 37  两个代价定义的称序
+
+不再固定维数。一次实验 $A$ 由可用决策集 $S$ 以及非负的实值代价 $m,a$ 给出。要求每个实数 $r$ 都有常数决策，其代价为 $((1-r)^2,r^2)$。这项标定使不同实验可以用同一基线比较。
+
+<a id="def-9"></a>
+
+#### 定义 9　风险、增益和积分总量
+
+<a id="eq-355"></a>
+
+$$
+R_t(z)=t m(z)+(1-t)a(z),\quad b_A(t)=\inf_{z\in S} R_t(z),\qquad 0<t<1. \tag{355}
+$$
+
+<a id="eq-356"></a>
+
+$$
+G_A(t)=1-\frac{b_A(t)}{t(1-t)},\qquad I_\nu(A)=\int_{(0,1)}G_A(t)\,\frac{d\nu(t)}{t}. \tag{356}
+$$
+
+取 $r=t$ 得 $0\le b_A(t)\le t(1-t)$，故 $0\le G_A\le1$。仿射函数的下确界为凹函数，在开区间有限，故连续。于是 $G_A$ 连续可测。无需对决策空间指定拓扑或假定最优决策存在。
+
+若 $S\subseteq T$ 且两者使用同一代价，则 $G_S\le G_T$。沿用前文分解，把受限读数与增加决策后获得的增量分别积分。
+
+<a id="eq-357"></a>
+
+$$
+I_\nu(T)=I_\nu(S)+\int_{(0,1)}\frac{G_T(t)-G_S(t)}{t}\,d\nu(t). \tag{357}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-37)**　[`Paper.D9`](verification/formal/Unified/PaperCosmos.lean#L29) · [`bayes_bounds`](verification/formal/Unified/DecisionRisk.lean#L57) · [`continuous_profile`](verification/formal/Unified/DecisionRisk.lean#L84) · [`split_total`](verification/formal/Unified/PriorLaws.lean#L24)
+
+<a id="sec-37-1"></a>
+
+### 37.1  比较全部决策的精确条件
+
+记误差向量 $e_A(x)=(m_A(x),a_A(x))$，采用逐坐标次序。称 $B$ 可在误差 $\delta\ge0$ 内模拟 $A$，记 $A\preceq_\delta B$，若下式成立。两个代价必须用同一个 $y$ 同时控制。记 $\preceq=\preceq_0$。
+
+<a id="eq-358"></a>
+
+$$
+\forall x\in S_A\ \forall\varepsilon>0\ \exists y\in S_B,\quad e_B(y)\le e_A(x)+(\delta+\varepsilon)(1,1). \tag{358}
+$$
+
+<a id="thm-73"></a>
+
+> **定理 73　比较定理。** 两个实验均已标定。若 $U_B=e_B(S_B)+[0,\infty)^2$ 凸，则下式等价。
+
+<a id="eq-359"></a>
+
+$$
+A\preceq_\delta B\iff \forall t\in(0,1),\quad b_B(t)\le b_A(t)+\delta. \tag{359}
+$$
+
+正向先加权，再令 $\varepsilon$ 趋于零并取下确界。反向固定 $x$，令 $p=e_A(x)+\delta(1,1)$。若 $p$ 在 $\overline{U_B}$ 外，严格分离给出线性泛函 $\ell$ 与常数 $c$。
+
+<a id="eq-360"></a>
+
+$$
+\ell(p)<c<\ell(u)\quad (u\in\overline{U_B}),\qquad \ell(v)=\alpha v_1+\beta v_2. \tag{360}
+$$
+
+上集无界迫使 $\alpha,\beta\ge0$。若某个系数为零，标定点 $(1,0)$ 或 $(0,1)$ 与 $p\ge0$ 即给出矛盾。除以 $\alpha+\beta$ 得内点先验 $t=\alpha/(\alpha+\beta)$，于是 $b_B(t)>R_t^A(x)+\delta$，矛盾。故 $p$ 在闭包内，任意小邻域给出所需的 $y$。
+
+**[Lean 4](verification/PROOFS.md#sec-37-1)**　[`Paper.T73`](verification/formal/Unified/PaperCosmos.lean#L120) · [`sharp_comparison`](verification/formal/Unified/ErrorComparison.lean#L86) · [`error_closure`](verification/formal/Unified/ErrorComparison.lean#L68) · [`positive_axes`](verification/formal/Unified/ErrorComparison.lean#L44)
+
+<a id="sec-37-2"></a>
+
+### 37.2  一次积分何时足够
+
+<a id="thm-74"></a>
+
+> **定理 74　一个有限总量的逆命题。** 设 $A\preceq B$，两者均已标定且 $U_A$ 凸。若 $\nu$ 对每个非空开区间赋正测度，$I_\nu(A)<\infty$，则有
+
+<a id="eq-361"></a>
+
+$$
+I_\nu(A)=I_\nu(B)\iff G_A|_{(0,1)}=G_B|_{(0,1)}\iff B\preceq A. \tag{361}
+$$
+
+因为 $G_B-G_A\ge0$，有限积分相等迫使差几乎处处为零。若某点差为正，连续性使其在非空开区间上为正，矛盾。定理 73 给出反向模拟。反之，双向模拟逐点给出两个不等式，故所有总量均相等。这里允许针对每个决策分别找模拟，不能由此推断存在同一个恢复信道。
+
+#### 两个无穷总量不能比较损失
+
+三个结果的两态为 $p=(1/2,1/2,0)$ 与 $q=(0,0,1)$。使用平方损失。全体实值评分可完全区分。若合并后两个结果，最优评分为 $(1,t/(2-t),t/(2-t))$。
+
+<a id="eq-362"></a>
+
+$$
+G_A(t)=\frac{1-t}{2-t}<1=G_B(t),\qquad I_{dt}(A)=I_{dt}(B)=+\infty. \tag{362}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-37-2)**　[`Paper.T74`](verification/formal/Unified/PaperCosmos.lean#L134) · [`Paper.T74_infinite`](verification/formal/Unified/PaperCosmos.lean#L147) · [`one_finite`](verification/formal/Unified/PriorLaws.lean#L40) · [`infinite_warning`](verification/formal/Unified/SingularLoss.lean#L99)
+
+<a id="sec-37-3"></a>
+
+### 37.3  量子输入和乘法次序
+
+令 $\mathcal M$ 是含幺实星代数，伴随与实标量相容。复算符代数可忘掉复标量结构，仍保留全部元素。用 $\omega,\eta$ 分别表示实际态与参照态在下列意义下的读数。复量子态取实部就能得到这样的泛函。
+
+<a id="def-10"></a>
+
+#### 定义 10　两个输入的量子实验
+
+<a id="eq-363"></a>
+
+$$
+\omega\in\operatorname{Hom}_{\mathbb R}(\mathcal M,\mathbb R),\quad \omega(1)=1,\quad\omega(X^*)=\omega(X),\quad\omega(X^*X)\ge0. \tag{363}
+$$
+
+<a id="eq-364"></a>
+
+$$
+m(Z)=\omega((1-Z)^*(1-Z)),\qquad a(Z)=\eta(ZZ^*). \tag{364}
+$$
+
+这里允许非自伴的 $Z$。第二项次序对应相对熵的变分式，第 39.1 节给出变量替换。任一含 $1$ 的实线性决策空间都有常数决策 $r1$，两项代价恰为定义 9 的标定值。
+
+记 $Q(X)=\omega(X^*X)$。当 $a+b=1$ 时，展开并使用实线性得
+
+<a id="eq-365"></a>
+
+$$
+Q(aX+bY)=aQ(X)+bQ(Y)-abQ(X-Y). \tag{365}
+$$
+
+在非负权重下两项代价均为凸函数。因此只要决策集凸，代价上集也凸，定理 73 适用。
+
+**[Lean 4](verification/PROOFS.md#sec-37-3)**　[`Paper.D10`](verification/formal/Unified/PaperCosmos.lean#L34) · [`opposite`](verification/formal/Unified/FieldStates.lean#L28) · [`Cosmos.normalized`](verification/formal/Unified/FieldStates.lean#L41) · [`quantum_convex`](verification/formal/Unified/QuantumComparison.lean#L15) · [`Paper.T75`](verification/formal/Unified/PaperCosmos.lean#L162)
+
+<a id="sec-37-4"></a>
+
+### 37.4  单向物理操作和反向模拟
+
+考虑实线性保幺、保伴随映射 $L:\mathcal M\to\mathcal N$。给定源输入 $(\omega,\eta)$ 和目标输入 $(\rho,\sigma)$。要求读数相容，且只在这两个目标输入下检验 Schwarz 不等式。
+
+<a id="eq-366"></a>
+
+$$
+\rho L=\omega,\quad\sigma L=\eta,\qquad \tau((LX)^*LX)\le\tau(L(X^*X))\quad(\tau=\rho,\sigma). \tag{366}
+$$
+
+<a id="thm-75"></a>
+
+> **定理 75　两输入操作。** 令 $A,B$ 分别为两代数上使用全部决策的实验。在上述条件下 $A\preceq B$。若 $\nu$ 对非空开集赋正测度且 $I_\nu(A)$ 有限，则其守恒等价于 $B\preceq A$。
+
+把 $X=1-Z$ 代入第一条平方比较，把 $X=Z^*$ 代入第二条。可用同一决策 $LZ$ 同时实现两个上界。定理 74 适用。若 $L$ 还是乘法同态，两项代价对每个像决策精确相等。像外的决策是否额外提供信息仍须检查。
+
+#### 稠密性提供另一方向
+
+若决策集含常数且在使两个代价连续的拓扑中稠密，对每个决策取两个代价容许邻域的交即可得到模拟。可先检验乘法、减法、伴随与输入连续。第 44 节将直接从双交换子导出所需的逼近。
+
+**[Lean 4](verification/PROOFS.md#sec-37-4)**　[`Paper.T75`](verification/formal/Unified/PaperCosmos.lean#L162) · [`schwarz`](verification/formal/Unified/QuantumComparison.lean#L31) · [`exact_observables`](verification/formal/Unified/QuantumComparison.lean#L42) · [`complete_slice`](verification/formal/Unified/QuantumComparison.lean#L59)
+
+<a id="sec-37-5"></a>
+
+### 37.5  不求逆的最优性证书
+
+对整个代数上的量子实验，取实对称半正定形式 $B_t$ 和线性余项 $d_Z$。对称性来自取伴随不改变读数。
+
+<a id="eq-367"></a>
+
+$$
+B_t(X,Y)=t\omega(X^*Y)+(1-t)\eta(YX^*),\qquad d_Z(Y)=t\omega(Y)-B_t(Z,Y). \tag{367}
+$$
+
+<a id="eq-368"></a>
+
+$$
+R_t(Z+rY)-R_t(Z)=r^2B_t(Y,Y)-2r d_Z(Y). \tag{368}
+$$
+
+记 $b$ 为全代数风险下确界。对任意 $\delta\ge0$ 有精确证书
+
+<a id="eq-369"></a>
+
+$$
+R_t(Z)\le b+\delta\iff \forall Y,\quad d_Z(Y)^2\le\delta B_t(Y,Y). \tag{369}
+$$
+
+左式等价于每条直线上增量加 $\delta$ 非负。若二次项系数为正，配方得右式。若为零，对所有实数非负要求一次项为零。反向沿 $Y=W-Z$ 取 $r=1$，再对 $W$ 取下确界。
+
+因此受限空间无损，当且仅当每个 $\delta>0$ 都有受限决策满足右式。若存在余项处处为零的 $Z$，代入 $Y=Z$ 便得 $b=t-t\omega(Z)$。这一判据没有用紧性、正规方程可逆性或最小值存在性。
+
+**[Lean 4](verification/PROOFS.md#sec-37-5)**　[`certificate`](verification/formal/Unified/SquareGap.lean#L71) · [`increment`](verification/formal/Unified/SquareGap.lean#L39) · [`scalar_increment`](verification/formal/Unified/SquareGap.lean#L49) · [`sufficient_decisions`](verification/formal/Unified/SquareGap.lean#L100)
+
+<a id="sec-38"></a>
+
+## 38  参照态从哪里来
+
+<a id="thm-76"></a>
+
+> **定理 76　迹参照的适用范围。** 设输入 $\tau$ 满足循环性 $\tau(XY)=\tau(YX)$。在全矩阵代数上它唯一。若代数中有两个像正交的等距元，则此类输入不存在。
+
+<a id="eq-370"></a>
+
+$$
+\tau(X)=\frac{\operatorname{Re}\operatorname{Tr}X}{d}\quad (X\in M_d(\mathbb C)). \tag{370}
+$$
+
+矩阵单位给出 $\tau(E_{ii})=\tau(E_{ij}E_{ji})=\tau(E_{jj})$。各项合计一。循环移动对角投影可消去非对角项。取伴随消去 $iE_{jj}$ 的读数，实线性即给上式，反向由通常迹的循环性验证。
+
+现在设 $u^*u=v^*v=1$ 且 $u^*v=0$。令 $P=uu^*$、$Q=vv^*$。它们是正交投影，循环性要求 $\tau(P)=\tau(Q)=1$。于是
+
+<a id="eq-371"></a>
+
+$$
+0\le\tau((1-P-Q)^*(1-P-Q))=1-1-1=-1. \tag{371}
+$$
+
+例如在可数正交基上，把基向量分别送到偶数位与奇数位就给出这样的等距元。因此推广时需指定第二输入的物理来源。不同参照一般产生不同数值。
+
+**[Lean 4](verification/PROOFS.md#sec-38)**　[`Paper.T76`](verification/formal/Unified/PaperCosmos.lean#L180) · [`Paper.T76_infinite`](verification/formal/Unified/PaperCosmos.lean#L193) · [`mixed_cyclic`](verification/formal/Unified/IntrinsicTrace.lean#L93) · [`no_trace`](verification/formal/Unified/IntrinsicTrace.lean#L16)
+
+<a id="sec-38-1"></a>
+
+### 38.1  全矩阵实验返回原来的增益
+
+令 $\omega(X)=\operatorname{Re}\operatorname{Tr}(\rho X)$，取上节迹参照。写 $a=1/d$、$\rho=V\operatorname{diag}(p)V^*$。对固定 $0<t<1$ 定义
+
+<a id="eq-372"></a>
+
+$$
+z_i=\frac{t p_i}{t p_i+(1-t)a},\qquad Z=V\operatorname{diag}(z)V^*. \tag{372}
+$$
+
+逐项乘分母，再共轭回原基，得到下式。将等式右乘 $Y$ 并取迹实部，利用 $Z=Z^*$ 和迹的循环性，得到第 37.5 节的余项恒为零。
+
+<a id="eq-373"></a>
+
+$$
+t\rho Z+(1-t)a Z=t\rho,\qquad b(t)=t-t\operatorname{Tr}(\rho Z). \tag{373}
+$$
+
+因此扩大到非自伴决策没有改变最优值。利用 $\sum_i p_i=\sum_i a=1$ 化简得到
+
+<a id="eq-374"></a>
+
+$$
+G_{\omega,\tau}(t)=\sum_i\frac{t(1-t)(p_i-a)^2}{tp_i+(1-t)a}=G_t(\rho). \tag{374}
+$$
+
+任何与 $\rho$ 交换的矩阵都保持其每个本征子空间，因而与 $Z$ 交换。这一点在有简并时仍成立，是下页对称限制的关键。
+
+**[Lean 4](verification/PROOFS.md#sec-38-1)**　[`matrix_minimizer`](verification/formal/Unified/MatrixPrior.lean#L93) · [`matrix_profile`](verification/formal/Unified/MatrixPrior.lean#L124) · [`stationarity`](verification/formal/Unified/MatrixPrior.lean#L61) · [`decision_identity`](verification/formal/Unified/MatrixPrior.lean#L72)
+
+<a id="sec-38-2"></a>
+
+### 38.2  称、序和总量逐一相接
+
+沿用前文的酉群作用、概率测度和弱平均条件。记平均态为 $\bar\rho$。在全矩阵决策空间 $T$ 中令 $S$ 包含且仅包含 $Z$ 与 $Z^*$ 均同所有 $U_g$ 交换的决策。
+
+<a id="thm-77"></a>
+
+> **定理 77　与定义 3 一致。** 对迹参照和紧集上有限的先验测度 $\nu$，受限积分是原来的称，增量积分是原来的序，两者之和是原来的称序和。
+
+<a id="eq-375"></a>
+
+$$
+G_S(t)=G_t(\bar\rho),\quad G_T(t)=G_t(\rho),\quad G_T(t)-G_S(t)=O_t. \tag{375}
+$$
+
+<a id="eq-376"></a>
+
+$$
+\mathcal I_\nu(\rho,U)=\left(I_\nu(S),\int_{(0,1)}(G_T-G_S)\,\frac{d\nu(t)}{t}\right),\quad C_\nu=I_\nu(T). \tag{376}
+$$
+
+证明。受限 $Z$ 使 $(1-Z)^*(1-Z)$ 不变。因而实际态与平均态在这个代价上给出相同读数。第二代价只用迹参照。平均态与表示交换，由第 38.1 节，它的全空间最优决策已在 $S$ 内。这就证明逐点等式，积分得到结论。
+
+总量守恒仍然容许两个分量相互转移。在场论中若没有指定受限实验，只讨论总量。
+
+**[Lean 4](verification/PROOFS.md#sec-38-2)**　[`Paper.T77`](verification/formal/Unified/PaperCosmos.lean#L208) · [`Paper.T77_total`](verification/formal/Unified/PaperCosmos.lean#L227) · [`fixed_risk`](verification/formal/Unified/MatrixSplit.lean#L38) · [`fixed_profile`](verification/formal/Unified/MatrixSplit.lean#L51)
+
+<a id="sec-38-3"></a>
+
+### 38.3  不同时间切片如何比较
+
+在解代数 $\mathcal B$ 上固定两个输入 $\omega,\eta$。切片代数 $\mathcal A_s$ 经含幺实星同态 $j_s$ 映入 $\mathcal B$。各切片上的态由复合得到。这样，同一场解在两个时刻可以有不同的坐标读数。
+
+<a id="eq-377"></a>
+
+$$
+\omega_s=\omega\circ j_s,\qquad \eta_s=\eta\circ j_s,\qquad G_s(t)=G_{j_s(\mathcal A_s)}(t). \tag{377}
+$$
+
+<a id="thm-78"></a>
+
+> **定理 78　切片守恒。** 若两切片的像各自能按第 37.1 节在零容许量下模拟整个解代数，则所有先验下的增益相同，任意先验积分相同。
+
+同态把两个平方精确送到像内对应平方，故上式成立。反向模拟由包含关系给出，定理 73 的正向证明即足够。两边都等于解代数的读数。若有乘法关系的商消去了规范方向，只要两输入在商上有定义，同样适用。
+
+若两切片均为同维全矩阵代数，实际读数由密度矩阵给出，参照在解代数上循环，则拉回仍循环。由定理 76–77 恢复原始 $G_t$ 和全部先验积分。没有循环参照时，守恒的是指定态对的可区分性。
+
+**[Lean 4](verification/PROOFS.md#sec-38-3)**　[`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T78_finite`](verification/formal/Unified/PaperCosmos.lean#L265) · [`pull_cost`](verification/formal/Unified/CovariantSlice.lean#L36) · [`slice_independence`](verification/formal/Unified/CovariantSlice.lean#L58)
+
+<a id="sec-39"></a>
+
+## 39  无限维的积分与谱
+
+把定义 9 中 $d\nu=dt$ 的总量记作 $K$，单位为纳特。先给出一个对所有已标定实验成立的变分恒等式，再证明任意含幺实线性量子决策空间的增益都有唯一的标量谱表示。
+
+#### 先变换非负被积函数
+
+<a id="eq-378"></a>
+
+$$
+k(r)=\inf_z\left(\frac{m(z)}{r}+a(z)\right),\qquad t=(1+r)^{-1},\quad r>0. \tag{378}
+$$
+
+因为 $t/(1-t)=1/r$，有 $k(r)=b(t)/(1-t)$。常数决策给出 $k(r)\le t$。换元是从正半轴到开单位区间的严格递减双射，导数为 $-t^2$。
+
+<a id="eq-379"></a>
+
+$$
+\frac1{1+r}-k(r)=t^2\frac{G(t)}t,\qquad K=\int_0^\infty\left(\frac1{1+r}-k(r)\right)dr. \tag{379}
+$$
+
+积分保留括号中的整体。两项各自的积分可能发散。以上推导允许 $K=+\infty$，也允许某个尺度上没有最优决策。除以 $\ln 2$ 转为比特。对第 38.1 节的矩阵实验，所得正是原文的熵亏损。
+
+**[Lean 4](verification/PROOFS.md#sec-39)**　[`kosaki_identity`](verification/formal/Unified/KosakiRisk.lean#L75) · [`parallel_eq`](verification/formal/Unified/KosakiRisk.lean#L44) · [`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310)
+
+<a id="sec-39-1"></a>
+
+### 39.1  与算符相对熵的接口
+
+在定义 10 中开放全代数决策。记 $s=1-t$。采用文献 [\[13\]](#ref-13) 命题 3.5 式（39）的二次表达式，输入取归一化态，使用自然对数的归一化。
+
+<a id="eq-380"></a>
+
+$$
+V_s(A)=\frac{1+\omega(A+A^*)+(1-s)\omega(A^*A)+s\eta(AA^*)}{s}. \tag{380}
+$$
+
+直接令 $Z=-tA$。展开 $m(Z)$，用 $a(Z)=t^2\eta(AA^*)$，得到
+
+<a id="eq-381"></a>
+
+$$
+V_{1-t}(A)=\frac1t\left(\frac{R_t(-tA)}{t(1-t)}-1\right),\quad \inf_A V_{1-t}(A)=-\frac{G(t)}t. \tag{381}
+$$
+
+<a id="eq-382"></a>
+
+$$
+K=\int_0^1-\inf_A V_{1-t}(A)\,dt. \tag{382}
+$$
+
+#### 哪些等同来自文献
+
+对冯诺依曼代数的正规态，在 Kosaki 变分公式适用的框架内，这个全代数积分给出 Araki 相对熵 $D(\omega\Vert\eta)$，参见 [\[12\]](#ref-12) [\[13\]](#ref-13)。变量顺序由平方项和正负号固定。支集不相容时允许无穷大。
+
+Lean 核验了从二次表达式到本文积分的等式。相对模算子定义与该变分式之间的等同引用文献。下面的谱表示和守恒证明完全在二次实验内部进行，对一般实线性子空间也有效。
+
+**[Lean 4](verification/PROOFS.md#sec-39-1)**　[`Paper.T79_variational`](verification/formal/Unified/PaperCosmos.lean#L296) · [`variational_glb`](verification/formal/Unified/VariationalEntropy.lean#L29) · [`cost_substitution`](verification/formal/Unified/VariationalEntropy.lean#L18)
+
+<a id="sec-39-2"></a>
+
+### 39.2  任意可测空间的标量实验
+
+设 $\lambda$ 是可数个有限测度之和，$p,q$ 是处处非负的可测概率密度。决策为任意有界可测实函数。两项代价分别是对 $(1-z)^2p$ 与 $z^2q$ 的积分。定义 $h_t=tp+(1-t)q$，同时为零处的分数均取零。
+
+<a id="eq-383"></a>
+
+$$
+z_t=\frac{tp}{h_t},\qquad H_t(p,q)=\frac{(1-t)(p-q)^2}{h_t}. \tag{383}
+$$
+
+记逐点加权损失为 $r_t(z)=tp(1-z)^2+(1-t)qz^2$。配方得
+
+<a id="eq-384"></a>
+
+$$
+r_t(z)=t(1-t)\big((1-t)p+tq-tH_t(p,q)\big)+h_t(z-z_t)^2. \tag{384}
+$$
+
+第一项非负，故 $H_t\le ((1-t)p+tq)/t$。这保证每个内部先验下核可积。对每个允许的决策积分，再利用 $z_t$ 达到下界和两密度各自积分为一，得到
+
+<a id="eq-385"></a>
+
+$$
+b(t)=\int\frac{t(1-t)pq}{h_t}\,d\lambda,\qquad \frac{G(t)}t=\int H_t(p,q)\,d\lambda. \tag{385}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-39-2)**　[`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`scalar_gap`](verification/formal/Unified/SpectralKernel.lean#L35) · [`bayes_formula`](verification/formal/Unified/SpectralRisk.lean#L74) · [`kernel_profile`](verification/formal/Unified/SpectralEntropy.lean#L25)
+
+<a id="sec-39-3"></a>
+
+### 39.3  奇异端点与扩展相对熵
+
+<a id="thm-79"></a>
+
+> **定理 79　标量熵公式。** 在第 39.2 节的条件下，$K$ 等于两概率密度的扩展相对熵。即使其值无穷，以下各步仍有效。
+
+令 $\Psi(p,q)=p\ln(p/q)-p+q$，其中 $\Psi(0,q)=q$，$p>0$ 时 $\Psi(p,0)=+\infty$。当 $p,q>0$，写 $h=q+t(p-q)$。若 $p\ne q$，则 $H_t=p(p-q)/h-(p-q)$，直接积分得
+
+<a id="eq-386"></a>
+
+$$
+\int_0^1 H_t(p,q)\,dt=\Psi(p,q). \tag{386}
+$$
+
+若 $p=0<q$，核恒为 $q$。若 $q=0<p$，核为 $p(1-t)/t$，在零点附近积分发散。两个密度同时为零时恒为零。于是核和逐点积分都非负。Tonelli 定理给出
+
+<a id="eq-387"></a>
+
+$$
+K=\int_0^1\!\int H_t(p,q)\,d\lambda\,dt=\int\Psi(p,q)\,d\lambda. \tag{387}
+$$
+
+补偿项 $-p+q$ 可积且积分为零。它使证明始终使用非负被积函数，并保证通常对数表达式的负部可积。
+
+**[Lean 4](verification/PROOFS.md#sec-39-3)**　[`Paper.T79`](verification/formal/Unified/PaperCosmos.lean#L283) · [`integrate_kernel`](verification/formal/Unified/SpectralKernel.lean#L89) · [`singular_atom`](verification/formal/Unified/SpectralKernel.lean#L68) · [`kernel_tonelli`](verification/formal/Unified/SpectralEntropy.lean#L36)
+
+<a id="sec-39-4"></a>
+
+### 39.4  一般量子实验的标量谱
+
+<a id="thm-80"></a>
+
+> **定理 80　唯一谱表示。** 设 $\omega,\eta$ 满足定义 10，$S\subseteq\mathcal M$ 是含 $1$ 的实线性空间。存在唯一的有限正 Borel 测度 $\mu$ 满足下式，其中 $s\in[0,1]$，所有关于 $\mu$ 的积分均在这个闭区间上取。
+
+<a id="eq-388"></a>
+
+$$
+\int s\,d\mu=\int(1-s)\,d\mu=1,\qquad \mu([0,1])=2. \tag{388}
+$$
+
+<a id="eq-389"></a>
+
+$$
+b_S(t)=\int v_t(s)\,d\mu(s),\quad v_t(s)=\frac{t(1-t)s(1-s)}{ts+(1-t)(1-s)},\quad 0<t<1. \tag{389}
+$$
+
+这两个密度构成第 39.2 节的概率对。由定理 79，
+
+<a id="eq-390"></a>
+
+$$
+\frac{G_S(t)}t=\int H_t(s,1-s)\,d\mu(s),\qquad K_S=\int\Psi(s,1-s)\,d\mu(s). \tag{390}
+$$
+
+该测度由两个二次型、单位元和决策空间共同决定。即使原代数没有迹、没有密度矩阵，也能定义这个谱。它一般不能重构两输入的全部量子关联。以下三页证明存在性，第 40 节证明唯一性。
+
+**[Lean 4](verification/PROOFS.md#sec-39-4)**　[`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310) · [`Paper.T80_integral`](verification/formal/Unified/PaperCosmos.lean#L324) · [`Pencil.representation`](verification/formal/Unified/PencilRepresentation.lean#L21) · [`unique_spectrum`](verification/formal/Unified/SparseSpectrum.lean#L40)
+
+<a id="sec-39-5"></a>
+
+### 39.5  共同零空间与两个实二次型
+
+先限制到含单位的任意有限维实子空间 $V\subseteq S$。在其上写下对称半正定形式
+
+<a id="eq-391"></a>
+
+$$
+P(X,Y)=\omega(X^*Y),\qquad Q(X,Y)=\eta(YX^*),\qquad N=\ker P\cap\ker Q. \tag{391}
+$$
+
+若 $P(X,X)=0$，由 $P(Y+rX,Y+rX)\ge0$ 对所有实数 $r$ 成立，知 $P(Y,X)=0$。同理处理 $Q$。故 $(P+Q)(X,X)=0$ 恰当 $X\in N$，二次型在任一陪集恒定。
+
+取 $V=N\oplus U$，以 $P+Q$ 为 $U$ 上的内积。由有限维表示定理存在自伴算子 $D$ 使 $P(X,Y)=\langle DX,Y\rangle$。于是 $Q$ 由 $1-D$ 表示，故 $D$ 的本征值 $s_j$ 在 $[0,1]$ 内。
+
+投影到 $U$ 后取正交本征基的坐标，得到满射 $r:V\to\mathbb R^n$，并有
+
+<a id="eq-392"></a>
+
+$$
+P(Z,Z)=\sum_j s_j r_j(Z)^2,\qquad Q(Z,Z)=\sum_j(1-s_j)r_j(Z)^2. \tag{392}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-39-5)**　[`null_iff`](verification/formal/Unified/RemoveKernel.lean#L37) · [`finite_diagonal`](verification/formal/Unified/RemoveKernel.lean#L73) · [`normalized_model`](verification/formal/Unified/JointForms.lean#L55) · [`positive_diagonal`](verification/formal/Unified/RemoveKernel.lean#L47)
+
+<a id="sec-39-6"></a>
+
+### 39.6  同一有限模型处理所有先验
+
+令 $u_j=r_j(1)$ 和 $w_j=u_j^2$。单位元的两个平方读数都为一，因此
+
+<a id="eq-393"></a>
+
+$$
+\sum_j w_js_j=\sum_j w_j(1-s_j)=1,\qquad \sum_j w_j=2. \tag{393}
+$$
+
+对 $x_j=r_j(Z)$，风险为各坐标上 $t s_j(u_j-x_j)^2+(1-t)(1-s_j)x_j^2$ 的和。写 $d_j=t s_j+(1-t)(1-s_j)>0$。逐项配方给出
+
+<a id="eq-394"></a>
+
+$$
+R_t(Z)=\sum_j w_j v_t(s_j)+\sum_j d_j\left(x_j-\frac{t s_j u_j}{d_j}\right)^2. \tag{394}
+$$
+
+坐标满射保证第二项可取零，故有对所有先验同时有效的有限原子测度。
+
+<a id="eq-395"></a>
+
+$$
+\mu_V=\sum_j w_j\delta_{s_j},\qquad b_V(t)=\int v_t\,d\mu_V. \tag{395}
+$$
+
+空间扩大时，最优风险只会降低。各先验的最优决策可以不同，而用于表示最优值的原子集与权重由同一个有限维问题给出。
+
+**[Lean 4](verification/PROOFS.md#sec-39-6)**　[`Pencil.finite_model`](verification/formal/Unified/FinitePencil.lean#L76) · [`diagonal_gap`](verification/formal/Unified/FinitePencil.lean#L67) · [`mass`](verification/formal/Unified/FinitePencil.lean#L48) · [`packet_cut`](verification/formal/Unified/FieldCuts.lean#L36)
+
+<a id="sec-39-7"></a>
+
+### 39.7  从有限决策到共同极限
+
+让 $J$ 遍历 $S$ 的有限子集，按包含关系定向。取 $V_J$ 为 $J$ 与单位元的实张成。对每个固定 $t$ 和每个 $\varepsilon>0$，取 $Z$ 的风险小于 $b_S(t)+\varepsilon$。只要 $J$ 包含 $Z$，就有
+
+<a id="eq-396"></a>
+
+$$
+b_S(t)\le\int v_t\,d\mu_{V_J}=b_{V_J}(t)<b_S(t)+\varepsilon. \tag{396}
+$$
+
+取一个包含所有尾集的超滤子 $\mathcal U$。对任意连续实函数 $f$，有限模型的积分绝对值不超过 $2\|f\|_\infty$，在紧实区间内沿此超滤子有唯一极限。始终使用同一个 $\mathcal U$，故所得泛函线性且正。由 Riesz–Markov–Kakutani 表示定理得
+
+<a id="eq-397"></a>
+
+$$
+\Lambda(f)=\lim_{\mathcal U}\int f\,d\mu_{V_J}=\int_{[0,1]} f\,d\mu. \tag{397}
+$$
+
+紧区间上的连续函数都有紧支集。分别代入 $s$ 与 $1-s$ 得到两条归一化。对每个内部先验，$v_t$ 连续，且最优风险沿整个网已有极限，故上式给出 $b_S(t)$。这就同时得到所有先验的表示，无需事先假定谱、可分性或有限维逼近的算符范数收敛。
+
+**[Lean 4](verification/PROOFS.md#sec-39-7)**　[`cut_limit`](verification/formal/Unified/FieldCuts.lean#L62) · [`limit_functional`](verification/formal/Unified/PencilMeasure.lean#L34) · [`weak_limit`](verification/formal/Unified/PencilMeasure.lean#L57) · [`Pencil.representation`](verification/formal/Unified/PencilRepresentation.lean#L21)
+
+<a id="sec-40"></a>
+
+## 40  有聚点的先验读数决定整个谱
+
+<a id="thm-81"></a>
+
+> **定理 81　先验的稀疏唯一性。** 对两个满足定理 80 条件的实验，若增益在一组相异先验上一致，且该组在 $(0,1)$ 内有聚点，则表示测度相同，全部增益相同。
+
+为避免在未知谱上对无穷级数逐项求导，使用有理函数的差商。令 $\Delta=2s-1$，定义分离点的坐标
+
+<a id="eq-398"></a>
+
+$$
+y_t(s)=\frac{\Delta}{ts+(1-t)(1-s)}=2\Delta-\frac{2t-1}{1-t}H_t(s,1-s). \tag{398}
+$$
+
+因为 $\int\Delta\,d\mu=0$，定理 80 给出变换恒等式。将两个分式通分还得到第二个等式。
+
+<a id="eq-399"></a>
+
+$$
+\int y_t\,d\mu=-\frac{2t-1}{t(1-t)}G(t),\qquad y_t-y_c=(c-t)y_c y_t. \tag{399}
+$$
+
+因此原测度与任意另一表示测度在被观测的先验上有相同的 $y_t$ 积分。下页从这些相等式逐次求矩。
+
+**[Lean 4](verification/PROOFS.md#sec-40)**　[`Paper.T81`](verification/formal/Unified/PaperCosmos.lean#L341) · [`Pencil.transform`](verification/formal/Unified/ResolventTests.lean#L69) · [`divided`](verification/formal/Unified/ResolventTests.lean#L28) · [`coord_inj`](verification/formal/Unified/ResolventTests.lean#L22)
+
+<a id="sec-40-1"></a>
+
+### 40.1  从差商恢复全部矩
+
+设 $c$ 是内部聚点，从观测集取 $t_k\ne c$ 趋于 $c$。对每个 $n\ge0$，定义
+
+<a id="eq-400"></a>
+
+$$
+M_n^\mu(t)=\int y_c^n y_t\,d\mu,\qquad M_n^\mu(t)-M_n^\mu(c)=(c-t)M_{n+1}^\mu(t). \tag{400}
+$$
+
+对 $c$ 的一个紧邻域，分母至少为该邻域到端点的距离。因此 $M_n^\mu$ 连续。上页给出 $n=0$ 的样本等式。若两测度的第 $n$ 项在样本处相同，取极限即得在 $c$ 处也相同。相减后除以 $c-t_k$，得到第 $n+1$ 项在样本处相同。
+
+<a id="eq-401"></a>
+
+$$
+\int y_c^{n+1}\,d\mu=M_n^\mu(c)=M_n^{\mu'}(c)=\int y_c^{n+1}\,d\mu'. \tag{401}
+$$
+
+交叉相乘可见 $y_c$ 单射。其多项式代数含常数且分离点。实 Stone–Weierstrass 定理给出一致稠密性。积分泛函连续，于是所有连续函数积分相同，有限 Borel 测度相等。再用定理 80 的风险表示得到全曲线相同。对同一风险取两个表示即证定理 80 的唯一性。
+
+**[Lean 4](verification/PROOFS.md#sec-40-1)**　[`moment_cont`](verification/formal/Unified/PriorMoments.lean#L14) · [`moment_step`](verification/formal/Unified/PriorMoments.lean#L28) · [`interior_moments`](verification/formal/Unified/PriorMoments.lean#L40) · [`Pencil.determined`](verification/formal/Unified/AxisDetermination.lean#L38)
+
+<a id="sec-40-2"></a>
+
+### 40.2  一个始终有限的守恒检验
+
+取有限正测度 $\pi$，可以集中在可数个点。对任一已标定实验，定义有界读数的加权积分。这里 $\pi$ 无需归一化。
+
+<a id="eq-402"></a>
+
+$$
+J_\pi(A)=\int_{(0,1)} G_A(t)\,d\pi(t)=I_{t\,d\pi}(A)\le\pi((0,1)). \tag{402}
+$$
+
+<a id="thm-82"></a>
+
+> **定理 82　单个有限积分。** 设 $A,B$ 是定理 80 的实验且 $A\preceq B$。若存在 $c\in(0,1)$，使每个含 $c$ 的开邻域去掉 $c$ 后仍有正 $\pi$ 测度，则下式成立。
+
+<a id="eq-403"></a>
+
+$$
+J_\pi(A)=J_\pi(B)\iff B\preceq A. \tag{403}
+$$
+
+由单向模拟，增益差非负。有限积分相等使它 $\pi$ 几乎处处为零。任取充分小的去心邻域，其中都有相等点。定理 81 给出全曲线相等，定理 73 恢复反向模拟。反之直接逐点积分。
+
+例如，取 $t_n=1/2+1/(4n)$，权重 $2^{-n}$，$n\ge1$。即使两个相对熵都发散，这个加权平均仍能检出单向比较中的严格损失。
+
+**[Lean 4](verification/PROOFS.md#sec-40-2)**　[`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`mean_finite`](verification/formal/Unified/SparseRecovery.lean#L41) · [`mean_ae`](verification/formal/Unified/SparseRecovery.lean#L51) · [`accumulation_filter`](verification/formal/Unified/SparseRecovery.lean#L15)
+
+<a id="sec-40-3"></a>
+
+### 40.3  任何有限先验清单都有盲点
+
+<a id="thm-83"></a>
+
+> **定理 83　有限清单反例。** 对任意含 $k$ 个内点先验的集合 $L$，存在 $k+2$ 个结果上的严格正概率对和含常数的实线性决策空间，使受限与全空间增益恰在 $L$ 上相等，其余内点均严格损失。
+
+取 $q$ 均匀，$p_i$ 与 $i+1$ 成正比，编号从零开始。似然比 $a_i=p_i/q_i$ 两两不同。令
+
+<a id="eq-404"></a>
+
+$$
+D(X)=\prod_{u\in L}(uX+1-u),\quad S=\left\{\left(\frac{P(a_i)}{D(a_i)}\right)_i:\deg P\le k\right\}. \tag{404}
+$$
+
+常数在 $S$ 中。全空间最优评分是 $z_i=ta_i/(ta_i+1-t)$。配方后超额风险至少是 $(1-t)q_i$ 乘每一坐标偏差的平方。有限维子空间闭，故风险下确界相等恰当 $z\in S$。清单内可消去对应因子。若清单外仍有这样的 $P$，下式左端次数至多 $k+1$，却在 $k+2$ 个相异的 $a_i$ 处为零，故
+
+<a id="eq-405"></a>
+
+$$
+P(X)(tX+1-t)-tX D(X)\equiv0. \tag{405}
+$$
+
+令 $X=-(1-t)/t$，则第一项为零，且 $X D(X)\ne0$，矛盾。这个反例允许维数随清单增加。它与固定维数、固定评分机制下的有限检验相容。
+
+**[Lean 4](verification/PROOFS.md#sec-40-3)**　[`Paper.T83`](verification/formal/Unified/PaperCosmos.lean#L372) · [`listed`](verification/formal/Unified/RationalDecisions.lean#L44) · [`only_listed`](verification/formal/Unified/RationalDecisions.lean#L60) · [`PriorObstruction.exact_test`](verification/formal/Unified/FiniteScores.lean#L71)
+
+<a id="sec-41"></a>
+
+## 41  物理历史、规范和柯西数据
+
+设 $H$ 是允许的时空历史，$q:H\to Q$ 表示物理等价类，$d:H\to D$ 是一次完整读出的候选数据。若时空坐标含规范自由度，$d$ 也应按同一等价关系处理。定义数据完备性为
+
+<a id="eq-406"></a>
+
+$$
+d(x)=d(y)\iff q(x)=q(y)\qquad(x,y\in H). \tag{406}
+$$
+
+<a id="thm-84"></a>
+
+> **定理 84　关系可观测量。** 数据完备时，对任一固定的候选决策类及代价，限制为只依赖 $d$ 的决策与限制为只依赖 $q$ 的决策，给出相同的增益、所有积分总量和 $K$。反过来，若允许全部有界实评分，则对所有点态对在一个内部先验上的增益相同，已足以推出数据完备。
+
+证明。函数通过某映射分解到其像上，恰当它在每个纤维上恒定。两映射纤维相同，有界函数还可在像外以零延拓。对点态，数据相同则只有常数基线。数据不同时，取某个数据值的示性函数即可零风险。
+
+<a id="eq-407"></a>
+
+$$
+G^d_{x,y}(t)=\mathbf{1}_{d(x)\ne d(y)}. \tag{407}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-41)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T84_detection`](verification/formal/Unified/PaperCosmos.lean#L402) · [`descends`](verification/formal/Unified/RelationalGravity.lean#L20) · [`bounded_factor`](verification/formal/Unified/RelationalGravity.lean#L37)
+
+<a id="sec-41-1"></a>
+
+### 41.1  完整初值如何用于引力系统
+
+#### 经典引力中的适用方式
+
+在真空广义相对论中可取带有指定初始嵌入的最大全局双曲发展。使用满足约束的诱导度规和外曲率，并固定法向、时间定向及所要求的边界标记。若按与嵌入相容的等距映射识别发展，经典柯西唯一性给出从相同初值到同一物理历史的方向 [\[17\]](#ref-17)。反向来自等距映射保持这些初值。
+
+这一步以经典存在唯一性为外部输入。若允许不同的拓扑、边界通量或物质初值，必须重新说明数据是否足以区分物理历史。若没有指定切片，先要定义关系时钟或给出使切片可辨认的标记。
+
+#### 从经典历史到量子场
+
+定理 84 给出一个精确的经典判据。要处理量子场，还需说明给定的场方程如何使不同时带的量子可观测量相互生成。下面从局域性和源的单侧解推导时间切片性质，采用文献 [\[14\]](#ref-14) [\[15\]](#ref-15) [\[16\]](#ref-16) 的解代数观点。
+
+*完整性取决于所选物理系统。局部观测域、宇宙学视界以内的记录与整个柯西面的数据须分别检验。*
+
+**[Lean 4](verification/PROOFS.md#sec-41-1)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`bounded_factor`](verification/formal/Unified/RelationalGravity.lean#L37) · [`point_profile`](verification/formal/Unified/RelationalGravity.lean#L71) · [`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441)
+
+<a id="sec-41-2"></a>
+
+### 41.2  从源的单侧解开始
+
+设时空为拓扑空间 $M$，$\mathcal K(M)$ 为其紧子集族。支集是非零集的闭包。取实向量空间值截面中的正则加法子群 $R$ 和辅助截面类 $W$，算子 $P:R\to R$、$D:R\to W$、$T:W\to R$。$P,D$ 局域，即输入在一点附近相同则输出在该点相同。$D$ 在正则截面上可加，$P0=T0=0$。假设
+
+<a id="eq-408"></a>
+
+$$
+DP=0,\qquad L=P+TD,\qquad \mathcal F=\{f\in R:\operatorname{supp}f\in\mathcal K(M),\ Df=0\}. \tag{408}
+$$
+
+时带 $O$ 配有切换函数 $\chi$，在 $O$ 外每点的某邻域恒为零或一。要求 $(1-\chi)u+\chi v$ 对正则 $u,v$ 仍正则。给定 $f\in\mathcal F$，分别对 $\alpha=1-\chi$ 和 $\alpha=\chi$ 要求存在 $u\in R$ 与集合 $K$ 满足
+
+<a id="eq-409"></a>
+
+$$
+Lu=f,\qquad \operatorname{supp}u\subseteq K,\qquad K\cap\operatorname{supp}\alpha\in\mathcal K(M). \tag{409}
+$$
+
+在各自的 $K$ 内还需辅助齐次方程的唯一性。下面只用这些条件。
+
+<a id="eq-410"></a>
+
+$$
+w\in W,\quad\operatorname{supp}w\subseteq K,\quad DTw=0\quad\Longrightarrow\quad w=0. \tag{410}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-41-2)**　[`green_representative`](verification/formal/Unified/GreenCut.lean#L139) · [`subsidiary`](verification/formal/Unified/GreenCut.lean#L116) · [`local_support`](verification/formal/Unified/GreenCut.lean#L19) · [`constraint_zero`](verification/formal/Unified/GreenCut.lean#L113)
+
+<a id="sec-41-3"></a>
+
+### 41.3  将任意物理源移入时带
+
+#### 约束先于截断
+
+对每个单侧解应用 $D$。由局域性和 $D0=0$，$Du$ 的支集含于 $K$。再由上一页的条件有
+
+<a id="eq-411"></a>
+
+$$
+0=Df=D(Pu)+D(TDu)=DT(Du),\quad Du=0,\quad Pu=f. \tag{411}
+$$
+
+分别以 $u,v$ 表示对应 $1-\chi,\chi$ 的解。用同一个物理源构造
+
+<a id="eq-412"></a>
+
+$$
+g=(1-\chi)u+\chi v,\qquad f_O=f-Pg. \tag{412}
+$$
+
+两乘积的支集是相应紧交集中的闭集，所以 $g$ 紧支。$P$ 局域且保持零，故 $Pg$ 紧支。由 $DP=0$，$Df_O=0$。在时带外各点附近，$g$ 与某一单侧解相同，局域性保证 $Pg=f$ 在该邻域成立。故
+
+<a id="eq-413"></a>
+
+$$
+f_O\in\mathcal F,\qquad\operatorname{supp} f_O\subseteq O,\qquad f-f_O=Pg. \tag{413}
+$$
+
+若生成元按场方程满足 $\Phi(f-Pg)=\Phi(f)$，则每个全局生成元都有一个时带内代表。这一步由源的运动方程推出，未预设两个时带代数相同。
+
+**[Lean 4](verification/PROOFS.md#sec-41-3)**　[`subsidiary`](verification/formal/Unified/GreenCut.lean#L116) · [`cut_compact`](verification/formal/Unified/GreenCut.lean#L47) · [`stays_physical`](verification/formal/Unified/GreenCut.lean#L130) · [`green_representative`](verification/formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-41-4"></a>
+
+### 41.4  物质场的时间切片定理
+
+固定实星代数 $\mathcal B$ 与生成元 $\Phi$。对所有物理源 $f$ 和紧支正则 $g$，要求 $\Phi(f-Pg)=\Phi(f)$。允许切片共有的附加观测集 $C$。记 $\operatorname{alg}^*$ 为含幺实星代数生成运算。
+
+<a id="eq-414"></a>
+
+$$
+\mathcal B_O=\operatorname{alg}^*(C\cup\{\Phi(f):f\in\mathcal F,\ \operatorname{supp}f\subseteq O\})=\mathcal B_M. \tag{414}
+$$
+
+<a id="thm-85"></a>
+
+> **定理 85　物质场。** 令 $D=T=0$。假设 $P$ 保持正则性、局域且保持零，切换拼接保持正则。对每个紧支正则源及两侧截断，给定 $Pu=f$ 的正则解，满足第 41.2 节的紧交条件。则上式成立。若 $\mathcal B_M$ 在使两代价连续的拓扑下稠密于 $\mathcal B$，则时带与全代数给出相同增益、所有积分总量及 $K$。
+
+证明。取辅助类 $\{0\}$ 且 $K=\operatorname{supp}u$。第 41.3 节给出带内代表，反向包含显然。再用第 37.4 节的稠密性论证。若只比较两个这样的时带，则由代数相等直接得结论，不需拓扑。
+
+**[Lean 4](verification/PROOFS.md#sec-41-4)**　[`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`time_slice`](verification/formal/Unified/FieldNet.lean#L24) · [`equality_algebra`](verification/formal/Unified/FieldNet.lean#L41) · [`field_costs`](verification/formal/Unified/FieldConservation.lean#L19)
+
+<a id="sec-41-5"></a>
+
+### 41.5  平直时空上的线性化引力
+
+在四维平直背景取 $\gamma=\operatorname{diag}(-1,1,1,1)$。用迹反转后的对称张量 $h$ 描述微扰。以下算子计算只需四个可交换的实线性偏导数。指标用 $\gamma$ 升降，$\Box=\partial^\mu\partial_\mu$。
+
+<a id="eq-415"></a>
+
+$$
+(Dh)_\nu=\partial^\mu h_{\mu\nu},\quad (Tw)_{\mu\nu}=\partial_\mu w_\nu+\partial_\nu w_\mu-\gamma_{\mu\nu}\partial^\alpha w_\alpha. \tag{415}
+$$
+
+<a id="eq-416"></a>
+
+$$
+P h=\Box h-TDh,\qquad DTw=\Box w,\qquad P+TD=\Box. \tag{416}
+$$
+
+第二个等式中，$\partial^\mu\partial_\nu w_\mu$ 与 $\partial_\nu\partial^\alpha w_\alpha$ 抵消。逐项交换导数还得 $D\Box=\Box D$ 与 $\Box T=T\Box$，所以
+
+<a id="eq-417"></a>
+
+$$
+DP=D\Box-DTD=0,\qquad PT=\Box T-TDT=0. \tag{417}
+$$
+
+这些是平直背景的微分恒等式。弯曲背景上的协变导数一般不交换，若直接替换将漏掉曲率项。下一节的膨胀模型从独立的张量模作用量出发。
+
+**[Lean 4](verification/PROOFS.md#sec-41-5)**　[`subsidiary_wave`](verification/formal/Unified/FlatEinstein.lean#L67) · [`linear_bianchi`](verification/formal/Unified/FlatEinstein.lean#L100) · [`fixed_wave`](verification/formal/Unified/FlatEinstein.lean#L108) · [`pure_gauge`](verification/formal/Unified/FlatEinstein.lean#L118)
+
+<a id="sec-41-6"></a>
+
+### 41.6  带约束的引力量子场
+
+<a id="thm-86"></a>
+
+> **定理 86　线性化引力的时带守恒。** 将第 41.5 节算子实现为正则场上的局域运算。假设下述两侧波动数据、正则拼接、第 41.4 节的场方程关系、稠密生成与两代价连续性。则 $PT=0$，每个满足条件的时带都恢复全代数的两输入增益、所有积分总量及 $K$。
+
+具体要求张量和向量的加法表示与 $P,D,T$ 相容，向量表示单射。正则场为对称张量的像。对每个紧支正则 $f$ 和两种截断 $\alpha$，存在对称 $h$ 与 $K$ 使
+
+<a id="eq-418"></a>
+
+$$
+\Box h=f,\quad\operatorname{supp}h\subseteq K,\quad K\cap\operatorname{supp}\alpha\in\mathcal K(M). \tag{418}
+$$
+
+并要求支集含于同一 $K$ 的齐次向量波只有零解。由 $DT=\Box$ 和向量表示单射，这正给出辅助唯一性。再用 $P+TD=\Box$ 和 $DP=0$，第 41.2–41.4 节的构造逐步适用，定理得证。
+
+格林算子的存在与支集唯一性可在适当的全局双曲问题中另行验证 [\[15\]](#ref-15) [\[16\]](#ref-16)。第 45.3–45.6 节将从分部积分导出生成元的场方程关系。此处未从流形几何构造这些算子，也未量子化完整非线性度规。
+
+**[Lean 4](verification/PROOFS.md#sec-41-6)**　[`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`gravity_band`](verification/formal/Unified/GravitySystem.lean#L119) · [`from_waves`](verification/formal/Unified/GravitySystem.lean#L107) · [`green_representative`](verification/formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-42"></a>
+
+## 42  膨胀时空中的无限模系统
+
+在空间平直的 Friedmann–Lemaître–Robertson–Walker 背景，以 $\tau$ 表示共形时间，$a(\tau)$ 为尺度因子。选紧区间 $J=[l,h]$，要求 $a$ 连续且严格为正。先研究一个已经约化的实模作用量。对指标 $i$ 给定常数 $\lambda_i$ 和连续实势 $V_i$。
+
+<a id="eq-419"></a>
+
+$$
+L_i=\frac{a^2}{2}\big((q_i')^2-(\lambda_i+V_i)q_i^2\big),\qquad p_i=a^2 q_i'. \tag{419}
+$$
+
+令 $r=a^{-2}$，$k_i=a^2(\lambda_i+V_i)$。Legendre 变换及其偏导数给出
+
+<a id="eq-420"></a>
+
+$$
+\mathcal H_i=\tfrac12(rp_i^2+k_i q_i^2),\qquad q_i'=rp_i,\quad p_i'=-k_i q_i. \tag{420}
+$$
+
+若 $a$ 可微，消去 $p_i$ 还得
+
+<a id="eq-421"></a>
+
+$$
+q_i''+2(a'/a)q_i'+(\lambda_i+V_i)q_i=0. \tag{421}
+$$
+
+例如，最小耦合自由标量模可用 $V_i=m^2a^2$。无源横向无迹引力波取 $V_i=0$。从 Einstein 作用量作二阶展开、选取张量扇区和谐波分解是模型输入 [\[18\]](#ref-18)。Lean 从上面的约化拉格朗日量起核对。
+
+**[Lean 4](verification/PROOFS.md#sec-42)**　[`legendre`](verification/formal/Unified/FLRWModes.lean#L23) · [`hamilton_eq`](verification/formal/Unified/HamiltonMode.lean#L27) · [`friction`](verification/formal/Unified/FLRWModes.lean#L41) · [`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463)
+
+<a id="sec-42-1"></a>
+
+### 42.1  从局部存在到整个时间区间
+
+先在实 Banach 空间上考虑 $z'=A(\tau)z$。假定有界线性算子 $A$ 按算子范数在 $J$ 上连续。由紧性取 $K>0$ 使全区间 $\|A(\tau)\|\le K$。任取子区间左端数据 $x$，令
+
+<a id="eq-422"></a>
+
+$$
+R=\|x\|+1,\qquad L=2KR,\qquad \delta=(2K)^{-1}. \tag{422}
+$$
+
+在以 $x$ 为中心半径 $R$ 的闭球内，$\|z\|\le2R$，故场的范数至多 $L$，Lipschitz 常数至多 $K$。长度不超过 $\delta$ 时 $L\delta=R$，Picard–Lindelöf 定理给出解。
+
+#### 拼接处也满足微分方程
+
+将前一段的右端值作为后一段的初值。两段在拼接点的一侧导数都是 $A(\tau)z(\tau)$，合并后的函数在并区间上满足同一方程。用有限个子区间覆盖 $J$ 就得到整个区间上的解。端点导数均取区间内导数。
+
+对每个模取 $A_i(q,p)=(rp,-k_iq)$。每个模有自己的 $K_i$ 和分割。后文只用各模在整个区间上都有解，不需要 $\sup_i K_i<\infty$。
+
+**[Lean 4](verification/PROOFS.md#sec-42-1)**　[`linear_steps`](verification/formal/Unified/LinearSlab.lean#L13) · [`Slab.glue`](verification/formal/Unified/PatchFlow.lean#L15) · [`across`](verification/formal/Unified/PatchFlow.lean#L65) · [`cauchy`](verification/formal/Unified/HamiltonMode.lean#L44)
+
+<a id="sec-42-2"></a>
+
+### 42.2  辛形式给出显式逆映射
+
+对同一模的两个解 $u,v$，记 $[u,v]=u_q v_p-u_p v_q$。用正则方程逐项求导，
+
+<a id="eq-423"></a>
+
+$$
+[u,v]'=r u_pv_p-k_i u_qv_q+k_i u_qv_q-r u_pv_p=0. \tag{423}
+$$
+
+令 $u(l)=(1,0)$、$v(l)=(0,1)$。于是 $[u,v]=1$ 处处成立。定义两个线性变换
+
+<a id="eq-424"></a>
+
+$$
+F_\tau(x)=x_q u(\tau)+x_p v(\tau),\qquad B_\tau(y)=([y,v(\tau)],[u(\tau),y]). \tag{424}
+$$
+
+展开行列式得到以下三个恒等式。任意同一模解 $z$ 的两个括号分别为常数，故 $B_\tau z(\tau)=z(l)$，再作用 $F_\tau$ 即得到唯一性。
+
+<a id="eq-425"></a>
+
+$$
+B_\tau F_\tau=F_\tau B_\tau=1,\qquad [F_\tau x,F_\tau y]=[x,y]. \tag{425}
+$$
+
+任取 $\sigma\in J$ 和数据 $x$，所求全区间解就是 $\tau\mapsto F_\tau B_\sigma x$。显式逆映射来自微分方程的结构。辛变换的存在本身没有给出无限维量子表示中的幺正实现。
+
+**[Lean 4](verification/PROOFS.md#sec-42-2)**　[`wronskian`](verification/formal/Unified/HamiltonMode.lean#L59) · [`area`](verification/formal/Unified/CanonicalFlow.lean#L52) · [`reconstruction`](verification/formal/Unified/CanonicalFlow.lean#L61) · [`Slab.determined`](verification/formal/Unified/CanonicalFlow.lean#L79)
+
+<a id="sec-42-3"></a>
+
+### 42.3  没有共同紫外截断的柯西问题
+
+令 $I$ 是任意指标集。相空间取正则平面的代数直和。每个标签有有限支集，但整个实验可使用任意多个不同模式，允许频率无界。
+
+<a id="eq-426"></a>
+
+$$
+\mathcal P=\bigoplus_{i\in I}\mathbb R^2,\qquad \Omega(x,y)=\sum_{i\in I}[x_i,y_i]. \tag{426}
+$$
+
+该形式双线性且交错。若某坐标非零，取仅在该坐标非零的共轭向量便得到非零配对，故非退化。逐模直和得 $\mathbf{F}_\tau,\mathbf{B}_\tau$，零数据保持零，从而有限支集条件保持。
+
+<a id="eq-427"></a>
+
+$$
+\mathbf{B}_\tau=\mathbf{F}_\tau^{-1},\qquad \Omega(\mathbf{F}_\tau x,\mathbf{F}_\tau y)=\Omega(x,y). \tag{427}
+$$
+
+<a id="thm-87"></a>
+
+> **定理 87　全区间柯西问题。** 在第 42 节的连续性和正性条件下，任取 $\sigma\in J$ 和 $x\in\mathcal P$，存在唯一的逐模解在 $\sigma$ 取值 $x$。唯一性在 $J$ 上理解。
+
+取 $z(\tau)=\mathbf{F}_\tau\mathbf{B}_\sigma x$。第 42.2 节证明它在每一坐标上满足方程和指定数据。另一解与之逐坐标一致，故作为有限支集函数相同。
+
+**[Lean 4](verification/PROOFS.md#sec-42-3)**　[`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463) · [`nondegenerate`](verification/formal/Unified/ModeSpace.lean#L62) · [`canonical`](verification/formal/Unified/SlabDynamics.lean#L31) · [`canonical_back`](verification/formal/Unified/SlabDynamics.lean#L35) · [`cauchy_data`](verification/formal/Unified/SlabDynamics.lean#L56)
+
+<a id="sec-42-4"></a>
+
+### 42.4  宇宙称序守恒的场论形式
+
+令 $W_\tau(x)$ 为同一解代数内带切片标签的生成元。识别沿同一经典解运输的标签，要求对每条解 $z$ 成立
+
+<a id="eq-428"></a>
+
+$$
+W_\tau(z(\tau))=W_l(z(l)),\qquad \mathcal B_\tau=\operatorname{alg}^*(C\cup W_\tau(\mathcal P)). \tag{428}
+$$
+
+<a id="thm-88"></a>
+
+> **定理 88　完整模系统的守恒。** 在定理 87 的条件和上述解关系下，对解代数上任意固定输入对，所有切片给出相同的增益、任意先验总量、$K$ 及定理 80 的唯一谱测度。
+
+证明。给定时刻 $\tau$ 的任意标签 $x$，定理 87 构造经过它的解。故其生成元也在左端值域内。从左端取任意初值又给反向包含。因此
+
+<a id="eq-429"></a>
+
+$$
+W_\tau(\mathcal P)=W_l(\mathcal P),\qquad \mathcal B_\tau=\mathcal B_l,\qquad \mu_\tau=\mu_l. \tag{429}
+$$
+
+等式把原本不同的优化问题归约到同一决策集合。它不要求 $W_\tau(x)=W_l(x)$ 对固定 $x$ 成立，也未假设两态由某个全局幺正群作用。
+
+**[Lean 4](verification/PROOFS.md#sec-42-4)**　[`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`slice_range`](verification/formal/Unified/SlabDynamics.lean#L76) · [`equal_sector`](verification/formal/Unified/CosmicField.lean#L21) · [`local_relation`](verification/formal/Unified/SlabDynamics.lean#L70)
+
+<a id="sec-42-5"></a>
+
+### 42.5  何时能称为整体守恒
+
+<a id="thm-89"></a>
+
+> **定理 89　扩充到指定的全代数。** 沿用定理 88。若初始切片生成的实星代数在指定的环境代数中稠密，且该拓扑使两个代价连续，则对每个切片，其增益、所有积分总量和 $K$ 都与环境代数一致。
+
+证明。定理 88 的值域论证使各切片生成同一代数。由连续性，每个全代数决策都能在两个代价上同时逼近。结合包含关系，得到双向模拟和所述等式。
+
+#### 动力学与计量选择各自承担什么
+
+运动方程给出切片数据的双向确定性。量子化规则把同一解的不同标记识别起来。输入由同一对解上的制备给出。三个步骤缺一时，上述证明不能闭合。若每个时刻都重新选择瞬时真空作参照，它可能不再来自同一个 $\eta$。
+
+下一节从零构造一个实现，证明该机制可与固定表示中没有幺正实现同时成立。第 44 节还将给出不需要算符范数稠密的推广。
+
+**[Lean 4](verification/PROOFS.md#sec-42-5)**　[`Paper.T89`](verification/formal/Unified/PaperCosmos.lean#L499) · [`cosmic_complete`](verification/formal/Unified/CosmicField.lean#L44) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-43"></a>
+
+## 43  一个膨胀宇宙中的量子场实例
+
+取任意模集 $I$ 和正宽度 $d_i$。先在初始切片建立高斯表示。下文 $\mathrm i$ 表示虚数单位，复内积对右变量线性。对 $x=(q_i,p_i)_i\in\mathcal P$，定义
+
+<a id="eq-430"></a>
+
+$$
+z_i(x)=d_iq_i+\mathrm i\,p_i/(2d_i),\qquad N(x)=\sum_i |z_i(x)|^2. \tag{430}
+$$
+
+由于标签支集有限，以下求和有限。分别计算实部和虚部得
+
+<a id="eq-431"></a>
+
+$$
+g(x,y)=\sum_i\overline{z_i(x)}z_i(y)=\frac{N(x)+N(y)-N(y-x)}2+\frac{\mathrm i}2\Omega(x,y). \tag{431}
+$$
+
+写 $A(x)=e^{-N(x)/2}$。定义相干向量候选内积
+
+<a id="eq-432"></a>
+
+$$
+\mathcal K(x,y)=A(y-x)e^{\mathrm i\Omega(x,y)/2}=\overline{A(x)}A(y)e^{g(x,y)}. \tag{432}
+$$
+
+这里 $N$ 是所选表示的二次型。辛演化保持 $\Omega$，却未必保持 $N$。这个区别使我们可以分别检验代数守恒和表示中的幺正实现。
+
+**[Lean 4](verification/PROOFS.md#sec-43)**　[`Paper.T90`](verification/formal/Unified/PaperCosmos.lean#L518) · [`Paper.T91`](verification/formal/Unified/PaperCosmos.lean#L532) · [`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-43-1"></a>
+
+### 43.1  高斯核的正性
+
+对任意有限组标签 $S$ 和复系数 $c_x$，取共同有限支集 $M$ 为各标签支集之并。考察逐项幂对应的二次型
+
+<a id="eq-433"></a>
+
+$$
+Q_n(c)=\sum_{x,y\in S}\overline{c_x}c_y\,g(x,y)^n,\qquad Q_0(c)=\left|\sum_x c_x\right|^2. \tag{433}
+$$
+
+用一个额外的 $g$ 因子展开，交换有限求和，得到递推
+
+<a id="eq-434"></a>
+
+$$
+Q_{n+1}(c)=\sum_{i\in M}Q_n\big((c_x z_i(x))_{x\in S}\big). \tag{434}
+$$
+
+复指数级数在每个条目收敛，故可与有限二次型求和交换。各系数 $1/n!$ 非负，取极限保持实部非负。核共轭对称保证二次型为实数。将系数乘上 $A(x)$ 后便有
+
+<a id="eq-435"></a>
+
+$$
+\sum_{x,y\in S}\overline{c_x}c_y\mathcal K(x,y)=\sum_{n=0}^\infty\frac{Q_n(cA)}{n!}\ge0. \tag{435}
+$$
+
+接下来在有限形式和上使用此核。零范数向量在分离完备化时自动识别，因而无需假设 Gram 矩阵严格正定。
+
+**[Lean 4](verification/PROOFS.md#sec-43-1)**　[`gram_power`](verification/formal/Unified/GramPositive.lean#L19) · [`exp_gram`](verification/formal/Unified/GramPositive.lean#L44) · [`Coherent.positive`](verification/formal/Unified/GaussianKernel.lean#L68) · [`Coherent.factor`](verification/formal/Unified/GaussianKernel.lean#L58)
+
+<a id="sec-43-2"></a>
+
+### 43.2  完成希尔伯特空间与 Weyl 关系
+
+<a id="thm-90"></a>
+
+> **定理 90　高斯实现。** 对任意正宽度族，存在复希尔伯特空间 $\mathcal H$、全族单位向量 $e_x$ 和 Weyl 算符 $W(u)$，其内积为 $\mathcal K$，其作用如下。这里全族表示线性张成稠密。
+
+<a id="eq-436"></a>
+
+$$
+W(u)e_x=e^{-\mathrm i\Omega(u,x)/2}\,e_{u+x}. \tag{436}
+$$
+
+在有限形式和 $\sum_x c_x e_x$ 上按核定义半内积。相位抵消给出
+
+<a id="eq-437"></a>
+
+$$
+\langle W(u)e_x,W(u)e_y\rangle=\mathcal K(x,y). \tag{437}
+$$
+
+这些线性映射因而保持零空间并连续延拓到分离完备化。对每个 $e_x$ 应用两次作用公式，利用 $\Omega$ 的双线性再由稠密性，得到
+
+<a id="eq-438"></a>
+
+$$
+W(0)=1,\quad W(u)W(v)=e^{-\mathrm i\Omega(u,v)/2}W(u+v),\quad W(u)^*=W(-u). \tag{438}
+$$
+
+取 $x=0$ 可见 $e_0$ 循环，真空期望为 $\langle e_0,W(u)e_0\rangle=A(u)$。
+
+**[Lean 4](verification/PROOFS.md#sec-43-2)**　[`Paper.T90`](verification/formal/Unified/PaperCosmos.lean#L518) · [`ket_pair`](verification/formal/Unified/KetSpace.lean#L45) · [`isometry`](verification/formal/Unified/KetSpace.lean#L63) · [`canonical_relations`](verification/formal/Unified/WeylRelations.lean#L39)
+
+<a id="sec-43-3"></a>
+
+### 43.3  正则性与无限维数
+
+固定 $x,y$。因 $N(rx)=r^2N(x)$，由核公式，$\langle e_{rx+y},e_{sx+y}\rangle$ 随 $s\to r$ 趋于一。两个单位向量的距离平方为二减去内积实部的两倍，故相干向量沿直线连续。乘上相位后，$W(rx)v$ 对每个有限相干向量和 $v$ 连续。
+
+<a id="eq-439"></a>
+
+$$
+\|W(rx)v-W(rx)v_n\|=\|v-v_n\|. \tag{439}
+$$
+
+这给出 Weyl 正则性，即 $r\mapsto W(rx)$ 强连续。另取仅在第 $j$ 个模的动量上非零的标签 $k_j(b)$。令
+
+<a id="eq-440"></a>
+
+$$
+k_j(b)_j=(0,2d_j b),\quad g_b=e^{-b^2/2},\quad f_j=e_{k_j(1)}-g_1e_0. \tag{440}
+$$
+
+不同指标的标签没有共同支集，辛配对为零，重叠分解为两个振幅的乘积。因此
+
+<a id="eq-441"></a>
+
+$$
+\langle f_j,f_k\rangle=0\quad(j\ne k),\qquad f_j\ne0. \tag{441}
+$$
+
+计算对角项得 $\|f_j\|^2=1-e^{-1}>0$。当 $I$ 无限时，存在无限多个两两正交的非零向量。故所构造的空间必为无限维。
+
+**[Lean 4](verification/PROOFS.md#sec-43-3)**　[`ket_line`](verification/formal/Unified/RegularWeyl.lean#L29) · [`Weyl_on_span`](verification/formal/Unified/RegularWeyl.lean#L46) · [`strong`](verification/formal/Unified/RegularWeyl.lean#L58) · [`Coherent.independent`](verification/formal/Unified/InfiniteField.lean#L34) · [`unbounded_dimension`](verification/formal/Unified/InfiniteField.lean#L46)
+
+<a id="sec-43-4"></a>
+
+### 43.4  无需引用可实现性判据的反证
+
+对有限个相干向量的线性组合 $v,w$，除有限多个指标外，$k_j(b)$ 与所有相关标签支集不交。由核分解及 Weyl 作用，
+
+<a id="eq-442"></a>
+
+$$
+\langle v,W(k_j(b))w\rangle=g_b\langle v,w\rangle\qquad (j\notin F_{v,w},\ |F_{v,w}|<\infty). \tag{442}
+$$
+
+仅需如下推论。若某个 $v\in\mathcal H$ 满足 $\langle v,W(k_j(b))v\rangle=z$ 对无穷多个 $j$ 成立，则 $z=g_b\|v\|^2$。事实上对任意有限和 $w$，取一个避开其例外集的上述 $j$。酉性和 Cauchy–Schwarz 给出
+
+<a id="eq-443"></a>
+
+$$
+\left|z-g_b\|w\|^2\right|\le\|v-w\|(\|v\|+\|w\|). \tag{443}
+$$
+
+<a id="thm-91"></a>
+
+> **定理 91　等距实现的障碍。** 设 $b>1$。不存在复线性等距映射 $U$，使下式对无穷多个 $j$ 成立。
+
+<a id="eq-444"></a>
+
+$$
+W(k_j(b))Ue_0=U W(k_j(1))e_0. \tag{444}
+$$
+
+若存在，令 $v=Ue_0$。上面的推论给出 $g_1=g_b$，与 $b>1$ 矛盾。
+
+**[Lean 4](verification/PROOFS.md#sec-43-4)**　[`Paper.T91`](verification/formal/Unified/PaperCosmos.lean#L532) · [`finite_coeff`](verification/formal/Unified/FiniteExcitation.lean#L53) · [`tail_frequent`](verification/formal/Unified/NoImplementer.lean#L23) · [`no_spatial_unitary`](verification/formal/Unified/NoImplementer.lean#L55)
+
+<a id="sec-43-5"></a>
+
+### 43.5  辐射背景与整数频率的解
+
+<a id="thm-92"></a>
+
+> **定理 92　膨胀与不可实现性。** 取 $J=[0,2\pi]$、$a(\tau)=1+\tau$、$\kappa>0$，宇宙学常数为零。下述背景满足平直辐射宇宙的约化方程。对 $V_i=0$ 的无限模系统，若无穷多个 $\lambda_i$ 为正整数的平方，则下页定义的原始切片标签在定理 90 的高斯表示中无共同幺正实现，但定理 88 的守恒仍成立。
+
+<a id="eq-445"></a>
+
+$$
+\rho=\frac{3}{\kappa a^4},\qquad P=\frac{\rho}{3},\qquad \mathcal H=\frac{a'}a. \tag{445}
+$$
+
+<a id="eq-446"></a>
+
+$$
+3\mathcal H^2=\kappa a^2\rho,\quad 2a''/a-\mathcal H^2=-\kappa a^2 P,\quad\rho'=-3\mathcal H(\rho+P). \tag{446}
+$$
+
+若 $\lambda_i=n^2$ 且 $n$ 为正整数，从 $(q,p)=(0,m)$ 出发的精确解为
+
+<a id="eq-447"></a>
+
+$$
+q=\frac{m\sin(n\tau)}{na},\qquad p=m\left(a\cos(n\tau)-\frac{\sin(n\tau)}n\right). \tag{447}
+$$
+
+直接求导得 $a^2q'=p$ 及 $p'=-a^2n^2q$。在终点，正弦为零，余弦为一。由唯一性，$\mathbf{F}_{2\pi}$ 在这些模上将 $(0,m)$ 送到 $(0,bm)$，其中 $b=1+2\pi>1$。
+
+**[Lean 4](verification/PROOFS.md#sec-43-5)**　[`Paper.T92`](verification/formal/Unified/PaperCosmos.lean#L543) · [`Paper.T92_response`](verification/formal/Unified/PaperCosmos.lean#L559) · [`pulse_mode`](verification/formal/Unified/Radiation.lean#L37) · [`endpoint`](verification/formal/Unified/Radiation.lean#L46)
+
+<a id="sec-43-6"></a>
+
+### 43.6  不改变标签时的幺正实现
+
+取定理 90 的表示并定义
+
+<a id="eq-448"></a>
+
+$$
+W_\tau(x)=W(\mathbf{B}_\tau x),\qquad W_\tau(\mathbf{F}_\tau x)=W(x)=W_0(x). \tag{448}
+$$
+
+由重构，沿任何解 $z$ 的 $W_\tau(z(\tau))$ 恒定。逆变换保持辛形式，所以切片算符满足同样的 Weyl 关系。定理 88 给出任意共同输入对的守恒。另一方面，若存在一个幺正算符 $U$ 满足
+
+<a id="eq-449"></a>
+
+$$
+W_{2\pi}(x)U=UW_0(x)\qquad(x\in\mathcal P). \tag{449}
+$$
+
+用 $x=\mathbf{F}_{2\pi}y$ 代入并移项，得到
+
+<a id="eq-450"></a>
+
+$$
+W(\mathbf{F}_{2\pi}y)U^{-1}=U^{-1}W(y). \tag{450}
+$$
+
+在真空向量上应用定理 91，矛盾。这里固定了高斯表示和未重新缩放的正则变量。若变更场变量、复结构或表示，必须重新提出可实现性问题。
+
+*上述论证只排除给定标签变换的空间实现。它没有证明一切量子引力理论都存在幺正性破坏。*
+
+**[Lean 4](verification/PROOFS.md#sec-43-6)**　[`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571) · [`label_CCR`](verification/formal/Unified/ExpandingWeyl.lean#L44) · [`label_law`](verification/formal/Unified/ExpandingWeyl.lean#L35) · [`Radiation.impossible`](verification/formal/Unified/ExpandingWeyl.lean#L54) · [`dilation`](verification/formal/Unified/ExpandingWeyl.lean#L17)
+
+<a id="sec-43-7"></a>
+
+### 43.7  选择正而有限的参照实验
+
+<a id="thm-93"></a>
+
+> **定理 93　半比特上界。** 在含单位的实线性决策空间内，若某个 $Y$ 使 $\omega(Y)\ne\sigma(Y)$，取 $\eta=(3\omega+\sigma)/4$。则每个内点先验增益为正，并有以下统一界。
+
+<a id="eq-451"></a>
+
+$$
+0<G_{\omega,\eta}(t)\le\frac{t}{2(1+t)},\qquad 0<K_{\omega,\eta}\le\frac{\ln 2}2. \tag{451}
+$$
+
+若增益为零，常数 $Z=t1$ 已最优。沿 $Y$ 的余项为 $t(1-t)(\omega(Y)-\eta(Y))\ne0$，与第 37.5 节的直线检验矛盾。连续正增益积分严格为正。
+
+先取 $\beta=(\omega+\sigma)/2$。由 $\omega(X)^2\le\omega(X^*X)$，令 $u=\omega(Z)$，则
+
+<a id="eq-452"></a>
+
+$$
+R^{\omega,\beta}_t(Z)\ge t(1-u)^2+(1-t)u^2/2\ge\frac{t(1-t)}{1+t}. \tag{452}
+$$
+
+所以 $G_{\omega,\beta}\le t/(1+t)$。再将参照与 $\omega$ 各半混合，同态对 $(\omega,\omega)$ 的风险至少为 $t(1-t)$。混合后风险下确界至少是两个下确界的平均值，故增益至多减为一半。积分得所述上界。
+
+**[Lean 4](verification/PROOFS.md#sec-43-7)**　[`Paper.T93`](verification/formal/Unified/PaperCosmos.lean#L592) · [`finite_signal`](verification/formal/Unified/FiniteSignal.lean#L35) · [`prior_positive`](verification/formal/Unified/MixedReference.lean#L21) · [`dilute_total`](verification/formal/Unified/HalfBit.lean#L40)
+
+<a id="sec-43-8"></a>
+
+### 43.8  每个非零波矢恰有两个张量偏振
+
+空间取各方向周期为 $2\pi$ 的平直三环面。波矢 $k\in\mathbb Z^3\setminus\{0\}$，$\lambda_k=|k|^2$。每对 $\{k,-k\}$ 用一个标签表示余弦、另一个表示正弦。齐次张量模未纳入。
+
+在实对称三阶矩阵上考虑线性映射 $\mathcal L_k$。横向无迹条件就是落在其核内。
+
+<a id="eq-453"></a>
+
+$$
+\mathcal L_k(H)=(Hk,\operatorname{tr}H)\in\mathbb R^3\times\mathbb R. \tag{453}
+$$
+
+给定目标 $(x,s)$，令 $N=k^\top k>0$ 和 $D=x^\top k$。如下矩阵对称，且为一个原像。
+
+<a id="eq-454"></a>
+
+$$
+H=\frac{xk^\top+kx^\top}{N}-\frac{Dkk^\top}{N^2}+\frac{s-D/N}{2}\left(1-\frac{kk^\top}{N}\right). \tag{454}
+$$
+
+前两项乘 $k$ 得 $x$，迹为 $D/N$。因此秩为四，核维数为 $6-4=2$。这给出两个独立的实偏振坐标。将已约化张量作用量的常数归入模归一化后，使用第 42 节 $V_i=0$ 的方程。
+
+**[Lean 4](verification/PROOFS.md#sec-43-8)**　[`Paper.T94_tensor`](verification/formal/Unified/PaperCosmos.lean#L626) · [`onto`](verification/formal/Unified/TensorTrace.lean#L32) · [`positive_freq`](verification/formal/Unified/TensorTorus.lean#L17) · [`band`](verification/formal/Unified/TensorTorus.lean#L39)
+
+<a id="sec-43-9"></a>
+
+### 43.9  同一模型中的四个结论
+
+标签为非零格点与两种偏振的直积。固定 $d_i=\sqrt{\sqrt{\lambda_i}/2}$。取 $j$ 为波矢 $(1,0,0)$ 的第一偏振，以真空向量 $e_0$ 和位移向量 $e_v$ 给出 $\omega,\sigma$。取参照 $\eta=(3\omega+\sigma)/4$。
+
+<a id="eq-455"></a>
+
+$$
+v_j=(\pi/(2d_j),0),\quad v_i=0\ (i\ne j),\quad \Omega(v,k_j(1))=\pi. \tag{455}
+$$
+
+<a id="eq-456"></a>
+
+$$
+Y=W(k_j(1)),\qquad \omega(Y)=e^{-1/2},\qquad \sigma(Y)=-e^{-1/2}. \tag{456}
+$$
+
+<a id="thm-94"></a>
+
+> **定理 94　辐射环面模型。** 对任意 $\kappa>0$，第 43.5 节背景方程成立，每个非零波矢有两个张量偏振，存在一个无限维正则 Weyl 表示，其中原始标签的端点变换无幺正实现，同时上述态对在全部切片满足定理 88 的守恒和定理 93 的正有限界。
+
+证明。取 $(n,0,0)$，$n=1,2,\ldots$，即有无穷多个共振模。由定理 87、90 构造解和表示。第 43.3 节给出正则性和无限维数，定理 92 排除实现。上式给出定理 93 所需的区分决策。
+
+**[Lean 4](verification/PROOFS.md#sec-43-9)**　[`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`regular_infinite`](verification/formal/Unified/PhysicalSector.lean#L17) · [`Torus.witness`](verification/formal/Unified/TensorTorus.lean#L75) · [`signal`](verification/formal/Unified/GaussianSignal.lean#L45) · [`opposite_value`](verification/formal/Unified/GaussianSignal.lean#L26)
+
+<a id="sec-44"></a>
+
+## 44  从场生成元到冯诺依曼代数
+
+场测量往往由生成代数的闭包描述。读数是对全部允许决策取下确界，因而扩充代数原则上能提高增益。我们证明对一类明确给定的态，取双交换子保持全部读数。
+
+设 $H$ 为任意复 Hilbert 空间，$S\subset B(H)$ 为含幺复星子代数。以撇号表示所有有界算符中的交换子代数。令 $M=S''$。取 $B(H)$ 上定义 10 的两个输入，由平方可和向量族 $x=(x_i)_{i\in I}$ 和 $y=(y_j)_{j\in J}$ 在下列意义下实现。
+
+<a id="eq-457"></a>
+
+$$
+\omega(L^*L)=\sum_i\|Lx_i\|^2,\qquad \eta(L^*L)=\sum_j\|Ly_j\|^2\qquad (L\in B(H)). \tag{457}
+$$
+
+<a id="thm-95"></a>
+
+> **定理 95　闭包不改变称序。** $M$ 是包含 $S$ 的最小冯诺依曼代数。给定 $M$ 中的决策和任意正容差，都能用一个 $S$ 中的决策将两项误差同时逼近到该容差内。于是
+
+<a id="eq-458"></a>
+
+$$
+G_S(s)=G_M(s)\ (0<s<1),\quad I_\nu(S)=I_\nu(M)\ (\forall\nu),\quad K_S=K_M. \tag{458}
+$$
+
+证明。交换子反转包含且 $S\subseteq S''$，故 $S'''=S'$。于是 $M=M''$，且对任意 $N=N''$ 包含 $S$ 有 $M\subseteq N$。以下证明误差逼近。
+
+**[Lean 4](verification/PROOFS.md#sec-44)**　[`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11) · [`sub_generated`](verification/formal/Unified/NormalCosts.lean#L31) · [`smallest`](verification/formal/Unified/ClosedField.lean#L12) · [`generated_eq`](verification/formal/Unified/NormalCosts.lean#L19) · [`implements_iff`](verification/formal/Unified/NormalVectors.lean#L21)
+
+<a id="sec-44-1"></a>
+
+### 44.1  同时作用在平方可和向量族上
+
+在 $H_I=\ell^2(I,H)$ 上令 $L^{(I)}$ 逐坐标作用。它有界，且取伴随与提升交换。用 $\iota_j$ 表示第 $j$ 个坐标的嵌入，$\pi_i$ 表示第 $i$ 个投影。
+
+<a id="eq-459"></a>
+
+$$
+\|L^{(I)}x\|^2\le\|L\|^2\|x\|^2,\qquad P_{ij}=\pi_i P\iota_j\quad(P\in B(H_I)). \tag{459}
+$$
+
+<a id="eq-460"></a>
+
+$$
+P L^{(I)}=L^{(I)}P\iff \forall i,j,\quad P_{ij}L=LP_{ij}. \tag{460}
+$$
+
+因此若 $P$ 与每个 $L\in S$ 的提升交换，所有 $P_{ij}$ 都在 $S'$ 中。给定 $T\in S''$，它与各个 $P_{ij}$ 交换。反向应用上式，$P$ 与 $T^{(I)}$ 交换。
+
+取 $P$ 为下式闭线性空间的正交投影。它的像在所有 $L^{(I)}$ 及其伴随下不变，因为 $S$ 对乘法和伴随封闭。因此正交补也不变，$P$ 满足上述条件。
+
+<a id="eq-461"></a>
+
+$$
+K_x=\overline{\{L^{(I)}x:L\in S\}},\qquad T^{(I)}x=T^{(I)}Px=PT^{(I)}x\in K_x. \tag{461}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-1)**　[`amplify_commutation`](verification/formal/Unified/OperatorMatrices.lean#L59) · [`joint_approximation`](verification/formal/Unified/JointOrbit.lean#L55) · [`Amplify.commutes`](verification/formal/Unified/JointOrbit.lean#L41) · [`lift_at`](verification/formal/Unified/Amplification.lean#L56)
+
+<a id="sec-44-2"></a>
+
+### 44.2  同一个决策及其伴随
+
+误报用 $LL^*$，故还需逼近 $L^*$。分别为两个方向选择不同的逼近算符并不足够。把 $H_I$ 看作实 Hilbert 空间，令 $b_i$ 取零或一，定义一个实线性检验。
+
+<a id="eq-462"></a>
+
+$$
+F_x(L)_i=\begin{cases} Lx_i & b_i=1,\\ L^*x_i & b_i=0.\end{cases} \tag{462}
+$$
+
+令 $z$ 正交于 $F_x(S)$。当 $b_i=1$ 时取 $(u_i,v_i)=(x_i,z_i)$，否则取 $(z_i,x_i)$。由于实部在共轭下不变，逐坐标求和得
+
+<a id="eq-463"></a>
+
+$$
+\langle F_x(L),z\rangle_{\mathbb R}=\langle L^{(I)}u,v\rangle_{\mathbb R}. \tag{463}
+$$
+
+对 $L\in S$ 右侧为零。第 44.1 节应用于 $u$，由内积连续性知右侧在 $T\in S''$ 也为零。因此 $F_x(T)$ 落在 $F_x(S)$ 的二重实正交补中。
+
+<a id="eq-464"></a>
+
+$$
+F_x(T)\in F_x(S)^{\perp\perp}=\overline{F_x(S)}. \tag{464}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-2)**　[`double_approximation`](verification/formal/Unified/StrongStar.lean#L67) · [`Amplify.pairing`](verification/formal/Unified/StrongStar.lean#L58) · [`tests_at`](verification/formal/Unified/StrongStar.lean#L47) · [`real_sum`](verification/formal/Unified/StrongStar.lean#L53)
+
+<a id="sec-44-3"></a>
+
+### 44.3  双向模拟与闭包等式
+
+把 $I,J$ 换成不交并，在第一部分使用 $x$ 和选择值一，第二部分使用 $y$ 和选择值零。限制到两组坐标是连续的。第 44.2 节于是给出
+
+<a id="eq-465"></a>
+
+$$
+(T^{(I)}x,(T^*)^{(J)}y)\in\overline{\{(L^{(I)}x,(L^*)^{(J)}y):L\in S\}}. \tag{465}
+$$
+
+对左边或右边的向量对 $(u,v)$，实现条件分别把两项代价写成连续函数。
+
+<a id="eq-466"></a>
+
+$$
+m=\|x-u\|^2,\qquad a=\|v\|^2. \tag{466}
+$$
+
+任取 $\varepsilon>0$，把两个代价同时限制在各自目标值的 $\varepsilon$ 邻域，所得开集包含某个 $L\in S$ 的像。于是 $M\preceq S$。由包含关系又有 $S\preceq M$。两者都含全部实标量决策，由双向比较即得定理 95。
+
+#### 假设的范围
+
+全程无需算符范数稠密、可分性或最优决策的存在。这里直接要求两族向量的实现式。对于只在抽象代数上给定的输入，应用此结论需要在指定表示中核对该条件。
+
+**[Lean 4](verification/PROOFS.md#sec-44-3)**　[`Amplify.simultaneous`](verification/formal/Unified/PairedTest.lean#L51) · [`realizes`](verification/formal/Unified/NormalCosts.lean#L40) · [`normal_recovery`](verification/formal/Unified/NormalCosts.lean#L51) · [`same_information`](verification/formal/Unified/NormalCosts.lean#L71) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-44-4"></a>
+
+### 44.4  在场代数中核对态的实现
+
+对单位向量 $v$，取实部读数 $\omega_v(L)=\operatorname{Re}\langle v,Lv\rangle$。一个向量和两个向量就足以实现第 43.9 节的两个输入，无需两个向量正交。
+
+<a id="eq-467"></a>
+
+$$
+\omega_v(L^*L)=\|Lv\|^2,\quad x=(v),\quad y=(\sqrt{3/4}\,v,\ w/2),\quad \|w\|=1. \tag{467}
+$$
+
+令 $W_\tau$ 为定理 88 的解读出。将 $i1$ 加入公共集合以后，实星代数也对复标量封闭。因为 $z1=(\operatorname{Re}z)1+(\operatorname{Im}z)i1$，将它视为复星代数并不改变底层决策集。
+
+<a id="eq-468"></a>
+
+$$
+S_\tau=\operatorname{alg}_{\mathbb C}^{*}\{1,W_\tau(f):f\in\mathcal P\},\qquad M_\tau=S_\tau''. \tag{468}
+$$
+
+先由解的双向延拓得 $S_l=S_\tau$，再用定理 95。对任意满足实现条件的输入对及第 42 节允许的背景，均有
+
+<a id="eq-469"></a>
+
+$$
+G_{S_l}=G_{M_\tau},\qquad I_\nu(S_l)=I_\nu(M_\tau),\qquad K_{S_l}=K_{M_\tau}. \tag{469}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-44-4)**　[`vector_square`](verification/formal/Unified/NormalVectors.lean#L31) · [`pure_test`](verification/formal/Unified/NormalVectors.lean#L38) · [`mixed_test`](verification/formal/Unified/NormalVectors.lean#L44) · [`smallest`](verification/formal/Unified/ClosedField.lean#L12) · [`von_neumann_field`](verification/formal/Unified/ClosedField.lean#L43)
+
+<a id="sec-44-5"></a>
+
+### 44.5  闭包后的膨胀宇宙实例
+
+<a id="thm-96"></a>
+
+> **定理 96　同一无限维表示中的守恒。** 存在定理 94 的正则表示、解及态对，使第 43.9 节的结论与以下闭代数结论同时成立。对每个 $\tau\in[0,2\pi]$，有
+
+<a id="eq-470"></a>
+
+$$
+G_{M_\tau}=G_{M_0},\quad I_\nu(M_\tau)=I_\nu(M_0)\ (\forall\nu),\quad K_{M_\tau}=K_{M_0}. \tag{470}
+$$
+
+<a id="eq-471"></a>
+
+$$
+0<G_{M_\tau}(s)\le\frac{s}{2(1+s)}\quad(0<s<1),\qquad 0<K_{M_\tau}\le\frac{\ln 2}{2}. \tag{471}
+$$
+
+证明。取定理 94 的 $F,G$，即模解族和高斯向量族。用真空及位移向量代入第 44.4 节，在 $\tau$ 与零时分别应用最后一个等式组。代数读数都等于初始代数读数，故继承界和守恒。端点标签不可实现的反证仍然只需原来的 Weyl 算符。
+
+结论不要求 $M_\tau=B(H)$。它也不要求某个时变的真空选择在每一时刻保持相同形式。若重新选择瞬时真空作参照，需要另证其与原参照的关系。
+
+**[Lean 4](verification/PROOFS.md#sec-44-5)**　[`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`closed_signal`](verification/formal/Unified/ClosedTorus.lean#L24) · [`regular_infinite`](verification/formal/Unified/PhysicalSector.lean#L17) · [`Paper.T92_field`](verification/formal/Unified/PaperCosmos.lean#L571)
+
+<a id="sec-44-6"></a>
+
+### 44.6  只用一个场探针给出非零下界
+
+<a id="thm-97"></a>
+
+> **定理 97　可计算的双边界。** 在定理 96 的模型中，对每个切片和 $D=S_\tau$ 或 $D=M_\tau$ 均有
+
+<a id="eq-472"></a>
+
+$$
+\frac{s(1-s)}{4e}\le G_D(s)\le\frac{s}{3+s}\quad(0<s<1),\qquad \frac{1}{8e}\le K_D\le\ln\frac43. \tag{472}
+$$
+
+证明。设含幺实线性决策空间有幺正探针 $Y$。记 $\Delta=\omega(Y)-\eta(Y)$，$d=s(1-s)\Delta$。由于 $Y^*Y=YY^*=1$，沿 $Y$ 的二次系数为一。展开常数基线附近的风险得
+
+<a id="eq-473"></a>
+
+$$
+R_s(s1+dY)=s(1-s)-2d^2+d^2,\qquad G_D(s)\ge s(1-s)\Delta^2. \tag{473}
+$$
+
+取第 43.9 节的 $Y$，则 $\Delta=e^{-1/2}/2$。对任意决策 $Z$ 取 $u=\omega(Z)$。由输入正性舍去 $\sigma$ 的非负贡献，并对两项使用方差非负。
+
+<a id="eq-474"></a>
+
+$$
+R_s(Z)\ge s(1-u)^2+\tfrac34(1-s)u^2\ge\frac{3s(1-s)}{3+s}. \tag{474}
+$$
+
+取下确界得增益上界。两界在 $S_\tau$ 中成立，由定理 95 传给 $M_\tau$。积分见下页。
+
+**[Lean 4](verification/PROOFS.md#sec-44-6)**　[`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18) · [`signal_size`](verification/formal/Unified/ProbeAmplitude.lean#L12) · [`probe_lower`](verification/formal/Unified/SignalBounds.lean#L14) · [`reference_upper`](verification/formal/Unified/SignalBounds.lean#L33) · [`signal_interval`](verification/formal/Unified/ProbeAmplitude.lean#L28)
+
+<a id="sec-44-7"></a>
+
+### 44.7  从先验曲线到称序总量
+
+总量 $K_D$ 是 $G_D(s)/s$ 在单位区间上的面积。下界的因子 $s$ 恰好消除权重的端点奇性。两端点都不在积分域内。
+
+<a id="eq-475"></a>
+
+$$
+\int_0^1\frac{1-s}{4e}\,ds=\frac{1}{8e}\le K_D\le\int_0^1\frac{ds}{3+s}=\ln\frac43. \tag{475}
+$$
+
+![先验积分密度的解析上下界和半比特比较](figures/bounds.svg)
+
+*图 10　以先验 $s$ 为横轴。阴影表示解析界允许的区域，边界曲线分别由单探针和参照权重给出。虚线是定理 93 较宽的上界。*
+
+换为比特需除以 $\ln 2$。两个端点约为 $0.06634223$ 和 $0.41503750$ 比特。定理只给出区间，图中没有假定最优决策或指定真实曲线。
+
+**[Lean 4](verification/PROOFS.md#sec-44-7)**　[`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18) · [`Cosmos.between`](verification/formal/Unified/SignalIntegral.lean#L45) · [`integral_lower`](verification/formal/Unified/SignalIntegral.lean#L30) · [`log_upper`](verification/formal/Unified/SignalIntegral.lean#L9)
+
+<a id="sec-45"></a>
+
+## 45  现实宇宙的适用性与引力补证
+
+#### 模型中的推论与现实中的证据
+
+目前没有从这些定理推出可观测宇宙或整个现实宇宙的称序守恒。定理 96 回答了一个更精确的问题。一个有引力背景、无穷多个量子模且指定演化无整体幺正实现的模型，可以有严格为正、有限且在正长度时间区间上恒定的称序和。
+
+原因可以分成两步。运动方程容许从一个完整切片恢复所有解标签，因而能在另一切片重现相同的试验。两次制备都沿这一识别转移，故每项试验的两种代价一起保持。优化和积分都在这两步之后进行。
+
+#### 什么仍是物理输入
+
+首先选取系统边界与物理观测代数，在存在约束时处理规范等价类及边界荷。再给出实际态与参照态的制备规则。无限维中，定理 76 阻止我们在许多代数上直接照搬最大混合参照。不同参照所定义的数值可以不同。
+
+最后证明数据确实完备，或对该态对证明双向误差模拟。单纯写出“封闭系统”、能量守恒或局域方程，均未交代上述传递与完备性。定理 72 的噪声例子已显示合法且单射的正向演化也能损失增益。
+
+**[Lean 4](verification/PROOFS.md#sec-45)**　[`Paper.T71`](verification/formal/Unified/PaperCosmos.lean#L49) · [`Paper.T78`](verification/formal/Unified/PaperCosmos.lean#L243) · [`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T97`](verification/formal/Unified/PaperSignal.lean#L18)
+
+<a id="sec-45-1"></a>
+
+### 45.1  引力结论的三个层次
+
+#### 经典时空的物理等价类
+
+给定允许的广义相对论发展族，柯西数据的几何唯一性可用于识别同一物理历史，参见 [\[17\]](#ref-17)。应用定理 84 时还要选择数据、嵌入和历史的等价关系，使两个方向的纤维条件成立。该定理不构造 Einstein 方程的发展，也不保证穿越奇点。
+
+#### 线性理论中的物理代数
+
+定理 85–86 从两侧解、支集控制、可拼接性、约束和场代数关系导出时带结论。平直四维的算子恒等式由可交换导数的分量计算给出。具体正则函数空间中的 Green 解及其唯一性属于应用时的解析输入。
+
+#### 膨胀背景上的张量量子模
+
+从已经约化的张量作用量出发，定理 87–97 在指定区间内包含解的存在唯一性、两偏振、正则表示和定量守恒。背景满足约化 Friedmann 方程，张量扰动只取线性阶，未纳入反作用、零模、物质的全部扰动或量子化的背景几何。
+
+*三层结果均未建立完整非线性量子引力中的宇宙守恒律。*
+
+**[Lean 4](verification/PROOFS.md#sec-45-1)**　[`Paper.T84`](verification/formal/Unified/PaperCosmos.lean#L387) · [`Paper.T85`](verification/formal/Unified/PaperCosmos.lean#L418) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`Paper.T87`](verification/formal/Unified/PaperCosmos.lean#L463) · [`Paper.T88`](verification/formal/Unified/PaperCosmos.lean#L478) · [`Paper.T92`](verification/formal/Unified/PaperCosmos.lean#L543) · [`Paper.T94_tensor`](verification/formal/Unified/PaperCosmos.lean#L626) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-45-2"></a>
+
+### 45.2  如何检验一个守恒主张
+
+#### 从观测窗口到完整系统
+
+假设可见决策 $A$ 是完整决策 $B$ 的一部分。包含关系给出 $A\preceq B$。一次实际观测能估计某个受限统计量，无法据此穷尽 $B$。跨视界的自由度或边界通量可能使可见数据不完备。可见读数改变与全系统守恒可以同时成立。
+
+在定理 82 的假设下，有限积分 $J_\pi$ 相等足以认证反向模拟。这里说的是精确数学等式。若只知道两个无穷大相等，定理 74 的反例说明这种比较会失效。若只知道任意预定有限个先验处相等，定理 83 也给出严格损失的例子。
+
+#### 区分总量、分量和标定
+
+若还主张称与序分别守恒，须对同一受限实验另证相应比较。热力学熵、视界面积或物质能量均需额外的对应定律，才可作为这里的实验读数。把文献 [\[1\]](#ref-1) 的质量标定外推到动态时空，尤其需要说明质量定义、单位及参照。
+
+因此现实应用首先应公开系统、参照、观测范围与可能遗漏的物理自由度，再评价数据是否支持相应守恒命题。下面回到线性引力，说明如何从测试场的分部积分进一步减少假设。
+
+**[Lean 4](verification/PROOFS.md#sec-45-2)**　[`Paper.T74_infinite`](verification/formal/Unified/PaperCosmos.lean#L147) · [`Paper.T77`](verification/formal/Unified/PaperCosmos.lean#L208) · [`Paper.T81`](verification/formal/Unified/PaperCosmos.lean#L341) · [`Paper.T82`](verification/formal/Unified/PaperCosmos.lean#L359) · [`Paper.T83`](verification/formal/Unified/PaperCosmos.lean#L372) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-45-3"></a>
+
+### 45.3  补证　从分部积分导出场方程关系
+
+回到第 41.5 节的平直线性系统。第 41.4 节要求相差场方程项的两个源产生相同观测。以下从解上的测试推导这一要求，同时解释物理源约束的起源。
+
+设 $E$ 是实分量场空间，$U$ 是对四个实线性导数 $\partial_i$ 稳定的测试子空间。只给定双线性配对 $p:U\times E\to\mathbb R$，对任意 $f,g\in U$ 和 $h\in E$ 要求
+
+<a id="eq-476"></a>
+
+$$
+p(f,g)=p(g,f),\qquad p(\partial_i f,h)=-p(f,\partial_i h). \tag{476}
+$$
+
+一个典型解释是用紧支光滑函数测试光滑场。为方便代数计算，取线性补空间，记向 $U$ 的投影为 $R$。定义
+
+<a id="eq-477"></a>
+
+$$
+b(x,y)=p(Rx,y)+p(Ry,x)-p(Rx,Ry). \tag{477}
+$$
+
+当 $x\in U$ 时后两项抵消，故 $b$ 延拓 $p$。实际测试至少有一个因子在 $U$，数值与补空间无关。尤其无需对两个非紧支解的乘积定义收敛积分。
+
+**[Lean 4](verification/PROOFS.md#sec-45-3)**　[`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22) · [`Paper.T98_gauge`](verification/formal/Unified/PaperSources.lean#L13) · [`extend_tests`](verification/formal/Unified/TestExtension.lean#L12) · [`same_test_probe`](verification/formal/Unified/TestExtension.lean#L36)
+
+<a id="sec-45-4"></a>
+
+### 45.4  迹反转和规范判据
+
+记 $\epsilon_i=\gamma^{ii}$，$c(f)=\sum_i\epsilon_i f_{ii}$。取对称测试张量 $f$，分量都在 $U$。按迹反转约定，配对为
+
+<a id="eq-478"></a>
+
+$$
+B(f,h)=\sum_{i,j}\epsilon_i\epsilon_j b(f_{ij},h_{ij})-\tfrac12 b(c(f),c(h)). \tag{478}
+$$
+
+由第 41.5 节的 $T$，对角收缩给出两份散度减四份散度。于是 $T$ 中的度规项与配对中的迹校正抵消。对称性使剩下两项相同。
+
+<a id="eq-479"></a>
+
+$$
+c(Tw)=-2\partial^j w_j,\qquad B(f,Tw)=2\sum_{i,j}\epsilon_i\epsilon_j b(f_{ij},\partial_i w_j). \tag{479}
+$$
+
+记 $V(v,w)=\sum_j\epsilon_j b(v_j,w_j)$。分部积分得下式。若标量配对能区分测试分量，即 $x\in U$ 且 $p(x,y)=0$ 对所有 $y\in E$ 成立蕴含 $x=0$，便有逆命题。
+
+<a id="eq-480"></a>
+
+$$
+B(f,Tw)=-2V(Df,w),\qquad \big(\forall w,\ B(f,Tw)=0\big)\iff Df=0. \tag{480}
+$$
+
+逐次令 $w$ 只有第 $j$ 个分量任意，其他分量为零。因 $\epsilon_j\ne0$ 且 $(Df)_j\in U$，分离性逐项给出结论。
+
+**[Lean 4](verification/PROOFS.md#sec-45-4)**　[`gauge_trace`](verification/formal/Unified/TracePair.lean#L54) · [`contract_trace`](verification/formal/Unified/TracePair.lean#L65) · [`probe_gauge`](verification/formal/Unified/TracePair.lean#L75) · [`gauge_adjoint`](verification/formal/Unified/TraceDivergence.lean#L27) · [`gauge_constraint`](verification/formal/Unified/TraceDivergence.lean#L51) · [`Paper.T98_gauge`](verification/formal/Unified/PaperSources.lean#L13)
+
+<a id="sec-45-5"></a>
+
+### 45.5  形式自伴性与解上的标签
+
+对称张量 $g$ 的分量都在 $U$，一般对称张量 $h$ 的分量在 $E$。对测试分量作两次分部积分，符号抵消，收缩与波动算子交换，故
+
+<a id="eq-481"></a>
+
+$$
+b(\Box x,y)=b(x,\Box y)\ (x\in U),\qquad B(\Box g,h)=B(g,\Box h). \tag{481}
+$$
+
+当紧支的是规范参数时，将导数移至一般张量也给出第 45.4 节的恒等式。由于 $Dg$ 各分量仍在 $U$，由对称性得
+
+<a id="eq-482"></a>
+
+$$
+B(TDg,h)=-2V(Dh,Dg)=B(g,TDh),\qquad B(Pg,h)=B(g,Ph). \tag{482}
+$$
+
+令 $\mathscr H$ 为 $Ph=0$ 的全部对称解，定义 $\ell_f(h)=B(f,h)$。由形式自伴性和第 45.4 节，
+
+<a id="eq-483"></a>
+
+$$
+\ell_{f-Pg}=\ell_f,\qquad Df=0\ \Longrightarrow\ \ell_f(h-Tw)=\ell_f(h). \tag{483}
+$$
+
+第一式只需 $g$ 是测试张量，第二式消去纯规范方向。两者在选择量子化规则之前就成立。
+
+**[Lean 4](verification/PROOFS.md#sec-45-5)**　[`tensor_box_pair`](verification/formal/Unified/FormalAdjoint.lean#L25) · [`gauge_dual`](verification/formal/Unified/TraceDivergence.lean#L39) · [`einstein_pair`](verification/formal/Unified/FormalAdjoint.lean#L34) · [`on_solutions`](verification/formal/Unified/FormalAdjoint.lean#L42) · [`label_gauge`](verification/formal/Unified/SolutionGravity.lean#L35)
+
+<a id="sec-45-6"></a>
+
+### 45.6  由物理测试得到时带守恒
+
+<a id="thm-98"></a>
+
+> **定理 98　由解构造生成元。** 取第 41.6 节的表示、可交换导数、两侧波动数据和正则拼接。要求对称张量的表示 $J$ 单射，紧支的 $Jf$ 对应测试分量，并满足第 45.3 节的配对条件。任取映射 $Q:\mathbb R^{\mathscr H}\to\mathcal B$，将解空间上的实值函数送到生成元。则下式满足第 41.4 节的场方程关系。
+
+<a id="eq-484"></a>
+
+$$
+\Phi(Jf)=Q(\ell_f),\qquad\Phi(Jf-J(Pg))=\Phi(Jf). \tag{484}
+$$
+
+证明。由单射可从 $Jf$ 恢复对称张量，像外取值任意。正则的 $Jg$ 紧支时，$f-Pg$ 对称，由第 45.5 节两个标签相等。对两边应用同一 $Q$。向量表示的单射性将物理源约束化成 $Df=0$，故标签也规范不变。
+
+第 41.3 节现给出带内与全体物理源的生成元集合相同。若再有稠密生成和代价连续性，即得定理 86 的全部读数结论。这里无需预设 $Q$ 满足场方程关系。选取有物理意义且能区分制备的 $Q$ 仍是模型任务。
+
+**[Lean 4](verification/PROOFS.md#sec-45-6)**　[`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22) · [`generate_shell`](verification/formal/Unified/SolutionGravity.lean#L52) · [`realized_constraint`](verification/formal/Unified/SolutionGravity.lean#L42) · [`quantum_gravity`](verification/formal/Unified/QuantumGravity.lean#L13) · [`time_slice`](verification/formal/Unified/FieldNet.lean#L24)
+
+<a id="sec-46"></a>
+
+## 46  形式化范围与复验
 
 #### 从数学对象到 Lean 声明
 
 证明使用 Lean 4.24.0 [\[10\]](#ref-10) 和固定版本的 mathlib [\[11\]](#ref-11)。在有限非空指标集上，态为复矩阵连同半正定性和迹一证明。等谱断言按每个实数分别比较本征值索引的个数，因而保留零谱层和简并度。
 
-保留文献 [\[1\]](#ref-1) 的 36 个和文献 [\[2\]](#ref-2) 的 16 个源模块，另有 351 个统一理论模块与一个汇总导入模块。全部采用同一版 mathlib。
+保留文献 [\[1\]](#ref-1) 的 36 个和文献 [\[2\]](#ref-2) 的 16 个模块。另有 444 个统一理论模块和一个汇总导入模块。场论部分使用星代数上的实线性输入，具体表示使用复 Hilbert 空间。
 
 #### 哪些步骤接受了检查
 
-十三个以 Paper 开头的模块核对 D1–D7 与 T1–T70。双语审校表将各显示公式和关键步骤链接到声明。对 70 个入口追踪证明项和类型，核验 507 条必经依赖与 111 条排除条件。
+十七个以 Paper 开头的模块核对 D1–D10 与 T1–T98。对 110 个入口追踪证明项和类型，核验 802 条必经依赖与 197 条排除条件。
 
-从仅含外部依赖的环境开始，内核重放 404 个项目模块的 4,663 条声明。核验的 1,719 个定理名中，1,654 个来自统一理论，65 个来自原作。传递公理为命题外延、经典选择与商类型可靠性。
+从仅含外部依赖的环境开始，内核重放 497 个项目模块的 6,143 条声明。核验的 2,258 个定理名包括统一理论 2,193 个和原作 65 个。传递公理为命题外延、经典选择与商类型可靠性。
 
 #### 验证的边界
 
-形式化覆盖延拓、有限区间、误差判据、采样阈值与反例。正文另行审校。图例计算、实验数据适用性和物理可实现性不在内核验证范围。
+内核检验形式陈述。正文另行审校。模理论等同、具体 Green 算子的存在、张量作用量的约化及模型的经验适用性见第 39、41、42、45 节。
 
-[逐式审校](REVIEW.md) · [复验说明](verification/README.md) · [声明签名](verification/SIGNATURES.txt) · [内核重放](verification/REPLAY.txt) · [依赖路径](verification/ROUTE_PATHS.txt)
+[宇宙实例](verification/CosmosCheck.lean) · [逐式审校](REVIEW.md) · [复验说明](verification/README.md) · [声明签名](verification/SIGNATURES.txt) · [内核重放](verification/REPLAY.txt) · [依赖路径](verification/ROUTE_PATHS.txt)
 
-**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40)
+**[Lean 4](verification/PROOFS.md#sec-46)**　[`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40) · [`Paper.T86`](verification/formal/Unified/PaperCosmos.lean#L441) · [`Paper.T94`](verification/formal/Unified/PaperCosmos.lean#L604) · [`Paper.T95`](verification/formal/Unified/PaperClosure.lean#L11) · [`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22)
 
-<a id="sec-37"></a>
+<a id="sec-47"></a>
 
-## 37  讨论与结论
+## 47  讨论与结论
 
 #### 定义统一到什么程度
 
@@ -5483,13 +7411,13 @@ $$
 
 #### 结论
 
-有限维整态的谱及其重数是这些守恒判据共同确定的对象。固定群下，称和序仍可彼此转移。由总量守恒本身推不出子系统守恒、引力质量或空间尺度的变化规律，后两者还需 [\[1\]](#ref-1) 的物理约束与独立标定。
+无限维的共同对象是指定二元实验的谱测度。完整切片可以保持它，即便指定表示中没有整体幺正实现。总量守恒容许称与序转移，也不能单独确定引力质量或尺度，二者还需 [\[1\]](#ref-1) 的物理约束与独立标定。
 
-**[Lean 4](verification/PROOFS.md#sec-37)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31)
+**[Lean 4](verification/PROOFS.md#sec-47)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31) · [`Paper.T80`](verification/formal/Unified/PaperCosmos.lean#L310) · [`Paper.T96`](verification/formal/Unified/PaperClosure.lean#L26) · [`Paper.T98`](verification/formal/Unified/PaperSources.lean#L22)
 
 <a id="sec-refs"></a>
 
-## 参考文献
+## 参考文献一
 
 <a id="ref-1"></a>
 
@@ -5534,3 +7462,35 @@ $$
 <a id="ref-11"></a>
 
 \[11\] The mathlib community. [The Lean mathematical library](https://doi.org/10.1145/3372885.3373824). CPP 2020, 367–381 (2020).
+
+<a id="sec-fieldrefs"></a>
+
+## 参考文献二　量子场与引力
+
+<a id="ref-12"></a>
+
+\[12\] H. Kosaki. [Relative entropy of states: a variational expression](https://www.jstor.org/stable/24714805). Journal of Operator Theory 16 (1986), 335–348.
+
+<a id="ref-13"></a>
+
+\[13\] P. Brown, H. Fawzi and O. Fawzi. [Device-independent lower bounds on the conditional von Neumann entropy](https://arxiv.org/abs/2106.13692). arXiv:2106.13692, Prop. 3.5, Eq. (39).
+
+<a id="ref-14"></a>
+
+\[14\] R. Brunetti, K. Fredenhagen and R. Verch. [The generally covariant locality principle: a new paradigm for local quantum field theory](https://arxiv.org/abs/math-ph/0112041). arXiv:math-ph/0112041.
+
+<a id="ref-15"></a>
+
+\[15\] C. Bär. [Green-hyperbolic operators on globally hyperbolic spacetimes](https://arxiv.org/abs/1310.0738). arXiv:1310.0738, Thm. 3.8 and Cor. 3.9.
+
+<a id="ref-16"></a>
+
+\[16\] T.-P. Hack and A. Schenkel. [Linear bosonic and fermionic quantum gauge theories on curved spacetimes](https://arxiv.org/abs/1205.3484). arXiv:1205.3484, Ex. 3.8 and Prop. 4.11.
+
+<a id="ref-17"></a>
+
+\[17\] J. Sbierski. [On the existence of a maximal Cauchy development for the Einstein equations: a dezornification](https://arxiv.org/abs/1309.7591). arXiv:1309.7591.
+
+<a id="ref-18"></a>
+
+\[18\] D. Baumann. [TASI Lectures on Inflation](https://arxiv.org/abs/0907.5424). arXiv:0907.5424, §12.3.1, Eqs. (208)–(212).

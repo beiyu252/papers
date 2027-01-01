@@ -505,3 +505,298 @@ Unified.SharpSamples.bad_open -> Unified.SharpSamples.local_failure -> Unified.S
 Unified.SharpSamples.sharp_volume -> Unified.SharpSamples.Failure.bad
 Unified.SharpSamples.sharp_volume -> Unified.SharpSamples.critical_windows
 Unified.SharpSamples.sharp_volume -> Unified.Incidence.fixed_generic
+Unified.Paper.T71 -> Unified.Prehistory.equivalences
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.access_core
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.core_spectrum
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse -> Unified.Prehistory.core_basis
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse -> Unified.Prehistory.reverse_step
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse -> Unified.Prehistory.reverse_step -> Unified.Prehistory.compact_steps
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse -> Unified.Prehistory.reverse_step -> Unified.Prehistory.compact_steps -> Unified.Prehistory.tomography
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.access_iff -> Unified.Prehistory.core_inverse -> Unified.Prehistory.reverse_step -> Unified.Prehistory.cover_limit
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.purity_onto
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.purity_onto -> Unified.Prehistory.metric_onto
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.entropy_spectrum -> Unified.Prehistory.ordered_step -> Unified.Prehistory.frame_doubly
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.prior_spectrum
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.entropy_spectrum
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.entropy_spectrum -> Unified.Prehistory.unital_of_uniform
+Unified.Paper.T71 -> Unified.Prehistory.equivalences -> Unified.Prehistory.core_spectrum -> Unified.Prehistory.reverse_spectrum
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation -> Unified.Prehistory.from_preparations
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation -> Unified.Prehistory.fixes_white
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation -> Unified.Prehistory.prior_law
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation -> Unified.Cosmos.matrix_integral
+Unified.Paper.T72 -> Unified.Prehistory.finite_conservation -> Unified.Cosmos.matrix_integral -> Unified.Cosmos.matrix_profile
+Unified.Paper.T72_transpose -> Unified.Prehistory.transpose_law
+Unified.Paper.T72_transpose -> Unified.Prehistory.transpose_law -> Unified.Prehistory.reverse_spectrum
+Unified.Paper.T72_panels -> Unified.Prehistory.changing_panel
+Unified.Paper.T72_panels -> Unified.Prehistory.changing_panel -> Unified.Prehistory.finite_horizon
+Unified.Paper.T72_panels -> Unified.Prehistory.changing_panel -> Unified.Prehistory.noise_legal
+Unified.Paper.T72_panels -> Unified.Prehistory.changing_panel -> Unified.Prehistory.noise_injective
+Unified.Paper.T72_panels -> Unified.Prehistory.changing_panel -> Unified.Prehistory.noise_response
+Unified.Paper.T73 -> Unified.Cosmos.sharp_comparison
+Unified.Paper.T73 -> Unified.Cosmos.sharp_comparison -> Unified.Cosmos.error_closure
+Unified.Paper.T73 -> Unified.Cosmos.sharp_comparison -> Unified.Cosmos.error_closure -> Unified.Cosmos.positive_axes
+Unified.Paper.T73 -> Unified.Cosmos.sharp_comparison -> Unified.Cosmos.error_closure -> Unified.Cosmos.normalize_plane
+Unified.Paper.T73 -> Unified.Cosmos.sharp_comparison -> Unified.Cosmos.approximate_risk
+Unified.Paper.T74 -> Unified.Cosmos.recovery_iff
+Unified.Paper.T74 -> Unified.Cosmos.recovery_iff -> Unified.Cosmos.comparison
+Unified.Paper.T74 -> Unified.Cosmos.recovery_iff -> Unified.Cosmos.one_finite
+Unified.Paper.T74 -> Unified.Cosmos.recovery_iff -> Unified.Cosmos.comparison -> Unified.Cosmos.processing
+Unified.Paper.T74_infinite -> Unified.Histories.infinite_warning
+Unified.Paper.T74_infinite -> Unified.Histories.infinite_warning -> Unified.Histories.full_profile
+Unified.Paper.T74_infinite -> Unified.Histories.infinite_warning -> Unified.Histories.merged_profile
+Unified.Paper.T74_infinite -> Unified.Histories.infinite_warning -> Unified.Histories.lower_diverges -> Unified.Histories.inverse_diverges
+Unified.Paper.T75 -> Unified.Cosmos.transport_equality
+Unified.Paper.T75 -> Unified.Cosmos.transport_equality -> Unified.Cosmos.quantum_convex
+Unified.Paper.T75 -> Unified.Cosmos.transport_equality -> Unified.Cosmos.schwarz
+Unified.Paper.T75 -> Unified.Cosmos.transport_equality -> Unified.Cosmos.recovery_iff
+Unified.Paper.T76 -> Unified.Cosmos.unique_trace
+Unified.Paper.T76 -> Unified.Cosmos.unique_trace -> Unified.Cosmos.corner_real
+Unified.Paper.T76_infinite -> Unified.Cosmos.no_trace
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile -> Unified.Cosmos.fixed_risk
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.matrix_profile
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile -> Unified.Cosmos.matrix_minimizer
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile -> Unified.Cosmos.matrix_minimizer -> Unified.Cosmos.risk_scalar -> Unified.Cosmos.decision_identity
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile -> Unified.Cosmos.matrix_minimizer -> Unified.Cosmos.stationarity
+Unified.Paper.T77 -> Unified.Cosmos.matrix_components -> Unified.Cosmos.fixed_profile -> Unified.Cosmos.matrix_minimizer -> Unified.Cosmos.certificate
+Unified.Paper.T77_total -> Unified.Cosmos.old_total
+Unified.Paper.T77_total -> Unified.Cosmos.old_total -> Unified.Cosmos.matrix_integral
+Unified.Paper.T77_total -> Unified.Cosmos.old_total -> Unified.Cosmos.matrix_integral -> Unified.Cosmos.matrix_profile
+Unified.Paper.T78 -> Unified.Cosmos.covariant_conservation
+Unified.Paper.T78 -> Unified.Cosmos.covariant_conservation -> Unified.Cosmos.slice_independence
+Unified.Paper.T78 -> Unified.Cosmos.covariant_conservation -> Unified.Cosmos.pull_profile
+Unified.Paper.T78_finite -> Unified.Cosmos.finite_charts
+Unified.Paper.T78_finite -> Unified.Cosmos.finite_charts -> Unified.Cosmos.matrix_pull
+Unified.Paper.T78_finite -> Unified.Cosmos.finite_charts -> Unified.Cosmos.matrix_pull -> Unified.Cosmos.pull_cyclic
+Unified.Paper.T78_finite -> Unified.Cosmos.finite_charts -> Unified.Cosmos.matrix_pull -> Unified.Cosmos.unique_trace
+Unified.Paper.T78_finite -> Unified.Cosmos.finite_charts -> Unified.Cosmos.matrix_profile
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Divergence.kernel_tonelli
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Divergence.kernel_profile
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Divergence.kernel_tonelli -> Unified.Divergence.integrate_kernel
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Divergence.kernel_tonelli -> Unified.Divergence.integrate_kernel -> Unified.Divergence.singular_atom
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Divergence.kernel_profile -> Unified.Divergence.bayes_formula -> Unified.Divergence.optimal_rule
+Unified.Paper.T79 -> Unified.Divergence.spectral_entropy -> Unified.Cosmos.kosaki_identity
+Unified.Paper.T79_variational -> Unified.Cosmos.variational_identity
+Unified.Paper.T79_variational -> Unified.Cosmos.variational_identity -> Unified.Cosmos.variational_glb
+Unified.Paper.T79_variational -> Unified.Cosmos.variational_identity -> Unified.Cosmos.variational_glb -> Unified.Cosmos.cost_substitution
+Unified.Paper.T79_variational -> Unified.Cosmos.variational_identity -> Unified.Cosmos.kosaki_identity
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut -> Unified.Pencil.finite_model
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut -> Unified.Pencil.finite_model -> Unified.Pencil.diagonal_gap
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut -> Unified.Pencil.finite_model -> Unified.Pencil.finite_diagonal
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut -> Unified.Pencil.finite_model -> Unified.Pencil.finite_diagonal -> Unified.Pencil.positive_diagonal
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.cut_limit -> Unified.Pencil.packet_cut -> Unified.Pencil.finite_model -> Unified.Pencil.finite_diagonal -> Unified.Pencil.positive_diagonal -> Unified.Pencil.normalized_model
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.weak_limit
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.representation -> Unified.Pencil.weak_limit -> Unified.Pencil.limit_functional
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness -> Unified.Pencil.test_unique
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness -> Unified.Pencil.test_unique -> Unified.Pencil.interior_moments
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness -> Unified.Pencil.test_unique -> Unified.Pencil.interior_moments -> Unified.Pencil.moment_step
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness -> Unified.Pencil.test_unique -> Unified.Pencil.determined -> Unified.Pencil.polynomial_equal
+Unified.Paper.T80 -> Unified.Pencil.unique_spectrum -> Unified.Pencil.uniqueness -> Unified.Pencil.test_unique -> Unified.Pencil.determined
+Unified.Paper.T80_integral -> Unified.Pencil.arbitrary_spectrum
+Unified.Paper.T80_integral -> Unified.Pencil.arbitrary_spectrum -> Unified.Pencil.equivalent_curve
+Unified.Paper.T80_integral -> Unified.Pencil.arbitrary_spectrum -> Unified.Pencil.equivalent_curve -> Unified.Pencil.equivalent_risk
+Unified.Paper.T80_integral -> Unified.Pencil.arbitrary_spectrum -> Unified.Divergence.spectral_entropy
+Unified.Paper.T80_integral -> Unified.Pencil.arbitrary_spectrum -> Unified.Divergence.kernel_profile
+Unified.Paper.T81 -> Unified.Pencil.sparse_curve
+Unified.Paper.T81 -> Unified.Pencil.sparse_curve -> Unified.Pencil.representation
+Unified.Paper.T81 -> Unified.Pencil.sparse_curve -> Unified.Pencil.test_unique -> Unified.Pencil.interior_moments
+Unified.Paper.T81 -> Unified.Pencil.sparse_curve -> Unified.Pencil.test_unique -> Unified.Pencil.interior_moments -> Unified.Pencil.moment_step -> Unified.Pencil.divided
+Unified.Paper.T81 -> Unified.Pencil.sparse_curve -> Unified.Pencil.test_unique -> Unified.Pencil.determined
+Unified.Paper.T82 -> Unified.Pencil.one_average
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Pencil.sparse_curve
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Pencil.mean_ae -> Unified.Pencil.mean_finite
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Pencil.mean_ae
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Pencil.accumulation_filter
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Cosmos.comparison
+Unified.Paper.T82 -> Unified.Pencil.one_average -> Unified.Cosmos.quantum_convex
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots -> Unified.PriorObstruction.table_exists
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots -> Unified.PriorObstruction.exact_test
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots -> Unified.PriorObstruction.only_listed
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots -> Unified.PriorObstruction.listed -> Unified.PriorObstruction.degree_product
+Unified.Paper.T83 -> Unified.PriorObstruction.finite_blind_spots -> Unified.PriorObstruction.exact_test -> Unified.PriorObstruction.excess
+Unified.Paper.T84 -> Unified.Histories.development
+Unified.Paper.T84 -> Unified.Histories.development -> Unified.Histories.observer_eq
+Unified.Paper.T84 -> Unified.Histories.development -> Unified.Histories.observer_eq -> Unified.Histories.descends
+Unified.Paper.T84_detection -> Unified.Histories.detects_gauge
+Unified.Paper.T84_detection -> Unified.Histories.detects_gauge -> Unified.Histories.point_profile
+Unified.Paper.T84_detection -> Unified.Histories.detects_gauge -> Unified.Histories.point_profile -> Unified.Histories.point_cost
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.matter_band
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative -> Unified.Cauchy.splice_eq
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative -> Unified.Cauchy.restrict_support
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative -> Unified.Cauchy.stays_physical
+Unified.Paper.T85 -> Unified.Cauchy.quantum_matter -> Unified.Cauchy.field_costs -> Unified.Cosmos.dense_recovery
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Einstein.pure_gauge
+Unified.Paper.T86 -> Unified.Einstein.linearGravity -> Unified.Einstein.linearGravity._proof_4 -> Unified.Einstein.linear_bianchi
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Einstein.gravity_band -> Unified.Einstein.from_waves -> Unified.Einstein.fixed_wave
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Einstein.pure_gauge -> Unified.Einstein.subsidiary_wave
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Einstein.gravity_band
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Einstein.gravity_band -> Unified.Einstein.from_waves
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Cauchy.field_costs
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Cauchy.field_costs -> Unified.Cauchy.equality_algebra -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative -> Unified.Cauchy.stays_physical
+Unified.Paper.T86 -> Unified.Einstein.quantum_gravity -> Unified.Cauchy.field_costs -> Unified.Cosmos.dense_recovery
+Unified.Paper.T87 -> Unified.FLRW.full_slab
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.FLRW.regular_coefficients
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.from_coefficients
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.from_coefficients -> Unified.Slab.build -> Unified.Slab.cauchy -> Unified.Slab.linear_slab
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.from_coefficients -> Unified.Slab.build -> Unified.Slab.cauchy -> Unified.Slab.linear_slab -> Unified.Slab.linear_steps
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.from_coefficients -> Unified.Slab.build -> Unified.Slab.cauchy -> Unified.Slab.linear_slab -> Unified.Slab.across
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.from_coefficients -> Unified.Slab.build -> Unified.Slab.cauchy -> Unified.Slab.linear_slab -> Unified.Slab.across -> Unified.Slab.span_steps -> Unified.Slab.glue
+Unified.Paper.T87 -> Unified.FLRW.full_slab -> Unified.Slab.cauchy_data -> Unified.Slab.reaches -> Unified.Slab.right_inverse -> Unified.Slab.area -> Unified.Slab.wronskian
+Unified.Paper.T88 -> Unified.FLRW.cosmic_conservation
+Unified.Paper.T88 -> Unified.FLRW.cosmic_conservation -> Unified.FLRW.equal_sector
+Unified.Paper.T88 -> Unified.FLRW.cosmic_conservation -> Unified.FLRW.equal_sector -> Unified.Slab.slice_range
+Unified.Paper.T88 -> Unified.FLRW.cosmic_conservation -> Unified.FLRW.equal_sector -> Unified.FLRW.regular_coefficients
+Unified.Paper.T88 -> Unified.FLRW.cosmic_conservation -> Unified.Pencil.unique_spectrum
+Unified.Paper.T89 -> Unified.FLRW.cosmic_complete
+Unified.Paper.T89 -> Unified.FLRW.cosmic_complete -> Unified.FLRW.equal_sector
+Unified.Paper.T89 -> Unified.FLRW.cosmic_complete -> Unified.Cosmos.dense_recovery
+Unified.Paper.T89 -> Unified.FLRW.cosmic_complete -> Unified.Cosmos.kosaki_identity
+Unified.Paper.T90 -> Unified.Coherent.construct
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.lift_inner
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.isometry
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.shift_single
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.core -> Unified.Coherent.core._proof_1 -> Unified.Coherent.positive
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.core -> Unified.Coherent.core._proof_1 -> Unified.Coherent.positive -> Unified.Coherent.exp_gram
+Unified.Paper.T90 -> Unified.Coherent.construct -> Unified.Coherent.core -> Unified.Coherent.core._proof_1 -> Unified.Coherent.positive -> Unified.Coherent.exp_gram -> Unified.Coherent.gram_power
+Unified.Paper.T91 -> Unified.Coherent.no_intertwiner
+Unified.Paper.T91 -> Unified.Coherent.no_intertwiner -> Unified.Coherent.tail_frequent
+Unified.Paper.T91 -> Unified.Coherent.no_intertwiner -> Unified.Coherent.tail_frequent -> Unified.Coherent.finite_coeff
+Unified.Paper.T91 -> Unified.Coherent.no_intertwiner -> Unified.Coherent.tail_frequent -> Unified.Coherent.finite_coeff -> Unified.Coherent.fresh -> Unified.Coherent.off_support
+Unified.Paper.T91 -> Unified.Coherent.no_intertwiner -> Unified.Coherent.gauss_diff
+Unified.Paper.T92 -> Unified.Radiation.background
+Unified.Paper.T92 -> Unified.Radiation.background -> Unified.Radiation.scale_pos
+Unified.Paper.T92_response -> Unified.Radiation.squeeze
+Unified.Paper.T92_response -> Unified.Radiation.squeeze -> Unified.Radiation.pulse_mode
+Unified.Paper.T92_response -> Unified.Radiation.squeeze -> Unified.Radiation.pulse_mode -> Unified.Radiation.pulse_deriv
+Unified.Paper.T92_response -> Unified.Radiation.squeeze -> Unified.Radiation.endpoint
+Unified.Paper.T92_response -> Unified.Radiation.squeeze -> Unified.Radiation.beginning
+Unified.Paper.T92_response -> Unified.Radiation.squeeze -> Unified.Slab.determined
+Unified.Paper.T92_field -> Unified.Radiation.expanding
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.impossible
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary -> Unified.Coherent.no_intertwiner
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Radiation.dilation
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Radiation.dilation -> Unified.Radiation.squeeze
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.label_law
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.label_CCR
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.Radiation.label_CCR -> Unified.Coherent.canonical_relations
+Unified.Paper.T92_field -> Unified.Radiation.expanding -> Unified.FLRW.cosmic_conservation
+Unified.Paper.T93 -> Unified.Cosmos.half_bit
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.dilution
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.dilute_total
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.finite_signal
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.finite_signal -> Unified.Cosmos.log_cap
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.finite_signal -> Unified.Cosmos.blend_bound
+Unified.Paper.T93 -> Unified.Cosmos.half_bit -> Unified.Cosmos.finite_signal -> Unified.Cosmos.prior_positive
+Unified.Paper.T94 -> Unified.Radiation.background
+Unified.Paper.T94 -> Unified.Torus.two_polarizations
+Unified.Paper.T94 -> Unified.Torus.two_polarizations -> Unified.Polarization.two_modes
+Unified.Paper.T94 -> Unified.Torus.two_polarizations -> Unified.Polarization.two_modes -> Unified.Polarization.onto
+Unified.Paper.T94 -> Unified.Torus.regular_infinite
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Coherent.unbounded_dimension
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Coherent.unbounded_dimension -> Unified.Coherent.independent
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Coherent.strong
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Coherent.construct
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Coherent.construct -> Unified.Coherent.core -> Unified.Coherent.core._proof_1 -> Unified.Coherent.positive -> Unified.Coherent.exp_gram
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Radiation.regular
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Radiation.dilation -> Unified.Radiation.squeeze
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Radiation.dilation -> Unified.Radiation.squeeze -> Unified.Radiation.pulse_mode
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary -> Unified.Coherent.no_intertwiner
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary -> Unified.Coherent.no_intertwiner -> Unified.Coherent.tail_frequent
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.label_CCR -> Unified.Coherent.canonical_relations
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.FLRW.cosmic_conservation
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.FLRW.cosmic_conservation -> Unified.Pencil.unique_spectrum
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.signal
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.signal -> Unified.Radiation.seen -> Unified.Radiation.opposite_value
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.signal -> Unified.Cosmos.half_bit
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.signal -> Unified.Cosmos.half_bit -> Unified.Cosmos.finite_signal
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Radiation.regular -> Unified.Slab.from_coefficients -> Unified.Slab.build -> Unified.Slab.cauchy -> Unified.Slab.linear_slab
+Unified.Paper.T94 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.label_law -> Unified.Slab.local_relation -> Unified.Slab.from_slice -> Unified.Slab.reconstruction -> Unified.Slab.wronskian
+Unified.Paper.T95 -> Unified.Amplify.smallest
+Unified.Paper.T95 -> Unified.Amplify.sub_generated
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.generated_eq
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation -> Unified.Amplify.amplify_commutation
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation -> Unified.Amplify.amplify_commutation -> Unified.Amplify.entries
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation -> Unified.Amplify.commutes
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation -> Unified.Amplify.commutes -> Unified.Amplify.adjoint_lift
+Unified.Paper.T95 -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.pairing
+Unified.Paper.T95 -> Unified.Amplify.same_information
+Unified.Paper.T95 -> Unified.Amplify.same_information -> Unified.Cosmos.kosaki_identity
+Unified.Paper.T96 -> Unified.Torus.regular_infinite
+Unified.Paper.T96 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration
+Unified.Paper.T96 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding
+Unified.Paper.T96 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Torus.demonstration -> Unified.Radiation.expanding -> Unified.Radiation.impossible -> Unified.Coherent.no_spatial_unitary -> Unified.Coherent.no_intertwiner
+Unified.Paper.T96 -> Unified.Torus.regular_infinite -> Unified.Coherent.strong
+Unified.Paper.T96 -> Unified.Torus.closed_signal
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.von_neumann_field
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.mixed_test
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.pure_test
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.von_neumann_field -> Unified.Amplify.same_information
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.von_neumann_field -> Unified.Amplify.same_information -> Unified.Amplify.normal_recovery
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.von_neumann_field -> Unified.Amplify.same_information -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Amplify.von_neumann_field -> Unified.Amplify.same_information -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation -> Unified.Amplify.joint_approximation -> Unified.Amplify.amplify_commutation
+Unified.Paper.T96 -> Unified.Torus.regular_infinite -> Unified.Torus.witness -> Unified.Coherent.construct
+Unified.Paper.T96 -> Unified.Torus.closed_signal -> Unified.Radiation.signal -> Unified.Cosmos.half_bit
+Unified.Paper.T97 -> Unified.Radiation.signal_interval
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Radiation.signal_size
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Radiation.signal_size -> Unified.Radiation.opposite_value
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Cosmos.probe_lower
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Cosmos.reference_upper
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Cosmos.probe_lower -> Unified.Cosmos.scalar_increment
+Unified.Paper.T97 -> Unified.Radiation.signal_interval -> Unified.Cosmos.reference_upper -> Unified.Cosmos.variance
+Unified.Paper.T97 -> Unified.Cosmos.between
+Unified.Paper.T97 -> Unified.Cosmos.between -> Unified.Cosmos.integral_lower
+Unified.Paper.T97 -> Unified.Cosmos.between -> Unified.Cosmos.log_upper
+Unified.Paper.T97 -> Unified.Amplify.same_information
+Unified.Paper.T97 -> Unified.Amplify.same_information -> Unified.Amplify.normal_recovery -> Unified.Amplify.simultaneous -> Unified.Amplify.double_approximation
+Unified.Paper.T98_gauge -> Unified.Einstein.realized_constraint
+Unified.Paper.T98_gauge -> Unified.Einstein.gauge_constraint
+Unified.Paper.T98_gauge -> Unified.Einstein.gauge_constraint -> Unified.Einstein.gauge_adjoint
+Unified.Paper.T98_gauge -> Unified.Einstein.gauge_constraint -> Unified.Einstein.gauge_adjoint -> Unified.Einstein.probe_gauge
+Unified.Paper.T98_gauge -> Unified.Einstein.gauge_constraint -> Unified.Einstein.gauge_adjoint -> Unified.Einstein.probe_gauge -> Unified.Einstein.gauge_trace
+Unified.Paper.T98_gauge -> Unified.Einstein.gauge_constraint -> Unified.Einstein.gauge_adjoint -> Unified.Einstein.vect_divergence
+Unified.Paper.T98 -> Unified.Einstein.extend_tests
+Unified.Paper.T98 -> Unified.Einstein.same_test_probe
+Unified.Paper.T98 -> Unified.Einstein.label_gauge
+Unified.Paper.T98 -> Unified.Einstein.label_gauge -> Unified.Einstein.gauge_adjoint
+Unified.Paper.T98 -> Unified.Einstein.generate_shell
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.recover_tensor
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.on_solutions
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.on_solutions -> Unified.Einstein.einstein_pair
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.on_solutions -> Unified.Einstein.einstein_pair -> Unified.Einstein.tensor_box_pair
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.on_solutions -> Unified.Einstein.einstein_pair -> Unified.Einstein.tensor_box_pair -> Unified.Einstein.box_pair
+Unified.Paper.T98 -> Unified.Einstein.generate_shell -> Unified.Einstein.on_solutions -> Unified.Einstein.einstein_pair -> Unified.Einstein.gauge_dual
+Unified.Paper.T98 -> Unified.Einstein.label_gauge -> Unified.Einstein.gauge_adjoint -> Unified.Einstein.probe_gauge
+Unified.Paper.T98 -> Unified.Einstein.label_gauge -> Unified.Einstein.gauge_adjoint -> Unified.Einstein.probe_gauge -> Unified.Einstein.gauge_trace
+Unified.Paper.T98 -> Unified.Einstein.quantum_gravity
+Unified.Paper.T98 -> Unified.Einstein.gravity_band
+Unified.Paper.T98 -> Unified.Cauchy.time_slice -> Unified.Cauchy.green_representative
+Unified.Paper.T98 -> Unified.Cauchy.time_slice
+Unified.Paper.T98 -> Unified.Einstein.quantum_gravity -> Unified.Cauchy.field_costs

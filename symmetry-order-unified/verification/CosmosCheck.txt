@@ -1,0 +1,3 @@
+'CosmosCheck.half_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmosCheck.injective_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmosCheck.radiation_test' depends on axioms: [propext, Classical.choice, Quot.sound]

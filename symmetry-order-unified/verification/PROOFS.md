@@ -2,19 +2,19 @@
 
 [中文稿](../paper.md) · [English](../paper.en.md) · [复验 / Verification](README.md) · [审校表](../REVIEW.md) · [Audit tables](../REVIEW.en.md) · [Audit.lean](formal/Audit.lean) · [REPLAY.txt](REPLAY.txt)
 
-正文页脚给出相关定理名。这里按节列出主要声明，再按源码列出全部 1,719 个审计名称。行号从 1 开始。数学推导与 Lean 证明可以使用不同的等价论证。
+正文页脚给出相关定理名。这里按节列出主要声明，再按源码列出全部 2,258 个审计名称。行号从 1 开始。数学推导与 Lean 证明可以使用不同的等价论证。
 
-Each section links to its main declarations. The file index below accounts for all 1,719 audited names. Line numbers start at one. The mathematical exposition and Lean may use equivalent arguments in different orders.
+Each section links to its main declarations. The file index below accounts for all 2,258 audited names. Line numbers start at one. The mathematical exposition and Lean may use equivalent arguments in different orders.
 
-[Paper.lean](formal/Unified/Paper.lean) · [PaperExtension.lean](formal/Unified/PaperExtension.lean) · [PaperOrbit.lean](formal/Unified/PaperOrbit.lean) · [PaperSamples.lean](formal/Unified/PaperSamples.lean) · [PaperPeriods.lean](formal/Unified/PaperPeriods.lean) · [PaperWindow.lean](formal/Unified/PaperWindow.lean) · [PaperDynamics.lean](formal/Unified/PaperDynamics.lean) · [PaperSampling.lean](formal/Unified/PaperSampling.lean) · [PaperSlice.lean](formal/Unified/PaperSlice.lean) · [PaperBounds.lean](formal/Unified/PaperBounds.lean) · [PaperTolerance.lean](formal/Unified/PaperTolerance.lean) · [PaperNearby.lean](formal/Unified/PaperNearby.lean) · [PaperCritical.lean](formal/Unified/PaperCritical.lean)
+[Paper.lean](formal/Unified/Paper.lean) · [PaperExtension.lean](formal/Unified/PaperExtension.lean) · [PaperOrbit.lean](formal/Unified/PaperOrbit.lean) · [PaperSamples.lean](formal/Unified/PaperSamples.lean) · [PaperPeriods.lean](formal/Unified/PaperPeriods.lean) · [PaperWindow.lean](formal/Unified/PaperWindow.lean) · [PaperDynamics.lean](formal/Unified/PaperDynamics.lean) · [PaperSampling.lean](formal/Unified/PaperSampling.lean) · [PaperSlice.lean](formal/Unified/PaperSlice.lean) · [PaperBounds.lean](formal/Unified/PaperBounds.lean) · [PaperTolerance.lean](formal/Unified/PaperTolerance.lean) · [PaperNearby.lean](formal/Unified/PaperNearby.lean) · [PaperCritical.lean](formal/Unified/PaperCritical.lean) · [PaperCosmos.lean](formal/Unified/PaperCosmos.lean) · [PaperClosure.lean](formal/Unified/PaperClosure.lean) · [PaperSignal.lean](formal/Unified/PaperSignal.lean) · [PaperSources.lean](formal/Unified/PaperSources.lean)
 
-这十三个模块按正文编号列出 7 个定义核对项和 70 条定理。检查各条证明依赖的方法与运行命令见[复验说明](README.md)。
+这十七个模块按正文编号列出 10 个定义核对项和 98 条定理。检查各条证明依赖的方法与运行命令见[复验说明](README.md)。
 
-The thirteen modules above state the seven definition checks and 70 theorems in manuscript order. See the [rebuild guide](README.md) for proof dependency checks and commands.
+The seventeen modules above state the ten definition checks and 98 theorems in manuscript order. See the [rebuild guide](README.md) for proof dependency checks and commands.
 
 [原稿第 17 节的证明路径 / Proof paths for the original §17](#orbit-paths) · [ProofPaths.lean](ProofPaths.lean)
 
-[70 组证明依赖 / 70 dependency checks](ROUTES.md) · [RoutePaths.lean](RoutePaths.lean) · [507 条路径 / 507 paths](ROUTE_PATHS.txt)
+[110 组证明依赖 / 110 dependency checks](ROUTES.md) · [RoutePaths.lean](RoutePaths.lean) · [802 条路径 / 802 paths](ROUTE_PATHS.txt)
 
 ## 核心定义 · Core definitions
 
@@ -219,6 +219,81 @@ The thirteen modules above state the seven definition checks and 70 theorems in 
 | 35.8 | 参数微分可逆与采样时刻的独立扰动 · Invertible parameter differential and independent time perturbations | [`Parameters`](formal/Unified/SamplingInverse.lean#L81) · [`observation`](formal/Unified/SamplingInverse.lean#L83) · [`constraints`](formal/Unified/SamplingInverse.lean#L85) · [`centre`](formal/Unified/SamplingInverse.lean#L88) |
 | 35.9 | 基准椭圆与紧集上统一保持正定的反例 · The reference ellipse and positive definite failures on compact sets | [`Safe`](formal/Unified/SamplingWindow.lean#L19) · [`CircleSafe`](formal/Unified/SamplingWindow.lean#L33) · [`Usable`](formal/Unified/SamplingWindow.lean#L123) · [`Failure`](formal/Unified/SamplingWindow.lean#L145) |
 | 35.11 | 失效开盒、正测度与正定窗口的精确阈值 · Open boxes of failures, positive measure and the exact window threshold | [`WindowAdequate`](formal/Unified/CriticalWindows.lean#L98) |
+| 36.1 | 态的张成、可达基与极限逆映射 · Spanning states, reachable bases and a limiting inverse | [`core`](formal/Unified/Calibration.lean#L65) · [`FullCore`](formal/Unified/Calibration.lean#L68) |
+| 36.2 | 共同可达态、紧性与深层前驱 · Common reachable states, compactness and arbitrarily deep predecessors | [`Deep`](formal/Unified/DeepHistories.lean#L14) · [`samples`](formal/Unified/DeepHistories.lean#L56) |
+| 36.3 | 基变换与非负谱传递矩阵 · Basis changes and nonnegative spectral transport | [`states`](formal/Unified/FrameTransport.lean#L16) · [`ray`](formal/Unified/FrameTransport.lean#L18) · [`entry`](formal/Unified/FrameTransport.lean#L20) · [`responseRow`](formal/Unified/FrameTransport.lean#L81) · [`transition`](formal/Unified/FrameTransport.lean#L105) |
+| 36.4 | 双随机传递与谱的反向恢复 · Doubly stochastic transport and spectral recovery | [`Law`](formal/Unified/PositiveStep.lean#L15) · [`Isospectral`](formal/Unified/PositiveStep.lean#L18) |
+| 36.4 | 纯度、内积和紧集上的等距映射 · Purity, inner products and isometries of compact sets | [`Purity`](formal/Unified/PurityReturn.lean#L56) |
+| 36.5 | 从可追溯制备到全态守恒的等价链 · Equivalences from predecessor preparations to all-state conservation | [`Access`](formal/Unified/FiniteCosmos.lean#L15) |
+| 36.5 | 转置、退极化及有限追溯反例 · Transpose, depolarization and finite-depth counterexamples | [`BitMat`](formal/Unified/ClockExamples.lean#L12) · [`flipStep`](formal/Unified/ClockExamples.lean#L14) · [`noise`](formal/Unified/ClockExamples.lean#L32) · [`a0`](formal/Unified/ClockExamples.lean#L67) · [`a1`](formal/Unified/ClockExamples.lean#L68) |
+| 37 | 双误差风险的下确界与标定增益 · Bayes risk from two costs and calibrated gain | [`Errors`](formal/Unified/DecisionRisk.lean#L12) · [`Calibrated`](formal/Unified/DecisionRisk.lean#L21) · [`risk`](formal/Unified/DecisionRisk.lean#L28) · [`bayes`](formal/Unified/DecisionRisk.lean#L31) · [`profile`](formal/Unified/DecisionRisk.lean#L34) · [`total`](formal/Unified/DecisionRisk.lean#L37) · [`Emulates`](formal/Unified/DecisionRisk.lean#L92) |
+| 37 | 增益连续性与有限积分相等 · Continuity of gain and equality of finite integrals | [`residual`](formal/Unified/PriorLaws.lean#L14) |
+| 37.1 | 向上误差集的分离与近似模拟 · Separation of upper cost sets and approximate simulation | [`upper`](formal/Unified/ErrorComparison.lean#L15) · [`Within`](formal/Unified/ErrorComparison.lean#L18) |
+| 37.2 | 无穷总量相等仍有严格损失 · Strict loss despite equal infinite totals | [`halfMix`](formal/Unified/SingularLoss.lean#L42) · [`triple`](formal/Unified/SingularLoss.lean#L55) · [`merged`](formal/Unified/SingularLoss.lean#L57) |
+| 37.3 | 实星代数上的归一正输入与量子误差 · Normalized positive inputs and errors on a real star algebra | [`Input`](formal/Unified/FieldStates.lean#L11) · [`square`](formal/Unified/FieldStates.lean#L20) · [`quantum`](formal/Unified/FieldStates.lean#L22) · [`Scalars`](formal/Unified/FieldStates.lean#L31) |
+| 37.4 | 二次误差凸性与单侧 Schwarz 比较 · Convex quadratic costs and one-sided Schwarz comparison | [`Transport`](formal/Unified/QuantumComparison.lean#L23) |
+| 37.5 | 直线变分、最优性与零方向 · Line variations, optimality and null directions | [`form`](formal/Unified/SquareGap.lean#L13) · [`defect`](formal/Unified/SquareGap.lean#L16) |
+| 38 | 矩阵迹的唯一性与正交等距元的障碍 · Trace uniqueness for matrices and the obstruction from orthogonal isometries | [`Tracial`](formal/Unified/IntrinsicTrace.lean#L13) |
+| 38.1 | 全矩阵实验的最优决策与最大混合参照 · Optimal matrix decisions with a maximally mixed reference | [`matrixInput`](formal/Unified/MatrixPrior.lean#L15) · [`whiteErrors`](formal/Unified/MatrixPrior.lean#L36) · [`decision`](formal/Unified/MatrixPrior.lean#L43) |
+| 38.2 | 不变决策与群平均态的称序分解 · Invariant decisions and the split for a group average | [`fixed`](formal/Unified/MatrixSplit.lean#L14) |
+| 38.3 | 解代数态对的拉回及切片比较 · Pulling back solution-algebra inputs and comparing slices | [`pull`](formal/Unified/CovariantSlice.lean#L22) |
+| 39 | 先验积分与自然单位的变分读数 · Prior integrals and the variational reading in nats | [`parallelCost`](formal/Unified/KosakiRisk.lean#L13) · [`kosaki`](formal/Unified/KosakiRisk.lean#L16) · [`priorAt`](formal/Unified/KosakiRisk.lean#L19) |
+| 39.1 | 相对熵变分表达式的变量替换 · Change of variables in a variational entropy formula | [`variationalCost`](formal/Unified/VariationalEntropy.lean#L15) · [`entropyVariational`](formal/Unified/VariationalEntropy.lean#L46) |
+| 39.2 | 可测评分最优化及谱核积分 · Optimizing measurable rules and integrating the spectral kernel | [`Pair`](formal/Unified/SpectralRisk.lean#L9) · [`rules`](formal/Unified/SpectralRisk.lean#L23) · [`costs`](formal/Unified/SpectralRisk.lean#L26) |
+| 39.3 | 概率对的非负谱核 · A nonnegative spectral kernel for two densities | [`densityKernel`](formal/Unified/SpectralKernel.lean#L11) · [`divergenceTerm`](formal/Unified/SpectralKernel.lean#L13) · [`fraction`](formal/Unified/SpectralKernel.lean#L16) · [`errorAt`](formal/Unified/SpectralKernel.lean#L18) |
+| 39.4 | 一般决策空间的谱表示 · Spectral representation of general decision spaces | [`Represents`](formal/Unified/PencilRepresentation.lean#L12) · [`Represents.pair`](formal/Unified/PencilRepresentation.lean#L39) |
+| 39.5 | 两正二次型和共同零空间 · Two positive forms and their common kernel | [`Axis`](formal/Unified/JointForms.lean#L12) · [`Forms`](formal/Unified/JointForms.lean#L14) · [`Diagonal`](formal/Unified/JointForms.lean#L24) |
+| 39.5 | 去除共同零空间与有限维内积 · Removing the joint kernel and a finite inner product | [`Forms.restrict`](formal/Unified/RemoveKernel.lean#L12) · [`common`](formal/Unified/RemoveKernel.lean#L35) |
+| 39.6 | 有限维正型对的同时对角化 · Simultaneous diagonalization for a finite positive pair | [`complement`](formal/Unified/FinitePencil.lean#L10) · [`response`](formal/Unified/FinitePencil.lean#L14) · [`value`](formal/Unified/FinitePencil.lean#L16) · [`Packet`](formal/Unified/FinitePencil.lean#L38) · [`Packet.eval`](formal/Unified/FinitePencil.lean#L46) · [`objective`](formal/Unified/FinitePencil.lean#L55) · [`chart`](formal/Unified/FinitePencil.lean#L58) |
+| 39.7 | 任意线性决策空间的有限维逼近 · Finite-dimensional approximation of arbitrary linear decision spaces | [`fieldForms`](formal/Unified/FieldCuts.lean#L12) |
+| 40 | 预解式族与先验变换 · Resolvent tests and the prior transform | [`delta`](formal/Unified/ResolventTests.lean#L9) · [`coord`](formal/Unified/ResolventTests.lean#L11) |
+| 40.1 | 预解式差商与各阶矩 · Resolvent differences and moments of all orders | [`moment`](formal/Unified/PriorMoments.lean#L11) |
+| 40.1 | 多项式逼近与测度的唯一确定 · Polynomial approximation and measure determination | [`average`](formal/Unified/AxisDetermination.lean#L11) |
+| 40.2 | 聚点支集下的有限检测 · A finite integral test with an interior support limit | [`Accumulates`](formal/Unified/SparseRecovery.lean#L12) · [`meanGain`](formal/Unified/SparseRecovery.lean#L29) |
+| 40.3 | 有理决策曲线与线性独立性 · Rational decision curves and linear independence | [`line`](formal/Unified/RationalDecisions.lean#L13) · [`poleProduct`](formal/Unified/RationalDecisions.lean#L14) · [`decisions`](formal/Unified/RationalDecisions.lean#L26) · [`score`](formal/Unified/RationalDecisions.lean#L42) |
+| 40.3 | 有限结果下的最优评分与限制 · Optimal scores and restrictions with finitely many outcomes | [`discrete`](formal/Unified/FiniteScores.lean#L12) · [`Table`](formal/Unified/FiniteScores.lean#L23) · [`actual`](formal/Unified/FiniteScores.lean#L33) · [`white`](formal/Unified/FiniteScores.lean#L36) · [`data`](formal/Unified/FiniteScores.lean#L38) · [`weight`](formal/Unified/FiniteScores.lean#L40) |
+| 41 | 历史纤维、规范等价与点态检测 · History fibers, gauge classes and point tests | [`CompleteData`](formal/Unified/RelationalGravity.lean#L14) · [`accessible`](formal/Unified/RelationalGravity.lean#L17) · [`point`](formal/Unified/RelationalGravity.lean#L52) · [`boundedScores`](formal/Unified/RelationalGravity.lean#L58) |
+| 41.3 | 受约束方程的两侧拼接与支集控制 · Two-sided splicing and support for constrained equations | [`LocalAtGerms`](formal/Unified/GreenCut.lean#L12) · [`Band`](formal/Unified/GreenCut.lean#L33) · [`splice`](formal/Unified/GreenCut.lean#L40) · [`System`](formal/Unified/GreenCut.lean#L80) · [`test`](formal/Unified/GreenCut.lean#L98) · [`wave`](formal/Unified/GreenCut.lean#L101) · [`OneSide`](formal/Unified/GreenCut.lean#L103) · [`GreenBand`](formal/Unified/GreenCut.lean#L108) |
+| 41.4 | 场方程关系与时带生成 · Field equations and time-band generation | [`OnShell`](formal/Unified/FieldNet.lean#L16) · [`sources`](formal/Unified/FieldNet.lean#L19) · [`observables`](formal/Unified/FieldNet.lean#L34) · [`matter`](formal/Unified/FieldNet.lean#L72) |
+| 41.4 | 由源的单侧解导出场的守恒 · Field conservation from one-sided source solutions | [`CompletePair`](formal/Unified/FieldConservation.lean#L14) |
+| 41.5 | 平直背景下线性化引力的微分恒等式 · Differential identities of linearized gravity on flat spacetime | [`Axis`](formal/Unified/FlatEinstein.lean#L10) · [`VectorField`](formal/Unified/FlatEinstein.lean#L11) · [`TensorField`](formal/Unified/FlatEinstein.lean#L12) · [`sign`](formal/Unified/FlatEinstein.lean#L14) · [`PartialCommutes`](formal/Unified/FlatEinstein.lean#L23) · [`box`](formal/Unified/FlatEinstein.lean#L26) · [`boxOne`](formal/Unified/FlatEinstein.lean#L29) · [`boxTwo`](formal/Unified/FlatEinstein.lean#L32) · [`divergence`](formal/Unified/FlatEinstein.lean#L35) · [`transverse`](formal/Unified/FlatEinstein.lean#L38) · [`metricTerm`](formal/Unified/FlatEinstein.lean#L41) · [`gauge`](formal/Unified/FlatEinstein.lean#L43) · [`einstein`](formal/Unified/FlatEinstein.lean#L46) |
+| 41.6 | 规范约束与两侧波动解的接口 · Gauge constraints and two-sided wave data | [`SymmetricField`](formal/Unified/GravitySystem.lean#L14) · [`Realization`](formal/Unified/GravitySystem.lean#L16) · [`regular`](formal/Unified/GravitySystem.lean#L41) · [`linearGravity`](formal/Unified/GravitySystem.lean#L75) · [`WaveData`](formal/Unified/GravitySystem.lean#L102) |
+| 42 | 膨胀背景上的约化作用量与哈密顿方程 · Reduced action and Hamilton equations on expanding backgrounds | [`reciprocal`](formal/Unified/FLRWModes.lean#L13) · [`stiffness`](formal/Unified/FLRWModes.lean#L15) · [`lagrangian`](formal/Unified/FLRWModes.lean#L18) |
+| 42.1 | 局部解的拼接与有界区间延拓 · Patching local solutions and extending on bounded intervals | [`Solves`](formal/Unified/PatchFlow.lean#L12) · [`LocalSteps`](formal/Unified/PatchFlow.lean#L43) |
+| 42.2 | 单模正则方程与辛积 · Canonical equations and symplectic products for one mode | [`Plane`](formal/Unified/HamiltonMode.lean#L13) · [`bracket`](formal/Unified/HamiltonMode.lean#L15) · [`field`](formal/Unified/HamiltonMode.lean#L17) · [`hamiltonian`](formal/Unified/HamiltonMode.lean#L25) · [`Mode`](formal/Unified/HamiltonMode.lean#L41) |
+| 42.2 | 可逆正则流与相空间数据 · Reversible canonical flows and phase data | [`Frame`](formal/Unified/CanonicalFlow.lean#L11) · [`push`](formal/Unified/CanonicalFlow.lean#L27) · [`pull`](formal/Unified/CanonicalFlow.lean#L33) |
+| 42.3 | 任意指标集上的有限支辛空间 · Finite-support symplectic space on any index set | [`Phase`](formal/Unified/ModeSpace.lean#L11) · [`symp`](formal/Unified/ModeSpace.lean#L15) · [`block`](formal/Unified/ModeSpace.lean#L71) |
+| 42.3 | 全区间模解的存在唯一性和返回 · Existence, uniqueness and return of mode data on a slab | [`Solution`](formal/Unified/SlabDynamics.lean#L11) · [`forward`](formal/Unified/SlabDynamics.lean#L14) · [`backward`](formal/Unified/SlabDynamics.lean#L15) · [`OnSolutions`](formal/Unified/SlabDynamics.lean#L66) |
+| 42.5 | 解标签的时带等价与无限模守恒 · Equivalence of solution labels and conservation for infinitely many modes | [`sector`](formal/Unified/CosmicField.lean#L15) |
+| 43 | 单坐标复振幅与辛积 · Single-coordinate complex amplitudes and symplectic products | [`cost`](formal/Unified/GaussianAxis.lean#L10) · [`coord`](formal/Unified/GaussianAxis.lean#L12) · [`size`](formal/Unified/GaussianAxis.lean#L29) · [`wave`](formal/Unified/GaussianAxis.lean#L31) |
+| 43.1 | 指数核的正半定性 · Positive semidefiniteness of the exponential kernel | [`formSum`](formal/Unified/GramPositive.lean#L13) · [`gram`](formal/Unified/GramPositive.lean#L16) |
+| 43.1 | 多模高斯核与相位关系 · Multimode Gaussian kernels and phase identities | [`phase`](formal/Unified/GaussianKernel.lean#L9) · [`twist`](formal/Unified/GaussianKernel.lean#L23) · [`amplitude`](formal/Unified/GaussianKernel.lean#L25) · [`kernel`](formal/Unified/GaussianKernel.lean#L27) |
+| 43.2 | 相干向量的半内积空间 · The semi-inner-product space of coherent vectors | [`Formal`](formal/Unified/KetSpace.lean#L11) · [`pair`](formal/Unified/KetSpace.lean#L15) · [`core`](formal/Unified/KetSpace.lean#L49) · [`shift`](formal/Unified/KetSpace.lean#L56) |
+| 43.2 | 完备化与稠密的高斯向量族 · Completion and the total Gaussian family | [`Family`](formal/Unified/GaussianHilbert.lean#L12) · [`liftOp`](formal/Unified/GaussianHilbert.lean#L24) |
+| 43.2 | Weyl 关系、等距性与真空读数 · Weyl relations, isometry and vacuum expectations | [`CCR`](formal/Unified/WeylRelations.lean#L14) · [`vector`](formal/Unified/WeylRelations.lean#L60) |
+| 43.3 | 无限维数的见证 · A witness of infinite dimension | [`fluctuation`](formal/Unified/InfiniteField.lean#L13) |
+| 43.4 | 有限激发向量的远端矩阵元 · Tail coefficients of finite excitations | [`kick`](formal/Unified/FiniteExcitation.lean#L12) · [`gauss`](formal/Unified/FiniteExcitation.lean#L14) · [`finiteVectors`](formal/Unified/FiniteExcitation.lean#L51) |
+| 43.5 | 辐射背景上的共振解 · Resonant solutions on a radiation background | [`scale`](formal/Unified/Radiation.lean#L10) · [`last`](formal/Unified/Radiation.lean#L11) · [`ratio`](formal/Unified/Radiation.lean#L12) · [`pulse`](formal/Unified/Radiation.lean#L19) · [`Modes`](formal/Unified/Radiation.lean#L53) |
+| 43.5 | 平直辐射背景的约化 Friedmann 方程 · Reduced Friedmann equations for a flat radiation background | [`rho`](formal/Unified/RadiationBackground.lean#L11) · [`pressure`](formal/Unified/RadiationBackground.lean#L12) |
+| 43.6 | 膨胀时空中的读出和幺正实现障碍 · Readouts and an obstruction to unitary implementation in expansion | [`Resonant`](formal/Unified/ExpandingWeyl.lean#L14) · [`readout`](formal/Unified/ExpandingWeyl.lean#L30) |
+| 43.7 | 混合参照和正方差估计 · Mixture references and a variance bound | [`blend`](formal/Unified/MixedReference.lean#L15) |
+| 43.7 | 参照稀释与半比特上界 · Reference dilution and the half-bit bound | [`three_quarters`](formal/Unified/HalfBit.lean#L49) |
+| 43.8 | 横向无迹约束的显式右逆与维数 · Right inverse and nullity for transverse traceless constraints | [`Triple`](formal/Unified/TensorTrace.lean#L13) · [`Six`](formal/Unified/TensorTrace.lean#L14) · [`constraints`](formal/Unified/TensorTrace.lean#L16) · [`entry`](formal/Unified/TensorTrace.lean#L25) · [`solve`](formal/Unified/TensorTrace.lean#L28) |
+| 43.9 | 相干探针的反号读数 · Opposite readings of a coherent probe | [`position`](formal/Unified/GaussianSignal.lean#L13) |
+| 43.9 | 环面波矢、频率与共振射线 · Torus wave vectors, frequencies and a resonant ray | [`ModeIndex`](formal/Unified/TensorTorus.lean#L10) · [`freq`](formal/Unified/TensorTorus.lean#L12) · [`width`](formal/Unified/TensorTorus.lean#L15) · [`ray`](formal/Unified/TensorTorus.lean#L34) · [`Demonstrates`](formal/Unified/TensorTorus.lean#L50) |
+| 44.1 | 平方可和向量族上的对角提升 · Diagonal lifts on square-summable vector families | [`Pile`](formal/Unified/Amplification.lean#L13) · [`liftAux`](formal/Unified/Amplification.lean#L40) · [`liftOp`](formal/Unified/Amplification.lean#L51) |
+| 44.1 | 算符矩阵元和交换关系 · Operator entries and commutation | [`component`](formal/Unified/OperatorMatrices.lean#L11) · [`column`](formal/Unified/OperatorMatrices.lean#L20) · [`entry`](formal/Unified/OperatorMatrices.lean#L34) |
+| 44.1 | 正交投影与双交换子轨道逼近 · Orthogonal projection and bicommutant orbit approximation | [`orbitMap`](formal/Unified/JointOrbit.lean#L12) · [`cyclic`](formal/Unified/JointOrbit.lean#L19) |
+| 44.2 | 同一算符及其伴随的联合稠密性 · Joint density for an operator and its adjoint | [`mask`](formal/Unified/StrongStar.lean#L23) · [`choose`](formal/Unified/StrongStar.lean#L25) · [`tests`](formal/Unified/StrongStar.lean#L33) |
+| 44.3 | 合并两个检验向量族 · Combining two test families | [`together`](formal/Unified/PairedTest.lean#L11) · [`pickAux`](formal/Unified/PairedTest.lean#L17) · [`pick`](formal/Unified/PairedTest.lean#L22) · [`unpack`](formal/Unified/PairedTest.lean#L31) · [`paired`](formal/Unified/PairedTest.lean#L39) |
+| 44.3 | 双交换子与向量实现的代价恢复 · Bicommutant and recovery of vector-implemented costs | [`generated`](formal/Unified/NormalCosts.lean#L14) · [`Implements`](formal/Unified/NormalCosts.lean#L35) |
+| 44.4 | 单位向量和混合态的实现 · Implementations for unit vectors and mixtures | [`atom`](formal/Unified/NormalVectors.lean#L25) · [`mixture`](formal/Unified/NormalVectors.lean#L28) |
+| 44.4 | 复场代数与最小冯诺依曼代数 · Complex field algebra and the smallest von Neumann algebra | [`complexify`](formal/Unified/ClosedField.lean#L19) · [`complexSector`](formal/Unified/ClosedField.lean#L36) |
+| 44.5 | 辐射环面在闭代数上的守恒 · Conservation for the radiation torus on the closed algebra | [`ClosedResult`](formal/Unified/ClosedTorus.lean#L11) |
+| 44.7 | 定理 97 的两个解析界 · The two analytic bounds in Theorem 97 | [`SignalRange`](formal/Unified/PaperSignal.lean#L12) |
+| 45.4 | 迹反转配对和纯规范抵消 · Trace-reversed pairing and pure gauge cancellation | [`Testing`](formal/Unified/TracePair.lean#L13) · [`contraction`](formal/Unified/TracePair.lean#L22) · [`vect`](formal/Unified/TracePair.lean#L24) · [`plain`](formal/Unified/TracePair.lean#L27) · [`probe`](formal/Unified/TracePair.lean#L30) |
+| 45.4 | 紧支分部积分与物理源约束的充要性 · Integration by parts and equivalence of the physical constraint | [`TestTensor`](formal/Unified/TraceDivergence.lean#L12) |
+| 45.6 | 由解空间上的测试函数导出生成元关系 · Generator relations derived from tests on the solution space | [`MetricSolutions`](formal/Unified/SolutionGravity.lean#L14) · [`label`](formal/Unified/SolutionGravity.lean#L17) · [`presented`](formal/Unified/SolutionGravity.lean#L19) · [`decodeTest`](formal/Unified/SolutionGravity.lean#L22) · [`generator`](formal/Unified/SolutionGravity.lean#L26) |
 
 ## 分节导航 · By section
 
@@ -229,1250 +304,1712 @@ Both PDFs use the same pagination. Each theorem below links to its source line.
 <a id="sec-1"></a>
 ### 1　问题、已有工作与主要结果 · Problem, background and main results
 
-[中文，第 4 页](../paper.md#sec-1) · [English, p. 4](../paper.en.md#sec-1)
+[中文，第 5 页](../paper.md#sec-1) · [English, p. 5](../paper.en.md#sec-1)
 
-[`first_paper`](formal/Unified/Bridge.lean#L58) · [`prediction_case`](formal/Unified/Information.lean#L42) · [`compact_relative`](formal/Unified/RelativeEntropy.lean#L122) · [`conservation_from_overlap`](formal/Unified/MinimumOverlap.lean#L84) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T35`](formal/Unified/PaperSamples.lean#L21)
+[`first_paper`](formal/Unified/Bridge.lean#L58) · [`prediction_case`](formal/Unified/Information.lean#L42) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T71`](formal/Unified/PaperCosmos.lean#L49) · [`T96`](formal/Unified/PaperClosure.lean#L26)
 
 <a id="sec-2"></a>
 ### 2　二元预测实验 · The binary prediction experiment
 
-[中文，第 5 页](../paper.md#sec-2) · [English, p. 5](../paper.en.md#sec-2)
+[中文，第 6 页](../paper.md#sec-2) · [English, p. 6](../paper.en.md#sec-2)
 
 [`D1`](formal/Unified/Paper.lean#L28) · [`label_formulas`](formal/Unified/Quadratic.lean#L10) · [`standardized`](formal/Unified/Binary.lean#L14) · [`constant_risk`](formal/Unified/Quadratic.lean#L26) · [`risk_by_levels`](formal/Unified/Quadratic.lean#L47) · [`hermitian_pair_real`](formal/Unified/Quadratic.lean#L38) · [`pair_risk`](formal/Unified/Binary.lean#L53) · [`binary_gain`](formal/Unified/Binary.lean#L84) · [`pair_conservation`](formal/Unified/Binary.lean#L97)
 
 <a id="sec-2-1"></a>
 ### 2.1　最优读数与谱公式 · Optimal scores and the spectral formula
 
-[中文，第 6 页](../paper.md#sec-2-1) · [English, p. 6](../paper.en.md#sec-2-1)
+[中文，第 7 页](../paper.md#sec-2-1) · [English, p. 7](../paper.en.md#sec-2-1)
 
 [`T1`](formal/Unified/Paper.lean#L55) · [`diagonal_value`](formal/Unified/Twirl.lean#L21) · [`experiment_gap`](formal/Unified/Quadratic.lean#L80) · [`unique_value_optimum`](formal/Unified/Quadratic.lean#L131) · [`value_witness`](formal/Unified/Twirl.lean#L94) · [`half_atom`](formal/Unified/Bridge.lean#L38) · [`first_paper`](formal/Unified/Bridge.lean#L58) · [`gain_zero_iff`](formal/Unified/Correspondence.lean#L30)
 
 <a id="sec-3"></a>
 ### 3　从两个优化问题定义称与序 · Two optimizations for symmetry and order
 
-[中文，第 7 页](../paper.md#sec-3) · [English, p. 7](../paper.en.md#sec-3)
+[中文，第 8 页](../paper.md#sec-3) · [English, p. 8](../paper.en.md#sec-3)
 
 [`D2`](formal/Unified/Paper.lean#L38) · [`T2`](formal/Unified/Paper.lean#L81) · [`compact_average`](formal/Unified/Compact.lean#L47) · [`invariant`](formal/Unified/Haar.lean#L27) · [`same_value`](formal/Unified/Haar.lean#L54) · [`haar_optimum`](formal/Unified/Haar.lean#L68) · [`haar_minimax`](formal/Unified/Haar.lean#L82) · [`trial_parts`](formal/Unified/Operational.lean#L83)
 
 <a id="sec-3-1"></a>
 ### 3.1　总量不变时，两项如何交换 · Redistribution at fixed total information
 
-[中文，第 8 页](../paper.md#sec-3-1) · [English, p. 8](../paper.en.md#sec-3-1)
+[中文，第 9 页](../paper.md#sec-3-1) · [English, p. 9](../paper.en.md#sec-3-1)
 
 [`rotation_coordinates`](formal/Unified/Qubit.lean#L181) · [`average`](formal/Unified/Qubit.lean#L61) · [`rotation_gain`](formal/Unified/Qubit.lean#L196) · [`rotation_entropy`](formal/Unified/Qubit.lean#L215) · [`distinct_crossings`](formal/Unified/Qubit.lean#L167)
 
 <a id="sec-4"></a>
 ### 4　按先验测度统一两种定义 · One definition indexed by a prior measure
 
-[中文，第 9 页](../paper.md#sec-4) · [English, p. 9](../paper.en.md#sec-4)
+[中文，第 10 页](../paper.md#sec-4) · [English, p. 10](../paper.en.md#sec-4)
 
 [`D3`](formal/Unified/Paper.lean#L49) · [`T3`](formal/Unified/Paper.lean#L96) · [`point_information`](formal/Unified/Correspondence.lean#L22) · [`prediction_case`](formal/Unified/Information.lean#L42) · [`information_nonnegative`](formal/Unified/Information.lean#L49) · [`information_integrable`](formal/Unified/Information.lean#L79) · [`information_total`](formal/Unified/Information.lean#L95) · [`compact_relative`](formal/Unified/RelativeEntropy.lean#L122)
 
 <a id="sec-4-1"></a>
 ### 4.1　积分核与零本征值 · The integral kernel at the spectral boundary
 
-[中文，第 10 页](../paper.md#sec-4-1) · [English, p. 10](../paper.en.md#sec-4-1)
+[中文，第 11 页](../paper.md#sec-4-1) · [English, p. 11](../paper.en.md#sec-4-1)
 
 [`density_eq`](formal/Unified/Integral.lean#L87) · [`density_continuous`](formal/Unified/Endpoints.lean#L11) · [`density_at_zero`](formal/Unified/Endpoints.lean#L16) · [`density_at_one`](formal/Unified/Endpoints.lean#L33) · [`integrate_atom`](formal/Unified/Integral.lean#L55) · [`prior_integral`](formal/Unified/Law.lean#L21) · [`chi_square_identity`](formal/Unified/Endpoints.lean#L39)
 
 <a id="sec-4-2"></a>
 ### 4.2　群平均后的两项相对熵 · Relative entropies after group averaging
 
-[中文，第 11 页](../paper.md#sec-4-2) · [English, p. 11](../paper.en.md#sec-4-2)
+[中文，第 12 页](../paper.md#sec-4-2) · [English, p. 12](../paper.en.md#sec-4-2)
 
 [`matching`](formal/Unified/Haar.lean#L63) · [`averaging_identity`](formal/SymmetryOrderLaw/Twirl.lean#L33) · [`zero_block_sqrt`](formal/Unified/Support.lean#L82) · [`supported_of_moments`](formal/Unified/Support.lean#L97) · [`relative_uniform`](formal/Unified/RelativeEntropy.lean#L90) · [`relative_twirl`](formal/Unified/RelativeEntropy.lean#L59) · [`compact_relative`](formal/Unified/RelativeEntropy.lean#L122)
 
 <a id="sec-5"></a>
 ### 5　有限个先验判定完整谱 · A finite test for the full spectrum
 
-[中文，第 12 页](../paper.md#sec-5) · [English, p. 12](../paper.en.md#sec-5)
+[中文，第 13 页](../paper.md#sec-5) · [English, p. 13](../paper.en.md#sec-5)
 
 [`T4`](formal/Unified/Paper.lean#L116) · [`gain_resolvent`](formal/Unified/Reconstruction.lean#L13) · [`step_deriv`](formal/Unified/Rolle.lean#L58) · [`wr_zero_above`](formal/Unified/Rolle.lean#L72) · [`enough_shifts`](formal/Unified/Polynomial.lean#L94) · [`finite_test`](formal/Unified/Sampling.lean#L55) · [`universal_iff`](formal/Unified/Master.lean#L31)
 
 <a id="sec-5-1"></a>
 ### 5.1　三维算例与线性重构 · Reconstruction in dimension three
 
-[中文，第 13 页](../paper.md#sec-5-1) · [English, p. 13](../paper.en.md#sec-5-1)
+[中文，第 14 页](../paper.md#sec-5-1) · [English, p. 14](../paper.en.md#sec-5-1)
 
 [`polynomial_fits`](formal/Unified/Reconstruction.lean#L59) · [`unique_reconstruction`](formal/Unified/Reconstruction.lean#L70) · [`cubic_data`](formal/Unified/Reconstruction.lean#L127) · [`cubic_equation_iff`](formal/Unified/Reconstruction.lean#L109) · [`cubic_solution`](formal/Unified/Reconstruction.lean#L115) · [`cubic_recovery`](formal/Unified/Reconstruction.lean#L137)
 
 <a id="sec-6"></a>
 ### 6　有限次混合熵测量 · Finite entropy tests by mixing
 
-[中文，第 14 页](../paper.md#sec-6) · [English, p. 14](../paper.en.md#sec-6)
+[中文，第 15 页](../paper.md#sec-6) · [English, p. 15](../paper.en.md#sec-6)
 
 [`T5`](formal/Unified/Paper.lean#L133) · [`blend_spectrum`](formal/Unified/Mixture.lean#L20) · [`slope_entropy`](formal/Unified/Dilution.lean#L73) · [`curvature_entropy`](formal/Unified/Dilution.lean#L85) · [`gain_curvature`](formal/Unified/Dilution.lean#L97) · [`rolle_anchored`](formal/Unified/Dilution.lean#L12) · [`entropy_samples`](formal/Unified/EntropySamples.lean#L11) · [`dilution`](formal/Unified/Law.lean#L30) · [`mixed_tests`](formal/Unified/Mixture.lean#L72)
 
 <a id="sec-6-1"></a>
 ### 6.1　两种守恒何时可以互推 · When the two laws imply each other
 
-[中文，第 15 页](../paper.md#sec-6-1) · [English, p. 15](../paper.en.md#sec-6-1)
+[中文，第 16 页](../paper.md#sec-6-1) · [English, p. 16](../paper.en.md#sec-6-1)
 
 [`T6`](formal/Unified/Paper.lean#L147) · [`sampling_grid`](formal/Unified/Family.lean#L15) · [`white_prediction`](formal/Unified/Family.lean#L46) · [`white_entropy`](formal/Unified/Family.lean#L61) · [`white_path`](formal/Unified/Family.lean#L69) · [`convex_family_equivalence`](formal/Unified/Family.lean#L88) · [`family_total_iff`](formal/Unified/Correspondence.lean#L74)
 
 <a id="sec-7"></a>
 ### 7　从实际准备条件推出统一守恒 · Conservation from preparation hypotheses
 
-[中文，第 16 页](../paper.md#sec-7) · [English, p. 16](../paper.en.md#sec-7)
+[中文，第 17 页](../paper.md#sec-7) · [English, p. 17](../paper.en.md#sec-7)
 
 [`T7`](formal/Unified/Paper.lean#L159) · [`nonscalar_iff`](formal/Unified/MinimumOverlap.lean#L26) · [`bottom_le`](formal/Unified/MinimumOverlap.lean#L17) · [`minimum_iff`](formal/Unified/MinimumOverlap.lean#L49) · [`minimum_glb`](formal/Unified/MinimumOverlap.lean#L62) · [`law_from_full_rank`](formal/SymmetryOrderLaw/FullRank.lean#L69) · [`conservation_from_overlap`](formal/Unified/MinimumOverlap.lean#L84)
 
 <a id="sec-7-1"></a>
 ### 7.1　从混合一致性到最低谱投影 · From mixtures to the lowest spectral projection
 
-[中文，第 17 页](../paper.md#sec-7-1) · [English, p. 17](../paper.en.md#sec-7-1)
+[中文，第 18 页](../paper.md#sec-7-1) · [English, p. 18](../paper.en.md#sec-7-1)
 
 [`generator`](formal/SymmetryOrderLaw/Mixing.lean#L113) · [`flow`](formal/SymmetryOrderLaw/Histories.lean#L56) · [`full_rank_dense`](formal/SymmetryOrderLaw/FullRank.lean#L27) · [`closure_trials`](formal/SymmetryOrderLaw/Approximation.lean#L28) · [`beats_of_dense`](formal/SymmetryOrderLaw/Minimum.lean#L97) · [`minimum_layer`](formal/SymmetryOrderLaw/Minimum.lean#L77) · [`recover_face`](formal/SymmetryOrderLaw/Density.lean#L144)
 
 <a id="sec-7-2"></a>
 ### 7.2　逐层恢复与零漂移 · Recovering every layer and proving zero drift
 
-[中文，第 18 页](../paper.md#sec-7-2) · [English, p. 18](../paper.en.md#sec-7-2)
+[中文，第 19 页](../paper.md#sec-7-2) · [English, p. 19](../paper.en.md#sec-7-2)
 
 [`raised_ray`](formal/SymmetryOrderLaw/Lowest.lean#L41) · [`all_layers`](formal/SymmetryOrderLaw/Lowest.lean#L142) · [`pairs_from_minimum`](formal/SymmetryOrderLaw/Recovery.lean#L106) · [`branch_rate_zero`](formal/SymmetryOrderLaw/Branches.lean#L41) · [`block_power_rate`](formal/Unified/MinimumOverlap.lean#L76) · [`drift_iff_spectrum`](formal/SymmetryOrderLaw/Equivalence.lean#L91) · [`drift_iff_every_total`](formal/Unified/Correspondence.lean#L98)
 
 <a id="sec-8"></a>
 ### 8　尺度称序和的有限判据 · Finite tests for the scale family
 
-[中文，第 19 页](../paper.md#sec-8) · [English, p. 19](../paper.en.md#sec-8)
+[中文，第 20 页](../paper.md#sec-8) · [English, p. 20](../paper.en.md#sec-8)
 
 [`T8`](formal/Unified/Paper.lean#L179) · [`purity_zero_scale`](formal/Unified/Endpoints.lean#L51) · [`scale_resolvent`](formal/Unified/Scales.lean#L9) · [`enough_shifts`](formal/Unified/Polynomial.lean#L94) · [`scale_test`](formal/Unified/Scales.lean#L21) · [`scales_iff_priors`](formal/Unified/Scales.lean#L62)
 
 <a id="sec-8-1"></a>
 ### 8.1　从完整尺度曲线恢复熵亏损 · Recovering entropy from the scale curve
 
-[中文，第 20 页](../paper.md#sec-8-1) · [English, p. 20](../paper.en.md#sec-8-1)
+[中文，第 21 页](../paper.md#sec-8-1) · [English, p. 21](../paper.en.md#sec-8-1)
 
 [`T9`](formal/Unified/Paper.lean#L197) · [`uniform_scale`](formal/Unified/Endpoints.lean#L57) · [`logMoment_zero`](formal/Unified/ScaleIntegral.lean#L46) · [`scale_atom_integral`](formal/Unified/ScaleIntegral.lean#L55) · [`scale_entropy`](formal/Unified/ScaleIntegral.lean#L96) · [`scale_transform`](formal/Unified/ScaleIntegral.lean#L118) · [`scale_counterexample`](formal/Unified/ScaleSplit.lean#L89)
 
 <a id="sec-9"></a>
 ### 9　保单位通道下的单输入判据 · One input through a unital channel
 
-[中文，第 21 页](../paper.md#sec-9) · [English, p. 21](../paper.en.md#sec-9)
+[中文，第 22 页](../paper.md#sec-9) · [English, p. 22](../paper.en.md#sec-9)
 
 [`T10`](formal/Unified/Paper.lean#L208) · [`representation`](formal/SymmetryOrder/Quantum/Choi.lean#L63) · [`transition_doubly`](formal/SymmetryOrder/Core.lean#L656) · [`atom_hasDerivAt`](formal/Unified/OneInput.lean#L11) · [`remainder`](formal/Unified/Strict.lean#L20) · [`transfer_remainder`](formal/Unified/OneInput.lean#L26) · [`transition_equality`](formal/Unified/OneInput.lean#L50) · [`unital_spectrum`](formal/Unified/OneInput.lean#L86)
 
 <a id="sec-9-1"></a>
 ### 9.1　同一通道的三态判据 · Three inputs for a single channel
 
-[中文，第 22 页](../paper.md#sec-9-1) · [English, p. 22](../paper.en.md#sec-9-1)
+[中文，第 23 页](../paper.md#sec-9-1) · [English, p. 23](../paper.en.md#sec-9-1)
 
 [`T11`](formal/Unified/Paper.lean#L224) · [`entropy_white`](formal/Unified/Channels.lean#L82) · [`entropy_criterion`](formal/Unified/Probes.lean#L30) · [`criterion`](formal/SymmetryOrder/Prediction/ThreeStates.lean#L28) · [`three_iff`](formal/SymmetryOrder/Quantum/Exact.lean#L109) · [`three_tests`](formal/Unified/Master.lean#L86)
 
 <a id="sec-10"></a>
 ### 10　三维中的两个精确反例 · Two exact counterexamples in dimension three
 
-[中文，第 23 页](../paper.md#sec-10) · [English, p. 23](../paper.en.md#sec-10)
+[中文，第 24 页](../paper.md#sec-10) · [English, p. 24](../paper.en.md#sec-10)
 
 [`integer_checks`](formal/Unified/ExactExamples.lean#L26) · [`common_third`](formal/Unified/ExactExamples.lean#L11) · [`same_bits_different_gain`](formal/Unified/Examples.lean#L23) · [`same_gain_different_bits`](formal/Unified/Examples.lean#L48) · [`matrix_separations`](formal/Unified/ExactExamples.lean#L40)
 
 <a id="sec-11"></a>
 ### 11　去掉制备假设后，什么仍然成立 · What survives without preparation assumptions?
 
-[中文，第 24 页](../paper.md#sec-11) · [English, p. 24](../paper.en.md#sec-11)
+[中文，第 25 页](../paper.md#sec-11) · [English, p. 25](../paper.en.md#sec-11)
 
 [`T12`](formal/Unified/PaperExtension.lean#L24) · [`dimension_iff`](formal/Unified/Threshold.lean#L134) · [`small_family`](formal/Unified/Threshold.lean#L38) · [`all_measures`](formal/Unified/Comparison.lean#L113) · [`separate_failures`](formal/Unified/Threshold.lean#L108)
 
 <a id="sec-11-1"></a>
 ### 11.1　把守恒写成有限个谱差的平衡 · Conservation as a finite balance of spectral gaps
 
-[中文，第 25 页](../paper.md#sec-11-1) · [English, p. 25](../paper.en.md#sec-11-1)
+[中文，第 26 页](../paper.md#sec-11-1) · [English, p. 26](../paper.en.md#sec-11-1)
 
 [`D4`](formal/Unified/PaperExtension.lean#L28) · [`exists_grid`](formal/Unified/Interpolation.lean#L22) · [`gain_secant`](formal/Unified/Balance.lean#L20) · [`gain_bend`](formal/Unified/Balance.lean#L31) · [`log_bend`](formal/Unified/Balance.lean#L13) · [`interpolation`](formal/Unified/Interpolation.lean#L78)
 
 <a id="sec-11-2"></a>
 ### 11.2　精确分解与谱的可比较性 · Exact decomposition and comparable spectra
 
-[中文，第 26 页](../paper.md#sec-11-2) · [English, p. 26](../paper.en.md#sec-11-2)
+[中文，第 27 页](../paper.md#sec-11-2) · [English, p. 27](../paper.en.md#sec-11-2)
 
 [`T13`](formal/Unified/PaperExtension.lean#L33) · [`deltas`](formal/Unified/Balance.lean#L77) · [`cancel_iff`](formal/Unified/Balance.lean#L50) · [`balances`](formal/Unified/Balance.lean#L88) · [`all_cuts`](formal/Unified/Balance.lean#L96) · [`ordered_test`](formal/Unified/Balance.lean#L114) · [`finite_order`](formal/Unified/FiniteOrder.lean#L30) · [`convex_order`](formal/Unified/FiniteOrder.lean#L34)
 
 <a id="sec-11-3"></a>
 ### 11.3　三种量词下的最弱条件 · Weakest conditions for three quantifiers
 
-[中文，第 27 页](../paper.md#sec-11-3) · [English, p. 27](../paper.en.md#sec-11-3)
+[中文，第 28 页](../paper.md#sec-11-3) · [English, p. 28](../paper.en.md#sec-11-3)
 
 [`T14`](formal/Unified/PaperExtension.lean#L40) · [`family_both`](formal/Unified/Sharp.lean#L49) · [`every_subfamily`](formal/Unified/Sharp.lean#L63) · [`allowed_iff`](formal/Unified/Sharp.lean#L77) · [`jump_read`](formal/Unified/Sharp.lean#L123) · [`largest`](formal/Unified/Sharp.lean#L134)
 
 <a id="sec-11-4"></a>
 ### 11.4　跨历史的有限次比较 · Finite comparisons across histories
 
-[中文，第 28 页](../paper.md#sec-11-4) · [English, p. 28](../paper.en.md#sec-11-4)
+[中文，第 29 页](../paper.md#sec-11-4) · [English, p. 29](../paper.en.md#sec-11-4)
 
 [`D5`](formal/Unified/PaperExtension.lean#L48) · [`T15`](formal/Unified/PaperExtension.lean#L54) · [`linked_value`](formal/Unified/Connections.lean#L18) · [`connected_tests`](formal/Unified/Connections.lean#L39) · [`mixed_tests`](formal/Unified/Mixture.lean#L72)
 
 <a id="sec-11-5"></a>
 ### 11.5　一次收缩何时足够 · When one contraction rule suffices
 
-[中文，第 29 页](../paper.md#sec-11-5) · [English, p. 29](../paper.en.md#sec-11-5)
+[中文，第 30 页](../paper.md#sec-11-5) · [English, p. 30](../paper.en.md#sec-11-5)
 
 [`scaled_cut`](formal/Unified/Connections.lean#L79) · [`dominates_reflect`](formal/Unified/Connections.lean#L88) · [`descending`](formal/Unified/Adaptive.lean#L26) · [`adaptive_complete`](formal/Unified/Adaptive.lean#L61) · [`one_step_iff`](formal/Unified/Adaptive.lean#L82) · [`original_implies`](formal/Unified/Adaptive.lean#L92) · [`stationary_iff`](formal/Unified/Adaptive.lean#L102)
 
 <a id="sec-11-6"></a>
 ### 11.6　只在两个时刻逼近 · Approximation at two times
 
-[中文，第 30 页](../paper.md#sec-11-6) · [English, p. 30](../paper.en.md#sec-11-6)
+[中文，第 31 页](../paper.md#sec-11-6) · [English, p. 31](../paper.en.md#sec-11-6)
 
 [`D6`](formal/Unified/PaperExtension.lean#L65) · [`T16`](formal/Unified/PaperExtension.lean#L69) · [`pair_equal`](formal/Unified/NearWhite.lean#L38) · [`simultaneous`](formal/Unified/NearWhite.lean#L47) · [`local_suffices`](formal/Unified/Approximate.lean#L39) · [`approximate`](formal/Unified/Approximate.lean#L50)
 
 <a id="sec-11-7"></a>
 ### 11.7　连续性与严格削弱的实例 · Continuity and a strict weakening
 
-[中文，第 31 页](../paper.md#sec-11-7) · [English, p. 31](../paper.en.md#sec-11-7)
+[中文，第 32 页](../paper.md#sec-11-7) · [English, p. 32](../paper.en.md#sec-11-7)
 
 [`continuous_reading`](formal/Unified/Continuity.lean#L37) · [`level_continuous`](formal/Unified/Continuity.lean#L60) · [`dense`](formal/Unified/Rays.lean#L22) · [`no_step`](formal/Unified/Rays.lean#L72) · [`not_convex`](formal/Unified/DenseFamily.lean#L14) · [`two_time`](formal/Unified/DenseFamily.lean#L68) · [`strict_example`](formal/Unified/StrictExample.lean#L30) · [`rotation_unitary`](formal/Unified/Rotation.lean#L18) · [`changes`](formal/Unified/Rotation.lean#L65) · [`rotation_gain`](formal/Unified/Rotation.lean#L54)
 
 <a id="sec-11-8"></a>
 ### 11.8　只保留一个原假设为何不够 · Why neither original hypothesis suffices alone
 
-[中文，第 32 页](../paper.md#sec-11-8) · [English, p. 32](../paper.en.md#sec-11-8)
+[中文，第 33 页](../paper.md#sec-11-8) · [English, p. 33](../paper.en.md#sec-11-8)
 
 [`T17`](formal/Unified/PaperExtension.lean#L78) · [`nonsingular`](formal/Unified/LocalChart.lean#L22) · [`log_ratios`](formal/Unified/LocalChart.lean#L54) · [`derivative`](formal/Unified/LocalChart.lean#L67) · [`independent`](formal/Unified/LocalChart.lean#L115) · [`trace_bound`](formal/Unified/AnalyticPaths.lean#L15)
 
 <a id="sec-11-9"></a>
 ### 11.9　升维与两类反例族 · Lifting the paths to every higher dimension
 
-[中文，第 33 页](../paper.md#sec-11-9) · [English, p. 33](../paper.en.md#sec-11-9)
+[中文，第 34 页](../paper.md#sec-11-9) · [English, p. 34](../paper.en.md#sec-11-9)
 
 [`pad_density`](formal/Unified/Padding.lean#L58) · [`pad_read`](formal/Unified/Padding.lean#L72) · [`analytic_paths`](formal/Unified/AnalyticPaths.lean#L36) · [`analytic_counter`](formal/Unified/Threshold.lean#L53) · [`insert_constant`](formal/Unified/Threshold.lean#L84) · [`separate_failures`](formal/Unified/Threshold.lean#L108)
 
 <a id="sec-11-10"></a>
 ### 11.10　常系数线性轨道上的不对称性 · Asymmetry on an autonomous linear orbit
 
-[中文，第 34 页](../paper.md#sec-11-10) · [English, p. 34](../paper.en.md#sec-11-10)
+[中文，第 35 页](../paper.md#sec-11-10) · [English, p. 35](../paper.en.md#sec-11-10)
 
 [`T18`](formal/Unified/PaperExtension.lean#L86) · [`shifted`](formal/Unified/Orbit.lean#L28) · [`state`](formal/Unified/Orbit.lean#L55) · [`resolvent`](formal/Unified/Orbit.lean#L74) · [`autonomous`](formal/Unified/Autonomous.lean#L52) · [`exact_failure`](formal/Unified/Autonomous.lean#L66) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T35`](formal/Unified/PaperSamples.lean#L21) · [`T39`](formal/Unified/PaperWindow.lean#L16)
 
 <a id="sec-11-11"></a>
 ### 11.11　两个失衡见证的逐项核算 · Checking two failures knot by knot
 
-[中文，第 35 页](../paper.md#sec-11-11) · [English, p. 35](../paper.en.md#sec-11-11)
+[中文，第 36 页](../paper.md#sec-11-11) · [English, p. 36](../paper.en.md#sec-11-11)
 
 [`common_third`](formal/Unified/ExactExamples.lean#L11) · [`same_gain_different_bits`](formal/Unified/Examples.lean#L48) · [`gain_secant`](formal/Unified/Balance.lean#L20) · [`T13`](formal/Unified/PaperExtension.lean#L33) · [`T14`](formal/Unified/PaperExtension.lean#L40) · [`plotted_cuts`](formal/Unified/FiniteOrder.lean#L45) · [`plotted_weights`](formal/Unified/FiniteOrder.lean#L55)
 
 <a id="sec-12"></a>
 ### 12　混合比例最少需要几个 · How many fractions are necessary?
 
-[中文，第 36 页](../paper.md#sec-12) · [English, p. 36](../paper.en.md#sec-12)
+[中文，第 37 页](../paper.md#sec-12) · [English, p. 37](../paper.en.md#sec-12)
 
 [`D7`](formal/Unified/PaperExtension.lean#L93) · [`T19`](formal/Unified/PaperExtension.lean#L97) · [`sample_iff`](formal/Unified/Labels.lean#L73) · [`log_sample`](formal/Unified/Labels.lean#L53) · [`gain_shift`](formal/Unified/Sampling.lean#L34) · [`selective_matrix`](formal/Unified/Realize.lean#L75)
 
 <a id="sec-12-1"></a>
 ### 12.1　导数的独立性 · Independence of the derivatives
 
-[中文，第 37 页](../paper.md#sec-12-1) · [English, p. 37](../paper.en.md#sec-12-1)
+[中文，第 38 页](../paper.md#sec-12-1) · [English, p. 38](../paper.en.md#sec-12-1)
 
 [`extend_list`](formal/Unified/Selective.lean#L12) · [`first_exists`](formal/Unified/Encode.lean#L15) · [`make_plan`](formal/Unified/Encode.lean#L40) · [`curvature`](formal/Unified/Sensors.lean#L86) · [`inverse_powers`](formal/Unified/Poles.lean#L11) · [`separating`](formal/Unified/Sensors.lean#L104) · [`replace_row`](formal/Unified/Evaluation.lean#L31) · [`small_nodes`](formal/Unified/Evaluation.lean#L71)
 
 <a id="sec-12-2"></a>
 ### 12.2　迹为一的约束 · Enforcing the trace constraint
 
-[中文，第 38 页](../paper.md#sec-12-2) · [English, p. 38](../paper.en.md#sec-12-2)
+[中文，第 39 页](../paper.md#sec-12-2) · [English, p. 39](../paper.en.md#sec-12-2)
 
 [`log_obstruction`](formal/Unified/LogEdge.lean#L10) · [`log_continuation`](formal/Unified/Normalize.lean#L43) · [`probability_nodes`](formal/Unified/Normalize.lean#L66) · [`clearing_analytic`](formal/Unified/Sensors.lean#L141) · [`boundary_analytic`](formal/Unified/Sensors.lean#L148) · [`singular_split`](formal/Unified/Sensors.lean#L164) · [`nonsingular_nodes`](formal/Unified/Sensors.lean#L178)
 
 <a id="sec-12-3"></a>
 ### 12.3　让一个读数独立变化 · Changing a single reading
 
-[中文，第 39 页](../paper.md#sec-12-3) · [English, p. 39](../paper.en.md#sec-12-3)
+[中文，第 40 页](../paper.md#sec-12-3) · [English, p. 40](../paper.en.md#sec-12-3)
 
 [`record_derivative`](formal/Unified/Control.lean#L28) · [`local_control`](formal/Unified/Control.lean#L48) · [`prescribe`](formal/Unified/Control.lean#L74) · [`selective`](formal/Unified/Selective.lean#L33) · [`diag_regular`](formal/Unified/Realize.lean#L58) · [`fixed_iff`](formal/Unified/Realize.lean#L67) · [`selective_matrix`](formal/Unified/Realize.lean#L75)
 
 <a id="sec-12-4"></a>
 ### 12.4　两个方向共用的精确下界 · A sharp bound for both directions
 
-[中文，第 40 页](../paper.md#sec-12-4) · [English, p. 40](../paper.en.md#sec-12-4)
+[中文，第 41 页](../paper.md#sec-12-4) · [English, p. 41](../paper.en.md#sec-12-4)
 
 [`T20`](formal/Unified/PaperExtension.lean#L105) · [`batch_iff`](formal/Unified/Cost.lean#L15) · [`enough`](formal/Unified/Cost.lean#L46) · [`few_nonempty`](formal/Unified/LowerBound.lean#L18) · [`few_settings`](formal/Unified/LowerBound.lean#L47) · [`fixed_cost`](formal/Unified/Cost.lean#L65)
 
 <a id="sec-12-5"></a>
 ### 12.5　固定历史族后的例外集合 · Exceptional fractions for a fixed family
 
-[中文，第 41 页](../paper.md#sec-12-5) · [English, p. 41](../paper.en.md#sec-12-5)
+[中文，第 42 页](../paper.md#sec-12-5) · [English, p. 42](../paper.en.md#sec-12-5)
 
 [`T21`](formal/Unified/PaperExtension.lean#L110) · [`exceptional`](formal/Unified/Exceptions.lean#L16) · [`prescribed_exceptions`](formal/Unified/Exceptions.lean#L31) · [`almost_every`](formal/Unified/Exceptions.lean#L57) · [`countable_tests`](formal/Unified/Exceptions.lean#L77)
 
 <a id="sec-13"></a>
 ### 13　多项式线段上的熵等号条件 · Entropy equality on a polynomial segment
 
-[中文，第 42 页](../paper.md#sec-13) · [English, p. 42](../paper.en.md#sec-13)
+[中文，第 43 页](../paper.md#sec-13) · [English, p. 43](../paper.en.md#sec-13)
 
 [`T22`](formal/Unified/PaperExtension.lean#L120) · [`entropy_product`](formal/Unified/Profile.lean#L41) · [`log_gap`](formal/Unified/LogGap.lean#L10) · [`quotient_rigidity`](formal/Unified/LogGap.lean#L37) · [`product_unique`](formal/Unified/Profile.lean#L30) · [`strict_polynomial`](formal/Unified/StrictPolynomial.lean#L12)
 
 <a id="sec-13-1"></a>
 ### 13.1　混合读数最多留下两种谱 · At most two spectra for mixed readings
 
-[中文，第 43 页](../paper.md#sec-13-1) · [English, p. 43](../paper.en.md#sec-13-1)
+[中文，第 44 页](../paper.md#sec-13-1) · [English, p. 44](../paper.en.md#sec-13-1)
 
 [`T23`](formal/Unified/PaperExtension.lean#L127) · [`barycenter`](formal/Unified/Between.lean#L10) · [`observed_increases`](formal/Unified/Between.lean#L23) · [`polynomial_between`](formal/Unified/Between.lean#L34) · [`no_middle`](formal/Unified/Between.lean#L70) · [`at_most_two`](formal/Unified/TwoSpectra.lean#L46)
 
 <a id="sec-13-2"></a>
 ### 13.2　一项熵与多项预测的最优配比 · One entropy setting and several gain settings
 
-[中文，第 44 页](../paper.md#sec-13-2) · [English, p. 44](../paper.en.md#sec-13-2)
+[中文，第 45 页](../paper.md#sec-13-2) · [English, p. 45](../paper.en.md#sec-13-2)
 
 [`matrix_data`](formal/Unified/HybridLaw.lean#L15) · [`connected`](formal/Unified/TwoSpectra.lean#L77) · [`hybrid_suffices`](formal/Unified/HybridLaw.lean#L41) · [`hybrid_lower`](formal/Unified/HybridCost.lean#L13) · [`hybrid_cost`](formal/Unified/HybridCost.lean#L48)
 
 <a id="sec-13-3"></a>
 ### 13.3　两种原始读数同时守恒 · Joint conservation of the original readings
 
-[中文，第 45 页](../paper.md#sec-13-3) · [English, p. 45](../paper.en.md#sec-13-3)
+[中文，第 46 页](../paper.md#sec-13-3) · [English, p. 46](../paper.en.md#sec-13-3)
 
 [`T24`](formal/Unified/PaperExtension.lean#L134) · [`three_continuous`](formal/Unified/HybridLaw.lean#L51) · [`both_without_iso`](formal/Unified/Both.lean#L12) · [`three_jump`](formal/Unified/Joint.lean#L37) · [`joint_threshold`](formal/Unified/Joint.lean#L53)
 
 <a id="sec-13-4"></a>
 ### 13.4　三维等值曲线的两次取值 · Two points on a three-dimensional level curve
 
-[中文，第 46 页](../paper.md#sec-13-4) · [English, p. 46](../paper.en.md#sec-13-4)
+[中文，第 47 页](../paper.md#sec-13-4) · [English, p. 47](../paper.en.md#sec-13-4)
 
 [`bounds`](formal/Unified/Arc.lean#L17) · [`least`](formal/Unified/Arc.lean#L29) · [`inverse_sum`](formal/Unified/Arc.lean#L48) · [`constant_gain`](formal/Unified/Arc.lean#L59) · [`log_small`](formal/Unified/Dip.lean#L15) · [`falls`](formal/Unified/Dip.lean#L28) · [`two_hits`](formal/Unified/Dip.lean#L59)
 
 <a id="sec-13-5"></a>
 ### 13.5　从曲线辨认三个门槛 · Reading the three thresholds
 
-[中文，第 47 页](../paper.md#sec-13-5) · [English, p. 47](../paper.en.md#sec-13-5)
+[中文，第 48 页](../paper.md#sec-13-5) · [English, p. 48](../paper.en.md#sec-13-5)
 
 [`entropy_continuous`](formal/Unified/Dip.lean#L51) · [`two_hits`](formal/Unified/Dip.lean#L59) · [`distinct`](formal/Unified/Joint.lean#L16) · [`T12`](formal/Unified/PaperExtension.lean#L24) · [`T20`](formal/Unified/PaperExtension.lean#L105) · [`T24`](formal/Unified/PaperExtension.lean#L134)
 
 <a id="sec-13-6"></a>
 ### 13.6　两类读数任意搭配的总数下界 · Minimum total size across all allocations
 
-[中文，第 48 页](../paper.md#sec-13-6) · [English, p. 48](../paper.en.md#sec-13-6)
+[中文，第 49 页](../paper.md#sec-13-6) · [English, p. 49](../paper.en.md#sec-13-6)
 
 [`T25`](formal/Unified/PaperExtension.lean#L139) · [`omitted_label`](formal/Unified/AnyList.lean#L13) · [`short_list`](formal/Unified/AnyList.lean#L42) · [`optimal_list`](formal/Unified/AnyList.lean#L55)
 
 <a id="sec-13-7"></a>
 ### 13.7　连续历史的最弱端点条件 · The weakest pair condition for continuous paths
 
-[中文，第 49 页](../paper.md#sec-13-7) · [English, p. 49](../paper.en.md#sec-13-7)
+[中文，第 50 页](../paper.md#sec-13-7) · [English, p. 50](../paper.en.md#sec-13-7)
 
 [`T26`](formal/Unified/PaperExtension.lean#L143) · [`curves_iff`](formal/Unified/Components.lean#L23) · [`components_iff`](formal/Unified/Components.lean#L55)
 
 <a id="sec-13-8"></a>
 ### 13.8　连续情形为何没有最大允许关系 · Why there need not be a largest relation
 
-[中文，第 50 页](../paper.md#sec-13-8) · [English, p. 50](../paper.en.md#sec-13-8)
+[中文，第 51 页](../paper.md#sec-13-8) · [English, p. 51](../paper.en.md#sec-13-8)
 
 [`T27`](formal/Unified/PaperExtension.lean#L146) · [`edge_pair`](formal/Unified/Greatest.lean#L16) · [`edge_three`](formal/Unified/Greatest.lean#L24) · [`edge_protects`](formal/Unified/Greatest.lean#L29) · [`greatest_full`](formal/Unified/Greatest.lean#L51) · [`greatest_iff`](formal/Unified/Greatest.lean#L57)
 
 <a id="sec-14"></a>
 ### 14　一条完整轨道上的熵刚性 · Entropy rigidity on one complete orbit
 
-[中文，第 51 页](../paper.md#sec-14) · [English, p. 51](../paper.en.md#sec-14)
+[中文，第 52 页](../paper.md#sec-14) · [English, p. 52](../paper.en.md#sec-14)
 
 [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T28_source`](formal/Unified/PaperOrbit.lean#L111) · [`T28_compact`](formal/Unified/PaperOrbit.lean#L127) · [`full_trace_iff`](formal/Unified/PaperOrbit.lean#L104) · [`monodromy_rigidity`](formal/Unified/LoopOrbit.lean#L18) · [`loop_rigidity`](formal/Unified/LoopOrbit.lean#L23) · [`equivalence`](formal/Unified/EntropyOrbit.lean#L38)
 
 <a id="sec-14-1"></a>
 ### 14.1　守恒的方向与适用范围 · Implications for families of orbits
 
-[中文，第 52 页](../paper.md#sec-14-1) · [English, p. 52](../paper.en.md#sec-14-1)
+[中文，第 53 页](../paper.md#sec-14-1) · [English, p. 53](../paper.en.md#sec-14-1)
 
 [`T29`](formal/Unified/PaperOrbit.lean#L34) · [`family`](formal/Unified/EntropyOrbit.lean#L48) · [`prediction`](formal/Unified/EntropyOrbit.lean#L59) · [`T17`](formal/Unified/PaperExtension.lean#L78) · [`T18`](formal/Unified/PaperExtension.lean#L86)
 
 <a id="sec-14-2"></a>
 ### 14.2　对标量观测求导 · Differentiating scalar observations
 
-[中文，第 53 页](../paper.md#sec-14-2) · [English, p. 53](../paper.en.md#sec-14-2)
+[中文，第 54 页](../paper.md#sec-14-2) · [English, p. 54](../paper.en.md#sec-14-2)
 
 [`time_operator`](formal/Unified/OrbitObservations.lean#L37) · [`bounded`](formal/Unified/OrbitObservations.lean#L52) · [`orbit_analytic`](formal/Unified/OrbitObservations.lean#L61) · [`reflection`](formal/Unified/BoundedChain.lean#L35) · [`no_chain`](formal/Unified/BoundedModes.lean#L16)
 
 <a id="sec-14-3"></a>
 ### 14.3　频率与相位闭包 · Frequencies and the phase closure
 
-[中文，第 54 页](../paper.md#sec-14-3) · [English, p. 54](../paper.en.md#sec-14-3)
+[中文，第 55 页](../paper.md#sec-14-3) · [English, p. 55](../paper.en.md#sec-14-3)
 
 [`finite_modes`](formal/Unified/BoundedModes.lean#L43) · [`solution`](formal/Unified/Oscillations.lean#L15) · [`pure_frequency`](formal/Unified/Oscillations.lean#L27) · [`expansion`](formal/Unified/MatrixPhases.lean#L29) · [`joint_compact`](formal/Unified/PhaseClosure.lean#L44) · [`extend_level`](formal/Unified/MatrixPhases.lean#L64)
 
 <a id="sec-14-4"></a>
 ### 14.4　允许的整数方向 · Admissible integer directions
 
-[中文，第 55 页](../paper.md#sec-14-4) · [English, p. 55](../paper.en.md#sec-14-4)
+[中文，第 56 页](../paper.md#sec-14-4) · [English, p. 56](../paper.en.md#sec-14-4)
 
 [`decompose`](formal/Unified/IntegralCoordinates.lean#L22) · [`product_form`](formal/Unified/PhaseReduction.lean#L33) · [`joint_mul`](formal/Unified/PhaseClosure.lean#L50) · [`translated`](formal/Unified/Resonance.lean#L51) · [`wave_primitive`](formal/Unified/Waves.lean#L56)
 
 <a id="sec-14-5"></a>
 ### 14.5　为何整条圆周都在闭包中 · Why each whole circle lies in the closure
 
-[中文，第 56 页](../paper.md#sec-14-5) · [English, p. 56](../paper.en.md#sec-14-5)
+[中文，第 57 页](../paper.md#sec-14-5) · [English, p. 57](../paper.en.md#sec-14-5)
 
 [`cover`](formal/Unified/PhasePeak.lean#L52) · [`peak_mem`](formal/Unified/PeakCombination.lean#L35) · [`translate_nonpos`](formal/Unified/FiniteTranslates.lean#L14) · [`impossible`](formal/Unified/FiniteTranslates.lean#L28) · [`reaches`](formal/Unified/PhaseReduction.lean#L15)
 
 <a id="sec-14-6"></a>
 ### 14.6　只需证明一个圆周命题 · Reduction to a single circle
 
-[中文，第 57 页](../paper.md#sec-14-6) · [English, p. 57](../paper.en.md#sec-14-6)
+[中文，第 58 页](../paper.md#sec-14-6) · [English, p. 58](../paper.en.md#sec-14-6)
 
 [`transfer`](formal/Unified/PhaseReduction.lean#L46) · [`arc_field`](formal/Unified/LaurentCircle.lean#L30) · [`circle_of`](formal/Unified/LaurentCircle.lean#L55) · [`phase_moments`](formal/Unified/EntropyCircles.lean#L31) · [`from_criterion`](formal/Unified/EntropyCircles.lean#L43)
 
 <a id="sec-14-7"></a>
 ### 14.7　在同一重数类型上取聚点 · Accumulation with fixed multiplicities
 
-[中文，第 58 页](../paper.md#sec-14-7) · [English, p. 58](../paper.en.md#sec-14-7)
+[中文，第 59 页](../paper.md#sec-14-7) · [English, p. 59](../paper.en.md#sec-14-7)
 
 [`moments`](formal/Unified/TimeContinuation.lean#L17) · [`graph`](formal/Unified/RecurringPattern.lean#L15) · [`recurring`](formal/Unified/RecurringPattern.lean#L50) · [`same_zero`](formal/Unified/RecurringPattern.lean#L65) · [`polynomials`](formal/Unified/SpectralCoordinates.lean#L49)
 
 <a id="sec-14-8"></a>
 ### 14.8　重根处的解析坐标 · Analytic coordinates at a repeated root
 
-[中文，第 59 页](../paper.md#sec-14-8) · [English, p. 59](../paper.en.md#sec-14-8)
+[中文，第 60 页](../paper.md#sec-14-8) · [English, p. 60](../paper.en.md#sec-14-8)
 
 [`polynomials`](formal/Unified/SpectralCoordinates.lean#L49) · [`identity_jacobian`](formal/Unified/SpectralCoordinates.lean#L85) · [`chart_inverse`](formal/Unified/LocalBranches.lean#L29) · [`select`](formal/Unified/LocalBranches.lean#L38)
 
 <a id="sec-14-9"></a>
 ### 14.9　从局部正根回到全部谱 · From local positive roots to the entire spectrum
 
-[中文，第 60 页](../paper.md#sec-14-9) · [English, p. 60](../paper.en.md#sec-14-9)
+[中文，第 61 页](../paper.md#sec-14-9) · [English, p. 61](../paper.en.md#sec-14-9)
 
 [`continues`](formal/Unified/DeterminantGerm.lean#L40) · [`algebraic`](formal/Unified/DeterminantGerm.lean#L63) · [`via_positive`](formal/Unified/ZeroBranches.lean#L46) · [`via_criterion`](formal/Unified/TimeContinuation.lean#L38) · [`continue_spectrum`](formal/Unified/TimeContinuation.lean#L23)
 
 <a id="sec-15"></a>
 ### 15　代数根与对数的解析延拓 · Continuing algebraic roots and logarithms
 
-[中文，第 61 页](../paper.md#sec-15) · [English, p. 61](../paper.en.md#sec-15)
+[中文，第 62 页](../paper.md#sec-15) · [English, p. 62](../paper.en.md#sec-15)
 
 [`angle_trans`](formal/Unified/CircleElement.lean#L30) · [`parameter_model`](formal/Unified/BranchModel.lean#L14) · [`model`](formal/Unified/ClearBranches.lean#L51) · [`bezout`](formal/Unified/ClearBranches.lean#L27) · [`local_equation`](formal/Unified/BranchModel.lean#L72)
 
 <a id="sec-15-1"></a>
 ### 15.1　正则基点与局部对数 · Regular points and local logarithms
 
-[中文，第 62 页](../paper.md#sec-15-1) · [English, p. 62](../paper.en.md#sec-15-1)
+[中文，第 63 页](../paper.md#sec-15-1) · [English, p. 63](../paper.en.md#sec-15-1)
 
 [`regular_cofinite`](formal/Unified/RegularFiber.lean#L19) · [`simple`](formal/Unified/RegularFiber.lean#L49) · [`invertible`](formal/Unified/HolomorphicRoot.lean#L38) · [`log_chart`](formal/Unified/HolomorphicRoot.lean#L64) · [`angle_avoid`](formal/Unified/CircleElement.lean#L24)
 
 <a id="sec-15-2"></a>
 ### 15.2　统一邻域与任意路径的提升 · Uniform charts and lifts of continuous paths
 
-[中文，第 63 页](../paper.md#sec-15-2) · [English, p. 63](../paper.en.md#sec-15-2)
+[中文，第 64 页](../paper.md#sec-15-2) · [English, p. 64](../paper.en.md#sec-15-2)
 
 [`T30`](formal/Unified/PaperOrbit.lean#L42) · [`neighborhood`](formal/Unified/RootNeighborhood.lean#L50) · [`disk`](formal/Unified/RegularDisks.lean#L32) · [`path_lift`](formal/Unified/PathLifting.lean#L56) · [`unique`](formal/Unified/UniquePathLift.lean#L21) · [`germs`](formal/Unified/UniquePathLift.lean#L37)
 
 <a id="sec-15-3"></a>
 ### 15.3　延拓链与带标号的返回 · Continuation chains and labelled returns
 
-[中文，第 64 页](../paper.md#sec-15-3) · [English, p. 64](../paper.en.md#sec-15-3)
+[中文，第 65 页](../paper.md#sec-15-3) · [English, p. 65](../paper.en.md#sec-15-3)
 
 [`shift`](formal/Unified/ContinuationChain.lean#L42) · [`along`](formal/Unified/ReachableTuples.lean#L15) · [`chain_iff_joined`](formal/Unified/PathMonodromy.lean#L52) · [`returns_iff`](formal/Unified/PathMonodromy.lean#L56)
 
 <a id="sec-15-4"></a>
 ### 15.4　把实熵等式变成全纯恒等式 · From real entropy to a holomorphic identity
 
-[中文，第 65 页](../paper.md#sec-15-4) · [English, p. 65](../paper.en.md#sec-15-4)
+[中文，第 66 页](../paper.md#sec-15-4) · [English, p. 66](../paper.en.md#sec-15-4)
 
 [`enter`](formal/Unified/RealSheet.lean#L14) · [`angle_separate`](formal/Unified/CircleElement.lean#L15) · [`extend`](formal/Unified/RegularStart.lean#L58) · [`positive_arc`](formal/Unified/CircleProducts.lean#L16) · [`entropic`](formal/Unified/EntropyPeriod.lean#L44)
 
 <a id="sec-15-5"></a>
 ### 15.5　返回周期给出的约束 · Constraints from return periods
 
-[中文，第 66 页](../paper.md#sec-15-5) · [English, p. 66](../paper.en.md#sec-15-5)
+[中文，第 67 页](../paper.md#sec-15-5) · [English, p. 67](../paper.en.md#sec-15-5)
 
 [`T31`](formal/Unified/PaperOrbit.lean#L51) · [`period_relation`](formal/Unified/EntropyPeriod.lean#L56) · [`agree_height`](formal/Unified/ContinuationChain.lean#L65) · [`on_chain`](formal/Unified/ClosedProducts.lean#L42) · [`simultaneous_relations`](formal/Unified/PeriodSpace.lean#L31)
 
 <a id="sec-15-6"></a>
 ### 15.6　凸参数域上的单值延拓 · Single-valued continuation on convex domains
 
-[中文，第 67 页](../paper.md#sec-15-6) · [English, p. 67](../paper.en.md#sec-15-6)
+[中文，第 68 页](../paper.md#sec-15-6) · [English, p. 68](../paper.en.md#sec-15-6)
 
 [`uniform`](formal/Unified/LogSection.lean#L26) · [`thicken`](formal/Unified/ConvexTubes.lean#L18) · [`slide`](formal/Unified/ConvexTubes.lean#L37) · [`radial`](formal/Unified/ConvexTubes.lean#L50) · [`lift_convex`](formal/Unified/ConvexLift.lean#L16)
 
 <a id="sec-15-7"></a>
 ### 15.7　可达根组的有限枚举 · Enumerating reachable root tuples
 
-[中文，第 68 页](../paper.md#sec-15-7) · [English, p. 68](../paper.en.md#sec-15-7)
+[中文，第 69 页](../paper.md#sec-15-7) · [English, p. 69](../paper.en.md#sec-15-7)
 
 [`accessible_finite`](formal/Unified/ReachableTuples.lean#L43) · [`frame`](formal/Unified/TupleEnumeration.lean#L37) · [`reached`](formal/Unified/TupleEnumeration.lean#L45) · [`inj`](formal/Unified/TupleEnumeration.lean#L56) · [`bij`](formal/Unified/TupleEnumeration.lean#L65)
 
 <a id="sec-15-8"></a>
 ### 15.8　消去分支标号的首一多项式 · A monic polynomial independent of labelling
 
-[中文，第 69 页](../paper.md#sec-15-8) · [English, p. 69](../paper.en.md#sec-15-8)
+[中文，第 70 页](../paper.md#sec-15-8) · [English, p. 70](../paper.en.md#sec-15-8)
 
 [`monic_branches`](formal/Unified/ReachablePolynomial.lean#L27) · [`vanishes`](formal/Unified/ReachablePolynomial.lean#L34) · [`formula`](formal/Unified/ReachablePolynomial.lean#L44) · [`analytic_value`](formal/Unified/ReachablePolynomial.lean#L52)
 
 <a id="sec-16"></a>
 ### 16　穿孔圆盘与有限次绕行 · Punctured disks and finite returns
 
-[中文，第 70 页](../paper.md#sec-16) · [English, p. 70](../paper.en.md#sec-16)
+[中文，第 71 页](../paper.md#sec-16) · [English, p. 71](../paper.en.md#sec-16)
 
 [`small_exp`](formal/Unified/LogOrder.lean#L15) · [`first_return`](formal/Unified/FiniteReturn.lean#L55) · [`height_repeats`](formal/Unified/FiniteReturn.lean#L74) · [`finite_center`](formal/Unified/SphereExtension.lean#L41) · [`infinite_center`](formal/Unified/SphereExtension.lean#L56)
 
 <a id="sec-16-1"></a>
 ### 16.1　用幂映射消去多值性 · Removing branching by a power map
 
-[中文，第 71 页](../paper.md#sec-16-1) · [English, p. 71](../paper.en.md#sec-16-1)
+[中文，第 72 页](../paper.md#sec-16-1) · [English, p. 72](../paper.en.md#sec-16-1)
 
 [`local_log`](formal/Unified/PowerDescent.lean#L15) · [`on_exp`](formal/Unified/PowerDescent.lean#L34) · [`holomorphic`](formal/Unified/PowerDescent.lean#L64) · [`root_after_power`](formal/Unified/PunctureUnit.lean#L16)
 
 <a id="sec-16-2"></a>
 ### 16.2　由根界排除本性奇点 · A root bound excludes essential singularities
 
-[中文，第 72 页](../paper.md#sec-16-2) · [English, p. 72](../paper.en.md#sec-16-2)
+[中文，第 73 页](../paper.md#sec-16-2) · [English, p. 73](../paper.en.md#sec-16-2)
 
 [`common_exponent`](formal/Unified/ScaledCauchy.lean#L43) · [`scaled_cauchy`](formal/Unified/ScaledCauchy.lean#L16) · [`root_limit`](formal/Unified/MeromorphicRoots.lean#L14) · [`meromorphic_root`](formal/Unified/MeromorphicRoots.lean#L39) · [`algebraic_pole`](formal/Unified/MeromorphicRoots.lean#L64)
 
 <a id="sec-16-3"></a>
 ### 16.3　一次绕行如何决定零极阶 · How one turn determines the order
 
-[中文，第 73 页](../paper.md#sec-16-3) · [English, p. 73](../paper.en.md#sec-16-3)
+[中文，第 74 页](../paper.md#sec-16-3) · [English, p. 74](../paper.en.md#sec-16-3)
 
 [`exp_constant`](formal/Unified/LogOrder.lean#L22) · [`order_zero`](formal/Unified/LogOrder.lean#L50) · [`unit_after_power`](formal/Unified/PunctureUnit.lean#L34) · [`covered_unit`](formal/Unified/PunctureUnit.lean#L52)
 
 <a id="sec-16-4"></a>
 ### 16.4　从覆盖回到原坐标 · Returning to the original coordinate
 
-[中文，第 74 页](../paper.md#sec-16-4) · [English, p. 74](../paper.en.md#sec-16-4)
+[中文，第 75 页](../paper.md#sec-16-4) · [English, p. 75](../paper.en.md#sec-16-4)
 
 [`pickRoot_limit`](formal/Unified/BranchLimits.lean#L16) · [`from_cover`](formal/Unified/BranchLimits.lean#L34) · [`puncture_limit`](formal/Unified/BranchLimits.lean#L51) · [`infinite_center`](formal/Unified/SphereExtension.lean#L56)
 
 <a id="sec-16-5"></a>
 ### 16.5　球面延拓与乘积恒定 · Extension to the sphere and constant products
 
-[中文，第 75 页](../paper.md#sec-16-5) · [English, p. 75](../paper.en.md#sec-16-5)
+[中文，第 76 页](../paper.md#sec-16-5) · [English, p. 76](../paper.en.md#sec-16-5)
 
 [`sphere`](formal/Unified/SphereExtension.lean#L14) · [`value_constant`](formal/Unified/SphereExtension.lean#L69) · [`branchPoly_constant`](formal/Unified/ClosedProducts.lean#L17) · [`finite_choices`](formal/Unified/ClosedProducts.lean#L21) · [`on_chain`](formal/Unified/ClosedProducts.lean#L42)
 
 <a id="sec-16-6"></a>
 ### 16.6　正交补的整数坐标 · Integer coordinates in the orthogonal complement
 
-[中文，第 76 页](../paper.md#sec-16-6) · [English, p. 76](../paper.en.md#sec-16-6)
+[中文，第 77 页](../paper.md#sec-16-6) · [English, p. 77](../paper.en.md#sec-16-6)
 
 [`orthogonality`](formal/Unified/IntegralOrthogonal.lean#L39) · [`lattice`](formal/Unified/IntegralOrthogonal.lean#L58) · [`integral_span`](formal/Unified/IntegralOrthogonal.lean#L68) · [`finite_basis`](formal/Unified/IntegralOrthogonal.lean#L86) · [`twice`](formal/Unified/PeriodPairing.lean#L16)
 
 <a id="sec-16-7"></a>
 ### 16.7　严格单调性逐项固定正根 · Strict monotonicity fixes each positive root
 
-[中文，第 77 页](../paper.md#sec-16-7) · [English, p. 77](../paper.en.md#sec-16-7)
+[中文，第 78 页](../paper.md#sec-16-7) · [English, p. 78](../paper.en.md#sec-16-7)
 
 [`simultaneous_products`](formal/Unified/PeriodSpace.lean#L41) · [`real_perp`](formal/Unified/PeriodSpace.lean#L51) · [`log_difference`](formal/Unified/PeriodPairing.lean#L35) · [`strict_pairing`](formal/Unified/StrictLogPairing.lean#L22) · [`positive_points`](formal/Unified/PeriodSpace.lean#L60)
 
 <a id="sec-16-8"></a>
 ### 16.8　从圆弧返回物理时间 · From an arc back to physical time
 
-[中文，第 78 页](../paper.md#sec-16-8) · [English, p. 78](../paper.en.md#sec-16-8)
+[中文，第 79 页](../paper.md#sec-16-8) · [English, p. 79](../paper.en.md#sec-16-8)
 
 [`rigidity`](formal/Unified/MonodromyRigidity.lean#L16) · [`positive_arc`](formal/Unified/CircleProducts.lean#L16) · [`travel`](formal/Unified/RegularStart.lean#L39) · [`circle_of`](formal/Unified/LaurentCircle.lean#L55) · [`monodromy_rigidity`](formal/Unified/LoopOrbit.lean#L18) · [`T28`](formal/Unified/PaperOrbit.lean#L22)
 
 <a id="sec-17"></a>
 ### 17　以乘积为参数的第二种证明 · A second proof using the product as parameter
 
-[中文，第 79 页](../paper.md#sec-17) · [English, p. 79](../paper.en.md#sec-17)
+[中文，第 80 页](../paper.md#sec-17) · [English, p. 80](../paper.en.md#sec-17)
 
 [`T32`](formal/Unified/PaperOrbit.lean#L60) · [`constant_product`](formal/Unified/ConstantProducts.lean#L65) · [`exchange`](formal/Unified/ProductParameter.lean#L16) · [`rigidity`](formal/Unified/LoopFisher.lean#L51) · [`loop_rigidity`](formal/Unified/LoopOrbit.lean#L23)
 
 <a id="sec-17-1"></a>
 ### 17.1　选取整条正则圆周 · Choosing a regular circle
 
-[中文，第 80 页](../paper.md#sec-17-1) · [English, p. 80](../paper.en.md#sec-17-1)
+[中文，第 81 页](../paper.md#sec-17-1) · [English, p. 81](../paper.en.md#sec-17-1)
 
 [`avoid`](formal/Unified/RegularStart.lean#L26) · [`ordinary`](formal/Unified/RegularStart.lean#L33) · [`accumulate`](formal/Unified/RegularStart.lean#L46) · [`from_real`](formal/Unified/RealSheet.lean#L35) · [`circles`](formal/Unified/ClosedLoop.lean#L31)
 
 <a id="sec-17-2"></a>
 ### 17.2　固定基点只有有限个加权对数值 · Finitely many weighted log values at one point
 
-[中文，第 81 页](../paper.md#sec-17-2) · [English, p. 81](../paper.en.md#sec-17-2)
+[中文，第 82 页](../paper.md#sec-17-2) · [English, p. 82](../paper.en.md#sec-17-2)
 
 [`periods`](formal/Unified/LogPeriods.lean#L45) · [`return_value`](formal/Unified/LogPeriods.lean#L72) · [`finite_heights`](formal/Unified/LogPeriods.lean#L81) · [`propagate`](formal/Unified/SheetContinuation.lean#L46) · [`local_transport`](formal/Unified/HeightTransport.lean#L58)
 
 <a id="sec-17-3"></a>
 ### 17.3　无限多次绕行与导数平方和 · Repeated turns and a sum of squares
 
-[中文，第 82 页](../paper.md#sec-17-3) · [English, p. 82](../paper.en.md#sec-17-3)
+[中文，第 83 页](../paper.md#sec-17-3) · [English, p. 83](../paper.en.md#sec-17-3)
 
 [`path`](formal/Unified/ClosedLoop.lean#L16) · [`loop`](formal/Unified/ClosedLoop.lean#L44) · [`constant_product`](formal/Unified/ConstantProducts.lean#L65) · [`fisher`](formal/Unified/LoopFisher.lean#L32) · [`positive_rigidity`](formal/Unified/GermRigidity.lean#L36)
 
 <a id="sec-18"></a>
 ### 18　原时间上的微分代数证明 · Differential algebra in the original time
 
-[中文，第 83 页](../paper.md#sec-18) · [English, p. 83](../paper.en.md#sec-18)
+[中文，第 84 页](../paper.md#sec-18) · [English, p. 84](../paper.en.md#sec-18)
 
 [`T33`](formal/Unified/PaperOrbit.lean#L65) · [`uncountable`](formal/Unified/EntropyOrbit.lean#L16) · [`fibers`](formal/Unified/EntropyOrbit.lean#L32) · [`matrix_modes`](formal/Unified/OrbitModes.lean#L59) · [`rigidity`](formal/Unified/GermRigidity.lean#L51)
 
 <a id="sec-18-1"></a>
 ### 18.1　解析分式与常数域 · Analytic fractions and the constant field
 
-[中文，第 84 页](../paper.md#sec-18-1) · [English, p. 84](../paper.en.md#sec-18-1)
+[中文，第 85 页](../paper.md#sec-18-1) · [English, p. 85](../paper.en.md#sec-18-1)
 
 [`nonzero`](formal/Unified/AnalyticFractions.lean#L51) · [`rep_iff`](formal/Unified/GermValues.lean#L22) · [`rate_exists`](formal/Unified/GermDerivative.lean#L36) · [`constants`](formal/Unified/GermLogarithm.lean#L33) · [`log_rate`](formal/Unified/GermLogarithm.lean#L65)
 
 <a id="sec-18-2"></a>
 ### 18.2　把导子限制在代数扩张中 · Restricting differentiation to the extension
 
-[中文，第 85 页](../paper.md#sec-18-2) · [English, p. 85](../paper.en.md#sec-18-2)
+[中文，第 86 页](../paper.md#sec-18-2) · [English, p. 86](../paper.en.md#sec-18-2)
 
 [`stable_generated`](formal/Unified/DifferentialFields.lean#L21) · [`simple_root`](formal/Unified/DifferentialFields.lean#L58) · [`algebraic_rate`](formal/Unified/DifferentialFields.lean#L70) · [`stable_cover`](formal/Unified/AlgebraicModes.lean#L57) · [`cover_constants`](formal/Unified/AlgebraicModes.lean#L64)
 
 <a id="sec-18-3"></a>
 ### 18.3　对数关系的消元 · Eliminating logarithmic relations
 
-[中文，第 86 页](../paper.md#sec-18-3) · [English, p. 86](../paper.en.md#sec-18-3)
+[中文，第 87 页](../paper.md#sec-18-3) · [English, p. 87](../paper.en.md#sec-18-3)
 
 [`scale`](formal/Unified/LogRows.lean#L19) · [`sub`](formal/Unified/LogRows.lean#L23) · [`differentiate`](formal/Unified/EntropyRows.lean#L17) · [`closed`](formal/Unified/EntropyRows.lean#L27) · [`eliminate`](formal/Unified/LogRows.lean#L28)
 
 <a id="sec-18-4"></a>
 ### 18.4　选择独立模态与欧拉导子 · Independent modes and Euler derivations
 
-[中文，第 87 页](../paper.md#sec-18-4) · [English, p. 87](../paper.en.md#sec-18-4)
+[中文，第 88 页](../paper.md#sec-18-4) · [English, p. 88](../paper.en.md#sec-18-4)
 
 [`minimal`](formal/Unified/DirectionBasis.lean#L51) · [`remove_one`](formal/Unified/DirectionBasis.lean#L43) · [`unique`](formal/Unified/RationalDirection.lean#L33) · [`euler_exists`](formal/Unified/RationalDirection.lean#L79) · [`commutes`](formal/Unified/CommutingDirections.lean#L42)
 
 <a id="sec-18-5"></a>
 ### 18.5　消去常数差并交换参数 · Absorbing a constant and exchanging parameters
 
-[中文，第 88 页](../paper.md#sec-18-5) · [English, p. 88](../paper.en.md#sec-18-5)
+[中文，第 89 页](../paper.md#sec-18-5) · [English, p. 89](../paper.en.md#sec-18-5)
 
 [`mixed`](formal/Unified/CommutingDirections.lean#L20) · [`discrepancy`](formal/Unified/CommutingDirections.lean#L26) · [`kills_algebraic`](formal/Unified/DifferentialFields.lean#L63) · [`exchange`](formal/Unified/DirectionBasis.lean#L15) · [`change_parameter`](formal/Unified/DirectionBasis.lean#L33)
 
 <a id="sec-18-6"></a>
 ### 18.6　由共轭求和降到有理函数域 · Descent to rational functions by conjugation
 
-[中文，第 89 页](../paper.md#sec-18-6) · [English, p. 89](../paper.en.md#sec-18-6)
+[中文，第 90 页](../paper.md#sec-18-6) · [English, p. 90](../paper.en.md#sec-18-6)
 
 [`sum_branches`](formal/Unified/BranchNorm.lean#L18) · [`galois_descent`](formal/Unified/BranchNorm.lean#L28) · [`descent`](formal/Unified/BranchNorm.lean#L42) · [`normalized`](formal/Unified/LogObstruction.lean#L17)
 
 <a id="sec-18-7"></a>
 ### 18.7　无穷远处的次数障碍 · The degree obstruction at infinity
 
-[中文，第 90 页](../paper.md#sec-18-7) · [English, p. 90](../paper.en.md#sec-18-7)
+[中文，第 91 页](../paper.md#sec-18-7) · [English, p. 91](../paper.en.md#sec-18-7)
 
 [`rat_log`](formal/Unified/ProperFraction.lean#L84) · [`sum_terms`](formal/Unified/ProperFraction.lean#L47) · [`excludes_constant`](formal/Unified/ProperFraction.lean#L54) · [`no_primitive`](formal/Unified/LogObstruction.lean#L45) · [`primitive`](formal/Unified/ModeRigidity.lean#L66)
 
 <a id="sec-18-8"></a>
 ### 18.8　从平方和返回全局谱 · From a sum of squares to the global spectrum
 
-[中文，第 91 页](../paper.md#sec-18-8) · [English, p. 91](../paper.en.md#sec-18-8)
+[中文，第 92 页](../paper.md#sec-18-8) · [English, p. 92](../paper.en.md#sec-18-8)
 
 [`annihilate`](formal/Unified/EntropyRows.lean#L35) · [`fisher`](formal/Unified/EntropyRows.lean#L50) · [`fisher`](formal/Unified/FisherIdentity.lean#L34) · [`positive_rigidity`](formal/Unified/GermRigidity.lean#L36) · [`continue_spectrum`](formal/Unified/TimeContinuation.lean#L23)
 
 <a id="sec-19"></a>
 ### 19　从幂和恢复局部解析标号 · Local analytic labels from power sums
 
-[中文，第 92 页](../paper.md#sec-19) · [English, p. 92](../paper.en.md#sec-19)
+[中文，第 93 页](../paper.md#sec-19) · [English, p. 93](../paper.en.md#sec-19)
 
 [`T34`](formal/Unified/PaperSamples.lean#L16) · [`pairing`](formal/Unified/MomentPolynomials.lean#L93) · [`split_samples`](formal/Unified/SampleSplitting.lean#L45) · [`local_spectrum`](formal/Unified/AnalyticSplitting.lean#L32)
 
 <a id="sec-19-1"></a>
 ### 19.1　利用双侧非负性归一化 · Normalization by two-sided nonnegativity
 
-[中文，第 93 页](../paper.md#sec-19-1) · [English, p. 93](../paper.en.md#sec-19-1)
+[中文，第 94 页](../paper.md#sec-19-1) · [English, p. 94](../paper.en.md#sec-19-1)
 
 [`even_order`](formal/Unified/RealNormOrder.lean#L15) · [`normalize`](formal/Unified/RealNormOrder.lean#L48) · [`bound`](formal/Unified/OrthogonalFamily.lean#L29) · [`enlarge`](formal/Unified/OrthogonalFamily.lean#L50) · [`maximal`](formal/Unified/OrthogonalFamily.lean#L74)
 
 <a id="sec-19-2"></a>
 ### 19.2　投影与逐项乘法可交换 · The projection commutes with multiplication
 
-[中文，第 94 页](../paper.md#sec-19-2) · [English, p. 94](../paper.en.md#sec-19-2)
+[中文，第 95 页](../paper.md#sec-19-2) · [English, p. 95](../paper.en.md#sec-19-2)
 
 [`project_expr`](formal/Unified/MomentProjection.lean#L19) · [`projects`](formal/Unified/MomentProjection.lean#L26) · [`weighted_symm`](formal/Unified/MomentProjection.lean#L50) · [`commutes`](formal/Unified/MomentProjection.lean#L65)
 
 <a id="sec-19-3"></a>
 ### 19.3　选择极限标号并识别重合 · Selecting limits and identifying collisions
 
-[中文，第 95 页](../paper.md#sec-19-3) · [English, p. 95](../paper.en.md#sec-19-3)
+[中文，第 96 页](../paper.md#sec-19-3) · [English, p. 96](../paper.en.md#sec-19-3)
 
 [`tuple_limit`](formal/Unified/LimitingFrame.lean#L23) · [`base_limit`](formal/Unified/LimitingFrame.lean#L45) · [`limits`](formal/Unified/LimitingFrame.lean#L53) · [`support`](formal/Unified/ProjectionBlocks.lean#L16) · [`blocks`](formal/Unified/ProjectionBlocks.lean#L39)
 
 <a id="sec-19-4"></a>
 ### 19.4　用一个表达式分离极限块 · Separating limit blocks with one expression
 
-[中文，第 96 页](../paper.md#sec-19-4) · [English, p. 96](../paper.en.md#sec-19-4)
+[中文，第 97 页](../paper.md#sec-19-4) · [English, p. 97](../paper.en.md#sec-19-4)
 
 [`combine`](formal/Unified/SeparatingTuple.lean#L14) · [`compress`](formal/Unified/SeparatingTuple.lean#L29) · [`separator`](formal/Unified/SeparatingTuple.lean#L51) · [`same`](formal/Unified/MomentPolynomials.lean#L49) · [`separated_branches`](formal/Unified/SampleSplitting.lean#L15)
 
 <a id="sec-19-5"></a>
 ### 19.5　去除对称统计量的极点 · Removing poles of symmetric statistics
 
-[中文，第 97 页](../paper.md#sec-19-5) · [English, p. 97](../paper.en.md#sec-19-5)
+[中文，第 98 页](../paper.md#sec-19-5) · [English, p. 98](../paper.en.md#sec-19-5)
 
 [`remove_pole`](formal/Unified/SampleChart.lean#L15) · [`inverse_chart`](formal/Unified/SampleChart.lean#L35) · [`separated_branches`](formal/Unified/SampleSplitting.lean#L15) · [`split_samples`](formal/Unified/SampleSplitting.lean#L45)
 
 <a id="sec-19-6"></a>
 ### 19.6　同一邻域上的所有幂和 · All power sums on one neighborhood
 
-[中文，第 98 页](../paper.md#sec-19-6) · [English, p. 98](../paper.en.md#sec-19-6)
+[中文，第 99 页](../paper.md#sec-19-6) · [English, p. 99](../paper.en.md#sec-19-6)
 
 [`analytic_splitting`](formal/Unified/AnalyticSplitting.lean#L15) · [`local_spectrum`](formal/Unified/AnalyticSplitting.lean#L32) · [`locate`](formal/Unified/AnalyticSplitting.lean#L39) · [`T34`](formal/Unified/PaperSamples.lean#L16)
 
 <a id="sec-19-7"></a>
 ### 19.7　一个有限聚点已足够 · One finite accumulation point suffices
 
-[中文，第 99 页](../paper.md#sec-19-7) · [English, p. 99](../paper.en.md#sec-19-7)
+[中文，第 100 页](../paper.md#sec-19-7) · [English, p. 100](../paper.en.md#sec-19-7)
 
 [`T35`](formal/Unified/PaperSamples.lean#L21) · [`accumulating`](formal/Unified/OrbitLevelSets.lean#L58) · [`log_term`](formal/Unified/RankEntropy.lean#L16) · [`fixed_zeros`](formal/Unified/RankEntropy.lean#L43)
 
 <a id="sec-19-8"></a>
 ### 19.8　解析项无法抵消对数奇性 · Analytic terms cannot cancel the logarithm
 
-[中文，第 100 页](../paper.md#sec-19-8) · [English, p. 100](../paper.en.md#sec-19-8)
+[中文，第 101 页](../paper.md#sec-19-8) · [English, p. 101](../paper.en.md#sec-19-8)
 
 [`refine_samples`](formal/Unified/LimitingFrame.lean#L16) · [`remove_pole`](formal/Unified/SampleChart.lean#L15) · [`log_obstruction`](formal/Unified/LogSingularGerm.lean#L18) · [`log_coefficients`](formal/Unified/LogSingularGerm.lean#L46) · [`fixed_zeros`](formal/Unified/RankEntropy.lean#L43)
 
 <a id="sec-19-9"></a>
 ### 19.9　全局延拓与紧集上的有限性 · Global continuation and local finiteness
 
-[中文，第 101 页](../paper.md#sec-19-9) · [English, p. 101](../paper.en.md#sec-19-9)
+[中文，第 102 页](../paper.md#sec-19-9) · [English, p. 102](../paper.en.md#sec-19-9)
 
 [`accumulating_natural`](formal/Unified/OrbitLevelSets.lean#L18) · [`accumulating`](formal/Unified/OrbitLevelSets.lean#L58) · [`finite_on_compact`](formal/Unified/OrbitLevelSets.lean#L69) · [`nonnegative_rigidity`](formal/Unified/ZeroBranches.lean#L81)
 
 <a id="sec-19-10"></a>
 ### 19.10　无限次返回仍可能变谱 · Infinite recurrence can coexist with spectral change
 
-[中文，第 102 页](../paper.md#sec-19-10) · [English, p. 102](../paper.en.md#sec-19-10)
+[中文，第 103 页](../paper.md#sec-19-10) · [English, p. 103](../paper.en.md#sec-19-10)
 
 [`T36`](formal/Unified/PaperSamples.lean#L31) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`periodic`](formal/Unified/Autonomous.lean#L60) · [`autonomous`](formal/Unified/Autonomous.lean#L52) · [`equivalence`](formal/Unified/EntropyOrbit.lean#L38)
 
 <a id="sec-20"></a>
 ### 20　哪些整数乘积恰好恒定 · Exactly which monomials are constant
 
-[中文，第 103 页](../paper.md#sec-20) · [English, p. 103](../paper.en.md#sec-20)
+[中文，第 104 页](../paper.md#sec-20) · [English, p. 104](../paper.en.md#sec-20)
 
 [`T37`](formal/Unified/PaperPeriods.lean#L16) · [`returns_iff`](formal/Unified/PathMonodromy.lean#L56) · [`constant_iff`](formal/Unified/ConstantExponent.lean#L71) · [`spaces_exact`](formal/Unified/PeriodSpace.lean#L27) · [`finite_basis`](formal/Unified/IntegralOrthogonal.lean#L86)
 
 <a id="sec-20-1"></a>
 ### 20.1　同一道路分支中的正实根组 · Positive tuples in one path component
 
-[中文，第 104 页](../paper.md#sec-20-1) · [English, p. 104](../paper.en.md#sec-20-1)
+[中文，第 105 页](../paper.md#sec-20-1) · [English, p. 105](../paper.en.md#sec-20-1)
 
 [`T38`](formal/Unified/PaperPeriods.lean#L29) · [`relation`](formal/Unified/PositiveReturn.lean#L19) · [`endpoint_perp`](formal/Unified/PositiveReturn.lean#L35) · [`positive_connected`](formal/Unified/PositiveReturn.lean#L48) · [`separate`](formal/Unified/PeriodPairing.lean#L45)
 
 <a id="sec-21"></a>
 ### 21　有限时间足以决定整条轨道 · A finite interval determines the orbit
 
-[中文，第 105 页](../paper.md#sec-21) · [English, p. 105](../paper.en.md#sec-21)
+[中文，第 106 页](../paper.md#sec-21) · [English, p. 106](../paper.en.md#sec-21)
 
 [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T39_samples`](formal/Unified/PaperWindow.lean#L26) · [`T39_bounded`](formal/Unified/PaperWindow.lean#L31) · [`unique`](formal/Unified/WindowFlow.lean#L82) · [`at_limit`](formal/Unified/PartialOrbit.lean#L32)
 
 <a id="sec-21-1"></a>
 ### 21.1　把合法性和读数合成一次观测 · Validity and the reading as one observation
 
-[中文，第 106 页](../paper.md#sec-21-1) · [English, p. 106](../paper.en.md#sec-21-1)
+[中文，第 107 页](../paper.md#sec-21-1) · [English, p. 107](../paper.en.md#sec-21-1)
 
 [`T39_samples`](formal/Unified/PaperWindow.lean#L26) · [`T39_bounded`](formal/Unified/PaperWindow.lean#L31) · [`read_iff`](formal/Unified/AnalyticStates.lean#L20) · [`bounded_samples`](formal/Unified/AccumulationSets.lean#L14) · [`independent`](formal/Unified/WindowSamples.lean#L31)
 
 <a id="sec-21-2"></a>
 ### 21.2　端点处的唯一延拓 · Uniqueness up to the endpoints
 
-[中文，第 107 页](../paper.md#sec-21-2) · [English, p. 107](../paper.en.md#sec-21-2)
+[中文，第 108 页](../paper.md#sec-21-2) · [English, p. 108](../paper.en.md#sec-21-2)
 
 [`segment`](formal/Unified/WindowFlow.lean#L48) · [`pair`](formal/Unified/WindowFlow.lean#L62) · [`unique_at`](formal/Unified/WindowFlow.lean#L35) · [`agree`](formal/Unified/WindowFlow.lean#L68) · [`independent`](formal/Unified/WindowSamples.lean#L31)
 
 <a id="sec-21-3"></a>
 ### 21.3　为何必须处理正性 · Why positivity needs a proof
 
-[中文，第 108 页](../paper.md#sec-21-3) · [English, p. 108](../paper.en.md#sec-21-3)
+[中文，第 109 页](../paper.md#sec-21-3) · [English, p. 109](../paper.en.md#sec-21-3)
 
 [`dynamics`](formal/Unified/FiniteLifetime.lean#L33) · [`legal`](formal/Unified/FiniteLifetime.lean#L22) · [`endpoints`](formal/Unified/FiniteLifetime.lean#L52) · [`finite_lifetime`](formal/Unified/FiniteLifetime.lean#L43) · [`level_finite`](formal/Unified/FiniteLifetime.lean#L48)
 
 <a id="sec-21-4"></a>
 ### 21.4　先延拓等式约束 · Continuing the equality constraints first
 
-[中文，第 109 页](../paper.md#sec-21-4) · [English, p. 109](../paper.en.md#sec-21-4)
+[中文，第 110 页](../paper.md#sec-21-4) · [English, p. 110](../paper.en.md#sec-21-4)
 
 [`hermitian_global`](formal/Unified/AnalyticStates.lean#L30) · [`trace_global`](formal/Unified/AnalyticStates.lean#L42) · [`fit_iff`](formal/Unified/ReadingPropagation.lean#L17) · [`analytic_splitting`](formal/Unified/AnalyticSplitting.lean#L15)
 
 <a id="sec-22"></a>
 ### 22　解析读数与秩 · Analytic readings and rank
 
-[中文，第 110 页](../paper.md#sec-22) · [English, p. 110](../paper.en.md#sec-22)
+[中文，第 111 页](../paper.md#sec-22) · [English, p. 111](../paper.en.md#sec-22)
 
 [`T40`](formal/Unified/PaperWindow.lean#L36) · [`T40_local`](formal/Unified/PaperWindow.lean#L41) · [`profile_iff_rank`](formal/Unified/RankProfile.lean#L48) · [`rank_near`](formal/Unified/RankContact.lean#L27) · [`open_profile`](formal/Unified/ReadingPropagation.lean#L38)
 
 <a id="sec-22-1"></a>
 ### 22.1　零本征值处的单侧检验 · A one-sided test at a zero eigenvalue
 
-[中文，第 111 页](../paper.md#sec-22-1) · [English, p. 111](../paper.en.md#sec-22-1)
+[中文，第 112 页](../paper.md#sec-22-1) · [English, p. 112](../paper.en.md#sec-22-1)
 
 [`vanished`](formal/Unified/EntropyContact.lean#L18) · [`pattern`](formal/Unified/EntropyContact.lean#L37) · [`log_term`](formal/Unified/RankEntropy.lean#L16) · [`log_coefficients`](formal/Unified/LogSingularGerm.lean#L46) · [`log_obstruction`](formal/Unified/LogSingularGerm.lean#L18)
 
 <a id="sec-22-2"></a>
 ### 22.2　从一次聚集到全实轴 · From one accumulation point to the line
 
-[中文，第 112 页](../paper.md#sec-22-2) · [English, p. 112](../paper.en.md#sec-22-2)
+[中文，第 113 页](../paper.md#sec-22-2) · [English, p. 113](../paper.en.md#sec-22-2)
 
 [`neighborhood`](formal/Unified/EntropyContact.lean#L59) · [`open_profile`](formal/Unified/ReadingPropagation.lean#L38) · [`propagates`](formal/Unified/AccumulationSets.lean#L24) · [`profile`](formal/Unified/ReadingPropagation.lean#L50) · [`rank_near`](formal/Unified/RankContact.lean#L27)
 
 <a id="sec-22-3"></a>
 ### 22.3　秩何时允许熵解析 · When rank permits analytic entropy
 
-[中文，第 113 页](../paper.md#sec-22-3) · [English, p. 113](../paper.en.md#sec-22-3)
+[中文，第 114 页](../paper.md#sec-22-3) · [English, p. 114](../paper.en.md#sec-22-3)
 
 [`T40_local`](formal/Unified/PaperWindow.lean#L41) · [`rank_slots`](formal/Unified/RankContact.lean#L22) · [`fixed_slots`](formal/Unified/RankContact.lean#L45) · [`analytic_of_rank`](formal/Unified/RankProfile.lean#L14) · [`profile_iff_rank`](formal/Unified/RankProfile.lean#L48)
 
 <a id="sec-22-4"></a>
 ### 22.4　单个熵水平的精确二分 · The dichotomy for one entropy level
 
-[中文，第 114 页](../paper.md#sec-22-4) · [English, p. 114](../paper.en.md#sec-22-4)
+[中文，第 115 页](../paper.md#sec-22-4) · [English, p. 115](../paper.en.md#sec-22-4)
 
 [`T41`](formal/Unified/PaperWindow.lean#L46) · [`at_limit`](formal/Unified/PartialOrbit.lean#L32) · [`accumulation_iff`](formal/Unified/PartialOrbit.lean#L39) · [`finite_hits`](formal/Unified/PartialOrbit.lean#L55) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T39_samples`](formal/Unified/PaperWindow.lean#L26)
 
 <a id="sec-23"></a>
 ### 23　漂移数据只需一个合法初值 · Drift data need one valid anchor
 
-[中文，第 115 页](../paper.md#sec-23) · [English, p. 115](../paper.en.md#sec-23)
+[中文，第 116 页](../paper.md#sec-23) · [English, p. 116](../paper.en.md#sec-23)
 
 [`T42`](formal/Unified/PaperWindow.lean#L52) · [`drift_limit`](formal/Unified/DriftSamples.lean#L60) · [`constant_moments`](formal/Unified/DriftSamples.lean#L42) · [`stationary_iff`](formal/Unified/DriftSamples.lean#L70) · [`drift`](formal/Unified/WindowSamples.lean#L39)
 
 <a id="sec-23-1"></a>
 ### 23.1　漂移与谱的微分等价 · Differential equivalence of drift and spectrum
 
-[中文，第 116 页](../paper.md#sec-23-1) · [English, p. 116](../paper.en.md#sec-23-1)
+[中文，第 117 页](../paper.md#sec-23-1) · [English, p. 117](../paper.en.md#sec-23-1)
 
 [`T43`](formal/Unified/PaperWindow.lean#L57) · [`T43_linear`](formal/Unified/PaperWindow.lean#L61) · [`differential_iff`](formal/Unified/IntervalDifferential.lean#L45) · [`hermitian_deriv`](formal/Unified/IntervalDifferential.lean#L34) · [`zero_interior`](formal/Unified/IntervalDifferential.lean#L18)
 
 <a id="sec-23-2"></a>
 ### 23.2　直接观测两项相对熵的和 · Observing the sum of two relative entropies
 
-[中文，第 117 页](../paper.md#sec-23-2) · [English, p. 117](../paper.en.md#sec-23-2)
+[中文，第 118 页](../paper.md#sec-23-2) · [English, p. 118](../paper.en.md#sec-23-2)
 
 [`T44`](formal/Unified/PaperWindow.lean#L67) · [`source_samples`](formal/Unified/WindowTotals.lean#L16) · [`matching_bits`](formal/Unified/WindowTotals.lean#L25) · [`compact_samples`](formal/Unified/WindowTotals.lean#L44)
 
 <a id="sec-23-3"></a>
 ### 23.3　两个方向各缺什么条件 · Two implications and their limits
 
-[中文，第 118 页](../paper.md#sec-23-3) · [English, p. 118](../paper.en.md#sec-23-3)
+[中文，第 119 页](../paper.md#sec-23-3) · [English, p. 119](../paper.en.md#sec-23-3)
 
 [`prediction_only`](formal/Unified/WindowExamples.lean#L25) · [`analytic_only`](formal/Unified/WindowExamples.lean#L33) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`T43_linear`](formal/Unified/PaperWindow.lean#L61)
 
 <a id="sec-24"></a>
 ### 24　不指定生成元时怎样检验 · Testing for a generator without specifying one
 
-[中文，第 119 页](../paper.md#sec-24) · [English, p. 119](../paper.en.md#sec-24)
+[中文，第 120 页](../paper.md#sec-24) · [English, p. 120](../paper.en.md#sec-24)
 
 [`T45`](formal/Unified/PaperDynamics.lean#L21) · [`general`](formal/Unified/IntervalGenerator.lean#L37) · [`hermitian`](formal/Unified/IntervalGenerator.lean#L49) · [`sufficient`](formal/Unified/LinearConsistency.lean#L38)
 
 <a id="sec-24-1"></a>
 ### 24.1　从可见关系构造算子 · Building the operator from observed relations
 
-[中文，第 120 页](../paper.md#sec-24-1) · [English, p. 120](../paper.en.md#sec-24-1)
+[中文，第 121 页](../paper.md#sec-24-1) · [English, p. 121](../paper.en.md#sec-24-1)
 
 [`extend_independent`](formal/Unified/LinearConsistency.lean#L25) · [`sufficient`](formal/Unified/LinearConsistency.lean#L38) · [`hermitian`](formal/Unified/IntervalGenerator.lean#L49) · [`herm_dimension`](formal/Unified/HermitianSpace.lean#L78)
 
 <a id="sec-24-2"></a>
 ### 24.2　关系长度少一项就会失效 · Why one fewer term fails
 
-[中文，第 121 页](../paper.md#sec-24-2) · [English, p. 121](../paper.en.md#sec-24-2)
+[中文，第 122 页](../paper.md#sec-24-2) · [English, p. 122](../paper.en.md#sec-24-2)
 
 [`T46`](formal/Unified/PaperDynamics.lean#L25) · [`moment_independent`](formal/Unified/RelationOptimal.lean#L17) · [`automatic`](formal/Unified/ShortRelations.lean#L18) · [`flat`](formal/Unified/FlatCurve.lean#L40) · [`impossible`](formal/Unified/FlatCurve.lean#L56)
 
 <a id="sec-24-3"></a>
 ### 24.3　把反例放入正定态空间 · Embedding the example in positive states
 
-[中文，第 122 页](../paper.md#sec-24-3) · [English, p. 122](../paper.en.md#sec-24-3)
+[中文，第 123 页](../paper.md#sec-24-3) · [English, p. 123](../paper.en.md#sec-24-3)
 
 [`cube`](formal/Unified/PositiveCube.lean#L32) · [`segment_positive`](formal/Unified/PositiveCube.lean#L22) · [`place_trace`](formal/Unified/TraceEmbedding.lean#L28) · [`place_injective`](formal/Unified/TraceEmbedding.lean#L38) · [`cube_image`](formal/Unified/TraceEmbedding.lean#L47)
 
 <a id="sec-25"></a>
 ### 25　从局部平移张成的空间恢复模型 · Recovering a model from local translates
 
-[中文，第 123 页](../paper.md#sec-25) · [English, p. 123](../paper.en.md#sec-25)
+[中文，第 124 页](../paper.md#sec-25) · [English, p. 124](../paper.en.md#sec-25)
 
 [`T47`](formal/Unified/PaperDynamics.lean#L33) · [`criterion`](formal/Unified/TranslateCriterion.lean#L51) · [`finite_patch`](formal/Unified/TranslateCriterion.lean#L22) · [`of_solves`](formal/Unified/TranslateCriterion.lean#L60) · [`one_patch`](formal/Unified/GlueModels.lean#L50)
 
 <a id="sec-25-1"></a>
 ### 25.1　连续函数何以可微 · How continuity leads to differentiability
 
-[中文，第 124 页](../paper.md#sec-25-1) · [English, p. 124](../paper.en.md#sec-25-1)
+[中文，第 125 页](../paper.md#sec-25-1) · [English, p. 125](../paper.en.md#sec-25-1)
 
 [`factor`](formal/Unified/TranslateSpace.lean#L23) · [`window_derivative`](formal/Unified/MovingIntegral.lean#L15) · [`averaged`](formal/Unified/DerivativeSubspace.lean#L27) · [`good_of_average`](formal/Unified/DerivativeSubspace.lean#L42)
 
 <a id="sec-25-2"></a>
 ### 25.2　构造系统并粘合解析解 · Constructing and joining the local solutions
 
-[中文，第 125 页](../paper.md#sec-25-2) · [English, p. 125](../paper.en.md#sec-25-2)
+[中文，第 126 页](../paper.md#sec-25-2) · [English, p. 126](../paper.en.md#sec-25-2)
 
 [`derive_system`](formal/Unified/LocalSystem.lean#L30) · [`local_system`](formal/Unified/LocalSystem.lean#L41) · [`local_model`](formal/Unified/LocalRealization.lean#L44) · [`one_patch`](formal/Unified/GlueModels.lean#L50) · [`glue`](formal/Unified/GlueModels.lean#L60)
 
 <a id="sec-25-3"></a>
 ### 25.3　无界内部变量与有界输出 · Unbounded internal variables and bounded output
 
-[中文，第 126 页](../paper.md#sec-25-3) · [English, p. 126](../paper.en.md#sec-25-3)
+[中文，第 127 页](../paper.md#sec-25-3) · [English, p. 127](../paper.en.md#sec-25-3)
 
 [`T48`](formal/Unified/PaperDynamics.lean#L37) · [`from_samples`](formal/Unified/RankRigidity.lean#L24) · [`rigidity`](formal/Unified/HiddenRigidity.lean#L42) · [`derivative`](formal/Unified/BoundedPart.lean#L49) · [`fields`](formal/Unified/HiddenRigidity.lean#L34)
 
 <a id="sec-25-4"></a>
 ### 25.4　不共享生成元的历史族 · Families without a common generator
 
-[中文，第 127 页](../paper.md#sec-25-4) · [English, p. 127](../paper.en.md#sec-25-4)
+[中文，第 128 页](../paper.md#sec-25-4) · [English, p. 128](../paper.en.md#sec-25-4)
 
 [`T48_family`](formal/Unified/PaperDynamics.lean#L42) · [`equivalence`](formal/Unified/RankRigidity.lean#L31) · [`finite_hits`](formal/Unified/RankRigidity.lean#L42) · [`strict`](formal/Unified/HiddenExample.lean#L28) · [`harmonic`](formal/Unified/QubitLoop.lean#L37)
 
 <a id="sec-26"></a>
 ### 26　只在谱上施加条件 · Conditions on the spectrum alone
 
-[中文，第 128 页](../paper.md#sec-26) · [English, p. 128](../paper.en.md#sec-26)
+[中文，第 129 页](../paper.md#sec-26) · [English, p. 129](../paper.en.md#sec-26)
 
 [`T49`](formal/Unified/PaperDynamics.lean#L52) · [`exact_trace`](formal/Unified/ExactTrace.lean#L56) · [`rigid_of_test`](formal/Unified/ExactTrace.lean#L23) · [`fixed_near`](formal/Unified/SpectralContact.lean#L25)
 
 <a id="sec-26-1"></a>
 ### 26.1　从有限个谱矩到解析分支 · From finitely many moments to analytic branches
 
-[中文，第 129 页](../paper.md#sec-26-1) · [English, p. 129](../paper.en.md#sec-26-1)
+[中文，第 130 页](../paper.md#sec-26-1) · [English, p. 130](../paper.en.md#sec-26-1)
 
 [`newton`](formal/Unified/NewtonRoots.lean#L14) · [`recurrence`](formal/Unified/PowerRegularity.lean#L21) · [`all`](formal/Unified/PowerRegularity.lean#L57) · [`time_chart`](formal/Unified/TimePatch.lean#L16) · [`local_split`](formal/Unified/IntervalSplitting.lean#L16)
 
 <a id="sec-26-2"></a>
 ### 26.2　代数性如何穿过重根 · Passing algebraicity through multiple roots
 
-[中文，第 130 页](../paper.md#sec-26-2) · [English, p. 130](../paper.en.md#sec-26-2)
+[中文，第 131 页](../paper.md#sec-26-2) · [English, p. 131](../paper.en.md#sec-26-2)
 
 [`algebraic_slots`](formal/Unified/AlgebraicSlots.lean#L29) · [`newton_root`](formal/Unified/NewtonRoots.lean#L27) · [`algebraic_list`](formal/Unified/MomentGerms.lean#L47) · [`fixed_near`](formal/Unified/SpectralContact.lean#L25) · [`exact_test`](formal/Unified/SpectralContact.lean#L47)
 
 <a id="sec-26-3"></a>
 ### 26.3　两个已经证明的域判据 · Two proved field criteria
 
-[中文，第 131 页](../paper.md#sec-26-3) · [English, p. 131](../paper.en.md#sec-26-3)
+[中文，第 132 页](../paper.md#sec-26-3) · [English, p. 132](../paper.en.md#sec-26-3)
 
 [`T50`](formal/Unified/PaperDynamics.lean#L59) · [`one_parameter`](formal/Unified/ExactTrace.lean#L63) · [`many_modes`](formal/Unified/ExactTrace.lean#L67) · [`exact_trace`](formal/Unified/ExactTrace.lean#L56)
 
 <a id="sec-27"></a>
 ### 27　维数不限时的精确采样条件 · Exact sampling with no dimension bound
 
-[中文，第 132 页](../paper.md#sec-27) · [English, p. 132](../paper.en.md#sec-27)
+[中文，第 133 页](../paper.md#sec-27) · [English, p. 133](../paper.en.md#sec-27)
 
 [`T51`](formal/Unified/PaperSampling.lean#L18) · [`exact_bounded`](formal/Unified/ExactSampling.lean#L57) · [`entropy_decides`](formal/Unified/ExactSampling.lean#L37) · [`drift_decides`](formal/Unified/ExactSampling.lean#L41) · [`together_infinite`](formal/Unified/ExactSampling.lean#L50)
 
 <a id="sec-27-1"></a>
 ### 27.1　任意有限采样都可同时匹配速度 · Matching velocities at any finite set of times
 
-[中文，第 133 页](../paper.md#sec-27-1) · [English, p. 133](../paper.en.md#sec-27-1)
+[中文，第 134 页](../paper.md#sec-27-1) · [English, p. 134](../paper.en.md#sec-27-1)
 
 [`T52`](formal/Unified/PaperSampling.lean#L23) · [`finite_counter`](formal/Unified/FiniteSchedule.lean#L48) · [`phases_counter`](formal/Unified/FiniteSchedule.lean#L32) · [`witness`](formal/Unified/ObservationFailure.lean#L35) · [`dimension_count`](formal/Unified/FiniteSchedule.lean#L28)
 
 <a id="sec-27-2"></a>
 ### 27.2　把谐波写成正定态的线性演化 · Encoding the harmonics in positive states
 
-[中文，第 134 页](../paper.md#sec-27-2) · [English, p. 134](../paper.en.md#sec-27-2)
+[中文，第 135 页](../paper.md#sec-27-2) · [English, p. 135](../paper.en.md#sec-27-2)
 
 [`valid`](formal/Unified/PairedStates.lean#L57) · [`positive`](formal/Unified/PairedStates.lean#L54) · [`evolution`](formal/Unified/PairedDynamics.lean#L38) · [`dynamics`](formal/Unified/ObservationBlock.lean#L55) · [`coordinate`](formal/Unified/PairedStates.lean#L42)
 
 <a id="sec-27-3"></a>
 ### 27.3　样本完全重合，纯度仍会变化 · Matching samples with changing purity
 
-[中文，第 135 页](../paper.md#sec-27-3) · [English, p. 135](../paper.en.md#sec-27-3)
+[中文，第 136 页](../paper.md#sec-27-3) · [English, p. 136](../paper.en.md#sec-27-3)
 
 [`reference`](formal/Unified/ObservationHits.lean#L31) · [`tangency`](formal/Unified/ObservationHits.lean#L54) · [`purity`](formal/Unified/PairedPurity.lean#L22) · [`distinct`](formal/Unified/ObservationFailure.lean#L17) · [`failure_on_interval`](formal/Unified/ExactSampling.lean#L68)
 
 <a id="sec-28"></a>
 ### 28　固定维数的有限检验 · Finite tests at fixed dimension
 
-[中文，第 136 页](../paper.md#sec-28) · [English, p. 136](../paper.en.md#sec-28)
+[中文，第 137 页](../paper.md#sec-28) · [English, p. 137](../paper.en.md#sec-28)
 
 [`T53`](formal/Unified/PaperSampling.lean#L29) · [`known`](formal/Unified/StepParameters.lean#L21) · [`two_steps`](formal/Unified/FixedDimension.lean#L21) · [`uniform`](formal/Unified/FixedDimension.lean#L65) · [`prefix_bound`](formal/Unified/TestPrefix.lean#L72)
 
 <a id="sec-28-1"></a>
 ### 28.1　把无限检验化为有限个时刻 · Reducing infinitely many tests to finite times
 
-[中文，第 137 页](../paper.md#sec-28-1) · [English, p. 137](../paper.en.md#sec-28-1)
+[中文，第 138 页](../paper.md#sec-28-1) · [English, p. 138](../paper.en.md#sec-28-1)
 
 [`drift_iff`](formal/Unified/MomentTests.lean#L18) · [`select_drift`](formal/Unified/MomentTests.lean#L63) · [`select_spectrum`](formal/Unified/MomentTests.lean#L71) · [`compress`](formal/Unified/NoetherianTests.lean#L38) · [`known`](formal/Unified/StepParameters.lean#L21)
 
 <a id="sec-28-2"></a>
 ### 28.2　在选择生成元之前选点 · Choosing times before the generator
 
-[中文，第 138 页](../paper.md#sec-28-2) · [English, p. 138](../paper.en.md#sec-28-2)
+[中文，第 139 页](../paper.md#sec-28-2) · [English, p. 139](../paper.en.md#sec-28-2)
 
 [`polynomial_sample`](formal/Unified/StepParameters.lean#L77) · [`two_steps`](formal/Unified/FixedDimension.lean#L21) · [`schedule_inj`](formal/Unified/FixedDimension.lean#L40) · [`schedule_grid`](formal/Unified/FixedDimension.lean#L55) · [`rescale`](formal/Unified/TestPrefix.lean#L36)
 
 <a id="sec-28-3"></a>
 ### 28.3　如何在区间内使用检验 · Using the test on an interval
 
-[中文，第 139 页](../paper.md#sec-28-3) · [English, p. 139](../paper.en.md#sec-28-3)
+[中文，第 140 页](../paper.md#sec-28-3) · [English, p. 140](../paper.en.md#sec-28-3)
 
 [`local_test`](formal/Unified/WindowCertificate.lean#L19) · [`small_readings`](formal/Unified/WindowCertificate.lean#L43) · [`matches_iff`](formal/Unified/MomentTests.lean#L47) · [`prefix_bound`](formal/Unified/TestPrefix.lean#L72)
 
 <a id="sec-29"></a>
 ### 29　固定参数时孤立的解析零点 · Analytic zeros isolated at fixed parameters
 
-[中文，第 140 页](../paper.md#sec-29) · [English, p. 140](../paper.en.md#sec-29)
+[中文，第 141 页](../paper.md#sec-29) · [English, p. 141](../paper.en.md#sec-29)
 
 [`T54`](formal/Unified/PaperSampling.lean#L36) · [`dimension`](formal/Unified/IsolatedDimension.lean#L57) · [`isolated_bound`](formal/Unified/IsolatedDimension.lean#L26) · [`regular`](formal/Unified/DirectionalZeros.lean#L50)
 
 <a id="sec-29-1"></a>
 ### 29.1　降维时保持参数不变 · Reducing dimension while preserving parameters
 
-[中文，第 141 页](../paper.md#sec-29-1) · [English, p. 141](../paper.en.md#sec-29-1)
+[中文，第 142 页](../paper.md#sec-29-1) · [English, p. 142](../paper.en.md#sec-29-1)
 
 [`change_deriv`](formal/Unified/RegularGraph.lean#L35) · [`change_inverse`](formal/Unified/RegularGraph.lean#L54) · [`pullback`](formal/Unified/FiberChart.lean#L38) · [`reduction`](formal/Unified/DimensionDrop.lean#L18) · [`analytic_image`](formal/Unified/IsolatedDimension.lean#L18)
 
 <a id="sec-29-2"></a>
 ### 29.2　含零特征值的解析观测方程 · Analytic reading equations including zeros
 
-[中文，第 142 页](../paper.md#sec-29-2) · [English, p. 142](../paper.en.md#sec-29-2)
+[中文，第 143 页](../paper.md#sec-29-2) · [English, p. 143](../paper.en.md#sec-29-2)
 
 [`finite_powers`](formal/Unified/FinitePowers.lean#L42) · [`log_zero`](formal/Unified/LogEquation.lean#L32) · [`sound`](formal/Unified/ReadingEquation.lean#L59) · [`complete`](formal/Unified/ReadingEquation.lean#L76) · [`analytic_residual`](formal/Unified/AnalyticResidual.lean#L51)
 
 <a id="sec-29-3"></a>
 ### 29.3　排除所有非刚性解的时间组 · Time tuples excluding all nonrigid solutions
 
-[中文，第 143 页](../paper.md#sec-29-3) · [English, p. 143](../paper.en.md#sec-29-3)
+[中文，第 144 页](../paper.md#sec-29-3) · [English, p. 144](../paper.en.md#sec-29-3)
 
 [`isolated_fit`](formal/Unified/IsolatedSamples.lean#L40) · [`isolated_incidence`](formal/Unified/IsolatedSamples.lean#L71) · [`projection`](formal/Unified/ExceptionalTimes.lean#L41) · [`exceptional_dimension`](formal/Unified/ExceptionalTimes.lean#L84) · [`generic`](formal/Unified/GenericEntropy.lean#L31)
 
 <a id="sec-30"></a>
 ### 30　只测熵时的显式充分样本数 · Explicit sufficient counts for entropy alone
 
-[中文，第 144 页](../paper.md#sec-30) · [English, p. 144](../paper.en.md#sec-30)
+[中文，第 145 页](../paper.md#sec-30) · [English, p. 145](../paper.en.md#sec-30)
 
 [`T55`](formal/Unified/PaperSampling.lean#L42) · [`T55_refined`](formal/Unified/PaperSlice.lean#L16) · [`T55_box`](formal/Unified/PaperSlice.lean#L27) · [`slice_bound`](formal/Unified/SliceBound.lean#L45) · [`slice_generic`](formal/Unified/SliceBound.lean#L63) · [`succeeds_on`](formal/Unified/GenericEntropy.lean#L49)
 
 <a id="sec-30-1"></a>
 ### 30.1　先检测厄米性与迹一 · Detecting Hermiticity and trace one first
 
-[中文，第 145 页](../paper.md#sec-30-1) · [English, p. 145](../paper.en.md#sec-30-1)
+[中文，第 146 页](../paper.md#sec-30-1) · [English, p. 146](../paper.en.md#sec-30-1)
 
 [`recurrence`](formal/Unified/ScalarRecurrence.lean#L17) · [`intertwine`](formal/Unified/ScalarRecurrence.lean#L49) · [`scalar_representation`](formal/Unified/ScalarResponse.lean#L72) · [`scalar_bound`](formal/Unified/ScalarExceptions.lean#L60) · [`affine_of_samples`](formal/Unified/AffineDetection.lean#L51)
 
 <a id="sec-30-2"></a>
 ### 30.2　限制到迹一厄米仿射空间 · Reduction to the trace-one Hermitian affine space
 
-[中文，第 146 页](../paper.md#sec-30-2) · [English, p. 146](../paper.en.md#sec-30-2)
+[中文，第 147 页](../paper.md#sec-30-2) · [English, p. 147](../paper.en.md#sec-30-2)
 
 [`tangent_velocity`](formal/Unified/TraceSpace.lean#L65) · [`reduced_solution`](formal/Unified/ReducedModel.lean#L26) · [`reduced_dimension`](formal/Unified/ReducedModel.lean#L48) · [`restricted_bound`](formal/Unified/AnalyticSubfamily.lean#L39)
 
 <a id="sec-30-3"></a>
 ### 30.3　酉共轭消去的参数数目 · Counting parameters removed by unitary conjugation
 
-[中文，第 147 页](../paper.md#sec-30-3) · [English, p. 147](../paper.en.md#sec-30-3)
+[中文，第 148 页](../paper.md#sec-30-3) · [English, p. 148](../paper.en.md#sec-30-3)
 
 [`rotate_valid`](formal/Unified/UnitaryCoordinates.lean#L47) · [`set_row`](formal/Unified/RowPhases.lean#L36) · [`gauge_onto`](formal/Unified/SliceCodimension.lean#L53) · [`slice_dimension`](formal/Unified/SliceCodimension.lean#L72) · [`in_slice`](formal/Unified/SliceWitness.lean#L27) · [`slice_bound`](formal/Unified/SliceBound.lean#L45)
 
 <a id="sec-30-4"></a>
 ### 30.4　先给定生成元时的上界 · The bound when the generator is given first
 
-[中文，第 148 页](../paper.md#sec-30-4) · [English, p. 148](../paper.en.md#sec-30-4)
+[中文，第 149 页](../paper.md#sec-30-4) · [English, p. 149](../paper.en.md#sec-30-4)
 
 [`T56`](formal/Unified/PaperSampling.lean#L53) · [`family_bound`](formal/Unified/AnalyticFamily.lean#L34) · [`affine_from_anchor`](formal/Unified/FixedGenerator.lean#L59) · [`fixed_dimension`](formal/Unified/KnownBound.lean#L41) · [`fixed_generic`](formal/Unified/KnownBound.lean#L49)
 
 <a id="sec-31"></a>
 ### 31　固定生成元也无法克服的下界 · A lower bound even for a known generator
 
-[中文，第 149 页](../paper.md#sec-31) · [English, p. 149](../paper.en.md#sec-31)
+[中文，第 150 页](../paper.md#sec-31) · [English, p. 150](../paper.en.md#sec-31)
 
 [`T57`](formal/Unified/PaperBounds.lean#L16) · [`T58`](formal/Unified/PaperBounds.lean#L22) · [`lower`](formal/Unified/SamplingLowerBound.lean#L57) · [`all_fail`](formal/Unified/SamplingLowerBound.lean#L36) · [`joint_fail`](formal/Unified/SamplingLowerBound.lean#L45)
 
 <a id="sec-31-1"></a>
 ### 31.1　留下一个非零的实信号 · Retaining a nonzero real signal
 
-[中文，第 150 页](../paper.md#sec-31-1) · [English, p. 150](../paper.en.md#sec-31-1)
+[中文，第 151 页](../paper.md#sec-31-1) · [English, p. 151](../paper.en.md#sec-31-1)
 
 [`coefficient`](formal/Unified/WaveCoefficients.lean#L53) · [`spin_follows`](formal/Unified/DiagonalFlow.lean#L54) · [`amplitude_zero`](formal/Unified/OffDiagonalSignal.lean#L33) · [`invisible`](formal/Unified/Undersampling.lean#L45)
 
 <a id="sec-31-2"></a>
 ### 31.2　构造共同的生成元 · Constructing the common generator
 
-[中文，第 151 页](../paper.md#sec-31-2) · [English, p. 151](../paper.en.md#sec-31-2)
+[中文，第 152 页](../paper.md#sec-31-2) · [English, p. 152](../paper.en.md#sec-31-2)
 
 [`orbit_ode`](formal/Unified/SignalOrbit.lean#L48) · [`reference_rigid`](formal/Unified/SignalStates.lean#L54) · [`safe`](formal/Unified/SignalStates.lean#L31) · [`excess`](formal/Unified/SignalPurity.lean#L21) · [`not_rigid`](formal/Unified/SignalPurity.lean#L35)
 
 <a id="sec-31-3"></a>
 ### 31.3　已知生成元时的初步界 · Preliminary bounds for a given generator
 
-[中文，第 152 页](../paper.md#sec-31-3) · [English, p. 152](../paper.en.md#sec-31-3)
+[中文，第 153 页](../paper.md#sec-31-3) · [English, p. 153](../paper.en.md#sec-31-3)
 
 [`T59`](formal/Unified/PaperBounds.lean#L34) · [`adequate`](formal/Unified/ScheduleBounds.lean#L44) · [`necessary`](formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](formal/Unified/ScheduleBounds.lean#L57) · [`T69`](formal/Unified/PaperCritical.lean#L31)
 
 <a id="sec-31-4"></a>
 ### 31.4　没有有限聚点也能决定刚性 · Determination without finite accumulation
 
-[中文，第 153 页](../paper.md#sec-31-4) · [English, p. 153](../paper.en.md#sec-31-4)
+[中文，第 154 页](../paper.md#sec-31-4) · [English, p. 154](../paper.en.md#sec-31-4)
 
 [`T60`](formal/Unified/PaperBounds.lean#L39) · [`select_in`](formal/Unified/SparseSchedule.lean#L27) · [`escape`](formal/Unified/SparseSchedule.lean#L55) · [`sparse`](formal/Unified/SparseSchedule.lean#L70) · [`bad_transfer`](formal/Unified/ChangeBasis.lean#L87) · [`phases_counter`](formal/Unified/FiniteSchedule.lean#L32)
 
 <a id="sec-32"></a>
 ### 32　读数有误差时的精确判据 · An exact criterion with reading errors
 
-[中文，第 154 页](../paper.md#sec-32) · [English, p. 154](../paper.en.md#sec-32)
+[中文，第 155 页](../paper.md#sec-32) · [English, p. 155](../paper.en.md#sec-32)
 
 [`T61`](formal/Unified/PaperTolerance.lean#L16) · [`T61_sequence`](formal/Unified/PaperTolerance.lean#L21) · [`sequence_iff`](formal/Unified/ToleranceSequence.lean#L21) · [`exact_window`](formal/Unified/ExactContact.lean#L51)
 
 <a id="sec-32-1"></a>
 ### 32.1　逼近对数也会产生矛盾 · Even approximation to the logarithm is impossible
 
-[中文，第 155 页](../paper.md#sec-32-1) · [English, p. 155](../paper.en.md#sec-32-1)
+[中文，第 156 页](../paper.md#sec-32-1) · [English, p. 156](../paper.en.md#sec-32-1)
 
 [`minimum_power`](formal/Unified/NearLog.lean#L19) · [`no_near_log`](formal/Unified/NearLog.lean#L32) · [`flat_log`](formal/Unified/FlatLog.lean#L19) · [`flat_sum`](formal/Unified/FlatSamples.lean#L37) · [`exact_hits`](formal/Unified/ExactContact.lean#L19)
 
 <a id="sec-32-2"></a>
 ### 32.2　有界采样时的必要性 · Necessity for bounded sampling
 
-[中文，第 156 页](../paper.md#sec-32-2) · [English, p. 156](../paper.en.md#sec-32-2)
+[中文，第 157 页](../paper.md#sec-32-2) · [English, p. 157](../paper.en.md#sec-32-2)
 
 [`T62`](formal/Unified/PaperTolerance.lean#L24) · [`criterion_on`](formal/Unified/ToleranceCriterion.lean#L67) · [`sufficient`](formal/Unified/ToleranceCriterion.lean#L49) · [`necessary`](formal/Unified/ToleranceCriterion.lean#L57) · [`power_cover`](formal/Unified/ToleranceCover.lean#L26)
 
 <a id="sec-32-3"></a>
 ### 32.3　构造误差范围内的非恒定振幅 · A nonconstant amplitude within tolerance
 
-[中文，第 157 页](../paper.md#sec-32-3) · [English, p. 157](../paper.en.md#sec-32-3)
+[中文，第 158 页](../paper.md#sec-32-3) · [English, p. 158](../paper.en.md#sec-32-3)
 
 [`chord_time`](formal/Unified/ChordMinorant.lean#L38) · [`chord_factor`](formal/Unified/ChordMinorant.lean#L48) · [`minorant`](formal/Unified/SmallClock.lean#L18) · [`small_clock`](formal/Unified/SmallClock.lean#L37)
 
 <a id="sec-32-4"></a>
 ### 32.4　将振幅控制转为熵控制 · From amplitude control to entropy control
 
-[中文，第 158 页](../paper.md#sec-32-4) · [English, p. 158](../paper.en.md#sec-32-4)
+[中文，第 159 页](../paper.md#sec-32-4) · [English, p. 159](../paper.en.md#sec-32-4)
 
 [`proxy`](formal/Unified/PositiveReading.lean#L19) · [`attenuate`](formal/Unified/PositiveReading.lean#L45) · [`gain_control`](formal/Unified/AmplitudeLine.lean#L43) · [`phase_control`](formal/Unified/ToleranceWitness.lean#L21) · [`attenuated_orbit`](formal/Unified/ToleranceWitness.lean#L33) · [`counter`](formal/Unified/ToleranceWitness.lean#L54)
 
 <a id="sec-33"></a>
 ### 33　同时允许矩阵测量误差 · Allowing errors in the measured matrix
 
-[中文，第 159 页](../paper.md#sec-33) · [English, p. 159](../paper.en.md#sec-33)
+[中文，第 160 页](../paper.md#sec-33) · [English, p. 160](../paper.en.md#sec-33)
 
 [`T63`](formal/Unified/PaperTolerance.lean#L31) · [`scalar`](formal/Unified/EntropyModulus.lean#L54) · [`comparison`](formal/Unified/StateModulus.lean#L23) · [`distance_formula`](formal/Unified/SpectralDistance.lean#L42) · [`square_root_average`](formal/Unified/OverlapAverage.lean#L36)
 
 <a id="sec-33-1"></a>
 ### 33.1　用本征基的重叠比较两个谱 · Comparing spectra by overlaps of eigenbases
 
-[中文，第 160 页](../paper.md#sec-33-1) · [English, p. 160](../paper.en.md#sec-33-1)
+[中文，第 161 页](../paper.md#sec-33-1) · [English, p. 161](../paper.en.md#sec-33-1)
 
 [`weight_row`](formal/Unified/MatrixDistance.lean#L44) · [`weight_column`](formal/Unified/MatrixDistance.lean#L52) · [`distance_formula`](formal/Unified/SpectralDistance.lean#L42) · [`discrepancy`](formal/Unified/OverlapAverage.lean#L28) · [`comparison`](formal/Unified/StateModulus.lean#L23)
 
 <a id="sec-33-2"></a>
 ### 33.2　无须断言真实样本已合法 · When validity of the true samples is unknown
 
-[中文，第 161 页](../paper.md#sec-33-2) · [English, p. 161](../paper.en.md#sec-33-2)
+[中文，第 162 页](../paper.md#sec-33-2) · [English, p. 162](../paper.en.md#sec-33-2)
 
 [`T64`](formal/Unified/PaperTolerance.lean#L36) · [`T64_hidden`](formal/Unified/PaperTolerance.lean#L44) · [`T64_profile`](formal/Unified/PaperTolerance.lean#L50) · [`linear_value`](formal/Unified/ApproximateStates.lean#L37) · [`affine`](formal/Unified/ApproximateStates.lean#L57) · [`realized`](formal/Unified/NearbyReadings.lean#L17)
 
 <a id="sec-33-3"></a>
 ### 33.3　从误差上界排除负分支 · Excluding negative branches using the error bound
 
-[中文，第 162 页](../paper.md#sec-33-3) · [English, p. 162](../paper.en.md#sec-33-3)
+[中文，第 163 页](../paper.md#sec-33-3) · [English, p. 163](../paper.en.md#sec-33-3)
 
 [`negative`](formal/Unified/NegativeCost.lean#L16) · [`power_gap`](formal/Unified/NegativeCost.lean#L39) · [`shrink`](formal/Unified/SmallBudgets.lean#L31) · [`transfer`](formal/Unified/NearbyReadings.lean#L35) · [`near_hits`](formal/Unified/NearbyReadings.lean#L42)
 
 <a id="sec-34"></a>
 ### 34　两种误差必须在同一批样本上受控 · Both errors must be controlled at common samples
 
-[中文，第 163 页](../paper.md#sec-34) · [English, p. 163](../paper.en.md#sec-34)
+[中文，第 164 页](../paper.md#sec-34) · [English, p. 164](../paper.en.md#sec-34)
 
 [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T65_pair`](formal/Unified/PaperNearby.lean#L21) · [`sharp`](formal/Unified/JointCriterion.lean#L46) · [`obstruction`](formal/Unified/JointObstruction.lean#L27) · [`choose_witness`](formal/Unified/JointBudget.lean#L29)
 
 <a id="sec-34-1"></a>
 ### 34.1　等价的实多项式判据 · An equivalent real polynomial test
 
-[中文，第 164 页](../paper.md#sec-34-1) · [English, p. 164](../paper.en.md#sec-34-1)
+[中文，第 165 页](../paper.md#sec-34-1) · [English, p. 165](../paper.en.md#sec-34-1)
 
 [`T66`](formal/Unified/PaperNearby.lean#L26) · [`polynomial_test`](formal/Unified/PolynomialTolerance.lean#L24) · [`analytic_test`](formal/Unified/PolynomialTolerance.lean#L49) · [`poly_bound`](formal/Unified/MinorantPolynomial.lean#L38) · [`poly_nonzero`](formal/Unified/MinorantPolynomial.lean#L24)
 
 <a id="sec-34-2"></a>
 ### 34.2　解析误差与处处为正的误差 · Analytic and strictly positive tolerances
 
-[中文，第 165 页](../paper.md#sec-34-2) · [English, p. 165](../paper.en.md#sec-34-2)
+[中文，第 166 页](../paper.md#sec-34-2) · [English, p. 166](../paper.en.md#sec-34-2)
 
 [`T67`](formal/Unified/PaperNearby.lean#L34) · [`T67_positive`](formal/Unified/PaperNearby.lean#L40) · [`T67_power`](formal/Unified/PaperNearby.lean#L47) · [`analytic_zeros`](formal/Unified/AnalyticTolerance.lean#L40) · [`rapid_small`](formal/Unified/RapidTolerance.lean#L23)
 
 <a id="sec-35"></a>
 ### 35　已知生成元时的精确采样数 · Exact counts for a given generator
 
-[中文，第 166 页](../paper.md#sec-35) · [English, p. 166](../paper.en.md#sec-35)
+[中文，第 167 页](../paper.md#sec-35) · [English, p. 167](../paper.en.md#sec-35)
 
 [`T68`](formal/Unified/PaperCritical.lean#L17) · [`T69`](formal/Unified/PaperCritical.lean#L31) · [`T70`](formal/Unified/PaperCritical.lean#L40) · [`critical_windows`](formal/Unified/CriticalWindows.lean#L45) · [`window`](formal/Unified/CriticalWindows.lean#L87)
 
 <a id="sec-35-1"></a>
 ### 35.1　两种选点要求给出同一阈值 · Two sampling requirements, one threshold
 
-[中文，第 167 页](../paper.md#sec-35-1) · [English, p. 167](../paper.en.md#sec-35-1)
+[中文，第 168 页](../paper.md#sec-35-1) · [English, p. 168](../paper.en.md#sec-35-1)
 
 [`T59`](formal/Unified/PaperBounds.lean#L34) · [`T69`](formal/Unified/PaperCritical.lean#L31) · [`T69_minimum`](formal/Unified/PaperCritical.lean#L36) · [`T70`](formal/Unified/PaperCritical.lean#L40) · [`T70_one`](formal/Unified/PaperCritical.lean#L44)
 
 <a id="sec-35-2"></a>
 ### 35.2　在最大混合态附近对熵求导 · An entropy chart at the mixed state
 
-[中文，第 168 页](../paper.md#sec-35-2) · [English, p. 168](../paper.en.md#sec-35-2)
+[中文，第 169 页](../paper.md#sec-35-2) · [English, p. 169](../paper.en.md#sec-35-2)
 
 [`local_log`](formal/Unified/EntropyChart.lean#L21) · [`normalized`](formal/Unified/EntropyChart.lean#L115) · [`chart`](formal/Unified/EntropyChart.lean#L167) · [`full_rank`](formal/Unified/SamplingWindow.lean#L22)
 
 <a id="sec-35-3"></a>
 ### 35.3　二维平面与正则半径 · A plane and a regular radius
 
-[中文，第 169 页](../paper.md#sec-35-3) · [English, p. 169](../paper.en.md#sec-35-3)
+[中文，第 170 页](../paper.md#sec-35-3) · [English, p. 170](../paper.en.md#sec-35-3)
 
 [`turn`](formal/Unified/CoherencePlane.lean#L87) · [`phase`](formal/Unified/CoherencePlane.lean#L118) · [`radius`](formal/Unified/RadialFrame.lean#L39) · [`radial`](formal/Unified/RadialFrame.lean#L73) · [`polar`](formal/Unified/RadialFrame.lean#L79)
 
 <a id="sec-35-4"></a>
 ### 35.4　同一水平上的三个相位 · Three phases at the same level
 
-[中文，第 170 页](../paper.md#sec-35-4) · [English, p. 170](../paper.en.md#sec-35-4)
+[中文，第 171 页](../paper.md#sec-35-4) · [English, p. 171](../paper.en.md#sec-35-4)
 
 [`full_frame`](formal/Unified/SamplingWindow.lean#L56) · [`scaled_hit`](formal/Unified/RadialFrame.lean#L134) · [`cross_reading`](formal/Unified/SamplingDirections.lean#L102)
 
 <a id="sec-35-5"></a>
 ### 35.5　让其余初值方向也影响读数 · Making the remaining directions visible
 
-[中文，第 171 页](../paper.md#sec-35-5) · [English, p. 171](../paper.en.md#sec-35-5)
+[中文，第 172 页](../paper.md#sec-35-5) · [English, p. 172](../paper.en.md#sec-35-5)
 
 [`pair_inj`](formal/Unified/VisibleModes.lean#L27) · [`complement`](formal/Unified/VisibleModes.lean#L33) · [`tilted`](formal/Unified/VisibleModes.lean#L65)
 
 <a id="sec-35-6"></a>
 ### 35.6　用同一个生成元实现整个族 · One generator for the whole family
 
-[中文，第 172 页](../paper.md#sec-35-6) · [English, p. 172](../paper.en.md#sec-35-6)
+[中文，第 173 页](../paper.md#sec-35-6) · [English, p. 173](../paper.en.md#sec-35-6)
 
 [`march_ode`](formal/Unified/SampleEvolution.lean#L44) · [`follow_analytic`](formal/Unified/SampleEvolution.lean#L81) · [`realize`](formal/Unified/SampleEvolution.lean#L86)
 
 <a id="sec-35-7"></a>
 ### 35.7　从整圈返回分离附加方向 · Separating the modes at full turns
 
-[中文，第 173 页](../paper.md#sec-35-7) · [English, p. 173](../paper.en.md#sec-35-7)
+[中文，第 174 页](../paper.md#sec-35-7) · [English, p. 174](../paper.en.md#sec-35-7)
 
 [`samples`](formal/Unified/SamplingDirections.lean#L33) · [`row_return`](formal/Unified/SamplingDirections.lean#L52) · [`separate`](formal/Unified/SampleEvolution.lean#L150) · [`direction`](formal/Unified/SamplingInverse.lean#L106)
 
 <a id="sec-35-8"></a>
 ### 35.8　临界方程组的可逆性 · Inverting the critical system
 
-[中文，第 174 页](../paper.md#sec-35-8) · [English, p. 174](../paper.en.md#sec-35-8)
+[中文，第 175 页](../paper.md#sec-35-8) · [English, p. 175](../paper.en.md#sec-35-8)
 
 [`rows_separate`](formal/Unified/SamplingDirections.lean#L66) · [`nonsingular`](formal/Unified/SamplingInverse.lean#L124) · [`line_test`](formal/Unified/SamplingInverse.lean#L21) · [`vary`](formal/Unified/SamplingInverse.lean#L43)
 
 <a id="sec-35-9"></a>
 ### 35.9　在整个紧区间上保持正定 · Preserving positivity on a compact interval
 
-[中文，第 175 页](../paper.md#sec-35-9) · [English, p. 175](../paper.en.md#sec-35-9)
+[中文，第 176 页](../paper.md#sec-35-9) · [English, p. 176](../paper.en.md#sec-35-9)
 
 [`usable`](formal/Unified/SamplingWindow.lean#L127) · [`open_failure`](formal/Unified/SamplingDirections.lean#L126) · [`local_failure`](formal/Unified/SamplingWindow.lean#L149) · [`bad_open`](formal/Unified/SamplingWindow.lean#L165)
 
 <a id="sec-35-10"></a>
 ### 35.10　把所有时刻放进给定区间 · Placing the schedule inside the window
 
-[中文，第 176 页](../paper.md#sec-35-10) · [English, p. 176](../paper.en.md#sec-35-10)
+[中文，第 177 页](../paper.md#sec-35-10) · [English, p. 177](../paper.en.md#sec-35-10)
 
 [`fit_times`](formal/Unified/SamplingClock.lean#L34) · [`retime`](formal/Unified/SamplingClock.lean#L20) · [`failure_box`](formal/Unified/CriticalWindows.lean#L20) · [`window`](formal/Unified/CriticalWindows.lean#L87)
 
 <a id="sec-35-11"></a>
 ### 35.11　最小性与几乎处处的判据 · Minimality and the almost-everywhere test
 
-[中文，第 177 页](../paper.md#sec-35-11) · [English, p. 177](../paper.en.md#sec-35-11)
+[中文，第 178 页](../paper.md#sec-35-11) · [English, p. 178](../paper.en.md#sec-35-11)
 
 [`sharp_volume`](formal/Unified/CriticalWindows.lean#L125) · [`T70_extension`](formal/Unified/PaperCritical.lean#L51) · [`T70_states`](formal/Unified/PaperCritical.lean#L77) · [`fixed_window`](formal/Unified/KnownBound.lean#L55)
 
 <a id="sec-35-12"></a>
 ### 35.12　一维边界与采样次序 · Dimension one and the order of choices
 
-[中文，第 178 页](../paper.md#sec-35-12) · [English, p. 178](../paper.en.md#sec-35-12)
+[中文，第 179 页](../paper.md#sec-35-12) · [English, p. 179](../paper.en.md#sec-35-12)
 
 [`scalar_failure`](formal/Unified/SharpSampling.lean#L20) · [`T69_minimum`](formal/Unified/PaperCritical.lean#L36) · [`T70_one`](formal/Unified/PaperCritical.lean#L44) · [`T70_state_one`](formal/Unified/PaperCritical.lean#L88)
 
 <a id="sec-35-13"></a>
 ### 35.13　二能级例子中的四次命中 · Four hits in two dimensions
 
-[中文，第 179 页](../paper.md#sec-35-13) · [English, p. 179](../paper.en.md#sec-35-13)
+[中文，第 180 页](../paper.md#sec-35-13) · [English, p. 180](../paper.en.md#sec-35-13)
 
 [`full_frame`](formal/Unified/SamplingWindow.lean#L56) · [`march_ode`](formal/Unified/SampleEvolution.lean#L44) · [`samples`](formal/Unified/SamplingDirections.lean#L33) · [`T68`](formal/Unified/PaperCritical.lean#L17)
 
 <a id="sec-36"></a>
-### 36　形式化范围与复验 · Formalization and verification
+### 36　不预设整体幺正的守恒问题 · Conservation without a global unitary
 
-[中文，第 180 页](../paper.md#sec-36) · [English, p. 180](../paper.en.md#sec-36)
+[中文，第 181 页](../paper.md#sec-36) · [English, p. 181](../paper.en.md#sec-36)
 
-[`D1`](formal/Unified/Paper.lean#L28) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T55_refined`](formal/Unified/PaperSlice.lean#L16) · [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T70`](formal/Unified/PaperCritical.lean#L40)
+[`T71`](formal/Unified/PaperCosmos.lean#L49) · [`T78`](formal/Unified/PaperCosmos.lean#L243) · [`T88`](formal/Unified/PaperCosmos.lean#L478) · [`T94`](formal/Unified/PaperCosmos.lean#L604) · [`T96`](formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-36-1"></a>
+### 36.1　制备能追溯多远 · How far back can a preparation be traced?
+
+[中文，第 182 页](../paper.md#sec-36-1) · [English, p. 182](../paper.en.md#sec-36-1)
+
+[`D8`](formal/Unified/PaperCosmos.lean#L17) · [`T71`](formal/Unified/PaperCosmos.lean#L49) · [`core_basis`](formal/Unified/Calibration.lean#L71) · [`dilute_span`](formal/Unified/Calibration.lean#L36)
+
+<a id="sec-36-2"></a>
+### 36.2　从任意深度的前驱构造逆映射 · Constructing an inverse from arbitrarily deep predecessors
+
+[中文，第 183 页](../paper.md#sec-36-2) · [English, p. 183](../paper.en.md#sec-36-2)
+
+[`T71`](formal/Unified/PaperCosmos.lean#L49) · [`access_core`](formal/Unified/FiniteCosmos.lean#L18) · [`compact_steps`](formal/Unified/DeepHistories.lean#L70) · [`reverse_step`](formal/Unified/DeepHistories.lean#L90)
+
+<a id="sec-36-3"></a>
+### 36.3　满射为何保持重数 · Why surjectivity preserves multiplicities
+
+[中文，第 184 页](../paper.md#sec-36-3) · [English, p. 184](../paper.en.md#sec-36-3)
+
+[`T71`](formal/Unified/PaperCosmos.lean#L49) · [`response_one`](formal/Unified/FrameTransport.lean#L88) · [`frame_doubly`](formal/Unified/FrameTransport.lean#L108) · [`eigen_transport`](formal/Unified/FrameTransport.lean#L123) · [`reverse_spectrum`](formal/Unified/PositiveStep.lean#L51)
+
+<a id="sec-36-4"></a>
+### 36.4　一个读数与全部输入 · One reading across all inputs
+
+[中文，第 185 页](../paper.md#sec-36-4) · [English, p. 185](../paper.en.md#sec-36-4)
+
+[`T71`](formal/Unified/PaperCosmos.lean#L49) · [`prior_spectrum`](formal/Unified/PositiveStep.lean#L79) · [`entropy_spectrum`](formal/Unified/PositiveStep.lean#L96) · [`purity_onto`](formal/Unified/PurityReturn.lean#L70)
+
+<a id="sec-36-5"></a>
+### 36.5　有限维总量与两个反例 · The finite total and two counterexamples
+
+[中文，第 186 页](../paper.md#sec-36-5) · [English, p. 186](../paper.en.md#sec-36-5)
+
+[`T72`](formal/Unified/PaperCosmos.lean#L66) · [`T72_transpose`](formal/Unified/PaperCosmos.lean#L81) · [`T72_noise`](formal/Unified/PaperCosmos.lean#L93) · [`T72_panels`](formal/Unified/PaperCosmos.lean#L106)
 
 <a id="sec-37"></a>
-### 37　讨论与结论 · Discussion and conclusions
+### 37　两个代价定义的称序 · Information from two costs
 
-[中文，第 181 页](../paper.md#sec-37) · [English, p. 181](../paper.en.md#sec-37)
+[中文，第 187 页](../paper.md#sec-37) · [English, p. 187](../paper.en.md#sec-37)
 
-[`T14`](formal/Unified/PaperExtension.lean#L40) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T51`](formal/Unified/PaperSampling.lean#L18) · [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T69`](formal/Unified/PaperCritical.lean#L31)
+[`D9`](formal/Unified/PaperCosmos.lean#L29) · [`bayes_bounds`](formal/Unified/DecisionRisk.lean#L57) · [`continuous_profile`](formal/Unified/DecisionRisk.lean#L84) · [`split_total`](formal/Unified/PriorLaws.lean#L24)
 
-## 统一理论的公开定理 · 1,654 public theorems in Unified
+<a id="sec-37-1"></a>
+### 37.1　比较全部决策的精确条件 · An exact test for comparison of decisions
+
+[中文，第 188 页](../paper.md#sec-37-1) · [English, p. 188](../paper.en.md#sec-37-1)
+
+[`T73`](formal/Unified/PaperCosmos.lean#L120) · [`sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) · [`error_closure`](formal/Unified/ErrorComparison.lean#L68) · [`positive_axes`](formal/Unified/ErrorComparison.lean#L44)
+
+<a id="sec-37-2"></a>
+### 37.2　一次积分何时足够 · When does one integral suffice?
+
+[中文，第 189 页](../paper.md#sec-37-2) · [English, p. 189](../paper.en.md#sec-37-2)
+
+[`T74`](formal/Unified/PaperCosmos.lean#L134) · [`T74_infinite`](formal/Unified/PaperCosmos.lean#L147) · [`one_finite`](formal/Unified/PriorLaws.lean#L40) · [`infinite_warning`](formal/Unified/SingularLoss.lean#L99)
+
+<a id="sec-37-3"></a>
+### 37.3　量子输入和乘法次序 · Quantum inputs and the order of multiplication
+
+[中文，第 190 页](../paper.md#sec-37-3) · [English, p. 190](../paper.en.md#sec-37-3)
+
+[`D10`](formal/Unified/PaperCosmos.lean#L34) · [`opposite`](formal/Unified/FieldStates.lean#L28) · [`normalized`](formal/Unified/FieldStates.lean#L41) · [`quantum_convex`](formal/Unified/QuantumComparison.lean#L15) · [`T75`](formal/Unified/PaperCosmos.lean#L162)
+
+<a id="sec-37-4"></a>
+### 37.4　单向物理操作和反向模拟 · One-way operations and reverse simulation
+
+[中文，第 191 页](../paper.md#sec-37-4) · [English, p. 191](../paper.en.md#sec-37-4)
+
+[`T75`](formal/Unified/PaperCosmos.lean#L162) · [`schwarz`](formal/Unified/QuantumComparison.lean#L31) · [`exact_observables`](formal/Unified/QuantumComparison.lean#L42) · [`complete_slice`](formal/Unified/QuantumComparison.lean#L59)
+
+<a id="sec-37-5"></a>
+### 37.5　不求逆的最优性证书 · An optimality certificate without inversion
+
+[中文，第 192 页](../paper.md#sec-37-5) · [English, p. 192](../paper.en.md#sec-37-5)
+
+[`certificate`](formal/Unified/SquareGap.lean#L71) · [`increment`](formal/Unified/SquareGap.lean#L39) · [`scalar_increment`](formal/Unified/SquareGap.lean#L49) · [`sufficient_decisions`](formal/Unified/SquareGap.lean#L100)
+
+<a id="sec-38"></a>
+### 38　参照态从哪里来 · Where does the reference come from?
+
+[中文，第 193 页](../paper.md#sec-38) · [English, p. 193](../paper.en.md#sec-38)
+
+[`T76`](formal/Unified/PaperCosmos.lean#L180) · [`T76_infinite`](formal/Unified/PaperCosmos.lean#L193) · [`mixed_cyclic`](formal/Unified/IntrinsicTrace.lean#L93) · [`no_trace`](formal/Unified/IntrinsicTrace.lean#L16)
+
+<a id="sec-38-1"></a>
+### 38.1　全矩阵实验返回原来的增益 · Recovering the original matrix gain
+
+[中文，第 194 页](../paper.md#sec-38-1) · [English, p. 194](../paper.en.md#sec-38-1)
+
+[`matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93) · [`matrix_profile`](formal/Unified/MatrixPrior.lean#L124) · [`stationarity`](formal/Unified/MatrixPrior.lean#L61) · [`decision_identity`](formal/Unified/MatrixPrior.lean#L72)
+
+<a id="sec-38-2"></a>
+### 38.2　称、序和总量逐一相接 · Matching both components and the total
+
+[中文，第 195 页](../paper.md#sec-38-2) · [English, p. 195](../paper.en.md#sec-38-2)
+
+[`T77`](formal/Unified/PaperCosmos.lean#L208) · [`T77_total`](formal/Unified/PaperCosmos.lean#L227) · [`fixed_risk`](formal/Unified/MatrixSplit.lean#L38) · [`fixed_profile`](formal/Unified/MatrixSplit.lean#L51)
+
+<a id="sec-38-3"></a>
+### 38.3　不同时间切片如何比较 · How to compare different time slices
+
+[中文，第 196 页](../paper.md#sec-38-3) · [English, p. 196](../paper.en.md#sec-38-3)
+
+[`T78`](formal/Unified/PaperCosmos.lean#L243) · [`T78_finite`](formal/Unified/PaperCosmos.lean#L265) · [`pull_cost`](formal/Unified/CovariantSlice.lean#L36) · [`slice_independence`](formal/Unified/CovariantSlice.lean#L58)
+
+<a id="sec-39"></a>
+### 39　无限维的积分与谱 · Integration and spectra in infinite dimension
+
+[中文，第 197 页](../paper.md#sec-39) · [English, p. 197](../paper.en.md#sec-39)
+
+[`kosaki_identity`](formal/Unified/KosakiRisk.lean#L75) · [`parallel_eq`](formal/Unified/KosakiRisk.lean#L44) · [`T79`](formal/Unified/PaperCosmos.lean#L283) · [`T80`](formal/Unified/PaperCosmos.lean#L310)
+
+<a id="sec-39-1"></a>
+### 39.1　与算符相对熵的接口 · Connection with operator relative entropy
+
+[中文，第 198 页](../paper.md#sec-39-1) · [English, p. 198](../paper.en.md#sec-39-1)
+
+[`T79_variational`](formal/Unified/PaperCosmos.lean#L296) · [`variational_glb`](formal/Unified/VariationalEntropy.lean#L29) · [`cost_substitution`](formal/Unified/VariationalEntropy.lean#L18)
+
+<a id="sec-39-2"></a>
+### 39.2　任意可测空间的标量实验 · Scalar experiments on measurable spaces
+
+[中文，第 199 页](../paper.md#sec-39-2) · [English, p. 199](../paper.en.md#sec-39-2)
+
+[`T79`](formal/Unified/PaperCosmos.lean#L283) · [`scalar_gap`](formal/Unified/SpectralKernel.lean#L35) · [`bayes_formula`](formal/Unified/SpectralRisk.lean#L74) · [`kernel_profile`](formal/Unified/SpectralEntropy.lean#L25)
+
+<a id="sec-39-3"></a>
+### 39.3　奇异端点与扩展相对熵 · Singular endpoints and extended relative entropy
+
+[中文，第 200 页](../paper.md#sec-39-3) · [English, p. 200](../paper.en.md#sec-39-3)
+
+[`T79`](formal/Unified/PaperCosmos.lean#L283) · [`integrate_kernel`](formal/Unified/SpectralKernel.lean#L89) · [`singular_atom`](formal/Unified/SpectralKernel.lean#L68) · [`kernel_tonelli`](formal/Unified/SpectralEntropy.lean#L36)
+
+<a id="sec-39-4"></a>
+### 39.4　一般量子实验的标量谱 · A scalar spectrum for quantum experiments
+
+[中文，第 201 页](../paper.md#sec-39-4) · [English, p. 201](../paper.en.md#sec-39-4)
+
+[`T80`](formal/Unified/PaperCosmos.lean#L310) · [`T80_integral`](formal/Unified/PaperCosmos.lean#L324) · [`representation`](formal/Unified/PencilRepresentation.lean#L21) · [`unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40)
+
+<a id="sec-39-5"></a>
+### 39.5　共同零空间与两个实二次型 · The common null space and two real forms
+
+[中文，第 202 页](../paper.md#sec-39-5) · [English, p. 202](../paper.en.md#sec-39-5)
+
+[`null_iff`](formal/Unified/RemoveKernel.lean#L37) · [`finite_diagonal`](formal/Unified/RemoveKernel.lean#L73) · [`normalized_model`](formal/Unified/JointForms.lean#L55) · [`positive_diagonal`](formal/Unified/RemoveKernel.lean#L47)
+
+<a id="sec-39-6"></a>
+### 39.6　同一有限模型处理所有先验 · One finite model for every prior
+
+[中文，第 203 页](../paper.md#sec-39-6) · [English, p. 203](../paper.en.md#sec-39-6)
+
+[`finite_model`](formal/Unified/FinitePencil.lean#L76) · [`diagonal_gap`](formal/Unified/FinitePencil.lean#L67) · [`mass`](formal/Unified/FinitePencil.lean#L48) · [`packet_cut`](formal/Unified/FieldCuts.lean#L36)
+
+<a id="sec-39-7"></a>
+### 39.7　从有限决策到共同极限 · From finite tests to one limiting measure
+
+[中文，第 204 页](../paper.md#sec-39-7) · [English, p. 204](../paper.en.md#sec-39-7)
+
+[`cut_limit`](formal/Unified/FieldCuts.lean#L62) · [`limit_functional`](formal/Unified/PencilMeasure.lean#L34) · [`weak_limit`](formal/Unified/PencilMeasure.lean#L57) · [`representation`](formal/Unified/PencilRepresentation.lean#L21)
+
+<a id="sec-40"></a>
+### 40　有聚点的先验读数决定整个谱 · Priors with a limit point determine the spectrum
+
+[中文，第 205 页](../paper.md#sec-40) · [English, p. 205](../paper.en.md#sec-40)
+
+[`T81`](formal/Unified/PaperCosmos.lean#L341) · [`transform`](formal/Unified/ResolventTests.lean#L69) · [`divided`](formal/Unified/ResolventTests.lean#L28) · [`coord_inj`](formal/Unified/ResolventTests.lean#L22)
+
+<a id="sec-40-1"></a>
+### 40.1　从差商恢复全部矩 · Recovering every moment by divided differences
+
+[中文，第 206 页](../paper.md#sec-40-1) · [English, p. 206](../paper.en.md#sec-40-1)
+
+[`moment_cont`](formal/Unified/PriorMoments.lean#L14) · [`moment_step`](formal/Unified/PriorMoments.lean#L28) · [`interior_moments`](formal/Unified/PriorMoments.lean#L40) · [`determined`](formal/Unified/AxisDetermination.lean#L38)
+
+<a id="sec-40-2"></a>
+### 40.2　一个始终有限的守恒检验 · A conservation test that is always finite
+
+[中文，第 207 页](../paper.md#sec-40-2) · [English, p. 207](../paper.en.md#sec-40-2)
+
+[`T82`](formal/Unified/PaperCosmos.lean#L359) · [`mean_finite`](formal/Unified/SparseRecovery.lean#L41) · [`mean_ae`](formal/Unified/SparseRecovery.lean#L51) · [`accumulation_filter`](formal/Unified/SparseRecovery.lean#L15)
+
+<a id="sec-40-3"></a>
+### 40.3　任何有限先验清单都有盲点 · Blind spots of any finite prior list
+
+[中文，第 208 页](../paper.md#sec-40-3) · [English, p. 208](../paper.en.md#sec-40-3)
+
+[`T83`](formal/Unified/PaperCosmos.lean#L372) · [`listed`](formal/Unified/RationalDecisions.lean#L44) · [`only_listed`](formal/Unified/RationalDecisions.lean#L60) · [`exact_test`](formal/Unified/FiniteScores.lean#L71)
+
+<a id="sec-41"></a>
+### 41　物理历史、规范和柯西数据 · Physical histories, gauge and Cauchy data
+
+[中文，第 209 页](../paper.md#sec-41) · [English, p. 209](../paper.en.md#sec-41)
+
+[`T84`](formal/Unified/PaperCosmos.lean#L387) · [`T84_detection`](formal/Unified/PaperCosmos.lean#L402) · [`descends`](formal/Unified/RelationalGravity.lean#L20) · [`bounded_factor`](formal/Unified/RelationalGravity.lean#L37)
+
+<a id="sec-41-1"></a>
+### 41.1　完整初值如何用于引力系统 · Using complete initial data for gravity
+
+[中文，第 210 页](../paper.md#sec-41-1) · [English, p. 210](../paper.en.md#sec-41-1)
+
+[`T84`](formal/Unified/PaperCosmos.lean#L387) · [`bounded_factor`](formal/Unified/RelationalGravity.lean#L37) · [`point_profile`](formal/Unified/RelationalGravity.lean#L71) · [`T85`](formal/Unified/PaperCosmos.lean#L418) · [`T86`](formal/Unified/PaperCosmos.lean#L441)
+
+<a id="sec-41-2"></a>
+### 41.2　从源的单侧解开始 · Starting from one-sided source solutions
+
+[中文，第 211 页](../paper.md#sec-41-2) · [English, p. 211](../paper.en.md#sec-41-2)
+
+[`green_representative`](formal/Unified/GreenCut.lean#L139) · [`subsidiary`](formal/Unified/GreenCut.lean#L116) · [`local_support`](formal/Unified/GreenCut.lean#L19) · [`constraint_zero`](formal/Unified/GreenCut.lean#L113)
+
+<a id="sec-41-3"></a>
+### 41.3　将任意物理源移入时带 · Moving a physical source into the band
+
+[中文，第 212 页](../paper.md#sec-41-3) · [English, p. 212](../paper.en.md#sec-41-3)
+
+[`subsidiary`](formal/Unified/GreenCut.lean#L116) · [`cut_compact`](formal/Unified/GreenCut.lean#L47) · [`stays_physical`](formal/Unified/GreenCut.lean#L130) · [`green_representative`](formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-41-4"></a>
+### 41.4　物质场的时间切片定理 · Time slices for matter fields
+
+[中文，第 213 页](../paper.md#sec-41-4) · [English, p. 213](../paper.en.md#sec-41-4)
+
+[`T85`](formal/Unified/PaperCosmos.lean#L418) · [`time_slice`](formal/Unified/FieldNet.lean#L24) · [`equality_algebra`](formal/Unified/FieldNet.lean#L41) · [`field_costs`](formal/Unified/FieldConservation.lean#L19)
+
+<a id="sec-41-5"></a>
+### 41.5　平直时空上的线性化引力 · Linearized gravity on flat spacetime
+
+[中文，第 214 页](../paper.md#sec-41-5) · [English, p. 214](../paper.en.md#sec-41-5)
+
+[`subsidiary_wave`](formal/Unified/FlatEinstein.lean#L67) · [`linear_bianchi`](formal/Unified/FlatEinstein.lean#L100) · [`fixed_wave`](formal/Unified/FlatEinstein.lean#L108) · [`pure_gauge`](formal/Unified/FlatEinstein.lean#L118)
+
+<a id="sec-41-6"></a>
+### 41.6　带约束的引力量子场 · The constrained gravitational field
+
+[中文，第 215 页](../paper.md#sec-41-6) · [English, p. 215](../paper.en.md#sec-41-6)
+
+[`T86`](formal/Unified/PaperCosmos.lean#L441) · [`gravity_band`](formal/Unified/GravitySystem.lean#L119) · [`from_waves`](formal/Unified/GravitySystem.lean#L107) · [`green_representative`](formal/Unified/GreenCut.lean#L139)
+
+<a id="sec-42"></a>
+### 42　膨胀时空中的无限模系统 · Infinitely many modes on an expanding spacetime
+
+[中文，第 216 页](../paper.md#sec-42) · [English, p. 216](../paper.en.md#sec-42)
+
+[`legendre`](formal/Unified/FLRWModes.lean#L23) · [`hamilton_eq`](formal/Unified/HamiltonMode.lean#L27) · [`friction`](formal/Unified/FLRWModes.lean#L41) · [`T87`](formal/Unified/PaperCosmos.lean#L463)
+
+<a id="sec-42-1"></a>
+### 42.1　从局部存在到整个时间区间 · From local existence to the entire interval
+
+[中文，第 217 页](../paper.md#sec-42-1) · [English, p. 217](../paper.en.md#sec-42-1)
+
+[`linear_steps`](formal/Unified/LinearSlab.lean#L13) · [`glue`](formal/Unified/PatchFlow.lean#L15) · [`across`](formal/Unified/PatchFlow.lean#L65) · [`cauchy`](formal/Unified/HamiltonMode.lean#L44)
+
+<a id="sec-42-2"></a>
+### 42.2　辛形式给出显式逆映射 · An explicit inverse from the symplectic form
+
+[中文，第 218 页](../paper.md#sec-42-2) · [English, p. 218](../paper.en.md#sec-42-2)
+
+[`wronskian`](formal/Unified/HamiltonMode.lean#L59) · [`area`](formal/Unified/CanonicalFlow.lean#L52) · [`reconstruction`](formal/Unified/CanonicalFlow.lean#L61) · [`determined`](formal/Unified/CanonicalFlow.lean#L79)
+
+<a id="sec-42-3"></a>
+### 42.3　没有共同紫外截断的柯西问题 · The Cauchy problem without a common ultraviolet cutoff
+
+[中文，第 219 页](../paper.md#sec-42-3) · [English, p. 219](../paper.en.md#sec-42-3)
+
+[`T87`](formal/Unified/PaperCosmos.lean#L463) · [`nondegenerate`](formal/Unified/ModeSpace.lean#L62) · [`canonical`](formal/Unified/SlabDynamics.lean#L31) · [`canonical_back`](formal/Unified/SlabDynamics.lean#L35) · [`cauchy_data`](formal/Unified/SlabDynamics.lean#L56)
+
+<a id="sec-42-4"></a>
+### 42.4　宇宙称序守恒的场论形式 · Cosmological conservation on a field algebra
+
+[中文，第 220 页](../paper.md#sec-42-4) · [English, p. 220](../paper.en.md#sec-42-4)
+
+[`T88`](formal/Unified/PaperCosmos.lean#L478) · [`slice_range`](formal/Unified/SlabDynamics.lean#L76) · [`equal_sector`](formal/Unified/CosmicField.lean#L21) · [`local_relation`](formal/Unified/SlabDynamics.lean#L70)
+
+<a id="sec-42-5"></a>
+### 42.5　何时能称为整体守恒 · When is the result global?
+
+[中文，第 221 页](../paper.md#sec-42-5) · [English, p. 221](../paper.en.md#sec-42-5)
+
+[`T89`](formal/Unified/PaperCosmos.lean#L499) · [`cosmic_complete`](formal/Unified/CosmicField.lean#L44) · [`T78`](formal/Unified/PaperCosmos.lean#L243) · [`T95`](formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-43"></a>
+### 43　一个膨胀宇宙中的量子场实例 · A quantum field in an expanding universe
+
+[中文，第 222 页](../paper.md#sec-43) · [English, p. 222](../paper.en.md#sec-43)
+
+[`T90`](formal/Unified/PaperCosmos.lean#L518) · [`T91`](formal/Unified/PaperCosmos.lean#L532) · [`T92_field`](formal/Unified/PaperCosmos.lean#L571) · [`T94`](formal/Unified/PaperCosmos.lean#L604) · [`T96`](formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-43-1"></a>
+### 43.1　高斯核的正性 · Positivity of the Gaussian kernel
+
+[中文，第 223 页](../paper.md#sec-43-1) · [English, p. 223](../paper.en.md#sec-43-1)
+
+[`gram_power`](formal/Unified/GramPositive.lean#L19) · [`exp_gram`](formal/Unified/GramPositive.lean#L44) · [`positive`](formal/Unified/GaussianKernel.lean#L68) · [`factor`](formal/Unified/GaussianKernel.lean#L58)
+
+<a id="sec-43-2"></a>
+### 43.2　完成希尔伯特空间与 Weyl 关系 · Hilbert completion and the Weyl relations
+
+[中文，第 224 页](../paper.md#sec-43-2) · [English, p. 224](../paper.en.md#sec-43-2)
+
+[`T90`](formal/Unified/PaperCosmos.lean#L518) · [`ket_pair`](formal/Unified/KetSpace.lean#L45) · [`isometry`](formal/Unified/KetSpace.lean#L63) · [`canonical_relations`](formal/Unified/WeylRelations.lean#L39)
+
+<a id="sec-43-3"></a>
+### 43.3　正则性与无限维数 · Regularity and infinite dimension
+
+[中文，第 225 页](../paper.md#sec-43-3) · [English, p. 225](../paper.en.md#sec-43-3)
+
+[`ket_line`](formal/Unified/RegularWeyl.lean#L29) · [`Weyl_on_span`](formal/Unified/RegularWeyl.lean#L46) · [`strong`](formal/Unified/RegularWeyl.lean#L58) · [`independent`](formal/Unified/InfiniteField.lean#L34) · [`unbounded_dimension`](formal/Unified/InfiniteField.lean#L46)
+
+<a id="sec-43-4"></a>
+### 43.4　无需引用可实现性判据的反证 · A direct obstruction to implementation
+
+[中文，第 226 页](../paper.md#sec-43-4) · [English, p. 226](../paper.en.md#sec-43-4)
+
+[`T91`](formal/Unified/PaperCosmos.lean#L532) · [`finite_coeff`](formal/Unified/FiniteExcitation.lean#L53) · [`tail_frequent`](formal/Unified/NoImplementer.lean#L23) · [`no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55)
+
+<a id="sec-43-5"></a>
+### 43.5　辐射背景与整数频率的解 · Radiation background and integer-frequency solutions
+
+[中文，第 227 页](../paper.md#sec-43-5) · [English, p. 227](../paper.en.md#sec-43-5)
+
+[`T92`](formal/Unified/PaperCosmos.lean#L543) · [`T92_response`](formal/Unified/PaperCosmos.lean#L559) · [`pulse_mode`](formal/Unified/Radiation.lean#L37) · [`endpoint`](formal/Unified/Radiation.lean#L46)
+
+<a id="sec-43-6"></a>
+### 43.6　不改变标签时的幺正实现 · Unitary implementation at unchanged labels
+
+[中文，第 228 页](../paper.md#sec-43-6) · [English, p. 228](../paper.en.md#sec-43-6)
+
+[`T92_field`](formal/Unified/PaperCosmos.lean#L571) · [`label_CCR`](formal/Unified/ExpandingWeyl.lean#L44) · [`label_law`](formal/Unified/ExpandingWeyl.lean#L35) · [`impossible`](formal/Unified/ExpandingWeyl.lean#L54) · [`dilation`](formal/Unified/ExpandingWeyl.lean#L17)
+
+<a id="sec-43-7"></a>
+### 43.7　选择正而有限的参照实验 · Choosing a positive finite experiment
+
+[中文，第 229 页](../paper.md#sec-43-7) · [English, p. 229](../paper.en.md#sec-43-7)
+
+[`T93`](formal/Unified/PaperCosmos.lean#L592) · [`finite_signal`](formal/Unified/FiniteSignal.lean#L35) · [`prior_positive`](formal/Unified/MixedReference.lean#L21) · [`dilute_total`](formal/Unified/HalfBit.lean#L40)
+
+<a id="sec-43-8"></a>
+### 43.8　每个非零波矢恰有两个张量偏振 · Two tensor polarizations at each nonzero wave vector
+
+[中文，第 230 页](../paper.md#sec-43-8) · [English, p. 230](../paper.en.md#sec-43-8)
+
+[`T94_tensor`](formal/Unified/PaperCosmos.lean#L626) · [`onto`](formal/Unified/TensorTrace.lean#L32) · [`positive_freq`](formal/Unified/TensorTorus.lean#L17) · [`band`](formal/Unified/TensorTorus.lean#L39)
+
+<a id="sec-43-9"></a>
+### 43.9　同一模型中的四个结论 · Four conclusions in a single model
+
+[中文，第 231 页](../paper.md#sec-43-9) · [English, p. 231](../paper.en.md#sec-43-9)
+
+[`T94`](formal/Unified/PaperCosmos.lean#L604) · [`regular_infinite`](formal/Unified/PhysicalSector.lean#L17) · [`witness`](formal/Unified/TensorTorus.lean#L75) · [`signal`](formal/Unified/GaussianSignal.lean#L45) · [`opposite_value`](formal/Unified/GaussianSignal.lean#L26)
+
+<a id="sec-44"></a>
+### 44　从场生成元到冯诺依曼代数 · From field generators to a von Neumann algebra
+
+[中文，第 232 页](../paper.md#sec-44) · [English, p. 232](../paper.en.md#sec-44)
+
+[`T95`](formal/Unified/PaperClosure.lean#L11) · [`sub_generated`](formal/Unified/NormalCosts.lean#L31) · [`smallest`](formal/Unified/ClosedField.lean#L12) · [`generated_eq`](formal/Unified/NormalCosts.lean#L19) · [`implements_iff`](formal/Unified/NormalVectors.lean#L21)
+
+<a id="sec-44-1"></a>
+### 44.1　同时作用在平方可和向量族上 · Testing a square-summable family at once
+
+[中文，第 233 页](../paper.md#sec-44-1) · [English, p. 233](../paper.en.md#sec-44-1)
+
+[`amplify_commutation`](formal/Unified/OperatorMatrices.lean#L59) · [`joint_approximation`](formal/Unified/JointOrbit.lean#L55) · [`commutes`](formal/Unified/JointOrbit.lean#L41) · [`lift_at`](formal/Unified/Amplification.lean#L56)
+
+<a id="sec-44-2"></a>
+### 44.2　同一个决策及其伴随 · A decision and its adjoint together
+
+[中文，第 234 页](../paper.md#sec-44-2) · [English, p. 234](../paper.en.md#sec-44-2)
+
+[`double_approximation`](formal/Unified/StrongStar.lean#L67) · [`pairing`](formal/Unified/StrongStar.lean#L58) · [`tests_at`](formal/Unified/StrongStar.lean#L47) · [`real_sum`](formal/Unified/StrongStar.lean#L53)
+
+<a id="sec-44-3"></a>
+### 44.3　双向模拟与闭包等式 · Two-way simulation and equality at closure
+
+[中文，第 235 页](../paper.md#sec-44-3) · [English, p. 235](../paper.en.md#sec-44-3)
+
+[`simultaneous`](formal/Unified/PairedTest.lean#L51) · [`realizes`](formal/Unified/NormalCosts.lean#L40) · [`normal_recovery`](formal/Unified/NormalCosts.lean#L51) · [`same_information`](formal/Unified/NormalCosts.lean#L71) · [`T95`](formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-44-4"></a>
+### 44.4　在场代数中核对态的实现 · Verifying the states on the field algebra
+
+[中文，第 236 页](../paper.md#sec-44-4) · [English, p. 236](../paper.en.md#sec-44-4)
+
+[`vector_square`](formal/Unified/NormalVectors.lean#L31) · [`pure_test`](formal/Unified/NormalVectors.lean#L38) · [`mixed_test`](formal/Unified/NormalVectors.lean#L44) · [`smallest`](formal/Unified/ClosedField.lean#L12) · [`von_neumann_field`](formal/Unified/ClosedField.lean#L43)
+
+<a id="sec-44-5"></a>
+### 44.5　闭包后的膨胀宇宙实例 · The expanding example after closure
+
+[中文，第 237 页](../paper.md#sec-44-5) · [English, p. 237](../paper.en.md#sec-44-5)
+
+[`T96`](formal/Unified/PaperClosure.lean#L26) · [`T94`](formal/Unified/PaperCosmos.lean#L604) · [`closed_signal`](formal/Unified/ClosedTorus.lean#L24) · [`regular_infinite`](formal/Unified/PhysicalSector.lean#L17) · [`T92_field`](formal/Unified/PaperCosmos.lean#L571)
+
+<a id="sec-44-6"></a>
+### 44.6　只用一个场探针给出非零下界 · A nonzero lower bound from one field probe
+
+[中文，第 238 页](../paper.md#sec-44-6) · [English, p. 238](../paper.en.md#sec-44-6)
+
+[`T97`](formal/Unified/PaperSignal.lean#L18) · [`signal_size`](formal/Unified/ProbeAmplitude.lean#L12) · [`probe_lower`](formal/Unified/SignalBounds.lean#L14) · [`reference_upper`](formal/Unified/SignalBounds.lean#L33) · [`signal_interval`](formal/Unified/ProbeAmplitude.lean#L28)
+
+<a id="sec-44-7"></a>
+### 44.7　从先验曲线到称序总量 · From the prior curve to total information
+
+[中文，第 239 页](../paper.md#sec-44-7) · [English, p. 239](../paper.en.md#sec-44-7)
+
+[`T97`](formal/Unified/PaperSignal.lean#L18) · [`between`](formal/Unified/SignalIntegral.lean#L45) · [`integral_lower`](formal/Unified/SignalIntegral.lean#L30) · [`log_upper`](formal/Unified/SignalIntegral.lean#L9)
+
+<a id="sec-45"></a>
+### 45　现实宇宙的适用性与引力补证 · Empirical scope and a gravity derivation
+
+[中文，第 240 页](../paper.md#sec-45) · [English, p. 240](../paper.en.md#sec-45)
+
+[`T71`](formal/Unified/PaperCosmos.lean#L49) · [`T78`](formal/Unified/PaperCosmos.lean#L243) · [`T82`](formal/Unified/PaperCosmos.lean#L359) · [`T84`](formal/Unified/PaperCosmos.lean#L387) · [`T96`](formal/Unified/PaperClosure.lean#L26) · [`T97`](formal/Unified/PaperSignal.lean#L18)
+
+<a id="sec-45-1"></a>
+### 45.1　引力结论的三个层次 · Three levels of gravitational conclusions
+
+[中文，第 241 页](../paper.md#sec-45-1) · [English, p. 241](../paper.en.md#sec-45-1)
+
+[`T84`](formal/Unified/PaperCosmos.lean#L387) · [`T85`](formal/Unified/PaperCosmos.lean#L418) · [`T86`](formal/Unified/PaperCosmos.lean#L441) · [`T87`](formal/Unified/PaperCosmos.lean#L463) · [`T88`](formal/Unified/PaperCosmos.lean#L478) · [`T92`](formal/Unified/PaperCosmos.lean#L543) · [`T94_tensor`](formal/Unified/PaperCosmos.lean#L626) · [`T96`](formal/Unified/PaperClosure.lean#L26)
+
+<a id="sec-45-2"></a>
+### 45.2　如何检验一个守恒主张 · How to test a proposed conservation law
+
+[中文，第 242 页](../paper.md#sec-45-2) · [English, p. 242](../paper.en.md#sec-45-2)
+
+[`T74_infinite`](formal/Unified/PaperCosmos.lean#L147) · [`T77`](formal/Unified/PaperCosmos.lean#L208) · [`T81`](formal/Unified/PaperCosmos.lean#L341) · [`T82`](formal/Unified/PaperCosmos.lean#L359) · [`T83`](formal/Unified/PaperCosmos.lean#L372) · [`T95`](formal/Unified/PaperClosure.lean#L11)
+
+<a id="sec-45-3"></a>
+### 45.3　补证　从分部积分导出场方程关系 · Deriving the field relation by integration by parts
+
+[中文，第 243 页](../paper.md#sec-45-3) · [English, p. 243](../paper.en.md#sec-45-3)
+
+[`T98`](formal/Unified/PaperSources.lean#L22) · [`T98_gauge`](formal/Unified/PaperSources.lean#L13) · [`extend_tests`](formal/Unified/TestExtension.lean#L12) · [`same_test_probe`](formal/Unified/TestExtension.lean#L36)
+
+<a id="sec-45-4"></a>
+### 45.4　迹反转和规范判据 · Trace reversal and the gauge test
+
+[中文，第 244 页](../paper.md#sec-45-4) · [English, p. 244](../paper.en.md#sec-45-4)
+
+[`gauge_trace`](formal/Unified/TracePair.lean#L54) · [`contract_trace`](formal/Unified/TracePair.lean#L65) · [`probe_gauge`](formal/Unified/TracePair.lean#L75) · [`gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) · [`gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) · [`T98_gauge`](formal/Unified/PaperSources.lean#L13)
+
+<a id="sec-45-5"></a>
+### 45.5　形式自伴性与解上的标签 · Formal self-adjointness and solution labels
+
+[中文，第 245 页](../paper.md#sec-45-5) · [English, p. 245](../paper.en.md#sec-45-5)
+
+[`tensor_box_pair`](formal/Unified/FormalAdjoint.lean#L25) · [`gauge_dual`](formal/Unified/TraceDivergence.lean#L39) · [`einstein_pair`](formal/Unified/FormalAdjoint.lean#L34) · [`on_solutions`](formal/Unified/FormalAdjoint.lean#L42) · [`label_gauge`](formal/Unified/SolutionGravity.lean#L35)
+
+<a id="sec-45-6"></a>
+### 45.6　由物理测试得到时带守恒 · Time-band conservation from physical tests
+
+[中文，第 246 页](../paper.md#sec-45-6) · [English, p. 246](../paper.en.md#sec-45-6)
+
+[`T98`](formal/Unified/PaperSources.lean#L22) · [`generate_shell`](formal/Unified/SolutionGravity.lean#L52) · [`realized_constraint`](formal/Unified/SolutionGravity.lean#L42) · [`quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) · [`time_slice`](formal/Unified/FieldNet.lean#L24)
+
+<a id="sec-46"></a>
+### 46　形式化范围与复验 · Formalization and verification
+
+[中文，第 247 页](../paper.md#sec-46) · [English, p. 247](../paper.en.md#sec-46)
+
+[`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T70`](formal/Unified/PaperCritical.lean#L40) · [`T86`](formal/Unified/PaperCosmos.lean#L441) · [`T94`](formal/Unified/PaperCosmos.lean#L604) · [`T95`](formal/Unified/PaperClosure.lean#L11) · [`T98`](formal/Unified/PaperSources.lean#L22)
+
+<a id="sec-47"></a>
+### 47　讨论与结论 · Discussion and conclusions
+
+[中文，第 248 页](../paper.md#sec-47) · [English, p. 248](../paper.en.md#sec-47)
+
+[`T14`](formal/Unified/PaperExtension.lean#L40) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T69`](formal/Unified/PaperCritical.lean#L31) · [`T80`](formal/Unified/PaperCosmos.lean#L310) · [`T96`](formal/Unified/PaperClosure.lean#L26) · [`T98`](formal/Unified/PaperSources.lean#L22)
+
+## 统一理论的公开定理 · 2,193 public theorems in Unified
 
 ### [Paper](formal/Unified/Paper.lean)
 
@@ -5584,6 +6121,1196 @@ Both PDFs use the same pagination. Each theorem below links to its source line.
 | <a id="proof-unified-paper-t70_extension"></a>[`Unified.Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) | [PaperCritical.lean · L51](formal/Unified/PaperCritical.lean#L51) |
 | <a id="proof-unified-paper-t70_states"></a>[`Unified.Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) | [PaperCritical.lean · L77](formal/Unified/PaperCritical.lean#L77) |
 | <a id="proof-unified-paper-t70_state_one"></a>[`Unified.Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88) | [PaperCritical.lean · L88](formal/Unified/PaperCritical.lean#L88) |
+
+### [DecisionRisk](formal/Unified/DecisionRisk.lean)
+
+双误差风险的下确界与标定增益 · Bayes risk from two costs and calibrated gain
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-inhabited"></a>[`Unified.Cosmos.inhabited`](formal/Unified/DecisionRisk.lean#L24) | [DecisionRisk.lean · L24](formal/Unified/DecisionRisk.lean#L24) |
+| <a id="proof-unified-cosmos-risk_pos"></a>[`Unified.Cosmos.risk_pos`](formal/Unified/DecisionRisk.lean#L40) | [DecisionRisk.lean · L40](formal/Unified/DecisionRisk.lean#L40) |
+| <a id="proof-unified-cosmos-bayes_le"></a>[`Unified.Cosmos.bayes_le`](formal/Unified/DecisionRisk.lean#L45) | [DecisionRisk.lean · L45](formal/Unified/DecisionRisk.lean#L45) |
+| <a id="proof-unified-cosmos-le_bayes"></a>[`Unified.Cosmos.le_bayes`](formal/Unified/DecisionRisk.lean#L51) | [DecisionRisk.lean · L51](formal/Unified/DecisionRisk.lean#L51) |
+| <a id="proof-unified-cosmos-bayes_bounds"></a>[`Unified.Cosmos.bayes_bounds`](formal/Unified/DecisionRisk.lean#L57) | [DecisionRisk.lean · L57](formal/Unified/DecisionRisk.lean#L57) |
+| <a id="proof-unified-cosmos-normalizer"></a>[`Unified.Cosmos.normalizer`](formal/Unified/DecisionRisk.lean#L64) | [DecisionRisk.lean · L64](formal/Unified/DecisionRisk.lean#L64) |
+| <a id="proof-unified-cosmos-unit_profile"></a>[`Unified.Cosmos.unit_profile`](formal/Unified/DecisionRisk.lean#L67) | [DecisionRisk.lean · L67](formal/Unified/DecisionRisk.lean#L67) |
+| <a id="proof-unified-cosmos-concave"></a>[`Unified.Cosmos.concave`](formal/Unified/DecisionRisk.lean#L73) | [DecisionRisk.lean · L73](formal/Unified/DecisionRisk.lean#L73) |
+| <a id="proof-unified-cosmos-continuous_profile"></a>[`Unified.Cosmos.continuous_profile`](formal/Unified/DecisionRisk.lean#L84) | [DecisionRisk.lean · L84](formal/Unified/DecisionRisk.lean#L84) |
+| <a id="proof-unified-cosmos-processing"></a>[`Unified.Cosmos.processing`](formal/Unified/DecisionRisk.lean#L96) | [DecisionRisk.lean · L96](formal/Unified/DecisionRisk.lean#L96) |
+| <a id="proof-unified-cosmos-subset_simulation"></a>[`Unified.Cosmos.subset_simulation`](formal/Unified/DecisionRisk.lean#L108) | [DecisionRisk.lean · L108](formal/Unified/DecisionRisk.lean#L108) |
+| <a id="proof-unified-cosmos-profile_mono"></a>[`Unified.Cosmos.profile_mono`](formal/Unified/DecisionRisk.lean#L112) | [DecisionRisk.lean · L112](formal/Unified/DecisionRisk.lean#L112) |
+| <a id="proof-unified-cosmos-total_congr"></a>[`Unified.Cosmos.total_congr`](formal/Unified/DecisionRisk.lean#L116) | [DecisionRisk.lean · L116](formal/Unified/DecisionRisk.lean#L116) |
+| <a id="proof-unified-cosmos-two_way"></a>[`Unified.Cosmos.two_way`](formal/Unified/DecisionRisk.lean#L120) | [DecisionRisk.lean · L120](formal/Unified/DecisionRisk.lean#L120) |
+
+### [FieldStates](formal/Unified/FieldStates.lean)
+
+实星代数上的归一正输入与量子误差 · Normalized positive inputs and errors on a real star algebra
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-opposite"></a>[`Unified.Cosmos.opposite`](formal/Unified/FieldStates.lean#L28) | [FieldStates.lean · L28](formal/Unified/FieldStates.lean#L28) |
+| <a id="proof-unified-cosmos-all_scalars"></a>[`Unified.Cosmos.all_scalars`](formal/Unified/FieldStates.lean#L34) | [FieldStates.lean · L34](formal/Unified/FieldStates.lean#L34) |
+| <a id="proof-unified-cosmos-scale_square"></a>[`Unified.Cosmos.scale_square`](formal/Unified/FieldStates.lean#L38) | [FieldStates.lean · L38](formal/Unified/FieldStates.lean#L38) |
+| <a id="proof-unified-cosmos-normalized"></a>[`Unified.Cosmos.normalized`](formal/Unified/FieldStates.lean#L41) | [FieldStates.lean · L41](formal/Unified/FieldStates.lean#L41) |
+| <a id="proof-unified-cosmos-mixture_formula"></a>[`Unified.Cosmos.mixture_formula`](formal/Unified/FieldStates.lean#L49) | [FieldStates.lean · L49](formal/Unified/FieldStates.lean#L49) |
+| <a id="proof-unified-cosmos-mixture_bound"></a>[`Unified.Cosmos.mixture_bound`](formal/Unified/FieldStates.lean#L56) | [FieldStates.lean · L56](formal/Unified/FieldStates.lean#L56) |
+| <a id="proof-unified-cosmos-combine_errors"></a>[`Unified.Cosmos.combine_errors`](formal/Unified/FieldStates.lean#L61) | [FieldStates.lean · L61](formal/Unified/FieldStates.lean#L61) |
+| <a id="proof-unified-cosmos-square_continuous"></a>[`Unified.Cosmos.square_continuous`](formal/Unified/FieldStates.lean#L73) | [FieldStates.lean · L73](formal/Unified/FieldStates.lean#L73) |
+| <a id="proof-unified-cosmos-cost_continuity"></a>[`Unified.Cosmos.cost_continuity`](formal/Unified/FieldStates.lean#L78) | [FieldStates.lean · L78](formal/Unified/FieldStates.lean#L78) |
+
+### [SquareGap](formal/Unified/SquareGap.lean)
+
+直线变分、最优性与零方向 · Line variations, optimality and null directions
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-diagonal_nonnegative"></a>[`Unified.Cosmos.diagonal_nonnegative`](formal/Unified/SquareGap.lean#L19) | [SquareGap.lean · L19](formal/Unified/SquareGap.lean#L19) |
+| <a id="proof-unified-cosmos-risk_expansion"></a>[`Unified.Cosmos.risk_expansion`](formal/Unified/SquareGap.lean#L26) | [SquareGap.lean · L26](formal/Unified/SquareGap.lean#L26) |
+| <a id="proof-unified-cosmos-form_swap"></a>[`Unified.Cosmos.form_swap`](formal/Unified/SquareGap.lean#L33) | [SquareGap.lean · L33](formal/Unified/SquareGap.lean#L33) |
+| <a id="proof-unified-cosmos-increment"></a>[`Unified.Cosmos.increment`](formal/Unified/SquareGap.lean#L39) | [SquareGap.lean · L39](formal/Unified/SquareGap.lean#L39) |
+| <a id="proof-unified-cosmos-scalar_increment"></a>[`Unified.Cosmos.scalar_increment`](formal/Unified/SquareGap.lean#L49) | [SquareGap.lean · L49](formal/Unified/SquareGap.lean#L49) |
+| <a id="proof-unified-cosmos-parabola"></a>[`Unified.Cosmos.parabola`](formal/Unified/SquareGap.lean#L58) | [SquareGap.lean · L58](formal/Unified/SquareGap.lean#L58) |
+| <a id="proof-unified-cosmos-certificate"></a>[`Unified.Cosmos.certificate`](formal/Unified/SquareGap.lean#L71) | [SquareGap.lean · L71](formal/Unified/SquareGap.lean#L71) |
+| <a id="proof-unified-cosmos-exact_solution"></a>[`Unified.Cosmos.exact_solution`](formal/Unified/SquareGap.lean#L90) | [SquareGap.lean · L90](formal/Unified/SquareGap.lean#L90) |
+| <a id="proof-unified-cosmos-sufficient_decisions"></a>[`Unified.Cosmos.sufficient_decisions`](formal/Unified/SquareGap.lean#L100) | [SquareGap.lean · L100](formal/Unified/SquareGap.lean#L100) |
+
+### [MatrixPrior](formal/Unified/MatrixPrior.lean)
+
+全矩阵实验的最优决策与最大混合参照 · Optimal matrix decisions with a maximally mixed reference
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-white_calibrated"></a>[`Unified.Cosmos.white_calibrated`](formal/Unified/MatrixPrior.lean#L39) | [MatrixPrior.lean · L39](formal/Unified/MatrixPrior.lean#L39) |
+| <a id="proof-unified-cosmos-diagonal_equation"></a>[`Unified.Cosmos.diagonal_equation`](formal/Unified/MatrixPrior.lean#L45) | [MatrixPrior.lean · L45](formal/Unified/MatrixPrior.lean#L45) |
+| <a id="proof-unified-cosmos-stationarity"></a>[`Unified.Cosmos.stationarity`](formal/Unified/MatrixPrior.lean#L61) | [MatrixPrior.lean · L61](formal/Unified/MatrixPrior.lean#L61) |
+| <a id="proof-unified-cosmos-decision_identity"></a>[`Unified.Cosmos.decision_identity`](formal/Unified/MatrixPrior.lean#L72) | [MatrixPrior.lean · L72](formal/Unified/MatrixPrior.lean#L72) |
+| <a id="proof-unified-cosmos-risk_scalar"></a>[`Unified.Cosmos.risk_scalar`](formal/Unified/MatrixPrior.lean#L80) | [MatrixPrior.lean · L80](formal/Unified/MatrixPrior.lean#L80) |
+| <a id="proof-unified-cosmos-matrix_minimizer"></a>[`Unified.Cosmos.matrix_minimizer`](formal/Unified/MatrixPrior.lean#L93) | [MatrixPrior.lean · L93](formal/Unified/MatrixPrior.lean#L93) |
+| <a id="proof-unified-cosmos-matrix_profile"></a>[`Unified.Cosmos.matrix_profile`](formal/Unified/MatrixPrior.lean#L124) | [MatrixPrior.lean · L124](formal/Unified/MatrixPrior.lean#L124) |
+
+### [IntrinsicTrace](formal/Unified/IntrinsicTrace.lean)
+
+矩阵迹的唯一性与正交等距元的障碍 · Trace uniqueness for matrices and the obstruction from orthogonal isometries
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-no_trace"></a>[`Unified.Cosmos.no_trace`](formal/Unified/IntrinsicTrace.lean#L16) | [IntrinsicTrace.lean · L16](formal/Unified/IntrinsicTrace.lean#L16) |
+| <a id="proof-unified-cosmos-unit_resolution"></a>[`Unified.Cosmos.unit_resolution`](formal/Unified/IntrinsicTrace.lean#L46) | [IntrinsicTrace.lean · L46](formal/Unified/IntrinsicTrace.lean#L46) |
+| <a id="proof-unified-cosmos-corner_weight"></a>[`Unified.Cosmos.corner_weight`](formal/Unified/IntrinsicTrace.lean#L54) | [IntrinsicTrace.lean · L54](formal/Unified/IntrinsicTrace.lean#L54) |
+| <a id="proof-unified-cosmos-corner_real"></a>[`Unified.Cosmos.corner_real`](formal/Unified/IntrinsicTrace.lean#L63) | [IntrinsicTrace.lean · L63](formal/Unified/IntrinsicTrace.lean#L63) |
+| <a id="proof-unified-cosmos-unique_trace"></a>[`Unified.Cosmos.unique_trace`](formal/Unified/IntrinsicTrace.lean#L77) | [IntrinsicTrace.lean · L77](formal/Unified/IntrinsicTrace.lean#L77) |
+| <a id="proof-unified-cosmos-mixed_cyclic"></a>[`Unified.Cosmos.mixed_cyclic`](formal/Unified/IntrinsicTrace.lean#L93) | [IntrinsicTrace.lean · L93](formal/Unified/IntrinsicTrace.lean#L93) |
+
+### [DeepHistories](formal/Unified/DeepHistories.lean)
+
+共同可达态、紧性与深层前驱 · Common reachable states, compactness and arbitrarily deep predecessors
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-steps"></a>[`Unified.Prehistory.steps`](formal/Unified/DeepHistories.lean#L17) | [DeepHistories.lean · L17](formal/Unified/DeepHistories.lean#L17) |
+| <a id="proof-unified-prehistory-reachable"></a>[`Unified.Prehistory.reachable`](formal/Unified/DeepHistories.lean#L25) | [DeepHistories.lean · L25](formal/Unified/DeepHistories.lean#L25) |
+| <a id="proof-unified-prehistory-limit_evaluation"></a>[`Unified.Prehistory.limit_evaluation`](formal/Unified/DeepHistories.lean#L31) | [DeepHistories.lean · L31](formal/Unified/DeepHistories.lean#L31) |
+| <a id="proof-unified-prehistory-cover_limit"></a>[`Unified.Prehistory.cover_limit`](formal/Unified/DeepHistories.lean#L38) | [DeepHistories.lean · L38](formal/Unified/DeepHistories.lean#L38) |
+| <a id="proof-unified-prehistory-limit_surjective"></a>[`Unified.Prehistory.limit_surjective`](formal/Unified/DeepHistories.lean#L47) | [DeepHistories.lean · L47](formal/Unified/DeepHistories.lean#L47) |
+| <a id="proof-unified-prehistory-tomography"></a>[`Unified.Prehistory.tomography`](formal/Unified/DeepHistories.lean#L61) | [DeepHistories.lean · L61](formal/Unified/DeepHistories.lean#L61) |
+| <a id="proof-unified-prehistory-compact_steps"></a>[`Unified.Prehistory.compact_steps`](formal/Unified/DeepHistories.lean#L70) | [DeepHistories.lean · L70](formal/Unified/DeepHistories.lean#L70) |
+| <a id="proof-unified-prehistory-preserved_limit"></a>[`Unified.Prehistory.preserved_limit`](formal/Unified/DeepHistories.lean#L83) | [DeepHistories.lean · L83](formal/Unified/DeepHistories.lean#L83) |
+| <a id="proof-unified-prehistory-reverse_step"></a>[`Unified.Prehistory.reverse_step`](formal/Unified/DeepHistories.lean#L90) | [DeepHistories.lean · L90](formal/Unified/DeepHistories.lean#L90) |
+
+### [FrameTransport](formal/Unified/FrameTransport.lean)
+
+基变换与非负谱传递矩阵 · Basis changes and nonnegative spectral transport
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-frame_entry"></a>[`Unified.Prehistory.frame_entry`](formal/Unified/FrameTransport.lean#L26) | [FrameTransport.lean · L26](formal/Unified/FrameTransport.lean#L26) |
+| <a id="proof-unified-prehistory-frame_state"></a>[`Unified.Prehistory.frame_state`](formal/Unified/FrameTransport.lean#L30) | [FrameTransport.lean · L30](formal/Unified/FrameTransport.lean#L30) |
+| <a id="proof-unified-prehistory-entry_prob"></a>[`Unified.Prehistory.entry_prob`](formal/Unified/FrameTransport.lean#L47) | [FrameTransport.lean · L47](formal/Unified/FrameTransport.lean#L47) |
+| <a id="proof-unified-prehistory-frame_sum"></a>[`Unified.Prehistory.frame_sum`](formal/Unified/FrameTransport.lean#L63) | [FrameTransport.lean · L63](formal/Unified/FrameTransport.lean#L63) |
+| <a id="proof-unified-prehistory-frame_mix"></a>[`Unified.Prehistory.frame_mix`](formal/Unified/FrameTransport.lean#L68) | [FrameTransport.lean · L68](formal/Unified/FrameTransport.lean#L68) |
+| <a id="proof-unified-prehistory-response_nonnegative"></a>[`Unified.Prehistory.response_nonnegative`](formal/Unified/FrameTransport.lean#L84) | [FrameTransport.lean · L84](formal/Unified/FrameTransport.lean#L84) |
+| <a id="proof-unified-prehistory-response_one"></a>[`Unified.Prehistory.response_one`](formal/Unified/FrameTransport.lean#L88) | [FrameTransport.lean · L88](formal/Unified/FrameTransport.lean#L88) |
+| <a id="proof-unified-prehistory-frame_doubly"></a>[`Unified.Prehistory.frame_doubly`](formal/Unified/FrameTransport.lean#L108) | [FrameTransport.lean · L108](formal/Unified/FrameTransport.lean#L108) |
+| <a id="proof-unified-prehistory-eigen_transport"></a>[`Unified.Prehistory.eigen_transport`](formal/Unified/FrameTransport.lean#L123) | [FrameTransport.lean · L123](formal/Unified/FrameTransport.lean#L123) |
+
+### [PositiveStep](formal/Unified/PositiveStep.lean)
+
+双随机传递与谱的反向恢复 · Doubly stochastic transport and spectral recovery
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-unital_doubly"></a>[`Unified.Prehistory.unital_doubly`](formal/Unified/PositiveStep.lean#L22) | [PositiveStep.lean · L22](formal/Unified/PositiveStep.lean#L22) |
+| <a id="proof-unified-prehistory-ordered_step"></a>[`Unified.Prehistory.ordered_step`](formal/Unified/PositiveStep.lean#L36) | [PositiveStep.lean · L36](formal/Unified/PositiveStep.lean#L36) |
+| <a id="proof-unified-prehistory-reverse_spectrum"></a>[`Unified.Prehistory.reverse_spectrum`](formal/Unified/PositiveStep.lean#L51) | [PositiveStep.lean · L51](formal/Unified/PositiveStep.lean#L51) |
+| <a id="proof-unified-prehistory-unital_of_uniform"></a>[`Unified.Prehistory.unital_of_uniform`](formal/Unified/PositiveStep.lean#L66) | [PositiveStep.lean · L66](formal/Unified/PositiveStep.lean#L66) |
+| <a id="proof-unified-prehistory-uniform_output"></a>[`Unified.Prehistory.uniform_output`](formal/Unified/PositiveStep.lean#L76) | [PositiveStep.lean · L76](formal/Unified/PositiveStep.lean#L76) |
+| <a id="proof-unified-prehistory-prior_spectrum"></a>[`Unified.Prehistory.prior_spectrum`](formal/Unified/PositiveStep.lean#L79) | [PositiveStep.lean · L79](formal/Unified/PositiveStep.lean#L79) |
+| <a id="proof-unified-prehistory-entropy_spectrum"></a>[`Unified.Prehistory.entropy_spectrum`](formal/Unified/PositiveStep.lean#L96) | [PositiveStep.lean · L96](formal/Unified/PositiveStep.lean#L96) |
+
+### [PurityReturn](formal/Unified/PurityReturn.lean)
+
+纯度、内积和紧集上的等距映射 · Purity, inner products and isometries of compact sets
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-metric_onto"></a>[`Unified.Prehistory.metric_onto`](formal/Unified/PurityReturn.lean#L14) | [PurityReturn.lean · L14](formal/Unified/PurityReturn.lean#L14) |
+| <a id="proof-unified-prehistory-onto_deep"></a>[`Unified.Prehistory.onto_deep`](formal/Unified/PurityReturn.lean#L43) | [PurityReturn.lean · L43](formal/Unified/PurityReturn.lean#L43) |
+| <a id="proof-unified-prehistory-norm_purity"></a>[`Unified.Prehistory.norm_purity`](formal/Unified/PurityReturn.lean#L59) | [PurityReturn.lean · L59](formal/Unified/PurityReturn.lean#L59) |
+| <a id="proof-unified-prehistory-spectral_purity"></a>[`Unified.Prehistory.spectral_purity`](formal/Unified/PurityReturn.lean#L63) | [PurityReturn.lean · L63](formal/Unified/PurityReturn.lean#L63) |
+| <a id="proof-unified-prehistory-purity_onto"></a>[`Unified.Prehistory.purity_onto`](formal/Unified/PurityReturn.lean#L70) | [PurityReturn.lean · L70](formal/Unified/PurityReturn.lean#L70) |
+
+### [Calibration](formal/Unified/Calibration.lean)
+
+态的张成、可达基与极限逆映射 · Spanning states, reachable bases and a limiting inverse
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-span_hermitian"></a>[`Unified.Prehistory.span_hermitian`](formal/Unified/Calibration.lean#L13) | [Calibration.lean · L13](formal/Unified/Calibration.lean#L13) |
+| <a id="proof-unified-prehistory-state_span"></a>[`Unified.Prehistory.state_span`](formal/Unified/Calibration.lean#L23) | [Calibration.lean · L23](formal/Unified/Calibration.lean#L23) |
+| <a id="proof-unified-prehistory-dilute_span"></a>[`Unified.Prehistory.dilute_span`](formal/Unified/Calibration.lean#L36) | [Calibration.lean · L36](formal/Unified/Calibration.lean#L36) |
+| <a id="proof-unified-prehistory-extract_basis"></a>[`Unified.Prehistory.extract_basis`](formal/Unified/Calibration.lean#L51) | [Calibration.lean · L51](formal/Unified/Calibration.lean#L51) |
+| <a id="proof-unified-prehistory-core_basis"></a>[`Unified.Prehistory.core_basis`](formal/Unified/Calibration.lean#L71) | [Calibration.lean · L71](formal/Unified/Calibration.lean#L71) |
+| <a id="proof-unified-prehistory-onto_core"></a>[`Unified.Prehistory.onto_core`](formal/Unified/Calibration.lean#L79) | [Calibration.lean · L79](formal/Unified/Calibration.lean#L79) |
+| <a id="proof-unified-prehistory-core_inverse"></a>[`Unified.Prehistory.core_inverse`](formal/Unified/Calibration.lean#L84) | [Calibration.lean · L84](formal/Unified/Calibration.lean#L84) |
+
+### [PriorLaws](formal/Unified/PriorLaws.lean)
+
+增益连续性与有限积分相等 · Continuity of gain and equality of finite integrals
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-measurable_curve"></a>[`Unified.Cosmos.measurable_curve`](formal/Unified/PriorLaws.lean#L17) | [PriorLaws.lean · L17](formal/Unified/PriorLaws.lean#L17) |
+| <a id="proof-unified-cosmos-split_total"></a>[`Unified.Cosmos.split_total`](formal/Unified/PriorLaws.lean#L24) | [PriorLaws.lean · L24](formal/Unified/PriorLaws.lean#L24) |
+| <a id="proof-unified-cosmos-integrated_processing"></a>[`Unified.Cosmos.integrated_processing`](formal/Unified/PriorLaws.lean#L33) | [PriorLaws.lean · L33](formal/Unified/PriorLaws.lean#L33) |
+| <a id="proof-unified-cosmos-one_finite"></a>[`Unified.Cosmos.one_finite`](formal/Unified/PriorLaws.lean#L40) | [PriorLaws.lean · L40](formal/Unified/PriorLaws.lean#L40) |
+| <a id="proof-unified-cosmos-dense_recovery"></a>[`Unified.Cosmos.dense_recovery`](formal/Unified/PriorLaws.lean#L58) | [PriorLaws.lean · L58](formal/Unified/PriorLaws.lean#L58) |
+
+### [MatrixSplit](formal/Unified/MatrixSplit.lean)
+
+不变决策与群平均态的称序分解 · Invariant decisions and the split for a group average
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-fixed_scalars"></a>[`Unified.Cosmos.fixed_scalars`](formal/Unified/MatrixSplit.lean#L18) | [MatrixSplit.lean · L18](formal/Unified/MatrixSplit.lean#L18) |
+| <a id="proof-unified-cosmos-matrix_integral"></a>[`Unified.Cosmos.matrix_integral`](formal/Unified/MatrixSplit.lean#L23) | [MatrixSplit.lean · L23](formal/Unified/MatrixSplit.lean#L23) |
+| <a id="proof-unified-cosmos-fixed_risk"></a>[`Unified.Cosmos.fixed_risk`](formal/Unified/MatrixSplit.lean#L38) | [MatrixSplit.lean · L38](formal/Unified/MatrixSplit.lean#L38) |
+| <a id="proof-unified-cosmos-fixed_profile"></a>[`Unified.Cosmos.fixed_profile`](formal/Unified/MatrixSplit.lean#L51) | [MatrixSplit.lean · L51](formal/Unified/MatrixSplit.lean#L51) |
+| <a id="proof-unified-cosmos-matrix_components"></a>[`Unified.Cosmos.matrix_components`](formal/Unified/MatrixSplit.lean#L65) | [MatrixSplit.lean · L65](formal/Unified/MatrixSplit.lean#L65) |
+| <a id="proof-unified-cosmos-old_total"></a>[`Unified.Cosmos.old_total`](formal/Unified/MatrixSplit.lean#L88) | [MatrixSplit.lean · L88](formal/Unified/MatrixSplit.lean#L88) |
+
+### [FiniteCosmos](formal/Unified/FiniteCosmos.lean)
+
+从可追溯制备到全态守恒的等价链 · Equivalences from predecessor preparations to all-state conservation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-access_core"></a>[`Unified.Prehistory.access_core`](formal/Unified/FiniteCosmos.lean#L18) | [FiniteCosmos.lean · L18](formal/Unified/FiniteCosmos.lean#L18) |
+| <a id="proof-unified-prehistory-access_iff"></a>[`Unified.Prehistory.access_iff`](formal/Unified/FiniteCosmos.lean#L30) | [FiniteCosmos.lean · L30](formal/Unified/FiniteCosmos.lean#L30) |
+| <a id="proof-unified-prehistory-core_spectrum"></a>[`Unified.Prehistory.core_spectrum`](formal/Unified/FiniteCosmos.lean#L40) | [FiniteCosmos.lean · L40](formal/Unified/FiniteCosmos.lean#L40) |
+| <a id="proof-unified-prehistory-from_preparations"></a>[`Unified.Prehistory.from_preparations`](formal/Unified/FiniteCosmos.lean#L48) | [FiniteCosmos.lean · L48](formal/Unified/FiniteCosmos.lean#L48) |
+| <a id="proof-unified-prehistory-fixes_white"></a>[`Unified.Prehistory.fixes_white`](formal/Unified/FiniteCosmos.lean#L52) | [FiniteCosmos.lean · L52](formal/Unified/FiniteCosmos.lean#L52) |
+| <a id="proof-unified-prehistory-equivalences"></a>[`Unified.Prehistory.equivalences`](formal/Unified/FiniteCosmos.lean#L58) | [FiniteCosmos.lean · L58](formal/Unified/FiniteCosmos.lean#L58) |
+| <a id="proof-unified-prehistory-prior_law"></a>[`Unified.Prehistory.prior_law`](formal/Unified/FiniteCosmos.lean#L77) | [FiniteCosmos.lean · L77](formal/Unified/FiniteCosmos.lean#L77) |
+| <a id="proof-unified-prehistory-finite_conservation"></a>[`Unified.Prehistory.finite_conservation`](formal/Unified/FiniteCosmos.lean#L83) | [FiniteCosmos.lean · L83](formal/Unified/FiniteCosmos.lean#L83) |
+
+### [ClockExamples](formal/Unified/ClockExamples.lean)
+
+转置、退极化及有限追溯反例 · Transpose, depolarization and finite-depth counterexamples
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-prehistory-transpose_law"></a>[`Unified.Prehistory.transpose_law`](formal/Unified/ClockExamples.lean#L17) | [ClockExamples.lean · L17](formal/Unified/ClockExamples.lean#L17) |
+| <a id="proof-unified-prehistory-noise_apply"></a>[`Unified.Prehistory.noise_apply`](formal/Unified/ClockExamples.lean#L36) | [ClockExamples.lean · L36](formal/Unified/ClockExamples.lean#L36) |
+| <a id="proof-unified-prehistory-noise_trace"></a>[`Unified.Prehistory.noise_trace`](formal/Unified/ClockExamples.lean#L39) | [ClockExamples.lean · L39](formal/Unified/ClockExamples.lean#L39) |
+| <a id="proof-unified-prehistory-noise_injective"></a>[`Unified.Prehistory.noise_injective`](formal/Unified/ClockExamples.lean#L44) | [ClockExamples.lean · L44](formal/Unified/ClockExamples.lean#L44) |
+| <a id="proof-unified-prehistory-noise_legal"></a>[`Unified.Prehistory.noise_legal`](formal/Unified/ClockExamples.lean#L51) | [ClockExamples.lean · L51](formal/Unified/ClockExamples.lean#L51) |
+| <a id="proof-unified-prehistory-noise_unit"></a>[`Unified.Prehistory.noise_unit`](formal/Unified/ClockExamples.lean#L63) | [ClockExamples.lean · L63](formal/Unified/ClockExamples.lean#L63) |
+| <a id="proof-unified-prehistory-noise_response"></a>[`Unified.Prehistory.noise_response`](formal/Unified/ClockExamples.lean#L70) | [ClockExamples.lean · L70](formal/Unified/ClockExamples.lean#L70) |
+| <a id="proof-unified-prehistory-finite_horizon"></a>[`Unified.Prehistory.finite_horizon`](formal/Unified/ClockExamples.lean#L89) | [ClockExamples.lean · L89](formal/Unified/ClockExamples.lean#L89) |
+| <a id="proof-unified-prehistory-changing_panel"></a>[`Unified.Prehistory.changing_panel`](formal/Unified/ClockExamples.lean#L107) | [ClockExamples.lean · L107](formal/Unified/ClockExamples.lean#L107) |
+
+### [KosakiRisk](formal/Unified/KosakiRisk.lean)
+
+先验积分与自然单位的变分读数 · Prior integrals and the variational reading in nats
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-prior_interior"></a>[`Unified.Cosmos.prior_interior`](formal/Unified/KosakiRisk.lean#L21) | [KosakiRisk.lean · L21](formal/Unified/KosakiRisk.lean#L21) |
+| <a id="proof-unified-cosmos-prior_range"></a>[`Unified.Cosmos.prior_range`](formal/Unified/KosakiRisk.lean#L25) | [KosakiRisk.lean · L25](formal/Unified/KosakiRisk.lean#L25) |
+| <a id="proof-unified-cosmos-prior_injective"></a>[`Unified.Cosmos.prior_injective`](formal/Unified/KosakiRisk.lean#L34) | [KosakiRisk.lean · L34](formal/Unified/KosakiRisk.lean#L34) |
+| <a id="proof-unified-cosmos-prior_derivative"></a>[`Unified.Cosmos.prior_derivative`](formal/Unified/KosakiRisk.lean#L38) | [KosakiRisk.lean · L38](formal/Unified/KosakiRisk.lean#L38) |
+| <a id="proof-unified-cosmos-parallel_eq"></a>[`Unified.Cosmos.parallel_eq`](formal/Unified/KosakiRisk.lean#L44) | [KosakiRisk.lean · L44](formal/Unified/KosakiRisk.lean#L44) |
+| <a id="proof-unified-cosmos-parallel_integrand"></a>[`Unified.Cosmos.parallel_integrand`](formal/Unified/KosakiRisk.lean#L65) | [KosakiRisk.lean · L65](formal/Unified/KosakiRisk.lean#L65) |
+| <a id="proof-unified-cosmos-kosaki_identity"></a>[`Unified.Cosmos.kosaki_identity`](formal/Unified/KosakiRisk.lean#L75) | [KosakiRisk.lean · L75](formal/Unified/KosakiRisk.lean#L75) |
+
+### [RelationalGravity](formal/Unified/RelationalGravity.lean)
+
+历史纤维、规范等价与点态检测 · History fibers, gauge classes and point tests
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-histories-descends"></a>[`Unified.Histories.descends`](formal/Unified/RelationalGravity.lean#L20) | [RelationalGravity.lean · L20](formal/Unified/RelationalGravity.lean#L20) |
+| <a id="proof-unified-histories-observer_eq"></a>[`Unified.Histories.observer_eq`](formal/Unified/RelationalGravity.lean#L24) | [RelationalGravity.lean · L24](formal/Unified/RelationalGravity.lean#L24) |
+| <a id="proof-unified-histories-development"></a>[`Unified.Histories.development`](formal/Unified/RelationalGravity.lean#L29) | [RelationalGravity.lean · L29](formal/Unified/RelationalGravity.lean#L29) |
+| <a id="proof-unified-histories-bounded_factor"></a>[`Unified.Histories.bounded_factor`](formal/Unified/RelationalGravity.lean#L37) | [RelationalGravity.lean · L37](formal/Unified/RelationalGravity.lean#L37) |
+| <a id="proof-unified-histories-constant_scores"></a>[`Unified.Histories.constant_scores`](formal/Unified/RelationalGravity.lean#L61) | [RelationalGravity.lean · L61](formal/Unified/RelationalGravity.lean#L61) |
+| <a id="proof-unified-histories-point_cost"></a>[`Unified.Histories.point_cost`](formal/Unified/RelationalGravity.lean#L65) | [RelationalGravity.lean · L65](formal/Unified/RelationalGravity.lean#L65) |
+| <a id="proof-unified-histories-point_profile"></a>[`Unified.Histories.point_profile`](formal/Unified/RelationalGravity.lean#L71) | [RelationalGravity.lean · L71](formal/Unified/RelationalGravity.lean#L71) |
+| <a id="proof-unified-histories-detects_gauge"></a>[`Unified.Histories.detects_gauge`](formal/Unified/RelationalGravity.lean#L99) | [RelationalGravity.lean · L99](formal/Unified/RelationalGravity.lean#L99) |
+
+### [SingularLoss](formal/Unified/SingularLoss.lean)
+
+无穷总量相等仍有严格损失 · Strict loss despite equal infinite totals
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-histories-inverse_diverges"></a>[`Unified.Histories.inverse_diverges`](formal/Unified/SingularLoss.lean#L13) | [SingularLoss.lean · L13](formal/Unified/SingularLoss.lean#L13) |
+| <a id="proof-unified-histories-lower_diverges"></a>[`Unified.Histories.lower_diverges`](formal/Unified/SingularLoss.lean#L26) | [SingularLoss.lean · L26](formal/Unified/SingularLoss.lean#L26) |
+| <a id="proof-unified-histories-triple_cost"></a>[`Unified.Histories.triple_cost`](formal/Unified/SingularLoss.lean#L59) | [SingularLoss.lean · L59](formal/Unified/SingularLoss.lean#L59) |
+| <a id="proof-unified-histories-merged_ok"></a>[`Unified.Histories.merged_ok`](formal/Unified/SingularLoss.lean#L65) | [SingularLoss.lean · L65](formal/Unified/SingularLoss.lean#L65) |
+| <a id="proof-unified-histories-full_ok"></a>[`Unified.Histories.full_ok`](formal/Unified/SingularLoss.lean#L68) | [SingularLoss.lean · L68](formal/Unified/SingularLoss.lean#L68) |
+| <a id="proof-unified-histories-full_profile"></a>[`Unified.Histories.full_profile`](formal/Unified/SingularLoss.lean#L70) | [SingularLoss.lean · L70](formal/Unified/SingularLoss.lean#L70) |
+| <a id="proof-unified-histories-merged_profile"></a>[`Unified.Histories.merged_profile`](formal/Unified/SingularLoss.lean#L77) | [SingularLoss.lean · L77](formal/Unified/SingularLoss.lean#L77) |
+| <a id="proof-unified-histories-infinite_warning"></a>[`Unified.Histories.infinite_warning`](formal/Unified/SingularLoss.lean#L99) | [SingularLoss.lean · L99](formal/Unified/SingularLoss.lean#L99) |
+
+### [SpectralKernel](formal/Unified/SpectralKernel.lean)
+
+概率对的非负谱核 · A nonnegative spectral kernel for two densities
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-divergence-kernel_positive"></a>[`Unified.Divergence.kernel_positive`](formal/Unified/SpectralKernel.lean#L22) | [SpectralKernel.lean · L22](formal/Unified/SpectralKernel.lean#L22) |
+| <a id="proof-unified-divergence-fraction_bounds"></a>[`Unified.Divergence.fraction_bounds`](formal/Unified/SpectralKernel.lean#L27) | [SpectralKernel.lean · L27](formal/Unified/SpectralKernel.lean#L27) |
+| <a id="proof-unified-divergence-scalar_gap"></a>[`Unified.Divergence.scalar_gap`](formal/Unified/SpectralKernel.lean#L35) | [SpectralKernel.lean · L35](formal/Unified/SpectralKernel.lean#L35) |
+| <a id="proof-unified-divergence-scalar_min"></a>[`Unified.Divergence.scalar_min`](formal/Unified/SpectralKernel.lean#L49) | [SpectralKernel.lean · L49](formal/Unified/SpectralKernel.lean#L49) |
+| <a id="proof-unified-divergence-kernel_bound"></a>[`Unified.Divergence.kernel_bound`](formal/Unified/SpectralKernel.lean#L59) | [SpectralKernel.lean · L59](formal/Unified/SpectralKernel.lean#L59) |
+| <a id="proof-unified-divergence-singular_atom"></a>[`Unified.Divergence.singular_atom`](formal/Unified/SpectralKernel.lean#L68) | [SpectralKernel.lean · L68](formal/Unified/SpectralKernel.lean#L68) |
+| <a id="proof-unified-divergence-integrate_kernel"></a>[`Unified.Divergence.integrate_kernel`](formal/Unified/SpectralKernel.lean#L89) | [SpectralKernel.lean · L89](formal/Unified/SpectralKernel.lean#L89) |
+
+### [RationalDecisions](formal/Unified/RationalDecisions.lean)
+
+有理决策曲线与线性独立性 · Rational decision curves and linear independence
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-priorobstruction-degree_line"></a>[`Unified.PriorObstruction.degree_line`](formal/Unified/RationalDecisions.lean#L16) | [RationalDecisions.lean · L16](formal/Unified/RationalDecisions.lean#L16) |
+| <a id="proof-unified-priorobstruction-degree_product"></a>[`Unified.PriorObstruction.degree_product`](formal/Unified/RationalDecisions.lean#L20) | [RationalDecisions.lean · L20](formal/Unified/RationalDecisions.lean#L20) |
+| <a id="proof-unified-priorobstruction-line_at"></a>[`Unified.PriorObstruction.line_at`](formal/Unified/RationalDecisions.lean#L24) | [RationalDecisions.lean · L24](formal/Unified/RationalDecisions.lean#L24) |
+| <a id="proof-unified-priorobstruction-unit"></a>[`Unified.PriorObstruction.unit`](formal/Unified/RationalDecisions.lean#L39) | [RationalDecisions.lean · L39](formal/Unified/RationalDecisions.lean#L39) |
+| <a id="proof-unified-priorobstruction-listed"></a>[`Unified.PriorObstruction.listed`](formal/Unified/RationalDecisions.lean#L44) | [RationalDecisions.lean · L44](formal/Unified/RationalDecisions.lean#L44) |
+| <a id="proof-unified-priorobstruction-only_listed"></a>[`Unified.PriorObstruction.only_listed`](formal/Unified/RationalDecisions.lean#L60) | [RationalDecisions.lean · L60](formal/Unified/RationalDecisions.lean#L60) |
+
+### [FiniteScores](formal/Unified/FiniteScores.lean)
+
+有限结果下的最优评分与限制 · Optimal scores and restrictions with finitely many outcomes
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-priorobstruction-weight_min"></a>[`Unified.PriorObstruction.weight_min`](formal/Unified/FiniteScores.lean#L42) | [FiniteScores.lean · L42](formal/Unified/FiniteScores.lean#L42) |
+| <a id="proof-unified-priorobstruction-expected"></a>[`Unified.PriorObstruction.expected`](formal/Unified/FiniteScores.lean#L46) | [FiniteScores.lean · L46](formal/Unified/FiniteScores.lean#L46) |
+| <a id="proof-unified-priorobstruction-excess"></a>[`Unified.PriorObstruction.excess`](formal/Unified/FiniteScores.lean#L52) | [FiniteScores.lean · L52](formal/Unified/FiniteScores.lean#L52) |
+| <a id="proof-unified-priorobstruction-optimum"></a>[`Unified.PriorObstruction.optimum`](formal/Unified/FiniteScores.lean#L63) | [FiniteScores.lean · L63](formal/Unified/FiniteScores.lean#L63) |
+| <a id="proof-unified-priorobstruction-exact_test"></a>[`Unified.PriorObstruction.exact_test`](formal/Unified/FiniteScores.lean#L71) | [FiniteScores.lean · L71](formal/Unified/FiniteScores.lean#L71) |
+
+### [FiniteBlindSpots](formal/Unified/FiniteBlindSpots.lean)
+
+任意有限先验清单的盲点 · Blind spots of any finite list of priors
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-priorobstruction-table_exists"></a>[`Unified.PriorObstruction.table_exists`](formal/Unified/FiniteBlindSpots.lean#L9) | [FiniteBlindSpots.lean · L9](formal/Unified/FiniteBlindSpots.lean#L9) |
+| <a id="proof-unified-priorobstruction-finite_blind_spots"></a>[`Unified.PriorObstruction.finite_blind_spots`](formal/Unified/FiniteBlindSpots.lean#L30) | [FiniteBlindSpots.lean · L30](formal/Unified/FiniteBlindSpots.lean#L30) |
+
+### [PatchFlow](formal/Unified/PatchFlow.lean)
+
+局部解的拼接与有界区间延拓 · Patching local solutions and extending on bounded intervals
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-glue"></a>[`Unified.Slab.glue`](formal/Unified/PatchFlow.lean#L15) | [PatchFlow.lean · L15](formal/Unified/PatchFlow.lean#L15) |
+| <a id="proof-unified-slab-span_steps"></a>[`Unified.Slab.span_steps`](formal/Unified/PatchFlow.lean#L47) | [PatchFlow.lean · L47](formal/Unified/PatchFlow.lean#L47) |
+| <a id="proof-unified-slab-across"></a>[`Unified.Slab.across`](formal/Unified/PatchFlow.lean#L65) | [PatchFlow.lean · L65](formal/Unified/PatchFlow.lean#L65) |
+
+### [LinearSlab](formal/Unified/LinearSlab.lean)
+
+连续系数线性系统的区间解 · Interval solutions of linear systems with continuous coefficients
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-linear_steps"></a>[`Unified.Slab.linear_steps`](formal/Unified/LinearSlab.lean#L13) | [LinearSlab.lean · L13](formal/Unified/LinearSlab.lean#L13) |
+| <a id="proof-unified-slab-linear_slab"></a>[`Unified.Slab.linear_slab`](formal/Unified/LinearSlab.lean#L44) | [LinearSlab.lean · L44](formal/Unified/LinearSlab.lean#L44) |
+
+### [HamiltonMode](formal/Unified/HamiltonMode.lean)
+
+单模正则方程与辛积 · Canonical equations and symplectic products for one mode
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-field_at"></a>[`Unified.Slab.field_at`](formal/Unified/HamiltonMode.lean#L21) | [HamiltonMode.lean · L21](formal/Unified/HamiltonMode.lean#L21) |
+| <a id="proof-unified-slab-hamilton_eq"></a>[`Unified.Slab.hamilton_eq`](formal/Unified/HamiltonMode.lean#L27) | [HamiltonMode.lean · L27](formal/Unified/HamiltonMode.lean#L27) |
+| <a id="proof-unified-slab-cauchy"></a>[`Unified.Slab.cauchy`](formal/Unified/HamiltonMode.lean#L44) | [HamiltonMode.lean · L44](formal/Unified/HamiltonMode.lean#L44) |
+| <a id="proof-unified-slab-components"></a>[`Unified.Slab.components`](formal/Unified/HamiltonMode.lean#L50) | [HamiltonMode.lean · L50](formal/Unified/HamiltonMode.lean#L50) |
+| <a id="proof-unified-slab-wronskian"></a>[`Unified.Slab.wronskian`](formal/Unified/HamiltonMode.lean#L59) | [HamiltonMode.lean · L59](formal/Unified/HamiltonMode.lean#L59) |
+
+### [CanonicalFlow](formal/Unified/CanonicalFlow.lean)
+
+可逆正则流与相空间数据 · Reversible canonical flows and phase data
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-build"></a>[`Unified.Slab.build`](formal/Unified/CanonicalFlow.lean#L19) | [CanonicalFlow.lean · L19](formal/Unified/CanonicalFlow.lean#L19) |
+| <a id="proof-unified-slab-initial"></a>[`Unified.Slab.initial`](formal/Unified/CanonicalFlow.lean#L38) | [CanonicalFlow.lean · L38](formal/Unified/CanonicalFlow.lean#L38) |
+| <a id="proof-unified-slab-evolved"></a>[`Unified.Slab.evolved`](formal/Unified/CanonicalFlow.lean#L43) | [CanonicalFlow.lean · L43](formal/Unified/CanonicalFlow.lean#L43) |
+| <a id="proof-unified-slab-area"></a>[`Unified.Slab.area`](formal/Unified/CanonicalFlow.lean#L52) | [CanonicalFlow.lean · L52](formal/Unified/CanonicalFlow.lean#L52) |
+| <a id="proof-unified-slab-preserves"></a>[`Unified.Slab.preserves`](formal/Unified/CanonicalFlow.lean#L56) | [CanonicalFlow.lean · L56](formal/Unified/CanonicalFlow.lean#L56) |
+| <a id="proof-unified-slab-reconstruction"></a>[`Unified.Slab.reconstruction`](formal/Unified/CanonicalFlow.lean#L61) | [CanonicalFlow.lean · L61](formal/Unified/CanonicalFlow.lean#L61) |
+| <a id="proof-unified-slab-left_inverse"></a>[`Unified.Slab.left_inverse`](formal/Unified/CanonicalFlow.lean#L68) | [CanonicalFlow.lean · L68](formal/Unified/CanonicalFlow.lean#L68) |
+| <a id="proof-unified-slab-right_inverse"></a>[`Unified.Slab.right_inverse`](formal/Unified/CanonicalFlow.lean#L71) | [CanonicalFlow.lean · L71](formal/Unified/CanonicalFlow.lean#L71) |
+| <a id="proof-unified-slab-determined"></a>[`Unified.Slab.determined`](formal/Unified/CanonicalFlow.lean#L79) | [CanonicalFlow.lean · L79](formal/Unified/CanonicalFlow.lean#L79) |
+
+### [ModeSpace](formal/Unified/ModeSpace.lean)
+
+任意指标集上的有限支辛空间 · Finite-support symplectic space on any index set
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-finite_bracket"></a>[`Unified.Slab.finite_bracket`](formal/Unified/ModeSpace.lean#L17) | [ModeSpace.lean · L17](formal/Unified/ModeSpace.lean#L17) |
+| <a id="proof-unified-slab-anti"></a>[`Unified.Slab.anti`](formal/Unified/ModeSpace.lean#L23) | [ModeSpace.lean · L23](formal/Unified/ModeSpace.lean#L23) |
+| <a id="proof-unified-slab-self"></a>[`Unified.Slab.self`](formal/Unified/ModeSpace.lean#L27) | [ModeSpace.lean · L27](formal/Unified/ModeSpace.lean#L27) |
+| <a id="proof-unified-slab-plus_left"></a>[`Unified.Slab.plus_left`](formal/Unified/ModeSpace.lean#L29) | [ModeSpace.lean · L29](formal/Unified/ModeSpace.lean#L29) |
+| <a id="proof-unified-slab-plus_right"></a>[`Unified.Slab.plus_right`](formal/Unified/ModeSpace.lean#L35) | [ModeSpace.lean · L35](formal/Unified/ModeSpace.lean#L35) |
+| <a id="proof-unified-slab-zero_left"></a>[`Unified.Slab.zero_left`](formal/Unified/ModeSpace.lean#L39) | [ModeSpace.lean · L39](formal/Unified/ModeSpace.lean#L39) |
+| <a id="proof-unified-slab-neg_left"></a>[`Unified.Slab.neg_left`](formal/Unified/ModeSpace.lean#L41) | [ModeSpace.lean · L41](formal/Unified/ModeSpace.lean#L41) |
+| <a id="proof-unified-slab-scale_left"></a>[`Unified.Slab.scale_left`](formal/Unified/ModeSpace.lean#L46) | [ModeSpace.lean · L46](formal/Unified/ModeSpace.lean#L46) |
+| <a id="proof-unified-slab-atom"></a>[`Unified.Slab.atom`](formal/Unified/ModeSpace.lean#L52) | [ModeSpace.lean · L52](formal/Unified/ModeSpace.lean#L52) |
+| <a id="proof-unified-slab-nondegenerate"></a>[`Unified.Slab.nondegenerate`](formal/Unified/ModeSpace.lean#L62) | [ModeSpace.lean · L62](formal/Unified/ModeSpace.lean#L62) |
+| <a id="proof-unified-slab-block_at"></a>[`Unified.Slab.block_at`](formal/Unified/ModeSpace.lean#L83) | [ModeSpace.lean · L83](formal/Unified/ModeSpace.lean#L83) |
+
+### [SlabDynamics](formal/Unified/SlabDynamics.lean)
+
+全区间模解的存在唯一性和返回 · Existence, uniqueness and return of mode data on a slab
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-slab-start"></a>[`Unified.Slab.start`](formal/Unified/SlabDynamics.lean#L19) | [SlabDynamics.lean · L19](formal/Unified/SlabDynamics.lean#L19) |
+| <a id="proof-unified-slab-trajectory"></a>[`Unified.Slab.trajectory`](formal/Unified/SlabDynamics.lean#L22) | [SlabDynamics.lean · L22](formal/Unified/SlabDynamics.lean#L22) |
+| <a id="proof-unified-slab-returns"></a>[`Unified.Slab.returns`](formal/Unified/SlabDynamics.lean#L25) | [SlabDynamics.lean · L25](formal/Unified/SlabDynamics.lean#L25) |
+| <a id="proof-unified-slab-reaches"></a>[`Unified.Slab.reaches`](formal/Unified/SlabDynamics.lean#L28) | [SlabDynamics.lean · L28](formal/Unified/SlabDynamics.lean#L28) |
+| <a id="proof-unified-slab-canonical"></a>[`Unified.Slab.canonical`](formal/Unified/SlabDynamics.lean#L31) | [SlabDynamics.lean · L31](formal/Unified/SlabDynamics.lean#L31) |
+| <a id="proof-unified-slab-canonical_back"></a>[`Unified.Slab.canonical_back`](formal/Unified/SlabDynamics.lean#L35) | [SlabDynamics.lean · L35](formal/Unified/SlabDynamics.lean#L35) |
+| <a id="proof-unified-slab-from_slice"></a>[`Unified.Slab.from_slice`](formal/Unified/SlabDynamics.lean#L39) | [SlabDynamics.lean · L39](formal/Unified/SlabDynamics.lean#L39) |
+| <a id="proof-unified-slab-unique_on_slab"></a>[`Unified.Slab.unique_on_slab`](formal/Unified/SlabDynamics.lean#L44) | [SlabDynamics.lean · L44](formal/Unified/SlabDynamics.lean#L44) |
+| <a id="proof-unified-slab-from_coefficients"></a>[`Unified.Slab.from_coefficients`](formal/Unified/SlabDynamics.lean#L51) | [SlabDynamics.lean · L51](formal/Unified/SlabDynamics.lean#L51) |
+| <a id="proof-unified-slab-cauchy_data"></a>[`Unified.Slab.cauchy_data`](formal/Unified/SlabDynamics.lean#L56) | [SlabDynamics.lean · L56](formal/Unified/SlabDynamics.lean#L56) |
+| <a id="proof-unified-slab-local_relation"></a>[`Unified.Slab.local_relation`](formal/Unified/SlabDynamics.lean#L70) | [SlabDynamics.lean · L70](formal/Unified/SlabDynamics.lean#L70) |
+| <a id="proof-unified-slab-slice_range"></a>[`Unified.Slab.slice_range`](formal/Unified/SlabDynamics.lean#L76) | [SlabDynamics.lean · L76](formal/Unified/SlabDynamics.lean#L76) |
+
+### [FLRWModes](formal/Unified/FLRWModes.lean)
+
+膨胀背景上的约化作用量与哈密顿方程 · Reduced action and Hamilton equations on expanding backgrounds
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-flrw-legendre"></a>[`Unified.FLRW.legendre`](formal/Unified/FLRWModes.lean#L23) | [FLRWModes.lean · L23](formal/Unified/FLRWModes.lean#L23) |
+| <a id="proof-unified-flrw-friction"></a>[`Unified.FLRW.friction`](formal/Unified/FLRWModes.lean#L41) | [FLRWModes.lean · L41](formal/Unified/FLRWModes.lean#L41) |
+| <a id="proof-unified-flrw-regular_coefficients"></a>[`Unified.FLRW.regular_coefficients`](formal/Unified/FLRWModes.lean#L54) | [FLRWModes.lean · L54](formal/Unified/FLRWModes.lean#L54) |
+| <a id="proof-unified-flrw-full_slab"></a>[`Unified.FLRW.full_slab`](formal/Unified/FLRWModes.lean#L61) | [FLRWModes.lean · L61](formal/Unified/FLRWModes.lean#L61) |
+
+### [Radiation](formal/Unified/Radiation.lean)
+
+辐射背景上的共振解 · Resonant solutions on a radiation background
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-radiation-last_pos"></a>[`Unified.Radiation.last_pos`](formal/Unified/Radiation.lean#L14) | [Radiation.lean · L14](formal/Unified/Radiation.lean#L14) |
+| <a id="proof-unified-radiation-growth"></a>[`Unified.Radiation.growth`](formal/Unified/Radiation.lean#L15) | [Radiation.lean · L15](formal/Unified/Radiation.lean#L15) |
+| <a id="proof-unified-radiation-scale_pos"></a>[`Unified.Radiation.scale_pos`](formal/Unified/Radiation.lean#L16) | [Radiation.lean · L16](formal/Unified/Radiation.lean#L16) |
+| <a id="proof-unified-radiation-pulse_deriv"></a>[`Unified.Radiation.pulse_deriv`](formal/Unified/Radiation.lean#L22) | [Radiation.lean · L22](formal/Unified/Radiation.lean#L22) |
+| <a id="proof-unified-radiation-pulse_mode"></a>[`Unified.Radiation.pulse_mode`](formal/Unified/Radiation.lean#L37) | [Radiation.lean · L37](formal/Unified/Radiation.lean#L37) |
+| <a id="proof-unified-radiation-beginning"></a>[`Unified.Radiation.beginning`](formal/Unified/Radiation.lean#L44) | [Radiation.lean · L44](formal/Unified/Radiation.lean#L44) |
+| <a id="proof-unified-radiation-endpoint"></a>[`Unified.Radiation.endpoint`](formal/Unified/Radiation.lean#L46) | [Radiation.lean · L46](formal/Unified/Radiation.lean#L46) |
+| <a id="proof-unified-radiation-regular"></a>[`Unified.Radiation.regular`](formal/Unified/Radiation.lean#L55) | [Radiation.lean · L55](formal/Unified/Radiation.lean#L55) |
+| <a id="proof-unified-radiation-squeeze"></a>[`Unified.Radiation.squeeze`](formal/Unified/Radiation.lean#L60) | [Radiation.lean · L60](formal/Unified/Radiation.lean#L60) |
+
+### [GreenCut](formal/Unified/GreenCut.lean)
+
+受约束方程的两侧拼接与支集控制 · Two-sided splicing and support for constrained equations
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cauchy-local_action"></a>[`Unified.Cauchy.local_action`](formal/Unified/GreenCut.lean#L15) | [GreenCut.lean · L15](formal/Unified/GreenCut.lean#L15) |
+| <a id="proof-unified-cauchy-local_support"></a>[`Unified.Cauchy.local_support`](formal/Unified/GreenCut.lean#L19) | [GreenCut.lean · L19](formal/Unified/GreenCut.lean#L19) |
+| <a id="proof-unified-cauchy-local_compact"></a>[`Unified.Cauchy.local_compact`](formal/Unified/GreenCut.lean#L28) | [GreenCut.lean · L28](formal/Unified/GreenCut.lean#L28) |
+| <a id="proof-unified-cauchy-splice_eq"></a>[`Unified.Cauchy.splice_eq`](formal/Unified/GreenCut.lean#L44) | [GreenCut.lean · L44](formal/Unified/GreenCut.lean#L44) |
+| <a id="proof-unified-cauchy-cut_compact"></a>[`Unified.Cauchy.cut_compact`](formal/Unified/GreenCut.lean#L47) | [GreenCut.lean · L47](formal/Unified/GreenCut.lean#L47) |
+| <a id="proof-unified-cauchy-outside_split"></a>[`Unified.Cauchy.outside_split`](formal/Unified/GreenCut.lean#L53) | [GreenCut.lean · L53](formal/Unified/GreenCut.lean#L53) |
+| <a id="proof-unified-cauchy-restrict_support"></a>[`Unified.Cauchy.restrict_support`](formal/Unified/GreenCut.lean#L63) | [GreenCut.lean · L63](formal/Unified/GreenCut.lean#L63) |
+| <a id="proof-unified-cauchy-constraint_zero"></a>[`Unified.Cauchy.constraint_zero`](formal/Unified/GreenCut.lean#L113) | [GreenCut.lean · L113](formal/Unified/GreenCut.lean#L113) |
+| <a id="proof-unified-cauchy-subsidiary"></a>[`Unified.Cauchy.subsidiary`](formal/Unified/GreenCut.lean#L116) | [GreenCut.lean · L116](formal/Unified/GreenCut.lean#L116) |
+| <a id="proof-unified-cauchy-stays_physical"></a>[`Unified.Cauchy.stays_physical`](formal/Unified/GreenCut.lean#L130) | [GreenCut.lean · L130](formal/Unified/GreenCut.lean#L130) |
+| <a id="proof-unified-cauchy-green_representative"></a>[`Unified.Cauchy.green_representative`](formal/Unified/GreenCut.lean#L139) | [GreenCut.lean · L139](formal/Unified/GreenCut.lean#L139) |
+
+### [ErrorComparison](formal/Unified/ErrorComparison.lean)
+
+向上误差集的分离与近似模拟 · Separation of upper cost sets and approximate simulation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-zero_within"></a>[`Unified.Cosmos.zero_within`](formal/Unified/ErrorComparison.lean#L22) | [ErrorComparison.lean · L22](formal/Unified/ErrorComparison.lean#L22) |
+| <a id="proof-unified-cosmos-approximate_risk"></a>[`Unified.Cosmos.approximate_risk`](formal/Unified/ErrorComparison.lean#L25) | [ErrorComparison.lean · L25](formal/Unified/ErrorComparison.lean#L25) |
+| <a id="proof-unified-cosmos-dual_pair"></a>[`Unified.Cosmos.dual_pair`](formal/Unified/ErrorComparison.lean#L38) | [ErrorComparison.lean · L38](formal/Unified/ErrorComparison.lean#L38) |
+| <a id="proof-unified-cosmos-positive_axes"></a>[`Unified.Cosmos.positive_axes`](formal/Unified/ErrorComparison.lean#L44) | [ErrorComparison.lean · L44](formal/Unified/ErrorComparison.lean#L44) |
+| <a id="proof-unified-cosmos-normalize_plane"></a>[`Unified.Cosmos.normalize_plane`](formal/Unified/ErrorComparison.lean#L56) | [ErrorComparison.lean · L56](formal/Unified/ErrorComparison.lean#L56) |
+| <a id="proof-unified-cosmos-error_closure"></a>[`Unified.Cosmos.error_closure`](formal/Unified/ErrorComparison.lean#L68) | [ErrorComparison.lean · L68](formal/Unified/ErrorComparison.lean#L68) |
+| <a id="proof-unified-cosmos-sharp_comparison"></a>[`Unified.Cosmos.sharp_comparison`](formal/Unified/ErrorComparison.lean#L86) | [ErrorComparison.lean · L86](formal/Unified/ErrorComparison.lean#L86) |
+| <a id="proof-unified-cosmos-comparison"></a>[`Unified.Cosmos.comparison`](formal/Unified/ErrorComparison.lean#L98) | [ErrorComparison.lean · L98](formal/Unified/ErrorComparison.lean#L98) |
+| <a id="proof-unified-cosmos-recovery_iff"></a>[`Unified.Cosmos.recovery_iff`](formal/Unified/ErrorComparison.lean#L107) | [ErrorComparison.lean · L107](formal/Unified/ErrorComparison.lean#L107) |
+
+### [QuantumComparison](formal/Unified/QuantumComparison.lean)
+
+二次误差凸性与单侧 Schwarz 比较 · Convex quadratic costs and one-sided Schwarz comparison
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-quantum_convex"></a>[`Unified.Cosmos.quantum_convex`](formal/Unified/QuantumComparison.lean#L15) | [QuantumComparison.lean · L15](formal/Unified/QuantumComparison.lean#L15) |
+| <a id="proof-unified-cosmos-schwarz"></a>[`Unified.Cosmos.schwarz`](formal/Unified/QuantumComparison.lean#L31) | [QuantumComparison.lean · L31](formal/Unified/QuantumComparison.lean#L31) |
+| <a id="proof-unified-cosmos-exact_observables"></a>[`Unified.Cosmos.exact_observables`](formal/Unified/QuantumComparison.lean#L42) | [QuantumComparison.lean · L42](formal/Unified/QuantumComparison.lean#L42) |
+| <a id="proof-unified-cosmos-transport_equality"></a>[`Unified.Cosmos.transport_equality`](formal/Unified/QuantumComparison.lean#L50) | [QuantumComparison.lean · L50](formal/Unified/QuantumComparison.lean#L50) |
+| <a id="proof-unified-cosmos-complete_slice"></a>[`Unified.Cosmos.complete_slice`](formal/Unified/QuantumComparison.lean#L59) | [QuantumComparison.lean · L59](formal/Unified/QuantumComparison.lean#L59) |
+
+### [CovariantSlice](formal/Unified/CovariantSlice.lean)
+
+解代数态对的拉回及切片比较 · Pulling back solution-algebra inputs and comparing slices
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-input_ext"></a>[`Unified.Cosmos.input_ext`](formal/Unified/CovariantSlice.lean#L17) | [CovariantSlice.lean · L17](formal/Unified/CovariantSlice.lean#L17) |
+| <a id="proof-unified-cosmos-pull_cyclic"></a>[`Unified.Cosmos.pull_cyclic`](formal/Unified/CovariantSlice.lean#L31) | [CovariantSlice.lean · L31](formal/Unified/CovariantSlice.lean#L31) |
+| <a id="proof-unified-cosmos-pull_cost"></a>[`Unified.Cosmos.pull_cost`](formal/Unified/CovariantSlice.lean#L36) | [CovariantSlice.lean · L36](formal/Unified/CovariantSlice.lean#L36) |
+| <a id="proof-unified-cosmos-pull_profile"></a>[`Unified.Cosmos.pull_profile`](formal/Unified/CovariantSlice.lean#L43) | [CovariantSlice.lean · L43](formal/Unified/CovariantSlice.lean#L43) |
+| <a id="proof-unified-cosmos-chart_scalars"></a>[`Unified.Cosmos.chart_scalars`](formal/Unified/CovariantSlice.lean#L53) | [CovariantSlice.lean · L53](formal/Unified/CovariantSlice.lean#L53) |
+| <a id="proof-unified-cosmos-slice_independence"></a>[`Unified.Cosmos.slice_independence`](formal/Unified/CovariantSlice.lean#L58) | [CovariantSlice.lean · L58](formal/Unified/CovariantSlice.lean#L58) |
+| <a id="proof-unified-cosmos-covariant_conservation"></a>[`Unified.Cosmos.covariant_conservation`](formal/Unified/CovariantSlice.lean#L71) | [CovariantSlice.lean · L71](formal/Unified/CovariantSlice.lean#L71) |
+| <a id="proof-unified-cosmos-matrix_pull"></a>[`Unified.Cosmos.matrix_pull`](formal/Unified/CovariantSlice.lean#L86) | [CovariantSlice.lean · L86](formal/Unified/CovariantSlice.lean#L86) |
+| <a id="proof-unified-cosmos-finite_charts"></a>[`Unified.Cosmos.finite_charts`](formal/Unified/CovariantSlice.lean#L98) | [CovariantSlice.lean · L98](formal/Unified/CovariantSlice.lean#L98) |
+
+### [FieldNet](formal/Unified/FieldNet.lean)
+
+场方程关系与时带生成 · Field equations and time-band generation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cauchy-time_slice"></a>[`Unified.Cauchy.time_slice`](formal/Unified/FieldNet.lean#L24) | [FieldNet.lean · L24](formal/Unified/FieldNet.lean#L24) |
+| <a id="proof-unified-cauchy-available"></a>[`Unified.Cauchy.available`](formal/Unified/FieldNet.lean#L38) | [FieldNet.lean · L38](formal/Unified/FieldNet.lean#L38) |
+| <a id="proof-unified-cauchy-equality_algebra"></a>[`Unified.Cauchy.equality_algebra`](formal/Unified/FieldNet.lean#L41) | [FieldNet.lean · L41](formal/Unified/FieldNet.lean#L41) |
+| <a id="proof-unified-cauchy-two_bands"></a>[`Unified.Cauchy.two_bands`](formal/Unified/FieldNet.lean#L45) | [FieldNet.lean · L45](formal/Unified/FieldNet.lean#L45) |
+| <a id="proof-unified-cauchy-quantum_field"></a>[`Unified.Cauchy.quantum_field`](formal/Unified/FieldNet.lean#L55) | [FieldNet.lean · L55](formal/Unified/FieldNet.lean#L55) |
+| <a id="proof-unified-cauchy-matter_band"></a>[`Unified.Cauchy.matter_band`](formal/Unified/FieldNet.lean#L90) | [FieldNet.lean · L90](formal/Unified/FieldNet.lean#L90) |
+
+### [FieldConservation](formal/Unified/FieldConservation.lean)
+
+由源的单侧解导出场的守恒 · Field conservation from one-sided source solutions
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cauchy-field_costs"></a>[`Unified.Cauchy.field_costs`](formal/Unified/FieldConservation.lean#L19) | [FieldConservation.lean · L19](formal/Unified/FieldConservation.lean#L19) |
+| <a id="proof-unified-cauchy-quantum_matter"></a>[`Unified.Cauchy.quantum_matter`](formal/Unified/FieldConservation.lean#L32) | [FieldConservation.lean · L32](formal/Unified/FieldConservation.lean#L32) |
+
+### [JointForms](formal/Unified/JointForms.lean)
+
+两正二次型和共同零空间 · Two positive forms and their common kernel
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-represent"></a>[`Unified.Pencil.represent`](formal/Unified/JointForms.lean#L36) | [JointForms.lean · L36](formal/Unified/JointForms.lean#L36) |
+| <a id="proof-unified-pencil-normalized_model"></a>[`Unified.Pencil.normalized_model`](formal/Unified/JointForms.lean#L55) | [JointForms.lean · L55](formal/Unified/JointForms.lean#L55) |
+
+### [RemoveKernel](formal/Unified/RemoveKernel.lean)
+
+去除共同零空间与有限维内积 · Removing the joint kernel and a finite inner product
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-radical"></a>[`Unified.Pencil.radical`](formal/Unified/RemoveKernel.lean#L20) | [RemoveKernel.lean · L20](formal/Unified/RemoveKernel.lean#L20) |
+| <a id="proof-unified-pencil-null_iff"></a>[`Unified.Pencil.null_iff`](formal/Unified/RemoveKernel.lean#L37) | [RemoveKernel.lean · L37](formal/Unified/RemoveKernel.lean#L37) |
+| <a id="proof-unified-pencil-positive_diagonal"></a>[`Unified.Pencil.positive_diagonal`](formal/Unified/RemoveKernel.lean#L47) | [RemoveKernel.lean · L47](formal/Unified/RemoveKernel.lean#L47) |
+| <a id="proof-unified-pencil-equal_squares"></a>[`Unified.Pencil.equal_squares`](formal/Unified/RemoveKernel.lean#L68) | [RemoveKernel.lean · L68](formal/Unified/RemoveKernel.lean#L68) |
+| <a id="proof-unified-pencil-finite_diagonal"></a>[`Unified.Pencil.finite_diagonal`](formal/Unified/RemoveKernel.lean#L73) | [RemoveKernel.lean · L73](formal/Unified/RemoveKernel.lean#L73) |
+
+### [SpectralRisk](formal/Unified/SpectralRisk.lean)
+
+可测评分最优化及谱核积分 · Optimizing measurable rules and integrating the spectral kernel
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-divergence-constants"></a>[`Unified.Divergence.constants`](formal/Unified/SpectralRisk.lean#L32) | [SpectralRisk.lean · L32](formal/Unified/SpectralRisk.lean#L32) |
+| <a id="proof-unified-divergence-integrable_parts"></a>[`Unified.Divergence.integrable_parts`](formal/Unified/SpectralRisk.lean#L37) | [SpectralRisk.lean · L37](formal/Unified/SpectralRisk.lean#L37) |
+| <a id="proof-unified-divergence-risk_formula"></a>[`Unified.Divergence.risk_formula`](formal/Unified/SpectralRisk.lean#L54) | [SpectralRisk.lean · L54](formal/Unified/SpectralRisk.lean#L54) |
+| <a id="proof-unified-divergence-optimal_rule"></a>[`Unified.Divergence.optimal_rule`](formal/Unified/SpectralRisk.lean#L63) | [SpectralRisk.lean · L63](formal/Unified/SpectralRisk.lean#L63) |
+| <a id="proof-unified-divergence-bayes_formula"></a>[`Unified.Divergence.bayes_formula`](formal/Unified/SpectralRisk.lean#L74) | [SpectralRisk.lean · L74](formal/Unified/SpectralRisk.lean#L74) |
+
+### [FinitePencil](formal/Unified/FinitePencil.lean)
+
+有限维正型对的同时对角化 · Simultaneous diagonalization for a finite positive pair
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-nonneg"></a>[`Unified.Pencil.nonneg`](formal/Unified/FinitePencil.lean#L12) | [FinitePencil.lean · L12](formal/Unified/FinitePencil.lean#L12) |
+| <a id="proof-unified-pencil-denom"></a>[`Unified.Pencil.denom`](formal/Unified/FinitePencil.lean#L18) | [FinitePencil.lean · L18](formal/Unified/FinitePencil.lean#L18) |
+| <a id="proof-unified-pencil-continuous_value"></a>[`Unified.Pencil.continuous_value`](formal/Unified/FinitePencil.lean#L25) | [FinitePencil.lean · L25](formal/Unified/FinitePencil.lean#L25) |
+| <a id="proof-unified-pencil-weighted_gap"></a>[`Unified.Pencil.weighted_gap`](formal/Unified/FinitePencil.lean#L30) | [FinitePencil.lean · L30](formal/Unified/FinitePencil.lean#L30) |
+| <a id="proof-unified-pencil-mass"></a>[`Unified.Pencil.mass`](formal/Unified/FinitePencil.lean#L48) | [FinitePencil.lean · L48](formal/Unified/FinitePencil.lean#L48) |
+| <a id="proof-unified-pencil-diagonal_gap"></a>[`Unified.Pencil.diagonal_gap`](formal/Unified/FinitePencil.lean#L67) | [FinitePencil.lean · L67](formal/Unified/FinitePencil.lean#L67) |
+| <a id="proof-unified-pencil-finite_model"></a>[`Unified.Pencil.finite_model`](formal/Unified/FinitePencil.lean#L76) | [FinitePencil.lean · L76](formal/Unified/FinitePencil.lean#L76) |
+
+### [PencilMeasure](formal/Unified/PencilMeasure.lean)
+
+有限谱测度的弱极限和正泛函 · Weak limits of finite spectral measures and positive functionals
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-bounded_eval"></a>[`Unified.Pencil.bounded_eval`](formal/Unified/PencilMeasure.lean#L12) | [PencilMeasure.lean · L12](formal/Unified/PencilMeasure.lean#L12) |
+| <a id="proof-unified-pencil-bounded_limit"></a>[`Unified.Pencil.bounded_limit`](formal/Unified/PencilMeasure.lean#L22) | [PencilMeasure.lean · L22](formal/Unified/PencilMeasure.lean#L22) |
+| <a id="proof-unified-pencil-limit_functional"></a>[`Unified.Pencil.limit_functional`](formal/Unified/PencilMeasure.lean#L34) | [PencilMeasure.lean · L34](formal/Unified/PencilMeasure.lean#L34) |
+| <a id="proof-unified-pencil-weak_limit"></a>[`Unified.Pencil.weak_limit`](formal/Unified/PencilMeasure.lean#L57) | [PencilMeasure.lean · L57](formal/Unified/PencilMeasure.lean#L57) |
+
+### [FieldCuts](formal/Unified/FieldCuts.lean)
+
+任意线性决策空间的有限维逼近 · Finite-dimensional approximation of arbitrary linear decision spaces
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-objective_eq"></a>[`Unified.Pencil.objective_eq`](formal/Unified/FieldCuts.lean#L31) | [FieldCuts.lean · L31](formal/Unified/FieldCuts.lean#L31) |
+| <a id="proof-unified-pencil-packet_cut"></a>[`Unified.Pencil.packet_cut`](formal/Unified/FieldCuts.lean#L36) | [FieldCuts.lean · L36](formal/Unified/FieldCuts.lean#L36) |
+| <a id="proof-unified-pencil-scalar_mem"></a>[`Unified.Pencil.scalar_mem`](formal/Unified/FieldCuts.lean#L60) | [FieldCuts.lean · L60](formal/Unified/FieldCuts.lean#L60) |
+| <a id="proof-unified-pencil-cut_limit"></a>[`Unified.Pencil.cut_limit`](formal/Unified/FieldCuts.lean#L62) | [FieldCuts.lean · L62](formal/Unified/FieldCuts.lean#L62) |
+
+### [SpectralEntropy](formal/Unified/SpectralEntropy.lean)
+
+非负补偿项和扩展相对熵 · Nonnegative compensation and extended relative entropy
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-divergence-integrable_kernel"></a>[`Unified.Divergence.integrable_kernel`](formal/Unified/SpectralEntropy.lean#L13) | [SpectralEntropy.lean · L13](formal/Unified/SpectralEntropy.lean#L13) |
+| <a id="proof-unified-divergence-kernel_profile"></a>[`Unified.Divergence.kernel_profile`](formal/Unified/SpectralEntropy.lean#L25) | [SpectralEntropy.lean · L25](formal/Unified/SpectralEntropy.lean#L25) |
+| <a id="proof-unified-divergence-kernel_tonelli"></a>[`Unified.Divergence.kernel_tonelli`](formal/Unified/SpectralEntropy.lean#L36) | [SpectralEntropy.lean · L36](formal/Unified/SpectralEntropy.lean#L36) |
+| <a id="proof-unified-divergence-spectral_entropy"></a>[`Unified.Divergence.spectral_entropy`](formal/Unified/SpectralEntropy.lean#L47) | [SpectralEntropy.lean · L47](formal/Unified/SpectralEntropy.lean#L47) |
+
+### [PencilRepresentation](formal/Unified/PencilRepresentation.lean)
+
+一般决策空间的谱表示 · Spectral representation of general decision spaces
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-representation"></a>[`Unified.Pencil.representation`](formal/Unified/PencilRepresentation.lean#L21) | [PencilRepresentation.lean · L21](formal/Unified/PencilRepresentation.lean#L21) |
+| <a id="proof-unified-pencil-equivalent_risk"></a>[`Unified.Pencil.equivalent_risk`](formal/Unified/PencilRepresentation.lean#L53) | [PencilRepresentation.lean · L53](formal/Unified/PencilRepresentation.lean#L53) |
+| <a id="proof-unified-pencil-equivalent_curve"></a>[`Unified.Pencil.equivalent_curve`](formal/Unified/PencilRepresentation.lean#L60) | [PencilRepresentation.lean · L60](formal/Unified/PencilRepresentation.lean#L60) |
+| <a id="proof-unified-pencil-arbitrary_spectrum"></a>[`Unified.Pencil.arbitrary_spectrum`](formal/Unified/PencilRepresentation.lean#L65) | [PencilRepresentation.lean · L65](formal/Unified/PencilRepresentation.lean#L65) |
+
+### [ResolventTests](formal/Unified/ResolventTests.lean)
+
+预解式族与先验变换 · Resolvent tests and the prior transform
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-cont_complement"></a>[`Unified.Pencil.cont_complement`](formal/Unified/ResolventTests.lean#L13) | [ResolventTests.lean · L13](formal/Unified/ResolventTests.lean#L13) |
+| <a id="proof-unified-pencil-cont_delta"></a>[`Unified.Pencil.cont_delta`](formal/Unified/ResolventTests.lean#L15) | [ResolventTests.lean · L15](formal/Unified/ResolventTests.lean#L15) |
+| <a id="proof-unified-pencil-cont_coord"></a>[`Unified.Pencil.cont_coord`](formal/Unified/ResolventTests.lean#L19) | [ResolventTests.lean · L19](formal/Unified/ResolventTests.lean#L19) |
+| <a id="proof-unified-pencil-coord_inj"></a>[`Unified.Pencil.coord_inj`](formal/Unified/ResolventTests.lean#L22) | [ResolventTests.lean · L22](formal/Unified/ResolventTests.lean#L22) |
+| <a id="proof-unified-pencil-divided"></a>[`Unified.Pencil.divided`](formal/Unified/ResolventTests.lean#L28) | [ResolventTests.lean · L28](formal/Unified/ResolventTests.lean#L28) |
+| <a id="proof-unified-pencil-kernel_coord"></a>[`Unified.Pencil.kernel_coord`](formal/Unified/ResolventTests.lean#L39) | [ResolventTests.lean · L39](formal/Unified/ResolventTests.lean#L39) |
+| <a id="proof-unified-pencil-finite_axis"></a>[`Unified.Pencil.finite_axis`](formal/Unified/ResolventTests.lean#L52) | [ResolventTests.lean · L52](formal/Unified/ResolventTests.lean#L52) |
+| <a id="proof-unified-pencil-mass_eq"></a>[`Unified.Pencil.mass_eq`](formal/Unified/ResolventTests.lean#L56) | [ResolventTests.lean · L56](formal/Unified/ResolventTests.lean#L56) |
+| <a id="proof-unified-pencil-centered"></a>[`Unified.Pencil.centered`](formal/Unified/ResolventTests.lean#L63) | [ResolventTests.lean · L63](formal/Unified/ResolventTests.lean#L63) |
+| <a id="proof-unified-pencil-transform"></a>[`Unified.Pencil.transform`](formal/Unified/ResolventTests.lean#L69) | [ResolventTests.lean · L69](formal/Unified/ResolventTests.lean#L69) |
+
+### [PriorMoments](formal/Unified/PriorMoments.lean)
+
+预解式差商与各阶矩 · Resolvent differences and moments of all orders
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-moment_cont"></a>[`Unified.Pencil.moment_cont`](formal/Unified/PriorMoments.lean#L14) | [PriorMoments.lean · L14](formal/Unified/PriorMoments.lean#L14) |
+| <a id="proof-unified-pencil-moment_step"></a>[`Unified.Pencil.moment_step`](formal/Unified/PriorMoments.lean#L28) | [PriorMoments.lean · L28](formal/Unified/PriorMoments.lean#L28) |
+| <a id="proof-unified-pencil-interior_moments"></a>[`Unified.Pencil.interior_moments`](formal/Unified/PriorMoments.lean#L40) | [PriorMoments.lean · L40](formal/Unified/PriorMoments.lean#L40) |
+
+### [AxisDetermination](formal/Unified/AxisDetermination.lean)
+
+多项式逼近与测度的唯一确定 · Polynomial approximation and measure determination
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-polynomial_equal"></a>[`Unified.Pencil.polynomial_equal`](formal/Unified/AxisDetermination.lean#L23) | [AxisDetermination.lean · L23](formal/Unified/AxisDetermination.lean#L23) |
+| <a id="proof-unified-pencil-determined"></a>[`Unified.Pencil.determined`](formal/Unified/AxisDetermination.lean#L38) | [AxisDetermination.lean · L38](formal/Unified/AxisDetermination.lean#L38) |
+
+### [SparseSpectrum](formal/Unified/SparseSpectrum.lean)
+
+稀疏先验与整条曲线的恢复 · Sparse priors and recovery of the entire curve
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-test_unique"></a>[`Unified.Pencil.test_unique`](formal/Unified/SparseSpectrum.lean#L12) | [SparseSpectrum.lean · L12](formal/Unified/SparseSpectrum.lean#L12) |
+| <a id="proof-unified-pencil-uniqueness"></a>[`Unified.Pencil.uniqueness`](formal/Unified/SparseSpectrum.lean#L28) | [SparseSpectrum.lean · L28](formal/Unified/SparseSpectrum.lean#L28) |
+| <a id="proof-unified-pencil-same_measure"></a>[`Unified.Pencil.same_measure`](formal/Unified/SparseSpectrum.lean#L32) | [SparseSpectrum.lean · L32](formal/Unified/SparseSpectrum.lean#L32) |
+| <a id="proof-unified-pencil-unique_spectrum"></a>[`Unified.Pencil.unique_spectrum`](formal/Unified/SparseSpectrum.lean#L40) | [SparseSpectrum.lean · L40](formal/Unified/SparseSpectrum.lean#L40) |
+| <a id="proof-unified-pencil-sparse_curve"></a>[`Unified.Pencil.sparse_curve`](formal/Unified/SparseSpectrum.lean#L45) | [SparseSpectrum.lean · L45](formal/Unified/SparseSpectrum.lean#L45) |
+
+### [SparseRecovery](formal/Unified/SparseRecovery.lean)
+
+聚点支集下的有限检测 · A finite integral test with an interior support limit
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-pencil-accumulation_filter"></a>[`Unified.Pencil.accumulation_filter`](formal/Unified/SparseRecovery.lean#L15) | [SparseRecovery.lean · L15](formal/Unified/SparseRecovery.lean#L15) |
+| <a id="proof-unified-pencil-mean_total"></a>[`Unified.Pencil.mean_total`](formal/Unified/SparseRecovery.lean#L32) | [SparseRecovery.lean · L32](formal/Unified/SparseRecovery.lean#L32) |
+| <a id="proof-unified-pencil-mean_finite"></a>[`Unified.Pencil.mean_finite`](formal/Unified/SparseRecovery.lean#L41) | [SparseRecovery.lean · L41](formal/Unified/SparseRecovery.lean#L41) |
+| <a id="proof-unified-pencil-mean_ae"></a>[`Unified.Pencil.mean_ae`](formal/Unified/SparseRecovery.lean#L51) | [SparseRecovery.lean · L51](formal/Unified/SparseRecovery.lean#L51) |
+| <a id="proof-unified-pencil-one_average"></a>[`Unified.Pencil.one_average`](formal/Unified/SparseRecovery.lean#L71) | [SparseRecovery.lean · L71](formal/Unified/SparseRecovery.lean#L71) |
+
+### [CosmicField](formal/Unified/CosmicField.lean)
+
+解标签的时带等价与无限模守恒 · Equivalence of solution labels and conservation for infinitely many modes
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-flrw-sector_one"></a>[`Unified.FLRW.sector_one`](formal/Unified/CosmicField.lean#L18) | [CosmicField.lean · L18](formal/Unified/CosmicField.lean#L18) |
+| <a id="proof-unified-flrw-equal_sector"></a>[`Unified.FLRW.equal_sector`](formal/Unified/CosmicField.lean#L21) | [CosmicField.lean · L21](formal/Unified/CosmicField.lean#L21) |
+| <a id="proof-unified-flrw-cosmic_conservation"></a>[`Unified.FLRW.cosmic_conservation`](formal/Unified/CosmicField.lean#L29) | [CosmicField.lean · L29](formal/Unified/CosmicField.lean#L29) |
+| <a id="proof-unified-flrw-cosmic_complete"></a>[`Unified.FLRW.cosmic_complete`](formal/Unified/CosmicField.lean#L44) | [CosmicField.lean · L44](formal/Unified/CosmicField.lean#L44) |
+
+### [GramPositive](formal/Unified/GramPositive.lean)
+
+指数核的正半定性 · Positive semidefiniteness of the exponential kernel
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-gram_power"></a>[`Unified.Coherent.gram_power`](formal/Unified/GramPositive.lean#L19) | [GramPositive.lean · L19](formal/Unified/GramPositive.lean#L19) |
+| <a id="proof-unified-coherent-exp_gram"></a>[`Unified.Coherent.exp_gram`](formal/Unified/GramPositive.lean#L44) | [GramPositive.lean · L44](formal/Unified/GramPositive.lean#L44) |
+
+### [GaussianAxis](formal/Unified/GaussianAxis.lean)
+
+单坐标复振幅与辛积 · Single-coordinate complex amplitudes and symplectic products
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-one_mode"></a>[`Unified.Coherent.one_mode`](formal/Unified/GaussianAxis.lean#L15) | [GaussianAxis.lean · L15](formal/Unified/GaussianAxis.lean#L15) |
+| <a id="proof-unified-coherent-size_zero"></a>[`Unified.Coherent.size_zero`](formal/Unified/GaussianAxis.lean#L33) | [GaussianAxis.lean · L33](formal/Unified/GaussianAxis.lean#L33) |
+| <a id="proof-unified-coherent-size_neg"></a>[`Unified.Coherent.size_neg`](formal/Unified/GaussianAxis.lean#L35) | [GaussianAxis.lean · L35](formal/Unified/GaussianAxis.lean#L35) |
+| <a id="proof-unified-coherent-size_atom"></a>[`Unified.Coherent.size_atom`](formal/Unified/GaussianAxis.lean#L39) | [GaussianAxis.lean · L39](formal/Unified/GaussianAxis.lean#L39) |
+| <a id="proof-unified-coherent-size_split"></a>[`Unified.Coherent.size_split`](formal/Unified/GaussianAxis.lean#L48) | [GaussianAxis.lean · L48](formal/Unified/GaussianAxis.lean#L48) |
+| <a id="proof-unified-coherent-size_on"></a>[`Unified.Coherent.size_on`](formal/Unified/GaussianAxis.lean#L56) | [GaussianAxis.lean · L56](formal/Unified/GaussianAxis.lean#L56) |
+| <a id="proof-unified-coherent-bracket_on"></a>[`Unified.Coherent.bracket_on`](formal/Unified/GaussianAxis.lean#L62) | [GaussianAxis.lean · L62](formal/Unified/GaussianAxis.lean#L62) |
+| <a id="proof-unified-coherent-gram_identity"></a>[`Unified.Coherent.gram_identity`](formal/Unified/GaussianAxis.lean#L68) | [GaussianAxis.lean · L68](formal/Unified/GaussianAxis.lean#L68) |
+
+### [GaussianKernel](formal/Unified/GaussianKernel.lean)
+
+多模高斯核与相位关系 · Multimode Gaussian kernels and phase identities
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-phase_zero"></a>[`Unified.Coherent.phase_zero`](formal/Unified/GaussianKernel.lean#L11) | [GaussianKernel.lean · L11](formal/Unified/GaussianKernel.lean#L11) |
+| <a id="proof-unified-coherent-phase_sum"></a>[`Unified.Coherent.phase_sum`](formal/Unified/GaussianKernel.lean#L13) | [GaussianKernel.lean · L13](formal/Unified/GaussianKernel.lean#L13) |
+| <a id="proof-unified-coherent-phase_conj"></a>[`Unified.Coherent.phase_conj`](formal/Unified/GaussianKernel.lean#L17) | [GaussianKernel.lean · L17](formal/Unified/GaussianKernel.lean#L17) |
+| <a id="proof-unified-coherent-cocycle"></a>[`Unified.Coherent.cocycle`](formal/Unified/GaussianKernel.lean#L29) | [GaussianKernel.lean · L29](formal/Unified/GaussianKernel.lean#L29) |
+| <a id="proof-unified-coherent-amp_conj"></a>[`Unified.Coherent.amp_conj`](formal/Unified/GaussianKernel.lean#L36) | [GaussianKernel.lean · L36](formal/Unified/GaussianKernel.lean#L36) |
+| <a id="proof-unified-coherent-amp_zero"></a>[`Unified.Coherent.amp_zero`](formal/Unified/GaussianKernel.lean#L39) | [GaussianKernel.lean · L39](formal/Unified/GaussianKernel.lean#L39) |
+| <a id="proof-unified-coherent-conjugate"></a>[`Unified.Coherent.conjugate`](formal/Unified/GaussianKernel.lean#L41) | [GaussianKernel.lean · L41](formal/Unified/GaussianKernel.lean#L41) |
+| <a id="proof-unified-coherent-diagonal"></a>[`Unified.Coherent.diagonal`](formal/Unified/GaussianKernel.lean#L47) | [GaussianKernel.lean · L47](formal/Unified/GaussianKernel.lean#L47) |
+| <a id="proof-unified-coherent-covariance"></a>[`Unified.Coherent.covariance`](formal/Unified/GaussianKernel.lean#L50) | [GaussianKernel.lean · L50](formal/Unified/GaussianKernel.lean#L50) |
+| <a id="proof-unified-coherent-factor"></a>[`Unified.Coherent.factor`](formal/Unified/GaussianKernel.lean#L58) | [GaussianKernel.lean · L58](formal/Unified/GaussianKernel.lean#L58) |
+| <a id="proof-unified-coherent-positive"></a>[`Unified.Coherent.positive`](formal/Unified/GaussianKernel.lean#L68) | [GaussianKernel.lean · L68](formal/Unified/GaussianKernel.lean#L68) |
+
+### [KetSpace](formal/Unified/KetSpace.lean)
+
+相干向量的半内积空间 · The semi-inner-product space of coherent vectors
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-hermitian"></a>[`Unified.Coherent.hermitian`](formal/Unified/KetSpace.lean#L18) | [KetSpace.lean · L18](formal/Unified/KetSpace.lean#L18) |
+| <a id="proof-unified-coherent-left_add"></a>[`Unified.Coherent.left_add`](formal/Unified/KetSpace.lean#L26) | [KetSpace.lean · L26](formal/Unified/KetSpace.lean#L26) |
+| <a id="proof-unified-coherent-right_add"></a>[`Unified.Coherent.right_add`](formal/Unified/KetSpace.lean#L33) | [KetSpace.lean · L33](formal/Unified/KetSpace.lean#L33) |
+| <a id="proof-unified-coherent-left_scale"></a>[`Unified.Coherent.left_scale`](formal/Unified/KetSpace.lean#L36) | [KetSpace.lean · L36](formal/Unified/KetSpace.lean#L36) |
+| <a id="proof-unified-coherent-right_scale"></a>[`Unified.Coherent.right_scale`](formal/Unified/KetSpace.lean#L42) | [KetSpace.lean · L42](formal/Unified/KetSpace.lean#L42) |
+| <a id="proof-unified-coherent-ket_pair"></a>[`Unified.Coherent.ket_pair`](formal/Unified/KetSpace.lean#L45) | [KetSpace.lean · L45](formal/Unified/KetSpace.lean#L45) |
+| <a id="proof-unified-coherent-shift_single"></a>[`Unified.Coherent.shift_single`](formal/Unified/KetSpace.lean#L59) | [KetSpace.lean · L59](formal/Unified/KetSpace.lean#L59) |
+| <a id="proof-unified-coherent-isometry"></a>[`Unified.Coherent.isometry`](formal/Unified/KetSpace.lean#L63) | [KetSpace.lean · L63](formal/Unified/KetSpace.lean#L63) |
+
+### [GaussianHilbert](formal/Unified/GaussianHilbert.lean)
+
+完备化与稠密的高斯向量族 · Completion and the total Gaussian family
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-lift_coe"></a>[`Unified.Coherent.lift_coe`](formal/Unified/GaussianHilbert.lean#L28) | [GaussianHilbert.lean · L28](formal/Unified/GaussianHilbert.lean#L28) |
+| <a id="proof-unified-coherent-lift_inner"></a>[`Unified.Coherent.lift_inner`](formal/Unified/GaussianHilbert.lean#L32) | [GaussianHilbert.lean · L32](formal/Unified/GaussianHilbert.lean#L32) |
+| <a id="proof-unified-coherent-construct"></a>[`Unified.Coherent.construct`](formal/Unified/GaussianHilbert.lean#L40) | [GaussianHilbert.lean · L40](formal/Unified/GaussianHilbert.lean#L40) |
+
+### [WeylRelations](formal/Unified/WeylRelations.lean)
+
+Weyl 关系、等距性与真空读数 · Weyl relations, isometry and vacuum expectations
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-weyl_zero"></a>[`Unified.Coherent.Weyl_zero`](formal/Unified/WeylRelations.lean#L21) | [WeylRelations.lean · L21](formal/Unified/WeylRelations.lean#L21) |
+| <a id="proof-unified-coherent-weyl_product"></a>[`Unified.Coherent.Weyl_product`](formal/Unified/WeylRelations.lean#L27) | [WeylRelations.lean · L27](formal/Unified/WeylRelations.lean#L27) |
+| <a id="proof-unified-coherent-weyl_inverse"></a>[`Unified.Coherent.Weyl_inverse`](formal/Unified/WeylRelations.lean#L33) | [WeylRelations.lean · L33](formal/Unified/WeylRelations.lean#L33) |
+| <a id="proof-unified-coherent-canonical_relations"></a>[`Unified.Coherent.canonical_relations`](formal/Unified/WeylRelations.lean#L39) | [WeylRelations.lean · L39](formal/Unified/WeylRelations.lean#L39) |
+| <a id="proof-unified-coherent-ket_norm"></a>[`Unified.Coherent.ket_norm`](formal/Unified/WeylRelations.lean#L48) | [WeylRelations.lean · L48](formal/Unified/WeylRelations.lean#L48) |
+| <a id="proof-unified-coherent-weyl_norm"></a>[`Unified.Coherent.Weyl_norm`](formal/Unified/WeylRelations.lean#L52) | [WeylRelations.lean · L52](formal/Unified/WeylRelations.lean#L52) |
+| <a id="proof-unified-coherent-vacuum"></a>[`Unified.Coherent.vacuum`](formal/Unified/WeylRelations.lean#L55) | [WeylRelations.lean · L55](formal/Unified/WeylRelations.lean#L55) |
+
+### [FiniteExcitation](formal/Unified/FiniteExcitation.lean)
+
+有限激发向量的远端矩阵元 · Tail coefficients of finite excitations
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-kick_size"></a>[`Unified.Coherent.kick_size`](formal/Unified/FiniteExcitation.lean#L16) | [FiniteExcitation.lean · L16](formal/Unified/FiniteExcitation.lean#L16) |
+| <a id="proof-unified-coherent-kick_disjoint"></a>[`Unified.Coherent.kick_disjoint`](formal/Unified/FiniteExcitation.lean#L22) | [FiniteExcitation.lean · L22](formal/Unified/FiniteExcitation.lean#L22) |
+| <a id="proof-unified-coherent-off_support"></a>[`Unified.Coherent.off_support`](formal/Unified/FiniteExcitation.lean#L33) | [FiniteExcitation.lean · L33](formal/Unified/FiniteExcitation.lean#L33) |
+| <a id="proof-unified-coherent-fresh"></a>[`Unified.Coherent.fresh`](formal/Unified/FiniteExcitation.lean#L39) | [FiniteExcitation.lean · L39](formal/Unified/FiniteExcitation.lean#L39) |
+| <a id="proof-unified-coherent-finite_coeff"></a>[`Unified.Coherent.finite_coeff`](formal/Unified/FiniteExcitation.lean#L53) | [FiniteExcitation.lean · L53](formal/Unified/FiniteExcitation.lean#L53) |
+
+### [NoImplementer](formal/Unified/NoImplementer.lean)
+
+无穷共振模排除等距交织 · Infinitely many resonant modes exclude an isometric intertwiner
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-uniform_bound"></a>[`Unified.Coherent.uniform_bound`](formal/Unified/NoImplementer.lean#L13) | [NoImplementer.lean · L13](formal/Unified/NoImplementer.lean#L13) |
+| <a id="proof-unified-coherent-tail_frequent"></a>[`Unified.Coherent.tail_frequent`](formal/Unified/NoImplementer.lean#L23) | [NoImplementer.lean · L23](formal/Unified/NoImplementer.lean#L23) |
+| <a id="proof-unified-coherent-gauss_diff"></a>[`Unified.Coherent.gauss_diff`](formal/Unified/NoImplementer.lean#L38) | [NoImplementer.lean · L38](formal/Unified/NoImplementer.lean#L38) |
+| <a id="proof-unified-coherent-no_intertwiner"></a>[`Unified.Coherent.no_intertwiner`](formal/Unified/NoImplementer.lean#L44) | [NoImplementer.lean · L44](formal/Unified/NoImplementer.lean#L44) |
+| <a id="proof-unified-coherent-no_spatial_unitary"></a>[`Unified.Coherent.no_spatial_unitary`](formal/Unified/NoImplementer.lean#L55) | [NoImplementer.lean · L55](formal/Unified/NoImplementer.lean#L55) |
+
+### [ExpandingWeyl](formal/Unified/ExpandingWeyl.lean)
+
+膨胀时空中的读出和幺正实现障碍 · Readouts and an obstruction to unitary implementation in expansion
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-radiation-dilation"></a>[`Unified.Radiation.dilation`](formal/Unified/ExpandingWeyl.lean#L17) | [ExpandingWeyl.lean · L17](formal/Unified/ExpandingWeyl.lean#L17) |
+| <a id="proof-unified-radiation-label_law"></a>[`Unified.Radiation.label_law`](formal/Unified/ExpandingWeyl.lean#L35) | [ExpandingWeyl.lean · L35](formal/Unified/ExpandingWeyl.lean#L35) |
+| <a id="proof-unified-radiation-label_zero"></a>[`Unified.Radiation.label_zero`](formal/Unified/ExpandingWeyl.lean#L38) | [ExpandingWeyl.lean · L38](formal/Unified/ExpandingWeyl.lean#L38) |
+| <a id="proof-unified-radiation-label_ccr"></a>[`Unified.Radiation.label_CCR`](formal/Unified/ExpandingWeyl.lean#L44) | [ExpandingWeyl.lean · L44](formal/Unified/ExpandingWeyl.lean#L44) |
+| <a id="proof-unified-radiation-impossible"></a>[`Unified.Radiation.impossible`](formal/Unified/ExpandingWeyl.lean#L54) | [ExpandingWeyl.lean · L54](formal/Unified/ExpandingWeyl.lean#L54) |
+| <a id="proof-unified-radiation-expanding"></a>[`Unified.Radiation.expanding`](formal/Unified/ExpandingWeyl.lean#L63) | [ExpandingWeyl.lean · L63](formal/Unified/ExpandingWeyl.lean#L63) |
+
+### [MixedReference](formal/Unified/MixedReference.lean)
+
+混合参照和正方差估计 · Mixture references and a variance bound
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-prior_positive"></a>[`Unified.Cosmos.prior_positive`](formal/Unified/MixedReference.lean#L21) | [MixedReference.lean · L21](formal/Unified/MixedReference.lean#L21) |
+| <a id="proof-unified-cosmos-variance"></a>[`Unified.Cosmos.variance`](formal/Unified/MixedReference.lean#L48) | [MixedReference.lean · L48](formal/Unified/MixedReference.lean#L48) |
+| <a id="proof-unified-cosmos-risk_from_scalars"></a>[`Unified.Cosmos.risk_from_scalars`](formal/Unified/MixedReference.lean#L56) | [MixedReference.lean · L56](formal/Unified/MixedReference.lean#L56) |
+| <a id="proof-unified-cosmos-blend_bound"></a>[`Unified.Cosmos.blend_bound`](formal/Unified/MixedReference.lean#L62) | [MixedReference.lean · L62](formal/Unified/MixedReference.lean#L62) |
+
+### [FiniteSignal](formal/Unified/FiniteSignal.lean)
+
+正增益与有限总量 · Positive gain and a finite total
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-log_cap"></a>[`Unified.Cosmos.log_cap`](formal/Unified/FiniteSignal.lean#L12) | [FiniteSignal.lean · L12](formal/Unified/FiniteSignal.lean#L12) |
+| <a id="proof-unified-cosmos-finite_signal"></a>[`Unified.Cosmos.finite_signal`](formal/Unified/FiniteSignal.lean#L35) | [FiniteSignal.lean · L35](formal/Unified/FiniteSignal.lean#L35) |
+
+### [HalfBit](formal/Unified/HalfBit.lean)
+
+参照稀释与半比特上界 · Reference dilution and the half-bit bound
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-self_lower"></a>[`Unified.Cosmos.self_lower`](formal/Unified/HalfBit.lean#L13) | [HalfBit.lean · L13](formal/Unified/HalfBit.lean#L13) |
+| <a id="proof-unified-cosmos-dilution"></a>[`Unified.Cosmos.dilution`](formal/Unified/HalfBit.lean#L23) | [HalfBit.lean · L23](formal/Unified/HalfBit.lean#L23) |
+| <a id="proof-unified-cosmos-dilute_total"></a>[`Unified.Cosmos.dilute_total`](formal/Unified/HalfBit.lean#L40) | [HalfBit.lean · L40](formal/Unified/HalfBit.lean#L40) |
+| <a id="proof-unified-cosmos-half_bit"></a>[`Unified.Cosmos.half_bit`](formal/Unified/HalfBit.lean#L51) | [HalfBit.lean · L51](formal/Unified/HalfBit.lean#L51) |
+
+### [GaussianSignal](formal/Unified/GaussianSignal.lean)
+
+相干探针的反号读数 · Opposite readings of a coherent probe
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-radiation-phase_flip"></a>[`Unified.Radiation.phase_flip`](formal/Unified/GaussianSignal.lean#L16) | [GaussianSignal.lean · L16](formal/Unified/GaussianSignal.lean#L16) |
+| <a id="proof-unified-radiation-opposite_value"></a>[`Unified.Radiation.opposite_value`](formal/Unified/GaussianSignal.lean#L26) | [GaussianSignal.lean · L26](formal/Unified/GaussianSignal.lean#L26) |
+| <a id="proof-unified-radiation-seen"></a>[`Unified.Radiation.seen`](formal/Unified/GaussianSignal.lean#L37) | [GaussianSignal.lean · L37](formal/Unified/GaussianSignal.lean#L37) |
+| <a id="proof-unified-radiation-signal"></a>[`Unified.Radiation.signal`](formal/Unified/GaussianSignal.lean#L45) | [GaussianSignal.lean · L45](formal/Unified/GaussianSignal.lean#L45) |
+
+### [TensorTorus](formal/Unified/TensorTorus.lean)
+
+环面波矢、频率与共振射线 · Torus wave vectors, frequencies and a resonant ray
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-torus-positive_freq"></a>[`Unified.Torus.positive_freq`](formal/Unified/TensorTorus.lean#L17) | [TensorTorus.lean · L17](formal/Unified/TensorTorus.lean#L17) |
+| <a id="proof-unified-torus-width_pos"></a>[`Unified.Torus.width_pos`](formal/Unified/TensorTorus.lean#L31) | [TensorTorus.lean · L31](formal/Unified/TensorTorus.lean#L31) |
+| <a id="proof-unified-torus-band"></a>[`Unified.Torus.band`](formal/Unified/TensorTorus.lean#L39) | [TensorTorus.lean · L39](formal/Unified/TensorTorus.lean#L39) |
+| <a id="proof-unified-torus-demonstration"></a>[`Unified.Torus.demonstration`](formal/Unified/TensorTorus.lean#L66) | [TensorTorus.lean · L66](formal/Unified/TensorTorus.lean#L66) |
+| <a id="proof-unified-torus-witness"></a>[`Unified.Torus.witness`](formal/Unified/TensorTorus.lean#L75) | [TensorTorus.lean · L75](formal/Unified/TensorTorus.lean#L75) |
+
+### [RegularWeyl](formal/Unified/RegularWeyl.lean)
+
+Weyl 群的逐方向强连续性 · Strong continuity along Weyl directions
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-homogeneity"></a>[`Unified.Coherent.homogeneity`](formal/Unified/RegularWeyl.lean#L13) | [RegularWeyl.lean · L13](formal/Unified/RegularWeyl.lean#L13) |
+| <a id="proof-unified-coherent-continuous_phase"></a>[`Unified.Coherent.continuous_phase`](formal/Unified/RegularWeyl.lean#L19) | [RegularWeyl.lean · L19](formal/Unified/RegularWeyl.lean#L19) |
+| <a id="proof-unified-coherent-bracket_line"></a>[`Unified.Coherent.bracket_line`](formal/Unified/RegularWeyl.lean#L21) | [RegularWeyl.lean · L21](formal/Unified/RegularWeyl.lean#L21) |
+| <a id="proof-unified-coherent-ket_line"></a>[`Unified.Coherent.ket_line`](formal/Unified/RegularWeyl.lean#L29) | [RegularWeyl.lean · L29](formal/Unified/RegularWeyl.lean#L29) |
+| <a id="proof-unified-coherent-weyl_on_span"></a>[`Unified.Coherent.Weyl_on_span`](formal/Unified/RegularWeyl.lean#L46) | [RegularWeyl.lean · L46](formal/Unified/RegularWeyl.lean#L46) |
+| <a id="proof-unified-coherent-strong"></a>[`Unified.Coherent.strong`](formal/Unified/RegularWeyl.lean#L58) | [RegularWeyl.lean · L58](formal/Unified/RegularWeyl.lean#L58) |
+
+### [InfiniteField](formal/Unified/InfiniteField.lean)
+
+无限维数的见证 · A witness of infinite dimension
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-coherent-fluctuation_ne"></a>[`Unified.Coherent.fluctuation_ne`](formal/Unified/InfiniteField.lean#L15) | [InfiniteField.lean · L15](formal/Unified/InfiniteField.lean#L15) |
+| <a id="proof-unified-coherent-mode_vac"></a>[`Unified.Coherent.mode_vac`](formal/Unified/InfiniteField.lean#L21) | [InfiniteField.lean · L21](formal/Unified/InfiniteField.lean#L21) |
+| <a id="proof-unified-coherent-separated"></a>[`Unified.Coherent.separated`](formal/Unified/InfiniteField.lean#L25) | [InfiniteField.lean · L25](formal/Unified/InfiniteField.lean#L25) |
+| <a id="proof-unified-coherent-independent"></a>[`Unified.Coherent.independent`](formal/Unified/InfiniteField.lean#L34) | [InfiniteField.lean · L34](formal/Unified/InfiniteField.lean#L34) |
+| <a id="proof-unified-coherent-unbounded_dimension"></a>[`Unified.Coherent.unbounded_dimension`](formal/Unified/InfiniteField.lean#L46) | [InfiniteField.lean · L46](formal/Unified/InfiniteField.lean#L46) |
+
+### [TensorTrace](formal/Unified/TensorTrace.lean)
+
+横向无迹约束的显式右逆与维数 · Right inverse and nullity for transverse traceless constraints
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-polarization-onto"></a>[`Unified.Polarization.onto`](formal/Unified/TensorTrace.lean#L32) | [TensorTrace.lean · L32](formal/Unified/TensorTrace.lean#L32) |
+| <a id="proof-unified-polarization-two_modes"></a>[`Unified.Polarization.two_modes`](formal/Unified/TensorTrace.lean#L39) | [TensorTrace.lean · L39](formal/Unified/TensorTrace.lean#L39) |
+
+### [RadiationBackground](formal/Unified/RadiationBackground.lean)
+
+平直辐射背景的约化 Friedmann 方程 · Reduced Friedmann equations for a flat radiation background
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-radiation-background"></a>[`Unified.Radiation.background`](formal/Unified/RadiationBackground.lean#L14) | [RadiationBackground.lean · L14](formal/Unified/RadiationBackground.lean#L14) |
+
+### [PhysicalSector](formal/Unified/PhysicalSector.lean)
+
+量子张量模的正则无限维实例 · Regular infinite-dimensional example for quantized tensor modes
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-torus-two_polarizations"></a>[`Unified.Torus.two_polarizations`](formal/Unified/PhysicalSector.lean#L12) | [PhysicalSector.lean · L12](formal/Unified/PhysicalSector.lean#L12) |
+| <a id="proof-unified-torus-regular_infinite"></a>[`Unified.Torus.regular_infinite`](formal/Unified/PhysicalSector.lean#L17) | [PhysicalSector.lean · L17](formal/Unified/PhysicalSector.lean#L17) |
+
+### [FlatEinstein](formal/Unified/FlatEinstein.lean)
+
+平直背景下线性化引力的微分恒等式 · Differential identities of linearized gravity on flat spacetime
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-sign_sq"></a>[`Unified.Einstein.sign_sq`](formal/Unified/FlatEinstein.lean#L16) | [FlatEinstein.lean · L16](formal/Unified/FlatEinstein.lean#L16) |
+| <a id="proof-unified-einstein-symmetric_gauge"></a>[`Unified.Einstein.symmetric_gauge`](formal/Unified/FlatEinstein.lean#L49) | [FlatEinstein.lean · L49](formal/Unified/FlatEinstein.lean#L49) |
+| <a id="proof-unified-einstein-symmetric_tensor"></a>[`Unified.Einstein.symmetric_tensor`](formal/Unified/FlatEinstein.lean#L54) | [FlatEinstein.lean · L54](formal/Unified/FlatEinstein.lean#L54) |
+| <a id="proof-unified-einstein-contract_metric"></a>[`Unified.Einstein.contract_metric`](formal/Unified/FlatEinstein.lean#L59) | [FlatEinstein.lean · L59](formal/Unified/FlatEinstein.lean#L59) |
+| <a id="proof-unified-einstein-subsidiary_wave"></a>[`Unified.Einstein.subsidiary_wave`](formal/Unified/FlatEinstein.lean#L67) | [FlatEinstein.lean · L67](formal/Unified/FlatEinstein.lean#L67) |
+| <a id="proof-unified-einstein-derivative_wave"></a>[`Unified.Einstein.derivative_wave`](formal/Unified/FlatEinstein.lean#L79) | [FlatEinstein.lean · L79](formal/Unified/FlatEinstein.lean#L79) |
+| <a id="proof-unified-einstein-divergence_wave"></a>[`Unified.Einstein.divergence_wave`](formal/Unified/FlatEinstein.lean#L86) | [FlatEinstein.lean · L86](formal/Unified/FlatEinstein.lean#L86) |
+| <a id="proof-unified-einstein-transverse_wave"></a>[`Unified.Einstein.transverse_wave`](formal/Unified/FlatEinstein.lean#L95) | [FlatEinstein.lean · L95](formal/Unified/FlatEinstein.lean#L95) |
+| <a id="proof-unified-einstein-linear_bianchi"></a>[`Unified.Einstein.linear_bianchi`](formal/Unified/FlatEinstein.lean#L100) | [FlatEinstein.lean · L100](formal/Unified/FlatEinstein.lean#L100) |
+| <a id="proof-unified-einstein-fixed_wave"></a>[`Unified.Einstein.fixed_wave`](formal/Unified/FlatEinstein.lean#L108) | [FlatEinstein.lean · L108](formal/Unified/FlatEinstein.lean#L108) |
+| <a id="proof-unified-einstein-box_metric"></a>[`Unified.Einstein.box_metric`](formal/Unified/FlatEinstein.lean#L111) | [FlatEinstein.lean · L111](formal/Unified/FlatEinstein.lean#L111) |
+| <a id="proof-unified-einstein-pure_gauge"></a>[`Unified.Einstein.pure_gauge`](formal/Unified/FlatEinstein.lean#L118) | [FlatEinstein.lean · L118](formal/Unified/FlatEinstein.lean#L118) |
+
+### [GravitySystem](formal/Unified/GravitySystem.lean)
+
+规范约束与两侧波动解的接口 · Gauge constraints and two-sided wave data
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-symmetric_zero"></a>[`Unified.Einstein.symmetric_zero`](formal/Unified/GravitySystem.lean#L33) | [GravitySystem.lean · L33](formal/Unified/GravitySystem.lean#L33) |
+| <a id="proof-unified-einstein-symmetric_add"></a>[`Unified.Einstein.symmetric_add`](formal/Unified/GravitySystem.lean#L36) | [GravitySystem.lean · L36](formal/Unified/GravitySystem.lean#L36) |
+| <a id="proof-unified-einstein-tensor_zero"></a>[`Unified.Einstein.tensor_zero`](formal/Unified/GravitySystem.lean#L51) | [GravitySystem.lean · L51](formal/Unified/GravitySystem.lean#L51) |
+| <a id="proof-unified-einstein-gauge_zero"></a>[`Unified.Einstein.gauge_zero`](formal/Unified/GravitySystem.lean#L58) | [GravitySystem.lean · L58](formal/Unified/GravitySystem.lean#L58) |
+| <a id="proof-unified-einstein-constraint_add"></a>[`Unified.Einstein.constraint_add`](formal/Unified/GravitySystem.lean#L65) | [GravitySystem.lean · L65](formal/Unified/GravitySystem.lean#L65) |
+| <a id="proof-unified-einstein-from_waves"></a>[`Unified.Einstein.from_waves`](formal/Unified/GravitySystem.lean#L107) | [GravitySystem.lean · L107](formal/Unified/GravitySystem.lean#L107) |
+| <a id="proof-unified-einstein-gravity_band"></a>[`Unified.Einstein.gravity_band`](formal/Unified/GravitySystem.lean#L119) | [GravitySystem.lean · L119](formal/Unified/GravitySystem.lean#L119) |
+
+### [QuantumGravity](formal/Unified/QuantumGravity.lean)
+
+线性化引力时带的量子实验守恒 · Quantum experiment conservation on linearized gravity time bands
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-quantum_gravity"></a>[`Unified.Einstein.quantum_gravity`](formal/Unified/QuantumGravity.lean#L13) | [QuantumGravity.lean · L13](formal/Unified/QuantumGravity.lean#L13) |
+
+### [VariationalEntropy](formal/Unified/VariationalEntropy.lean)
+
+相对熵变分表达式的变量替换 · Change of variables in a variational entropy formula
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-cost_substitution"></a>[`Unified.Cosmos.cost_substitution`](formal/Unified/VariationalEntropy.lean#L18) | [VariationalEntropy.lean · L18](formal/Unified/VariationalEntropy.lean#L18) |
+| <a id="proof-unified-cosmos-variational_glb"></a>[`Unified.Cosmos.variational_glb`](formal/Unified/VariationalEntropy.lean#L29) | [VariationalEntropy.lean · L29](formal/Unified/VariationalEntropy.lean#L29) |
+| <a id="proof-unified-cosmos-variational_identity"></a>[`Unified.Cosmos.variational_identity`](formal/Unified/VariationalEntropy.lean#L49) | [VariationalEntropy.lean · L49](formal/Unified/VariationalEntropy.lean#L49) |
+
+### [PaperCosmos](formal/Unified/PaperCosmos.lean)
+
+定义 8–10 与定理 71–94 · Definitions 8–10 and Theorems 71–94
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-paper-d8"></a>[`Unified.Paper.D8`](formal/Unified/PaperCosmos.lean#L17) | [PaperCosmos.lean · L17](formal/Unified/PaperCosmos.lean#L17) |
+| <a id="proof-unified-paper-d9"></a>[`Unified.Paper.D9`](formal/Unified/PaperCosmos.lean#L29) | [PaperCosmos.lean · L29](formal/Unified/PaperCosmos.lean#L29) |
+| <a id="proof-unified-paper-d10"></a>[`Unified.Paper.D10`](formal/Unified/PaperCosmos.lean#L34) | [PaperCosmos.lean · L34](formal/Unified/PaperCosmos.lean#L34) |
+| <a id="proof-unified-paper-t71"></a>[`Unified.Paper.T71`](formal/Unified/PaperCosmos.lean#L49) | [PaperCosmos.lean · L49](formal/Unified/PaperCosmos.lean#L49) |
+| <a id="proof-unified-paper-t72"></a>[`Unified.Paper.T72`](formal/Unified/PaperCosmos.lean#L66) | [PaperCosmos.lean · L66](formal/Unified/PaperCosmos.lean#L66) |
+| <a id="proof-unified-paper-t72_transpose"></a>[`Unified.Paper.T72_transpose`](formal/Unified/PaperCosmos.lean#L81) | [PaperCosmos.lean · L81](formal/Unified/PaperCosmos.lean#L81) |
+| <a id="proof-unified-paper-t72_noise"></a>[`Unified.Paper.T72_noise`](formal/Unified/PaperCosmos.lean#L93) | [PaperCosmos.lean · L93](formal/Unified/PaperCosmos.lean#L93) |
+| <a id="proof-unified-paper-t72_panels"></a>[`Unified.Paper.T72_panels`](formal/Unified/PaperCosmos.lean#L106) | [PaperCosmos.lean · L106](formal/Unified/PaperCosmos.lean#L106) |
+| <a id="proof-unified-paper-t73"></a>[`Unified.Paper.T73`](formal/Unified/PaperCosmos.lean#L120) | [PaperCosmos.lean · L120](formal/Unified/PaperCosmos.lean#L120) |
+| <a id="proof-unified-paper-t74"></a>[`Unified.Paper.T74`](formal/Unified/PaperCosmos.lean#L134) | [PaperCosmos.lean · L134](formal/Unified/PaperCosmos.lean#L134) |
+| <a id="proof-unified-paper-t74_infinite"></a>[`Unified.Paper.T74_infinite`](formal/Unified/PaperCosmos.lean#L147) | [PaperCosmos.lean · L147](formal/Unified/PaperCosmos.lean#L147) |
+| <a id="proof-unified-paper-t75"></a>[`Unified.Paper.T75`](formal/Unified/PaperCosmos.lean#L162) | [PaperCosmos.lean · L162](formal/Unified/PaperCosmos.lean#L162) |
+| <a id="proof-unified-paper-t76"></a>[`Unified.Paper.T76`](formal/Unified/PaperCosmos.lean#L180) | [PaperCosmos.lean · L180](formal/Unified/PaperCosmos.lean#L180) |
+| <a id="proof-unified-paper-t76_infinite"></a>[`Unified.Paper.T76_infinite`](formal/Unified/PaperCosmos.lean#L193) | [PaperCosmos.lean · L193](formal/Unified/PaperCosmos.lean#L193) |
+| <a id="proof-unified-paper-t77"></a>[`Unified.Paper.T77`](formal/Unified/PaperCosmos.lean#L208) | [PaperCosmos.lean · L208](formal/Unified/PaperCosmos.lean#L208) |
+| <a id="proof-unified-paper-t77_total"></a>[`Unified.Paper.T77_total`](formal/Unified/PaperCosmos.lean#L227) | [PaperCosmos.lean · L227](formal/Unified/PaperCosmos.lean#L227) |
+| <a id="proof-unified-paper-t78"></a>[`Unified.Paper.T78`](formal/Unified/PaperCosmos.lean#L243) | [PaperCosmos.lean · L243](formal/Unified/PaperCosmos.lean#L243) |
+| <a id="proof-unified-paper-t78_finite"></a>[`Unified.Paper.T78_finite`](formal/Unified/PaperCosmos.lean#L265) | [PaperCosmos.lean · L265](formal/Unified/PaperCosmos.lean#L265) |
+| <a id="proof-unified-paper-t79"></a>[`Unified.Paper.T79`](formal/Unified/PaperCosmos.lean#L283) | [PaperCosmos.lean · L283](formal/Unified/PaperCosmos.lean#L283) |
+| <a id="proof-unified-paper-t79_variational"></a>[`Unified.Paper.T79_variational`](formal/Unified/PaperCosmos.lean#L296) | [PaperCosmos.lean · L296](formal/Unified/PaperCosmos.lean#L296) |
+| <a id="proof-unified-paper-t80"></a>[`Unified.Paper.T80`](formal/Unified/PaperCosmos.lean#L310) | [PaperCosmos.lean · L310](formal/Unified/PaperCosmos.lean#L310) |
+| <a id="proof-unified-paper-t80_integral"></a>[`Unified.Paper.T80_integral`](formal/Unified/PaperCosmos.lean#L324) | [PaperCosmos.lean · L324](formal/Unified/PaperCosmos.lean#L324) |
+| <a id="proof-unified-paper-t81"></a>[`Unified.Paper.T81`](formal/Unified/PaperCosmos.lean#L341) | [PaperCosmos.lean · L341](formal/Unified/PaperCosmos.lean#L341) |
+| <a id="proof-unified-paper-t82"></a>[`Unified.Paper.T82`](formal/Unified/PaperCosmos.lean#L359) | [PaperCosmos.lean · L359](formal/Unified/PaperCosmos.lean#L359) |
+| <a id="proof-unified-paper-t83"></a>[`Unified.Paper.T83`](formal/Unified/PaperCosmos.lean#L372) | [PaperCosmos.lean · L372](formal/Unified/PaperCosmos.lean#L372) |
+| <a id="proof-unified-paper-t84"></a>[`Unified.Paper.T84`](formal/Unified/PaperCosmos.lean#L387) | [PaperCosmos.lean · L387](formal/Unified/PaperCosmos.lean#L387) |
+| <a id="proof-unified-paper-t84_detection"></a>[`Unified.Paper.T84_detection`](formal/Unified/PaperCosmos.lean#L402) | [PaperCosmos.lean · L402](formal/Unified/PaperCosmos.lean#L402) |
+| <a id="proof-unified-paper-t85"></a>[`Unified.Paper.T85`](formal/Unified/PaperCosmos.lean#L418) | [PaperCosmos.lean · L418](formal/Unified/PaperCosmos.lean#L418) |
+| <a id="proof-unified-paper-t86"></a>[`Unified.Paper.T86`](formal/Unified/PaperCosmos.lean#L441) | [PaperCosmos.lean · L441](formal/Unified/PaperCosmos.lean#L441) |
+| <a id="proof-unified-paper-t87"></a>[`Unified.Paper.T87`](formal/Unified/PaperCosmos.lean#L463) | [PaperCosmos.lean · L463](formal/Unified/PaperCosmos.lean#L463) |
+| <a id="proof-unified-paper-t88"></a>[`Unified.Paper.T88`](formal/Unified/PaperCosmos.lean#L478) | [PaperCosmos.lean · L478](formal/Unified/PaperCosmos.lean#L478) |
+| <a id="proof-unified-paper-t89"></a>[`Unified.Paper.T89`](formal/Unified/PaperCosmos.lean#L499) | [PaperCosmos.lean · L499](formal/Unified/PaperCosmos.lean#L499) |
+| <a id="proof-unified-paper-t90"></a>[`Unified.Paper.T90`](formal/Unified/PaperCosmos.lean#L518) | [PaperCosmos.lean · L518](formal/Unified/PaperCosmos.lean#L518) |
+| <a id="proof-unified-paper-t91"></a>[`Unified.Paper.T91`](formal/Unified/PaperCosmos.lean#L532) | [PaperCosmos.lean · L532](formal/Unified/PaperCosmos.lean#L532) |
+| <a id="proof-unified-paper-t92"></a>[`Unified.Paper.T92`](formal/Unified/PaperCosmos.lean#L543) | [PaperCosmos.lean · L543](formal/Unified/PaperCosmos.lean#L543) |
+| <a id="proof-unified-paper-t92_response"></a>[`Unified.Paper.T92_response`](formal/Unified/PaperCosmos.lean#L559) | [PaperCosmos.lean · L559](formal/Unified/PaperCosmos.lean#L559) |
+| <a id="proof-unified-paper-t92_field"></a>[`Unified.Paper.T92_field`](formal/Unified/PaperCosmos.lean#L571) | [PaperCosmos.lean · L571](formal/Unified/PaperCosmos.lean#L571) |
+| <a id="proof-unified-paper-t93"></a>[`Unified.Paper.T93`](formal/Unified/PaperCosmos.lean#L592) | [PaperCosmos.lean · L592](formal/Unified/PaperCosmos.lean#L592) |
+| <a id="proof-unified-paper-t94"></a>[`Unified.Paper.T94`](formal/Unified/PaperCosmos.lean#L604) | [PaperCosmos.lean · L604](formal/Unified/PaperCosmos.lean#L604) |
+| <a id="proof-unified-paper-t94_tensor"></a>[`Unified.Paper.T94_tensor`](formal/Unified/PaperCosmos.lean#L626) | [PaperCosmos.lean · L626](formal/Unified/PaperCosmos.lean#L626) |
+
+### [SignalBounds](formal/Unified/SignalBounds.lean)
+
+单探针下界与参照权重上界 · Single-probe lower bound and reference-weight upper bound
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-probe_lower"></a>[`Unified.Cosmos.probe_lower`](formal/Unified/SignalBounds.lean#L14) | [SignalBounds.lean · L14](formal/Unified/SignalBounds.lean#L14) |
+| <a id="proof-unified-cosmos-reference_upper"></a>[`Unified.Cosmos.reference_upper`](formal/Unified/SignalBounds.lean#L33) | [SignalBounds.lean · L33](formal/Unified/SignalBounds.lean#L33) |
+
+### [SignalIntegral](formal/Unified/SignalIntegral.lean)
+
+解析积分与总量区间 · Analytic integrals bounding the total
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-cosmos-log_upper"></a>[`Unified.Cosmos.log_upper`](formal/Unified/SignalIntegral.lean#L9) | [SignalIntegral.lean · L9](formal/Unified/SignalIntegral.lean#L9) |
+| <a id="proof-unified-cosmos-integral_lower"></a>[`Unified.Cosmos.integral_lower`](formal/Unified/SignalIntegral.lean#L30) | [SignalIntegral.lean · L30](formal/Unified/SignalIntegral.lean#L30) |
+| <a id="proof-unified-cosmos-between"></a>[`Unified.Cosmos.between`](formal/Unified/SignalIntegral.lean#L45) | [SignalIntegral.lean · L45](formal/Unified/SignalIntegral.lean#L45) |
+
+### [ProbeAmplitude](formal/Unified/ProbeAmplitude.lean)
+
+位移相位和每个切片的定量界 · Displacement phase and quantitative bounds on each slice
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-radiation-signal_size"></a>[`Unified.Radiation.signal_size`](formal/Unified/ProbeAmplitude.lean#L12) | [ProbeAmplitude.lean · L12](formal/Unified/ProbeAmplitude.lean#L12) |
+| <a id="proof-unified-radiation-signal_interval"></a>[`Unified.Radiation.signal_interval`](formal/Unified/ProbeAmplitude.lean#L28) | [ProbeAmplitude.lean · L28](formal/Unified/ProbeAmplitude.lean#L28) |
+
+### [Amplification](formal/Unified/Amplification.lean)
+
+平方可和向量族上的对角提升 · Diagonal lifts on square-summable vector families
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-two_pos"></a>[`Unified.Amplify.two_pos`](formal/Unified/Amplification.lean#L17) | [Amplification.lean · L17](formal/Unified/Amplification.lean#L17) |
+| <a id="proof-unified-amplify-dominated"></a>[`Unified.Amplify.dominated`](formal/Unified/Amplification.lean#L19) | [Amplification.lean · L19](formal/Unified/Amplification.lean#L19) |
+| <a id="proof-unified-amplify-domination"></a>[`Unified.Amplify.domination`](formal/Unified/Amplification.lean#L26) | [Amplification.lean · L26](formal/Unified/Amplification.lean#L26) |
+| <a id="proof-unified-amplify-bound"></a>[`Unified.Amplify.bound`](formal/Unified/Amplification.lean#L35) | [Amplification.lean · L35](formal/Unified/Amplification.lean#L35) |
+| <a id="proof-unified-amplify-lift_at"></a>[`Unified.Amplify.lift_at`](formal/Unified/Amplification.lean#L56) | [Amplification.lean · L56](formal/Unified/Amplification.lean#L56) |
+| <a id="proof-unified-amplify-adjoint_lift"></a>[`Unified.Amplify.adjoint_lift`](formal/Unified/Amplification.lean#L60) | [Amplification.lean · L60](formal/Unified/Amplification.lean#L60) |
+
+### [OperatorMatrices](formal/Unified/OperatorMatrices.lean)
+
+算符矩阵元和交换关系 · Operator entries and commutation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-on_column"></a>[`Unified.Amplify.on_column`](formal/Unified/OperatorMatrices.lean#L23) | [OperatorMatrices.lean · L23](formal/Unified/OperatorMatrices.lean#L23) |
+| <a id="proof-unified-amplify-entries"></a>[`Unified.Amplify.entries`](formal/Unified/OperatorMatrices.lean#L37) | [OperatorMatrices.lean · L37](formal/Unified/OperatorMatrices.lean#L37) |
+| <a id="proof-unified-amplify-amplify_commutation"></a>[`Unified.Amplify.amplify_commutation`](formal/Unified/OperatorMatrices.lean#L59) | [OperatorMatrices.lean · L59](formal/Unified/OperatorMatrices.lean#L59) |
+
+### [JointOrbit](formal/Unified/JointOrbit.lean)
+
+正交投影与双交换子轨道逼近 · Orthogonal projection and bicommutant orbit approximation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-orbit_closed"></a>[`Unified.Amplify.orbit_closed`](formal/Unified/JointOrbit.lean#L21) | [JointOrbit.lean · L21](formal/Unified/JointOrbit.lean#L21) |
+| <a id="proof-unified-amplify-generates"></a>[`Unified.Amplify.generates`](formal/Unified/JointOrbit.lean#L24) | [JointOrbit.lean · L24](formal/Unified/JointOrbit.lean#L24) |
+| <a id="proof-unified-amplify-stable"></a>[`Unified.Amplify.stable`](formal/Unified/JointOrbit.lean#L28) | [JointOrbit.lean · L28](formal/Unified/JointOrbit.lean#L28) |
+| <a id="proof-unified-amplify-complete_cyclic"></a>[`Unified.Amplify.complete_cyclic`](formal/Unified/JointOrbit.lean#L35) | [JointOrbit.lean · L35](formal/Unified/JointOrbit.lean#L35) |
+| <a id="proof-unified-amplify-commutes"></a>[`Unified.Amplify.commutes`](formal/Unified/JointOrbit.lean#L41) | [JointOrbit.lean · L41](formal/Unified/JointOrbit.lean#L41) |
+| <a id="proof-unified-amplify-joint_approximation"></a>[`Unified.Amplify.joint_approximation`](formal/Unified/JointOrbit.lean#L55) | [JointOrbit.lean · L55](formal/Unified/JointOrbit.lean#L55) |
+
+### [StrongStar](formal/Unified/StrongStar.lean)
+
+同一算符及其伴随的联合稠密性 · Joint density for an operator and its adjoint
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-mask_bound"></a>[`Unified.Amplify.mask_bound`](formal/Unified/StrongStar.lean#L15) | [StrongStar.lean · L15](formal/Unified/StrongStar.lean#L15) |
+| <a id="proof-unified-amplify-choose_at"></a>[`Unified.Amplify.choose_at`](formal/Unified/StrongStar.lean#L28) | [StrongStar.lean · L28](formal/Unified/StrongStar.lean#L28) |
+| <a id="proof-unified-amplify-tests_at"></a>[`Unified.Amplify.tests_at`](formal/Unified/StrongStar.lean#L47) | [StrongStar.lean · L47](formal/Unified/StrongStar.lean#L47) |
+| <a id="proof-unified-amplify-real_sum"></a>[`Unified.Amplify.real_sum`](formal/Unified/StrongStar.lean#L53) | [StrongStar.lean · L53](formal/Unified/StrongStar.lean#L53) |
+| <a id="proof-unified-amplify-pairing"></a>[`Unified.Amplify.pairing`](formal/Unified/StrongStar.lean#L58) | [StrongStar.lean · L58](formal/Unified/StrongStar.lean#L58) |
+| <a id="proof-unified-amplify-double_approximation"></a>[`Unified.Amplify.double_approximation`](formal/Unified/StrongStar.lean#L67) | [StrongStar.lean · L67](formal/Unified/StrongStar.lean#L67) |
+
+### [PairedTest](formal/Unified/PairedTest.lean)
+
+合并两个检验向量族 · Combining two test families
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-unpack_continuous"></a>[`Unified.Amplify.unpack_continuous`](formal/Unified/PairedTest.lean#L34) | [PairedTest.lean · L34](formal/Unified/PairedTest.lean#L34) |
+| <a id="proof-unified-amplify-unpack_equal"></a>[`Unified.Amplify.unpack_equal`](formal/Unified/PairedTest.lean#L41) | [PairedTest.lean · L41](formal/Unified/PairedTest.lean#L41) |
+| <a id="proof-unified-amplify-simultaneous"></a>[`Unified.Amplify.simultaneous`](formal/Unified/PairedTest.lean#L51) | [PairedTest.lean · L51](formal/Unified/PairedTest.lean#L51) |
+
+### [NormalCosts](formal/Unified/NormalCosts.lean)
+
+双交换子与向量实现的代价恢复 · Bicommutant and recovery of vector-implemented costs
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-generated_eq"></a>[`Unified.Amplify.generated_eq`](formal/Unified/NormalCosts.lean#L19) | [NormalCosts.lean · L19](formal/Unified/NormalCosts.lean#L19) |
+| <a id="proof-unified-amplify-sub_generated"></a>[`Unified.Amplify.sub_generated`](formal/Unified/NormalCosts.lean#L31) | [NormalCosts.lean · L31](formal/Unified/NormalCosts.lean#L31) |
+| <a id="proof-unified-amplify-realizes"></a>[`Unified.Amplify.realizes`](formal/Unified/NormalCosts.lean#L40) | [NormalCosts.lean · L40](formal/Unified/NormalCosts.lean#L40) |
+| <a id="proof-unified-amplify-normal_recovery"></a>[`Unified.Amplify.normal_recovery`](formal/Unified/NormalCosts.lean#L51) | [NormalCosts.lean · L51](formal/Unified/NormalCosts.lean#L51) |
+| <a id="proof-unified-amplify-same_information"></a>[`Unified.Amplify.same_information`](formal/Unified/NormalCosts.lean#L71) | [NormalCosts.lean · L71](formal/Unified/NormalCosts.lean#L71) |
+
+### [NormalVectors](formal/Unified/NormalVectors.lean)
+
+单位向量和混合态的实现 · Implementations for unit vectors and mixtures
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-square_sum"></a>[`Unified.Amplify.square_sum`](formal/Unified/NormalVectors.lean#L15) | [NormalVectors.lean · L15](formal/Unified/NormalVectors.lean#L15) |
+| <a id="proof-unified-amplify-implements_iff"></a>[`Unified.Amplify.implements_iff`](formal/Unified/NormalVectors.lean#L21) | [NormalVectors.lean · L21](formal/Unified/NormalVectors.lean#L21) |
+| <a id="proof-unified-amplify-vector_square"></a>[`Unified.Amplify.vector_square`](formal/Unified/NormalVectors.lean#L31) | [NormalVectors.lean · L31](formal/Unified/NormalVectors.lean#L31) |
+| <a id="proof-unified-amplify-pure_test"></a>[`Unified.Amplify.pure_test`](formal/Unified/NormalVectors.lean#L38) | [NormalVectors.lean · L38](formal/Unified/NormalVectors.lean#L38) |
+| <a id="proof-unified-amplify-mixed_test"></a>[`Unified.Amplify.mixed_test`](formal/Unified/NormalVectors.lean#L44) | [NormalVectors.lean · L44](formal/Unified/NormalVectors.lean#L44) |
+
+### [ClosedField](formal/Unified/ClosedField.lean)
+
+复场代数与最小冯诺依曼代数 · Complex field algebra and the smallest von Neumann algebra
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-amplify-smallest"></a>[`Unified.Amplify.smallest`](formal/Unified/ClosedField.lean#L12) | [ClosedField.lean · L12](formal/Unified/ClosedField.lean#L12) |
+| <a id="proof-unified-amplify-von_neumann_field"></a>[`Unified.Amplify.von_neumann_field`](formal/Unified/ClosedField.lean#L43) | [ClosedField.lean · L43](formal/Unified/ClosedField.lean#L43) |
+
+### [ClosedTorus](formal/Unified/ClosedTorus.lean)
+
+辐射环面在闭代数上的守恒 · Conservation for the radiation torus on the closed algebra
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-torus-closed_signal"></a>[`Unified.Torus.closed_signal`](formal/Unified/ClosedTorus.lean#L24) | [ClosedTorus.lean · L24](formal/Unified/ClosedTorus.lean#L24) |
+
+### [PaperClosure](formal/Unified/PaperClosure.lean)
+
+闭包等式及引力模型中的定理 95–96 · Closure equality and gravitational example in Theorems 95–96
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-paper-t95"></a>[`Unified.Paper.T95`](formal/Unified/PaperClosure.lean#L11) | [PaperClosure.lean · L11](formal/Unified/PaperClosure.lean#L11) |
+| <a id="proof-unified-paper-t96"></a>[`Unified.Paper.T96`](formal/Unified/PaperClosure.lean#L26) | [PaperClosure.lean · L26](formal/Unified/PaperClosure.lean#L26) |
+
+### [PaperSignal](formal/Unified/PaperSignal.lean)
+
+定理 97 的两个解析界 · The two analytic bounds in Theorem 97
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-paper-t97"></a>[`Unified.Paper.T97`](formal/Unified/PaperSignal.lean#L18) | [PaperSignal.lean · L18](formal/Unified/PaperSignal.lean#L18) |
+
+### [TracePair](formal/Unified/TracePair.lean)
+
+迹反转配对和纯规范抵消 · Trace-reversed pairing and pure gauge cancellation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-contraction_sub"></a>[`Unified.Einstein.contraction_sub`](formal/Unified/TracePair.lean#L33) | [TracePair.lean · L33](formal/Unified/TracePair.lean#L33) |
+| <a id="proof-unified-einstein-probe_sub"></a>[`Unified.Einstein.probe_sub`](formal/Unified/TracePair.lean#L37) | [TracePair.lean · L37](formal/Unified/TracePair.lean#L37) |
+| <a id="proof-unified-einstein-probe_symm"></a>[`Unified.Einstein.probe_symm`](formal/Unified/TracePair.lean#L43) | [TracePair.lean · L43](formal/Unified/TracePair.lean#L43) |
+| <a id="proof-unified-einstein-vect_symm"></a>[`Unified.Einstein.vect_symm`](formal/Unified/TracePair.lean#L50) | [TracePair.lean · L50](formal/Unified/TracePair.lean#L50) |
+| <a id="proof-unified-einstein-gauge_trace"></a>[`Unified.Einstein.gauge_trace`](formal/Unified/TracePair.lean#L54) | [TracePair.lean · L54](formal/Unified/TracePair.lean#L54) |
+| <a id="proof-unified-einstein-contract_trace"></a>[`Unified.Einstein.contract_trace`](formal/Unified/TracePair.lean#L65) | [TracePair.lean · L65](formal/Unified/TracePair.lean#L65) |
+| <a id="proof-unified-einstein-probe_gauge"></a>[`Unified.Einstein.probe_gauge`](formal/Unified/TracePair.lean#L75) | [TracePair.lean · L75](formal/Unified/TracePair.lean#L75) |
+
+### [TraceDivergence](formal/Unified/TraceDivergence.lean)
+
+紧支分部积分与物理源约束的充要性 · Integration by parts and equivalence of the physical constraint
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-divergence_test"></a>[`Unified.Einstein.divergence_test`](formal/Unified/TraceDivergence.lean#L14) | [TraceDivergence.lean · L14](formal/Unified/TraceDivergence.lean#L14) |
+| <a id="proof-unified-einstein-vect_divergence"></a>[`Unified.Einstein.vect_divergence`](formal/Unified/TraceDivergence.lean#L18) | [TraceDivergence.lean · L18](formal/Unified/TraceDivergence.lean#L18) |
+| <a id="proof-unified-einstein-gauge_adjoint"></a>[`Unified.Einstein.gauge_adjoint`](formal/Unified/TraceDivergence.lean#L27) | [TraceDivergence.lean · L27](formal/Unified/TraceDivergence.lean#L27) |
+| <a id="proof-unified-einstein-gauge_dual"></a>[`Unified.Einstein.gauge_dual`](formal/Unified/TraceDivergence.lean#L39) | [TraceDivergence.lean · L39](formal/Unified/TraceDivergence.lean#L39) |
+| <a id="proof-unified-einstein-gauge_constraint"></a>[`Unified.Einstein.gauge_constraint`](formal/Unified/TraceDivergence.lean#L51) | [TraceDivergence.lean · L51](formal/Unified/TraceDivergence.lean#L51) |
+
+### [FormalAdjoint](formal/Unified/FormalAdjoint.lean)
+
+线性化 Einstein 算子的形式自伴性 · Formal self-adjointness of the linearized Einstein operator
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-box_pair"></a>[`Unified.Einstein.box_pair`](formal/Unified/FormalAdjoint.lean#L12) | [FormalAdjoint.lean · L12](formal/Unified/FormalAdjoint.lean#L12) |
+| <a id="proof-unified-einstein-box_trace"></a>[`Unified.Einstein.box_trace`](formal/Unified/FormalAdjoint.lean#L18) | [FormalAdjoint.lean · L18](formal/Unified/FormalAdjoint.lean#L18) |
+| <a id="proof-unified-einstein-tensor_box_pair"></a>[`Unified.Einstein.tensor_box_pair`](formal/Unified/FormalAdjoint.lean#L25) | [FormalAdjoint.lean · L25](formal/Unified/FormalAdjoint.lean#L25) |
+| <a id="proof-unified-einstein-einstein_pair"></a>[`Unified.Einstein.einstein_pair`](formal/Unified/FormalAdjoint.lean#L34) | [FormalAdjoint.lean · L34](formal/Unified/FormalAdjoint.lean#L34) |
+| <a id="proof-unified-einstein-on_solutions"></a>[`Unified.Einstein.on_solutions`](formal/Unified/FormalAdjoint.lean#L42) | [FormalAdjoint.lean · L42](formal/Unified/FormalAdjoint.lean#L42) |
+
+### [SolutionGravity](formal/Unified/SolutionGravity.lean)
+
+由解空间上的测试函数导出生成元关系 · Generator relations derived from tests on the solution space
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-recover_tensor"></a>[`Unified.Einstein.recover_tensor`](formal/Unified/SolutionGravity.lean#L30) | [SolutionGravity.lean · L30](formal/Unified/SolutionGravity.lean#L30) |
+| <a id="proof-unified-einstein-label_gauge"></a>[`Unified.Einstein.label_gauge`](formal/Unified/SolutionGravity.lean#L35) | [SolutionGravity.lean · L35](formal/Unified/SolutionGravity.lean#L35) |
+| <a id="proof-unified-einstein-realized_constraint"></a>[`Unified.Einstein.realized_constraint`](formal/Unified/SolutionGravity.lean#L42) | [SolutionGravity.lean · L42](formal/Unified/SolutionGravity.lean#L42) |
+| <a id="proof-unified-einstein-generate_shell"></a>[`Unified.Einstein.generate_shell`](formal/Unified/SolutionGravity.lean#L52) | [SolutionGravity.lean · L52](formal/Unified/SolutionGravity.lean#L52) |
+
+### [TestExtension](formal/Unified/TestExtension.lean)
+
+紧支测试配对的延拓和延拓无关性 · Extension of compact test pairings and independence of the extension
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-einstein-extend_tests"></a>[`Unified.Einstein.extend_tests`](formal/Unified/TestExtension.lean#L12) | [TestExtension.lean · L12](formal/Unified/TestExtension.lean#L12) |
+| <a id="proof-unified-einstein-same_test_probe"></a>[`Unified.Einstein.same_test_probe`](formal/Unified/TestExtension.lean#L36) | [TestExtension.lean · L36](formal/Unified/TestExtension.lean#L36) |
+
+### [PaperSources](formal/Unified/PaperSources.lean)
+
+定理 98 的规范判据和时带守恒 · Gauge test and band conservation in Theorem 98
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-paper-t98_gauge"></a>[`Unified.Paper.T98_gauge`](formal/Unified/PaperSources.lean#L13) | [PaperSources.lean · L13](formal/Unified/PaperSources.lean#L13) |
+| <a id="proof-unified-paper-t98"></a>[`Unified.Paper.T98`](formal/Unified/PaperSources.lean#L22) | [PaperSources.lean · L22](formal/Unified/PaperSources.lean#L22) |
 
 ## 两篇原稿的结论 · 65 selected upstream results
 

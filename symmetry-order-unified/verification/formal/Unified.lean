@@ -1,11 +1,14 @@
 import Unified.PaperPeriods
 import Unified.PaperNearby
 import Unified.PaperCritical
+import Unified.PaperCosmos
+import Unified.PaperSignal
+import Unified.PaperSources
 
 /-!
 # Unified symmetry and order information
 
-* Unified.Paper.D1–D7, T1–T70: a direct checklist in manuscript order.
+* Unified.Paper.D1–D10, T1–T98: a direct checklist in manuscript order.
 * Unified.experiment_gap and unique_value_optimum: exact variational identity.
 * Unified.point_information, compact_relative: the two experimental
   components and ordinary quantum relative entropies with explicit support.
@@ -39,4 +42,8 @@ import Unified.PaperCritical
 * Unified.Paper.T66–T67: polynomial and analytic tests for both tolerances.
 * Unified.Paper.T68: open sets of failures with full rank on the entire interval.
 * Unified.Paper.T69, T70: exact counts for a generator specified before sampling.
+* Preparation histories, comparison of experiments and the canonical spectral measure.
+* Time slices for matter and linearized gravity, relational observables and FLRW modes.
+* Bicommutant approximation on Hilbert sums and the von Neumann algebra extension.
+* A regular torus field with finite nonzero conserved information and no implementer.
 -/

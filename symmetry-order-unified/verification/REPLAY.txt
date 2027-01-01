@@ -411,6 +411,104 @@ module Unified.SamplingClock   declarations 3
 module Unified.CriticalWindows   declarations 11
 module Unified.SharpSampling   declarations 9
 module Unified.PaperCritical   declarations 9
+module Unified.DecisionRisk   declarations 40
+module Unified.FieldStates   declarations 35
+module Unified.SquareGap   declarations 21
+shared SymmetryOrder.Kraus.mixed.congr_simp   same statement and proof
+module Unified.MatrixPrior   declarations 37
+module Unified.IntrinsicTrace   declarations 7
+module Unified.DeepHistories   declarations 16
+module Unified.FrameTransport   declarations 19
+module Unified.PositiveStep   declarations 9
+module Unified.PurityReturn   declarations 7
+module Unified.Calibration   declarations 10
+module Unified.PriorLaws   declarations 6
+shared Unified.information.eq_1   same statement and proof
+module Unified.MatrixSplit   declarations 9
+module Unified.FiniteCosmos   declarations 9
+module Unified.ClockExamples   declarations 37
+shared Unified.Cosmos.profile.eq_1   same statement and proof
+module Unified.KosakiRisk   declarations 19
+module Unified.RelationalGravity   declarations 15
+module Unified.SingularLoss   declarations 25
+shared Unified.atom.eq_1   same statement and proof
+module Unified.SpectralKernel   declarations 23
+module Unified.RationalDecisions   declarations 17
+module Unified.FiniteScores   declarations 41
+module Unified.FiniteBlindSpots   declarations 3
+module Unified.PatchFlow   declarations 6
+module Unified.LinearSlab   declarations 9
+module Unified.HamiltonMode   declarations 16
+module Unified.CanonicalFlow   declarations 37
+module Unified.ModeSpace   declarations 20
+module Unified.SlabDynamics   declarations 17
+module Unified.FLRWModes   declarations 10
+module Unified.Radiation   declarations 26
+module Unified.GreenCut   declarations 66
+module Unified.ErrorComparison   declarations 13
+module Unified.QuantumComparison   declarations 17
+module Unified.CovariantSlice   declarations 15
+module Unified.FieldNet   declarations 16
+module Unified.FieldConservation   declarations 3
+module Unified.JointForms   declarations 45
+module Unified.RemoveKernel   declarations 13
+module Unified.SpectralRisk   declarations 35
+module Unified.FinitePencil   declarations 44
+module Unified.PencilMeasure   declarations 4
+module Unified.FieldCuts   declarations 17
+module Unified.SpectralEntropy   declarations 11
+module Unified.PencilRepresentation   declarations 20
+module Unified.ResolventTests   declarations 13
+module Unified.PriorMoments   declarations 5
+module Unified.AxisDetermination   declarations 9
+module Unified.SparseSpectrum   declarations 5
+module Unified.SparseRecovery   declarations 7
+module Unified.CosmicField   declarations 6
+module Unified.GramPositive   declarations 5
+module Unified.GaussianAxis   declarations 16
+module Unified.GaussianKernel   declarations 19
+module Unified.KetSpace   declarations 15
+module Unified.GaussianHilbert   declarations 35
+module Unified.WeylRelations   declarations 24
+module Unified.FiniteExcitation   declarations 10
+module Unified.NoImplementer   declarations 7
+module Unified.ExpandingWeyl   declarations 9
+module Unified.MixedReference   declarations 10
+module Unified.FiniteSignal   declarations 2
+module Unified.HalfBit   declarations 6
+module Unified.GaussianSignal   declarations 7
+module Unified.TensorTorus   declarations 25
+module Unified.RegularWeyl   declarations 7
+shared Unified.Coherent.gauss.eq_1   same statement and proof
+module Unified.InfiniteField   declarations 7
+module Unified.TensorTrace   declarations 13
+module Unified.RadiationBackground   declarations 6
+module Unified.PhysicalSector   declarations 3
+module Unified.FlatEinstein   declarations 34
+module Unified.GravitySystem   declarations 44
+module Unified.QuantumGravity   declarations 1
+module Unified.VariationalEntropy   declarations 6
+module Unified.PaperCosmos   declarations 40
+module Unified.SignalBounds   declarations 9
+module Unified.SignalIntegral   declarations 4
+module Unified.ProbeAmplitude   declarations 2
+module Unified.Amplification   declarations 18
+module Unified.OperatorMatrices   declarations 12
+module Unified.JointOrbit   declarations 20
+module Unified.StrongStar   declarations 16
+module Unified.PairedTest   declarations 17
+module Unified.NormalCosts   declarations 13
+module Unified.NormalVectors   declarations 15
+module Unified.ClosedField   declarations 19
+module Unified.ClosedTorus   declarations 6
+module Unified.PaperClosure   declarations 2
+module Unified.PaperSignal   declarations 5
+module Unified.TracePair   declarations 36
+module Unified.TraceDivergence   declarations 9
+module Unified.FormalAdjoint   declarations 5
+module Unified.SolutionGravity   declarations 12
+module Unified.TestExtension   declarations 2
+module Unified.PaperSources   declarations 2
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -2131,6 +2229,545 @@ checked Unified.Paper.T70_one
 checked Unified.Paper.T70_extension
 checked Unified.Paper.T70_states
 checked Unified.Paper.T70_state_one
+checked Unified.Cosmos.inhabited
+checked Unified.Cosmos.risk_pos
+checked Unified.Cosmos.bayes_le
+checked Unified.Cosmos.le_bayes
+checked Unified.Cosmos.bayes_bounds
+checked Unified.Cosmos.normalizer
+checked Unified.Cosmos.unit_profile
+checked Unified.Cosmos.concave
+checked Unified.Cosmos.continuous_profile
+checked Unified.Cosmos.processing
+checked Unified.Cosmos.subset_simulation
+checked Unified.Cosmos.profile_mono
+checked Unified.Cosmos.total_congr
+checked Unified.Cosmos.two_way
+checked Unified.Cosmos.opposite
+checked Unified.Cosmos.all_scalars
+checked Unified.Cosmos.scale_square
+checked Unified.Cosmos.normalized
+checked Unified.Cosmos.mixture_formula
+checked Unified.Cosmos.mixture_bound
+checked Unified.Cosmos.combine_errors
+checked Unified.Cosmos.square_continuous
+checked Unified.Cosmos.cost_continuity
+checked Unified.Cosmos.diagonal_nonnegative
+checked Unified.Cosmos.risk_expansion
+checked Unified.Cosmos.form_swap
+checked Unified.Cosmos.increment
+checked Unified.Cosmos.scalar_increment
+checked Unified.Cosmos.parabola
+checked Unified.Cosmos.certificate
+checked Unified.Cosmos.exact_solution
+checked Unified.Cosmos.sufficient_decisions
+checked Unified.Cosmos.white_calibrated
+checked Unified.Cosmos.diagonal_equation
+checked Unified.Cosmos.stationarity
+checked Unified.Cosmos.decision_identity
+checked Unified.Cosmos.risk_scalar
+checked Unified.Cosmos.matrix_minimizer
+checked Unified.Cosmos.matrix_profile
+checked Unified.Cosmos.no_trace
+checked Unified.Cosmos.unit_resolution
+checked Unified.Cosmos.corner_weight
+checked Unified.Cosmos.corner_real
+checked Unified.Cosmos.unique_trace
+checked Unified.Cosmos.mixed_cyclic
+checked Unified.Prehistory.steps
+checked Unified.Prehistory.reachable
+checked Unified.Prehistory.limit_evaluation
+checked Unified.Prehistory.cover_limit
+checked Unified.Prehistory.limit_surjective
+checked Unified.Prehistory.tomography
+checked Unified.Prehistory.compact_steps
+checked Unified.Prehistory.preserved_limit
+checked Unified.Prehistory.reverse_step
+checked Unified.Prehistory.frame_entry
+checked Unified.Prehistory.frame_state
+checked Unified.Prehistory.entry_prob
+checked Unified.Prehistory.frame_sum
+checked Unified.Prehistory.frame_mix
+checked Unified.Prehistory.response_nonnegative
+checked Unified.Prehistory.response_one
+checked Unified.Prehistory.frame_doubly
+checked Unified.Prehistory.eigen_transport
+checked Unified.Prehistory.unital_doubly
+checked Unified.Prehistory.ordered_step
+checked Unified.Prehistory.reverse_spectrum
+checked Unified.Prehistory.unital_of_uniform
+checked Unified.Prehistory.uniform_output
+checked Unified.Prehistory.prior_spectrum
+checked Unified.Prehistory.entropy_spectrum
+checked Unified.Prehistory.metric_onto
+checked Unified.Prehistory.onto_deep
+checked Unified.Prehistory.norm_purity
+checked Unified.Prehistory.spectral_purity
+checked Unified.Prehistory.purity_onto
+checked Unified.Prehistory.span_hermitian
+checked Unified.Prehistory.state_span
+checked Unified.Prehistory.dilute_span
+checked Unified.Prehistory.extract_basis
+checked Unified.Prehistory.core_basis
+checked Unified.Prehistory.onto_core
+checked Unified.Prehistory.core_inverse
+checked Unified.Cosmos.measurable_curve
+checked Unified.Cosmos.split_total
+checked Unified.Cosmos.integrated_processing
+checked Unified.Cosmos.one_finite
+checked Unified.Cosmos.dense_recovery
+checked Unified.Cosmos.fixed_scalars
+checked Unified.Cosmos.matrix_integral
+checked Unified.Cosmos.fixed_risk
+checked Unified.Cosmos.fixed_profile
+checked Unified.Cosmos.matrix_components
+checked Unified.Cosmos.old_total
+checked Unified.Prehistory.access_core
+checked Unified.Prehistory.access_iff
+checked Unified.Prehistory.core_spectrum
+checked Unified.Prehistory.from_preparations
+checked Unified.Prehistory.fixes_white
+checked Unified.Prehistory.equivalences
+checked Unified.Prehistory.prior_law
+checked Unified.Prehistory.finite_conservation
+checked Unified.Prehistory.transpose_law
+checked Unified.Prehistory.noise_apply
+checked Unified.Prehistory.noise_trace
+checked Unified.Prehistory.noise_injective
+checked Unified.Prehistory.noise_legal
+checked Unified.Prehistory.noise_unit
+checked Unified.Prehistory.noise_response
+checked Unified.Prehistory.finite_horizon
+checked Unified.Prehistory.changing_panel
+checked Unified.Cosmos.prior_interior
+checked Unified.Cosmos.prior_range
+checked Unified.Cosmos.prior_injective
+checked Unified.Cosmos.prior_derivative
+checked Unified.Cosmos.parallel_eq
+checked Unified.Cosmos.parallel_integrand
+checked Unified.Cosmos.kosaki_identity
+checked Unified.Histories.descends
+checked Unified.Histories.observer_eq
+checked Unified.Histories.development
+checked Unified.Histories.bounded_factor
+checked Unified.Histories.constant_scores
+checked Unified.Histories.point_cost
+checked Unified.Histories.point_profile
+checked Unified.Histories.detects_gauge
+checked Unified.Histories.inverse_diverges
+checked Unified.Histories.lower_diverges
+checked Unified.Histories.triple_cost
+checked Unified.Histories.merged_ok
+checked Unified.Histories.full_ok
+checked Unified.Histories.full_profile
+checked Unified.Histories.merged_profile
+checked Unified.Histories.infinite_warning
+checked Unified.Divergence.kernel_positive
+checked Unified.Divergence.fraction_bounds
+checked Unified.Divergence.scalar_gap
+checked Unified.Divergence.scalar_min
+checked Unified.Divergence.kernel_bound
+checked Unified.Divergence.singular_atom
+checked Unified.Divergence.integrate_kernel
+checked Unified.PriorObstruction.degree_line
+checked Unified.PriorObstruction.degree_product
+checked Unified.PriorObstruction.line_at
+checked Unified.PriorObstruction.unit
+checked Unified.PriorObstruction.listed
+checked Unified.PriorObstruction.only_listed
+checked Unified.PriorObstruction.weight_min
+checked Unified.PriorObstruction.expected
+checked Unified.PriorObstruction.excess
+checked Unified.PriorObstruction.optimum
+checked Unified.PriorObstruction.exact_test
+checked Unified.PriorObstruction.table_exists
+checked Unified.PriorObstruction.finite_blind_spots
+checked Unified.Slab.glue
+checked Unified.Slab.span_steps
+checked Unified.Slab.across
+checked Unified.Slab.linear_steps
+checked Unified.Slab.linear_slab
+checked Unified.Slab.field_at
+checked Unified.Slab.hamilton_eq
+checked Unified.Slab.cauchy
+checked Unified.Slab.components
+checked Unified.Slab.wronskian
+checked Unified.Slab.build
+checked Unified.Slab.initial
+checked Unified.Slab.evolved
+checked Unified.Slab.area
+checked Unified.Slab.preserves
+checked Unified.Slab.reconstruction
+checked Unified.Slab.left_inverse
+checked Unified.Slab.right_inverse
+checked Unified.Slab.determined
+checked Unified.Slab.finite_bracket
+checked Unified.Slab.anti
+checked Unified.Slab.self
+checked Unified.Slab.plus_left
+checked Unified.Slab.plus_right
+checked Unified.Slab.zero_left
+checked Unified.Slab.neg_left
+checked Unified.Slab.scale_left
+checked Unified.Slab.atom
+checked Unified.Slab.nondegenerate
+checked Unified.Slab.block_at
+checked Unified.Slab.start
+checked Unified.Slab.trajectory
+checked Unified.Slab.returns
+checked Unified.Slab.reaches
+checked Unified.Slab.canonical
+checked Unified.Slab.canonical_back
+checked Unified.Slab.from_slice
+checked Unified.Slab.unique_on_slab
+checked Unified.Slab.from_coefficients
+checked Unified.Slab.cauchy_data
+checked Unified.Slab.local_relation
+checked Unified.Slab.slice_range
+checked Unified.FLRW.legendre
+checked Unified.FLRW.friction
+checked Unified.FLRW.regular_coefficients
+checked Unified.FLRW.full_slab
+checked Unified.Radiation.last_pos
+checked Unified.Radiation.growth
+checked Unified.Radiation.scale_pos
+checked Unified.Radiation.pulse_deriv
+checked Unified.Radiation.pulse_mode
+checked Unified.Radiation.beginning
+checked Unified.Radiation.endpoint
+checked Unified.Radiation.regular
+checked Unified.Radiation.squeeze
+checked Unified.Cauchy.local_action
+checked Unified.Cauchy.local_support
+checked Unified.Cauchy.local_compact
+checked Unified.Cauchy.splice_eq
+checked Unified.Cauchy.cut_compact
+checked Unified.Cauchy.outside_split
+checked Unified.Cauchy.restrict_support
+checked Unified.Cauchy.constraint_zero
+checked Unified.Cauchy.subsidiary
+checked Unified.Cauchy.stays_physical
+checked Unified.Cauchy.green_representative
+checked Unified.Cosmos.zero_within
+checked Unified.Cosmos.approximate_risk
+checked Unified.Cosmos.dual_pair
+checked Unified.Cosmos.positive_axes
+checked Unified.Cosmos.normalize_plane
+checked Unified.Cosmos.error_closure
+checked Unified.Cosmos.sharp_comparison
+checked Unified.Cosmos.comparison
+checked Unified.Cosmos.recovery_iff
+checked Unified.Cosmos.quantum_convex
+checked Unified.Cosmos.schwarz
+checked Unified.Cosmos.exact_observables
+checked Unified.Cosmos.transport_equality
+checked Unified.Cosmos.complete_slice
+checked Unified.Cosmos.input_ext
+checked Unified.Cosmos.pull_cyclic
+checked Unified.Cosmos.pull_cost
+checked Unified.Cosmos.pull_profile
+checked Unified.Cosmos.chart_scalars
+checked Unified.Cosmos.slice_independence
+checked Unified.Cosmos.covariant_conservation
+checked Unified.Cosmos.matrix_pull
+checked Unified.Cosmos.finite_charts
+checked Unified.Cauchy.time_slice
+checked Unified.Cauchy.available
+checked Unified.Cauchy.equality_algebra
+checked Unified.Cauchy.two_bands
+checked Unified.Cauchy.quantum_field
+checked Unified.Cauchy.matter_band
+checked Unified.Cauchy.field_costs
+checked Unified.Cauchy.quantum_matter
+checked Unified.Pencil.represent
+checked Unified.Pencil.normalized_model
+checked Unified.Pencil.radical
+checked Unified.Pencil.null_iff
+checked Unified.Pencil.positive_diagonal
+checked Unified.Pencil.equal_squares
+checked Unified.Pencil.finite_diagonal
+checked Unified.Divergence.constants
+checked Unified.Divergence.integrable_parts
+checked Unified.Divergence.risk_formula
+checked Unified.Divergence.optimal_rule
+checked Unified.Divergence.bayes_formula
+checked Unified.Pencil.nonneg
+checked Unified.Pencil.denom
+checked Unified.Pencil.continuous_value
+checked Unified.Pencil.weighted_gap
+checked Unified.Pencil.mass
+checked Unified.Pencil.diagonal_gap
+checked Unified.Pencil.finite_model
+checked Unified.Pencil.bounded_eval
+checked Unified.Pencil.bounded_limit
+checked Unified.Pencil.limit_functional
+checked Unified.Pencil.weak_limit
+checked Unified.Pencil.objective_eq
+checked Unified.Pencil.packet_cut
+checked Unified.Pencil.scalar_mem
+checked Unified.Pencil.cut_limit
+checked Unified.Divergence.integrable_kernel
+checked Unified.Divergence.kernel_profile
+checked Unified.Divergence.kernel_tonelli
+checked Unified.Divergence.spectral_entropy
+checked Unified.Pencil.representation
+checked Unified.Pencil.equivalent_risk
+checked Unified.Pencil.equivalent_curve
+checked Unified.Pencil.arbitrary_spectrum
+checked Unified.Pencil.cont_complement
+checked Unified.Pencil.cont_delta
+checked Unified.Pencil.cont_coord
+checked Unified.Pencil.coord_inj
+checked Unified.Pencil.divided
+checked Unified.Pencil.kernel_coord
+checked Unified.Pencil.finite_axis
+checked Unified.Pencil.mass_eq
+checked Unified.Pencil.centered
+checked Unified.Pencil.transform
+checked Unified.Pencil.moment_cont
+checked Unified.Pencil.moment_step
+checked Unified.Pencil.interior_moments
+checked Unified.Pencil.polynomial_equal
+checked Unified.Pencil.determined
+checked Unified.Pencil.test_unique
+checked Unified.Pencil.uniqueness
+checked Unified.Pencil.same_measure
+checked Unified.Pencil.unique_spectrum
+checked Unified.Pencil.sparse_curve
+checked Unified.Pencil.accumulation_filter
+checked Unified.Pencil.mean_total
+checked Unified.Pencil.mean_finite
+checked Unified.Pencil.mean_ae
+checked Unified.Pencil.one_average
+checked Unified.FLRW.sector_one
+checked Unified.FLRW.equal_sector
+checked Unified.FLRW.cosmic_conservation
+checked Unified.FLRW.cosmic_complete
+checked Unified.Coherent.gram_power
+checked Unified.Coherent.exp_gram
+checked Unified.Coherent.one_mode
+checked Unified.Coherent.size_zero
+checked Unified.Coherent.size_neg
+checked Unified.Coherent.size_atom
+checked Unified.Coherent.size_split
+checked Unified.Coherent.size_on
+checked Unified.Coherent.bracket_on
+checked Unified.Coherent.gram_identity
+checked Unified.Coherent.phase_zero
+checked Unified.Coherent.phase_sum
+checked Unified.Coherent.phase_conj
+checked Unified.Coherent.cocycle
+checked Unified.Coherent.amp_conj
+checked Unified.Coherent.amp_zero
+checked Unified.Coherent.conjugate
+checked Unified.Coherent.diagonal
+checked Unified.Coherent.covariance
+checked Unified.Coherent.factor
+checked Unified.Coherent.positive
+checked Unified.Coherent.hermitian
+checked Unified.Coherent.left_add
+checked Unified.Coherent.right_add
+checked Unified.Coherent.left_scale
+checked Unified.Coherent.right_scale
+checked Unified.Coherent.ket_pair
+checked Unified.Coherent.shift_single
+checked Unified.Coherent.isometry
+checked Unified.Coherent.lift_coe
+checked Unified.Coherent.lift_inner
+checked Unified.Coherent.construct
+checked Unified.Coherent.Weyl_zero
+checked Unified.Coherent.Weyl_product
+checked Unified.Coherent.Weyl_inverse
+checked Unified.Coherent.canonical_relations
+checked Unified.Coherent.ket_norm
+checked Unified.Coherent.Weyl_norm
+checked Unified.Coherent.vacuum
+checked Unified.Coherent.kick_size
+checked Unified.Coherent.kick_disjoint
+checked Unified.Coherent.off_support
+checked Unified.Coherent.fresh
+checked Unified.Coherent.finite_coeff
+checked Unified.Coherent.uniform_bound
+checked Unified.Coherent.tail_frequent
+checked Unified.Coherent.gauss_diff
+checked Unified.Coherent.no_intertwiner
+checked Unified.Coherent.no_spatial_unitary
+checked Unified.Radiation.dilation
+checked Unified.Radiation.label_law
+checked Unified.Radiation.label_zero
+checked Unified.Radiation.label_CCR
+checked Unified.Radiation.impossible
+checked Unified.Radiation.expanding
+checked Unified.Cosmos.prior_positive
+checked Unified.Cosmos.variance
+checked Unified.Cosmos.risk_from_scalars
+checked Unified.Cosmos.blend_bound
+checked Unified.Cosmos.log_cap
+checked Unified.Cosmos.finite_signal
+checked Unified.Cosmos.self_lower
+checked Unified.Cosmos.dilution
+checked Unified.Cosmos.dilute_total
+checked Unified.Cosmos.half_bit
+checked Unified.Radiation.phase_flip
+checked Unified.Radiation.opposite_value
+checked Unified.Radiation.seen
+checked Unified.Radiation.signal
+checked Unified.Torus.positive_freq
+checked Unified.Torus.width_pos
+checked Unified.Torus.band
+checked Unified.Torus.demonstration
+checked Unified.Torus.witness
+checked Unified.Coherent.homogeneity
+checked Unified.Coherent.continuous_phase
+checked Unified.Coherent.bracket_line
+checked Unified.Coherent.ket_line
+checked Unified.Coherent.Weyl_on_span
+checked Unified.Coherent.strong
+checked Unified.Coherent.fluctuation_ne
+checked Unified.Coherent.mode_vac
+checked Unified.Coherent.separated
+checked Unified.Coherent.independent
+checked Unified.Coherent.unbounded_dimension
+checked Unified.Polarization.onto
+checked Unified.Polarization.two_modes
+checked Unified.Radiation.background
+checked Unified.Torus.two_polarizations
+checked Unified.Torus.regular_infinite
+checked Unified.Einstein.sign_sq
+checked Unified.Einstein.symmetric_gauge
+checked Unified.Einstein.symmetric_tensor
+checked Unified.Einstein.contract_metric
+checked Unified.Einstein.subsidiary_wave
+checked Unified.Einstein.derivative_wave
+checked Unified.Einstein.divergence_wave
+checked Unified.Einstein.transverse_wave
+checked Unified.Einstein.linear_bianchi
+checked Unified.Einstein.fixed_wave
+checked Unified.Einstein.box_metric
+checked Unified.Einstein.pure_gauge
+checked Unified.Einstein.symmetric_zero
+checked Unified.Einstein.symmetric_add
+checked Unified.Einstein.tensor_zero
+checked Unified.Einstein.gauge_zero
+checked Unified.Einstein.constraint_add
+checked Unified.Einstein.from_waves
+checked Unified.Einstein.gravity_band
+checked Unified.Einstein.quantum_gravity
+checked Unified.Cosmos.cost_substitution
+checked Unified.Cosmos.variational_glb
+checked Unified.Cosmos.variational_identity
+checked Unified.Paper.D8
+checked Unified.Paper.D9
+checked Unified.Paper.D10
+checked Unified.Paper.T71
+checked Unified.Paper.T72
+checked Unified.Paper.T72_transpose
+checked Unified.Paper.T72_noise
+checked Unified.Paper.T72_panels
+checked Unified.Paper.T73
+checked Unified.Paper.T74
+checked Unified.Paper.T74_infinite
+checked Unified.Paper.T75
+checked Unified.Paper.T76
+checked Unified.Paper.T76_infinite
+checked Unified.Paper.T77
+checked Unified.Paper.T77_total
+checked Unified.Paper.T78
+checked Unified.Paper.T78_finite
+checked Unified.Paper.T79
+checked Unified.Paper.T79_variational
+checked Unified.Paper.T80
+checked Unified.Paper.T80_integral
+checked Unified.Paper.T81
+checked Unified.Paper.T82
+checked Unified.Paper.T83
+checked Unified.Paper.T84
+checked Unified.Paper.T84_detection
+checked Unified.Paper.T85
+checked Unified.Paper.T86
+checked Unified.Paper.T87
+checked Unified.Paper.T88
+checked Unified.Paper.T89
+checked Unified.Paper.T90
+checked Unified.Paper.T91
+checked Unified.Paper.T92
+checked Unified.Paper.T92_response
+checked Unified.Paper.T92_field
+checked Unified.Paper.T93
+checked Unified.Paper.T94
+checked Unified.Paper.T94_tensor
+checked Unified.Cosmos.probe_lower
+checked Unified.Cosmos.reference_upper
+checked Unified.Cosmos.log_upper
+checked Unified.Cosmos.integral_lower
+checked Unified.Cosmos.between
+checked Unified.Radiation.signal_size
+checked Unified.Radiation.signal_interval
+checked Unified.Amplify.two_pos
+checked Unified.Amplify.dominated
+checked Unified.Amplify.domination
+checked Unified.Amplify.bound
+checked Unified.Amplify.lift_at
+checked Unified.Amplify.adjoint_lift
+checked Unified.Amplify.on_column
+checked Unified.Amplify.entries
+checked Unified.Amplify.amplify_commutation
+checked Unified.Amplify.orbit_closed
+checked Unified.Amplify.generates
+checked Unified.Amplify.stable
+checked Unified.Amplify.complete_cyclic
+checked Unified.Amplify.commutes
+checked Unified.Amplify.joint_approximation
+checked Unified.Amplify.mask_bound
+checked Unified.Amplify.choose_at
+checked Unified.Amplify.tests_at
+checked Unified.Amplify.real_sum
+checked Unified.Amplify.pairing
+checked Unified.Amplify.double_approximation
+checked Unified.Amplify.unpack_continuous
+checked Unified.Amplify.unpack_equal
+checked Unified.Amplify.simultaneous
+checked Unified.Amplify.generated_eq
+checked Unified.Amplify.sub_generated
+checked Unified.Amplify.realizes
+checked Unified.Amplify.normal_recovery
+checked Unified.Amplify.same_information
+checked Unified.Amplify.square_sum
+checked Unified.Amplify.implements_iff
+checked Unified.Amplify.vector_square
+checked Unified.Amplify.pure_test
+checked Unified.Amplify.mixed_test
+checked Unified.Amplify.smallest
+checked Unified.Amplify.von_neumann_field
+checked Unified.Torus.closed_signal
+checked Unified.Paper.T95
+checked Unified.Paper.T96
+checked Unified.Paper.T97
+checked Unified.Einstein.contraction_sub
+checked Unified.Einstein.probe_sub
+checked Unified.Einstein.probe_symm
+checked Unified.Einstein.vect_symm
+checked Unified.Einstein.gauge_trace
+checked Unified.Einstein.contract_trace
+checked Unified.Einstein.probe_gauge
+checked Unified.Einstein.divergence_test
+checked Unified.Einstein.vect_divergence
+checked Unified.Einstein.gauge_adjoint
+checked Unified.Einstein.gauge_dual
+checked Unified.Einstein.gauge_constraint
+checked Unified.Einstein.box_pair
+checked Unified.Einstein.box_trace
+checked Unified.Einstein.tensor_box_pair
+checked Unified.Einstein.einstein_pair
+checked Unified.Einstein.on_solutions
+checked Unified.Einstein.recover_tensor
+checked Unified.Einstein.label_gauge
+checked Unified.Einstein.realized_constraint
+checked Unified.Einstein.generate_shell
+checked Unified.Einstein.extend_tests
+checked Unified.Einstein.same_test_probe
+checked Unified.Paper.T98_gauge
+checked Unified.Paper.T98
 route Unified.Paper.T28   includes #[Unified.Phases.monodromy_rigidity, Unified.Phases.expansion, Unified.BoundedChain.reflection, Unified.Phases.reaches, Unified.Phases.impossible, Unified.Phases.transfer, Unified.SpectralChart.select, Unified.DeterminantGerm.algebraic, Unified.TimeContinuation.continue_spectrum, Unified.Monodromy.rigidity, Unified.Monodromy.positive_arc, Unified.Monodromy.positive_points, Unified.Monodromy.simultaneous_relations, Unified.Monodromy.period_relation, Unified.BranchModel.log_chart, Unified.Monodromy.branchPoly_constant, Unified.Monodromy.lift_convex, Unified.Monodromy.first_return, Unified.Monodromy.Repeats.holomorphic, Unified.Monodromy.algebraic_pole, Unified.Monodromy.order_zero, Unified.Monodromy.puncture_limit, Unified.Monodromy.infinite_center, Unified.Monodromy.sphere, Unified.IntegralSpace.integral_span, Unified.IntegralSpace.twice, Unified.IntegralSpace.log_difference, Unified.Monodromy.strict_pairing]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.EntropyOrbit.accumulating]
 route Unified.Paper.T29   includes #[Unified.EntropyOrbit.family, Unified.EntropyOrbit.uncountable]   excludes #[Unified.Phases.monodromy_rigidity]
 route Unified.Paper.T30   includes #[Unified.Monodromy.unique_path, Unified.Monodromy.FollowsLog.germs, Unified.Monodromy.FollowsLog.unique, Unified.Monodromy.path_lift, Unified.BranchModel.neighborhood]   excludes #[Unified.Monodromy.order_zero]
@@ -2201,5 +2838,45 @@ route Unified.Paper.T70_states   includes #[Unified.Paper.T70_extension, Unified
 route Unified.Paper.T70_state_one   includes #[Unified.SharpSamples.one_state, Unified.Window.Solves.constant, Unified.uniform_state]   excludes #[Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic]
 route Unified.SharpSamples.bad_open   includes #[Unified.SharpSamples.full_system, Unified.SharpSamples.full_frame, Unified.SharpSamples.scaled_hit, Unified.SharpSamples.phase, Unified.SharpSamples.turn, Unified.SharpSamples.away, Unified.SharpSamples.normalized_sum, Unified.SharpSamples.tilted, Unified.SharpSamples.full_rank, Unified.SharpSamples.local_failure, Unified.SharpSamples.zero_error, Unified.SharpSamples.usable, Unified.SharpSamples.rows_separate, Unified.SharpSamples.row_return, Unified.SharpSamples.repeated, Unified.SharpSamples.growth_step, Unified.SharpSamples.open_failure, Unified.SharpSamples.another_reading]   excludes #[Unified.Incidence.fixed_generic, Unified.Paper.T28]
 route Unified.SharpSamples.sharp_volume   includes #[Unified.SharpSamples.Failure.bad, Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic]   excludes #[Unified.Incidence.bracket, Unified.Lower.lower]
+route Unified.Paper.T71   includes #[Unified.Prehistory.equivalences, Unified.Prehistory.access_core, Unified.Prehistory.access_iff, Unified.Prehistory.core_spectrum, Unified.Prehistory.core_basis, Unified.Prehistory.core_inverse, Unified.Prehistory.reverse_step, Unified.Prehistory.compact_steps, Unified.Prehistory.tomography, Unified.Prehistory.cover_limit, Unified.Prehistory.purity_onto, Unified.Prehistory.metric_onto, Unified.Prehistory.frame_doubly, Unified.Prehistory.prior_spectrum, Unified.Prehistory.entropy_spectrum, Unified.Prehistory.unital_of_uniform, Unified.Prehistory.reverse_spectrum]   excludes #[Unified.Prehistory.transpose_law, Unified.Prehistory.finite_horizon, Unified.Paper.T28]
+route Unified.Paper.T72   includes #[Unified.Prehistory.finite_conservation, Unified.Prehistory.from_preparations, Unified.Prehistory.fixes_white, Unified.Prehistory.prior_law, Unified.Cosmos.matrix_integral, Unified.Cosmos.matrix_profile]   excludes #[Unified.Prehistory.transpose_law, Unified.Prehistory.changing_panel]
+route Unified.Paper.T72_transpose   includes #[Unified.Prehistory.transpose_law, Unified.Prehistory.reverse_spectrum]   excludes #[Unified.Prehistory.prior_spectrum, Unified.Prehistory.access_core]
+route Unified.Paper.T72_panels   includes #[Unified.Prehistory.changing_panel, Unified.Prehistory.finite_horizon, Unified.Prehistory.noise_legal, Unified.Prehistory.noise_injective, Unified.Prehistory.noise_response]   excludes #[Unified.Prehistory.transpose_law, Unified.Paper.T28]
+route Unified.Paper.T73   includes #[Unified.Cosmos.sharp_comparison, Unified.Cosmos.error_closure, Unified.Cosmos.positive_axes, Unified.Cosmos.normalize_plane, Unified.Cosmos.approximate_risk]   excludes #[Unified.Cosmos.one_finite, Unified.Cosmos.schwarz]
+route Unified.Paper.T74   includes #[Unified.Cosmos.recovery_iff, Unified.Cosmos.comparison, Unified.Cosmos.one_finite, Unified.Cosmos.processing]   excludes #[Unified.Pencil.one_average, Unified.Histories.infinite_warning]
+route Unified.Paper.T74_infinite   includes #[Unified.Histories.infinite_warning, Unified.Histories.full_profile, Unified.Histories.merged_profile, Unified.Histories.inverse_diverges]   excludes #[Unified.Cosmos.one_finite, Unified.Pencil.one_average]
+route Unified.Paper.T75   includes #[Unified.Cosmos.transport_equality, Unified.Cosmos.quantum_convex, Unified.Cosmos.schwarz, Unified.Cosmos.recovery_iff]   excludes #[Unified.Cosmos.exact_observables, Unified.Cosmos.unique_trace]
+route Unified.Paper.T76   includes #[Unified.Cosmos.unique_trace, Unified.Cosmos.corner_real]   excludes #[Unified.Cosmos.no_trace, Unified.Prehistory.from_preparations]
+route Unified.Paper.T76_infinite   includes #[Unified.Cosmos.no_trace]   excludes #[Unified.Cosmos.unique_trace, Unified.Cosmos.matrix_minimizer]
+route Unified.Paper.T77   includes #[Unified.Cosmos.matrix_components, Unified.Cosmos.fixed_profile, Unified.Cosmos.fixed_risk, Unified.Cosmos.matrix_profile, Unified.Cosmos.matrix_minimizer, Unified.Cosmos.decision_identity, Unified.Cosmos.stationarity, Unified.Cosmos.certificate]   excludes #[Unified.Cosmos.unique_trace, Unified.Prehistory.from_preparations]
+route Unified.Paper.T77_total   includes #[Unified.Cosmos.old_total, Unified.Cosmos.matrix_integral, Unified.Cosmos.matrix_profile]   excludes #[Unified.Cosmos.no_trace, Unified.Prehistory.core_spectrum]
+route Unified.Paper.T78   includes #[Unified.Cosmos.covariant_conservation, Unified.Cosmos.slice_independence, Unified.Cosmos.pull_profile]   excludes #[Unified.Cosmos.unique_trace, Unified.Cosmos.matrix_profile]
+route Unified.Paper.T78_finite   includes #[Unified.Cosmos.finite_charts, Unified.Cosmos.matrix_pull, Unified.Cosmos.pull_cyclic, Unified.Cosmos.unique_trace, Unified.Cosmos.matrix_profile]   excludes #[Unified.Prehistory.access_core, Unified.Cosmos.no_trace]
+route Unified.Paper.T79   includes #[Unified.Divergence.spectral_entropy, Unified.Divergence.kernel_tonelli, Unified.Divergence.kernel_profile, Unified.Divergence.integrate_kernel, Unified.Divergence.singular_atom, Unified.Divergence.optimal_rule, Unified.Cosmos.kosaki_identity]   excludes #[Unified.Cosmos.variational_identity, Unified.Pencil.unique_spectrum]
+route Unified.Paper.T79_variational   includes #[Unified.Cosmos.variational_identity, Unified.Cosmos.variational_glb, Unified.Cosmos.cost_substitution, Unified.Cosmos.kosaki_identity]   excludes #[Unified.Divergence.spectral_entropy, Unified.Cosmos.matrix_minimizer]
+route Unified.Paper.T80   includes #[Unified.Pencil.unique_spectrum, Unified.Pencil.representation, Unified.Pencil.cut_limit, Unified.Pencil.packet_cut, Unified.Pencil.finite_model, Unified.Pencil.diagonal_gap, Unified.Pencil.finite_diagonal, Unified.Pencil.positive_diagonal, Unified.Pencil.normalized_model, Unified.Pencil.weak_limit, Unified.Pencil.limit_functional, Unified.Pencil.uniqueness, Unified.Pencil.test_unique, Unified.Pencil.interior_moments, Unified.Pencil.moment_step, Unified.Pencil.polynomial_equal, Unified.Pencil.determined]   excludes #[Unified.PriorObstruction.finite_blind_spots, Unified.Prehistory.equivalences]
+route Unified.Paper.T80_integral   includes #[Unified.Pencil.arbitrary_spectrum, Unified.Pencil.equivalent_curve, Unified.Pencil.equivalent_risk, Unified.Divergence.spectral_entropy, Unified.Divergence.kernel_profile]   excludes #[Unified.Cosmos.matrix_profile, Unified.PriorObstruction.finite_blind_spots]
+route Unified.Paper.T81   includes #[Unified.Pencil.sparse_curve, Unified.Pencil.representation, Unified.Pencil.interior_moments, Unified.Pencil.divided, Unified.Pencil.determined]   excludes #[Unified.Cosmos.unique_trace, Unified.Prehistory.core_spectrum]
+route Unified.Paper.T82   includes #[Unified.Pencil.one_average, Unified.Pencil.sparse_curve, Unified.Pencil.mean_finite, Unified.Pencil.mean_ae, Unified.Pencil.accumulation_filter, Unified.Cosmos.comparison, Unified.Cosmos.quantum_convex]   excludes #[Unified.Cosmos.one_finite, Unified.Histories.infinite_warning]
+route Unified.Paper.T83   includes #[Unified.PriorObstruction.finite_blind_spots, Unified.PriorObstruction.table_exists, Unified.PriorObstruction.exact_test, Unified.PriorObstruction.only_listed, Unified.PriorObstruction.degree_product, Unified.PriorObstruction.excess]   excludes #[Unified.Pencil.one_average, Unified.Pencil.unique_spectrum]
+route Unified.Paper.T84   includes #[Unified.Histories.development, Unified.Histories.observer_eq, Unified.Histories.descends]   excludes #[Unified.Einstein.pure_gauge, Unified.Prehistory.access_core]
+route Unified.Paper.T84_detection   includes #[Unified.Histories.detects_gauge, Unified.Histories.point_profile, Unified.Histories.point_cost]   excludes #[Unified.Einstein.pure_gauge, Unified.Cosmos.one_finite]
+route Unified.Paper.T85   includes #[Unified.Cauchy.quantum_matter, Unified.Cauchy.matter_band, Unified.Cauchy.field_costs, Unified.Cauchy.equality_algebra, Unified.Cauchy.time_slice, Unified.Cauchy.green_representative, Unified.Cauchy.splice_eq, Unified.Cauchy.restrict_support, Unified.Cauchy.stays_physical, Unified.Cosmos.dense_recovery]   excludes #[Unified.Einstein.quantum_gravity, Unified.Cosmos.unique_trace]
+route Unified.Paper.T86   includes #[Unified.Einstein.quantum_gravity, Unified.Einstein.pure_gauge, Unified.Einstein.linear_bianchi, Unified.Einstein.fixed_wave, Unified.Einstein.subsidiary_wave, Unified.Einstein.gravity_band, Unified.Einstein.from_waves, Unified.Cauchy.field_costs, Unified.Cauchy.green_representative, Unified.Cauchy.stays_physical, Unified.Cosmos.dense_recovery]   excludes #[Unified.Cauchy.quantum_matter, Unified.Histories.development]
+route Unified.Paper.T87   includes #[Unified.FLRW.full_slab, Unified.Slab.cauchy_data, Unified.FLRW.regular_coefficients, Unified.Slab.from_coefficients, Unified.Slab.linear_slab, Unified.Slab.linear_steps, Unified.Slab.across, Unified.Slab.glue, Unified.Slab.wronskian]   excludes #[Unified.Radiation.squeeze, Unified.Prehistory.core_spectrum]
+route Unified.Paper.T88   includes #[Unified.FLRW.cosmic_conservation, Unified.FLRW.equal_sector, Unified.Slab.slice_range, Unified.FLRW.regular_coefficients, Unified.Pencil.unique_spectrum]   excludes #[Unified.Prehistory.equivalences, Unified.Coherent.construct]
+route Unified.Paper.T89   includes #[Unified.FLRW.cosmic_complete, Unified.FLRW.equal_sector, Unified.Cosmos.dense_recovery, Unified.Cosmos.kosaki_identity]   excludes #[Unified.Coherent.construct, Unified.Prehistory.core_spectrum]
+route Unified.Paper.T90   includes #[Unified.Coherent.construct, Unified.Coherent.lift_inner, Unified.Coherent.isometry, Unified.Coherent.shift_single, Unified.Coherent.positive, Unified.Coherent.exp_gram, Unified.Coherent.gram_power]   excludes #[Unified.Coherent.no_spatial_unitary, Unified.Prehistory.equivalences]
+route Unified.Paper.T91   includes #[Unified.Coherent.no_intertwiner, Unified.Coherent.tail_frequent, Unified.Coherent.finite_coeff, Unified.Coherent.off_support, Unified.Coherent.gauss_diff]   excludes #[Unified.Coherent.construct, Unified.Radiation.squeeze]
+route Unified.Paper.T92   includes #[Unified.Radiation.background, Unified.Radiation.scale_pos]   excludes #[Unified.Coherent.construct, Unified.Prehistory.equivalences]
+route Unified.Paper.T92_response   includes #[Unified.Radiation.squeeze, Unified.Radiation.pulse_mode, Unified.Radiation.pulse_deriv, Unified.Radiation.endpoint, Unified.Radiation.beginning, Unified.Slab.determined]   excludes #[Unified.Radiation.background, Unified.Coherent.no_intertwiner]
+route Unified.Paper.T92_field   includes #[Unified.Radiation.expanding, Unified.Radiation.impossible, Unified.Coherent.no_spatial_unitary, Unified.Coherent.no_intertwiner, Unified.Radiation.dilation, Unified.Radiation.squeeze, Unified.Radiation.label_law, Unified.Radiation.label_CCR, Unified.Coherent.canonical_relations, Unified.FLRW.cosmic_conservation]   excludes #[Unified.Prehistory.equivalences, Unified.Cosmos.unique_trace]
+route Unified.Paper.T93   includes #[Unified.Cosmos.half_bit, Unified.Cosmos.dilution, Unified.Cosmos.dilute_total, Unified.Cosmos.finite_signal, Unified.Cosmos.log_cap, Unified.Cosmos.blend_bound, Unified.Cosmos.prior_positive]   excludes #[Unified.Coherent.no_intertwiner, Unified.Coherent.construct]
+route Unified.Paper.T94   includes #[Unified.Radiation.background, Unified.Torus.two_polarizations, Unified.Polarization.two_modes, Unified.Polarization.onto, Unified.Torus.regular_infinite, Unified.Coherent.unbounded_dimension, Unified.Coherent.independent, Unified.Coherent.strong, Unified.Torus.witness, Unified.Torus.demonstration, Unified.Coherent.construct, Unified.Coherent.exp_gram, Unified.Radiation.regular, Unified.Radiation.expanding, Unified.Radiation.squeeze, Unified.Radiation.pulse_mode, Unified.Coherent.no_spatial_unitary, Unified.Coherent.no_intertwiner, Unified.Coherent.tail_frequent, Unified.Coherent.canonical_relations, Unified.FLRW.cosmic_conservation, Unified.Pencil.unique_spectrum, Unified.Radiation.signal, Unified.Radiation.opposite_value, Unified.Cosmos.half_bit, Unified.Cosmos.finite_signal, Unified.Slab.linear_slab, Unified.Slab.wronskian]   excludes #[Unified.Prehistory.equivalences, Unified.Cosmos.unique_trace, Unified.Einstein.quantum_gravity]
+route Unified.Paper.T95   includes #[Unified.Amplify.smallest, Unified.Amplify.sub_generated, Unified.Amplify.generated_eq, Unified.Amplify.normal_recovery, Unified.Amplify.simultaneous, Unified.Amplify.double_approximation, Unified.Amplify.joint_approximation, Unified.Amplify.amplify_commutation, Unified.Amplify.entries, Unified.Amplify.commutes, Unified.Amplify.adjoint_lift, Unified.Amplify.pairing, Unified.Amplify.same_information, Unified.Cosmos.kosaki_identity]   excludes #[Unified.Cosmos.matrix_profile, Unified.Coherent.construct, Unified.Prehistory.equivalences]
+route Unified.Paper.T96   includes #[Unified.Torus.regular_infinite, Unified.Torus.demonstration, Unified.Radiation.expanding, Unified.Coherent.no_intertwiner, Unified.Coherent.strong, Unified.Torus.closed_signal, Unified.Amplify.von_neumann_field, Unified.Amplify.mixed_test, Unified.Amplify.pure_test, Unified.Amplify.same_information, Unified.Amplify.normal_recovery, Unified.Amplify.double_approximation, Unified.Amplify.amplify_commutation, Unified.Coherent.construct, Unified.Cosmos.half_bit]   excludes #[Unified.Cosmos.unique_trace, Unified.Prehistory.equivalences, Unified.Einstein.quantum_gravity]
+route Unified.Paper.T97   includes #[Unified.Radiation.signal_interval, Unified.Radiation.signal_size, Unified.Radiation.opposite_value, Unified.Cosmos.probe_lower, Unified.Cosmos.reference_upper, Unified.Cosmos.scalar_increment, Unified.Cosmos.variance, Unified.Cosmos.between, Unified.Cosmos.integral_lower, Unified.Cosmos.log_upper, Unified.Amplify.same_information, Unified.Amplify.double_approximation]   excludes #[Unified.Prehistory.equivalences, Unified.Coherent.no_intertwiner]
+route Unified.Paper.T98_gauge   includes #[Unified.Einstein.realized_constraint, Unified.Einstein.gauge_constraint, Unified.Einstein.gauge_adjoint, Unified.Einstein.probe_gauge, Unified.Einstein.gauge_trace, Unified.Einstein.vect_divergence]   excludes #[Unified.Einstein.generate_shell, Unified.Einstein.quantum_gravity, Unified.Prehistory.equivalences]
+route Unified.Paper.T98   includes #[Unified.Einstein.extend_tests, Unified.Einstein.same_test_probe, Unified.Einstein.label_gauge, Unified.Einstein.gauge_adjoint, Unified.Einstein.generate_shell, Unified.Einstein.recover_tensor, Unified.Einstein.on_solutions, Unified.Einstein.einstein_pair, Unified.Einstein.tensor_box_pair, Unified.Einstein.box_pair, Unified.Einstein.gauge_dual, Unified.Einstein.probe_gauge, Unified.Einstein.gauge_trace, Unified.Einstein.quantum_gravity, Unified.Einstein.gravity_band, Unified.Cauchy.green_representative, Unified.Cauchy.time_slice, Unified.Cauchy.field_costs]   excludes #[Unified.Einstein.gauge_constraint, Unified.Prehistory.equivalences, Unified.Coherent.construct]
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 404   kernel declarations 4663   roots 1719
+PASS   modules 497   kernel declarations 6143   roots 2258

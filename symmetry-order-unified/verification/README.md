@@ -4,7 +4,7 @@
 
 [中文审校](../REVIEW.md) · [English review](../REVIEW.en.md) · [逐项对应 / Cross-reference data](review.json) · [签名查询 / Signature queries](Signatures.lean)
 
-[有限时间主定理 / Finite interval](formal/Unified/PaperWindow.lean) · [70 组证明依赖 / Proof dependencies](ROUTES.md) · [路径查询 / Path query](RoutePaths.lean) · [507 条路径 / All paths](ROUTE_PATHS.txt)
+[有限时间主定理 / Finite interval](formal/Unified/PaperWindow.lean) · [110 组证明依赖 / Proof dependencies](ROUTES.md) · [路径查询 / Path query](RoutePaths.lean) · [802 条路径 / All paths](ROUTE_PATHS.txt)
 
 [原稿第 17 节逐步对照](../REVIEW.md#orbit-audit) · [Source §17 comparison](../REVIEW.en.md#orbit-audit) · `review.json` 中的 `orbitSteps` 列出 12 步和 40 条声明 / `orbitSteps` in `review.json` maps the 12 steps to 40 declarations.
 
@@ -12,7 +12,9 @@
 
 以下八个模块核对有限时间定理及采样判据。[PaperWindow](formal/Unified/PaperWindow.lean) 和 [PaperDynamics](formal/Unified/PaperDynamics.lean) 对应 T39–T50。[PaperSampling](formal/Unified/PaperSampling.lean)、[PaperSlice](formal/Unified/PaperSlice.lean) 和 [PaperBounds](formal/Unified/PaperBounds.lean) 对应 T51–T60。[PaperTolerance](formal/Unified/PaperTolerance.lean) 与 [PaperNearby](formal/Unified/PaperNearby.lean) 对应 T61–T67。[PaperCritical](formal/Unified/PaperCritical.lean) 对应 T68–T70，含允许零特征值的全轴延拓版本。
 
-The thirteen modules above state the seven definition checks and 70 numbered theorems, including variants. The signature transcript covers 1,719 theorem statements and 399 printed definitions or other declarations. It includes each of the 32 new definitions, structures and abbreviations. All 1,632 earlier theorem signatures and 367 printed declarations agree with [v1.4](https://github.com/beiyu252/papers/tree/af15a56b1f80c5eeb1985c5ebda45a27e1569582/symmetry-order-unified/verification).
+[PaperCosmos](formal/Unified/PaperCosmos.lean) 核对 D8–D10、T71–T94，[PaperClosure](formal/Unified/PaperClosure.lean) 核对 T95–T96，[PaperSignal](formal/Unified/PaperSignal.lean) 核对 T97，[PaperSources](formal/Unified/PaperSources.lean) 核对 T98。全部 17 个入口模块覆盖 10 个定义核对项和 98 个编号定理，另含若干变体。2,258 个定理签名与 621 个定义等声明的查询结果包含本次新增的 539 个定理和 222 个其他声明。
+
+The seventeen modules above state ten definition checks and 98 numbered theorems, including variants. The transcript has 2,258 theorem statements and 621 printed definitions and other declarations. Its 1,719 earlier statements and 399 earlier printouts agree with [v1.5](https://github.com/beiyu252/papers/tree/684635f8b47061894afec816da3b0e0613ef7cf5/symmetry-order-unified/verification).
 
 | 编号 / Claims | 重点核对的前提 / Hypotheses to check | 对应源码 / Source |
 |---|---|---|
@@ -43,6 +45,18 @@ The thirteen modules above state the seven definition checks and 70 numbered the
 | T65–T67 | 联合误差、反例及解析性 / Joint errors, witnesses and analyticity | [JointCriterion](formal/Unified/JointCriterion.lean) · [PolynomialTolerance](formal/Unified/PolynomialTolerance.lean) · [AnalyticTolerance](formal/Unified/AnalyticTolerance.lean) · [RapidTolerance](formal/Unified/RapidTolerance.lean) |
 | T68 | 三相位、临界微分与正定窗口 / Three phases, critical differential and positive definite window | [EntropyChart](formal/Unified/EntropyChart.lean) · [RadialFrame](formal/Unified/RadialFrame.lean) · [SampleEvolution](formal/Unified/SampleEvolution.lean) · [SamplingInverse](formal/Unified/SamplingInverse.lean) · [SamplingWindow](formal/Unified/SamplingWindow.lean) |
 | T69–T70 | 最小采样数与半正定推广 / Minimum counts and semidefinite extension | [CriticalWindows](formal/Unified/CriticalWindows.lean) · [SharpSampling](formal/Unified/SharpSampling.lean) · [PaperCritical](formal/Unified/PaperCritical.lean) |
+| T71–T72 | 张成制备的前驱 / Predecessors of spanning preparations | [DeepHistories](formal/Unified/DeepHistories.lean) · [Calibration](formal/Unified/Calibration.lean) · [FiniteCosmos](formal/Unified/FiniteCosmos.lean) · [ClockExamples](formal/Unified/ClockExamples.lean) |
+| T73–T75 | 误差上集、有限性、两种平方 / Upper cost set, finiteness and the two squares | [ErrorComparison](formal/Unified/ErrorComparison.lean) · [PriorLaws](formal/Unified/PriorLaws.lean) · [QuantumComparison](formal/Unified/QuantumComparison.lean) |
+| T76–T78 | 参照与切片拉回 / Reference and pullback | [IntrinsicTrace](formal/Unified/IntrinsicTrace.lean) · [MatrixSplit](formal/Unified/MatrixSplit.lean) · [CovariantSlice](formal/Unified/CovariantSlice.lean) |
+| T79–T80 | 非负积分与谱表示 / Nonnegative integrals and spectrum | [SpectralEntropy](formal/Unified/SpectralEntropy.lean) · [PencilMeasure](formal/Unified/PencilMeasure.lean) · [PencilRepresentation](formal/Unified/PencilRepresentation.lean) · [VariationalEntropy](formal/Unified/VariationalEntropy.lean) |
+| T81–T83 | 聚点与有限清单 / Limit points and finite lists | [SparseSpectrum](formal/Unified/SparseSpectrum.lean) · [SparseRecovery](formal/Unified/SparseRecovery.lean) · [FiniteBlindSpots](formal/Unified/FiniteBlindSpots.lean) |
+| T84–T86 | 规范纤维、波动解、紧支 / Gauge fibers, wave data and compact support | [RelationalGravity](formal/Unified/RelationalGravity.lean) · [GreenCut](formal/Unified/GreenCut.lean) · [FlatEinstein](formal/Unified/FlatEinstein.lean) · [GravitySystem](formal/Unified/GravitySystem.lean) · [QuantumGravity](formal/Unified/QuantumGravity.lean) |
+| T87–T89 | 连续系数与物理解标签 / Continuous coefficients and solution labels | [LinearSlab](formal/Unified/LinearSlab.lean) · [SlabDynamics](formal/Unified/SlabDynamics.lean) · [FLRWModes](formal/Unified/FLRWModes.lean) · [CosmicField](formal/Unified/CosmicField.lean) |
+| T90–T92 | 高斯表示和端点反证 / Gaussian representation and endpoint obstruction | [GaussianHilbert](formal/Unified/GaussianHilbert.lean) · [WeylRelations](formal/Unified/WeylRelations.lean) · [NoImplementer](formal/Unified/NoImplementer.lean) · [ExpandingWeyl](formal/Unified/ExpandingWeyl.lean) |
+| T93–T94 | 辐射背景、张量偏振与参照 / Radiation, polarizations and reference | [RadiationBackground](formal/Unified/RadiationBackground.lean) · [TensorTrace](formal/Unified/TensorTrace.lean) · [PhysicalSector](formal/Unified/PhysicalSector.lean) · [HalfBit](formal/Unified/HalfBit.lean) |
+| T95–T96 | 双交换子和同一向量族 / Bicommutant and the same vector families | [JointOrbit](formal/Unified/JointOrbit.lean) · [StrongStar](formal/Unified/StrongStar.lean) · [NormalCosts](formal/Unified/NormalCosts.lean) · [ClosedTorus](formal/Unified/ClosedTorus.lean) |
+| T97 | 同一探针及积分界 / A common probe and integral bounds | [SignalBounds](formal/Unified/SignalBounds.lean) · [ProbeAmplitude](formal/Unified/ProbeAmplitude.lean) · [SignalIntegral](formal/Unified/SignalIntegral.lean) |
+| T98 | 场方程与纯规范消去 / Field equations and pure gauges | [TracePair](formal/Unified/TracePair.lean) · [TraceDivergence](formal/Unified/TraceDivergence.lean) · [FormalAdjoint](formal/Unified/FormalAdjoint.lean) · [SolutionGravity](formal/Unified/SolutionGravity.lean) · [TestExtension](formal/Unified/TestExtension.lean) · [PaperSources](formal/Unified/PaperSources.lean) |
 
 第 11–13 节的形式化中 `true` 表示预测，`false` 表示熵。方向参数 `b` 对应从 `b` 到 `!b`。历史的参数类型为实数，混合比例在 $(0,1]$ 中，比例一表示原态。概率谱非负且总和为一，重复值和零值计入维数。若定理另需满秩或连续性，声明会明确列出。
 
@@ -67,20 +81,53 @@ lake env lean -DwarningAsError=true --run ../RoutePaths.lean
 
 缓存用于减少 mathlib 编译时间。编译入口是 [Unified.lean](formal/Unified.lean)，审计入口是 [Audit.lean](formal/Audit.lean)。构建后的四条命令依次产生 [REPLAY.txt](REPLAY.txt)、[SIGNATURES.txt](SIGNATURES.txt)、[PROOF_PATHS.txt](PROOF_PATHS.txt) 和 [ROUTE_PATHS.txt](ROUTE_PATHS.txt)。
 
-The cache shortens mathlib compilation. After building, the four commands run the kernel audit, print signatures, trace the 40 targets in the source comparison and trace all 507 required dependencies. The two path queries are separate from kernel replay.
+The cache shortens mathlib compilation. After building, the four commands run the kernel audit, print signatures, trace the 40 targets in the source comparison and trace all 802 required dependencies. The two path queries are separate from kernel replay.
 
 | 项目 / Item | 固定版本或结果 / Version or result |
 |---|---|
 | Lean | [v4.24.0](formal/lean-toolchain) · 797c613eb9b6d4ec95db23e3e00af9ac6657f24b |
 | mathlib | [f897ebcf72cd16f89ab4577d0c826cd14afaafc7](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) |
 | 依赖 / Dependencies | [9 pinned packages](formal/lake-manifest.json) |
-| 构建 / Build | [BUILD.txt](BUILD.txt) · 3,374 jobs completed · warnings treated as errors |
-| 内核重放 / Kernel replay | [REPLAY.txt](REPLAY.txt) · 404 modules · 4,663 distinct declarations |
-| 指定结论 / Named results | [1,654 Unified theorems and 65 selected upstream results](PROOFS.md) |
+| 构建 / Build | [BUILD.txt](BUILD.txt) · 3,493 jobs completed · warnings treated as errors |
+| 内核重放 / Kernel replay | [REPLAY.txt](REPLAY.txt) · 497 modules · 6,143 distinct declarations |
+| 指定结论 / Named results | [2,193 Unified theorems and 65 selected upstream results](PROOFS.md) |
 
 本次发布检查在 Windows x86-64 上运行。构建使用新建的项目构建目录、固定提交的本地依赖副本和 mathlib 官方缓存。通过 Lake 的 `--packages` 选项指定这些本地副本，不改变所附清单。表中任务数量包括依赖，可能随缓存和平台变化。
 
 This release was checked on Windows x86-64 using a fresh project build directory, local dependency sources extracted from the pinned revisions and the official mathlib cache. The Lake `--packages` option resolved those local copies without changing the distributed manifest. Job counts include dependencies and can vary with caches and platforms.
+
+[两次构建记录](BUILD.txt)按时间顺序合并。第一次从空的项目构建目录开始，第二次在同一目录补齐最后 21 个模块并重建汇总模块。表中采用第二次的任务数。内核重放、签名、证明路径和独立示例均针对完整的最终源码。
+
+[The build transcript](BUILD.txt) contains two successive runs. The first started with an empty project build directory. The second added the last 21 modules and rebuilt the root in that directory. The table uses the job count from the second run. Kernel replay, signatures, dependency paths and standalone examples all use the complete final source.
+
+### 从制备到宇宙实例 · From preparations to the cosmological example
+
+在同一构建目录中运行联合检验。Run this joint test from the same build directory.
+
+```shell
+lake env lean -DwarningAsError=true ../CosmosCheck.lean
+```
+
+[源文件 / Source](CosmosCheck.lean) · [预期输出 / Expected output](CosmosCheck.txt) · [范围 / Scope](../paper.en.md#sec-45-1)
+
+- [**half_prior**](CosmosCheck.lean#L28) 核对定理 71 在等先验时的两个方向，不要求预设逆映射。  
+  Specializes both directions of Theorem 71 to the equal prior, with no assumed inverse.
+- [**injective_loss**](CosmosCheck.lean#L35) 证明同一个二能级噪声合法、保单位、单射，且不保持全部态的等先验增益。  
+  The same qubit noise is legal, unital and injective, yet fails to preserve gain on all states.
+- [**radiation_test**](CosmosCheck.lean#L46) 由定理 96 取一个固定见证，再以定理 97 取得逐时刻双边界。展开陈述可直接看到无穷维、正则性、解关系、端点无幺正实现、Weyl 关系、闭代数守恒、点值与积分界。  
+  Take one witness from Theorem 96 and apply Theorem 97 to it at each time. The expanded statement exposes infinite dimension, regularity, the solution law, lack of endpoint implementation, Weyl relations, conservation on the closed algebra and bounds on both the pointwise and integrated readings.
+
+这里每个 Weyl 算符仍是幺正的。排除的是在指定表示中用同一幺正算符对所有原始标签实现整个端点变换。独立检验与下列教学例子在主审计之外编译，不计入 2,258 个名称。
+
+Each individual Weyl operator is unitary. The obstruction concerns one unitary implementing the endpoint change for every original label in the specified representation. This test and the teaching examples below are compiled separately from the main audit and excluded from the 2,258 names.
+
+**适用边界。** 变分读数与模理论定义的相对熵等同见文献 [12](../paper.md#ref-12) 和 [13](../paper.md#ref-13)。时带定理给定单侧解和辅助唯一性。膨胀例子在约化作用量给定后才开始，并证明模解存在唯一。内核没有检验完整非线性量子引力或当前宇宙满足这些前提。
+
+**Scope.** Identification with modular relative entropy uses references [12](../paper.en.md#ref-12) and [13](../paper.en.md#ref-13). The band theorem takes one-sided solutions and auxiliary uniqueness as inputs. The expanding example starts with a reduced action and proves existence and uniqueness of the mode solutions. The kernel does not establish these assumptions for full nonlinear quantum gravity or our universe.
+
+本版在同一个新建的项目构建目录先构建已有模块和首批新模块，补入末批模块与汇总导入后增量构建。两次 Lake 原始记录按顺序保存在 [BUILD.txt](BUILD.txt)。表中为最终图的任务数，重复的汇总导入不重复计入模块。最终核验使用更新完成的工程。
+
+The build started in a fresh project directory. A second Lake invocation added the last modules and updated the root import in that same directory. [BUILD.txt](BUILD.txt) contains both logs in order. The table counts jobs in the final graph. The repeated root import counts once. All final checks use the completed project.
 
 <a id="one-sided"></a>
 
@@ -90,9 +137,9 @@ This release was checked on Windows x86-64 using a fresh project build directory
 
 The [standalone example](OneSidedCheck.lean#L27) for [§21.1](../paper.en.md#sec-21-1) derives continuity on the open interval from the equation and proves that all sample times are distinct and lie in the interval. It applies [`Paper.T39_bounded`](formal/Unified/PaperWindow.lean#L31) using validity and entropy only at the samples. Neither endpoint is prescribed.
 
-构建完成后，在 `verification/formal` 执行下列命令。此例独立于 404 个项目模块，末行打印所依赖的三个公理。
+构建完成后，在 `verification/formal` 执行下列命令。此例独立于 497 个项目模块，末行打印所依赖的三个公理。
 
-After the build, run this from `verification/formal`. The example is separate from the 404 project modules. The final line prints its three axiom dependencies.
+After the build, run this from `verification/formal`. The example is separate from the 497 project modules. The final line prints its three axiom dependencies.
 
 ```shell
 lake env lean -DwarningAsError=true ../OneSidedCheck.lean
@@ -127,13 +174,13 @@ lake env lean -DwarningAsError=true ../CriticalCheck.lean
 
 ## 2　审计检查什么 · What replay checks
 
-重放程序从三个项目命名空间收集声明，在仅导入外部依赖的新环境中用 Lean 内核重新检查。它拒绝项目内的公理、不安全声明和部分定义，检查重复生成的同名等式引理是否具有相同类型和证明项，再检查每个声明的传递公理依赖和 1,719 个指定名称是否互异且均为定理。重放记录末尾应为
+重放程序从三个项目命名空间收集声明，在仅导入外部依赖的新环境中用 Lean 内核重新检查。它拒绝项目内的公理、不安全声明和部分定义，检查重复生成的同名等式引理是否具有相同类型和证明项，再检查每个声明的传递公理依赖和 2,258 个指定名称是否互异且均为定理。重放记录末尾应为
 
-The auditor collects declarations from the three project namespaces and rechecks them with Lean’s kernel in an environment containing only external dependencies. It rejects local axioms, unsafe declarations and partial definitions. Repeated generated equation lemmas must have the same type and proof term. It checks transitive axioms for every replayed declaration and requires all 1,719 names to be distinct theorem declarations. The expected end of the transcript is
+The auditor collects declarations from the three project namespaces and rechecks them with Lean’s kernel in an environment containing only external dependencies. It rejects local axioms, unsafe declarations and partial definitions. Repeated generated equation lemmas must have the same type and proof term. It checks transitive axioms for every replayed declaration and requires all 2,258 names to be distinct theorem declarations. The expected end of the transcript is
 
 ```text
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 404   kernel declarations 4663   roots 1719
+PASS   modules 497   kernel declarations 6143   roots 2258
 ```
 
 这些是 Lean 的经典选择、商类型相容性和命题外延。项目源码没有证明占位符。该结果依赖 Lean 内核与外部库，断言的是正式陈述在给定前提下成立。具体系统是否满足物理假设，须另行核实。
@@ -146,9 +193,9 @@ In the [review map](review.json), namedTheorem indicates inclusion in the additi
 
 ### 证明路线的核查 · Checking the proof routes
 
-[Audit.lean](formal/Audit.lean) 对 70 个入口沿项目常量的类型与证明项作传递搜索。每行 `route` 的 `includes` 列出必须出现的声明，`excludes` 列出不得出现的声明。共检验 507 项包含与 111 项排除。仅导入某模块不足以通过包含检验。核查限于列出的依赖关系。三条证明共享部分基础构造。
+[Audit.lean](formal/Audit.lean) 对 110 个入口沿项目常量的类型与证明项作传递搜索。每行 `route` 的 `includes` 列出必须出现的声明，`excludes` 列出不得出现的声明。共检验 802 项包含与 197 项排除。仅导入某模块不足以通过包含检验。核查限于列出的依赖关系。三条证明共享部分基础构造。
 
-The auditor traverses the types and proof terms of project constants from 70 entry points. In each `route` record, `includes` specifies required dependencies and `excludes` specifies forbidden dependencies. There are 507 positive and 111 negative tests. An import alone cannot provide a term dependency. Tests concern the listed declarations and the proofs share some preliminaries.
+The auditor traverses the types and proof terms of project constants from 110 entry points. In each `route` record, `includes` specifies required dependencies and `excludes` specifies forbidden dependencies. There are 802 positive and 197 negative tests. An import alone cannot provide a term dependency. Tests concern the listed declarations and the proofs share some preliminaries.
 
 - **T28_source · T28_compact** 在 [PaperOrbit.lean](formal/Unified/PaperOrbit.lean) 中，先证自伴曲线的实时间导数自伴，再证谱块迹为实值。前者把逐时矩匹配的称序和接到 T28，后者对紧群平均证明支撑包含及两项相对熵和的有限性，并给出完整复迹判据。  
   **T28_source · T28_compact** use Hermiticity of the real-time velocity and reality of the spectral block trace. The first connects the original sum under moment matching to T28. The second proves support inclusion and finiteness of the relative entropy sum for compact averages. Both give the full complex trace criterion.
@@ -175,9 +222,9 @@ The auditor traverses the types and proof terms of project constants from 70 ent
 
 In §19, `∃ᶠ t in 𝓝[≠] a, P t` means that each punctured neighborhood of the finite point contains a sample. The order in `∀ᶠ t in 𝓝 a, ∀ n, …` places all powers on one common neighborhood, allowing simultaneous recovery of all multiplicities.
 
-[RoutePaths.lean](RoutePaths.lean) 对 [Audit.lean](formal/Audit.lean) 的每个必含项输出一条最短引用路径。共 487 个不同节点，最长 14 条边。排除关系须在全部传递依赖上检查。[双语路径索引](ROUTES.md)保留 Lean 自动产生的简化引理名，链接到对应母定理。
+[RoutePaths.lean](RoutePaths.lean) 对 [Audit.lean](formal/Audit.lean) 的每个必含项输出一条最短引用路径。共 775 个不同节点，最长 14 条边。排除关系须在全部传递依赖上检查。[双语路径索引](ROUTES.md)保留 Lean 自动产生的简化引理和定义中的辅助证明名，链接到对应声明。
 
-The [bilingual index](ROUTES.md) gives a shortest dependency path for each required inclusion, with 487 distinct nodes and up to 14 edges. It retains the generated simplifier lemma and links to its parent. Exclusions require checking the full transitive closure.
+The [bilingual index](ROUTES.md) gives a shortest dependency path for each required inclusion, with 775 distinct nodes and up to 14 edges. It retains the generated simplifier lemma and the two proof helpers, linking to their parents. Exclusions require checking the full transitive closure.
 
 ### 原稿第 17 节的实际引用 · Tracing the source proof
 
@@ -195,20 +242,20 @@ Of 40 targets, T28 and 34 dependencies are reached from T28. The other five are 
 
 | 目录 / Directory | 模块数 / Modules | 内容 / Contents |
 |---|---:|---|
-| [Unified](formal/Unified/) | 351 | 统一理论证明 / Unified proofs |
+| [Unified](formal/Unified/) | 444 | 统一理论证明 / Unified proofs |
 | [Unified.lean](formal/Unified.lean) | 1 | 汇总导入 / Root imports |
 | [SymmetryOrder](formal/SymmetryOrder/) | 36 | [第一篇原稿 / First preprint](https://github.com/beiyu252/papers/tree/aa3e8eb364126bd4de329bddc9659ed24ab9f5aa/symmetry-order/verification/formal) |
 | [SymmetryOrderLaw](formal/SymmetryOrderLaw/) | 16 | [第二篇原稿 / Second preprint](https://github.com/beiyu252/papers/tree/aa3e8eb364126bd4de329bddc9659ed24ab9f5aa/symmetry-order-conservation-law/verification/formal) |
 
-[UPSTREAM.txt](UPSTREAM.txt) 列出的 52 个源码文件与表中固定提交的 Git 对象逐一比对相同。审计、签名和两份路径脚本单独运行，不计入 404 个证明模块。
+[UPSTREAM.txt](UPSTREAM.txt) 列出的 52 个源码文件与表中固定提交的 Git 对象逐一比对相同。审计、签名和两份路径脚本单独运行，不计入 497 个证明模块。
 
-The 52 files in [UPSTREAM.txt](UPSTREAM.txt) match the Git blobs of the pinned upstream commit byte for byte. The audit, signature and two path scripts run separately from the 404 proof modules.
+The 52 files in [UPSTREAM.txt](UPSTREAM.txt) match the Git blobs of the pinned upstream commit byte for byte. The audit, signature and two path scripts run separately from the 497 proof modules.
 
 ## 4　文稿、图和完整性 · Papers, figures and integrity
 
-从论文根目录可执行以下两项独立检查，只需 Node.js 20 或更高版本。第一项复算九幅图、谱差与权重、三维等增益曲线、整数关系、三维重构、端点、混合公式、卡方散度以及先验和尺度积分。第二项复查 SHA-256、源码行和重放名单，并将 622 项审校记录及 359 个显示公式与两种正文逐项比对。两项检查均独立于 Lean 证明。
+从论文根目录可执行以下两项独立检查，只需 Node.js 20 或更高版本。第一项复算十幅图、谱差与权重、三维等增益曲线、整数关系、三维重构、端点、混合公式、卡方散度以及先验和尺度积分。第二项复查 SHA-256、源码行和重放名单，并将 854 项审校记录及 501 个显示公式与两种正文逐项比对。两项检查均独立于 Lean 证明。
 
-From the paper directory run the following independent checks with Node.js 20 or later. The first recomputes all nine figures, spectral weights, the three-dimensional constant-gain arc, the integer comparisons, the cubic example, endpoints, mixture identities, chi-squared relation and both numerical integrals. The second checks the [SHA-256 manifest](../SHA256SUMS), links, source lines, replay coverage and agreement of both manuscripts with all 622 review entries and 359 displays. Neither replaces the Lean proof check.
+From the paper directory run the following independent checks with Node.js 20 or later. The first recomputes all ten figures, spectral weights, the three-dimensional constant-gain arc, the integer comparisons, the cubic example, endpoints, mixture identities, chi-squared relation and both numerical integrals. The second checks the [SHA-256 manifest](../SHA256SUMS), links, source lines, replay coverage and agreement of both manuscripts with all 854 review entries and 501 displays. Neither replaces the Lean proof check.
 
 ```shell
 node verification/figures.mjs --check
@@ -218,6 +265,10 @@ node verification/check.mjs
 图 5 示意两条提升的平移和反向拼接。图 6 对式（59）的一个周期取 513 个等距点（含两端）。脚本以 Jacobi 旋转求谱，除以 18 前把绝对值小于 $10^{-13}$ 的对角元按零处理。在四个平移参数上复核行列式恒等式（绝对容差 $10^{-11}$），并以 $10^{-12}$ 的绝对容差核对增益及熵的半周期性。严格反例见 T18 和 T36。
 
 Figure 5 sketches translation and reversal of the lifts. Figure 6 samples one period of (59) at 513 evenly spaced points including both ends. The script uses Jacobi rotations and treats diagonal entries below $10^{-13}$ in magnitude as zero before division by 18. It tests the determinant identity at four shifts with absolute tolerance $10^{-11}$, and the gain and half-period entropy identity with tolerance $10^{-12}$. The exact counterexample is proved in T18 and T36.
+
+图 10 在 241 个等距点绘制解析界。脚本逐点比较内部的三个界并核对比特换算。式（472）–（475）的证明在 [PaperSignal](formal/Unified/PaperSignal.lean)。
+
+Figure 10 draws the three analytic envelopes on 241 equally spaced points. The script compares them at interior points and checks conversion to bits. See [PaperSignal](formal/Unified/PaperSignal.lean) for the proofs of (472)–(475).
 
 图 7 验算 385 个线性解样本，只在合法区间计算二元熵。图 8 的十二维例子取 513 个时间点，把多项式读数及其导数与三角公式比较，独立求十二个本征值的平方和。公式（256）给出精确纯度差。
 
@@ -253,7 +304,7 @@ The [§35.13](../paper.en.md#sec-35-13) check uses $\pi(1,158,323,636)/320$. Set
 The interval arithmetic for these particular numbers is separate from Lean replay. Theorems 68–70 in arbitrary dimension do not depend on the script.
 
 
-重新生成九张矢量图和两版 PDF 可使用以下命令。所用排版工具为 Typst 0.14.2。主要字体为 Libertinus Serif、New Computer Modern Math、Arial、Microsoft YaHei、SimSun、Corbel 和 DejaVu Sans Mono。字体版本可能影响换行和分页。若只需阅读，请直接使用随附的 PDF。
+重新生成十张矢量图和两版 PDF 可使用以下命令。所用排版工具为 Typst 0.14.2。主要字体为 Libertinus Serif、New Computer Modern Math、Arial、Microsoft YaHei、SimSun、Corbel 和 DejaVu Sans Mono。字体版本可能影响换行和分页。若只需阅读，请直接使用随附的 PDF。
 
 To regenerate the vector figures and both PDFs, run the following commands. The published editions use Typst 0.14.2 with Libertinus Serif, New Computer Modern Math, Arial, Microsoft YaHei, SimSun, Corbel and DejaVu Sans Mono. Font versions can affect line and page breaks. Use the included PDFs to read the published layout.
 
