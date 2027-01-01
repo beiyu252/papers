@@ -1,6 +1,6 @@
 {
-  "edition": "1.4",
-  "baseline": "94388e38f33c78ed5c4f2a4757a8ec1a11d5ce4a",
+  "edition": "1.5",
+  "baseline": "af15a56b1f80c5eeb1985c5ebda45a27e1569582",
   "orbitSource": "aa3e8eb364126bd4de329bddc9659ed24ab9f5aa",
   "orbitSteps": [
     {
@@ -9888,9 +9888,9 @@
     },
     {
       "id": "A12",
-      "section": "36",
-      "page": 167,
-      "target": "sec-36",
+      "section": "37",
+      "page": 181,
+      "target": "sec-37",
       "status": "extend",
       "zh": "两个输入均为纯态仍可能有不同最优值。相同输入的总增益为零，二能级正交输入在等先验下为一。",
       "en": "Separate pure spectra need not determine the optimum. Identical inputs give zero gain. The orthogonal two-level example at equal priors gives one.",
@@ -15327,7 +15327,7 @@
       "zh": "聚点只需是实数。合法性与熵约束用同一批点，点外不设正性。",
       "en": "The cluster point need only be real. Validity and entropy are tested at the same points. No positivity is assumed elsewhere.",
       "tex": "S\\subseteq J,\\qquad S'\\ne\\varnothing,\\qquad R(A(t),c)\\quad(t\\in S).",
-      "typst": "#numbered(\"206\", [$ S subset.eq J \\, #h(1.4em) S' eq.not diameter \\, #h(1.4em) R \\( A \\( t \\) \\, c \\) quad \\( t in S \\) . $]) <eq-206>",
+      "typst": "#numbered(\"206\", [$ S subset.eq J \\, #h(1.4em) S' eq.not ∅ \\, #h(1.4em) R \\( A \\( t \\) \\, c \\) quad \\( t in S \\) . $]) <eq-206>",
       "sources": [
         {
           "name": "Unified.Paper.T39_samples",
@@ -16228,7 +16228,7 @@
       "zh": "解析延拓给出指定常数在全轴上的联合读数，反向可任选实聚点。",
       "en": "Continuation gives the same prescribed constant on the line. Conversely any real point is a cluster point.",
       "tex": "F_c'\\ne\\varnothing\\quad\\Longleftrightarrow\\quad F_c=\\mathbb R.",
-      "typst": "#numbered(\"221\", [$ F'_c eq.not diameter quad arrow.l.r.double quad F_c = bb(R) . $]) <eq-221>",
+      "typst": "#numbered(\"221\", [$ F'_c eq.not ∅ quad arrow.l.r.double quad F_c = bb(R) . $]) <eq-221>",
       "sources": [
         {
           "name": "Unified.Contact.accumulation_iff",
@@ -25420,6 +25420,2095 @@
           "name": "Unified.Paper.T67_power",
           "kind": "theorem",
           "source": "verification/formal/Unified/PaperNearby.lean#L47",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "309",
+      "section": "35",
+      "page": 166,
+      "target": "eq-309",
+      "status": "extend",
+      "zh": "非刚性容许轨道在采样点外失去合法性。合法性与读数在式（205）中联合检验。",
+      "en": "Nonrigidity allows invalid values off the samples. Equation (205) tests validity and the reading together.",
+      "tex": "\\mathcal B_L^m=\\{\\tau\\in\\mathbb R^m:\\exists A,c,\\ \\dot A=LA,\\ \\neg\\operatorname{Rigid}(A),\\ \\forall j\\,R(A(\\tau_j),c)\\}.",
+      "typst": "#numbered(\"309\", [$ cal(B)_L^m = { tau in bb(R)^m : exists A \\, c \\, med dot(A) = L A \\, med not \"Rigid\" \\( A \\) \\, med forall j thin R \\( A \\( tau_j \\) \\, c \\) } . $]) <eq-309>",
+      "sources": [
+        {
+          "name": "Unified.Incidence.BadFor",
+          "kind": "def",
+          "source": "verification/formal/Unified/KnownBound.lean#L21",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.bad",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L83",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T68",
+      "section": "35",
+      "page": 166,
+      "target": "thm-68",
+      "status": "extend",
+      "zh": "同一个生成元适用于所有这些样本数。每个时间组可有不同初值与共同水平。形式命题也处理空时间组。",
+      "en": "One generator works for all these counts. The initial value and common level may depend on the tuple. The formal version includes the empty tuple.",
+      "sources": [
+        {
+          "name": "Unified.Paper.T68",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.critical_windows",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L45",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L87",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.local_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L149",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.open_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L126",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "310",
+      "section": "35",
+      "page": 166,
+      "target": "eq-310",
+      "status": "extend",
+      "zh": "闭区间含端点。解在内点服从固定方程，两个端点只要求连续。",
+      "en": "The closed interval includes its endpoints. The fixed equation holds in the interior and continuity suffices at the endpoints.",
+      "tex": "A(s)\\in\\mathcal D_d,\\quad A(s)\\succ0\\quad(a\\le s\\le b),\\qquad R(A(\\tau_j),c)\\quad(\\forall j).",
+      "typst": "#numbered(\"310\", [$ A \\( s \\) in cal(D)_d \\, quad A \\( s \\) succ 0 quad \\( a lt.eq s lt.eq b \\) \\, #h(1.4em) R \\( A \\( tau_j \\) \\, c \\) quad \\( forall j \\) . $]) <eq-310>",
+      "sources": [
+        {
+          "name": "Unified.Paper.T68",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L145",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.usable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L127",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.critical_windows",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L45",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "311",
+      "section": "35",
+      "page": 166,
+      "target": "eq-311",
+      "status": "extend",
+      "zh": "由非刚性和定理 41，每一个实水平在紧区间上都只有有限多个命中点，特别地没有等熵子区间。",
+      "en": "By nonrigidity and Theorem 41 each real level has only finitely many hits on the compact interval. No subinterval has constant entropy.",
+      "tex": "\\#\\{s\\in[a,b]:R(A(s),r)\\}<\\infty\\qquad(r\\in\\mathbb R).",
+      "typst": "#numbered(\"311\", [$ \\# { s in \\[ a \\, b \\] : R \\( A \\( s \\) \\, r \\) } < oo #h(1.4em) \\( r in bb(R) \\) . $]) <eq-311>",
+      "sources": [
+        {
+          "name": "Unified.Paper.T68",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L87",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Contact.finite_hits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PartialOrbit.lean#L55",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T69",
+      "section": "35.1",
+      "page": 167,
+      "target": "thm-69",
+      "status": "extend",
+      "zh": "全轴模型不预设任意时刻的合法性。固定生成元后，可选时刻依赖生成元。",
+      "en": "The global model has no prior validity assumption at arbitrary times. Selected times may depend on the given generator.",
+      "sources": [
+        {
+          "name": "Unified.Paper.T69",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.volume_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T69_minimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L36",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "312",
+      "section": "35.1",
+      "page": 167,
+      "target": "eq-312",
+      "status": "extend",
+      "zh": "测度指时间组空间中的勒贝格测度。下界构造包含非空开集，故两种判据都在该处失败。",
+      "en": "The measure is Lebesgue measure on the tuple space. A nonempty open set in the lower construction defeats both tests.",
+      "tex": "\\mathcal A_d(m)\\ \\Longleftrightarrow\\ (\\forall L,\\ |\\mathcal B_L^m|=0)\\ \\Longleftrightarrow\\ m>d^2.",
+      "typst": "#numbered(\"312\", [$ cal(A)_d \\( m \\) med arrow.l.r.double med \\( forall L \\, med \\| cal(B)_L^m \\| = 0 \\) med arrow.l.r.double med m > d^2 . $]) <eq-312>",
+      "sources": [
+        {
+          "name": "Unified.Paper.T69",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Incidence.Adequate",
+          "kind": "def",
+          "source": "verification/formal/Unified/ScheduleBounds.lean#L39",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_volume",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L125",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L59",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "313",
+      "section": "35.1",
+      "page": 167,
+      "target": "eq-313",
+      "status": "extend",
+      "zh": "最小值属于对每个生成元均提供选点保证的性质。特定生成元的最少读数可以较小。",
+      "en": "The minimum guarantees a choice for each generator. A particular generator may require less.",
+      "tex": "m_d=d^2+1.",
+      "typst": "#numbered(\"313\", [$ m_d = d^2 + 1 . $]) <eq-313>",
+      "sources": [
+        {
+          "name": "Unified.Paper.T69_minimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L36",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Incidence.adequate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScheduleBounds.lean#L44",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L47",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "T70",
+      "section": "35.1",
+      "page": 167,
+      "target": "thm-70",
+      "status": "extend",
+      "zh": "“总能”对所有预先给定的生成元和开集取全称量词。正定窗口与仅在样本上要求合法性的模型分开。",
+      "en": "The guarantee quantifies over all previously given generators and open sets. Distinguish positive definite windows from validity only at samples.",
+      "sources": [
+        {
+          "name": "Unified.Paper.T70",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L40",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.WindowAdequate",
+          "kind": "def",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L98",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L105",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Incidence.fixed_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/KnownBound.lean#L55",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L44",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_extension",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L51",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_states",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L77",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_state_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L88",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "314",
+      "section": "35.2",
+      "page": 168,
+      "target": "eq-314",
+      "status": "extend",
+      "zh": "对整个复矩阵空间取实解析逆，最后才限制到无迹厄米坐标。右边为熵亏损，符号为正。",
+      "en": "Take a real analytic inverse on the full complex matrix space, then restrict to traceless Hermitian coordinates. The expression is the entropy deficit with a positive sign.",
+      "tex": "H(X)=E(\\Omega+X)=\\frac{\\operatorname{Re}\\operatorname{Tr}((\\Omega+X)\\log(I_d+dX))}{\\ln 2}.",
+      "typst": "#numbered(\"314\", [$ H \\( X \\) = E \\( Omega + X \\) = frac(\"Re\" \"Tr\" \\( \\( Omega + X \\) log \\( I_d + d X \\) \\), ln 2) . $]) <eq-314>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.chart",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L167",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.normalized",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L115",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.local_log",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.in_slice",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L143",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.mixed_id",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L159",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "315",
+      "section": "35.2",
+      "page": 168,
+      "target": "eq-315",
+      "status": "extend",
+      "zh": "谱来自局部对数的对角化。求和等式使用迹一，在此邻域无需给零值定义对数。",
+      "en": "Diagonalize the local logarithm. The sum identity uses trace one and all eigenvalues are positive here.",
+      "tex": "p_i=d^{-1}e^{q_i}>0,\\qquad \\sum_i p_i=1,\\qquad \\ln d+\\sum_i p_i\\ln p_i=\\sum_i p_i q_i.",
+      "typst": "#numbered(\"315\", [$ p_i = d^(- 1) e^(q_i) > 0 \\, #h(1.4em) sum_i p_i = 1 \\, #h(1.4em) ln d + sum_i p_i ln p_i = sum_i p_i q_i . $]) <eq-315>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.exp_rot",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L74",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.trace_pair",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L81",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.normalized_sum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L104",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.normalized",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L115",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A175",
+      "section": "35.2",
+      "page": 168,
+      "target": "sec-35-2",
+      "status": "extend",
+      "zh": "核对矩阵指数双侧逆、伴随、酉共轭和迹配对，并检查坐标还原与比特单位。",
+      "en": "Check both inverse identities, adjunction, unitary conjugation, the trace pairing, recovery of coordinates and units in bits.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.point",
+          "kind": "def",
+          "source": "verification/formal/Unified/EntropyChart.lean#L141",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Fits",
+          "kind": "def",
+          "source": "verification/formal/Unified/EntropyChart.lean#L164",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.local_log",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.trace_rot",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L54",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.trace_list",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L59",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.exp_list",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.exp_rot",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L74",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.trace_pair",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L81",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.scale_list",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L94",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.normalized_sum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L104",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.normalized",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L115",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.in_slice",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L143",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.output_inj",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L151",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.coordinate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L155",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.mixed_id",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L159",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.chart",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L167",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "316",
+      "section": "35.3",
+      "page": 169,
+      "target": "eq-316",
+      "status": "extend",
+      "zh": "坐标 $xU+yW$ 的上方指定元素是 $x+iy$。该元素确定两个实系数，故方向独立。",
+      "en": "The selected entry of $xU+yW$ is $x+iy$. It determines both real coefficients, proving independence.",
+      "tex": "U=e_{a_0 b_0}+e_{b_0 a_0},\\qquad W=i(e_{a_0 b_0}-e_{b_0 a_0}).",
+      "typst": "#numbered(\"316\", [$ U = e_(a_0 b_0) + e_(b_0 a_0) \\, #h(1.4em) W = i \\( e_(a_0 b_0) - e_(b_0 a_0) \\) . $]) <eq-316>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.slot",
+          "kind": "def",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L18",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.slot_trace",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.slot_adjoint",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.loc_coords",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L55",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.pair_free",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L63",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "317",
+      "section": "35.3",
+      "page": 169,
+      "target": "eq-317",
+      "status": "extend",
+      "zh": "用相位 $(x+iy)/r$ 做酉共轭，幂迹相同推出熵读数相同。",
+      "en": "Conjugate with phase $(x+iy)/r$. Equality of trace powers gives equal entropy readings.",
+      "tex": "H(xU+yW)=h(r),\\qquad r=(x^2+y^2)^{1/2}>0.",
+      "typst": "#numbered(\"317\", [$ H \\( x U + y W \\) = h \\( r \\) \\, #h(1.4em) r = \\( x^2 + y^2 \\)^(1 \\/ 2) > 0 . $]) <eq-317>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.radial",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L73",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.equal_readings",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L78",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Incidence.rotate_trace",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/UnitaryCoordinates.lean#L41",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "318",
+      "section": "35.3",
+      "page": 169,
+      "target": "eq-318",
+      "status": "extend",
+      "zh": "取足够小的邻域保持半径正。只用一维平方根的链式法则和已经证明的径向等式。",
+      "en": "Stay at positive radius in a small neighbourhood. Use the one-variable square-root chain rule and the proved radial identity.",
+      "tex": "DH_{xU+yW}(uU+vW)=\\frac{xu+yv}{r}\\,h'(r).",
+      "typst": "#numbered(\"318\", [$ D H_(x U + y W) \\( u U + v W \\) = frac(x u + y v, r) thin h' \\( r \\) . $]) <eq-318>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.polar",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L79",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.radius",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L39",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.away",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L29",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.white_entropy",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/Family.lean#L61",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A176",
+      "section": "35.3",
+      "page": 169,
+      "target": "sec-35-3",
+      "status": "extend",
+      "zh": "逐项核对两个非对角元的共轭关系。等半径推等读数只使用幺正不变性。",
+      "en": "Verify the conjugate entries directly. Equal radii give equal readings by unitary invariance.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.slot",
+          "kind": "def",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L18",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.loc",
+          "kind": "def",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L45",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.slot_trace",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.slot_adjoint",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.embed_loc",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.place_loc",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L52",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.loc_coords",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L55",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.pair_free",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.equal_readings",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L78",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.turn",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L87",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.phase",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CoherencePlane.lean#L118",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A177",
+      "section": "35.3",
+      "page": 169,
+      "target": "sec-35-3",
+      "status": "extend",
+      "zh": "从最大混合态的唯一性和中值定理选半径，再以相同尺度计算三处导数。",
+      "en": "Use uniqueness of the mixed state and the mean value theorem to select a radius. Differentiate at all three positions with the same scale.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Valid",
+          "kind": "def",
+          "source": "verification/formal/Unified/RadialFrame.lean#L17",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Hit",
+          "kind": "def",
+          "source": "verification/formal/Unified/RadialFrame.lean#L122",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Frame",
+          "kind": "structure",
+          "source": "verification/formal/Unified/RadialFrame.lean#L127",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.at_zero",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L19",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.away",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L29",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.radius",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L39",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.radial",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L73",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.polar",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L79",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.scaled_hit",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L134",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.around",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L150",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "319",
+      "section": "35.4",
+      "page": 170,
+      "target": "eq-319",
+      "status": "extend",
+      "zh": "公式中 $X_0$ 为无迹部分。加上 $\\Omega$ 后得到归一化态。",
+      "en": "Here $X_0$ is traceless. Adding $\\Omega$ gives the normalized state.",
+      "tex": "(C,P,Q)=\\delta(3W,4U,2W),\\quad X_0(t)=C+P\\cos t+Q\\sin t.",
+      "typst": "#numbered(\"319\", [$ \\( C \\, P \\, Q \\) = delta \\( 3 W \\, 4 U \\, 2 W \\) \\, quad X_0 \\( t \\) = C + P cos t + Q sin t . $]) <eq-319>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.full_frame",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L56",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.full_system",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L94",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.follow",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L74",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.origin",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L117",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "320",
+      "section": "35.4",
+      "page": 170,
+      "target": "eq-320",
+      "status": "extend",
+      "zh": "三个相位依次为 $0,\\pi/2,\\pi$，平面坐标除以 $\\delta$ 后为 $(4,3),(0,5),(-4,3)$。",
+      "en": "At phases $0,\\pi/2,\\pi$ the plane coordinates in units of $\\delta$ are $(4,3),(0,5),(-4,3)$.",
+      "tex": "H(C+P)=H(C+Q)=H(C-P)=c_0,\\quad k=\\frac{r h'(r)}{25}\\ne0.",
+      "typst": "#numbered(\"320\", [$ H \\( C + P \\) = H \\( C + Q \\) = H \\( C - P \\) = c_0 \\, quad k = frac(r h' \\( r \\), 25) eq.not 0 . $]) <eq-320>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.full_frame",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L56",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.radial",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L73",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.radius",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L39",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Hit",
+          "kind": "def",
+          "source": "verification/formal/Unified/RadialFrame.lean#L122",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "321",
+      "section": "35.4",
+      "page": 170,
+      "target": "eq-321",
+      "status": "extend",
+      "zh": "这里的三个导数均作用在同一个 $Y$ 上。对运动中的初值扰动，还须旋转方向。",
+      "en": "All three derivatives here act on the same $Y$. A moving perturbation of the initial value will require rotation.",
+      "tex": "(g(C+P),g(C+Q),g(C-P))=k(16u+6v,10v,-16u+6v).",
+      "typst": "#numbered(\"321\", [$ \\( g \\( C + P \\) \\, g \\( C + Q \\) \\, g \\( C - P \\) \\) = k \\( 16 u + 6 v \\, 10 v \\, - 16 u + 6 v \\) . $]) <eq-321>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Frame",
+          "kind": "structure",
+          "source": "verification/formal/Unified/RadialFrame.lean#L127",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.scaled_hit",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/RadialFrame.lean#L134",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.full_frame",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L56",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "322",
+      "section": "35.5",
+      "page": 171,
+      "target": "eq-322",
+      "status": "extend",
+      "zh": "可取平面嵌入的线性左逆的核作为补空间。用秩与零度之和确定维数。",
+      "en": "Use the kernel of a linear left inverse of the plane embedding. Rank and nullity determine its dimension.",
+      "tex": "B(u,v,0)=uP+vQ.",
+      "typst": "#numbered(\"322\", [$ B \\( u \\, v \\, 0 \\) = u P + v Q . $]) <eq-322>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.pairMap",
+          "kind": "def",
+          "source": "verification/formal/Unified/VisibleModes.lean#L21",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.pair_inj",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L27",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.complement",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L33",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "323",
+      "section": "35.5",
+      "page": 171,
+      "target": "eq-323",
+      "status": "extend",
+      "zh": "分母由首个微分非零保证。修正只作用于补方向。",
+      "en": "The first differential makes the denominator nonzero. Only complementary directions are adjusted.",
+      "tex": "D(u,v,z)=B(u,v,z)+\\frac{\\sum_j z_j-\\ell(B(0,0,z))}{\\ell(P)}\\,P.",
+      "typst": "#numbered(\"323\", [$ D \\( u \\, v \\, z \\) = B \\( u \\, v \\, z \\) + frac(sum_j z_j - ell \\( B \\( 0 \\, 0 \\, z \\) \\), ell \\( P \\)) thin P . $]) <eq-323>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.tilted",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L65",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Lift",
+          "kind": "structure",
+          "source": "verification/formal/Unified/VisibleModes.lean#L60",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "324",
+      "section": "35.5",
+      "page": 171,
+      "target": "eq-324",
+      "status": "extend",
+      "zh": "每个附加坐标的响应都为一，后面利用不同增长率将其分离。",
+      "en": "Each added coordinate has response one. Distinct growth rates will separate them.",
+      "tex": "D(u,v,0)=uP+vQ,\\qquad \\ell(D(0,0,z))=\\sum_{j=0}^{n-1}z_j.",
+      "typst": "#numbered(\"324\", [$ D \\( u \\, v \\, 0 \\) = u P + v Q \\, #h(1.4em) ell \\( D \\( 0 \\, 0 \\, z \\) \\) = sum_(j = 0)^(n - 1) z_j . $]) <eq-324>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Lift",
+          "kind": "structure",
+          "source": "verification/formal/Unified/VisibleModes.lean#L60",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.tilted",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L65",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A178",
+      "section": "35.5",
+      "page": 171,
+      "target": "sec-35-5",
+      "status": "extend",
+      "zh": "检查平面嵌入的单射性、补空间维数、修正后的单射性与微分在每个附加方向的值。",
+      "en": "Check the plane embedding, the complementary dimension, injectivity after adjustment and the differential on each additional direction.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Coord",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/VisibleModes.lean#L16",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.pairMap",
+          "kind": "def",
+          "source": "verification/formal/Unified/VisibleModes.lean#L21",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Lift",
+          "kind": "structure",
+          "source": "verification/formal/Unified/VisibleModes.lean#L60",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.pair_inj",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L27",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.complement",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.tilted",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/VisibleModes.lean#L65",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "325",
+      "section": "35.6",
+      "page": 172,
+      "target": "eq-325",
+      "status": "extend",
+      "zh": "增长率采用自然对数。一整圈后第 $j$ 个附加坐标乘以 $j+2$。",
+      "en": "The rates use natural logarithms. Each full turn multiplies coordinate $j$ by $j+2$.",
+      "tex": "\\lambda_j=\\frac{\\ln(j+2)}{2\\pi},\\qquad M_t w=(R_t(u,v),(e^{\\lambda_j t}z_j)_j).",
+      "typst": "#numbered(\"325\", [$ lambda_j = frac(ln \\( j + 2 \\), 2 pi) \\, #h(1.4em) M_t w = \\( R_t \\( u \\, v \\) \\, \\( e^(lambda_j t) z_j \\)_j \\) . $]) <eq-325>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.rate",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L18",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.march",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L20",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.growth_step",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L121",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "326",
+      "section": "35.6",
+      "page": 172,
+      "target": "eq-326",
+      "status": "extend",
+      "zh": "逐坐标对正弦、余弦和实指数求导。",
+      "en": "Differentiate sine, cosine and the real exponentials coordinatewise.",
+      "tex": "Jw=(-v,u,(\\lambda_j z_j)_j),\\qquad \\frac{d}{dt}M_t w=JM_t w.",
+      "typst": "#numbered(\"326\", [$ J w = \\( - v \\, u \\, \\( lambda_j z_j \\)_j \\) \\, #h(1.4em) frac(d, d t) M_t w = J M_t w . $]) <eq-326>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.velocity",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L24",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.marchMap",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L35",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.march_ode",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L44",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "327",
+      "section": "35.6",
+      "page": 172,
+      "target": "eq-327",
+      "status": "extend",
+      "zh": "用实迹系数将仿射中心项写成线性算子的一部分。无需假设该算子生成正映射。",
+      "en": "The real trace makes the affine centre part of a linear operator. No positivity property of the generated maps is required.",
+      "tex": "A_w(t)=A_*+D M_t w,\\qquad L(X)=DJG\\bigl(X-(\\operatorname{Re}\\operatorname{Tr} X)A_*\\bigr).",
+      "typst": "#numbered(\"327\", [$ A_w \\( t \\) = A_(*) + D M_t w \\, #h(1.4em) L \\( X \\) = D J G \\( X - \\( \"Re\" \"Tr\" X \\) A_(*) \\) . $]) <eq-327>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.realize",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L86",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.follow",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L74",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.statePath",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L77",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.in_slice",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L143",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "328",
+      "section": "35.6",
+      "page": 172,
+      "target": "eq-328",
+      "status": "extend",
+      "zh": "基准初值使所有增长方向为零。椭圆及整个扰动族满足同一个全轴微分方程。",
+      "en": "The growing coordinates vanish at the base value. The ellipse and every perturbation solve the same global differential equation.",
+      "tex": "L(A_w(t))=DJM_t w=\\dot A_w(t),\\qquad A_{w_0}(t)=\\Omega+X_0(t).",
+      "typst": "#numbered(\"328\", [$ L \\( A_w \\( t \\) \\) = D J M_t w = dot(A)_w \\( t \\) \\, #h(1.4em) A_(w_0) \\( t \\) = Omega + X_0 \\( t \\) . $]) <eq-328>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.realize",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L86",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.origin",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L117",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.march_ode",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L44",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Lift",
+          "kind": "structure",
+          "source": "verification/formal/Unified/VisibleModes.lean#L60",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "A179",
+      "section": "35.6",
+      "page": 172,
+      "target": "sec-35-6",
+      "status": "extend",
+      "zh": "核对同一生成元的构造、参数解析性、整圈返回、另两个相位及逐次相减的幂和分离。",
+      "en": "Verify the common generator, analytic parameter dependence, full turns, the two extra phases and separation by differencing power sums.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.rate",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L18",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.march",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L20",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.velocity",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L24",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.marchMap",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L35",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.follow",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L74",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.statePath",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L77",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Events",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L110",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.timesOf",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L112",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.origin",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L117",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.growth",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L119",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.march_ode",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L44",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.march_analytic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L59",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.follow_analytic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L81",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.realize",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L86",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.growth_step",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L121",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.repeated",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L128",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.returns",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L136",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.separate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L150",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "329",
+      "section": "35.7",
+      "page": 173,
+      "target": "eq-329",
+      "status": "extend",
+      "zh": "时刻组带标号，未要求按大小排序。附加相位各占一个方程。",
+      "en": "The times are labelled and need not be sorted. Each additional phase contributes one equation.",
+      "tex": "\\tau^*=(0,2\\pi,\\ldots,2\\pi n,\\pi/2,\\pi),\\quad F_i(\\tau,w,c)=H(C+DM_{\\tau_i}w)-c.",
+      "typst": "#numbered(\"329\", [$ tau^(*) = \\( 0 \\, 2 pi \\, dots.h \\, 2 pi n \\, pi \\/ 2 \\, pi \\) \\, quad F_i \\( tau \\, w \\, c \\) = H \\( C + D M_(tau_i) w \\) - c . $]) <eq-329>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Events",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L110",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.timesOf",
+          "kind": "def",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L112",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.constraints",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L85",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.centre",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L88",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "330",
+      "section": "35.7",
+      "page": 173,
+      "target": "eq-330",
+      "status": "extend",
+      "zh": "先按给定时刻线性推进初值扰动，再应用该相位的熵微分。",
+      "en": "Propagate the initial perturbation linearly to the given time before applying the entropy differential at that phase.",
+      "tex": "DH_{X_0(\\tau_i^*)}\\bigl(D M_{\\tau_i^*}(u,v,z)\\bigr)=\\gamma.",
+      "typst": "#numbered(\"330\", [$ D H_(X_0 \\( tau_i^(*) \\)) \\( D M_(tau_i^(*)) \\( u \\, v \\, z \\) \\) = gamma . $]) <eq-330>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.row",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L49",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.direction",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L106",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.zero_error",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L103",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "331",
+      "section": "35.7",
+      "page": 173,
+      "target": "eq-331",
+      "status": "extend",
+      "zh": "每个附加坐标有不同的整数增长因子。平面项与水平项均不随圈数变化。",
+      "en": "Each additional coordinate has a distinct integer growth factor. The planar and level terms are independent of the turn count.",
+      "tex": "k(16u+6v)+\\sum_{j=0}^{n-1}z_j(j+2)^q=\\gamma\\qquad(0\\le q\\le n).",
+      "typst": "#numbered(\"331\", [$ k \\( 16 u + 6 v \\) + sum_(j = 0)^(n - 1) z_j \\( j + 2 \\)^q = gamma #h(1.4em) \\( 0 lt.eq q lt.eq n \\) . $]) <eq-331>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.row_return",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L52",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.repeated",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L128",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.growth_step",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L121",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "332",
+      "section": "35.7",
+      "page": 173,
+      "target": "eq-332",
+      "status": "extend",
+      "zh": "相减消去右侧和共同的平面项。范德蒙德矩阵的节点互异，并且所有 $j+1$ 均非零。",
+      "en": "Differences remove the right side and the common planar term. The Vandermonde nodes are distinct and every $j+1$ is nonzero.",
+      "tex": "\\sum_{j=0}^{n-1}(j+1)z_j(j+2)^q=0\\qquad(0\\le q<n).",
+      "typst": "#numbered(\"332\", [$ sum_(j = 0)^(n - 1) \\( j + 1 \\) z_j \\( j + 2 \\)^q = 0 #h(1.4em) \\( 0 lt.eq q < n \\) . $]) <eq-332>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.separate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L150",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.rows_separate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L66",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A180",
+      "section": "35.7",
+      "page": 173,
+      "target": "sec-35-7",
+      "status": "extend",
+      "zh": "核对三个相位、返回各行与全部方向的分离。另以零时刻非零导数构造非刚性开邻域。",
+      "en": "Check the three phases, return rows and separation of all directions. A nonzero derivative at zero also produces an open neighbourhood of nonrigidity.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.System",
+          "kind": "structure",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L16",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.samplePoint",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L31",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.row",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L49",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.samples",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L33",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.base_hits",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L41",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.row_return",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L52",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.rows_separate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L66",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.at_start",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L91",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.cross_velocity",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L94",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.cross_reading",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L102",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.another_reading",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L116",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.open_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L126",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "333",
+      "section": "35.8",
+      "page": 174,
+      "target": "eq-333",
+      "status": "extend",
+      "zh": "第二个相位作用在旋转后的扰动上，给出 $10u$。第三个相位同时翻转两个坐标。",
+      "en": "The second phase acts on the rotated perturbation and gives $10u$. Both coordinates change sign at the third phase.",
+      "tex": "k(16u+6v)=\\gamma,\\qquad 10ku=\\gamma,\\qquad k(16u-6v)=\\gamma.",
+      "typst": "#numbered(\"333\", [$ k \\( 16 u + 6 v \\) = gamma \\, #h(1.4em) 10 k u = gamma \\, #h(1.4em) k \\( 16 u - 6 v \\) = gamma . $]) <eq-333>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.returns",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SampleEvolution.lean#L136",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.rows_separate",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L66",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Frame",
+          "kind": "structure",
+          "source": "verification/formal/Unified/RadialFrame.lean#L127",
+          "namedTheorem": false
+        }
+      ]
+    },
+    {
+      "id": "334",
+      "section": "35.8",
+      "page": 174,
+      "target": "eq-334",
+      "status": "extend",
+      "zh": "第一分量迫使核向量的时刻部分为零。第二分量再由参数微分的单射性处理。",
+      "en": "The first component forces the time variation in the kernel to vanish. The second uses injectivity in the parameters.",
+      "tex": "\\Psi(\\tau,y)=(\\tau,F(\\tau,y)),\\quad D\\Psi(\\xi,\\eta)=(\\xi,D_\\tau F\\,\\xi+D_y F\\,\\eta).",
+      "typst": "#numbered(\"334\", [$ Psi \\( tau \\, y \\) = \\( tau \\, F \\( tau \\, y \\) \\) \\, quad D Psi \\( xi \\, eta \\) = \\( xi \\, D_tau F thin xi + D_y F thin eta \\) . $]) <eq-334>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.line_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.residual_analytic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L95",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.nonsingular",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L124",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "335",
+      "section": "35.8",
+      "page": 174,
+      "target": "eq-335",
+      "status": "extend",
+      "zh": "邻域可预先缩小以同时控制正定性和非刚性。邻域内每个时间组均有解。",
+      "en": "The neighbourhood may first be shrunk for positivity and nonrigidity. A solution exists for every nearby tuple.",
+      "tex": "\\exists \\varepsilon>0,\\ \\forall\\tau\\in B_\\varepsilon(\\tau^*),\\ \\exists y,\\ (\\tau,y)\\in N,\\quad F(\\tau,y)=0.",
+      "typst": "#numbered(\"335\", [$ exists epsilon > 0 \\, med forall tau in B_epsilon \\( tau^(*) \\) \\, med exists y \\, med \\( tau \\, y \\) in N \\, quad F \\( tau \\, y \\) = 0 . $]) <eq-335>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.vary",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L43",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.local_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L149",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A181",
+      "section": "35.8",
+      "page": 174,
+      "target": "sec-35-8",
+      "status": "extend",
+      "zh": "检查直线测试、有限维相等、严格微分给出的局部满射和逐分量残差。没有对解参数的全局选择作假设。",
+      "en": "Check the line test, equal finite dimensions, local surjectivity by strict differentiation and each residual. No global choice of solution parameters is assumed.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Parameters",
+          "kind": "abbrev",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L81",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.observation",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L83",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.constraints",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L85",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.centre",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L88",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.line_test",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L21",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.vary",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L43",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.observe_analytic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L90",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.residual_analytic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L95",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.zero_error",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L103",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.direction",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L106",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.nonsingular",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingInverse.lean#L124",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "336",
+      "section": "35.9",
+      "page": 175,
+      "target": "eq-336",
+      "status": "extend",
+      "zh": "紧性作用于时间变量。邻域可以随紧集缩小，故没有推出所有扰动在全轴正定。",
+      "en": "Compactness is in the time variable. Neighbourhoods can shrink with the compact set, giving no global positivity for perturbations.",
+      "tex": "\\exists r>0,\\ \\forall w\\in B_r(w_0),\\ \\forall s\\in K,\\quad A_w(s)\\succ0,\\quad \\operatorname{Tr} A_w(s)=1.",
+      "typst": "#numbered(\"336\", [$ exists r > 0 \\, med forall w in B_r \\( w_0 \\) \\, med forall s in K \\, quad A_w \\( s \\) succ 0 \\, quad \"Tr\" A_w \\( s \\) = 1 . $]) <eq-336>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.usable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L127",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.full_rank",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.all_phases",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L36",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.in_slice",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/EntropyChart.lean#L143",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "337",
+      "section": "35.9",
+      "page": 175,
+      "target": "eq-337",
+      "status": "extend",
+      "zh": "两个比较时刻可独立于紧集选取。若解刚性，则其读数在全轴相同，矛盾。",
+      "en": "The two test times can be chosen independently of the compact set. A rigid solution would have identical readings on the whole line.",
+      "tex": "\\exists r'>0,\\ \\forall w\\in B_{r'}(w_0),\\quad \\neg\\operatorname{Rigid}(A_w).",
+      "typst": "#numbered(\"337\", [$ exists r' > 0 \\, med forall w in B_(r') \\( w_0 \\) \\, quad not \"Rigid\" \\( A_w \\) . $]) <eq-337>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.cross_reading",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L102",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.another_reading",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L116",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.open_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingDirections.lean#L126",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A182",
+      "section": "35.9",
+      "page": 175,
+      "target": "sec-35-9",
+      "status": "extend",
+      "zh": "从邻域内的合法性与非零行列式得到正定性，再用紧性作一致化。明确紧集与坏时间组邻域的量词顺序。",
+      "en": "Use validity and a nonzero determinant near the centre to obtain positivity, then compactness for uniformity. Track the quantifier order for compact sets and neighbourhoods of bad tuples.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.Safe",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L19",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.CircleSafe",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L33",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Usable",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L123",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.Failure",
+          "kind": "def",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L145",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.full_rank",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L22",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.all_phases",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L36",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.full_frame",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L56",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.full_system",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L94",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.usable",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L127",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.local_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L149",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.bad_open",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingWindow.lean#L165",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "338",
+      "section": "35.10",
+      "page": 176,
+      "target": "eq-338",
+      "status": "extend",
+      "zh": "先固定时间变换，再把上节的紧集取为整个给定闭区间的像。",
+      "en": "Fix the clock first, then take the compact set in the previous argument to be the image of the entire prescribed interval.",
+      "tex": "\\phi(t)=\\rho(t-s),\\quad v_i=s+\\tau_i^*/\\rho\\in(a,b)\\quad(\\forall i),\\qquad K=\\phi([a,b]).",
+      "typst": "#numbered(\"338\", [$ phi.alt \\( t \\) = rho \\( t - s \\) \\, quad v_i = s + tau_i^(*) \\/ rho in \\( a \\, b \\) quad \\( forall i \\) \\, #h(1.4em) K = phi.alt \\( \\[ a \\, b \\] \\) . $]) <eq-338>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.fit_times",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L34",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.fit_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L48",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "339",
+      "section": "35.10",
+      "page": 176,
+      "target": "eq-339",
+      "status": "extend",
+      "zh": "仿射函数满射，故复合不会把非刚性解变成刚性解。生成元只乘一个预先固定的正标量。",
+      "en": "The affine function is onto, so composition preserves nonrigidity. The generator is scaled by one previously fixed positive number.",
+      "tex": "B=A\\circ\\phi,\\qquad \\dot B=(\\rho L)B,\\qquad B(t_i)=A(\\phi(t_i)).",
+      "typst": "#numbered(\"339\", [$ B = A compose phi.alt \\, #h(1.4em) dot(B) = \\( rho L \\) B \\, #h(1.4em) B \\( t_i \\) = A \\( phi.alt \\( t_i \\) \\) . $]) <eq-339>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.retime",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.fit_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L48",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.FiniteTests.surjective_clock",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/TestPrefix.lean#L26",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A183",
+      "section": "35.10",
+      "page": 176,
+      "target": "sec-35-10",
+      "status": "extend",
+      "zh": "核对有限个时刻的同时压缩、微分的比例因子、非刚性和正定区间的拉回。",
+      "en": "Check simultaneous compression of finitely many times, the derivative factor, nonrigidity and the pullback of the interval of positivity.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.retime",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.fit_times",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L34",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.fit_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SamplingClock.lean#L48",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "340",
+      "section": "35.11",
+      "page": 177,
+      "target": "eq-340",
+      "status": "extend",
+      "zh": "开盒的正测度给出勒贝格外测度的下界，无需先证明坏集合可测。",
+      "en": "The positive volume of the box bounds Lebesgue outer measure from below. No prior measurability assertion on the bad set is needed.",
+      "tex": "\\varnothing\\ne\\prod_{j=1}^{m}U_j\\subseteq\\mathcal B_L^m,\\qquad |\\mathcal B_L^m|>0.",
+      "typst": "#numbered(\"340\", [$ ∅ eq.not product_(j = 1)^m U_j subset.eq cal(B)_L^m \\, #h(1.4em) \\| cal(B)_L^m \\| > 0 . $]) <eq-340>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.failure_box",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.bad",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L83",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_volume",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L125",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "341",
+      "section": "35.11",
+      "page": 177,
+      "target": "eq-341",
+      "status": "extend",
+      "zh": "这里开集可事先任意指定，只需每个非空。生成元给定后才选择时刻。",
+      "en": "The nonempty open sets are arbitrary and can be prescribed in advance. Times are selected after the generator is given.",
+      "tex": "|\\mathcal B_L^m|=0,\\qquad (\\prod_{j=1}^m U_j)\\setminus\\mathcal B_L^m\\ne\\varnothing.",
+      "typst": "#numbered(\"341\", [$ \\| cal(B)_L^m \\| = 0 \\, #h(1.4em) \\( product_(j = 1)^m U_j \\) \\\\ cal(B)_L^m eq.not ∅ . $]) <eq-341>",
+      "sources": [
+        {
+          "name": "Unified.Incidence.fixed_generic",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/KnownBound.lean#L49",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Incidence.prescribed",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/ScheduleBounds.lean#L23",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L59",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A184",
+      "section": "35.11",
+      "page": 177,
+      "target": "sec-35-11",
+      "status": "extend",
+      "zh": "核对开盒向低维投影、正测度反例、区间限制、样本处延拓相等和两个方向的量词。",
+      "en": "Verify projection of a box, positive measure, restriction to the window, agreement of the extension at samples and quantifiers in both directions.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.WindowAdequate",
+          "kind": "def",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L98",
+          "namedTheorem": false
+        },
+        {
+          "name": "Unified.SharpSamples.failure_box",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.critical_windows",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L45",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L59",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.bad",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L83",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.Failure.window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L87",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L105",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_volume",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/CriticalWindows.lean#L125",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "342",
+      "section": "35.12",
+      "page": 178,
+      "target": "eq-342",
+      "status": "extend",
+      "zh": "所有单点时间组都失败。定理 56 在一维给出两个样本的充分性。",
+      "en": "Every one-time tuple fails. Theorem 56 supplies sufficiency of two samples in dimension one.",
+      "tex": "L=\\operatorname{Id},\\qquad A(t)=e^{t-s}\\Omega,\\qquad \\dot A=A.",
+      "typst": "#numbered(\"342\", [$ L = \"Id\" \\, #h(1.4em) A \\( t \\) = e^(t - s) Omega \\, #h(1.4em) dot(A) = A . $]) <eq-342>",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.scalar_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.volume_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L63",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A185",
+      "section": "35.12",
+      "page": 178,
+      "target": "sec-35-12",
+      "status": "extend",
+      "zh": "核对一维仅样本合法时的尺度反例，以及全窗口合法时由迹一和唯一态得到的单样本结论。",
+      "en": "Check the scalar counterexample with sample validity and the single-sample result from trace one and uniqueness of the state on a valid interval.",
+      "sources": [
+        {
+          "name": "Unified.SharpSamples.scalar_failure",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L20",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.sharp_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L47",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.volume_all",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L63",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.one_state",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L78",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.SharpSamples.one_window",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/SharpSampling.lean#L89",
+          "namedTheorem": true
+        }
+      ]
+    },
+    {
+      "id": "A186",
+      "section": "35.12",
+      "page": 178,
+      "target": "sec-35-12",
+      "status": "extend",
+      "zh": "核对定理 68 至 70 的公开陈述和最小值。核对全轴坏集、正定窗口、一般允许集、半正定特例与一维结论的不同前提。",
+      "en": "Check the public statements of Theorems 68–70 and the minimum. Distinguish the global bad set, positive definite window, general allowed set, semidefinite case and scalar conclusion.",
+      "sources": [
+        {
+          "name": "Unified.Paper.T68",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L17",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T69",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L31",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T69_minimum",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L36",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L40",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L44",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_extension",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L51",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_states",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L77",
+          "namedTheorem": true
+        },
+        {
+          "name": "Unified.Paper.T70_state_one",
+          "kind": "theorem",
+          "source": "verification/formal/Unified/PaperCritical.lean#L88",
           "namedTheorem": true
         }
       ]

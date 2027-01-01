@@ -1,6 +1,6 @@
-/** Rebuild the eight vector figures using Node.js 20+ without packages.
+/** Rebuild the nine vector figures using Node.js 20+ without packages.
  *  Run with --check to compare the generated SVGs with the published ones.
- *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figures 6–8 are numerical. */
+ *  Figure 5 depicts the path argument. Plot markers for Figure 4 and the curves of Figures 6–9 are numerical. */
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import assert from "node:assert/strict";
 const dir = new URL("../figures/",import.meta.url);
@@ -365,4 +365,41 @@ emitPair("samples","Agreement of matrices and velocities at multiples of pi desp
   for(const s of [.5,1.5])parts.push(dot(X(s),Y(read(s)),c,8));
   return parts.join("\n");
 });
-console.log("PASS  eight figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples, 385 interval samples, 513 clock samples");
+// §35.13. Use the same scale on both plane axes. Independent perturbations
+// of the sample times are proved in Lean. This plot shows the base orbit.
+const qubitSamples=[0,.5,1,2];
+function qubit(s) {
+  const t=Math.PI*s, x=4*Math.cos(t), y=3+2*Math.sin(t);
+  const r2=x*x+y*y, a=.5+Math.sqrt(r2)/20;
+  near(r2,25+12*Math.sin(t)-12*Math.sin(t)**2);
+  assert(a>0.5 && a<1 && r2<=28+1e-12);
+  return {x,y,r2,a,e:1-entropy([a,1-a])};
+}
+for(const s of qubitSamples) near(qubit(s).a,.75);
+near(qubit(1.5).a,.55);
+near(qubit(1/6).r2,28);
+const qc=1-entropy([.75,.25]);
+assert(qubit(1/6).e>qc && qubit(1.5).e<qc);
+emitPair("ellipse","Four observations on the entropy level of a two-level orbit. The first and last sample coincide on the plane.",i=>{
+  if(i===0){
+    const X=x=>299+30*x,Y=y=>219-30*y;
+    let a=[label("A    (x, y)",96,39,navy,28,"start",700),label("r = 5",544,39,amber,23,"end")];
+    // Keep the upper semicircle in view together with the entire ellipse.
+    for(const x of [-5,0,5]) a.push(line(X(x),Y(-2),X(x),Y(5.4),x===0?muted:grid,x===0?2:1.5),label(x,X(x),Y(-2)-0+33));
+    for(const y of [0,3,5]) a.push(line(X(-5.4),Y(y),X(5.4),Y(y),y===0?muted:grid,y===0?2:1.5),label(y,X(-5.4)-14,Y(y)+8,muted,23,"end"));
+    a.push('<path d="M '+X(-5)+' '+Y(0)+' A 150 150 0 0 1 '+X(5)+' '+Y(0)+'" fill="none" stroke="'+amber+'" stroke-width="4" stroke-dasharray="10 6"/>');
+    a.push('<ellipse cx="'+X(0)+'" cy="'+Y(3)+'" rx="120" ry="60" fill="none" stroke="'+teal+'" stroke-width="5.1"/>');
+    for (let s of qubitSamples.slice(0,3)) {const w=qubit(s);a.push(dot(X(w.x),Y(w.y),navy,9.5));}
+    a.push(label("0, 2π",X(4)+50,Y(3)-19,navy,22,"start"),label("π",X(-4)-53,Y(3)-20,navy,22,"end"),label("π/2",X(0)+10,Y(5)+35,navy,22,"start"));
+    a.push(label("x",X(5.4)+18,Y(0)+8,muted,21,"start"),label("y",X(0)-18,Y(5.35)-6,muted,21,"end"));
+    a.push(label("0 ≤ t ≤ 2π",X(0),377,muted,23));
+    return a.join("\n");
+  }
+  const {X,Y,parts}=axes(640,"B    E  (bits)","t / π",2,0,.23,[[0,"0"],[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"]],[[0,"0"],[.1,"0.1"],[.2,"0.2"]]);
+  parts.push(line(X(0),Y(qc),X(2),Y(qc),amber,4,'stroke-dasharray="10 6"'));
+  parts.push(curvePath(pairTimes,X,Y,s=>qubit(s).e,teal));
+  for(const s of qubitSamples) parts.push(dot(X(s),Y(qc),navy,9.5));
+  parts.push(dot(X(1.5),Y(qubit(1.5).e),teal,8));
+  return parts.join("\n");
+});
+console.log("PASS  nine figures, spectral weights, doublet, exact integers, cubic example, endpoints, mixtures, chi-square, prior and scale integrals, 513 orbit samples, 385 interval samples, 513 clock samples, 513 qubit phases and four exact sample radii");

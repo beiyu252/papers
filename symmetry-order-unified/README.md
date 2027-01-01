@@ -5,15 +5,15 @@
 **A Unified Definition and Conservation Law for Symmetry–Order Information**  
 Binary prediction, relative entropy and finite-time entropy rigidity
 
-预印本 1.4 · 2027 年 1 月 1 日 · 未经同行评议  
-Preprint 1.4 · 1 January 2027 · Not peer reviewed
+预印本 1.5 · 2027 年 1 月 1 日 · 未经同行评议  
+Preprint 1.5 · 1 January 2027 · Not peer reviewed
 
-| 版本 / Edition | PDF · 168 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
+| 版本 / Edition | PDF · 182 页 / pages | 在线阅读 / Read online | 排版源文件 / Source |
 |---|---|---|---|
 | 中文 | [中文 PDF](paper.pdf) | [中文全文](paper.md) | [中文 Typst](paper.typ) |
 | English | [English PDF](paper.en.pdf) | [Full text](paper.en.md) | [English Typst](paper.en.typ) |
 
-[Lean 4 工程 / Project](verification/formal/) · [按节查证明 / Proof index](verification/PROOFS.md) · [复验 / Verification](verification/) · [内核重放 / Kernel replay](verification/REPLAY.txt) · [60 组依赖 / Proof dependencies](verification/ROUTES.md)
+[Lean 4 工程 / Project](verification/formal/) · [按节查证明 / Proof index](verification/PROOFS.md) · [复验 / Verification](verification/) · [内核重放 / Kernel replay](verification/REPLAY.txt) · [70 组依赖 / Proof dependencies](verification/ROUTES.md)
 
 ## 有限时间已经足够 · A finite interval suffices
 
@@ -40,7 +40,7 @@ $B$ 的谱连同零值和重数在全轴恒定。对任何正长度的开区间�
 | 允许隐藏变量 / Hidden variables | 局部平移张成有限维空间就够。Locally finite translation rank suffices. | [T47–48](paper.md#sec-25) · [EN](paper.en.md#sec-25) |
 | 只检验谱 / Spectral data alone | 有内部聚点读数时可用前 $d$ 个幂迹和代数芽判据。At an interior cluster point use the first $d$ trace powers and the algebraic germ criterion. | [T49–50](paper.md#sec-26) · [EN](paper.en.md#sec-26) |
 | 有界采样且维数不限 / Bounded times, all dimensions | 普遍判定当且仅当采样集无限。Universal determination is equivalent to infinitude. | [T51–52](paper.md#sec-27) · [EN](paper.en.md#sec-27) |
-| 已知生成元，$d\ge2$ / Known generator | 最少充分样本数介于 $d(d-1)+1$ 与 $d^2+1$。The exact minimum in this range is open. | [T56–59](paper.md#sec-30-4) · [EN](paper.en.md#sec-30-4) |
+| 已知生成元，$d\ge2$ / Given generator | 按指定非空开集选点的最小统一保证是 $d^2+1$。The sharp count for selection in prescribed open sets is $d^2+1$. | [T68–70](paper.md#sec-35) · [EN](paper.en.md#sec-35) |
 | 未知生成元 / Unknown generator | $m>\max(4d^2,d^4+1-d^2)$ 时几乎每组时刻同时有效。Almost every such tuple works for all generators. | [T55](paper.md#sec-30) · [EN](paper.en.md#sec-30) |
 | 矩阵与熵均有误差 / Matrix and entropy errors | 有界时间、维数不限时，两种误差须在同一批样本上达到任意高阶。For bounded times in all dimensions the joint high-order test is exact. | [T61–67](paper.md#sec-32) · [EN](paper.en.md#sec-32) |
 
@@ -50,11 +50,42 @@ For example $S=\{a+(b-a)/(n+2):n\ge0\}$ approaches $a$ from the right. A common 
 
 [单侧采样的完整 Lean 例子 / Standalone Lean example](verification/OneSidedCheck.lean#L27) · [运行方法 / How to run](verification/README.md#one-sided)
 
+## 给定生成元的精确采样数 · Sharp counts for a given generator
+
+[定理 68–70](paper.md#sec-35) · [Theorems 68–70](paper.en.md#sec-35) · [Lean](verification/formal/Unified/PaperCritical.lean) · [二维与三维实例 / Lean examples](verification/CriticalCheck.lean#L77) · [运行说明 / Run](verification/README.md#critical-check) · [依赖 / Dependencies](verification/ROUTES.md#route-61) · [审校 / Review](REVIEW.en.md#audit-t70)
+
+**先给定生成元，再选择时刻。** 固定维数 $d\ge 2$ 和区间 $a<b$。给定实线性生成元 $L$ 和 $m$ 个非空开集 $U_j\subseteq(a,b)$，要从每个集合各选一个时刻。所选时刻必须对所有初值和共同读数同时有效。只要样本处均为密度矩阵且熵相同，就要推出唯一全轴延拓合法且等谱。对每个 $L$ 和每组开集都能做到，当且仅当
+
+$$
+m\ge d^2+1.
+$$
+
+**The generator is given before the times are selected.** Fix $d\ge2$ and $a<b$. For a real-linear generator $L$ and prescribed nonempty open sets $U_j\subseteq(a,b)$, choose one time in each set. One tuple must work for every initial value and common reading. Agreement at valid samples must imply a unique global isospectral extension by states. The displayed count is necessary and sufficient for this guarantee over all $L$ and open sets.
+
+- **上界。** 每个给定生成元的坏时间组为零测集。即使只知道样本处合法，几乎每组时间都有效。  
+  **Upper bound.** For each given generator, almost every tuple works with validity only at the samples.
+- **下界。** 若 $m\le d^2$，存在一个生成元和一个失效开盒。每组时刻都对应某条在整个闭区间正定、读数非常数的解，初态可随时刻组而变。  
+  **Lower bound.** Up to $d^2$ times, one generator defeats an open box of tuples. For each tuple some path is positive definite throughout the window and has nonconstant entropy. Its initial value may depend on the tuple.
+
+| 维数 / Dimension | 给定生成元后选点 / Given generator | 同一组时刻用于所有未知生成元 / One tuple for all unknown generators |
+|---|---|---|
+| $d=2$ | 5，精确 / sharp | 17，充分 / sufficient |
+| $d=3$ | 10，精确 / sharp | 74，充分 / sufficient |
+
+固定某个特殊生成元时所需次数可更少。不能将“几乎每组”改为“任意一组”。一维若整个窗口合法，一次读数足够。若只知道样本合法，一维的最小统一保证为两次。
+
+A particular generator may need fewer samples. Exceptional schedules still exist. In one dimension, a valid window needs only one reading. With validity only at samples the sharp guarantee in one dimension is two.
+
+![Three points on an equal-entropy circle yield four hits of a nonconstant entropy deficit](figures/ellipse.svg)
+
+[图 9 的计算](paper.md#sec-35-13) · [Figure 9](paper.en.md#sec-35-13) · [扰动算例 / Shifted times](verification/critical.py) · [复算 / Recheck](verification/README.md#shifted) · [正定反例 / Full-rank obstruction](verification/formal/Unified/PaperCritical.lean#L17) · [最小数 / Minimum](verification/formal/Unified/PaperCritical.lean#L36) · [一般窗口 / General window](verification/formal/Unified/PaperCritical.lean#L51) · [含零本征值 / Semidefinite states](verification/formal/Unified/PaperCritical.lean#L77)
+
+
 ## 全轴定理与原文的关系 · The global theorem and its source
 
 [按公式展开证明路径 / Follow the Lean references](verification/PROOFS.md#orbit-paths) · [ProofPaths.lean](verification/ProofPaths.lean)  
 [原稿第 17 节逐步对照](REVIEW.md#orbit-audit) · [Source §17 comparison](REVIEW.en.md#orbit-audit)  
-[第 11.10 节](paper.md#sec-11-10) · [中文推导](paper.md#sec-14) · [English proof](paper.en.md#sec-14) · [中文审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.3 版 / Previous edition](https://github.com/beiyu252/papers/tree/94388e38f33c78ed5c4f2a4757a8ec1a11d5ce4a/symmetry-order-unified)
+[第 11.10 节](paper.md#sec-11-10) · [中文推导](paper.md#sec-14) · [English proof](paper.en.md#sec-14) · [中文审校](REVIEW.md) · [English review](REVIEW.en.md) · [1.4 版 / Previous edition](https://github.com/beiyu252/papers/tree/af15a56b1f80c5eeb1985c5ebda45a27e1569582/symmetry-order-unified)
 
 **定理 28。** 设有限维密度矩阵 $A(s)$ 在每个实时间都满足同一实线性方程 $\dot A=L(A)$。记 $E$ 为熵亏损，$G$ 为等先验预测增益，$P_\lambda$ 为整个本征子空间的正交投影。则
 
@@ -176,10 +207,11 @@ Figure 2 · For arbitrary pairs of three-dimensional states, equal integrals nee
 | 采样下界与无界时间 / Lower bounds and unbounded times | 57–60 · 149–153 | [PaperBounds](verification/formal/Unified/PaperBounds.lean) |
 | 任意高阶逼近与误差传递 / Contact and transfer of errors | 61–64 · 154–162 | [PaperTolerance](verification/formal/Unified/PaperTolerance.lean) |
 | 联合误差与多项式检验 / Joint errors and polynomial tests | 65–67 · 163–165 | [PaperNearby](verification/formal/Unified/PaperNearby.lean) |
+| 正定反例与精确采样数 / Full-rank obstruction and sharp count | 68–70 · 166–179 | [PaperCritical](verification/formal/Unified/PaperCritical.lean) |
 
-[审校清单](verification/review.json)含 573 项，覆盖 7 项定义、67 条定理、308 个编号公式、17 个未编号公式及 174 个附加论证。Lean 4.24.0 重放 392 个模块的 4,449 个不同声明，另核验 1,632 个定理名。两版页码和公式编号一致。见[第 35 节](paper.md#sec-35)和[第 36 节](paper.md#sec-36)。
+[审校清单](verification/review.json)含 622 项，覆盖 7 项定义、70 条定理、342 个编号公式、17 个未编号公式及 186 个附加论证。Lean 4.24.0 重放 404 个模块的 4,663 个不同声明，另核验 1,719 个定理名。两版页码和公式编号一致。见[第 36 节](paper.md#sec-36)和[第 37 节](paper.md#sec-37)。
 
-The 573 entries in the [review map](verification/review.json) cover 7 definitions, 67 theorems, 308 numbered and 17 unnumbered displays, and 174 additional steps. Lean 4.24.0 replays 4,449 distinct declarations in 392 modules and checks 1,632 theorem names. Both versions share pagination and equation numbers. See [§35](paper.en.md#sec-35) and [§36](paper.en.md#sec-36).
+The 622 entries in the [review map](verification/review.json) cover 7 definitions, 70 theorems, 342 numbered and 17 unnumbered displays, and 186 additional steps. Lean 4.24.0 replays 4,663 distinct declarations in 404 modules and checks 1,719 theorem names. Both versions share pagination and equation numbers. See [§36](paper.en.md#sec-36) and [§37](paper.en.md#sec-37).
 
 第 32–34 节给出确定性误差条件，未对实际有限噪声数据指定统计模型。自然语言与形式命题的对应由内部审校记录说明，尚未经独立同行评议。
 

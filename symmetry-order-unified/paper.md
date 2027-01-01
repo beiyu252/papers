@@ -2,7 +2,7 @@
 
 **二元预测、相对熵与有限时间内的熵刚性**
 
-预印本 1.4 · 2027 年 1 月 1 日 · 未经同行评议
+预印本 1.5 · 2027 年 1 月 1 日 · 未经同行评议
 
 [PDF](paper.pdf) · [English](paper.en.md) · [Typst](paper.typ) · [形式化与复验](verification/) · [证明索引](verification/PROOFS.md) · [逐式审校](REVIEW.md)
 
@@ -22,7 +22,7 @@ $$
 
 任意历史族上，两种守恒普遍等价恰在 $d\le2$ 成立。我们给出固定族和端点约束下的判据，并用有限比较或极限比较替代混合封闭与最大混合态可达。
 
-对固定实线性方程，任意正长度区间内的合法性与等熵足以推出唯一全轴延拓合法且等谱，因而 $G$ 守恒。反向在三维失败。只在有实聚点的样本上观测到共同合法读数也足够。证明处理了零特征值和单侧聚点。我们还给出有限采样的维数界、允许误差的充要条件及 Lean 4 证明。
+固定实线性方程下，正长度区间内的合法性和等熵推出唯一全轴延拓合法、等谱，因而 $G$ 守恒。反向在三维失败。有实聚点的样本上共同合法的读数已足够，允许零特征值与单侧聚点。给定生成元后在任意指定开集内选时刻，最小统一保证是 $d^2+1$ 次。我们还给出误差判据和 Lean 4 证明。
 
 **关键词**　称序守恒、量子相对熵、二元预测、熵刚性、解析延拓、Lean 4
 
@@ -193,7 +193,7 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 - [31  固定生成元也无法克服的下界](#sec-31)
   - [31.1  留下一个非零的实信号](#sec-31-1)
   - [31.2  构造共同的生成元](#sec-31-2)
-  - [31.3  已知生成元时还差多少](#sec-31-3)
+  - [31.3  已知生成元时的初步界](#sec-31-3)
   - [31.4  没有有限聚点也能决定刚性](#sec-31-4)
 - [32  读数有误差时的精确判据](#sec-32)
   - [32.1  逼近对数也会产生矛盾](#sec-32-1)
@@ -207,8 +207,22 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 - [34  两种误差必须在同一批样本上受控](#sec-34)
   - [34.1  等价的实多项式判据](#sec-34-1)
   - [34.2  解析误差与处处为正的误差](#sec-34-2)
-- [35  形式化范围与复验](#sec-35)
-- [36  讨论与结论](#sec-36)
+- [35  已知生成元时的精确采样数](#sec-35)
+  - [35.1  两种选点要求给出同一阈值](#sec-35-1)
+  - [35.2  在最大混合态附近对熵求导](#sec-35-2)
+  - [35.3  二维平面与正则半径](#sec-35-3)
+  - [35.4  同一水平上的三个相位](#sec-35-4)
+  - [35.5  让其余初值方向也影响读数](#sec-35-5)
+  - [35.6  用同一个生成元实现整个族](#sec-35-6)
+  - [35.7  从整圈返回分离附加方向](#sec-35-7)
+  - [35.8  临界方程组的可逆性](#sec-35-8)
+  - [35.9  在整个紧区间上保持正定](#sec-35-9)
+  - [35.10  把所有时刻放进给定区间](#sec-35-10)
+  - [35.11  最小性与几乎处处的判据](#sec-35-11)
+  - [35.12  一维边界与采样次序](#sec-35-12)
+  - [35.13  二能级例子中的四次命中](#sec-35-13)
+- [36  形式化范围与复验](#sec-36)
+- [37  讨论与结论](#sec-37)
 - [参考文献](#sec-refs)
 
 #### 有限时间是否足够
@@ -217,9 +231,9 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 
 #### 采样问题先固定量词
 
-维数不限时从定理 51 读起。固定维数后，定理 53 允许整谱或漂移检验。只读熵时用定理 55–59。若测量存在误差，可直读定理 65 及式（305）的多项式检验。
+维数不限时见定理 51。固定维数后，整谱或漂移见定理 53。只读熵时，未知生成元见定理 55，已知生成元的精确阈值见定理 69、70。误差判据见定理 65 和式（305）。
 
-页底链接直达 Lean 源码。逐式审校表涵盖 D1–D7、T1–T67 和全部显示公式。
+页脚链接至 Lean。审校表覆盖 D1–D7、T1–T70 和全部显示公式。
 
 <a id="sec-1"></a>
 
@@ -237,7 +251,7 @@ $\ln$ 是自然对数。冯·诺依曼熵与相对熵 $D_2$ 以比特计，角�
 
 第 2–4 节从同一个实验导出两种定义。第 5–10 节研究迫使等谱的测量与制备条件。第 11–13 节区分互推命题的量词，给出精确判据、最少读数和连续历史的维数门槛。
 
-第 11.10 节提出单轨道问题。第 14–20 节严格证明 [\[2\]](#ref-2) 第 17 节的全轴结论与解析延拓。第 21–26 节去掉全轴合法性前提。第 27–34 节研究有限采样、反例和误差。
+第 11.10 节转向单条轨道。第 14–20 节证明文献 [\[2\]](#ref-2) 第 17 节的全轴结论与延拓论证。第 21–26 节去掉全轴合法性。第 27–35 节研究采样、反例、误差及精确阈值。
 
 **[Lean 4](verification/PROOFS.md#sec-1)**　[`first_paper`](verification/formal/Unified/Bridge.lean#L58) · [`prediction_case`](verification/formal/Unified/Information.lean#L42) · [`compact_relative`](verification/formal/Unified/RelativeEntropy.lean#L122) · [`conservation_from_overlap`](verification/formal/Unified/MinimumOverlap.lean#L84) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T35`](verification/formal/Unified/PaperSamples.lean#L21)
 
@@ -4619,7 +4633,7 @@ $$
 
 <a id="sec-31-3"></a>
 
-### 31.3  已知生成元时还差多少
+### 31.3  已知生成元时的初步界
 
 称正整数 $m$ 充分，若对每个已知生成元和任意 $m$ 个指定的非空开集，总能从每个集合选一个时刻，使所有这些时刻的同一合法读数强制该生成元的解刚性。记满足要求的最小整数为 $m_d$。
 
@@ -4633,13 +4647,13 @@ $$
 d(d-1)+1\le m_d\le d^2+1. \tag{286}
 $$
 
-下界由定理 57 直接给出。定理 56 的有效时间组稠密，给出上界。自然数的良序性保证最小值存在。这些论证没有确定该区间内的确切位置。
+定理 57 直接给出下界。由定理 56，有效时间组稠密，故得到上界。自然数良序性给出最小值。第 35 节将以开集上的反例证明最小值恰为上端点。
 
 #### 三维示例
 
-已知生成元时，六个时刻可能无一方案有效，十个时刻总能选好。若同一组时刻要适用于尚未给定的全部生成元，定理 55 给出七十四个时刻的充分保证。两个问题的量词顺序不同。
+某个生成元可使所有六次采样方案失效。定理 68 进一步表明，九次采样时也可有一整个开盒失效。十次则总能按要求选好。若须在知道生成元前统一选点，定理 55 给出 74 次的充分上界。
 
-**[Lean 4](verification/PROOFS.md#sec-31-3)**　[`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`adequate`](verification/formal/Unified/ScheduleBounds.lean#L44) · [`Incidence.necessary`](verification/formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](verification/formal/Unified/ScheduleBounds.lean#L57) · [`fixed_generic`](verification/formal/Unified/KnownBound.lean#L49) · [`lower`](verification/formal/Unified/SamplingLowerBound.lean#L57)
+**[Lean 4](verification/PROOFS.md#sec-31-3)**　[`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`adequate`](verification/formal/Unified/ScheduleBounds.lean#L44) · [`Incidence.necessary`](verification/formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](verification/formal/Unified/ScheduleBounds.lean#L57) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31)
 
 <a id="sec-31-4"></a>
 
@@ -4979,31 +4993,481 @@ $$
 
 <a id="sec-35"></a>
 
-## 35  形式化范围与复验
+## 35  已知生成元时的精确采样数
+
+回到第 31.3 节。先固定维数 $d$ 和实线性生成元 $L$。在选定采样时刻后，初态与共同读数 $c$ 仍可任意变化。一个有效的时间组必须对这些选择同时成立。
+
+#### 哪些采样方案会失效
+
+对 $m$ 个带标号的时刻，记下列集合为 $\mathcal B_L^m$。它包含能被某条非刚性全轴解以同一合法读数命中的全部时间组。这里全轴解只须处处满足方程。
+
+<a id="eq-309"></a>
+
+$$
+\mathcal B_L^m=\{\tau\in\mathbb R^m:\exists A,c,\ \dot A=LA,\ \neg\operatorname{Rigid}(A),\ \forall j\,R(A(\tau_j),c)\}. \tag{309}
+$$
+
+<a id="thm-68"></a>
+
+> **定理 68　开集上的反例。** 设 $d\ge2$，$a<b$。存在同一个 $L$，对每个 $1\le m\le d^2$，均有非空开集 $U_j\subseteq(a,b)$，使每个 $\tau\in\prod_j U_j$ 都有式（203）的解及读数满足
+
+<a id="eq-310"></a>
+
+$$
+A(s)\in\mathcal D_d,\quad A(s)\succ0\quad(a\le s\le b),\qquad R(A(\tau_j),c)\quad(\forall j). \tag{310}
+$$
+
+<a id="eq-311"></a>
+
+$$
+\#\{s\in[a,b]:R(A(s),r)\}<\infty\qquad(r\in\mathbb R). \tag{311}
+$$
+
+因此单靠排除降秩和轨道越界也不能消除这些反例。下面先列结论，再构造开集。
+
+**[Lean 4](verification/PROOFS.md#sec-35)**　[`Paper.T68`](verification/formal/Unified/PaperCritical.lean#L17) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40) · [`critical_windows`](verification/formal/Unified/CriticalWindows.lean#L45) · [`window`](verification/formal/Unified/CriticalWindows.lean#L87)
+
+<a id="sec-35-1"></a>
+
+### 35.1  两种选点要求给出同一阈值
+
+<a id="thm-69"></a>
+
+> **定理 69　精确阈值。** 设 $d\ge1$。以 $\mathcal A_d(m)$ 表示第 31.3 节中“$m$ 充分”的命题。以下三条等价，零测性对每个 $L$ 分别要求。
+
+<a id="eq-312"></a>
+
+$$
+\mathcal A_d(m)\ \Longleftrightarrow\ (\forall L,\ |\mathcal B_L^m|=0)\ \Longleftrightarrow\ m>d^2. \tag{312}
+$$
+
+<a id="eq-313"></a>
+
+$$
+m_d=d^2+1. \tag{313}
+$$
+
+#### 事先知道整个窗口合法
+
+<a id="thm-70"></a>
+
+> **定理 70　正定窗口。** 设 $d\ge2$，$a<b$。只考虑在 $[a,b]$ 上连续、正定、迹一且内部满足式（203）的厄米曲线。下述保证成立当且仅当 $m>d^2$。对每个 $L$ 和每组非空开集 $U_j\subseteq(a,b)$，存在一组 $\tau_j\in U_j$，使任意这样的解若在所选时刻具有同一读数，就在全区间保持该读数。
+
+量词顺序为 $\forall L\;\forall(U_j)\;\exists\tau\;\forall A\;\forall c$。因此时刻可依赖 $L$，但必须对所有初值和所有共同读数同时有效。
+
+由定理 39，读数恒定即得等谱。即使把正定放宽到半正定，并要求唯一全轴等谱延拓，阈值仍不变，详见第 35.11 节。一维合法区间上的矩阵恒为 $1$。
+
+三维的精确数为 10。定理 55 中要为未知的 $L$ 预选一组时刻，74 是那一问题的充分上界。
+
+**[Lean 4](verification/PROOFS.md#sec-35-1)**　[`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31) · [`Paper.T69_minimum`](verification/formal/Unified/PaperCritical.lean#L36) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40) · [`Paper.T70_one`](verification/formal/Unified/PaperCritical.lean#L44)
+
+<a id="sec-35-2"></a>
+
+### 35.2  在最大混合态附近对熵求导
+
+以下证明定理 68。记 $\Omega=I_d/d$，令 $V$ 为无迹厄米矩阵构成的实向量空间，维数为 $d^2-1$。用式（279）中的线性坐标把它与实坐标空间等同。我们需要定义在 $V$ 的开邻域上的解析函数 $H$。
+
+<a id="eq-314"></a>
+
+$$
+H(X)=E(\Omega+X)=\frac{\operatorname{Re}\operatorname{Tr}((\Omega+X)\log(I_d+dX))}{\ln 2}. \tag{314}
+$$
+
+#### 重特征值处的解析性
+
+把全矩阵代数视为实空间。指数在零点的导数是恒等映射，故在单位矩阵附近有实解析逆 $g$。若 $Z$ 厄米，则 $g(Z)^*$ 和 $g(Z)$ 有相同的指数。缩小邻域使二者都在单射区域内，故 $g(Z)$ 厄米。
+
+令 $Y=g(I_d+dX)$，其本征值为 $q_i$。酉对角化 $Y$ 后，$\Omega+X$ 在同一基中对角，故
+
+<a id="eq-315"></a>
+
+$$
+p_i=d^{-1}e^{q_i}>0,\qquad \sum_i p_i=1,\qquad \ln d+\sum_i p_i\ln p_i=\sum_i p_i q_i. \tag{315}
+$$
+
+从而得到式（314）。迹与乘法保持解析性，全程不必对排序后的本征值求导。
+
+**[Lean 4](verification/PROOFS.md#sec-35-2)**　[`SharpSamples.local_log`](verification/formal/Unified/EntropyChart.lean#L21) · [`SharpSamples.normalized`](verification/formal/Unified/EntropyChart.lean#L115) · [`chart`](verification/formal/Unified/EntropyChart.lean#L167) · [`full_rank`](verification/formal/Unified/SamplingWindow.lean#L22)
+
+<a id="sec-35-3"></a>
+
+### 35.3  二维平面与正则半径
+
+选取不同的指标 $a_0,b_0$。以 $e_{ij}$ 表示矩阵单位，在 $V$ 中取
+
+<a id="eq-316"></a>
+
+$$
+U=e_{a_0 b_0}+e_{b_0 a_0},\qquad W=i(e_{a_0 b_0}-e_{b_0 a_0}). \tag{316}
+$$
+
+对角酉矩阵可给该非对角元乘任意单位复数，另一元同时取共轭。设 $h(r)=H(rU)$。只要下式两端均在解析邻域内，就有
+
+<a id="eq-317"></a>
+
+$$
+H(xU+yW)=h(r),\qquad r=(x^2+y^2)^{1/2}>0. \tag{317}
+$$
+
+#### 为何可取非零导数
+
+$h(0)=0$，对充分小的 $s>0$，$h(s)\ne0$，否则由最大混合态的唯一性得到 $sU=0$。中值定理给出任意小的 $r>0$ 使 $h'(r)\ne0$。在该圆上逐点沿直线求导得
+
+<a id="eq-318"></a>
+
+$$
+DH_{xU+yW}(uU+vW)=\frac{xu+yv}{r}\,h'(r). \tag{318}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-35-3)**　[`turn`](verification/formal/Unified/CoherencePlane.lean#L87) · [`phase`](verification/formal/Unified/CoherencePlane.lean#L118) · [`radius`](verification/formal/Unified/RadialFrame.lean#L39) · [`SharpSamples.radial`](verification/formal/Unified/RadialFrame.lean#L73) · [`polar`](verification/formal/Unified/RadialFrame.lean#L79)
+
+<a id="sec-35-4"></a>
+
+### 35.4  同一水平上的三个相位
+
+我们需要一条轨道，既能多次命中同一水平，又能让这些等式对初值的变化作出不同响应。为此在平面中取一条偏心椭圆。设 $\delta=r/5$，令
+
+<a id="eq-319"></a>
+
+$$
+(C,P,Q)=\delta(3W,4U,2W),\quad X_0(t)=C+P\cos t+Q\sin t. \tag{319}
+$$
+
+先使 $r$ 充分小。把式（319）中正弦和余弦换成方形 $[-1,1]^2$ 中的任意一对数，所得矩阵随 $r\to0$ 一致趋于零。因此整个椭圆及其邻域均落在解析且正定的范围内。再选取这样的正则半径，记 $c_0=h(r)$。
+
+<a id="eq-320"></a>
+
+$$
+H(C+P)=H(C+Q)=H(C-P)=c_0,\quad k=\frac{r h'(r)}{25}\ne0. \tag{320}
+$$
+
+#### 三个方向导数
+
+对 $Y=uP+vQ$，记 $g(X)=DH_X(Y)$。按上述次序应用式（318）。
+
+<a id="eq-321"></a>
+
+$$
+(g(C+P),g(C+Q),g(C-P))=k(16u+6v,10v,-16u+6v). \tag{321}
+$$
+
+特别地，$X_0'(0)=Q$，故读数在零时刻以速度 $6k\ne0$ 穿过 $c_0$。稍后将用这个事实排除附近的等熵解。
+
+**[Lean 4](verification/PROOFS.md#sec-35-4)**　[`full_frame`](verification/formal/Unified/SamplingWindow.lean#L56) · [`scaled_hit`](verification/formal/Unified/RadialFrame.lean#L134) · [`cross_reading`](verification/formal/Unified/SamplingDirections.lean#L102)
+
+<a id="sec-35-5"></a>
+
+### 35.5  让其余初值方向也影响读数
+
+设 $n=d^2-3$，故 $2+n=\dim V$。用 $(u,v,z)$ 表示 $\mathbb R^2\times\mathbb R^n$ 的点，$z$ 的下标从 $0$ 到 $n-1$。记首个采样相位的微分为 $\ell=DH_{C+P}$。由式（321），$\ell(P)=16k\ne0$。
+
+#### 先补基，再调整
+
+$P,Q$ 线性无关。取这两个方向张成的平面的一个补空间，并把它与 $\mathbb R^n$ 线性等同，得到线性同构 $B$ 满足
+
+<a id="eq-322"></a>
+
+$$
+B(u,v,0)=uP+vQ. \tag{322}
+$$
+
+若某个补方向在 $\ell$ 下消失，则在椭圆每次返回时该方向的一阶影响都为零。给每个补方向加上适当倍数的 $P$，定义
+
+<a id="eq-323"></a>
+
+$$
+D(u,v,z)=B(u,v,z)+\frac{\sum_j z_j-\ell(B(0,0,z))}{\ell(P)}\,P. \tag{323}
+$$
+
+这是在 $B$ 之前对 $u$ 作一次剪切，减去同一线性项即可逆转。于是 $D$ 可逆，且
+
+<a id="eq-324"></a>
+
+$$
+D(u,v,0)=uP+vQ,\qquad \ell(D(0,0,z))=\sum_{j=0}^{n-1}z_j. \tag{324}
+$$
+
+当 $d=2$ 时恰好增加一个方向。即使在这个最低维的例子中，该方向也要参与采样方程。
+
+**[Lean 4](verification/PROOFS.md#sec-35-5)**　[`pair_inj`](verification/formal/Unified/VisibleModes.lean#L27) · [`complement`](verification/formal/Unified/VisibleModes.lean#L33) · [`tilted`](verification/formal/Unified/VisibleModes.lean#L65)
+
+<a id="sec-35-6"></a>
+
+### 35.6  用同一个生成元实现整个族
+
+令 $R_t$ 是逆时针旋转 $t$ 的二维矩阵。对初值参数 $w=(u,v,z)$，定义
+
+<a id="eq-325"></a>
+
+$$
+\lambda_j=\frac{\ln(j+2)}{2\pi},\qquad M_t w=(R_t(u,v),(e^{\lambda_j t}z_j)_j). \tag{325}
+$$
+
+<a id="eq-326"></a>
+
+$$
+Jw=(-v,u,(\lambda_j z_j)_j),\qquad \frac{d}{dt}M_t w=JM_t w. \tag{326}
+$$
+
+记 $A_*=\Omega+C$。把 $D$ 看作到整个复矩阵实向量空间的单射，取实线性左逆 $G$。以下算子对所有初值通用。
+
+<a id="eq-327"></a>
+
+$$
+A_w(t)=A_*+D M_t w,\qquad L(X)=DJG\bigl(X-(\operatorname{Re}\operatorname{Tr} X)A_*\bigr). \tag{327}
+$$
+
+#### 核对原方程
+
+$D$ 的像无迹且厄米，故 $A_w(t)$ 厄米且迹一。代入式（327）消去 $A_*$，再用 $GD=I$。记 $w_0=(1,0,0)$，得
+
+<a id="eq-328"></a>
+
+$$
+L(A_w(t))=DJM_t w=\dot A_w(t),\qquad A_{w_0}(t)=\Omega+X_0(t). \tag{328}
+$$
+
+所有参数给出全轴解。基准解处处正定，含增长方向的扰动则只需在事先指定的紧区间上正定。
+
+**[Lean 4](verification/PROOFS.md#sec-35-6)**　[`march_ode`](verification/formal/Unified/SampleEvolution.lean#L44) · [`follow_analytic`](verification/formal/Unified/SampleEvolution.lean#L81) · [`realize`](verification/formal/Unified/SampleEvolution.lean#L86)
+
+<a id="sec-35-7"></a>
+
+### 35.7  从整圈返回分离附加方向
+
+取 $n+1$ 个整圈返回时刻，再加两个相位，共 $n+3=d^2$ 个互异时刻。初值有 $d^2-1$ 个实参数，共同水平再给一个参数。保持时刻固定时，方程数与未知数正好相等。
+
+<a id="eq-329"></a>
+
+$$
+\tau^*=(0,2\pi,\ldots,2\pi n,\pi/2,\pi),\quad F_i(\tau,w,c)=H(C+DM_{\tau_i}w)-c. \tag{329}
+$$
+
+在 $(\tau^*,w_0,c_0)$，式（320）给出 $F=0$。设 $(u,v,z,\gamma)$ 在 $F$ 关于 $(w,c)$ 的微分的核内，$\gamma$ 为水平的变化量。各采样方程的微分给出
+
+<a id="eq-330"></a>
+
+$$
+DH_{X_0(\tau_i^*)}\bigl(D M_{\tau_i^*}(u,v,z)\bigr)=\gamma. \tag{330}
+$$
+
+#### 相邻两式相减
+
+在 $2\pi q$ 处平面转回原位。结合式（321）、（324）和（325），得到
+
+<a id="eq-331"></a>
+
+$$
+k(16u+6v)+\sum_{j=0}^{n-1}z_j(j+2)^q=\gamma\qquad(0\le q\le n). \tag{331}
+$$
+
+<a id="eq-332"></a>
+
+$$
+\sum_{j=0}^{n-1}(j+1)z_j(j+2)^q=0\qquad(0\le q<n). \tag{332}
+$$
+
+式（332）来自第 $q+1$ 式减去第 $q$ 式。节点 $2,\ldots,n+1$ 互异，故范德蒙德矩阵可逆，从而每个 $(j+1)z_j=0$，即 $z=0$。
+
+**[Lean 4](verification/PROOFS.md#sec-35-7)**　[`samples`](verification/formal/Unified/SamplingDirections.lean#L33) · [`row_return`](verification/formal/Unified/SamplingDirections.lean#L52) · [`SharpSamples.separate`](verification/formal/Unified/SampleEvolution.lean#L150) · [`SharpSamples.direction`](verification/formal/Unified/SamplingInverse.lean#L106)
+
+<a id="sec-35-8"></a>
+
+### 35.8  临界方程组的可逆性
+
+余下的扰动仅在平面内。在 $0,\pi/2,\pi$ 三个时刻，其坐标依次为 $(u,v),(-v,u),(-u,-v)$。把这些坐标分别代入式（321），可见三个方程为
+
+<a id="eq-333"></a>
+
+$$
+k(16u+6v)=\gamma,\qquad 10ku=\gamma,\qquad k(16u-6v)=\gamma. \tag{333}
+$$
+
+首尾相减给 $12kv=0$，继而首两式给 $6ku=0$。因 $k\ne0$，必有 $u=v=\gamma=0$。核为零且两端维数相等，所以 $D_{(w,c)}F$ 可逆。这里只靠参数计数无法得到该结论。
+
+#### 允许每个采样时刻独立变化
+
+令 $y=(w,c)$，$y_0=(w_0,c_0)$。在基点附近 $F$ 实解析。为同时处理时刻及参数，考虑
+
+<a id="eq-334"></a>
+
+$$
+\Psi(\tau,y)=(\tau,F(\tau,y)),\quad D\Psi(\xi,\eta)=(\xi,D_\tau F\,\xi+D_y F\,\eta). \tag{334}
+$$
+
+这个分块三角微分可逆。由逆函数定理，给定基点的任意邻域 $N$，其像包含 $(\tau^*,0)$ 的一个邻域。令第二分量为零，得到
+
+<a id="eq-335"></a>
+
+$$
+\exists \varepsilon>0,\ \forall\tau\in B_\varepsilon(\tau^*),\ \exists y,\ (\tau,y)\in N,\quad F(\tau,y)=0. \tag{335}
+$$
+
+**[Lean 4](verification/PROOFS.md#sec-35-8)**　[`rows_separate`](verification/formal/Unified/SamplingDirections.lean#L66) · [`SharpSamples.nonsingular`](verification/formal/Unified/SamplingInverse.lean#L124) · [`line_test`](verification/formal/Unified/SamplingInverse.lean#L21) · [`vary`](verification/formal/Unified/SamplingInverse.lean#L43)
+
+<a id="sec-35-9"></a>
+
+### 35.9  在整个紧区间上保持正定
+
+给定任意紧集 $K\subset\mathbb R$，在式（335）中选取 $N$ 时要满足三个条件。首先，采样点只有有限个，基点处每个输入都在解析邻域内。由连续性，缩小 $N$ 即可使 $F=0$ 确实给出合法的共同读数。
+
+#### 逐点控制如何变成一致控制
+
+其次，对每个 $s\in K$，基准态正定。正定性在厄米矩阵中是开条件，且 $(w,t)\mapsto A_w(t)$ 连续。取 $w_0$ 与 $s$ 的乘积邻域，使其中各态正定。用有限个这样的时间邻域覆盖 $K$，再交对应的初值邻域，得到
+
+<a id="eq-336"></a>
+
+$$
+\exists r>0,\ \forall w\in B_r(w_0),\ \forall s\in K,\quad A_w(s)\succ0,\quad \operatorname{Tr} A_w(s)=1. \tag{336}
+$$
+
+#### 排除等熵解
+
+最后，由零时刻的非零导数，可在附近找到 $s_1$，使基准解在 $0$ 和 $s_1$ 的读数不同。两个读数在邻近初值下仍合法且不同，故
+
+<a id="eq-337"></a>
+
+$$
+\exists r'>0,\ \forall w\in B_{r'}(w_0),\quad \neg\operatorname{Rigid}(A_w). \tag{337}
+$$
+
+合并三个邻域后应用式（335）。生成元与 $K$ 无关，但允许的时间扰动大小可依赖 $K$。
+
+**[Lean 4](verification/PROOFS.md#sec-35-9)**　[`usable`](verification/formal/Unified/SamplingWindow.lean#L127) · [`open_failure`](verification/formal/Unified/SamplingDirections.lean#L126) · [`local_failure`](verification/formal/Unified/SamplingWindow.lean#L149) · [`bad_open`](verification/formal/Unified/SamplingWindow.lean#L165)
+
+<a id="sec-35-10"></a>
+
+### 35.10  把所有时刻放进给定区间
+
+给定 $a<b$，取 $s\in(a,b)$。因为只有有限个基准时刻，存在充分大的 $\rho>0$ 使
+
+<a id="eq-338"></a>
+
+$$
+\phi(t)=\rho(t-s),\quad v_i=s+\tau_i^*/\rho\in(a,b)\quad(\forall i),\qquad K=\phi([a,b]). \tag{338}
+$$
+
+对 $v$ 附近的任意时间组 $t$，将上节结论用于 $(\phi(t_i))_i$ 和这个紧集 $K$。把所得解 $A$ 复合到原来的时间坐标上，得到
+
+<a id="eq-339"></a>
+
+$$
+B=A\circ\phi,\qquad \dot B=(\rho L)B,\qquad B(t_i)=A(\phi(t_i)). \tag{339}
+$$
+
+$\phi$ 满射，故 $B$ 仍非刚性，且它在 $[a,b]$ 上处处正定。缩小时间组邻域可取到开盒 $\prod_i U_i\subseteq(a,b)^{d^2}$。生成元 $\rho L$ 在选盒内时刻前已固定。
+
+#### 少取时刻与限制轨道
+
+只保留 $m\le d^2$ 个坐标，把其余坐标固定在中心值，就能将任一较短时间组补成完整时间组。对应的解满足保留的全部等式。再由定理 41，每个水平在 $[a,b]$ 上只命中有限次，故不可能覆盖 $(a,b)$。限制到闭区间即证定理 68。
+
+**[Lean 4](verification/PROOFS.md#sec-35-10)**　[`fit_times`](verification/formal/Unified/SamplingClock.lean#L34) · [`retime`](verification/formal/Unified/SamplingClock.lean#L20) · [`failure_box`](verification/formal/Unified/CriticalWindows.lean#L20) · [`window`](verification/formal/Unified/CriticalWindows.lean#L87)
+
+<a id="sec-35-11"></a>
+
+### 35.11  最小性与几乎处处的判据
+
+设 $d\ge2$。定理 68 的构造同时给出了全轴非刚性解与其正定区间限制。因此当 $1\le m\le d^2$ 时，对这个 $L$ 有
+
+<a id="eq-340"></a>
+
+$$
+\varnothing\ne\prod_{j=1}^{m}U_j\subseteq\mathcal B_L^m,\qquad |\mathcal B_L^m|>0. \tag{340}
+$$
+
+开盒内任何选点都失败，故两种选点要求都无法满足。定理 70 中的结论甚至只要求读数在给定窗口上相同，式（311）已经排除了这种可能。
+
+#### 充分性与局部解
+
+反之，设 $m>d^2$。定理 56 对每个给定的 $L$ 给出
+
+<a id="eq-341"></a>
+
+$$
+|\mathcal B_L^m|=0,\qquad (\prod_{j=1}^m U_j)\setminus\mathcal B_L^m\ne\varnothing. \tag{341}
+$$
+
+任取这样的有效时间组。局部解有唯一全轴延拓，且在样本处与原解相同。若它非刚性，按式（309）该时间组必属坏集合，矛盾。刚性延拓的读数到处相同，一个样本便把该值确定为 $c$。限制回原区间即得定理 70 的充分性。
+
+由此两种判据都恰在 $m\ge d^2+1$ 时成立。这就证明了定理 69 的高维情形。
+
+#### 窗口内允许哪些矩阵
+
+更一般地，在区间上只要求 $A(s)\in P$，其中 $P$ 是任意包含所有正定密度矩阵的集合。若要求同一合法读数强制唯一全轴等谱延拓，阈值仍不变。上界的证明仅使用样本处的合法性，而定理 68 给出的解在整个区间都属于 $P$。取 $P=\mathcal D_d$ 就得到允许零本征值的版本。
+
+**[Lean 4](verification/PROOFS.md#sec-35-11)**　[`sharp_volume`](verification/formal/Unified/CriticalWindows.lean#L125) · [`Paper.T70_extension`](verification/formal/Unified/PaperCritical.lean#L51) · [`Paper.T70_states`](verification/formal/Unified/PaperCritical.lean#L77) · [`fixed_window`](verification/formal/Unified/KnownBound.lean#L55)
+
+<a id="sec-35-12"></a>
+
+### 35.12  一维边界与采样次序
+
+若 $d=1$ 且只要求样本合法，一个时刻 $s$ 不够。取恒等算子作生成元。下式在 $s$ 处给出唯一的态，在 $s+1$ 处迹为 $e$。
+
+<a id="eq-342"></a>
+
+$$
+L=\operatorname{Id},\qquad A(t)=e^{t-s}\Omega,\qquad \dot A=A. \tag{342}
+$$
+
+因此全轴问题的最小数是 $2=1^2+1$，完成定理 69。若已知整个区间合法，则矩阵恒为标量 $1$。任何一次读数就确定了全区间的水平，这就是定理 70 的一维补充。
+
+#### 三个不同的问题
+
+固定一个特殊的生成元时，所需样本数可能更少。例如 $L=0$ 时只要一次。定理 69 给出的是对所有生成元都适用、但允许依生成元选点的最小保证。
+
+若要用同一组时刻检验所有未知生成元，则定理 55 仍只给充分上界。另一方面，定理 57 在 $m\le d(d-1)$ 时使每个时间组失效且解全轴正定。定理 68 把反例推进到 $d^2$，要求在整个指定窗口正定，并保证失效时间组含有非空开集。
+
+**[Lean 4](verification/PROOFS.md#sec-35-12)**　[`scalar_failure`](verification/formal/Unified/SharpSampling.lean#L20) · [`Paper.T69_minimum`](verification/formal/Unified/PaperCritical.lean#L36) · [`Paper.T70_one`](verification/formal/Unified/PaperCritical.lean#L44) · [`Paper.T70_state_one`](verification/formal/Unified/PaperCritical.lean#L88)
+
+<a id="sec-35-13"></a>
+
+### 35.13  二能级例子中的四次命中
+
+用二能级系统说明基准轨道。取 $\delta=1/20$，将式（319）的平面坐标除以 $\delta$，得到 $x=4\cos t$ 和 $y=3+2\sin t$。此时两个本征值为 $1/2\pm\sqrt{x^2+y^2}/20$。
+
+![等熵圆和三相位采样椭圆，二能级算例](figures/ellipse.svg)
+
+*图 9　左图的椭圆与半径为 5 的圆相交于三点。右图给出熵亏损曲线。首尾两次命中来自同一平面位置。*
+
+因为 $x^2+y^2=25+12\sin t-12\sin^2 t\le28$，全程正定。在 $0,\pi/2,\pi,2\pi$ 四个时刻本征值均为 $3/4,1/4$。在 $3\pi/2$ 处则为 $11/20,9/20$，读数已改变。
+
+图中仅展示基准轨道。把四个采样时刻独立扰动时，须再利用式（325）中增长因子为 2 的附加方向。定理 70 给出保证成功的最小数为五。
+
+#### 把四个时刻分别移开
+
+附带脚本 [critical.py](verification/critical.py) 以 $\pi/320$ 为单位，把四个时刻改为 $(1,158,323,636)$。在式（325）中重设 $z$ 的单位，置 $Z=2^{t/(2\pi)}z$，$X=4(u\cos t-v\sin t)+Z$，$Y=3+2(u\sin t+v\cos t)$。矩阵对角元为 $1/2\pm Z/20$，右上元为 $(X+iY)/20$。
+
+以四个半径平方相同为约束，对初值及共同水平做有理区间检验。四处共同的 $X^2+Y^2+Z^2$ 在 25 与 26 之间，在 $3\pi/2$ 处则小于 2。整个 $[0,9\pi/4]$ 上本征值均大于 $3/20$。二元熵在较大本征值大于 $1/2$ 时严格递减，故读数确有变化。该检验独立于 Lean 中的开集证明。
+
+**[Lean 4](verification/PROOFS.md#sec-35-13)**　[`full_frame`](verification/formal/Unified/SamplingWindow.lean#L56) · [`march_ode`](verification/formal/Unified/SampleEvolution.lean#L44) · [`samples`](verification/formal/Unified/SamplingDirections.lean#L33) · [`Paper.T68`](verification/formal/Unified/PaperCritical.lean#L17)
+
+<a id="sec-36"></a>
+
+## 36  形式化范围与复验
 
 #### 从数学对象到 Lean 声明
 
 证明使用 Lean 4.24.0 [\[10\]](#ref-10) 和固定版本的 mathlib [\[11\]](#ref-11)。在有限非空指标集上，态为复矩阵连同半正定性和迹一证明。等谱断言按每个实数分别比较本征值索引的个数，因而保留零谱层和简并度。
 
-保留 [\[1\]](#ref-1) 的 36 个和 [\[2\]](#ref-2) 的 16 个源码模块，另含 339 个统一理论模块和一个汇总模块。三部分共用同一 mathlib 提交。
+保留文献 [\[1\]](#ref-1) 的 36 个和文献 [\[2\]](#ref-2) 的 16 个源模块，另有 351 个统一理论模块与一个汇总导入模块。全部采用同一版 mathlib。
 
 #### 哪些步骤接受了检查
 
-十二个以 Paper 开头的模块检查 D1–D7 与 T1–T67。双语审校表将各显示公式和关键步骤链接到声明。对 60 个入口追踪证明项和类型，核验 422 条必经依赖与 89 条排除条件。
+十三个以 Paper 开头的模块核对 D1–D7 与 T1–T70。双语审校表将各显示公式和关键步骤链接到声明。对 70 个入口追踪证明项和类型，核验 507 条必经依赖与 111 条排除条件。
 
-从仅有外部依赖的环境出发，内核重放 392 个项目模块的 4,449 个声明。核验的 1,632 个定理名包括统一理论的 1,567 个和两篇原稿的 65 个。传递公理只有命题外延、经典选择和商类型相容性。
+从仅含外部依赖的环境开始，内核重放 404 个项目模块的 4,663 条声明。核验的 1,719 个定理名中，1,654 个来自统一理论，65 个来自原作。传递公理为命题外延、经典选择与商类型可靠性。
 
 #### 验证的边界
 
-解析延拓、有限区间、采样与误差判据均已形式化。文字与形式命题的对应另作审校。图形、实测数据是否符合前提和物理可实现性不在内核验证范围内。
+形式化覆盖延拓、有限区间、误差判据、采样阈值与反例。正文另行审校。图例计算、实验数据适用性和物理可实现性不在内核验证范围。
 
 [逐式审校](REVIEW.md) · [复验说明](verification/README.md) · [声明签名](verification/SIGNATURES.txt) · [内核重放](verification/REPLAY.txt) · [依赖路径](verification/ROUTE_PATHS.txt)
 
-**[Lean 4](verification/PROOFS.md#sec-35)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T49`](verification/formal/Unified/PaperDynamics.lean#L52) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T67`](verification/formal/Unified/PaperNearby.lean#L34)
+**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.D1`](verification/formal/Unified/Paper.lean#L28) · [`Paper.T28`](verification/formal/Unified/PaperOrbit.lean#L22) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T55_refined`](verification/formal/Unified/PaperSlice.lean#L16) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T70`](verification/formal/Unified/PaperCritical.lean#L40)
 
-<a id="sec-36"></a>
+<a id="sec-37"></a>
 
-## 36  讨论与结论
+## 37  讨论与结论
 
 #### 定义统一到什么程度
 
@@ -5015,13 +5479,13 @@ $$
 
 固定族、任意子族及端点约束下的历史分别适用式（45）、（46）、（47）。连续历史改用式（88），三维起无最大安全关系。定理 15、16 用较弱的制备条件恢复与等谱的等价性。定理 20、21 分别给出预选设置的代价和固定族的例外集上界。
 
-固定实线性方程下，任意正长度区间内的合法性与等熵已推出等谱，因而 $G$ 守恒。反向由定理 18 否定。只在有界时间集观测时，维数不限需要无限多个相异样本。固定维数可有限采样，定理 59 的上下界之间仍有空隙。
+固定实线性方程下，任意正长度区间内的合法性与等熵推出等谱和 $G$ 守恒。反向由定理 18 否定。在有界时间集上，维数不限需要无限多个相异样本。维数固定且先给出生成元时，任意指定开集内选点的精确保证为 $d^2+1$。
 
 #### 结论
 
 有限维整态的谱及其重数是这些守恒判据共同确定的对象。固定群下，称和序仍可彼此转移。由总量守恒本身推不出子系统守恒、引力质量或空间尺度的变化规律，后两者还需 [\[1\]](#ref-1) 的物理约束与独立标定。
 
-**[Lean 4](verification/PROOFS.md#sec-36)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T48`](verification/formal/Unified/PaperDynamics.lean#L37) · [`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`Paper.T59`](verification/formal/Unified/PaperBounds.lean#L34) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15)
+**[Lean 4](verification/PROOFS.md#sec-37)**　[`Paper.T14`](verification/formal/Unified/PaperExtension.lean#L40) · [`Paper.T18`](verification/formal/Unified/PaperExtension.lean#L86) · [`Paper.T39`](verification/formal/Unified/PaperWindow.lean#L16) · [`Paper.T51`](verification/formal/Unified/PaperSampling.lean#L18) · [`Paper.T65`](verification/formal/Unified/PaperNearby.lean#L15) · [`Paper.T69`](verification/formal/Unified/PaperCritical.lean#L31)
 
 <a id="sec-refs"></a>
 

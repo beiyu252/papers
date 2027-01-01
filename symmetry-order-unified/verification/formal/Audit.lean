@@ -1677,7 +1677,94 @@ private def roots : Array Name := #[
   `Unified.Paper.T66,
   `Unified.Paper.T67,
   `Unified.Paper.T67_positive,
-  `Unified.Paper.T67_power]
+  `Unified.Paper.T67_power,
+  `Unified.SharpSamples.local_log,
+  `Unified.SharpSamples.trace_rot,
+  `Unified.SharpSamples.trace_list,
+  `Unified.SharpSamples.exp_list,
+  `Unified.SharpSamples.exp_rot,
+  `Unified.SharpSamples.trace_pair,
+  `Unified.SharpSamples.scale_list,
+  `Unified.SharpSamples.normalized_sum,
+  `Unified.SharpSamples.normalized,
+  `Unified.SharpSamples.in_slice,
+  `Unified.SharpSamples.output_inj,
+  `Unified.SharpSamples.coordinate,
+  `Unified.SharpSamples.mixed_id,
+  `Unified.SharpSamples.chart,
+  `Unified.SharpSamples.slot_trace,
+  `Unified.SharpSamples.slot_adjoint,
+  `Unified.SharpSamples.embed_loc,
+  `Unified.SharpSamples.place_loc,
+  `Unified.SharpSamples.loc_coords,
+  `Unified.SharpSamples.pair_free,
+  `Unified.SharpSamples.equal_readings,
+  `Unified.SharpSamples.turn,
+  `Unified.SharpSamples.phase,
+  `Unified.SharpSamples.at_zero,
+  `Unified.SharpSamples.away,
+  `Unified.SharpSamples.radius,
+  `Unified.SharpSamples.radial,
+  `Unified.SharpSamples.polar,
+  `Unified.SharpSamples.scaled_hit,
+  `Unified.SharpSamples.around,
+  `Unified.SharpSamples.pair_inj,
+  `Unified.SharpSamples.complement,
+  `Unified.SharpSamples.tilted,
+  `Unified.SharpSamples.march_ode,
+  `Unified.SharpSamples.march_analytic,
+  `Unified.SharpSamples.follow_analytic,
+  `Unified.SharpSamples.realize,
+  `Unified.SharpSamples.growth_step,
+  `Unified.SharpSamples.repeated,
+  `Unified.SharpSamples.returns,
+  `Unified.SharpSamples.separate,
+  `Unified.SharpSamples.samples,
+  `Unified.SharpSamples.base_hits,
+  `Unified.SharpSamples.row_return,
+  `Unified.SharpSamples.rows_separate,
+  `Unified.SharpSamples.at_start,
+  `Unified.SharpSamples.cross_velocity,
+  `Unified.SharpSamples.cross_reading,
+  `Unified.SharpSamples.another_reading,
+  `Unified.SharpSamples.open_failure,
+  `Unified.SharpSamples.line_test,
+  `Unified.SharpSamples.vary,
+  `Unified.SharpSamples.observe_analytic,
+  `Unified.SharpSamples.residual_analytic,
+  `Unified.SharpSamples.zero_error,
+  `Unified.SharpSamples.direction,
+  `Unified.SharpSamples.nonsingular,
+  `Unified.SharpSamples.full_rank,
+  `Unified.SharpSamples.all_phases,
+  `Unified.SharpSamples.full_frame,
+  `Unified.SharpSamples.full_system,
+  `Unified.SharpSamples.usable,
+  `Unified.SharpSamples.local_failure,
+  `Unified.SharpSamples.bad_open,
+  `Unified.SharpSamples.retime,
+  `Unified.SharpSamples.fit_times,
+  `Unified.SharpSamples.fit_window,
+  `Unified.SharpSamples.failure_box,
+  `Unified.SharpSamples.critical_windows,
+  `Unified.SharpSamples.sharp,
+  `Unified.SharpSamples.Failure.bad,
+  `Unified.SharpSamples.Failure.window,
+  `Unified.SharpSamples.sharp_window,
+  `Unified.SharpSamples.sharp_volume,
+  `Unified.SharpSamples.scalar_failure,
+  `Unified.SharpSamples.sharp_all,
+  `Unified.SharpSamples.volume_all,
+  `Unified.SharpSamples.one_state,
+  `Unified.SharpSamples.one_window,
+  `Unified.Paper.T68,
+  `Unified.Paper.T69,
+  `Unified.Paper.T69_minimum,
+  `Unified.Paper.T70,
+  `Unified.Paper.T70_one,
+  `Unified.Paper.T70_extension,
+  `Unified.Paper.T70_states,
+  `Unified.Paper.T70_state_one]
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
@@ -1910,5 +1997,35 @@ def main : IO Unit := do
   checkRoute constants `Unified.Window.compact_samples
     #[`Unified.Window.bits_samples, `Unified.Window.matching_bits, `Unified.compact_average, `Unified.WeakAverage.matching, `Unified.Contact.at_limit, `Unified.Paper.T28]
     #[`Unified.Paper.T35]
+  checkRoute constants `Unified.Paper.T68
+    #[`Unified.SharpSamples.critical_windows, `Unified.SharpSamples.failure_box, `Unified.SharpSamples.fit_window, `Unified.SharpSamples.retime, `Unified.SharpSamples.bad_open, `Unified.SharpSamples.full_system, `Unified.SharpSamples.full_frame, `Unified.SharpSamples.all_phases, `Unified.SharpSamples.full_rank, `Unified.SharpSamples.chart, `Unified.SharpSamples.local_log, `Unified.SharpSamples.normalized, `Unified.SharpSamples.polar, `Unified.SharpSamples.radius, `Unified.SharpSamples.tilted, `Unified.SharpSamples.complement, `Unified.SharpSamples.realize, `Unified.SharpSamples.march_ode, `Unified.SharpSamples.separate, `Unified.SharpSamples.local_failure, `Unified.SharpSamples.vary, `Unified.SharpSamples.line_test, `Unified.SharpSamples.nonsingular, `Unified.SharpSamples.direction, `Unified.SharpSamples.rows_separate, `Unified.SharpSamples.open_failure, `Unified.SharpSamples.cross_reading, `Unified.SharpSamples.Failure.window, `Unified.Contact.finite_hits]
+    #[`Unified.Incidence.fixed_generic, `Unified.Lower.lower]
+  checkRoute constants `Unified.Paper.T69
+    #[`Unified.SharpSamples.sharp_all, `Unified.SharpSamples.volume_all, `Unified.SharpSamples.sharp_volume, `Unified.SharpSamples.sharp, `Unified.SharpSamples.scalar_failure, `Unified.SharpSamples.critical_windows, `Unified.Incidence.fixed_generic, `Unified.Incidence.fixed_dimension, `Unified.Incidence.prescribed]
+    #[`Unified.Incidence.bracket, `Unified.Lower.lower, `Unified.Incidence.uniform_generic]
+  checkRoute constants `Unified.Paper.T69_minimum
+    #[`Unified.SharpSamples.sharp_all, `Unified.SharpSamples.sharp, `Unified.SharpSamples.critical_windows, `Unified.Incidence.adequate, `Unified.Incidence.fixed_generic]
+    #[`Unified.SharpSamples.volume_all, `Unified.Incidence.bracket]
+  checkRoute constants `Unified.Paper.T70
+    #[`Unified.SharpSamples.sharp_window, `Unified.SharpSamples.critical_windows, `Unified.SharpSamples.Failure.window, `Unified.Incidence.fixed_window, `Unified.Incidence.fixed_generic]
+    #[`Unified.Incidence.uniform_generic, `Unified.SharpSamples.one_window]
+  checkRoute constants `Unified.Paper.T70_one
+    #[`Unified.SharpSamples.one_window, `Unified.SharpSamples.one_state, `Unified.uniform_state]
+    #[`Unified.SharpSamples.critical_windows, `Unified.Incidence.fixed_generic, `Unified.Paper.T28]
+  checkRoute constants `Unified.Paper.T70_extension
+    #[`Unified.Paper.T70, `Unified.Paper.T69, `Unified.Incidence.fixed_window, `Unified.SharpSamples.critical_windows, `Unified.Incidence.fixed_generic]
+    #[`Unified.Incidence.uniform_generic, `Unified.Lower.lower]
+  checkRoute constants `Unified.Paper.T70_states
+    #[`Unified.Paper.T70_extension, `Unified.Paper.T70, `Unified.Paper.T69, `Unified.Incidence.fixed_window, `Unified.SharpSamples.Failure.window]
+    #[`Unified.Incidence.uniform_generic, `Unified.SharpSamples.one_window]
+  checkRoute constants `Unified.Paper.T70_state_one
+    #[`Unified.SharpSamples.one_state, `Unified.Window.Solves.constant, `Unified.uniform_state]
+    #[`Unified.SharpSamples.critical_windows, `Unified.Incidence.fixed_generic]
+  checkRoute constants `Unified.SharpSamples.bad_open
+    #[`Unified.SharpSamples.full_system, `Unified.SharpSamples.full_frame, `Unified.SharpSamples.scaled_hit, `Unified.SharpSamples.phase, `Unified.SharpSamples.turn, `Unified.SharpSamples.away, `Unified.SharpSamples.normalized_sum, `Unified.SharpSamples.tilted, `Unified.SharpSamples.full_rank, `Unified.SharpSamples.local_failure, `Unified.SharpSamples.zero_error, `Unified.SharpSamples.usable, `Unified.SharpSamples.rows_separate, `Unified.SharpSamples.row_return, `Unified.SharpSamples.repeated, `Unified.SharpSamples.growth_step, `Unified.SharpSamples.open_failure, `Unified.SharpSamples.another_reading]
+    #[`Unified.Incidence.fixed_generic, `Unified.Paper.T28]
+  checkRoute constants `Unified.SharpSamples.sharp_volume
+    #[`Unified.SharpSamples.Failure.bad, `Unified.SharpSamples.critical_windows, `Unified.Incidence.fixed_generic]
+    #[`Unified.Incidence.bracket, `Unified.Lower.lower]
   IO.println s!"axioms {state.axioms.map toString |>.qsort (· < ·)}"
   IO.println s!"PASS   modules {modules}   kernel declarations {constants.size}   roots {roots.size}"

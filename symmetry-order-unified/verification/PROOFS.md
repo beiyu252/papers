@@ -2,19 +2,19 @@
 
 [中文稿](../paper.md) · [English](../paper.en.md) · [复验 / Verification](README.md) · [审校表](../REVIEW.md) · [Audit tables](../REVIEW.en.md) · [Audit.lean](formal/Audit.lean) · [REPLAY.txt](REPLAY.txt)
 
-正文页脚给出相关定理名。这里按节列出主要声明，再按源码列出全部 1,632 个审计名称。行号从 1 开始。数学推导与 Lean 证明可以使用不同的等价论证。
+正文页脚给出相关定理名。这里按节列出主要声明，再按源码列出全部 1,719 个审计名称。行号从 1 开始。数学推导与 Lean 证明可以使用不同的等价论证。
 
-Each section links to its main declarations. The file index below accounts for all 1,632 audited names. Line numbers start at one. The mathematical exposition and Lean may use equivalent arguments in different orders.
+Each section links to its main declarations. The file index below accounts for all 1,719 audited names. Line numbers start at one. The mathematical exposition and Lean may use equivalent arguments in different orders.
 
-[Paper.lean](formal/Unified/Paper.lean) · [PaperExtension.lean](formal/Unified/PaperExtension.lean) · [PaperOrbit.lean](formal/Unified/PaperOrbit.lean) · [PaperSamples.lean](formal/Unified/PaperSamples.lean) · [PaperPeriods.lean](formal/Unified/PaperPeriods.lean) · [PaperWindow.lean](formal/Unified/PaperWindow.lean) · [PaperDynamics.lean](formal/Unified/PaperDynamics.lean) · [PaperSampling.lean](formal/Unified/PaperSampling.lean) · [PaperSlice.lean](formal/Unified/PaperSlice.lean) · [PaperBounds.lean](formal/Unified/PaperBounds.lean) · [PaperTolerance.lean](formal/Unified/PaperTolerance.lean) · [PaperNearby.lean](formal/Unified/PaperNearby.lean)
+[Paper.lean](formal/Unified/Paper.lean) · [PaperExtension.lean](formal/Unified/PaperExtension.lean) · [PaperOrbit.lean](formal/Unified/PaperOrbit.lean) · [PaperSamples.lean](formal/Unified/PaperSamples.lean) · [PaperPeriods.lean](formal/Unified/PaperPeriods.lean) · [PaperWindow.lean](formal/Unified/PaperWindow.lean) · [PaperDynamics.lean](formal/Unified/PaperDynamics.lean) · [PaperSampling.lean](formal/Unified/PaperSampling.lean) · [PaperSlice.lean](formal/Unified/PaperSlice.lean) · [PaperBounds.lean](formal/Unified/PaperBounds.lean) · [PaperTolerance.lean](formal/Unified/PaperTolerance.lean) · [PaperNearby.lean](formal/Unified/PaperNearby.lean) · [PaperCritical.lean](formal/Unified/PaperCritical.lean)
 
-这十二个模块按正文编号列出 7 个定义核对项和 67 条定理。检查各条证明依赖的方法与运行命令见[复验说明](README.md)。
+这十三个模块按正文编号列出 7 个定义核对项和 70 条定理。检查各条证明依赖的方法与运行命令见[复验说明](README.md)。
 
-The twelve modules above state the seven definition checks and 67 theorems in manuscript order. See the [rebuild guide](README.md) for proof dependency checks and commands.
+The thirteen modules above state the seven definition checks and 70 theorems in manuscript order. See the [rebuild guide](README.md) for proof dependency checks and commands.
 
 [原稿第 17 节的证明路径 / Proof paths for the original §17](#orbit-paths) · [ProofPaths.lean](ProofPaths.lean)
 
-[60 组证明依赖 / 60 dependency checks](ROUTES.md) · [RoutePaths.lean](RoutePaths.lean) · [422 条路径 / 422 paths](ROUTE_PATHS.txt)
+[70 组证明依赖 / 70 dependency checks](ROUTES.md) · [RoutePaths.lean](RoutePaths.lean) · [507 条路径 / 507 paths](ROUTE_PATHS.txt)
 
 ## 核心定义 · Core definitions
 
@@ -210,6 +210,15 @@ The twelve modules above state the seven definition checks and 67 theorems in ma
 | 34.1 | 由有限覆盖构造非零实多项式 · A nonzero real polynomial from a finite cover | [`lowerPoly`](formal/Unified/MinorantPolynomial.lean#L17) |
 | 34.1 | 实多项式检验与实解析函数检验的等价性 · Equivalence of real polynomial and analytic tests | [`Determines`](formal/Unified/PolynomialTolerance.lean#L17) |
 | 34.2 | 在去心邻域内快于任意幂次的正误差 · Positive errors decaying faster than powers off the limit | [`rapid`](formal/Unified/RapidTolerance.lean#L19) |
+| 35.2 | 最大混合态附近的实解析矩阵对数与熵亏损 · Real analytic matrix logarithm and entropy deficit near the mixed state | [`point`](formal/Unified/EntropyChart.lean#L141) · [`Fits`](formal/Unified/EntropyChart.lean#L164) |
+| 35.3 | 厄米矩阵的二维非对角平面与相位共轭 · Off-diagonal Hermitian plane and phase conjugation | [`slot`](formal/Unified/CoherencePlane.lean#L18) · [`loc`](formal/Unified/CoherencePlane.lean#L45) |
+| 35.3 | 正则半径与三个相位的熵微分 · A regular radius and the entropy differential at three phases | [`Valid`](formal/Unified/RadialFrame.lean#L17) · [`Hit`](formal/Unified/RadialFrame.lean#L122) · [`Frame`](formal/Unified/RadialFrame.lean#L127) |
+| 35.5 | 补基并调整附加方向的读数响应 · Basis completion with normalized responses in the added directions | [`Coord`](formal/Unified/VisibleModes.lean#L16) · [`pairMap`](formal/Unified/VisibleModes.lean#L21) · [`Lift`](formal/Unified/VisibleModes.lean#L60) |
+| 35.6 | 单个线性生成元、整圈返回与幂和分离 · One linear generator, full turns and separation by power sums | [`rate`](formal/Unified/SampleEvolution.lean#L18) · [`march`](formal/Unified/SampleEvolution.lean#L20) · [`velocity`](formal/Unified/SampleEvolution.lean#L24) · [`marchMap`](formal/Unified/SampleEvolution.lean#L35) · [`follow`](formal/Unified/SampleEvolution.lean#L74) · [`statePath`](formal/Unified/SampleEvolution.lean#L77) · [`Events`](formal/Unified/SampleEvolution.lean#L110) · [`timesOf`](formal/Unified/SampleEvolution.lean#L112) · [`origin`](formal/Unified/SampleEvolution.lean#L117) · [`growth`](formal/Unified/SampleEvolution.lean#L119) |
+| 35.7 | 采样等式的一阶变化与非刚性开邻域 · First variations of samples and an open neighbourhood of nonrigidity | [`System`](formal/Unified/SamplingDirections.lean#L16) · [`samplePoint`](formal/Unified/SamplingDirections.lean#L31) · [`row`](formal/Unified/SamplingDirections.lean#L49) |
+| 35.8 | 参数微分可逆与采样时刻的独立扰动 · Invertible parameter differential and independent time perturbations | [`Parameters`](formal/Unified/SamplingInverse.lean#L81) · [`observation`](formal/Unified/SamplingInverse.lean#L83) · [`constraints`](formal/Unified/SamplingInverse.lean#L85) · [`centre`](formal/Unified/SamplingInverse.lean#L88) |
+| 35.9 | 基准椭圆与紧集上统一保持正定的反例 · The reference ellipse and positive definite failures on compact sets | [`Safe`](formal/Unified/SamplingWindow.lean#L19) · [`CircleSafe`](formal/Unified/SamplingWindow.lean#L33) · [`Usable`](formal/Unified/SamplingWindow.lean#L123) · [`Failure`](formal/Unified/SamplingWindow.lean#L145) |
+| 35.11 | 失效开盒、正测度与正定窗口的精确阈值 · Open boxes of failures, positive measure and the exact window threshold | [`WindowAdequate`](formal/Unified/CriticalWindows.lean#L98) |
 
 ## 分节导航 · By section
 
@@ -1254,11 +1263,11 @@ Both PDFs use the same pagination. Each theorem below links to its source line.
 [`orbit_ode`](formal/Unified/SignalOrbit.lean#L48) · [`reference_rigid`](formal/Unified/SignalStates.lean#L54) · [`safe`](formal/Unified/SignalStates.lean#L31) · [`excess`](formal/Unified/SignalPurity.lean#L21) · [`not_rigid`](formal/Unified/SignalPurity.lean#L35)
 
 <a id="sec-31-3"></a>
-### 31.3　已知生成元时还差多少 · The remaining gap for a known generator
+### 31.3　已知生成元时的初步界 · Preliminary bounds for a given generator
 
 [中文，第 152 页](../paper.md#sec-31-3) · [English, p. 152](../paper.en.md#sec-31-3)
 
-[`T59`](formal/Unified/PaperBounds.lean#L34) · [`adequate`](formal/Unified/ScheduleBounds.lean#L44) · [`necessary`](formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](formal/Unified/ScheduleBounds.lean#L57) · [`fixed_generic`](formal/Unified/KnownBound.lean#L49) · [`lower`](formal/Unified/SamplingLowerBound.lean#L57)
+[`T59`](formal/Unified/PaperBounds.lean#L34) · [`adequate`](formal/Unified/ScheduleBounds.lean#L44) · [`necessary`](formal/Unified/ScheduleBounds.lean#L49) · [`bracket`](formal/Unified/ScheduleBounds.lean#L57) · [`T69`](formal/Unified/PaperCritical.lean#L31)
 
 <a id="sec-31-4"></a>
 ### 31.4　没有有限聚点也能决定刚性 · Determination without finite accumulation
@@ -1352,20 +1361,118 @@ Both PDFs use the same pagination. Each theorem below links to its source line.
 [`T67`](formal/Unified/PaperNearby.lean#L34) · [`T67_positive`](formal/Unified/PaperNearby.lean#L40) · [`T67_power`](formal/Unified/PaperNearby.lean#L47) · [`analytic_zeros`](formal/Unified/AnalyticTolerance.lean#L40) · [`rapid_small`](formal/Unified/RapidTolerance.lean#L23)
 
 <a id="sec-35"></a>
-### 35　形式化范围与复验 · Formalization and verification
+### 35　已知生成元时的精确采样数 · Exact counts for a given generator
 
 [中文，第 166 页](../paper.md#sec-35) · [English, p. 166](../paper.en.md#sec-35)
 
-[`D1`](formal/Unified/Paper.lean#L28) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T49`](formal/Unified/PaperDynamics.lean#L52) · [`T55_refined`](formal/Unified/PaperSlice.lean#L16) · [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T67`](formal/Unified/PaperNearby.lean#L34)
+[`T68`](formal/Unified/PaperCritical.lean#L17) · [`T69`](formal/Unified/PaperCritical.lean#L31) · [`T70`](formal/Unified/PaperCritical.lean#L40) · [`critical_windows`](formal/Unified/CriticalWindows.lean#L45) · [`window`](formal/Unified/CriticalWindows.lean#L87)
+
+<a id="sec-35-1"></a>
+### 35.1　两种选点要求给出同一阈值 · Two sampling requirements, one threshold
+
+[中文，第 167 页](../paper.md#sec-35-1) · [English, p. 167](../paper.en.md#sec-35-1)
+
+[`T59`](formal/Unified/PaperBounds.lean#L34) · [`T69`](formal/Unified/PaperCritical.lean#L31) · [`T69_minimum`](formal/Unified/PaperCritical.lean#L36) · [`T70`](formal/Unified/PaperCritical.lean#L40) · [`T70_one`](formal/Unified/PaperCritical.lean#L44)
+
+<a id="sec-35-2"></a>
+### 35.2　在最大混合态附近对熵求导 · An entropy chart at the mixed state
+
+[中文，第 168 页](../paper.md#sec-35-2) · [English, p. 168](../paper.en.md#sec-35-2)
+
+[`local_log`](formal/Unified/EntropyChart.lean#L21) · [`normalized`](formal/Unified/EntropyChart.lean#L115) · [`chart`](formal/Unified/EntropyChart.lean#L167) · [`full_rank`](formal/Unified/SamplingWindow.lean#L22)
+
+<a id="sec-35-3"></a>
+### 35.3　二维平面与正则半径 · A plane and a regular radius
+
+[中文，第 169 页](../paper.md#sec-35-3) · [English, p. 169](../paper.en.md#sec-35-3)
+
+[`turn`](formal/Unified/CoherencePlane.lean#L87) · [`phase`](formal/Unified/CoherencePlane.lean#L118) · [`radius`](formal/Unified/RadialFrame.lean#L39) · [`radial`](formal/Unified/RadialFrame.lean#L73) · [`polar`](formal/Unified/RadialFrame.lean#L79)
+
+<a id="sec-35-4"></a>
+### 35.4　同一水平上的三个相位 · Three phases at the same level
+
+[中文，第 170 页](../paper.md#sec-35-4) · [English, p. 170](../paper.en.md#sec-35-4)
+
+[`full_frame`](formal/Unified/SamplingWindow.lean#L56) · [`scaled_hit`](formal/Unified/RadialFrame.lean#L134) · [`cross_reading`](formal/Unified/SamplingDirections.lean#L102)
+
+<a id="sec-35-5"></a>
+### 35.5　让其余初值方向也影响读数 · Making the remaining directions visible
+
+[中文，第 171 页](../paper.md#sec-35-5) · [English, p. 171](../paper.en.md#sec-35-5)
+
+[`pair_inj`](formal/Unified/VisibleModes.lean#L27) · [`complement`](formal/Unified/VisibleModes.lean#L33) · [`tilted`](formal/Unified/VisibleModes.lean#L65)
+
+<a id="sec-35-6"></a>
+### 35.6　用同一个生成元实现整个族 · One generator for the whole family
+
+[中文，第 172 页](../paper.md#sec-35-6) · [English, p. 172](../paper.en.md#sec-35-6)
+
+[`march_ode`](formal/Unified/SampleEvolution.lean#L44) · [`follow_analytic`](formal/Unified/SampleEvolution.lean#L81) · [`realize`](formal/Unified/SampleEvolution.lean#L86)
+
+<a id="sec-35-7"></a>
+### 35.7　从整圈返回分离附加方向 · Separating the modes at full turns
+
+[中文，第 173 页](../paper.md#sec-35-7) · [English, p. 173](../paper.en.md#sec-35-7)
+
+[`samples`](formal/Unified/SamplingDirections.lean#L33) · [`row_return`](formal/Unified/SamplingDirections.lean#L52) · [`separate`](formal/Unified/SampleEvolution.lean#L150) · [`direction`](formal/Unified/SamplingInverse.lean#L106)
+
+<a id="sec-35-8"></a>
+### 35.8　临界方程组的可逆性 · Inverting the critical system
+
+[中文，第 174 页](../paper.md#sec-35-8) · [English, p. 174](../paper.en.md#sec-35-8)
+
+[`rows_separate`](formal/Unified/SamplingDirections.lean#L66) · [`nonsingular`](formal/Unified/SamplingInverse.lean#L124) · [`line_test`](formal/Unified/SamplingInverse.lean#L21) · [`vary`](formal/Unified/SamplingInverse.lean#L43)
+
+<a id="sec-35-9"></a>
+### 35.9　在整个紧区间上保持正定 · Preserving positivity on a compact interval
+
+[中文，第 175 页](../paper.md#sec-35-9) · [English, p. 175](../paper.en.md#sec-35-9)
+
+[`usable`](formal/Unified/SamplingWindow.lean#L127) · [`open_failure`](formal/Unified/SamplingDirections.lean#L126) · [`local_failure`](formal/Unified/SamplingWindow.lean#L149) · [`bad_open`](formal/Unified/SamplingWindow.lean#L165)
+
+<a id="sec-35-10"></a>
+### 35.10　把所有时刻放进给定区间 · Placing the schedule inside the window
+
+[中文，第 176 页](../paper.md#sec-35-10) · [English, p. 176](../paper.en.md#sec-35-10)
+
+[`fit_times`](formal/Unified/SamplingClock.lean#L34) · [`retime`](formal/Unified/SamplingClock.lean#L20) · [`failure_box`](formal/Unified/CriticalWindows.lean#L20) · [`window`](formal/Unified/CriticalWindows.lean#L87)
+
+<a id="sec-35-11"></a>
+### 35.11　最小性与几乎处处的判据 · Minimality and the almost-everywhere test
+
+[中文，第 177 页](../paper.md#sec-35-11) · [English, p. 177](../paper.en.md#sec-35-11)
+
+[`sharp_volume`](formal/Unified/CriticalWindows.lean#L125) · [`T70_extension`](formal/Unified/PaperCritical.lean#L51) · [`T70_states`](formal/Unified/PaperCritical.lean#L77) · [`fixed_window`](formal/Unified/KnownBound.lean#L55)
+
+<a id="sec-35-12"></a>
+### 35.12　一维边界与采样次序 · Dimension one and the order of choices
+
+[中文，第 178 页](../paper.md#sec-35-12) · [English, p. 178](../paper.en.md#sec-35-12)
+
+[`scalar_failure`](formal/Unified/SharpSampling.lean#L20) · [`T69_minimum`](formal/Unified/PaperCritical.lean#L36) · [`T70_one`](formal/Unified/PaperCritical.lean#L44) · [`T70_state_one`](formal/Unified/PaperCritical.lean#L88)
+
+<a id="sec-35-13"></a>
+### 35.13　二能级例子中的四次命中 · Four hits in two dimensions
+
+[中文，第 179 页](../paper.md#sec-35-13) · [English, p. 179](../paper.en.md#sec-35-13)
+
+[`full_frame`](formal/Unified/SamplingWindow.lean#L56) · [`march_ode`](formal/Unified/SampleEvolution.lean#L44) · [`samples`](formal/Unified/SamplingDirections.lean#L33) · [`T68`](formal/Unified/PaperCritical.lean#L17)
 
 <a id="sec-36"></a>
-### 36　讨论与结论 · Discussion and conclusions
+### 36　形式化范围与复验 · Formalization and verification
 
-[中文，第 167 页](../paper.md#sec-36) · [English, p. 167](../paper.en.md#sec-36)
+[中文，第 180 页](../paper.md#sec-36) · [English, p. 180](../paper.en.md#sec-36)
 
-[`T14`](formal/Unified/PaperExtension.lean#L40) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T48`](formal/Unified/PaperDynamics.lean#L37) · [`T51`](formal/Unified/PaperSampling.lean#L18) · [`T59`](formal/Unified/PaperBounds.lean#L34) · [`T65`](formal/Unified/PaperNearby.lean#L15)
+[`D1`](formal/Unified/Paper.lean#L28) · [`T28`](formal/Unified/PaperOrbit.lean#L22) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T55_refined`](formal/Unified/PaperSlice.lean#L16) · [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T70`](formal/Unified/PaperCritical.lean#L40)
 
-## 统一理论的公开定理 · 1,567 public theorems in Unified
+<a id="sec-37"></a>
+### 37　讨论与结论 · Discussion and conclusions
+
+[中文，第 181 页](../paper.md#sec-37) · [English, p. 181](../paper.en.md#sec-37)
+
+[`T14`](formal/Unified/PaperExtension.lean#L40) · [`T18`](formal/Unified/PaperExtension.lean#L86) · [`T39`](formal/Unified/PaperWindow.lean#L16) · [`T51`](formal/Unified/PaperSampling.lean#L18) · [`T65`](formal/Unified/PaperNearby.lean#L15) · [`T69`](formal/Unified/PaperCritical.lean#L31)
+
+## 统一理论的公开定理 · 1,654 public theorems in Unified
 
 ### [Paper](formal/Unified/Paper.lean)
 
@@ -5306,6 +5413,177 @@ Both PDFs use the same pagination. Each theorem below links to its source line.
 | <a id="proof-unified-paper-t67"></a>[`Unified.Paper.T67`](formal/Unified/PaperNearby.lean#L34) | [PaperNearby.lean · L34](formal/Unified/PaperNearby.lean#L34) |
 | <a id="proof-unified-paper-t67_positive"></a>[`Unified.Paper.T67_positive`](formal/Unified/PaperNearby.lean#L40) | [PaperNearby.lean · L40](formal/Unified/PaperNearby.lean#L40) |
 | <a id="proof-unified-paper-t67_power"></a>[`Unified.Paper.T67_power`](formal/Unified/PaperNearby.lean#L47) | [PaperNearby.lean · L47](formal/Unified/PaperNearby.lean#L47) |
+
+### [EntropyChart](formal/Unified/EntropyChart.lean)
+
+最大混合态附近的实解析矩阵对数与熵亏损 · Real analytic matrix logarithm and entropy deficit near the mixed state
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-local_log"></a>[`Unified.SharpSamples.local_log`](formal/Unified/EntropyChart.lean#L21) | [EntropyChart.lean · L21](formal/Unified/EntropyChart.lean#L21) |
+| <a id="proof-unified-sharpsamples-trace_rot"></a>[`Unified.SharpSamples.trace_rot`](formal/Unified/EntropyChart.lean#L54) | [EntropyChart.lean · L54](formal/Unified/EntropyChart.lean#L54) |
+| <a id="proof-unified-sharpsamples-trace_list"></a>[`Unified.SharpSamples.trace_list`](formal/Unified/EntropyChart.lean#L59) | [EntropyChart.lean · L59](formal/Unified/EntropyChart.lean#L59) |
+| <a id="proof-unified-sharpsamples-exp_list"></a>[`Unified.SharpSamples.exp_list`](formal/Unified/EntropyChart.lean#L63) | [EntropyChart.lean · L63](formal/Unified/EntropyChart.lean#L63) |
+| <a id="proof-unified-sharpsamples-exp_rot"></a>[`Unified.SharpSamples.exp_rot`](formal/Unified/EntropyChart.lean#L74) | [EntropyChart.lean · L74](formal/Unified/EntropyChart.lean#L74) |
+| <a id="proof-unified-sharpsamples-trace_pair"></a>[`Unified.SharpSamples.trace_pair`](formal/Unified/EntropyChart.lean#L81) | [EntropyChart.lean · L81](formal/Unified/EntropyChart.lean#L81) |
+| <a id="proof-unified-sharpsamples-scale_list"></a>[`Unified.SharpSamples.scale_list`](formal/Unified/EntropyChart.lean#L94) | [EntropyChart.lean · L94](formal/Unified/EntropyChart.lean#L94) |
+| <a id="proof-unified-sharpsamples-normalized_sum"></a>[`Unified.SharpSamples.normalized_sum`](formal/Unified/EntropyChart.lean#L104) | [EntropyChart.lean · L104](formal/Unified/EntropyChart.lean#L104) |
+| <a id="proof-unified-sharpsamples-normalized"></a>[`Unified.SharpSamples.normalized`](formal/Unified/EntropyChart.lean#L115) | [EntropyChart.lean · L115](formal/Unified/EntropyChart.lean#L115) |
+| <a id="proof-unified-sharpsamples-in_slice"></a>[`Unified.SharpSamples.in_slice`](formal/Unified/EntropyChart.lean#L143) | [EntropyChart.lean · L143](formal/Unified/EntropyChart.lean#L143) |
+| <a id="proof-unified-sharpsamples-output_inj"></a>[`Unified.SharpSamples.output_inj`](formal/Unified/EntropyChart.lean#L151) | [EntropyChart.lean · L151](formal/Unified/EntropyChart.lean#L151) |
+| <a id="proof-unified-sharpsamples-coordinate"></a>[`Unified.SharpSamples.coordinate`](formal/Unified/EntropyChart.lean#L155) | [EntropyChart.lean · L155](formal/Unified/EntropyChart.lean#L155) |
+| <a id="proof-unified-sharpsamples-mixed_id"></a>[`Unified.SharpSamples.mixed_id`](formal/Unified/EntropyChart.lean#L159) | [EntropyChart.lean · L159](formal/Unified/EntropyChart.lean#L159) |
+| <a id="proof-unified-sharpsamples-chart"></a>[`Unified.SharpSamples.chart`](formal/Unified/EntropyChart.lean#L167) | [EntropyChart.lean · L167](formal/Unified/EntropyChart.lean#L167) |
+
+### [CoherencePlane](formal/Unified/CoherencePlane.lean)
+
+厄米矩阵的二维非对角平面与相位共轭 · Off-diagonal Hermitian plane and phase conjugation
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-slot_trace"></a>[`Unified.SharpSamples.slot_trace`](formal/Unified/CoherencePlane.lean#L22) | [CoherencePlane.lean · L22](formal/Unified/CoherencePlane.lean#L22) |
+| <a id="proof-unified-sharpsamples-slot_adjoint"></a>[`Unified.SharpSamples.slot_adjoint`](formal/Unified/CoherencePlane.lean#L31) | [CoherencePlane.lean · L31](formal/Unified/CoherencePlane.lean#L31) |
+| <a id="proof-unified-sharpsamples-embed_loc"></a>[`Unified.SharpSamples.embed_loc`](formal/Unified/CoherencePlane.lean#L47) | [CoherencePlane.lean · L47](formal/Unified/CoherencePlane.lean#L47) |
+| <a id="proof-unified-sharpsamples-place_loc"></a>[`Unified.SharpSamples.place_loc`](formal/Unified/CoherencePlane.lean#L52) | [CoherencePlane.lean · L52](formal/Unified/CoherencePlane.lean#L52) |
+| <a id="proof-unified-sharpsamples-loc_coords"></a>[`Unified.SharpSamples.loc_coords`](formal/Unified/CoherencePlane.lean#L55) | [CoherencePlane.lean · L55](formal/Unified/CoherencePlane.lean#L55) |
+| <a id="proof-unified-sharpsamples-pair_free"></a>[`Unified.SharpSamples.pair_free`](formal/Unified/CoherencePlane.lean#L63) | [CoherencePlane.lean · L63](formal/Unified/CoherencePlane.lean#L63) |
+| <a id="proof-unified-sharpsamples-equal_readings"></a>[`Unified.SharpSamples.equal_readings`](formal/Unified/CoherencePlane.lean#L78) | [CoherencePlane.lean · L78](formal/Unified/CoherencePlane.lean#L78) |
+| <a id="proof-unified-sharpsamples-turn"></a>[`Unified.SharpSamples.turn`](formal/Unified/CoherencePlane.lean#L87) | [CoherencePlane.lean · L87](formal/Unified/CoherencePlane.lean#L87) |
+| <a id="proof-unified-sharpsamples-phase"></a>[`Unified.SharpSamples.phase`](formal/Unified/CoherencePlane.lean#L118) | [CoherencePlane.lean · L118](formal/Unified/CoherencePlane.lean#L118) |
+
+### [RadialFrame](formal/Unified/RadialFrame.lean)
+
+正则半径与三个相位的熵微分 · A regular radius and the entropy differential at three phases
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-at_zero"></a>[`Unified.SharpSamples.at_zero`](formal/Unified/RadialFrame.lean#L19) | [RadialFrame.lean · L19](formal/Unified/RadialFrame.lean#L19) |
+| <a id="proof-unified-sharpsamples-away"></a>[`Unified.SharpSamples.away`](formal/Unified/RadialFrame.lean#L29) | [RadialFrame.lean · L29](formal/Unified/RadialFrame.lean#L29) |
+| <a id="proof-unified-sharpsamples-radius"></a>[`Unified.SharpSamples.radius`](formal/Unified/RadialFrame.lean#L39) | [RadialFrame.lean · L39](formal/Unified/RadialFrame.lean#L39) |
+| <a id="proof-unified-sharpsamples-radial"></a>[`Unified.SharpSamples.radial`](formal/Unified/RadialFrame.lean#L73) | [RadialFrame.lean · L73](formal/Unified/RadialFrame.lean#L73) |
+| <a id="proof-unified-sharpsamples-polar"></a>[`Unified.SharpSamples.polar`](formal/Unified/RadialFrame.lean#L79) | [RadialFrame.lean · L79](formal/Unified/RadialFrame.lean#L79) |
+| <a id="proof-unified-sharpsamples-scaled_hit"></a>[`Unified.SharpSamples.scaled_hit`](formal/Unified/RadialFrame.lean#L134) | [RadialFrame.lean · L134](formal/Unified/RadialFrame.lean#L134) |
+| <a id="proof-unified-sharpsamples-around"></a>[`Unified.SharpSamples.around`](formal/Unified/RadialFrame.lean#L150) | [RadialFrame.lean · L150](formal/Unified/RadialFrame.lean#L150) |
+
+### [VisibleModes](formal/Unified/VisibleModes.lean)
+
+补基并调整附加方向的读数响应 · Basis completion with normalized responses in the added directions
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-pair_inj"></a>[`Unified.SharpSamples.pair_inj`](formal/Unified/VisibleModes.lean#L27) | [VisibleModes.lean · L27](formal/Unified/VisibleModes.lean#L27) |
+| <a id="proof-unified-sharpsamples-complement"></a>[`Unified.SharpSamples.complement`](formal/Unified/VisibleModes.lean#L33) | [VisibleModes.lean · L33](formal/Unified/VisibleModes.lean#L33) |
+| <a id="proof-unified-sharpsamples-tilted"></a>[`Unified.SharpSamples.tilted`](formal/Unified/VisibleModes.lean#L65) | [VisibleModes.lean · L65](formal/Unified/VisibleModes.lean#L65) |
+
+### [SampleEvolution](formal/Unified/SampleEvolution.lean)
+
+单个线性生成元、整圈返回与幂和分离 · One linear generator, full turns and separation by power sums
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-march_ode"></a>[`Unified.SharpSamples.march_ode`](formal/Unified/SampleEvolution.lean#L44) | [SampleEvolution.lean · L44](formal/Unified/SampleEvolution.lean#L44) |
+| <a id="proof-unified-sharpsamples-march_analytic"></a>[`Unified.SharpSamples.march_analytic`](formal/Unified/SampleEvolution.lean#L59) | [SampleEvolution.lean · L59](formal/Unified/SampleEvolution.lean#L59) |
+| <a id="proof-unified-sharpsamples-follow_analytic"></a>[`Unified.SharpSamples.follow_analytic`](formal/Unified/SampleEvolution.lean#L81) | [SampleEvolution.lean · L81](formal/Unified/SampleEvolution.lean#L81) |
+| <a id="proof-unified-sharpsamples-realize"></a>[`Unified.SharpSamples.realize`](formal/Unified/SampleEvolution.lean#L86) | [SampleEvolution.lean · L86](formal/Unified/SampleEvolution.lean#L86) |
+| <a id="proof-unified-sharpsamples-growth_step"></a>[`Unified.SharpSamples.growth_step`](formal/Unified/SampleEvolution.lean#L121) | [SampleEvolution.lean · L121](formal/Unified/SampleEvolution.lean#L121) |
+| <a id="proof-unified-sharpsamples-repeated"></a>[`Unified.SharpSamples.repeated`](formal/Unified/SampleEvolution.lean#L128) | [SampleEvolution.lean · L128](formal/Unified/SampleEvolution.lean#L128) |
+| <a id="proof-unified-sharpsamples-returns"></a>[`Unified.SharpSamples.returns`](formal/Unified/SampleEvolution.lean#L136) | [SampleEvolution.lean · L136](formal/Unified/SampleEvolution.lean#L136) |
+| <a id="proof-unified-sharpsamples-separate"></a>[`Unified.SharpSamples.separate`](formal/Unified/SampleEvolution.lean#L150) | [SampleEvolution.lean · L150](formal/Unified/SampleEvolution.lean#L150) |
+
+### [SamplingDirections](formal/Unified/SamplingDirections.lean)
+
+采样等式的一阶变化与非刚性开邻域 · First variations of samples and an open neighbourhood of nonrigidity
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-samples"></a>[`Unified.SharpSamples.samples`](formal/Unified/SamplingDirections.lean#L33) | [SamplingDirections.lean · L33](formal/Unified/SamplingDirections.lean#L33) |
+| <a id="proof-unified-sharpsamples-base_hits"></a>[`Unified.SharpSamples.base_hits`](formal/Unified/SamplingDirections.lean#L41) | [SamplingDirections.lean · L41](formal/Unified/SamplingDirections.lean#L41) |
+| <a id="proof-unified-sharpsamples-row_return"></a>[`Unified.SharpSamples.row_return`](formal/Unified/SamplingDirections.lean#L52) | [SamplingDirections.lean · L52](formal/Unified/SamplingDirections.lean#L52) |
+| <a id="proof-unified-sharpsamples-rows_separate"></a>[`Unified.SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66) | [SamplingDirections.lean · L66](formal/Unified/SamplingDirections.lean#L66) |
+| <a id="proof-unified-sharpsamples-at_start"></a>[`Unified.SharpSamples.at_start`](formal/Unified/SamplingDirections.lean#L91) | [SamplingDirections.lean · L91](formal/Unified/SamplingDirections.lean#L91) |
+| <a id="proof-unified-sharpsamples-cross_velocity"></a>[`Unified.SharpSamples.cross_velocity`](formal/Unified/SamplingDirections.lean#L94) | [SamplingDirections.lean · L94](formal/Unified/SamplingDirections.lean#L94) |
+| <a id="proof-unified-sharpsamples-cross_reading"></a>[`Unified.SharpSamples.cross_reading`](formal/Unified/SamplingDirections.lean#L102) | [SamplingDirections.lean · L102](formal/Unified/SamplingDirections.lean#L102) |
+| <a id="proof-unified-sharpsamples-another_reading"></a>[`Unified.SharpSamples.another_reading`](formal/Unified/SamplingDirections.lean#L116) | [SamplingDirections.lean · L116](formal/Unified/SamplingDirections.lean#L116) |
+| <a id="proof-unified-sharpsamples-open_failure"></a>[`Unified.SharpSamples.open_failure`](formal/Unified/SamplingDirections.lean#L126) | [SamplingDirections.lean · L126](formal/Unified/SamplingDirections.lean#L126) |
+
+### [SamplingInverse](formal/Unified/SamplingInverse.lean)
+
+参数微分可逆与采样时刻的独立扰动 · Invertible parameter differential and independent time perturbations
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-line_test"></a>[`Unified.SharpSamples.line_test`](formal/Unified/SamplingInverse.lean#L21) | [SamplingInverse.lean · L21](formal/Unified/SamplingInverse.lean#L21) |
+| <a id="proof-unified-sharpsamples-vary"></a>[`Unified.SharpSamples.vary`](formal/Unified/SamplingInverse.lean#L43) | [SamplingInverse.lean · L43](formal/Unified/SamplingInverse.lean#L43) |
+| <a id="proof-unified-sharpsamples-observe_analytic"></a>[`Unified.SharpSamples.observe_analytic`](formal/Unified/SamplingInverse.lean#L90) | [SamplingInverse.lean · L90](formal/Unified/SamplingInverse.lean#L90) |
+| <a id="proof-unified-sharpsamples-residual_analytic"></a>[`Unified.SharpSamples.residual_analytic`](formal/Unified/SamplingInverse.lean#L95) | [SamplingInverse.lean · L95](formal/Unified/SamplingInverse.lean#L95) |
+| <a id="proof-unified-sharpsamples-zero_error"></a>[`Unified.SharpSamples.zero_error`](formal/Unified/SamplingInverse.lean#L103) | [SamplingInverse.lean · L103](formal/Unified/SamplingInverse.lean#L103) |
+| <a id="proof-unified-sharpsamples-direction"></a>[`Unified.SharpSamples.direction`](formal/Unified/SamplingInverse.lean#L106) | [SamplingInverse.lean · L106](formal/Unified/SamplingInverse.lean#L106) |
+| <a id="proof-unified-sharpsamples-nonsingular"></a>[`Unified.SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) | [SamplingInverse.lean · L124](formal/Unified/SamplingInverse.lean#L124) |
+
+### [SamplingWindow](formal/Unified/SamplingWindow.lean)
+
+基准椭圆与紧集上统一保持正定的反例 · The reference ellipse and positive definite failures on compact sets
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-full_rank"></a>[`Unified.SharpSamples.full_rank`](formal/Unified/SamplingWindow.lean#L22) | [SamplingWindow.lean · L22](formal/Unified/SamplingWindow.lean#L22) |
+| <a id="proof-unified-sharpsamples-all_phases"></a>[`Unified.SharpSamples.all_phases`](formal/Unified/SamplingWindow.lean#L36) | [SamplingWindow.lean · L36](formal/Unified/SamplingWindow.lean#L36) |
+| <a id="proof-unified-sharpsamples-full_frame"></a>[`Unified.SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) | [SamplingWindow.lean · L56](formal/Unified/SamplingWindow.lean#L56) |
+| <a id="proof-unified-sharpsamples-full_system"></a>[`Unified.SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) | [SamplingWindow.lean · L94](formal/Unified/SamplingWindow.lean#L94) |
+| <a id="proof-unified-sharpsamples-usable"></a>[`Unified.SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127) | [SamplingWindow.lean · L127](formal/Unified/SamplingWindow.lean#L127) |
+| <a id="proof-unified-sharpsamples-local_failure"></a>[`Unified.SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) | [SamplingWindow.lean · L149](formal/Unified/SamplingWindow.lean#L149) |
+| <a id="proof-unified-sharpsamples-bad_open"></a>[`Unified.SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) | [SamplingWindow.lean · L165](formal/Unified/SamplingWindow.lean#L165) |
+
+### [SamplingClock](formal/Unified/SamplingClock.lean)
+
+把整组失效时刻移入指定区间 · Placing a set of failing times in a prescribed interval
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-retime"></a>[`Unified.SharpSamples.retime`](formal/Unified/SamplingClock.lean#L20) | [SamplingClock.lean · L20](formal/Unified/SamplingClock.lean#L20) |
+| <a id="proof-unified-sharpsamples-fit_times"></a>[`Unified.SharpSamples.fit_times`](formal/Unified/SamplingClock.lean#L34) | [SamplingClock.lean · L34](formal/Unified/SamplingClock.lean#L34) |
+| <a id="proof-unified-sharpsamples-fit_window"></a>[`Unified.SharpSamples.fit_window`](formal/Unified/SamplingClock.lean#L48) | [SamplingClock.lean · L48](formal/Unified/SamplingClock.lean#L48) |
+
+### [CriticalWindows](formal/Unified/CriticalWindows.lean)
+
+失效开盒、正测度与正定窗口的精确阈值 · Open boxes of failures, positive measure and the exact window threshold
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-failure_box"></a>[`Unified.SharpSamples.failure_box`](formal/Unified/CriticalWindows.lean#L20) | [CriticalWindows.lean · L20](formal/Unified/CriticalWindows.lean#L20) |
+| <a id="proof-unified-sharpsamples-critical_windows"></a>[`Unified.SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) | [CriticalWindows.lean · L45](formal/Unified/CriticalWindows.lean#L45) |
+| <a id="proof-unified-sharpsamples-sharp"></a>[`Unified.SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59) | [CriticalWindows.lean · L59](formal/Unified/CriticalWindows.lean#L59) |
+| <a id="proof-unified-sharpsamples-failure-bad"></a>[`Unified.SharpSamples.Failure.bad`](formal/Unified/CriticalWindows.lean#L83) | [CriticalWindows.lean · L83](formal/Unified/CriticalWindows.lean#L83) |
+| <a id="proof-unified-sharpsamples-failure-window"></a>[`Unified.SharpSamples.Failure.window`](formal/Unified/CriticalWindows.lean#L87) | [CriticalWindows.lean · L87](formal/Unified/CriticalWindows.lean#L87) |
+| <a id="proof-unified-sharpsamples-sharp_window"></a>[`Unified.SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) | [CriticalWindows.lean · L105](formal/Unified/CriticalWindows.lean#L105) |
+| <a id="proof-unified-sharpsamples-sharp_volume"></a>[`Unified.SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) | [CriticalWindows.lean · L125](formal/Unified/CriticalWindows.lean#L125) |
+
+### [SharpSampling](formal/Unified/SharpSampling.lean)
+
+全维数精确阈值与一维合法区间 · Sharp counts in all dimensions and valid scalar intervals
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-sharpsamples-scalar_failure"></a>[`Unified.SharpSamples.scalar_failure`](formal/Unified/SharpSampling.lean#L20) | [SharpSampling.lean · L20](formal/Unified/SharpSampling.lean#L20) |
+| <a id="proof-unified-sharpsamples-sharp_all"></a>[`Unified.SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) | [SharpSampling.lean · L47](formal/Unified/SharpSampling.lean#L47) |
+| <a id="proof-unified-sharpsamples-volume_all"></a>[`Unified.SharpSamples.volume_all`](formal/Unified/SharpSampling.lean#L63) | [SharpSampling.lean · L63](formal/Unified/SharpSampling.lean#L63) |
+| <a id="proof-unified-sharpsamples-one_state"></a>[`Unified.SharpSamples.one_state`](formal/Unified/SharpSampling.lean#L78) | [SharpSampling.lean · L78](formal/Unified/SharpSampling.lean#L78) |
+| <a id="proof-unified-sharpsamples-one_window"></a>[`Unified.SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89) | [SharpSampling.lean · L89](formal/Unified/SharpSampling.lean#L89) |
+
+### [PaperCritical](formal/Unified/PaperCritical.lean)
+
+开集反例与精确采样数的定理 68–70 · Theorems 68–70 on open sets of failures and sharp counts
+
+| 声明 / Declaration | 源文件 / Source |
+|---|---|
+| <a id="proof-unified-paper-t68"></a>[`Unified.Paper.T68`](formal/Unified/PaperCritical.lean#L17) | [PaperCritical.lean · L17](formal/Unified/PaperCritical.lean#L17) |
+| <a id="proof-unified-paper-t69"></a>[`Unified.Paper.T69`](formal/Unified/PaperCritical.lean#L31) | [PaperCritical.lean · L31](formal/Unified/PaperCritical.lean#L31) |
+| <a id="proof-unified-paper-t69_minimum"></a>[`Unified.Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) | [PaperCritical.lean · L36](formal/Unified/PaperCritical.lean#L36) |
+| <a id="proof-unified-paper-t70"></a>[`Unified.Paper.T70`](formal/Unified/PaperCritical.lean#L40) | [PaperCritical.lean · L40](formal/Unified/PaperCritical.lean#L40) |
+| <a id="proof-unified-paper-t70_one"></a>[`Unified.Paper.T70_one`](formal/Unified/PaperCritical.lean#L44) | [PaperCritical.lean · L44](formal/Unified/PaperCritical.lean#L44) |
+| <a id="proof-unified-paper-t70_extension"></a>[`Unified.Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) | [PaperCritical.lean · L51](formal/Unified/PaperCritical.lean#L51) |
+| <a id="proof-unified-paper-t70_states"></a>[`Unified.Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) | [PaperCritical.lean · L77](formal/Unified/PaperCritical.lean#L77) |
+| <a id="proof-unified-paper-t70_state_one"></a>[`Unified.Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88) | [PaperCritical.lean · L88](formal/Unified/PaperCritical.lean#L88) |
 
 ## 两篇原稿的结论 · 65 selected upstream results
 

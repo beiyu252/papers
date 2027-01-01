@@ -1,10 +1,11 @@
 import Unified.PaperPeriods
 import Unified.PaperNearby
+import Unified.PaperCritical
 
 /-!
 # Unified symmetry and order information
 
-* Unified.Paper.D1–D7, T1–T67: a direct checklist in manuscript order.
+* Unified.Paper.D1–D7, T1–T70: a direct checklist in manuscript order.
 * Unified.experiment_gap and unique_value_optimum: exact variational identity.
 * Unified.point_information, compact_relative: the two experimental
   components and ordinary quantum relative entropies with explicit support.
@@ -36,4 +37,6 @@ import Unified.PaperNearby
 * Unified.Paper.T61–T62: exact error envelopes on bounded sampling sets.
 * Unified.Paper.T63–T65: simultaneous errors in the state and entropy in bits.
 * Unified.Paper.T66–T67: polynomial and analytic tests for both tolerances.
+* Unified.Paper.T68: open sets of failures with full rank on the entire interval.
+* Unified.Paper.T69, T70: exact counts for a generator specified before sampling.
 -/

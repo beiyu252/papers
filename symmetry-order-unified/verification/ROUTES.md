@@ -2,9 +2,9 @@
 
 [复验 / Rebuild](README.md) · [索引 / Index](PROOFS.md) · [Audit.lean](formal/Audit.lean) · [REPLAY.txt](REPLAY.txt) · [RoutePaths.lean](RoutePaths.lean) · [ROUTE_PATHS.txt](ROUTE_PATHS.txt)
 
-共 60 个入口，422 个要求出现的依赖，89 个指定排除项。展开各行查看从入口到依赖的路径。每个箭头都表示前一声明的证明项或类型直接引用后一声明。取一条最短路径，不表示引用途径唯一。排除项检查的是整个依赖闭包。
+共 70 个入口，507 个要求出现的依赖，111 个指定排除项。展开各行查看从入口到依赖的路径。每个箭头都表示前一声明的证明项或类型直接引用后一声明。取一条最短路径，不表示引用途径唯一。排除项检查的是整个依赖闭包。
 
-The 60 entries have 422 required dependencies and 89 specified exclusions. Expand a group to see one shortest path per target. Arrows follow direct references in values or types. A path need not be unique. Exclusions are tested on the whole dependency closure.
+The 70 entries have 507 required dependencies and 111 specified exclusions. Expand a group to see one shortest path per target. Arrows follow direct references in values or types. A path need not be unique. Exclusions are tested on the whole dependency closure.
 
 路径保留 Lean 生成的 `Incidence.residual_zero._simp_1_5`，链接指向产生它的声明。未显示的公共命名空间前缀为 `Unified.`。
 
@@ -74,6 +74,16 @@ The generated helper `Incidence.residual_zero._simp_1_5` links to its parent dec
 | 58 | [`Paper.T67_power`](#route-58) | [§34.2](../paper.md#sec-34-2) · [EN](../paper.en.md#sec-34-2) | 3 | 1 |
 | 59 | [`Contact.profile`](#route-59) | [§22.2](../paper.md#sec-22-2) · [EN](../paper.en.md#sec-22-2) | 7 | 4 |
 | 60 | [`Window.compact_samples`](#route-60) | [§23.2](../paper.md#sec-23-2) · [EN](../paper.en.md#sec-23-2) | 6 | 1 |
+| 61 | [`Paper.T68`](#route-61) | [§35](../paper.md#sec-35) · [EN](../paper.en.md#sec-35) | 29 | 2 |
+| 62 | [`Paper.T69`](#route-62) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 9 | 3 |
+| 63 | [`Paper.T69_minimum`](#route-63) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 5 | 2 |
+| 64 | [`Paper.T70`](#route-64) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 5 | 2 |
+| 65 | [`Paper.T70_one`](#route-65) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 3 | 3 |
+| 66 | [`Paper.T70_extension`](#route-66) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 5 | 2 |
+| 67 | [`Paper.T70_states`](#route-67) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 5 | 2 |
+| 68 | [`Paper.T70_state_one`](#route-68) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 3 | 2 |
+| 69 | [`SharpSamples.bad_open`](#route-69) | [§35.9](../paper.md#sec-35-9) · [EN](../paper.en.md#sec-35-9) | 18 | 2 |
+| 70 | [`SharpSamples.sharp_volume`](#route-70) | [§35.1](../paper.md#sec-35-1) · [EN](../paper.en.md#sec-35-1) | 3 | 2 |
 
 <a id="route-1"></a>
 
@@ -1576,5 +1586,285 @@ The generated helper `Incidence.residual_zero._simp_1_5` links to its parent dec
 **421.** [`Window.compact_samples`](formal/Unified/WindowTotals.lean#L44) → [`Window.bits_samples`](formal/Unified/WindowTotals.lean#L31) → [`Window.Solves.from_samples`](formal/Unified/WindowSamples.lean#L51) → [`Contact.at_limit`](formal/Unified/PartialOrbit.lean#L32)
 
 **422.** [`Window.compact_samples`](formal/Unified/WindowTotals.lean#L44) → [`Window.bits_samples`](formal/Unified/WindowTotals.lean#L31) → [`Window.Solves.from_samples`](formal/Unified/WindowSamples.lean#L51) → [`Contact.at_limit`](formal/Unified/PartialOrbit.lean#L32) → [`Paper.T28`](formal/Unified/PaperOrbit.lean#L22)
+
+</details>
+
+<a id="route-61"></a>
+
+### 61 · [`Paper.T68`](formal/Unified/PaperCritical.lean#L17)
+
+排除 / Excluded　[`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49) · [`Lower.lower`](formal/Unified/SamplingLowerBound.lean#L57)
+
+<details>
+<summary>展开路径 · Show paths (29)</summary>
+
+**423.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**424.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.failure_box`](formal/Unified/CriticalWindows.lean#L20)
+
+**425.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.fit_window`](formal/Unified/SamplingClock.lean#L48)
+
+**426.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.fit_window`](formal/Unified/SamplingClock.lean#L48) → [`SharpSamples.retime`](formal/Unified/SamplingClock.lean#L20)
+
+**427.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165)
+
+**428.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94)
+
+**429.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56)
+
+**430.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.all_phases`](formal/Unified/SamplingWindow.lean#L36)
+
+**431.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.all_phases`](formal/Unified/SamplingWindow.lean#L36) → [`SharpSamples.full_rank`](formal/Unified/SamplingWindow.lean#L22)
+
+**432.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.chart`](formal/Unified/EntropyChart.lean#L167)
+
+**433.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.chart`](formal/Unified/EntropyChart.lean#L167) → [`SharpSamples.local_log`](formal/Unified/EntropyChart.lean#L21)
+
+**434.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.chart`](formal/Unified/EntropyChart.lean#L167) → [`SharpSamples.normalized`](formal/Unified/EntropyChart.lean#L115)
+
+**435.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.scaled_hit`](formal/Unified/RadialFrame.lean#L134) → [`SharpSamples.polar`](formal/Unified/RadialFrame.lean#L79)
+
+**436.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.radius`](formal/Unified/RadialFrame.lean#L39)
+
+**437.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.tilted`](formal/Unified/VisibleModes.lean#L65)
+
+**438.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.tilted`](formal/Unified/VisibleModes.lean#L65) → [`SharpSamples.complement`](formal/Unified/VisibleModes.lean#L33)
+
+**439.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.realize`](formal/Unified/SampleEvolution.lean#L86)
+
+**440.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.realize`](formal/Unified/SampleEvolution.lean#L86) → [`SharpSamples.march_ode`](formal/Unified/SampleEvolution.lean#L44)
+
+**441.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66) → [`SharpSamples.separate`](formal/Unified/SampleEvolution.lean#L150)
+
+**442.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149)
+
+**443.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.vary`](formal/Unified/SamplingInverse.lean#L43)
+
+**444.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.vary`](formal/Unified/SamplingInverse.lean#L43) → [`SharpSamples.line_test`](formal/Unified/SamplingInverse.lean#L21)
+
+**445.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124)
+
+**446.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.direction`](formal/Unified/SamplingInverse.lean#L106)
+
+**447.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66)
+
+**448.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127) → [`SharpSamples.open_failure`](formal/Unified/SamplingDirections.lean#L126)
+
+**449.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) → [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127) → [`SharpSamples.open_failure`](formal/Unified/SamplingDirections.lean#L126) → [`SharpSamples.another_reading`](formal/Unified/SamplingDirections.lean#L116) → [`SharpSamples.cross_reading`](formal/Unified/SamplingDirections.lean#L102)
+
+**450.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.Failure.window`](formal/Unified/CriticalWindows.lean#L87)
+
+**451.** [`Paper.T68`](formal/Unified/PaperCritical.lean#L17) → [`SharpSamples.Failure.window`](formal/Unified/CriticalWindows.lean#L87) → [`Contact.finite_hits`](formal/Unified/PartialOrbit.lean#L55)
+
+</details>
+
+<a id="route-62"></a>
+
+### 62 · [`Paper.T69`](formal/Unified/PaperCritical.lean#L31)
+
+排除 / Excluded　[`Incidence.bracket`](formal/Unified/ScheduleBounds.lean#L57) · [`Lower.lower`](formal/Unified/SamplingLowerBound.lean#L57) · [`Incidence.uniform_generic`](formal/Unified/UniformEntropy.lean#L77)
+
+<details>
+<summary>展开路径 · Show paths (9)</summary>
+
+**452.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47)
+
+**453.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.volume_all`](formal/Unified/SharpSampling.lean#L63)
+
+**454.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.volume_all`](formal/Unified/SharpSampling.lean#L63) → [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125)
+
+**455.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59)
+
+**456.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`SharpSamples.scalar_failure`](formal/Unified/SharpSampling.lean#L20)
+
+**457.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**458.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+**459.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49) → [`Incidence.fixed_dimension`](formal/Unified/KnownBound.lean#L41)
+
+**460.** [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`Incidence.prescribed`](formal/Unified/ScheduleBounds.lean#L23)
+
+</details>
+
+<a id="route-63"></a>
+
+### 63 · [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36)
+
+排除 / Excluded　[`SharpSamples.volume_all`](formal/Unified/SharpSampling.lean#L63) · [`Incidence.bracket`](formal/Unified/ScheduleBounds.lean#L57)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**461.** [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47)
+
+**462.** [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59)
+
+**463.** [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**464.** [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) → [`Incidence.adequate`](formal/Unified/ScheduleBounds.lean#L44)
+
+**465.** [`Paper.T69_minimum`](formal/Unified/PaperCritical.lean#L36) → [`Incidence.adequate`](formal/Unified/ScheduleBounds.lean#L44) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+</details>
+
+<a id="route-64"></a>
+
+### 64 · [`Paper.T70`](formal/Unified/PaperCritical.lean#L40)
+
+排除 / Excluded　[`Incidence.uniform_generic`](formal/Unified/UniformEntropy.lean#L77) · [`SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**466.** [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105)
+
+**467.** [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**468.** [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`SharpSamples.Failure.window`](formal/Unified/CriticalWindows.lean#L87)
+
+**469.** [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`Incidence.fixed_window`](formal/Unified/KnownBound.lean#L55)
+
+**470.** [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`SharpSamples.sharp`](formal/Unified/CriticalWindows.lean#L59) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+</details>
+
+<a id="route-65"></a>
+
+### 65 · [`Paper.T70_one`](formal/Unified/PaperCritical.lean#L44)
+
+排除 / Excluded　[`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) · [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49) · [`Paper.T28`](formal/Unified/PaperOrbit.lean#L22)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**471.** [`Paper.T70_one`](formal/Unified/PaperCritical.lean#L44) → [`SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89)
+
+**472.** [`Paper.T70_one`](formal/Unified/PaperCritical.lean#L44) → [`SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89) → [`SharpSamples.one_state`](formal/Unified/SharpSampling.lean#L78)
+
+**473.** [`Paper.T70_one`](formal/Unified/PaperCritical.lean#L44) → [`SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89) → [`SharpSamples.one_state`](formal/Unified/SharpSampling.lean#L78) → [`uniform_state`](formal/Unified/Family.lean#L34)
+
+</details>
+
+<a id="route-66"></a>
+
+### 66 · [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51)
+
+排除 / Excluded　[`Incidence.uniform_generic`](formal/Unified/UniformEntropy.lean#L77) · [`Lower.lower`](formal/Unified/SamplingLowerBound.lean#L57)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**474.** [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T70`](formal/Unified/PaperCritical.lean#L40)
+
+**475.** [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T69`](formal/Unified/PaperCritical.lean#L31)
+
+**476.** [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Incidence.fixed_window`](formal/Unified/KnownBound.lean#L55)
+
+**477.** [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**478.** [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T69`](formal/Unified/PaperCritical.lean#L31) → [`SharpSamples.sharp_all`](formal/Unified/SharpSampling.lean#L47) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+</details>
+
+<a id="route-67"></a>
+
+### 67 · [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77)
+
+排除 / Excluded　[`Incidence.uniform_generic`](formal/Unified/UniformEntropy.lean#L77) · [`SharpSamples.one_window`](formal/Unified/SharpSampling.lean#L89)
+
+<details>
+<summary>展开路径 · Show paths (5)</summary>
+
+**479.** [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) → [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51)
+
+**480.** [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) → [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T70`](formal/Unified/PaperCritical.lean#L40)
+
+**481.** [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) → [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T69`](formal/Unified/PaperCritical.lean#L31)
+
+**482.** [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) → [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Incidence.fixed_window`](formal/Unified/KnownBound.lean#L55)
+
+**483.** [`Paper.T70_states`](formal/Unified/PaperCritical.lean#L77) → [`Paper.T70_extension`](formal/Unified/PaperCritical.lean#L51) → [`Paper.T70`](formal/Unified/PaperCritical.lean#L40) → [`SharpSamples.sharp_window`](formal/Unified/CriticalWindows.lean#L105) → [`SharpSamples.Failure.window`](formal/Unified/CriticalWindows.lean#L87)
+
+</details>
+
+<a id="route-68"></a>
+
+### 68 · [`Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88)
+
+排除 / Excluded　[`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45) · [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**484.** [`Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88) → [`SharpSamples.one_state`](formal/Unified/SharpSampling.lean#L78)
+
+**485.** [`Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88) → [`Window.Solves.constant`](formal/Unified/WindowSamples.lean#L65)
+
+**486.** [`Paper.T70_state_one`](formal/Unified/PaperCritical.lean#L88) → [`SharpSamples.one_state`](formal/Unified/SharpSampling.lean#L78) → [`uniform_state`](formal/Unified/Family.lean#L34)
+
+</details>
+
+<a id="route-69"></a>
+
+### 69 · [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165)
+
+排除 / Excluded　[`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49) · [`Paper.T28`](formal/Unified/PaperOrbit.lean#L22)
+
+<details>
+<summary>展开路径 · Show paths (18)</summary>
+
+**487.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94)
+
+**488.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56)
+
+**489.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.scaled_hit`](formal/Unified/RadialFrame.lean#L134)
+
+**490.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.scaled_hit`](formal/Unified/RadialFrame.lean#L134) → [`SharpSamples.radial`](formal/Unified/RadialFrame.lean#L73) → [`SharpSamples.phase`](formal/Unified/CoherencePlane.lean#L118)
+
+**491.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.scaled_hit`](formal/Unified/RadialFrame.lean#L134) → [`SharpSamples.radial`](formal/Unified/RadialFrame.lean#L73) → [`SharpSamples.phase`](formal/Unified/CoherencePlane.lean#L118) → [`SharpSamples.turn`](formal/Unified/CoherencePlane.lean#L87)
+
+**492.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.radius`](formal/Unified/RadialFrame.lean#L39) → [`SharpSamples.away`](formal/Unified/RadialFrame.lean#L29)
+
+**493.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.chart`](formal/Unified/EntropyChart.lean#L167) → [`SharpSamples.normalized`](formal/Unified/EntropyChart.lean#L115) → [`SharpSamples.normalized_sum`](formal/Unified/EntropyChart.lean#L104)
+
+**494.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.tilted`](formal/Unified/VisibleModes.lean#L65)
+
+**495.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.full_system`](formal/Unified/SamplingWindow.lean#L94) → [`SharpSamples.full_frame`](formal/Unified/SamplingWindow.lean#L56) → [`SharpSamples.all_phases`](formal/Unified/SamplingWindow.lean#L36) → [`SharpSamples.full_rank`](formal/Unified/SamplingWindow.lean#L22)
+
+**496.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149)
+
+**497.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.zero_error`](formal/Unified/SamplingInverse.lean#L103)
+
+**498.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127)
+
+**499.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66)
+
+**500.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66) → [`SharpSamples.row_return`](formal/Unified/SamplingDirections.lean#L52)
+
+**501.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66) → [`SharpSamples.returns`](formal/Unified/SampleEvolution.lean#L136) → [`SharpSamples.repeated`](formal/Unified/SampleEvolution.lean#L128)
+
+**502.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.nonsingular`](formal/Unified/SamplingInverse.lean#L124) → [`SharpSamples.rows_separate`](formal/Unified/SamplingDirections.lean#L66) → [`SharpSamples.returns`](formal/Unified/SampleEvolution.lean#L136) → [`SharpSamples.repeated`](formal/Unified/SampleEvolution.lean#L128) → [`SharpSamples.growth_step`](formal/Unified/SampleEvolution.lean#L121)
+
+**503.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127) → [`SharpSamples.open_failure`](formal/Unified/SamplingDirections.lean#L126)
+
+**504.** [`SharpSamples.bad_open`](formal/Unified/SamplingWindow.lean#L165) → [`SharpSamples.local_failure`](formal/Unified/SamplingWindow.lean#L149) → [`SharpSamples.usable`](formal/Unified/SamplingWindow.lean#L127) → [`SharpSamples.open_failure`](formal/Unified/SamplingDirections.lean#L126) → [`SharpSamples.another_reading`](formal/Unified/SamplingDirections.lean#L116)
+
+</details>
+
+<a id="route-70"></a>
+
+### 70 · [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125)
+
+排除 / Excluded　[`Incidence.bracket`](formal/Unified/ScheduleBounds.lean#L57) · [`Lower.lower`](formal/Unified/SamplingLowerBound.lean#L57)
+
+<details>
+<summary>展开路径 · Show paths (3)</summary>
+
+**505.** [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) → [`SharpSamples.Failure.bad`](formal/Unified/CriticalWindows.lean#L83)
+
+**506.** [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) → [`SharpSamples.critical_windows`](formal/Unified/CriticalWindows.lean#L45)
+
+**507.** [`SharpSamples.sharp_volume`](formal/Unified/CriticalWindows.lean#L125) → [`Incidence.fixed_generic`](formal/Unified/KnownBound.lean#L49)
 
 </details>

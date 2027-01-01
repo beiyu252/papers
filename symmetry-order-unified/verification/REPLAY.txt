@@ -399,6 +399,18 @@ module Unified.MinorantPolynomial   declarations 6
 module Unified.PolynomialTolerance   declarations 6
 module Unified.PaperTolerance   declarations 7
 module Unified.PaperNearby   declarations 6
+module Unified.EntropyChart   declarations 18
+module Unified.CoherencePlane   declarations 15
+module Unified.RadialFrame   declarations 27
+module Unified.VisibleModes   declarations 16
+module Unified.SampleEvolution   declarations 43
+module Unified.SamplingDirections   declarations 39
+module Unified.SamplingInverse   declarations 11
+module Unified.SamplingWindow   declarations 13
+module Unified.SamplingClock   declarations 3
+module Unified.CriticalWindows   declarations 11
+module Unified.SharpSampling   declarations 9
+module Unified.PaperCritical   declarations 9
 module Unified   declarations 0
 checked SymmetryOrder.Prediction.MatrixStates.physical_readings
 checked SymmetryOrder.Prediction.MatrixStates.criterion
@@ -2032,6 +2044,93 @@ checked Unified.Paper.T66
 checked Unified.Paper.T67
 checked Unified.Paper.T67_positive
 checked Unified.Paper.T67_power
+checked Unified.SharpSamples.local_log
+checked Unified.SharpSamples.trace_rot
+checked Unified.SharpSamples.trace_list
+checked Unified.SharpSamples.exp_list
+checked Unified.SharpSamples.exp_rot
+checked Unified.SharpSamples.trace_pair
+checked Unified.SharpSamples.scale_list
+checked Unified.SharpSamples.normalized_sum
+checked Unified.SharpSamples.normalized
+checked Unified.SharpSamples.in_slice
+checked Unified.SharpSamples.output_inj
+checked Unified.SharpSamples.coordinate
+checked Unified.SharpSamples.mixed_id
+checked Unified.SharpSamples.chart
+checked Unified.SharpSamples.slot_trace
+checked Unified.SharpSamples.slot_adjoint
+checked Unified.SharpSamples.embed_loc
+checked Unified.SharpSamples.place_loc
+checked Unified.SharpSamples.loc_coords
+checked Unified.SharpSamples.pair_free
+checked Unified.SharpSamples.equal_readings
+checked Unified.SharpSamples.turn
+checked Unified.SharpSamples.phase
+checked Unified.SharpSamples.at_zero
+checked Unified.SharpSamples.away
+checked Unified.SharpSamples.radius
+checked Unified.SharpSamples.radial
+checked Unified.SharpSamples.polar
+checked Unified.SharpSamples.scaled_hit
+checked Unified.SharpSamples.around
+checked Unified.SharpSamples.pair_inj
+checked Unified.SharpSamples.complement
+checked Unified.SharpSamples.tilted
+checked Unified.SharpSamples.march_ode
+checked Unified.SharpSamples.march_analytic
+checked Unified.SharpSamples.follow_analytic
+checked Unified.SharpSamples.realize
+checked Unified.SharpSamples.growth_step
+checked Unified.SharpSamples.repeated
+checked Unified.SharpSamples.returns
+checked Unified.SharpSamples.separate
+checked Unified.SharpSamples.samples
+checked Unified.SharpSamples.base_hits
+checked Unified.SharpSamples.row_return
+checked Unified.SharpSamples.rows_separate
+checked Unified.SharpSamples.at_start
+checked Unified.SharpSamples.cross_velocity
+checked Unified.SharpSamples.cross_reading
+checked Unified.SharpSamples.another_reading
+checked Unified.SharpSamples.open_failure
+checked Unified.SharpSamples.line_test
+checked Unified.SharpSamples.vary
+checked Unified.SharpSamples.observe_analytic
+checked Unified.SharpSamples.residual_analytic
+checked Unified.SharpSamples.zero_error
+checked Unified.SharpSamples.direction
+checked Unified.SharpSamples.nonsingular
+checked Unified.SharpSamples.full_rank
+checked Unified.SharpSamples.all_phases
+checked Unified.SharpSamples.full_frame
+checked Unified.SharpSamples.full_system
+checked Unified.SharpSamples.usable
+checked Unified.SharpSamples.local_failure
+checked Unified.SharpSamples.bad_open
+checked Unified.SharpSamples.retime
+checked Unified.SharpSamples.fit_times
+checked Unified.SharpSamples.fit_window
+checked Unified.SharpSamples.failure_box
+checked Unified.SharpSamples.critical_windows
+checked Unified.SharpSamples.sharp
+checked Unified.SharpSamples.Failure.bad
+checked Unified.SharpSamples.Failure.window
+checked Unified.SharpSamples.sharp_window
+checked Unified.SharpSamples.sharp_volume
+checked Unified.SharpSamples.scalar_failure
+checked Unified.SharpSamples.sharp_all
+checked Unified.SharpSamples.volume_all
+checked Unified.SharpSamples.one_state
+checked Unified.SharpSamples.one_window
+checked Unified.Paper.T68
+checked Unified.Paper.T69
+checked Unified.Paper.T69_minimum
+checked Unified.Paper.T70
+checked Unified.Paper.T70_one
+checked Unified.Paper.T70_extension
+checked Unified.Paper.T70_states
+checked Unified.Paper.T70_state_one
 route Unified.Paper.T28   includes #[Unified.Phases.monodromy_rigidity, Unified.Phases.expansion, Unified.BoundedChain.reflection, Unified.Phases.reaches, Unified.Phases.impossible, Unified.Phases.transfer, Unified.SpectralChart.select, Unified.DeterminantGerm.algebraic, Unified.TimeContinuation.continue_spectrum, Unified.Monodromy.rigidity, Unified.Monodromy.positive_arc, Unified.Monodromy.positive_points, Unified.Monodromy.simultaneous_relations, Unified.Monodromy.period_relation, Unified.BranchModel.log_chart, Unified.Monodromy.branchPoly_constant, Unified.Monodromy.lift_convex, Unified.Monodromy.first_return, Unified.Monodromy.Repeats.holomorphic, Unified.Monodromy.algebraic_pole, Unified.Monodromy.order_zero, Unified.Monodromy.puncture_limit, Unified.Monodromy.infinite_center, Unified.Monodromy.sphere, Unified.IntegralSpace.integral_span, Unified.IntegralSpace.twice, Unified.IntegralSpace.log_difference, Unified.Monodromy.strict_pairing]   excludes #[Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.EntropyOrbit.accumulating]
 route Unified.Paper.T29   includes #[Unified.EntropyOrbit.family, Unified.EntropyOrbit.uncountable]   excludes #[Unified.Phases.monodromy_rigidity]
 route Unified.Paper.T30   includes #[Unified.Monodromy.unique_path, Unified.Monodromy.FollowsLog.germs, Unified.Monodromy.FollowsLog.unique, Unified.Monodromy.path_lift, Unified.BranchModel.neighborhood]   excludes #[Unified.Monodromy.order_zero]
@@ -2092,5 +2191,15 @@ route Unified.Paper.T67_positive   includes #[Unified.Paper.T65, Unified.Nearby.
 route Unified.Paper.T67_power   includes #[Unified.Paper.T65, Unified.Nearby.power_fails, Unified.Nearby.dominated]   excludes #[Unified.Nearby.polynomial_test]
 route Unified.Contact.profile   includes #[Unified.Contact.propagates, Unified.Contact.open_profile, Unified.Contact.hermitian_global, Unified.Contact.trace_global, Unified.Contact.vanished, Unified.Splitting.log_obstruction, Unified.Splitting.analytic_splitting]   excludes #[Unified.Paper.T28, Unified.Germs.rigidity, Unified.ProductParameter.rigidity, Unified.Phases.expansion]
 route Unified.Window.compact_samples   includes #[Unified.Window.bits_samples, Unified.Window.matching_bits, Unified.compact_average, Unified.WeakAverage.matching, Unified.Contact.at_limit, Unified.Paper.T28]   excludes #[Unified.Paper.T35]
+route Unified.Paper.T68   includes #[Unified.SharpSamples.critical_windows, Unified.SharpSamples.failure_box, Unified.SharpSamples.fit_window, Unified.SharpSamples.retime, Unified.SharpSamples.bad_open, Unified.SharpSamples.full_system, Unified.SharpSamples.full_frame, Unified.SharpSamples.all_phases, Unified.SharpSamples.full_rank, Unified.SharpSamples.chart, Unified.SharpSamples.local_log, Unified.SharpSamples.normalized, Unified.SharpSamples.polar, Unified.SharpSamples.radius, Unified.SharpSamples.tilted, Unified.SharpSamples.complement, Unified.SharpSamples.realize, Unified.SharpSamples.march_ode, Unified.SharpSamples.separate, Unified.SharpSamples.local_failure, Unified.SharpSamples.vary, Unified.SharpSamples.line_test, Unified.SharpSamples.nonsingular, Unified.SharpSamples.direction, Unified.SharpSamples.rows_separate, Unified.SharpSamples.open_failure, Unified.SharpSamples.cross_reading, Unified.SharpSamples.Failure.window, Unified.Contact.finite_hits]   excludes #[Unified.Incidence.fixed_generic, Unified.Lower.lower]
+route Unified.Paper.T69   includes #[Unified.SharpSamples.sharp_all, Unified.SharpSamples.volume_all, Unified.SharpSamples.sharp_volume, Unified.SharpSamples.sharp, Unified.SharpSamples.scalar_failure, Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic, Unified.Incidence.fixed_dimension, Unified.Incidence.prescribed]   excludes #[Unified.Incidence.bracket, Unified.Lower.lower, Unified.Incidence.uniform_generic]
+route Unified.Paper.T69_minimum   includes #[Unified.SharpSamples.sharp_all, Unified.SharpSamples.sharp, Unified.SharpSamples.critical_windows, Unified.Incidence.adequate, Unified.Incidence.fixed_generic]   excludes #[Unified.SharpSamples.volume_all, Unified.Incidence.bracket]
+route Unified.Paper.T70   includes #[Unified.SharpSamples.sharp_window, Unified.SharpSamples.critical_windows, Unified.SharpSamples.Failure.window, Unified.Incidence.fixed_window, Unified.Incidence.fixed_generic]   excludes #[Unified.Incidence.uniform_generic, Unified.SharpSamples.one_window]
+route Unified.Paper.T70_one   includes #[Unified.SharpSamples.one_window, Unified.SharpSamples.one_state, Unified.uniform_state]   excludes #[Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic, Unified.Paper.T28]
+route Unified.Paper.T70_extension   includes #[Unified.Paper.T70, Unified.Paper.T69, Unified.Incidence.fixed_window, Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic]   excludes #[Unified.Incidence.uniform_generic, Unified.Lower.lower]
+route Unified.Paper.T70_states   includes #[Unified.Paper.T70_extension, Unified.Paper.T70, Unified.Paper.T69, Unified.Incidence.fixed_window, Unified.SharpSamples.Failure.window]   excludes #[Unified.Incidence.uniform_generic, Unified.SharpSamples.one_window]
+route Unified.Paper.T70_state_one   includes #[Unified.SharpSamples.one_state, Unified.Window.Solves.constant, Unified.uniform_state]   excludes #[Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic]
+route Unified.SharpSamples.bad_open   includes #[Unified.SharpSamples.full_system, Unified.SharpSamples.full_frame, Unified.SharpSamples.scaled_hit, Unified.SharpSamples.phase, Unified.SharpSamples.turn, Unified.SharpSamples.away, Unified.SharpSamples.normalized_sum, Unified.SharpSamples.tilted, Unified.SharpSamples.full_rank, Unified.SharpSamples.local_failure, Unified.SharpSamples.zero_error, Unified.SharpSamples.usable, Unified.SharpSamples.rows_separate, Unified.SharpSamples.row_return, Unified.SharpSamples.repeated, Unified.SharpSamples.growth_step, Unified.SharpSamples.open_failure, Unified.SharpSamples.another_reading]   excludes #[Unified.Incidence.fixed_generic, Unified.Paper.T28]
+route Unified.SharpSamples.sharp_volume   includes #[Unified.SharpSamples.Failure.bad, Unified.SharpSamples.critical_windows, Unified.Incidence.fixed_generic]   excludes #[Unified.Incidence.bracket, Unified.Lower.lower]
 axioms #[Classical.choice, Quot.sound, propext]
-PASS   modules 392   kernel declarations 4449   roots 1632
+PASS   modules 404   kernel declarations 4663   roots 1719

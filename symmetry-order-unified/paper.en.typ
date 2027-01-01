@@ -13,7 +13,7 @@ $ log_2 d - S_("vN") \( rho \) = frac(1, ln 2) integral_0^1 frac(G_t \( rho \), 
 
 For arbitrary histories the two laws are universally equivalent exactly when $d lt.eq 2$. We give tests for fixed families and endpoint constraints. Finite or limiting comparisons can replace mixing closure and access to the maximally mixed state.
 
-For a fixed real-linear equation, validity and constant entropy on any interval of positive length force a unique global extension by isospectral states. This implies constant $G$. The converse fails in dimension three. A common valid reading on samples with a real cluster point suffices, even with zero eigenvalues or one-sided accumulation. We give finite sampling bounds, exact error criteria and Lean 4 proofs.
+For a fixed real-linear equation, validity and constant entropy on a nontrivial interval force a unique isospectral extension by states. This implies constant $G$. The converse fails in dimension three. A common valid reading at samples with a real cluster point suffices, even at rank loss or a one-sided limit. With the generator given, the sharp guarantee for selection in arbitrary open sets is $d^2 + 1$ samples. We give error criteria and Lean 4 proofs.
 
 #v(1fr)
 #block(width:100%, inset:(top:9pt), stroke:(top:0.58pt+rule))[
@@ -73,8 +73,9 @@ Sections 11--13 compare the laws. Section 11.10 poses the orbit question and §�
 #tocrow("32", [An exact criterion with reading errors], <sec-32>, sub: false)
 #tocrow("33", [Allowing errors in the measured matrix], <sec-33>, sub: false)
 #tocrow("34", [Both errors must be controlled at common samples], <sec-34>, sub: false)
-#tocrow("35", [Formalization and verification], <sec-35>, sub: false)
-#tocrow("36", [Discussion and conclusions], <sec-36>, sub: false)
+#tocrow("35", [Exact counts for a given generator], <sec-35>, sub: false)
+#tocrow("36", [Formalization and verification], <sec-36>, sub: false)
+#tocrow("37", [Discussion and conclusions], <sec-37>, sub: false)
 #tocrow("", [References], <sec-refs>, sub: false)
 
 #sub[How much time is needed?]
@@ -83,9 +84,9 @@ For the finite interval see Theorem 39. Section 22 removes the logarithmic obstr
 
 #sub[Which quantities are fixed?]
 
-With no dimension bound start at Theorem 51. At fixed dimension Theorem 53 uses spectra or drift. For entropy alone see Theorems 55--59. For inexact measurements use Theorem 65 and the polynomial test (305).
+With no bound on dimension see Theorem 51. For spectra or drift see Theorem 53. For entropy alone see Theorem 55 for an unknown generator and Theorems 69--70 for the sharp count with a given generator. For errors see Theorem 65 and (305).
 
-Footer links lead to Lean. The review tables cover D1--D7, T1--T67 and all displays.
+Footer links lead to Lean. The review tables cover D1--D7, T1--T70 and all displays.
 
 #pagebreak()
 
@@ -103,7 +104,7 @@ Quantum estimation under quadratic loss goes back to Personick #basecite("3"). R
 
 Sections 2--4 derive both definitions from one experiment. Sections 5--10 study measurements and preparations forcing isospectrality. Sections 11--13 separate the quantifiers in the implications and give exact tests, optimal counts and dimension thresholds for continuous paths.
 
-Section 11.10 asks about one orbit. Sections 14--20 prove the global result and continuation argument of #basecite("2"), §17. Sections 21--26 remove global validity as a hypothesis. Sections 27--34 treat sampling, counterexamples and errors.
+Section 11.10 asks about one orbit. Sections 14--20 prove the global result and continuation argument of #basecite("2"), §17. Sections 21--26 remove global validity as a hypothesis. Sections 27--35 treat sampling, counterexamples, errors and sharp counts.
 
 #proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Bridge.lean#L58")[first\_paper] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Information.lean#L42")[prediction\_case] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RelativeEntropy.lean#L122")[compact\_relative] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/MinimumOverlap.lean#L84")[conservation\_from\_overlap] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSamples.lean#L21")[Paper.T35]]
 
@@ -2347,7 +2348,7 @@ In (205) entropy is read only on a state. Write $a in S'$ if for every $r > 0$ s
 
 Keep the interval equation and continuity. The remaining hypotheses can be reduced together to
 
-#numbered("206", [$ S subset.eq J \, #h(1.4em) S' eq.not diameter \, #h(1.4em) R \( A \( t \) \, c \) quad \( t in S \) . $]) <eq-206>
+#numbered("206", [$ S subset.eq J \, #h(1.4em) S' eq.not ∅ \, #h(1.4em) R \( A \( t \) \, c \) quad \( t in S \) . $]) <eq-206>
 
 All conclusions of Theorem 39 still hold. In particular, any bounded infinite set suffices. Every open subinterval of positive length supplies such samples. Section 27 proves that infinitude is also necessary for bounded schedules uniform over all finite dimensions.
 
@@ -2469,7 +2470,7 @@ Continuity gives $u_i \( a \) gt.eq 0$. By the preceding argument there is a sin
 
 #sub[Continuation without global labels]
 
-Put $O = "int" H$. The hypothesis and (217) give $O eq.not diameter$. If $b in overline(O) \\ O$, every punctured neighborhood of $b$ meets $O$ and therefore $H$. Equation (217) puts $b$ in $O$, a contradiction. Thus
+Put $O = "int" H$. The hypothesis and (217) give $O eq.not ∅$. If $b in overline(O) \\ O$, every punctured neighborhood of $b$ meets $O$ and therefore $H$. Equation (217) puts $b$ in $O$, a contradiction. Thus
 
 #numbered("218", [$ overline(O) = O \, #h(1.4em) O = bb(R) . $]) <eq-218>
 
@@ -2501,7 +2502,7 @@ For any matrix solution $B$ on the line put $F_c = { t : R \( B \( t \) \, c \) 
 
 #claim[#strong[Theorem 41. Joint levels.] A solution of a fixed real-linear equation is rigid exactly when at least one $F_c$ has a real accumulation point. For each $c$, either $F_c$ is the whole line or it meets every compact interval in a finite set.]
 
-#numbered("221", [$ F'_c eq.not diameter quad arrow.l.r.double quad F_c = bb(R) . $]) <eq-221>
+#numbered("221", [$ F'_c eq.not ∅ quad arrow.l.r.double quad F_c = bb(R) . $]) <eq-221>
 
 #strong[Proof.] The solution is analytic. Given an accumulation point, take $r = c$ in Theorem 40 to get (221). The entire trajectory now lies in the compact state space. Its boundedness makes the continuation proof of Theorem 28 applicable and yields isospectrality. The reverse implication follows from the spectral formula. Infinitely many hits in a compact set would supply a real accumulation point.
 
@@ -3154,7 +3155,7 @@ The signal vanishes at the samples and is nonzero elsewhere. Taking $k = 0$ or $
 
 #pagebreak()
 
-#head("31.3")[The remaining gap for a known generator] <sec-31-3>
+#head("31.3")[Preliminary bounds for a given generator] <sec-31-3>
 
 Call a positive integer $m$ adequate if for each known generator and any $m$ prescribed nonempty open sets one can choose a time in each so that common valid readings force rigidity for that generator. Let $m_d$ be the least such integer.
 
@@ -3162,13 +3163,13 @@ Call a positive integer $m$ adequate if for each known generator and any $m$ pre
 
 #numbered("286", [$ d \( d - 1 \) + 1 lt.eq m_d lt.eq d^2 + 1 . $]) <eq-286>
 
-Theorem 57 gives the lower bound directly. Density of effective tuples in Theorem 56 gives the upper bound. Well-ordering of the natural numbers gives the minimum. These arguments leave its exact location in the interval open.
+Theorem 57 gives the lower bound directly. Density of effective tuples in Theorem 56 gives the upper bound. Well-ordering gives the minimum. In §35 an open set of counterexamples proves that this minimum equals the upper endpoint.
 
 #sub[Example in dimension three]
 
-For a known generator all six-time schedules can fail, whereas ten times can always be chosen successfully. If the same tuple must work for all generators yet to be specified, Theorem 55 gives a sufficient count of seventy-four. The order of quantifiers differs.
+One generator can defeat all six-time schedules. Theorem 68 gives a whole open box of failures even at nine times. Ten times can always be selected successfully. For selection before learning the generator, Theorem 55 gives a sufficient count of seventy-four.
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperBounds.lean#L34")[Paper.T59] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L44")[adequate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L49")[Incidence.necessary] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L57")[bracket] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/KnownBound.lean#L49")[fixed\_generic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingLowerBound.lean#L57")[lower]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperBounds.lean#L34")[Paper.T59] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L44")[adequate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L49")[Incidence.necessary] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/ScheduleBounds.lean#L57")[bracket] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L31")[Paper.T69]]
 
 #pagebreak()
 
@@ -3404,31 +3405,339 @@ Since $s^n e^(- s) arrow.r 0$ as $s arrow.r + oo$, (289) holds. This example is 
 
 #pagebreak()
 
-#head("35")[Formalization and verification] <sec-35>
+#head("35")[Exact counts for a given generator] <sec-35>
+
+We return to §31.3. Fix the dimension $d$ and the real-linear generator $L$. After the times have been chosen, both the initial state and the common level $c$ may vary. A successful tuple must work for every such choice.
+
+#sub[When sampling fails]
+
+Let $cal(B)_L^m$ contain the labelled tuples hit at one common valid level by some nonrigid global solution. The equation is the only condition imposed at every real time.
+
+#numbered("309", [$ cal(B)_L^m = { tau in bb(R)^m : exists A \, c \, med dot(A) = L A \, med not "Rigid" \( A \) \, med forall j thin R \( A \( tau_j \) \, c \) } . $]) <eq-309>
+
+#claim[#strong[Theorem 68. An open set of counterexamples.] Let $d gt.eq 2$ and $a < b$. There is one $L$ such that for every $1 lt.eq m lt.eq d^2$ there are nonempty open sets $U_j subset.eq \( a \, b \)$ with the following property. Each $tau in product_j U_j$ admits a solution of (203) and a level as below.]
+
+#numbered("310", [$ A \( s \) in cal(D)_d \, quad A \( s \) succ 0 quad \( a lt.eq s lt.eq b \) \, #h(1.4em) R \( A \( tau_j \) \, c \) quad \( forall j \) . $]) <eq-310>
+
+#numbered("311", [$ \# { s in \[ a \, b \] : R \( A \( s \) \, r \) } < oo #h(1.4em) \( r in bb(R) \) . $]) <eq-311>
+
+These counterexamples survive full rank and validity throughout the interval. We state the counts before constructing the open set.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L17")[Paper.T68] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L31")[Paper.T69] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L40")[Paper.T70] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CriticalWindows.lean#L45")[critical\_windows] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CriticalWindows.lean#L87")[window]]
+
+#pagebreak()
+
+#head("35.1")[Two sampling requirements, one threshold] <sec-35-1>
+
+#claim[#strong[Theorem 69. Exact threshold.] Let $d gt.eq 1$. Write $cal(A)_d \( m \)$ for adequacy in §31.3. The following conditions are equivalent. Nullity is required separately for each $L$.]
+
+#numbered("312", [$ cal(A)_d \( m \) med arrow.l.r.double med \( forall L \, med \| cal(B)_L^m \| = 0 \) med arrow.l.r.double med m > d^2 . $]) <eq-312>
+
+#numbered("313", [$ m_d = d^2 + 1 . $]) <eq-313>
+
+#sub[Validity given throughout the window]
+
+#claim[#strong[Theorem 70. Positive definite window.] Let $d gt.eq 2$ and $a < b$. Restrict to continuous, positive definite, trace-one Hermitian curves on $\[ a \, b \]$ satisfying (203) in the interior. The following guarantee holds if and only if $m > d^2$. For every $L$ and every family of nonempty open sets $U_j subset.eq \( a \, b \)$ there exists a tuple $tau_j in U_j$ such that for every such solution agreement at the selected times forces the same reading throughout the window.]
+
+The order is $forall L #h(0em) forall \( U_j \) #h(0em) exists tau #h(0em) forall A #h(0em) forall c$. Times may depend on $L$ and must work simultaneously for all initial values and levels.
+
+Theorem 39 then gives isospectrality. The same threshold holds for semidefinite states even with a unique global isospectral extension required, as shown in §35.11. In dimension one a valid curve is identically the scalar one.
+
+For $d = 3$ the exact count is ten. Choosing times before learning $L$ is the distinct problem of Theorem 55, for which 74 is a sufficient bound.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperBounds.lean#L34")[Paper.T59] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L31")[Paper.T69] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L36")[Paper.T69\_minimum] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L40")[Paper.T70] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L44")[Paper.T70\_one]]
+
+#pagebreak()
+
+#head("35.2")[An entropy chart at the mixed state] <sec-35-2>
+
+We prove Theorem 68. Write $Omega = I_d \/ d$ and identify the real space $V$ of traceless Hermitian matrices with the coordinates used in (279). Its dimension is $d^2 - 1$. We need an analytic function $H$ on a neighbourhood of zero in $V$.
+
+#numbered("314", [$ H \( X \) = E \( Omega + X \) = frac("Re" "Tr" \( \( Omega + X \) log \( I_d + d X \) \), ln 2) . $]) <eq-314>
+
+#sub[Analyticity at a repeated eigenvalue]
+
+Regard the full matrix algebra as a real space. The derivative of the exponential at zero is the identity, so it has a real analytic inverse $g$ near the identity matrix. For Hermitian $Z$, the exponentials of $g \( Z \)^(*)$ and $g \( Z \)$ coincide. Shrink the neighbourhood so both lie in the injectivity domain. Then $g \( Z \)$ is Hermitian.
+
+Set $Y = g \( I_d + d X \)$ and denote its eigenvalues by $q_i$. The same unitary diagonalizes $Omega + X$, giving
+
+#numbered("315", [$ p_i = d^(- 1) e^(q_i) > 0 \, #h(1.4em) sum_i p_i = 1 \, #h(1.4em) ln d + sum_i p_i ln p_i = sum_i p_i q_i . $]) <eq-315>
+
+This proves (314). Trace and multiplication preserve analyticity. We never differentiate a sorted eigenvalue list.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyChart.lean#L21")[SharpSamples.local\_log] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyChart.lean#L115")[SharpSamples.normalized] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/EntropyChart.lean#L167")[chart] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L22")[full\_rank]]
+
+#pagebreak()
+
+#head("35.3")[A plane and a regular radius] <sec-35-3>
+
+Choose distinct indices $a_0 \, b_0$. Using matrix units $e_(i j)$, take the following elements of $V$.
+
+#numbered("316", [$ U = e_(a_0 b_0) + e_(b_0 a_0) \, #h(1.4em) W = i \( e_(a_0 b_0) - e_(b_0 a_0) \) . $]) <eq-316>
+
+A diagonal unitary changes the selected entry by any phase and the opposite entry by the conjugate phase. Put $h \( r \) = H \( r U \)$. Whenever both inputs are in the chart,
+
+#numbered("317", [$ H \( x U + y W \) = h \( r \) \, #h(1.4em) r = \( x^2 + y^2 \)^(1 \/ 2) > 0 . $]) <eq-317>
+
+#sub[Choosing a nonzero derivative]
+
+We have $h \( 0 \) = 0$ and $h \( s \) eq.not 0$ for small $s > 0$, since otherwise uniqueness of the mixed state gives $s U = 0$. The mean value theorem gives arbitrarily small $r > 0$ with $h' \( r \) eq.not 0$. Differentiate along straight lines at points of that circle.
+
+#numbered("318", [$ D H_(x U + y W) \( u U + v W \) = frac(x u + y v, r) thin h' \( r \) . $]) <eq-318>
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CoherencePlane.lean#L87")[turn] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CoherencePlane.lean#L118")[phase] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RadialFrame.lean#L39")[radius] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RadialFrame.lean#L73")[SharpSamples.radial] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RadialFrame.lean#L79")[polar]]
+
+#pagebreak()
+
+#head("35.4")[Three phases at the same level] <sec-35-4>
+
+We need repeated hits at one level with distinct responses to changes in the initial value. Take an ellipse with displaced centre in our plane. Put $delta = r \/ 5$ and set
+
+#numbered("319", [$ \( C \, P \, Q \) = delta \( 3 W \, 4 U \, 2 W \) \, quad X_0 \( t \) = C + P cos t + Q sin t . $]) <eq-319>
+
+First require $r$ to be sufficiently small. Replace sine and cosine in (319) by any pair in the compact square $\[ - 1 \, 1 \]^2$. The resulting matrix tends to zero uniformly as $r arrow.r 0$. Hence the entire ellipse and a neighbourhood lie in the chart with positive definite states. Select a regular radius this small as above. Put $c_0 = h \( r \)$.
+
+#numbered("320", [$ H \( C + P \) = H \( C + Q \) = H \( C - P \) = c_0 \, quad k = frac(r h' \( r \), 25) eq.not 0 . $]) <eq-320>
+
+#sub[The three directional derivatives]
+
+For $Y = u P + v Q$, write $g \( X \) = D H_X \( Y \)$. Apply (318) in the order above.
+
+#numbered("321", [$ \( g \( C + P \) \, g \( C + Q \) \, g \( C - P \) \) = k \( 16 u + 6 v \, 10 v \, - 16 u + 6 v \) . $]) <eq-321>
+
+In particular, $X'_0 \( 0 \) = Q$. The reading crosses $c_0$ with speed $6 k eq.not 0$ at zero. This will exclude constant readings for nearby initial values.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L56")[full\_frame] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/RadialFrame.lean#L134")[scaled\_hit] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L102")[cross\_reading]]
+
+#pagebreak()
+
+#head("35.5")[Making the remaining directions visible] <sec-35-5>
+
+Let $n = d^2 - 3$, so $2 + n = dim V$. Write a point of $bb(R)^2 times bb(R)^n$ as $\( u \, v \, z \)$, indexing $z$ from $0$ to $n - 1$. Write $ell = D H_(C + P)$ for the differential at the first sampling phase. By (321), $ell \( P \) = 16 k eq.not 0$.
+
+#sub[Extend the basis and adjust it]
+
+The vectors $P \, Q$ are independent. Choose a complement of their span and identify it linearly with $bb(R)^n$. This gives a linear isomorphism $B$ satisfying
+
+#numbered("322", [$ B \( u \, v \, 0 \) = u P + v Q . $]) <eq-322>
+
+If $ell$ annihilates a complementary direction, the first variation along it vanishes at every return. Add a suitable multiple of $P$ to each complementary vector by defining
+
+#numbered("323", [$ D \( u \, v \, z \) = B \( u \, v \, z \) + frac(sum_j z_j - ell \( B \( 0 \, 0 \, z \) \), ell \( P \)) thin P . $]) <eq-323>
+
+This is a shear in $u$ before applying $B$. Subtracting the same linear term reverses the shear. Thus $D$ is invertible, with
+
+#numbered("324", [$ D \( u \, v \, 0 \) = u P + v Q \, #h(1.4em) ell \( D \( 0 \, 0 \, z \) \) = sum_(j = 0)^(n - 1) z_j . $]) <eq-324>
+
+For $d = 2$ there is exactly one additional direction. Even in this smallest example it must enter the sampling equations.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/VisibleModes.lean#L27")[pair\_inj] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/VisibleModes.lean#L33")[complement] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/VisibleModes.lean#L65")[tilted]]
+
+#pagebreak()
+
+#head("35.6")[One generator for the whole family] <sec-35-6>
+
+Let $R_t$ denote the planar rotation through $t$ counterclockwise. For an initial parameter $w = \( u \, v \, z \)$, define
+
+#numbered("325", [$ lambda_j = frac(ln \( j + 2 \), 2 pi) \, #h(1.4em) M_t w = \( R_t \( u \, v \) \, \( e^(lambda_j t) z_j \)_j \) . $]) <eq-325>
+
+#numbered("326", [$ J w = \( - v \, u \, \( lambda_j z_j \)_j \) \, #h(1.4em) frac(d, d t) M_t w = J M_t w . $]) <eq-326>
+
+Put $A_(*) = Omega + C$. View $D$ as an injection into the real space of all complex matrices and take a real-linear left inverse $G$. The following operator works for every initial value.
+
+#numbered("327", [$ A_w \( t \) = A_(*) + D M_t w \, #h(1.4em) L \( X \) = D J G \( X - \( "Re" "Tr" X \) A_(*) \) . $]) <eq-327>
+
+#sub[Checking the original equation]
+
+The image of $D$ is traceless and Hermitian. Thus $A_w \( t \)$ is Hermitian with trace one. Substitution into (327) cancels $A_(*)$. With $G D = I$ and $w_0 = \( 1 \, 0 \, 0 \)$ we obtain
+
+#numbered("328", [$ L \( A_w \( t \) \) = D J M_t w = dot(A)_w \( t \) \, #h(1.4em) A_(w_0) \( t \) = Omega + X_0 \( t \) . $]) <eq-328>
+
+All parameters give global solutions. The base solution is everywhere positive definite. Perturbations with growing coordinates need positivity only on a prescribed compact interval.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleEvolution.lean#L44")[march\_ode] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleEvolution.lean#L81")[follow\_analytic] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleEvolution.lean#L86")[realize]]
+
+#pagebreak()
+
+#head("35.7")[Separating the modes at full turns] <sec-35-7>
+
+Use $n + 1$ full turns including time zero, and two further phases, giving $n + 3 = d^2$ distinct times. The initial value has $d^2 - 1$ real parameters and the common level supplies one more. At fixed times the system is square.
+
+#numbered("329", [$ tau^(*) = \( 0 \, 2 pi \, dots.h \, 2 pi n \, pi \/ 2 \, pi \) \, quad F_i \( tau \, w \, c \) = H \( C + D M_(tau_i) w \) - c . $]) <eq-329>
+
+At $\( tau^(*) \, w_0 \, c_0 \)$, equation (320) gives $F = 0$. Suppose $\( u \, v \, z \, gamma \)$ lies in the kernel of the differential in $\( w \, c \)$, with $gamma$ the variation in the level. Differentiating each sampling equation gives
+
+#numbered("330", [$ D H_(X_0 \( tau_i^(*) \)) \( D M_(tau_i^(*)) \( u \, v \, z \) \) = gamma . $]) <eq-330>
+
+#sub[Subtract adjacent equations]
+
+At $2 pi q$ the plane returns to its starting position. Combining (321), (324) and (325) gives
+
+#numbered("331", [$ k \( 16 u + 6 v \) + sum_(j = 0)^(n - 1) z_j \( j + 2 \)^q = gamma #h(1.4em) \( 0 lt.eq q lt.eq n \) . $]) <eq-331>
+
+#numbered("332", [$ sum_(j = 0)^(n - 1) \( j + 1 \) z_j \( j + 2 \)^q = 0 #h(1.4em) \( 0 lt.eq q < n \) . $]) <eq-332>
+
+Equation (332) subtracts row $q$ from row $q + 1$. The nodes $2 \, dots.h \, n + 1$ are distinct, so the Vandermonde matrix is invertible. Thus each $\( j + 1 \) z_j = 0$ and $z = 0$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L33")[samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L52")[row\_return] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleEvolution.lean#L150")[SharpSamples.separate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingInverse.lean#L106")[SharpSamples.direction]]
+
+#pagebreak()
+
+#head("35.8")[Inverting the critical system] <sec-35-8>
+
+The remaining perturbation is planar. Its coordinates at $0 \, pi \/ 2 \, pi$ are $\( u \, v \) \, \( - v \, u \) \, \( - u \, - v \)$, respectively. Inserting these coordinates into the corresponding components of (321) gives
+
+#numbered("333", [$ k \( 16 u + 6 v \) = gamma \, #h(1.4em) 10 k u = gamma \, #h(1.4em) k \( 16 u - 6 v \) = gamma . $]) <eq-333>
+
+Subtracting the last equation from the first gives $12 k v = 0$. The first two then give $6 k u = 0$. Since $k eq.not 0$, we obtain $u = v = gamma = 0$. The kernel is trivial and the dimensions agree, so $D_(\( w \, c \)) F$ is invertible. Counting parameters alone would not prove this.
+
+#sub[Moving all sampling times independently]
+
+Write $y = \( w \, c \)$ and $y_0 = \( w_0 \, c_0 \)$. The map $F$ is real analytic near the base point. To handle times and parameters together, consider
+
+#numbered("334", [$ Psi \( tau \, y \) = \( tau \, F \( tau \, y \) \) \, quad D Psi \( xi \, eta \) = \( xi \, D_tau F thin xi + D_y F thin eta \) . $]) <eq-334>
+
+This triangular derivative is invertible. By the inverse function theorem the image of any neighbourhood $N$ of the base point contains a neighbourhood of $\( tau^(*) \, 0 \)$. Setting the second output to zero gives
+
+#numbered("335", [$ exists epsilon > 0 \, med forall tau in B_epsilon \( tau^(*) \) \, med exists y \, med \( tau \, y \) in N \, quad F \( tau \, y \) = 0 . $]) <eq-335>
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L66")[rows\_separate] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingInverse.lean#L124")[SharpSamples.nonsingular] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingInverse.lean#L21")[line\_test] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingInverse.lean#L43")[vary]]
+
+#pagebreak()
+
+#head("35.9")[Preserving positivity on a compact interval] <sec-35-9>
+
+Fix any compact $K subset bb(R)$. There are three requirements on $N$ in (335). First, the finitely many observations at the base point are inside the analytic chart. By continuity we can keep them there, so that $F = 0$ gives a valid common reading.
+
+#sub[From pointwise to uniform control]
+
+Second, the base state is positive definite at each $s in K$. Positivity is open among Hermitian matrices and $\( w \, t \) mapsto A_w \( t \)$ is continuous. Choose product neighbourhoods of $w_0$ and $s$ preserving positivity. Cover $K$ by finitely many time neighbourhoods and intersect the corresponding initial neighbourhoods to obtain
+
+#numbered("336", [$ exists r > 0 \, med forall w in B_r \( w_0 \) \, med forall s in K \, quad A_w \( s \) succ 0 \, quad "Tr" A_w \( s \) = 1 . $]) <eq-336>
+
+#sub[Excluding constant readings]
+
+Third, the nonzero derivative at zero gives a nearby $s_1$ where the base reading differs from that at zero. Both readings remain valid and distinct for nearby initial values. Thus
+
+#numbered("337", [$ exists r' > 0 \, med forall w in B_(r') \( w_0 \) \, quad not "Rigid" \( A_w \) . $]) <eq-337>
+
+Intersect the three neighbourhoods before applying (335). The generator is independent of $K$, while the permitted perturbations of the times can depend on $K$.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L127")[usable] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L126")[open\_failure] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L149")[local\_failure] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L165")[bad\_open]]
+
+#pagebreak()
+
+#head("35.10")[Placing the schedule inside the window] <sec-35-10>
+
+Given $a < b$, take $s in \( a \, b \)$. There are only finitely many reference times, so we may fix $rho > 0$ large enough that
+
+#numbered("338", [$ phi.alt \( t \) = rho \( t - s \) \, quad v_i = s + tau_i^(*) \/ rho in \( a \, b \) quad \( forall i \) \, #h(1.4em) K = phi.alt \( \[ a \, b \] \) . $]) <eq-338>
+
+For each tuple $t$ near $v$, apply the preceding result to $\( phi.alt \( t_i \) \)_i$ and this compact set $K$. Pull the resulting solution $A$ back to the original time variable.
+
+#numbered("339", [$ B = A compose phi.alt \, #h(1.4em) dot(B) = \( rho L \) B \, #h(1.4em) B \( t_i \) = A \( phi.alt \( t_i \) \) . $]) <eq-339>
+
+Surjectivity of $phi.alt$ preserves nonrigidity, and $B$ is positive definite throughout $\[ a \, b \]$. Shrinking the neighbourhood gives an open box $product_i U_i subset.eq \( a \, b \)^(d^2)$. The generator $rho L$ has been fixed before the times in the box are chosen.
+
+#sub[Dropping times and restricting the path]
+
+Keep any $m lt.eq d^2$ coordinates and fill the remaining positions with their centre values. Each shorter tuple now has a completion, and its solution satisfies all retained equations. By Theorem 41 each level has finitely many hits in $\[ a \, b \]$ and cannot cover $\( a \, b \)$. Restriction to the interval proves Theorem 68.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingClock.lean#L34")[fit\_times] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingClock.lean#L20")[retime] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CriticalWindows.lean#L20")[failure\_box] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CriticalWindows.lean#L87")[window]]
+
+#pagebreak()
+
+#head("35.11")[Minimality and the almost-everywhere test] <sec-35-11>
+
+Let $d gt.eq 2$. The construction of Theorem 68 gives both global nonrigid solutions and their positive definite restrictions. Hence for $1 lt.eq m lt.eq d^2$ this generator satisfies
+
+#numbered("340", [$ ∅ eq.not product_(j = 1)^m U_j subset.eq cal(B)_L^m \, #h(1.4em) \| cal(B)_L^m \| > 0 . $]) <eq-340>
+
+Every choice inside the box fails, defeating both selection requirements. Theorem 70 asks only for the same reading throughout the given window, and even this is ruled out by (311).
+
+#sub[Sufficiency for local solutions]
+
+Conversely, let $m > d^2$. For each given $L$, Theorem 56 gives
+
+#numbered("341", [$ \| cal(B)_L^m \| = 0 \, #h(1.4em) \( product_(j = 1)^m U_j \) \\ cal(B)_L^m eq.not ∅ . $]) <eq-341>
+
+Choose such an effective tuple. Each local solution extends uniquely to the line and agrees at the samples. If the extension were nonrigid, (309) would put the tuple in the bad set. Rigidity gives a constant reading, and one sample fixes its value as $c$. Restricting back to the interval proves sufficiency in Theorem 70.
+
+Both criteria thus hold exactly for $m gt.eq d^2 + 1$, proving Theorem 69 in these dimensions.
+
+#sub[Admissible matrices on the window]
+
+More generally, require $A \( s \) in P$ throughout the window, for any set $P$ containing all positive definite states. The threshold for forcing a unique global isospectral extension is unchanged. Sufficiency used validity only at samples. The counterexamples of Theorem 68 stay in $P$ throughout the window. Taking $P = cal(D)_d$ allows zero eigenvalues.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/CriticalWindows.lean#L125")[sharp\_volume] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L51")[Paper.T70\_extension] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L77")[Paper.T70\_states] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/KnownBound.lean#L55")[fixed\_window]]
+
+#pagebreak()
+
+#head("35.12")[Dimension one and the order of choices] <sec-35-12>
+
+If $d = 1$ and validity is required only at samples, a single time $s$ is insufficient. Take the identity operator as generator. The following path gives the unique state at $s$ and has trace $e$ at $s + 1$.
+
+#numbered("342", [$ L = "Id" \, #h(1.4em) A \( t \) = e^(t - s) Omega \, #h(1.4em) dot(A) = A . $]) <eq-342>
+
+The global minimum is therefore $2 = 1^2 + 1$, completing Theorem 69. If the interval is known to be valid, the matrix is identically the scalar one. Any one reading fixes the level on the interval, the one-dimensional supplement to Theorem 70.
+
+#sub[Three different questions]
+
+A particular generator may need fewer samples. For example one suffices when $L = 0$. Theorem 69 gives the smallest guarantee over all generators when selection may depend on the generator.
+
+For one tuple testing all unknown generators, Theorem 55 still gives only a sufficient bound. Theorem 57 defeats every tuple up to $d \( d - 1 \)$ with globally positive definite solutions. Theorem 68 reaches $d^2$ with positivity on the whole specified window and an open set of failing tuples.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SharpSampling.lean#L20")[scalar\_failure] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L36")[Paper.T69\_minimum] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L44")[Paper.T70\_one] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L88")[Paper.T70\_state\_one]]
+
+#pagebreak()
+
+#head("35.13")[Four hits in two dimensions] <sec-35-13>
+
+To illustrate the base path in dimension two, set $delta = 1 \/ 20$. In units of $delta$ the plane coordinates in (319) are $x = 4 cos t$ and $y = 3 + 2 sin t$. The eigenvalues are $1 \/ 2 plus.minus sqrt(x^2 + y^2) \/ 20$.
+
+#fig("figures/ellipse.svg", alt:"Three observations on an equal-entropy circle and a two-level elliptical orbit")
+
+#cap[Figure 9. The ellipse meets the circle of radius five at three points. The entropy deficit is shown at right. The first and last hits come from the same position.]
+
+Since $x^2 + y^2 = 25 + 12 sin t - 12 sin^2 t lt.eq 28$, the state stays positive definite. At $0 \, pi \/ 2 \, pi \, 2 pi$ the eigenvalues are $3 \/ 4 \, 1 \/ 4$. At $3 pi \/ 2$ they are $11 \/ 20 \, 9 \/ 20$ and the reading has changed.
+
+The plot illustrates only the base orbit. Moving all four times independently also requires the extra direction of (325), with growth factor two per turn. The minimum guarantee in Theorem 70 is five.
+
+#sub[Moving the four times separately]
+
+In the supplementary script #link(repo.replace("/tree/","/blob/")+"/verification/critical.py", text(fill:teal)[critical.py]) the times are $\( 1 \, 158 \, 323 \, 636 \)$ in units of $pi \/ 320$. Rescaling $z$ in (325), put $Z = 2^(t \/ \( 2 pi \)) z$, $X = 4 \( u cos t - v sin t \) + Z$ and $Y = 3 + 2 \( u sin t + v cos t \)$. The diagonal entries are $1 \/ 2 plus.minus Z \/ 20$ and the upper right entry is $\( X + i Y \) \/ 20$.
+
+A rational interval test solves the four equations for the initial value and the common squared radius. It places the common value of $X^2 + Y^2 + Z^2$ between 25 and 26. At $3 pi \/ 2$ it is below 2. Both eigenvalues exceed $3 \/ 20$ on $\[ 0 \, 9 pi \/ 4 \]$. Binary entropy decreases strictly with the larger eigenvalue above $1 \/ 2$, so the reading changes. This calculation is separate from the open-set proof in Lean.
+
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingWindow.lean#L56")[full\_frame] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SampleEvolution.lean#L44")[march\_ode] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/SamplingDirections.lean#L33")[samples] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L17")[Paper.T68]]
+
+#pagebreak()
+
+#head("36")[Formalization and verification] <sec-36>
 
 #sub[Mathematical objects and Lean declarations]
 
 The proofs use Lean 4.24.0 #basecite("10") and a pinned version of mathlib #basecite("11"). On a nonempty finite index type, a state is a complex matrix with proofs of positivity and unit trace. Spectral equality counts the indices for each real eigenvalue, retaining zeros and degeneracies.
 
-We retain 36 source modules from #basecite("1") and 16 from #basecite("2"), with 339 unified modules and one aggregate import. All parts share one mathlib revision.
+We retain 36 source modules from #basecite("1") and 16 from #basecite("2"), with 351 unified modules and one aggregate import. All parts share one mathlib revision.
 
 #sub[What was checked]
 
-Twelve Paper modules check D1--D7 and T1--T67. Bilingual tables link displays and key steps to Lean. Tracing terms and types for 60 entry points checks 422 required dependencies and 89 exclusions.
+Thirteen Paper modules check D1--D7 and T1--T70. Bilingual tables link displays and key steps to Lean. Tracing terms and types for 70 entry points checks 507 required dependencies and 111 exclusions.
 
-Starting with external dependencies alone, the kernel replays 4,449 declarations from 392 project modules. Of 1,632 checked theorem names, 1,567 are unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
+Starting with external dependencies alone, the kernel replays 4,663 declarations from 404 project modules. Of 1,719 checked theorem names, 1,654 are unified and 65 from the original works. The transitive axioms are propositional extensionality, classical choice and quotient soundness.
 
 #sub[Scope of verification]
 
-The formalization includes continuation, finite intervals, sampling and error criteria. The prose is checked separately. Graphics, applicability to experimental data and physical realizability lie outside kernel verification.
+Formal proofs cover continuation, finite intervals, errors, sharp sampling and counterexamples. The prose is checked separately. Plot calculations, applicability to data and physical realizability lie outside kernel verification.
 
 #block(width:100%,above:8pt)[#text(size:10pt,fill:teal)[#link(repo.replace("/tree/","/blob/")+"/REVIEW.en.md")[Review tables]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/README.md")[Rebuild guide]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/SIGNATURES.txt")[Statements]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/REPLAY.txt")[Kernel replay]  ·  #link(repo.replace("/tree/","/blob/")+"/verification/ROUTE_PATHS.txt")[Proof paths]]]
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperWindow.lean#L16")[Paper.T39] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperDynamics.lean#L52")[Paper.T49] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSlice.lean#L16")[Paper.T55\_refined] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperNearby.lean#L15")[Paper.T65] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperNearby.lean#L34")[Paper.T67]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/Paper.lean#L28")[Paper.D1] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperOrbit.lean#L22")[Paper.T28] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperWindow.lean#L16")[Paper.T39] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSlice.lean#L16")[Paper.T55\_refined] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperNearby.lean#L15")[Paper.T65] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L40")[Paper.T70]]
 
 #pagebreak()
 
-#head("36")[Discussion and conclusions] <sec-36>
+#head("37")[Discussion and conclusions] <sec-37>
 
 #sub[What is unified]
 
@@ -3440,13 +3749,13 @@ With a free second preparation, the individual spectra leave the relative eigenb
 
 Equations (45), (46) and (47) treat a fixed family, subfamilies and endpoint constraints. For continuous paths use (88). No largest safe relation exists from dimension three on. Theorems 15 and 16 recover equivalence with isospectrality under weaker preparation rules. Theorems 20 and 21 distinguish costs of preselection from exceptional sets for fixed families.
 
-With a fixed real-linear equation, validity and constant entropy on any interval of positive length imply isospectrality and constant $G$. Theorem 18 refutes the converse. On bounded time sets, unrestricted dimensions require infinitely many distinct samples. Fixed dimensions permit finite tests. The gap in Theorem 59 remains open.
+For a fixed real-linear equation, validity and constant entropy on any nontrivial interval imply isospectrality and constant $G$. Theorem 18 refutes the converse. Bounded schedules require infinitely many distinct samples across unrestricted dimensions. At fixed dimension, with the generator given, the sharp guarantee for selection in arbitrary open sets is $d^2 + 1$.
 
 #sub[Conclusion]
 
 The common object identified by these tests is the whole finite-dimensional spectrum with its multiplicities. Symmetry and order may still be redistributed for a fixed group. Conservation of the sum alone establishes no law for subsystems, gravitational mass or spatial scale. The latter applications require the physical constraints and independent calibrations in #basecite("1").
 
-#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperWindow.lean#L16")[Paper.T39] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperDynamics.lean#L37")[Paper.T48] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSampling.lean#L18")[Paper.T51] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperBounds.lean#L34")[Paper.T59] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperNearby.lean#L15")[Paper.T65]]
+#proofnames[#link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L40")[Paper.T14] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperExtension.lean#L86")[Paper.T18] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperWindow.lean#L16")[Paper.T39] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperSampling.lean#L18")[Paper.T51] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperNearby.lean#L15")[Paper.T65] · #link(repo.replace("/tree/","/blob/")+"/verification/formal/Unified/PaperCritical.lean#L31")[Paper.T69]]
 
 #pagebreak()
 

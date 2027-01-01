@@ -7869,3 +7869,550 @@ Unified.Nearby.polynomial_test {ε : ℝ → ℝ} {S : Set ℝ} (bd : Bornology.
 Unified.Nearby.analytic_test {ε : ℝ → ℝ} {S : Set ℝ} (bd : Bornology.IsBounded S) (p : ∀ t ∈ S, 0 ≤ ε t) :
   Unified.Nearby.Determines S ε ↔
     ∀ (f : ℝ → ℝ), (∀ (t : ℝ), AnalyticAt ℝ f t) → (∀ t ∈ S, |f t| ≤ ε t) → ∀ (t : ℝ), f t = 0
+Unified.SharpSamples.local_log (I : Type) [Fintype I] [DecidableEq I] :
+  ∃ g,
+    ∀ᶠ (X : SymmetryOrderLaw.Mat I) in nhds 1,
+      AnalyticAt ℝ g X ∧ NormedSpace.exp ℝ (g X) = X ∧ (Matrix.IsHermitian X → Matrix.IsHermitian (g X))
+Unified.SharpSamples.trace_rot {I : Type} [Fintype I] [DecidableEq I] {U : SymmetryOrderLaw.Mat I}
+  (u : Matrix.conjTranspose U * U = 1) (A : SymmetryOrderLaw.Mat I) : (Unified.rot U A).trace = Matrix.trace A
+Unified.SharpSamples.trace_list {I : Type} [Fintype I] [DecidableEq I] (p : I → ℝ) :
+  (Matrix.trace (SymmetryOrder.Kraus.diag p)).re = ∑ i, p i
+Unified.SharpSamples.exp_list {I : Type} [Fintype I] [DecidableEq I] (p : I → ℝ) :
+  NormedSpace.exp ℝ (SymmetryOrder.Kraus.diag p) = SymmetryOrder.Kraus.diag fun i => Real.exp (p i)
+Unified.SharpSamples.exp_rot {I : Type} [Fintype I] [DecidableEq I] {U : SymmetryOrderLaw.Mat I}
+  (u : Matrix.conjTranspose U * U = 1) (p : I → ℝ) :
+  NormedSpace.exp ℝ (Unified.rot U (SymmetryOrder.Kraus.diag p)) =
+    Unified.rot U (SymmetryOrder.Kraus.diag fun i => Real.exp (p i))
+Unified.SharpSamples.trace_pair {I : Type} [Fintype I] [DecidableEq I] {U : SymmetryOrderLaw.Mat I}
+  (u : Matrix.conjTranspose U * U = 1) (p q : I → ℝ) :
+  (Unified.rot U (SymmetryOrder.Kraus.diag p) * Unified.rot U (SymmetryOrder.Kraus.diag q)).trace.re = ∑ i, p i * q i
+Unified.SharpSamples.scale_list {I : Type} [Fintype I] [DecidableEq I] {U : SymmetryOrderLaw.Mat I} (p : I → ℝ)
+  (c : ℝ) : c • Unified.rot U (SymmetryOrder.Kraus.diag p) = Unified.rot U (SymmetryOrder.Kraus.diag fun i => c * p i)
+Unified.SharpSamples.normalized_sum {I : Type} [Fintype I] [Nonempty I] (p q : I → ℝ)
+  (e : ∀ (i : I), p i = (↑(Fintype.card I))⁻¹ * Real.exp (q i)) (s : ∑ i, p i = 1) :
+  SymmetryOrderLaw.deficit p = (∑ i, p i * q i) / Real.log 2
+Unified.SharpSamples.normalized {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {X Y : SymmetryOrderLaw.Mat I}
+  (h : Matrix.IsHermitian Y) (t : (Matrix.trace X).re = 1) (e : NormedSpace.exp ℝ Y = ↑(Fintype.card I) • X) :
+  Unified.Contact.Reading X ((X * Y).trace.re / Real.log 2)
+def Unified.SharpSamples.point : {I : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → Unified.Incidence.Outputs I → SymmetryOrder.Kraus.Mat I :=
+fun {I} [Fintype I] [DecidableEq I] x => SymmetryOrder.Kraus.mixed I + (Unified.Incidence.outputMap I) x
+Unified.SharpSamples.in_slice {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (x : Unified.Incidence.Outputs I) :
+  Matrix.IsHermitian (Unified.SharpSamples.point x) ∧ (Matrix.trace (Unified.SharpSamples.point x)).re = 1
+Unified.SharpSamples.output_inj {I : Type} [Fintype I] [DecidableEq I] :
+  Function.Injective ⇑(Unified.Incidence.outputMap I)
+Unified.SharpSamples.coordinate {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (x : Unified.Incidence.Outputs I) :
+  Unified.Incidence.encode (Unified.SharpSamples.point x) = x
+Unified.SharpSamples.mixed_id (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
+  ↑(Fintype.card I) • SymmetryOrder.Kraus.mixed I = 1
+def Unified.SharpSamples.Fits : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] → (Unified.Incidence.Outputs I → ℝ) → Unified.Incidence.Outputs I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] H x =>
+  AnalyticAt ℝ H x ∧ Unified.Contact.Reading (Unified.SharpSamples.point x) (H x)
+Unified.SharpSamples.chart (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
+  ∃ H, ∀ᶠ (x : Unified.Incidence.Outputs I) in nhds 0, Unified.SharpSamples.Fits H x
+def Unified.SharpSamples.slot : {I : Type} → [DecidableEq I] → I → I → ℂ → SymmetryOrderLaw.Mat I :=
+fun {I} [DecidableEq I] a b z => Matrix.of fun i j => if i = a ∧ j = b then z else if i = b ∧ j = a then star z else 0
+Unified.SharpSamples.slot_trace {I : Type} [Fintype I] [DecidableEq I] {a b : I} (ne : a ≠ b) (z : ℂ) :
+  Matrix.trace (Unified.SharpSamples.slot a b z) = 0
+Unified.SharpSamples.slot_adjoint {I : Type} [DecidableEq I] {a b : I} (ne : a ≠ b) (z : ℂ) :
+  Matrix.IsHermitian (Unified.SharpSamples.slot a b z)
+def Unified.SharpSamples.loc : {I : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → [Nonempty I] → I → I → ℂ → Unified.Incidence.Outputs I :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] a b z =>
+  Unified.Incidence.encode (SymmetryOrder.Kraus.mixed I + Unified.SharpSamples.slot a b z)
+Unified.SharpSamples.embed_loc {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} (ne : a ≠ b) (z : ℂ) :
+  (Unified.Incidence.outputMap I) (Unified.SharpSamples.loc a b z) = Unified.SharpSamples.slot a b z
+Unified.SharpSamples.place_loc {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} (ne : a ≠ b) (z : ℂ) :
+  Unified.SharpSamples.point (Unified.SharpSamples.loc a b z) =
+    SymmetryOrder.Kraus.mixed I + Unified.SharpSamples.slot a b z
+Unified.SharpSamples.loc_coords {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} (ne : a ≠ b) (x y : ℝ) :
+  x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I =
+    Unified.SharpSamples.loc a b (↑x + ↑y * Complex.I)
+Unified.SharpSamples.pair_free {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} (ne : a ≠ b) {x y : ℝ}
+  (e : x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I = 0) : x = 0 ∧ y = 0
+Unified.SharpSamples.equal_readings {I : Type} [Fintype I] [DecidableEq I] {X Y : SymmetryOrderLaw.Mat I} {c d : ℝ}
+  (hx : Unified.Contact.Reading X c) (hy : Unified.Contact.Reading Y d) {u : ↥(Matrix.unitaryGroup I ℂ)}
+  (h : (Unified.Incidence.rotate u) X = Y) : c = d
+Unified.SharpSamples.turn {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} (ne : a ≠ b) (z w : ℂ)
+  (hw : star w * w = 1) :
+  ∃ u,
+    (Unified.Incidence.rotate u) (Unified.SharpSamples.point (Unified.SharpSamples.loc a b z)) =
+      Unified.SharpSamples.point (Unified.SharpSamples.loc a b (z * w))
+Unified.SharpSamples.phase {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I} {x y r : ℝ} (ne : a ≠ b)
+  (hr : r ≠ 0) (sq : x ^ 2 + y ^ 2 = r ^ 2) :
+  ∃ u,
+    (Unified.Incidence.rotate u) (Unified.SharpSamples.point (r • Unified.SharpSamples.loc a b 1)) =
+      Unified.SharpSamples.point (x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I)
+def Unified.SharpSamples.Valid : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] → (Unified.Incidence.Outputs I → ℝ) → Unified.Incidence.Outputs I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] H x => ∀ᶠ (u : Unified.Incidence.Outputs I) in nhds x, Unified.SharpSamples.Fits H u
+Unified.SharpSamples.at_zero {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {H : Unified.Incidence.Outputs I → ℝ}
+  (v : Unified.SharpSamples.Fits H 0) : H 0 = 0
+Unified.SharpSamples.away {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {H : Unified.Incidence.Outputs I → ℝ}
+  {P : Unified.Incidence.Outputs I} (h : Unified.SharpSamples.Valid H 0) (p : P ≠ 0) {t : ℝ} (u : t ≠ 0)
+  (v : Unified.SharpSamples.Fits H (t • P)) : H (t • P) ≠ H 0
+Unified.SharpSamples.radius {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {H : Unified.Incidence.Outputs I → ℝ}
+  {P : Unified.Incidence.Outputs I} (h : Unified.SharpSamples.Valid H 0) (p : P ≠ 0) {q : ℝ → Prop}
+  (u : ∀ᶠ (t : ℝ) in nhds 0, q t) : ∃ r, 0 < r ∧ q r ∧ Unified.SharpSamples.Valid H (r • P) ∧ (fderiv ℝ H (r • P)) P ≠ 0
+Unified.SharpSamples.radial {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I}
+  {H : Unified.Incidence.Outputs I → ℝ} {x y r : ℝ} (ne : a ≠ b) (hr : 0 < r) (sq : x ^ 2 + y ^ 2 = r ^ 2)
+  (h : Unified.SharpSamples.Fits H (x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I))
+  (w : Unified.SharpSamples.Fits H (r • Unified.SharpSamples.loc a b 1)) :
+  H (x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I) =
+    H (r • Unified.SharpSamples.loc a b 1)
+Unified.SharpSamples.polar {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I}
+  {H : Unified.Incidence.Outputs I → ℝ} {x y r : ℝ} (ne : a ≠ b) (hr : 0 < r) (sq : x ^ 2 + y ^ 2 = r ^ 2)
+  (h : Unified.SharpSamples.Valid H (x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I))
+  (w : Unified.SharpSamples.Valid H (r • Unified.SharpSamples.loc a b 1)) (u v : ℝ) :
+  (fderiv ℝ H (x • Unified.SharpSamples.loc a b 1 + y • Unified.SharpSamples.loc a b Complex.I))
+      (u • Unified.SharpSamples.loc a b 1 + v • Unified.SharpSamples.loc a b Complex.I) =
+    (x * u + y * v) / r * (fderiv ℝ H (r • Unified.SharpSamples.loc a b 1)) (Unified.SharpSamples.loc a b 1)
+def Unified.SharpSamples.Hit : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      (Unified.Incidence.Outputs I → ℝ) →
+        Unified.Incidence.Outputs I →
+          Unified.Incidence.Outputs I → ℝ → ℝ → Unified.Incidence.Outputs I → ℝ → ℝ → Prop :=
+fun {I} [Fintype I] [DecidableEq I] H P Q c k X m n =>
+  Unified.SharpSamples.Valid H X ∧ H X = c ∧ ∀ (u v : ℝ), (fderiv ℝ H X) (u • P + v • Q) = k * (m * u + n * v)
+structure Unified.SharpSamples.Frame {I : Type} [Fintype I] [DecidableEq I] (H : Unified.Incidence.Outputs I → ℝ)
+  (C P Q : Unified.Incidence.Outputs I) (c k : ℝ) : Prop
+number of parameters: 9
+fields:
+  Unified.SharpSamples.Frame.free : ∀ (u v : ℝ), u • P + v • Q = 0 → u = 0 ∧ v = 0
+  Unified.SharpSamples.Frame.nz : k ≠ 0
+  Unified.SharpSamples.Frame.start : Unified.SharpSamples.Hit H P Q c k (C + P) 16 6
+  Unified.SharpSamples.Frame.peak : Unified.SharpSamples.Hit H P Q c k (C + Q) 0 10
+  Unified.SharpSamples.Frame.back : Unified.SharpSamples.Hit H P Q c k (C - P) (-16) 6
+constructor:
+  Unified.SharpSamples.Frame.mk {I : Type} [Fintype I] [DecidableEq I] {H : Unified.Incidence.Outputs I → ℝ}
+    {C P Q : Unified.Incidence.Outputs I} {c k : ℝ} (free : ∀ (u v : ℝ), u • P + v • Q = 0 → u = 0 ∧ v = 0) (nz : k ≠ 0)
+    (start : Unified.SharpSamples.Hit H P Q c k (C + P) 16 6) (peak : Unified.SharpSamples.Hit H P Q c k (C + Q) 0 10)
+    (back : Unified.SharpSamples.Hit H P Q c k (C - P) (-16) 6) : Unified.SharpSamples.Frame H C P Q c k
+Unified.SharpSamples.scaled_hit {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : I}
+  {H : Unified.Incidence.Outputs I → ℝ} {x y r : ℝ} (ne : a ≠ b) (hr : 0 < r)
+  (w : Unified.SharpSamples.Valid H (r • Unified.SharpSamples.loc a b 1)) (sq : x ^ 2 + y ^ 2 = 25)
+  {X : Unified.Incidence.Outputs I} (h : Unified.SharpSamples.Valid H X)
+  (e : X = (x * r / 5) • Unified.SharpSamples.loc a b 1 + (y * r / 5) • Unified.SharpSamples.loc a b Complex.I) :
+  Unified.SharpSamples.Hit H ((4 * r / 5) • Unified.SharpSamples.loc a b 1)
+    ((2 * r / 5) • Unified.SharpSamples.loc a b Complex.I) (H (r • Unified.SharpSamples.loc a b 1))
+    (r / 25 * (fderiv ℝ H (r • Unified.SharpSamples.loc a b 1)) (Unified.SharpSamples.loc a b 1)) X (4 * x) (2 * y)
+Unified.SharpSamples.around {I : Type} [Fintype I] [DecidableEq I] {H : Unified.Incidence.Outputs I → ℝ}
+  (h : Unified.SharpSamples.Valid H 0) (A : ℝ → Unified.Incidence.Outputs I) (c : Continuous A) (z : A 0 = 0) :
+  ∀ᶠ (t : ℝ) in nhds 0, Unified.SharpSamples.Valid H (A t)
+@[reducible] def Unified.SharpSamples.Coord : ℕ → Type :=
+fun n => (ℝ × ℝ) × (Fin n → ℝ)
+def Unified.SharpSamples.pairMap : {E : Type} →
+  [inst : AddCommGroup E] → [inst_1 : Module ℝ E] → E → E → ℝ × ℝ →ₗ[ℝ] E :=
+fun {E} [AddCommGroup E] [Module ℝ E] P Q =>
+  { toFun := fun z => z.1 • P + z.2 • Q, map_add' := Unified.SharpSamples.pairMap._proof_1 P Q,
+    map_smul' := Unified.SharpSamples.pairMap._proof_2 P Q }
+Unified.SharpSamples.pair_inj {E : Type} [AddCommGroup E] [Module ℝ E] {P Q : E}
+  (h : ∀ (u v : ℝ), u • P + v • Q = 0 → u = 0 ∧ v = 0) : Function.Injective ⇑(Unified.SharpSamples.pairMap P Q)
+Unified.SharpSamples.complement {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+  (hd : Module.finrank ℝ E = 2 + n) {U : ℝ × ℝ →ₗ[ℝ] E} (inj : Function.Injective ⇑U) :
+  ∃ D, Function.Injective ⇑D ∧ ∀ (x : ℝ × ℝ), D (x, 0) = U x
+structure Unified.SharpSamples.Lift {E : Type} [AddCommGroup E] [Module ℝ E] (P Q : E) (n : ℕ) (l : E →ₗ[ℝ] ℝ)
+  (D : Unified.SharpSamples.Coord n →ₗ[ℝ] E) : Prop
+number of parameters: 8
+fields:
+  Unified.SharpSamples.Lift.inj : Function.Injective ⇑D
+  Unified.SharpSamples.Lift.pair : ∀ (x y : ℝ), D ((x, y), 0) = x • P + y • Q
+  Unified.SharpSamples.Lift.visible : ∀ (z : Fin n → ℝ), l (D (0, z)) = ∑ i, z i
+constructor:
+  Unified.SharpSamples.Lift.mk {E : Type} [AddCommGroup E] [Module ℝ E] {P Q : E} {n : ℕ} {l : E →ₗ[ℝ] ℝ}
+    {D : Unified.SharpSamples.Coord n →ₗ[ℝ] E} (inj : Function.Injective ⇑D)
+    (pair : ∀ (x y : ℝ), D ((x, y), 0) = x • P + y • Q) (visible : ∀ (z : Fin n → ℝ), l (D (0, z)) = ∑ i, z i) :
+    Unified.SharpSamples.Lift P Q n l D
+Unified.SharpSamples.tilted {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {n : ℕ} {P Q : E}
+  (hd : Module.finrank ℝ E = 2 + n) (free : ∀ (u v : ℝ), u • P + v • Q = 0 → u = 0 ∧ v = 0) {l : E →ₗ[ℝ] ℝ}
+  (nz : l P ≠ 0) : ∃ D, Unified.SharpSamples.Lift P Q n l D
+def Unified.SharpSamples.rate : {n : ℕ} → Fin n → ℝ :=
+fun {n} i => Real.log (↑↑i + 2) / (2 * Real.pi)
+def Unified.SharpSamples.march : {n : ℕ} → ℝ → Unified.SharpSamples.Coord n → Unified.SharpSamples.Coord n :=
+fun {n} t x =>
+  ((Real.cos t * x.1.1 - Real.sin t * x.1.2, Real.sin t * x.1.1 + Real.cos t * x.1.2), fun i =>
+    Real.exp (Unified.SharpSamples.rate i * t) * x.2 i)
+def Unified.SharpSamples.velocity : (n : ℕ) → Module.End ℝ (Unified.SharpSamples.Coord n) :=
+fun n =>
+  { toFun := fun x => ((-x.1.2, x.1.1), fun i => Unified.SharpSamples.rate i * x.2 i),
+    map_add' := Unified.SharpSamples.velocity._proof_1 n, map_smul' := Unified.SharpSamples.velocity._proof_2 n }
+def Unified.SharpSamples.marchMap : ℝ → (n : ℕ) → Module.End ℝ (Unified.SharpSamples.Coord n) :=
+fun t n =>
+  { toFun := Unified.SharpSamples.march t, map_add' := Unified.SharpSamples.marchMap._proof_1 t n,
+    map_smul' := Unified.SharpSamples.marchMap._proof_2 t n }
+Unified.SharpSamples.march_ode {n : ℕ} (x : Unified.SharpSamples.Coord n) (t : ℝ) :
+  HasDerivAt (fun s => Unified.SharpSamples.march s x)
+    ((Unified.SharpSamples.velocity n) (Unified.SharpSamples.march t x)) t
+Unified.SharpSamples.march_analytic {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : V} {f : V → ℝ}
+  {g : V → Unified.SharpSamples.Coord n} (a : AnalyticAt ℝ f p) (b : AnalyticAt ℝ g p) :
+  AnalyticAt ℝ (fun z => Unified.SharpSamples.march (f z) (g z)) p
+def Unified.SharpSamples.follow : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      {n : ℕ} →
+        (Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I) →
+          Unified.Incidence.Outputs I → Unified.SharpSamples.Coord n → ℝ → Unified.Incidence.Outputs I :=
+fun {I} [Fintype I] [DecidableEq I] {n} D C x t => C + D (Unified.SharpSamples.march t x)
+def Unified.SharpSamples.statePath : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      {n : ℕ} →
+        (Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I) →
+          Unified.Incidence.Outputs I → Unified.SharpSamples.Coord n → ℝ → SymmetryOrder.Kraus.Mat I :=
+fun {I} [Fintype I] [DecidableEq I] {n} D C x t => Unified.SharpSamples.point (Unified.SharpSamples.follow D C x t)
+Unified.SharpSamples.follow_analytic {I : Type} [Fintype I] [DecidableEq I] {n : ℕ}
+  {D : Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I} {C : Unified.Incidence.Outputs I} {V : Type}
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {p : V} {f : V → ℝ} {g : V → Unified.SharpSamples.Coord n}
+  (a : AnalyticAt ℝ f p) (b : AnalyticAt ℝ g p) : AnalyticAt ℝ (fun z => Unified.SharpSamples.follow D C (g z) (f z)) p
+Unified.SharpSamples.realize {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (D : Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I) (C : Unified.Incidence.Outputs I)
+  (j : Function.Injective ⇑D) :
+  ∃ L, ∀ (x : Unified.SharpSamples.Coord n), SymmetryOrderLaw.Follows L (Unified.SharpSamples.statePath D C x)
+@[reducible] def Unified.SharpSamples.Events : ℕ → Type :=
+fun n => Fin (n + 1) ⊕ Bool
+def Unified.SharpSamples.timesOf : (n : ℕ) → Unified.SharpSamples.Events n → ℝ :=
+fun n x =>
+  match x with
+  | Sum.inl k => ↑↑k * (2 * Real.pi)
+  | Sum.inr false => Real.pi / 2
+  | Sum.inr true => Real.pi
+def Unified.SharpSamples.origin : (n : ℕ) → Unified.SharpSamples.Coord n :=
+fun n => ((1, 0), 0)
+def Unified.SharpSamples.growth : {n : ℕ} → Fin n → ℝ :=
+fun {n} i => ↑↑i + 2
+Unified.SharpSamples.growth_step {n : ℕ} (i : Fin n) (k : ℕ) :
+  Real.exp (Unified.SharpSamples.rate i * (↑k * (2 * Real.pi))) = Unified.SharpSamples.growth i ^ k
+Unified.SharpSamples.repeated {n : ℕ} (x : Unified.SharpSamples.Coord n) (k : Fin (n + 1)) :
+  Unified.SharpSamples.march (Unified.SharpSamples.timesOf n (Sum.inl k)) x =
+    (x.1, fun i => x.2 i * Unified.SharpSamples.growth i ^ ↑k)
+Unified.SharpSamples.returns {n : ℕ} (x y : ℝ) (j : Unified.SharpSamples.Events n) :
+  Unified.SharpSamples.march (Unified.SharpSamples.timesOf n j) ((x, y), 0) =
+    match j with
+    | Sum.inl val => ((x, y), 0)
+    | Sum.inr false => ((-y, x), 0)
+    | Sum.inr true => ((-x, -y), 0)
+Unified.SharpSamples.separate {n : ℕ} {v : Fin n → ℝ} {c : ℝ}
+  (h : ∀ (k : Fin (n + 1)), ∑ i, v i * Unified.SharpSamples.growth i ^ ↑k = c) : v = 0
+structure Unified.SharpSamples.System (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (n : ℕ) : Type
+number of parameters: 5
+fields:
+  Unified.SharpSamples.System.H : Unified.Incidence.Outputs I → ℝ
+  Unified.SharpSamples.System.C : Unified.Incidence.Outputs I
+  Unified.SharpSamples.System.P : Unified.Incidence.Outputs I
+  Unified.SharpSamples.System.Q : Unified.Incidence.Outputs I
+  Unified.SharpSamples.System.c : ℝ
+  Unified.SharpSamples.System.k : ℝ
+  Unified.SharpSamples.System.D : Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I
+  Unified.SharpSamples.System.frame : Unified.SharpSamples.Frame self.H self.C self.P self.Q self.c self.k
+  Unified.SharpSamples.System.lift : Unified.SharpSamples.Lift self.P self.Q n (↑(fderiv ℝ self.H (self.C + self.P)))
+      self.D
+constructor:
+  Unified.SharpSamples.System.mk {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+    (H : Unified.Incidence.Outputs I → ℝ) (C P Q : Unified.Incidence.Outputs I) (c k : ℝ)
+    (D : Unified.SharpSamples.Coord n →ₗ[ℝ] Unified.Incidence.Outputs I)
+    (frame : Unified.SharpSamples.Frame H C P Q c k)
+    (lift : Unified.SharpSamples.Lift P Q n (↑(fderiv ℝ H (C + P))) D) : Unified.SharpSamples.System I n
+def Unified.SharpSamples.samplePoint : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] →
+        {n : ℕ} → Unified.SharpSamples.System I n → Unified.SharpSamples.Events n → Unified.Incidence.Outputs I :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W j =>
+  Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) (Unified.SharpSamples.timesOf n j)
+Unified.SharpSamples.samples {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (j : Unified.SharpSamples.Events n) :
+  Unified.SharpSamples.samplePoint W j =
+    match j with
+    | Sum.inl val => W.C + W.P
+    | Sum.inr false => W.C + W.Q
+    | Sum.inr true => W.C - W.P
+Unified.SharpSamples.base_hits {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (j : Unified.SharpSamples.Events n) :
+  Unified.SharpSamples.Valid W.H (Unified.SharpSamples.samplePoint W j) ∧
+    W.H (Unified.SharpSamples.samplePoint W j) = W.c
+def Unified.SharpSamples.row : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] →
+        {n : ℕ} → Unified.SharpSamples.System I n → Unified.SharpSamples.Events n → Unified.SharpSamples.Coord n → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W j z =>
+  (fderiv ℝ W.H (Unified.SharpSamples.samplePoint W j))
+    (W.D (Unified.SharpSamples.march (Unified.SharpSamples.timesOf n j) z))
+Unified.SharpSamples.row_return {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (z : Unified.SharpSamples.Coord n) (m : Fin (n + 1)) :
+  Unified.SharpSamples.row W (Sum.inl m) z =
+    W.k * (16 * z.1.1 + 6 * z.1.2) + ∑ i, z.2 i * Unified.SharpSamples.growth i ^ ↑m
+Unified.SharpSamples.rows_separate {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) {z : Unified.SharpSamples.Coord n} {w : ℝ}
+  (h : ∀ (j : Unified.SharpSamples.Events n), Unified.SharpSamples.row W j z = w) : z = 0 ∧ w = 0
+Unified.SharpSamples.at_start {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) 0 = W.C + W.P
+Unified.SharpSamples.cross_velocity {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  HasDerivAt (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n)) W.Q 0
+Unified.SharpSamples.cross_reading {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  HasDerivAt (W.H ∘ Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n)) (W.k * 6) 0
+Unified.SharpSamples.another_reading {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  ∃ s,
+    Unified.SharpSamples.Valid W.H (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) s) ∧
+      W.H (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) s) ≠ W.c
+Unified.SharpSamples.open_failure {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  ∀ᶠ (x : Unified.SharpSamples.Coord n) in nhds (Unified.SharpSamples.origin n),
+    ¬Unified.Contact.Rigid (Unified.SharpSamples.statePath W.D W.C x)
+Unified.SharpSamples.line_test {T X Y : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : T × X → Y} {t : T} {x : X} (h : AnalyticAt ℝ f (t, x))
+  (d : ∀ (v : X), HasDerivAt (fun r => f (t, x + r • v)) 0 0 → v = 0) :
+  Function.Injective ⇑(fderiv ℝ (fun p => (p.1, f p)) (t, x))
+Unified.SharpSamples.vary {T X Y : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ T] [FiniteDimensional ℝ X]
+  [FiniteDimensional ℝ Y] (eq : Module.finrank ℝ X = Module.finrank ℝ Y) {f : T × X → Y} {t : T} {x : X}
+  (h : AnalyticAt ℝ f (t, x)) (z : f (t, x) = 0) (d : ∀ (v : X), HasDerivAt (fun r => f (t, x + r • v)) 0 0 → v = 0)
+  {good : T × X → Prop} (ok : ∀ᶠ (p : T × X) in nhds (t, x), good p) :
+  ∀ᶠ (w : T) in nhds t, ∃ y, good (w, y) ∧ f (w, y) = 0
+@[reducible] def Unified.SharpSamples.Parameters : ℕ → Type :=
+fun n => (Unified.SharpSamples.Events n → ℝ) × Unified.SharpSamples.Coord n × ℝ
+def Unified.SharpSamples.observation : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] →
+        {n : ℕ} →
+          Unified.SharpSamples.System I n →
+            Unified.SharpSamples.Parameters n → Unified.SharpSamples.Events n → Unified.Incidence.Outputs I :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W p j => Unified.SharpSamples.follow W.D W.C p.2.1 (p.1 j)
+def Unified.SharpSamples.constraints : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] →
+        {n : ℕ} →
+          Unified.SharpSamples.System I n → Unified.SharpSamples.Parameters n → Unified.SharpSamples.Events n → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W p j => W.H (Unified.SharpSamples.observation W p j) - p.2.2
+def Unified.SharpSamples.centre : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] → {n : ℕ} → Unified.SharpSamples.System I n → Unified.SharpSamples.Parameters n :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W =>
+  (Unified.SharpSamples.timesOf n, Unified.SharpSamples.origin n, W.c)
+Unified.SharpSamples.observe_analytic {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (p : Unified.SharpSamples.Parameters n) (j : Unified.SharpSamples.Events n) :
+  AnalyticAt ℝ (fun q => Unified.SharpSamples.observation W q j) p
+Unified.SharpSamples.residual_analytic {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) :
+  AnalyticAt ℝ (Unified.SharpSamples.constraints W) (Unified.SharpSamples.centre W)
+Unified.SharpSamples.zero_error {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) : Unified.SharpSamples.constraints W (Unified.SharpSamples.centre W) = 0
+Unified.SharpSamples.direction {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (z : Unified.SharpSamples.Coord n) (u : ℝ) (j : Unified.SharpSamples.Events n) :
+  HasDerivAt
+    (fun s =>
+      Unified.SharpSamples.constraints W
+        (Unified.SharpSamples.timesOf n, (Unified.SharpSamples.origin n, W.c) + s • (z, u)) j)
+    (Unified.SharpSamples.row W j z - u) 0
+Unified.SharpSamples.nonsingular {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  (W : Unified.SharpSamples.System I n) (v : Unified.SharpSamples.Coord n × ℝ)
+  (h :
+    HasDerivAt
+      (fun r =>
+        Unified.SharpSamples.constraints W
+          (Unified.SharpSamples.timesOf n, (Unified.SharpSamples.origin n, W.c) + r • v))
+      0 0) :
+  v = 0
+def Unified.SharpSamples.Safe : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] → (Unified.Incidence.Outputs I → ℝ) → Unified.Incidence.Outputs I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] H x =>
+  ∀ᶠ (u : Unified.Incidence.Outputs I) in nhds x,
+    Unified.SharpSamples.Fits H u ∧ Matrix.PosDef (Unified.SharpSamples.point u)
+Unified.SharpSamples.full_rank {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {H : Unified.Incidence.Outputs I → ℝ}
+  (h : Unified.SharpSamples.Valid H 0) : Unified.SharpSamples.Safe H 0
+def Unified.SharpSamples.CircleSafe : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      (Unified.Incidence.Outputs I → ℝ) →
+        Unified.Incidence.Outputs I → Unified.Incidence.Outputs I → Unified.Incidence.Outputs I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] H C P Q =>
+  ∀ (t : ℝ), Unified.SharpSamples.Safe H (C + (Real.cos t • P + Real.sin t • Q))
+Unified.SharpSamples.all_phases {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
+  {H : Unified.Incidence.Outputs I → ℝ} {C P Q : ℝ → Unified.Incidence.Outputs I} (h : Unified.SharpSamples.Valid H 0)
+  (c : Continuous C) (p : Continuous P) (q : Continuous Q) (cz : C 0 = 0) (pz : P 0 = 0) (qz : Q 0 = 0) :
+  ∀ᶠ (r : ℝ) in nhds 0, Unified.SharpSamples.CircleSafe H (C r) (P r) (Q r)
+Unified.SharpSamples.full_frame (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (hd : 2 ≤ Fintype.card I) :
+  ∃ H C P Q c k, Unified.SharpSamples.Frame H C P Q c k ∧ Unified.SharpSamples.CircleSafe H C P Q
+Unified.SharpSamples.full_system {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ} (hd : 2 ≤ Fintype.card I)
+  (hn : Fintype.card I ^ 2 = n + 3) :
+  ∃ W, ∀ (t : ℝ), Unified.SharpSamples.Safe W.H (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) t)
+def Unified.SharpSamples.Usable : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      [inst_2 : Nonempty I] →
+        {n : ℕ} → Unified.SharpSamples.System I n → Set ℝ → Unified.SharpSamples.Parameters n → Prop :=
+fun {I} [Fintype I] [DecidableEq I] [Nonempty I] {n} W K p =>
+  (∀ (j : Unified.SharpSamples.Events n), Unified.SharpSamples.Fits W.H (Unified.SharpSamples.observation W p j)) ∧
+    ¬Unified.Contact.Rigid (Unified.SharpSamples.statePath W.D W.C p.2.1) ∧
+      ∀ s ∈ K,
+        SymmetryOrderLaw.State (Unified.SharpSamples.statePath W.D W.C p.2.1 s) ∧
+          Matrix.PosDef (Unified.SharpSamples.statePath W.D W.C p.2.1 s)
+Unified.SharpSamples.usable {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  {W : Unified.SharpSamples.System I n} {K : Set ℝ}
+  (safe :
+    ∀ (t : ℝ), Unified.SharpSamples.Safe W.H (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) t))
+  (k : IsCompact K) :
+  ∀ᶠ (p : Unified.SharpSamples.Parameters n) in nhds (Unified.SharpSamples.centre W), Unified.SharpSamples.Usable W K p
+def Unified.SharpSamples.Failure : {I : Type} →
+  [Fintype I] → [DecidableEq I] → {J : Type} → Module.End ℝ (SymmetryOrderLaw.Mat I) → Set ℝ → (J → ℝ) → Prop :=
+fun {I} [Fintype I] [DecidableEq I] {J} L K t =>
+  ∃ A c,
+    SymmetryOrderLaw.Follows L A ∧
+      ¬Unified.Contact.Rigid A ∧
+        (∀ s ∈ K, SymmetryOrderLaw.State (A s) ∧ Matrix.PosDef (A s)) ∧ ∀ (j : J), Unified.Contact.Reading (A (t j)) c
+Unified.SharpSamples.local_failure {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ}
+  {W : Unified.SharpSamples.System I n} {K : Set ℝ}
+  (safe :
+    ∀ (t : ℝ), Unified.SharpSamples.Safe W.H (Unified.SharpSamples.follow W.D W.C (Unified.SharpSamples.origin n) t))
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)}
+  (ode : ∀ (x : Unified.SharpSamples.Coord n), SymmetryOrderLaw.Follows L (Unified.SharpSamples.statePath W.D W.C x))
+  (k : IsCompact K) :
+  ∀ᶠ (t : Unified.SharpSamples.Events n → ℝ) in nhds (Unified.SharpSamples.timesOf n),
+    Unified.SharpSamples.Failure L K t
+Unified.SharpSamples.bad_open {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {n : ℕ} (hd : 2 ≤ Fintype.card I)
+  (hn : Fintype.card I ^ 2 = n + 3) :
+  ∃ L,
+    ∀ (K : Set ℝ),
+      IsCompact K →
+        ∀ᶠ (t : Unified.SharpSamples.Events n → ℝ) in nhds (Unified.SharpSamples.timesOf n),
+          Unified.SharpSamples.Failure L K t
+Unified.SharpSamples.retime {I : Type} [Fintype I] [DecidableEq I] {J : Type} {a b : ℝ}
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {t : J → ℝ} {s r : ℝ} (p : 0 < r)
+  (h : Unified.SharpSamples.Failure L ((fun x => r * (x - s)) '' Set.Icc a b) fun j => r * (t j - s)) :
+  Unified.SharpSamples.Failure (r • L) (Set.Icc a b) t
+Unified.SharpSamples.fit_times {J : Type} [Fintype J] {a b : ℝ} (lt : a < b) (t : J → ℝ) :
+  ∃ s r, 0 < r ∧ ∀ (j : J), t j / r + s ∈ Set.Ioo a b
+Unified.SharpSamples.fit_window {I : Type} [Fintype I] [DecidableEq I] {J : Type} [Fintype J] {a b : ℝ}
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {t : J → ℝ} (lt : a < b)
+  (h : ∀ (K : Set ℝ), IsCompact K → ∀ᶠ (u : J → ℝ) in nhds t, Unified.SharpSamples.Failure L K u) :
+  ∃ M v, (∀ (j : J), v j ∈ Set.Ioo a b) ∧ ∀ᶠ (u : J → ℝ) in nhds v, Unified.SharpSamples.Failure M (Set.Icc a b) u
+Unified.SharpSamples.failure_box {I : Type} [Fintype I] [DecidableEq I] {J R : Type} [Fintype J] [Fintype R] {a b : ℝ}
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {t : J → ℝ} (inside : ∀ (j : J), t j ∈ Set.Ioo a b)
+  (h : ∀ᶠ (u : J → ℝ) in nhds t, Unified.SharpSamples.Failure L (Set.Icc a b) u)
+  (le : Fintype.card R ≤ Fintype.card J) :
+  ∃ U,
+    (∀ (i : R), IsOpen (U i) ∧ (U i).Nonempty ∧ U i ⊆ Set.Ioo a b) ∧
+      ∀ (u : R → ℝ), (∀ (i : R), u i ∈ U i) → Unified.SharpSamples.Failure L (Set.Icc a b) u
+Unified.SharpSamples.critical_windows {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : ℝ}
+  (hd : 2 ≤ Fintype.card I) (lt : a < b) :
+  ∃ L,
+    ∀ m ≤ Fintype.card I ^ 2,
+      ∃ U,
+        (∀ (i : Fin m), IsOpen (U i) ∧ (U i).Nonempty ∧ U i ⊆ Set.Ioo a b) ∧
+          ∀ (t : Fin m → ℝ), (∀ (i : Fin m), t i ∈ U i) → Unified.SharpSamples.Failure L (Set.Icc a b) t
+Unified.SharpSamples.sharp {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (hd : 2 ≤ Fintype.card I) (m : ℕ) :
+  Unified.Incidence.Adequate I m ↔ Fintype.card I ^ 2 < m
+Unified.SharpSamples.Failure.bad {I : Type} [Fintype I] [DecidableEq I] {J : Type} {a b : ℝ}
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {t : J → ℝ} (h : Unified.SharpSamples.Failure L (Set.Icc a b) t) :
+  t ∈ Unified.Incidence.BadFor L J
+Unified.SharpSamples.Failure.window {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {J : Type} {a b : ℝ}
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {t : J → ℝ} (h : Unified.SharpSamples.Failure L (Set.Icc a b) t)
+  (lt : a < b) :
+  ∃ A c,
+    Unified.Window.Solves L A (Set.Icc a b) ∧
+      (∀ s ∈ Set.Icc a b, SymmetryOrderLaw.State (A s) ∧ Matrix.PosDef (A s)) ∧
+        (∀ (j : J), Unified.Contact.Reading (A (t j)) c) ∧
+          ∀ (r : ℝ),
+            (Set.Icc a b ∩ Unified.Contact.Fiber A r).Finite ∧ ∃ s ∈ Set.Ioo a b, ¬Unified.Contact.Reading (A s) r
+def Unified.SharpSamples.WindowAdequate : (I : Type) → [Fintype I] → [DecidableEq I] → ℝ → ℝ → ℕ → Prop :=
+fun I [Fintype I] [DecidableEq I] a b m =>
+  ∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)) (U : Fin m → Set ℝ),
+    (∀ (j : Fin m), IsOpen (U j) ∧ (U j).Nonempty ∧ U j ⊆ Set.Ioo a b) →
+      ∃ t,
+        (∀ (j : Fin m), t j ∈ U j) ∧
+          ∀ (A : ℝ → SymmetryOrderLaw.Mat I) (c : ℝ),
+            Unified.Window.Solves L A (Set.Icc a b) →
+              (∀ s ∈ Set.Icc a b, SymmetryOrderLaw.State (A s) ∧ Matrix.PosDef (A s)) →
+                (∀ (j : Fin m), Unified.Contact.Reading (A (t j)) c) →
+                  ∀ s ∈ Set.Icc a b, Unified.Contact.Reading (A s) c
+Unified.SharpSamples.sharp_window {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {a b : ℝ} {m : ℕ}
+  (hd : 2 ≤ Fintype.card I) (lt : a < b) : Unified.SharpSamples.WindowAdequate I a b m ↔ Fintype.card I ^ 2 < m
+Unified.SharpSamples.sharp_volume {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] {m : ℕ}
+  (hd : 2 ≤ Fintype.card I) :
+  (∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)), MeasureTheory.volume (Unified.Incidence.BadFor L (Fin m)) = 0) ↔
+    Fintype.card I ^ 2 < m
+Unified.SharpSamples.scalar_failure {m : ℕ} (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (few : m ≤ 1) :
+  Unified.Incidence.BadFor LinearMap.id (Fin m) = Set.univ
+Unified.SharpSamples.sharp_all (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (m : ℕ) :
+  Unified.Incidence.Adequate I m ↔ Fintype.card I ^ 2 < m
+Unified.SharpSamples.volume_all (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (m : ℕ) :
+  (∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)), MeasureTheory.volume (Unified.Incidence.BadFor L (Fin m)) = 0) ↔
+    Fintype.card I ^ 2 < m
+Unified.SharpSamples.one_state {I : Type} [Fintype I] [DecidableEq I] (hd : Fintype.card I = 1)
+  {A : SymmetryOrderLaw.Mat I} (v : SymmetryOrderLaw.State A) : A = SymmetryOrder.Kraus.mixed I
+Unified.SharpSamples.one_window {I : Type} [Fintype I] [DecidableEq I] {m : ℕ} {a b : ℝ} (hd : Fintype.card I = 1)
+  (hm : 0 < m) : Unified.SharpSamples.WindowAdequate I a b m
+Unified.Paper.T68 {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} [Nonempty I] (hd : 2 ≤ Fintype.card I) (lt : a < b) :
+  ∃ L,
+    ∀ m ≤ Fintype.card I ^ 2,
+      ∃ U,
+        (∀ (i : Fin m), IsOpen (U i) ∧ (U i).Nonempty ∧ U i ⊆ Set.Ioo a b) ∧
+          ∀ (t : Fin m → ℝ),
+            (∀ (i : Fin m), t i ∈ U i) →
+              ∃ A c,
+                Unified.Window.Solves L A (Set.Icc a b) ∧
+                  (∀ s ∈ Set.Icc a b, SymmetryOrderLaw.State (A s) ∧ Matrix.PosDef (A s)) ∧
+                    (∀ (j : Fin m), Unified.Contact.Reading (A (t j)) c) ∧
+                      ∀ (r : ℝ),
+                        (Set.Icc a b ∩ Unified.Contact.Fiber A r).Finite ∧
+                          ∃ s ∈ Set.Ioo a b, ¬Unified.Contact.Reading (A s) r
+Unified.Paper.T69 (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] (m : ℕ) :
+  (Unified.Incidence.Adequate I m ↔ Fintype.card I ^ 2 < m) ∧
+    ((∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)), MeasureTheory.volume (Unified.Incidence.BadFor L (Fin m)) = 0) ↔
+      Fintype.card I ^ 2 < m)
+Unified.Paper.T69_minimum (I : Type) [Fintype I] [DecidableEq I] [Nonempty I] :
+  IsLeast {m | Unified.Incidence.Adequate I m} (Fintype.card I ^ 2 + 1)
+Unified.Paper.T70 {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} {m : ℕ} [Nonempty I] (hd : 2 ≤ Fintype.card I)
+  (lt : a < b) : Unified.SharpSamples.WindowAdequate I a b m ↔ Fintype.card I ^ 2 < m
+Unified.Paper.T70_one {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} {m : ℕ} (hd : Fintype.card I = 1) (hm : 0 < m) :
+  Unified.SharpSamples.WindowAdequate I a b m
+Unified.Paper.T70_extension {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} {m : ℕ} [Nonempty I]
+  (hd : 2 ≤ Fintype.card I) (lt : a < b) (P : SymmetryOrderLaw.Mat I → Prop)
+  (full : ∀ (X : SymmetryOrderLaw.Mat I), SymmetryOrderLaw.State X → Matrix.PosDef X → P X) :
+  (∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)) (U : Fin m → Set ℝ),
+      (∀ (j : Fin m), IsOpen (U j) ∧ (U j).Nonempty ∧ U j ⊆ Set.Ioo a b) →
+        ∃ t,
+          (∀ (j : Fin m), t j ∈ U j) ∧
+            ∀ (A : ℝ → SymmetryOrderLaw.Mat I) (c : ℝ),
+              Unified.Window.Solves L A (Set.Icc a b) →
+                (∀ s ∈ Set.Icc a b, P (A s)) →
+                  (∀ (j : Fin m), Unified.Contact.Reading (A (t j)) c) →
+                    ∃! B,
+                      SymmetryOrderLaw.Follows L B ∧
+                        Set.EqOn A B (Set.Icc a b) ∧
+                          (∀ (s : ℝ), Unified.Contact.Reading (B s) c) ∧ Unified.Contact.Rigid B) ↔
+    Fintype.card I ^ 2 < m
+Unified.Paper.T70_states {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} {m : ℕ} [Nonempty I] (hd : 2 ≤ Fintype.card I)
+  (lt : a < b) :
+  (∀ (L : Module.End ℝ (SymmetryOrderLaw.Mat I)) (U : Fin m → Set ℝ),
+      (∀ (j : Fin m), IsOpen (U j) ∧ (U j).Nonempty ∧ U j ⊆ Set.Ioo a b) →
+        ∃ t,
+          (∀ (j : Fin m), t j ∈ U j) ∧
+            ∀ (A : ℝ → SymmetryOrderLaw.Mat I) (c : ℝ),
+              Unified.Window.Solves L A (Set.Icc a b) →
+                (∀ s ∈ Set.Icc a b, SymmetryOrderLaw.State (A s)) →
+                  (∀ (j : Fin m), Unified.Contact.Reading (A (t j)) c) →
+                    ∃! B,
+                      SymmetryOrderLaw.Follows L B ∧
+                        Set.EqOn A B (Set.Icc a b) ∧
+                          (∀ (s : ℝ), Unified.Contact.Reading (B s) c) ∧ Unified.Contact.Rigid B) ↔
+    Fintype.card I ^ 2 < m
+Unified.Paper.T70_state_one {I : Type} [Fintype I] [DecidableEq I] {a b : ℝ} (hd : Fintype.card I = 1) (lt : a < b)
+  {L : Module.End ℝ (SymmetryOrderLaw.Mat I)} {A : ℝ → SymmetryOrderLaw.Mat I} {t c : ℝ}
+  (d : Unified.Window.Solves L A (Set.Icc a b)) (v : ∀ s ∈ Set.Icc a b, SymmetryOrderLaw.State (A s))
+  (r : Unified.Contact.Reading (A t) c) (ht : t ∈ Set.Icc a b) :
+  ∃! B,
+    SymmetryOrderLaw.Follows L B ∧
+      Set.EqOn A B (Set.Icc a b) ∧ (∀ (s : ℝ), Unified.Contact.Reading (B s) c) ∧ Unified.Contact.Rigid B
